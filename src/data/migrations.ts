@@ -1,0 +1,87 @@
+// Schema migrations, applied in order. Never edit a migration that has shipped: add a new one (additive first,
+// removals in a later release). The database version is the number of the last applied migration.
+//
+// Conventions (CLAUDE.md):
+//  - timestamps are `*_at` columns holding UTC ISO 8601; calendar dates are `local_date` as YYYY-MM-DD
+//  - rows that can sync have a UUIDv7 `id` made on the device; content rows keep the stable id from the word pack
+//  - no hard deletes from the app: mutable rows carry `deleted_at`; review events are append-only
+//  - languages are BCP 47 codes stored as data
+
+export interface Migration {
+  version: number;
+  sql: string;
+}
+
+export const MIGRATIONS: readonly Migration[] = [
+  {
+    version: 1,
+    sql: `
+      -- One row per (target language, learner's language) pair. A new pack version updates the row in place;
+      -- word ids stay stable, so events recorded against an older version remain valid.
+      CREATE TABLE word_packs (
+        id TEXT PRIMARY KEY NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK (version >= 1),
+        title TEXT NOT NULL,
+        -- JSON: source and license of every word list, recording, image and translation (CLAUDE.md, Content).
+        sources TEXT NOT NULL,
+        imported_at TEXT NOT NULL,
+        deleted_at TEXT,
+        UNIQUE (target_language, learner_language)
+      );
+
+      CREATE TABLE words (
+        id TEXT PRIMARY KEY NOT NULL,
+        pack_id TEXT NOT NULL REFERENCES word_packs (id),
+        term TEXT NOT NULL,
+        -- JSON array of strings, in the learner's language.
+        translations TEXT NOT NULL,
+        example TEXT,
+        example_translation TEXT,
+        audio_uri TEXT,
+        image_uri TEXT,
+        deleted_at TEXT
+      );
+      CREATE INDEX words_pack_id ON words (pack_id);
+
+      -- Derived scheduling state, one row per word. Rebuildable from review_events at any time; never the source
+      -- of truth, and not synced (a new device replays events).
+      CREATE TABLE cards (
+        word_id TEXT PRIMARY KEY NOT NULL REFERENCES words (id),
+        phase TEXT NOT NULL CHECK (phase IN ('new', 'learning', 'review', 'relearning')),
+        due_at TEXT NOT NULL,
+        last_review_at TEXT,
+        reps INTEGER NOT NULL,
+        lapses INTEGER NOT NULL,
+        -- JSON: the scheduler's memory numbers (SchedulerMemory).
+        memory TEXT NOT NULL
+      );
+      CREATE INDEX cards_due_at ON cards (due_at);
+
+      CREATE TABLE review_events (
+        id TEXT PRIMARY KEY NOT NULL,
+        word_id TEXT NOT NULL REFERENCES words (id),
+        exercise_type TEXT NOT NULL,
+        rating TEXT NOT NULL CHECK (rating IN ('again', 'hard', 'good', 'easy')),
+        correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+        hints_used INTEGER NOT NULL CHECK (hints_used >= 0),
+        response_time_ms INTEGER NOT NULL CHECK (response_time_ms >= 0),
+        answered_at TEXT NOT NULL,
+        local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        device_id TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        pack_version INTEGER NOT NULL
+      );
+      CREATE INDEX review_events_word_answered ON review_events (word_id, answered_at);
+      CREATE INDEX review_events_local_date ON review_events (local_date);
+
+      -- Append-only is enforced by the database, not only by convention.
+      CREATE TRIGGER review_events_no_update BEFORE UPDATE ON review_events
+      BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
+      CREATE TRIGGER review_events_no_delete BEFORE DELETE ON review_events
+      BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
+    `,
+  },
+];
