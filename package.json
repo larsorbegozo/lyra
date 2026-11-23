@@ -51,7 +51,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "build:pack": "node content/scripts/build-pack.mjs"
   },
   "private": true,
   "jest": {
