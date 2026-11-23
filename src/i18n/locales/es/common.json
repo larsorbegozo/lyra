@@ -1,0 +1,9 @@
+{
+  "app": {
+    "tagline": "Aprende vocabulario jugando"
+  },
+  "session": {
+    "wordsLearned_one": "{{count}} palabra aprendida",
+    "wordsLearned_other": "{{count}} palabras aprendidas"
+  }
+}
