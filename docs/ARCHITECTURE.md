@@ -1,0 +1,83 @@
+# Lyra architecture
+
+Decided from the architecture review of 23 November 2026, adapted to what Lyra is: a vocabulary app that starts by teaching
+English to Spanish speakers and is designed to add more target languages and more kinds of speakers later. Android first.
+`CLAUDE.md` holds the rules; this file explains the shape behind them and the order we build in.
+
+## Languages
+
+Three things are kept apart everywhere: the **target language** (taught), the **learner's language** (translations and
+explanations) and the **interface language** (UI text). The first release is `en` / `es` / `es`. They are BCP 47 codes
+stored as data on packs, words and events, so a new language pair is new content and translation files, not new code.
+A word pack is identified by (target language, learner's language, version). Games must work from pack data; anything
+specific to one language (for example German articles) is an option the pack or game declares, never a branch in `src/core`.
+
+## The idea in one paragraph
+
+The phone owns the study loop; Supabase owns accounts, content and (later) competition. Study works fully offline. Every
+answer is stored as an immutable review event, and each card's state is derived by replaying its events through FSRS. Games
+only report a result; the engine turns it into a rating and a next review date. New events upload once; word packs download
+as versioned files from Supabase Storage.
+
+## Layers
+
+| Layer | Where | Knows about |
+| --- | --- | --- |
+| Routes | `src/app` | Which screen renders at which URL. Nothing else. |
+| Features | `src/features` | Screens, games, the session runner. Read data through `src/data`, compute through `src/core`. |
+| UI kit | `src/ui` | Theme tokens and shared components. No data access. |
+| Live state | `src/state` | Zustand stores for the session in progress. |
+| Data | `src/data` | SQLite schema, migrations, repositories (plain SQL), sync outbox, Supabase client. |
+| Core | `src/core` | Pure TypeScript: types, rating policy, scheduler wrapper, replay. No React, no Expo, no I/O. |
+
+`src/core` is kept free of React Native so it can be unit-tested in Node and, later, shared with a web app or server.
+
+## Learning engine (`src/core/learning`)
+
+- **Game result** (same shape for every game): word id, exercise type, correct, hints used, response time.
+- **Rating policy** (initial; tune with data, never per game): wrong → Again; correct with a hint → Hard; correct → Good;
+  only unaided recall (for example typing a word heard in audio) can earn Easy. Recognition exercises such as matching are
+  capped at Good.
+- **Scheduler wrapper**: the only place that imports ts-fsrs. Fuzz off or seeded, so replays are deterministic. Keeping
+  the raw events means schedules can be recomputed with any future algorithm.
+- **Replay**: rebuilds every card's state from its ordered events. Used on a new device and to verify sync.
+
+## Data
+
+- **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
+  source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
+  first session works without a connection; other packs download.
+- **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).
+- **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
+  response time, `answered_at`, local date, device id, pack version.
+
+## Sync (phase 6)
+
+Upload unsynced events in batches to one Edge Function that inserts them idempotently (duplicate ids ignored). A new
+device downloads its events and replays them. Two devices reviewing the same word produce an ordered replay, not a merge
+conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed.
+
+## Web
+
+Later, the same Expo code runs on web as the logged-in app, online-first (expo-sqlite on web is still alpha and needs
+COOP/COEP headers). A separate marketing site (Next.js) only if search traffic becomes a real channel.
+
+## Roadmap
+
+Each phase finishes (its "done when" checked on the phone) before the next starts.
+
+| # | Phase | Scope | Done when |
+| --- | --- | --- | --- |
+| 1 | Setup | SDK 58 project, rules (`CLAUDE.md`, lint, tests, CI), a development build on the A22 5G | The app runs on the phone; `npm run check` and CI are green |
+| 2 | Engine | `src/core/learning`: types, rating policy, ts-fsrs wrapper, replay, unit tests | Tests prove ratings map correctly and replay rebuilds identical card state |
+| 3 | Content and storage | SQLite schema and migrations, a 200–500 word pack (English for Spanish speakers first, in a format any language pair can use) with audio, local import. Create the Play developer account and recruit testers | A pack loads offline and survives app restarts |
+| 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game, saving review events | A five-minute session saves events and schedules next reviews, at 60 fps on the A22 5G |
+| 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
+| 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
+| 7 | Closed test | Google Play closed test, 12+ testers for 14 continuous days, basic analytics | Day-7 retention and session counts say whether to continue |
+| 8 | After validation | XP, streaks, goals; then leagues and async PvP; then iOS, web, subscriptions | Each ships only after the previous one proves its value |
+
+## Not now
+
+NativeWind, PowerSync, PostHog (until testers exist), Next.js, a monorepo, leagues, PvP, iOS release, web release,
+subscriptions.

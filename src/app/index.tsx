@@ -1,9 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { APP_NAME } from '@/ui/brand';
+
+// Placeholder until the design session (design/DESIGN.md).
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Lyra</Text>
+      <Text style={styles.title}>{APP_NAME}</Text>
     </View>
   );
 }
