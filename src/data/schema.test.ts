@@ -15,12 +15,16 @@ async function seededDatabase(): Promise<TestDatabase> {
   return db;
 }
 
-function insertEvent(db: TestDatabase, id: string, overrides: { rating?: string; localDate?: string } = {}) {
+function insertEvent(
+  db: TestDatabase,
+  id: string,
+  overrides: { rating?: string; localDate?: string; wordId?: string } = {},
+) {
   return db.runAsync(
     `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
        answered_at, local_date, device_id, target_language, learner_language, pack_version)
-     VALUES (?, 'w-cat', 'any-game', ?, 1, 0, 900, '2026-01-02T10:00:00.000Z', ?, 'device-a', 'en', 'es', 1)`,
-    [id, overrides.rating ?? 'good', overrides.localDate ?? '2026-01-02'],
+     VALUES (?, ?, 'any-game', ?, 1, 0, 900, '2026-01-02T10:00:00.000Z', ?, 'device-a', 'en', 'es', 1)`,
+    [id, overrides.wordId ?? 'w-cat', overrides.rating ?? 'good', overrides.localDate ?? '2026-01-02'],
   );
 }
 
@@ -54,13 +58,7 @@ describe('review_events', () => {
 
   it('rejects an event for a word that does not exist', async () => {
     const db = await seededDatabase();
-    await expect(
-      db.runAsync(
-        `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
-           answered_at, local_date, device_id, target_language, learner_language, pack_version)
-         VALUES ('e9', 'no-such-word', 'g', 'good', 1, 0, 1, '2026-01-02T10:00:00.000Z', '2026-01-02', 'd', 'en', 'es', 1)`,
-      ),
-    ).rejects.toThrow();
+    await expect(insertEvent(db, 'e9', { wordId: 'no-such-word' })).rejects.toThrow();
   });
 });
 
