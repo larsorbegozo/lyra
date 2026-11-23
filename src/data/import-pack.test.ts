@@ -145,9 +145,9 @@ describe('importPack', () => {
   it('rolls everything back if a write fails part way', async () => {
     const db = await freshDatabase();
     const real = db.runAsync.bind(db);
-    let words = 0;
+    let inserted = 0;
     db.runAsync = async (sql, params) => {
-      if (sql.includes('INSERT INTO words') && (words += 1) === 2) throw new Error('disk full');
+      if (sql.includes('INSERT INTO words') && (inserted += 1) === 2) throw new Error('disk full');
       return real(sql, params);
     };
     await expect(importPack(db, pack(), NOW)).rejects.toThrow('disk full');

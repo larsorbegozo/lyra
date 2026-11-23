@@ -5,7 +5,7 @@ import type { SqlDatabase } from './sql-database';
 export type ImportResult = 'imported' | 'already-installed';
 
 /** One row per language pair, so the id follows from the pair and re-importing is an upsert. */
-export function packRowId(pack: Pick<Pack, 'targetLanguage' | 'learnerLanguage'>): string {
+function packRowId(pack: Pick<Pack, 'targetLanguage' | 'learnerLanguage'>): string {
   return `${pack.targetLanguage}:${pack.learnerLanguage}`;
 }
 

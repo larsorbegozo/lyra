@@ -9,12 +9,17 @@ export class PackFormatError extends Error {
   }
 }
 
-type Record_ = Readonly<Record<string, unknown>>;
+type JsonObject = Readonly<Record<string, unknown>>;
 
 const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 const URL_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
-function isRecord(value: unknown): value is Record_ {
+/** True for a path that could leave the pack folder: absolute, a URL, a Windows path, or containing `..`. */
+function isEscapingPath(path: string): boolean {
+  return path.startsWith('/') || path.includes('\\') || URL_SCHEME.test(path) || path.split('/').includes('..');
+}
+
+function isRecord(value: unknown): value is JsonObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -26,7 +31,7 @@ class Checker {
     this.issues.push(`${path}: ${message}`);
   }
 
-  object(value: unknown, path: string, allowed: readonly string[]): Record_ | null {
+  object(value: unknown, path: string, allowed: readonly string[]): JsonObject | null {
     if (!isRecord(value)) {
       this.fail(path, 'must be an object');
       return null;
@@ -51,8 +56,7 @@ class Checker {
   optionalAsset(value: unknown, path: string): string | undefined {
     const asset = this.optionalText(value, path);
     if (asset === undefined) return undefined;
-    const escapes = asset.startsWith('/') || asset.includes('\\') || URL_SCHEME.test(asset) || asset.split('/').includes('..');
-    if (escapes) {
+    if (isEscapingPath(asset)) {
       this.fail(path, 'must be a relative path inside the pack');
       return undefined;
     }
