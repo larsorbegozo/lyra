@@ -1,0 +1,68 @@
+// Shared learning types. Plain data only: everything here is JSON-serializable so it can be stored and synced as-is.
+
+/** How hard the exercise was on memory. A game declares this; the rating policy reads it. */
+export type RecallKind =
+  /** The learner picks or matches among options shown on screen (matching, multiple choice). */
+  | 'recognition'
+  /** The learner produces the answer from memory (typing a word, spelling a word heard in audio). */
+  | 'production';
+
+/** The one shape every game returns when the learner answers. */
+export interface GameResult {
+  wordId: string;
+  /** Stable id of the exercise, for example `word-match`. Stored on every event; never branched on in src/core. */
+  exerciseType: string;
+  recallKind: RecallKind;
+  correct: boolean;
+  hintsUsed: number;
+  responseTimeMs: number;
+}
+
+export type Rating = 'again' | 'hard' | 'good' | 'easy';
+
+/**
+ * An immutable review event. Card state is always derived by replaying these; the app never updates or deletes one.
+ * `rating` is stored (not recomputed on replay) so a later change of the rating policy cannot rewrite history.
+ */
+export interface ReviewEvent {
+  /** UUIDv7 generated on the device. Sorts in creation order. */
+  id: string;
+  wordId: string;
+  exerciseType: string;
+  rating: Rating;
+  correct: boolean;
+  hintsUsed: number;
+  responseTimeMs: number;
+  /** UTC timestamp, ISO 8601. */
+  answeredAt: string;
+  /** The learner's local calendar date, `YYYY-MM-DD`. */
+  localDate: string;
+  deviceId: string;
+  packVersion: string;
+}
+
+export type CardPhase = 'new' | 'learning' | 'review' | 'relearning';
+
+/** Derived scheduling state of one card (one per word). Rebuildable from events at any time. */
+export interface CardState {
+  /** Same as the word id: one card per word. */
+  wordId: string;
+  phase: CardPhase;
+  /** UTC timestamp, ISO 8601. When the card is next due. */
+  dueAt: string;
+  /** UTC timestamp, ISO 8601, or null when the card has never been reviewed. */
+  lastReviewAt: string | null;
+  reps: number;
+  lapses: number;
+  /** Opaque memory numbers owned by the scheduler wrapper. Only `scheduler.ts` reads them. */
+  memory: SchedulerMemory;
+}
+
+export interface SchedulerMemory {
+  stability: number;
+  stabilityFast: number;
+  difficulty: number;
+  scheduledDays: number;
+  learningStep: number;
+  scheduleStatus: 'new' | 'learning' | 'review';
+}
