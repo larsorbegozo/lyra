@@ -1,18 +1,19 @@
 import { migrate } from './migrate';
 import { MIGRATIONS } from './migrations';
 import { createTestDatabase } from './test-database';
-import type { TestDatabase } from './test-database';
+import type { SqlDatabase } from './sql-database';
 
 const LATEST = MIGRATIONS[MIGRATIONS.length - 1].version;
 
-async function version(db: TestDatabase): Promise<number> {
-  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+async function version(db: SqlDatabase): Promise<number> {
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version', []);
   return row?.user_version ?? -1;
 }
 
-async function tables(db: TestDatabase): Promise<string[]> {
+async function tables(db: SqlDatabase): Promise<string[]> {
   const rows = await db.getAllAsync<{ name: string }>(
     "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    [],
   );
   return rows.map((r) => r.name);
 }
