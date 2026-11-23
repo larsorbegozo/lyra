@@ -1,0 +1,46 @@
+// The word pack file format (version 1): one JSON file per (target language, learner's language) pair.
+// Packs are content, not code: a new language pair is a new file, never a code change (CLAUDE.md, Languages).
+
+export const PACK_FORMAT_VERSION = 1;
+
+/** What a source record vouches for. Every kind a pack actually uses must have at least one source. */
+export const SOURCE_KINDS = ['word-list', 'translation', 'audio', 'image'] as const;
+export type SourceKind = (typeof SOURCE_KINDS)[number];
+
+/** Where a piece of content came from and under what license it may ship (CLAUDE.md, Content). */
+export interface PackSource {
+  kind: SourceKind;
+  description: string;
+  license: string;
+  url?: string;
+  attribution?: string;
+}
+
+export interface PackWord {
+  /** Stable across pack versions: review events refer to it forever. Unique across all packs. */
+  id: string;
+  /** The word in the target language. */
+  term: string;
+  /** One or more meanings, in the learner's language. */
+  translations: readonly string[];
+  example?: string;
+  /** In the learner's language. Only allowed together with `example`. */
+  exampleTranslation?: string;
+  /** Path of a recording inside the pack, relative to the pack folder. */
+  audio?: string;
+  /** Path of an image inside the pack, relative to the pack folder. */
+  image?: string;
+}
+
+export interface Pack {
+  formatVersion: typeof PACK_FORMAT_VERSION;
+  /** BCP 47 code of the language taught, for example `en`. */
+  targetLanguage: string;
+  /** BCP 47 code of the language the translations are written in, for example `es`. */
+  learnerLanguage: string;
+  /** Increases with every release of this pack. */
+  version: number;
+  title: string;
+  sources: readonly PackSource[];
+  words: readonly PackWord[];
+}

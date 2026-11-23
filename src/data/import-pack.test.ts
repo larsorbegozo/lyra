@@ -1,0 +1,157 @@
+import { parsePack } from '@/core/packs';
+import type { Pack } from '@/core/packs';
+
+import { importPack } from './import-pack';
+import { migrate } from './migrate';
+import type { SqlDatabase } from './sql-database';
+import { createTestDatabase } from './test-database';
+
+const NOW = new Date('2026-02-01T09:00:00.000Z');
+const LATER = new Date('2026-03-01T09:00:00.000Z');
+
+function pack(overrides: Record<string, unknown> = {}): Pack {
+  return parsePack({
+    formatVersion: 1,
+    targetLanguage: 'en',
+    learnerLanguage: 'es',
+    version: 1,
+    title: 'Starter',
+    sources: [
+      { kind: 'word-list', description: 'List', license: 'CC0-1.0' },
+      { kind: 'translation', description: 'Translations', license: 'CC0-1.0' },
+    ],
+    words: [
+      { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
+      { id: 'w-dog', term: 'dog', translations: ['perro', 'can'] },
+    ],
+    ...overrides,
+  });
+}
+
+async function freshDatabase(): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  return db;
+}
+
+interface WordRow {
+  id: string;
+  term: string;
+  translations: string;
+  deleted_at: string | null;
+}
+
+function words(db: SqlDatabase): Promise<WordRow[]> {
+  return db.getAllAsync<WordRow>('SELECT id, term, translations, deleted_at FROM words ORDER BY id', []);
+}
+
+describe('importPack', () => {
+  it('installs the pack, its words and its sources', async () => {
+    const db = await freshDatabase();
+    await expect(importPack(db, pack(), NOW)).resolves.toBe('imported');
+
+    expect(await words(db)).toEqual([
+      { id: 'w-cat', term: 'cat', translations: '["gato"]', deleted_at: null },
+      { id: 'w-dog', term: 'dog', translations: '["perro","can"]', deleted_at: null },
+    ]);
+    const row = await db.getFirstAsync<{ id: string; version: number; sources: string; imported_at: string }>(
+      'SELECT id, version, sources, imported_at FROM word_packs',
+      [],
+    );
+    expect(row).toMatchObject({ id: 'en:es', version: 1, imported_at: NOW.toISOString() });
+    expect(JSON.parse(row?.sources ?? '[]')).toHaveLength(2);
+  });
+
+  it('ignores the same or an older version', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack({ version: 2 }), NOW);
+    await expect(importPack(db, pack({ version: 2 }), LATER)).resolves.toBe('already-installed');
+    await expect(importPack(db, pack({ version: 1 }), LATER)).resolves.toBe('already-installed');
+    const row = await db.getFirstAsync<{ version: number; imported_at: string }>(
+      'SELECT version, imported_at FROM word_packs',
+      [],
+    );
+    expect(row).toEqual({ version: 2, imported_at: NOW.toISOString() });
+  });
+
+  it('updates a word in place on a newer version, keeping its id', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    const v2 = pack({
+      version: 2,
+      words: [
+        { id: 'w-cat', term: 'cat', translations: ['gato', 'gata'] },
+        { id: 'w-dog', term: 'dog', translations: ['perro'] },
+      ],
+    });
+    await expect(importPack(db, v2, LATER)).resolves.toBe('imported');
+    expect(await words(db)).toEqual([
+      { id: 'w-cat', term: 'cat', translations: '["gato","gata"]', deleted_at: null },
+      { id: 'w-dog', term: 'dog', translations: '["perro"]', deleted_at: null },
+    ]);
+  });
+
+  it('soft-deletes a word dropped from a newer version, and brings it back if it returns', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    const dropped = pack({ version: 2, words: [{ id: 'w-cat', term: 'cat', translations: ['gato'] }] });
+    await importPack(db, dropped, LATER);
+    expect((await words(db)).find((w) => w.id === 'w-dog')?.deleted_at).toBe(LATER.toISOString());
+
+    await importPack(db, pack({ version: 3 }), LATER);
+    expect((await words(db)).find((w) => w.id === 'w-dog')?.deleted_at).toBeNull();
+  });
+
+  it('keeps review events valid across versions', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    await db.runAsync(
+      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+         answered_at, local_date, device_id, target_language, learner_language, pack_version)
+       VALUES ('e1', 'w-dog', 'g', 'good', 1, 0, 900, '2026-02-02T10:00:00.000Z', '2026-02-02', 'd', 'en', 'es', 1)`,
+      [],
+    );
+    const dropped = pack({ version: 2, words: [{ id: 'w-cat', term: 'cat', translations: ['gato'] }] });
+    await expect(importPack(db, dropped, LATER)).resolves.toBe('imported');
+    const events = await db.getAllAsync<{ id: string }>('SELECT id FROM review_events', []);
+    expect(events).toEqual([{ id: 'e1' }]);
+  });
+
+  it('installs packs for other language pairs alongside', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    const german = pack({
+      targetLanguage: 'de',
+      words: [{ id: 'de-hund', term: 'Hund', translations: ['perro'] }],
+    });
+    await expect(importPack(db, german, NOW)).resolves.toBe('imported');
+    const packs = await db.getAllAsync<{ id: string }>('SELECT id FROM word_packs ORDER BY id', []);
+    expect(packs).toEqual([{ id: 'de:es' }, { id: 'en:es' }]);
+  });
+
+  it('refuses a word id that belongs to another pack, and changes nothing', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    const clashing = pack({
+      targetLanguage: 'en',
+      learnerLanguage: 'pt',
+      words: [{ id: 'w-cat', term: 'cat', translations: ['gato'] }],
+    });
+    await expect(importPack(db, clashing, NOW)).rejects.toThrow(/already belongs to another pack/);
+    const packs = await db.getAllAsync<{ id: string }>('SELECT id FROM word_packs', []);
+    expect(packs).toEqual([{ id: 'en:es' }]);
+  });
+
+  it('rolls everything back if a write fails part way', async () => {
+    const db = await freshDatabase();
+    const real = db.runAsync.bind(db);
+    let words = 0;
+    db.runAsync = async (sql, params) => {
+      if (sql.includes('INSERT INTO words') && (words += 1) === 2) throw new Error('disk full');
+      return real(sql, params);
+    };
+    await expect(importPack(db, pack(), NOW)).rejects.toThrow('disk full');
+    expect(await db.getAllAsync('SELECT id FROM word_packs', [])).toEqual([]);
+    expect(await db.getAllAsync('SELECT id FROM words', [])).toEqual([]);
+  });
+});
