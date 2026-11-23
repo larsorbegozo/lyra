@@ -1,22 +1,24 @@
 import { migrate } from './migrate';
 import { createTestDatabase } from './test-database';
-import type { TestDatabase } from './test-database';
+import type { SqlDatabase } from './sql-database';
 
-async function seededDatabase(): Promise<TestDatabase> {
+async function seededDatabase(): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   await db.runAsync(
     `INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
      VALUES ('pack-1', 'en', 'es', 1, 'Starter', '[]', '2026-01-01T00:00:00.000Z')`,
+    [],
   );
   await db.runAsync(
     `INSERT INTO words (id, pack_id, term, translations) VALUES ('w-cat', 'pack-1', 'cat', '["gato"]')`,
+    [],
   );
   return db;
 }
 
 function insertEvent(
-  db: TestDatabase,
+  db: SqlDatabase,
   id: string,
   overrides: { rating?: string; localDate?: string; wordId?: string } = {},
 ) {
@@ -32,14 +34,14 @@ describe('review_events', () => {
   it('accepts a valid event', async () => {
     const db = await seededDatabase();
     await insertEvent(db, 'e1');
-    const rows = await db.getAllAsync<{ id: string }>('SELECT id FROM review_events');
+    const rows = await db.getAllAsync<{ id: string }>('SELECT id FROM review_events', []);
     expect(rows).toEqual([{ id: 'e1' }]);
   });
 
   it('can never be updated', async () => {
     const db = await seededDatabase();
     await insertEvent(db, 'e1');
-    await expect(db.runAsync("UPDATE review_events SET rating = 'easy' WHERE id = 'e1'")).rejects.toThrow(
+    await expect(db.runAsync("UPDATE review_events SET rating = 'easy' WHERE id = 'e1'", [])).rejects.toThrow(
       /append-only/,
     );
   });
@@ -47,7 +49,7 @@ describe('review_events', () => {
   it('can never be deleted', async () => {
     const db = await seededDatabase();
     await insertEvent(db, 'e1');
-    await expect(db.runAsync("DELETE FROM review_events WHERE id = 'e1'")).rejects.toThrow(/append-only/);
+    await expect(db.runAsync("DELETE FROM review_events WHERE id = 'e1'", [])).rejects.toThrow(/append-only/);
   });
 
   it('rejects an unknown rating and a malformed local date', async () => {
@@ -72,8 +74,8 @@ describe('word_packs and cards', () => {
         [id, target, learner],
       );
     await expect(insert('pack-2', 'en', 'es')).rejects.toThrow();
-    await expect(insert('pack-3', 'en', 'pt')).resolves.toBeUndefined();
-    await expect(insert('pack-4', 'de', 'es')).resolves.toBeUndefined();
+    await expect(insert('pack-3', 'en', 'pt')).resolves.toBeDefined();
+    await expect(insert('pack-4', 'de', 'es')).resolves.toBeDefined();
   });
 
   it('keeps one card per word and only known phases', async () => {
