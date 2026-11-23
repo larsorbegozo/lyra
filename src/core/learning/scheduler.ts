@@ -5,8 +5,6 @@ import type { CardPhase, CardState, Rating } from './types';
 
 // The only file in the project that imports ts-fsrs (CLAUDE.md). Everything outside converts through CardState.
 
-type FsrsCard = DefaultSchedulerCard;
-
 const GRADES = {
   again: FsrsRating.Again,
   hard: FsrsRating.Hard,
@@ -14,7 +12,7 @@ const GRADES = {
   easy: FsrsRating.Easy,
 } as const;
 
-const PHASES: Record<number, CardPhase> = {
+const PHASES: Record<State, CardPhase> = {
   [State.New]: 'new',
   [State.Learning]: 'learning',
   [State.Review]: 'review',
@@ -33,10 +31,10 @@ export interface Scheduler {
   review(card: CardState, rating: Rating, at: Date): CardState;
 }
 
-function fromFsrs(wordId: string, card: FsrsCard): CardState {
+function fromFsrs(wordId: string, card: DefaultSchedulerCard): CardState {
   return {
     wordId,
-    phase: PHASES[card.state] ?? 'new',
+    phase: PHASES[card.state],
     dueAt: card.dueAt.toISOString(),
     lastReviewAt: card.lastReviewAt ? card.lastReviewAt.toISOString() : null,
     reps: card.reps,

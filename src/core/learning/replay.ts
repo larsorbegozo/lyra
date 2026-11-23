@@ -2,7 +2,7 @@ import type { Scheduler } from './scheduler';
 import type { CardState, ReviewEvent } from './types';
 
 /** Events apply oldest first. Ties on time fall back to the id (UUIDv7, creation order), so every device agrees. */
-export function compareEvents(a: ReviewEvent, b: ReviewEvent): number {
+function compareEvents(a: ReviewEvent, b: ReviewEvent): number {
   const byTime = Date.parse(a.answeredAt) - Date.parse(b.answeredAt);
   if (byTime !== 0) return byTime;
   if (a.id < b.id) return -1;
