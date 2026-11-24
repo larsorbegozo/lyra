@@ -27,12 +27,11 @@ export interface SessionCandidates {
  * are not enough new words, more reviews fill the space; when there is not enough of either, the session is shorter.
  */
 export function planSession({ dueWordIds, newWordIds }: SessionCandidates, size: number): SessionItem[] {
-  const reviewCap = Math.floor(size * REVIEW_SHARE);
-  const reviews = dueWordIds.slice(0, reviewCap);
-  const fresh = newWordIds.slice(0, size - reviews.length);
-  const moreReviews = dueWordIds.slice(reviewCap, reviewCap + size - reviews.length - fresh.length);
+  const reviewSlots = Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
+  const fresh = newWordIds.slice(0, size - reviewSlots);
+  const reviews = dueWordIds.slice(0, size - fresh.length);
   return [
-    ...[...reviews, ...moreReviews].map((wordId) => ({ wordId, kind: 'review' as const, retry: false })),
+    ...reviews.map((wordId) => ({ wordId, kind: 'review' as const, retry: false })),
     ...fresh.map((wordId) => ({ wordId, kind: 'new' as const, retry: false })),
   ];
 }

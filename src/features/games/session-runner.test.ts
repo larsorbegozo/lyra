@@ -9,8 +9,8 @@ import { listCards, listReviewEvents } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 
-import { beginSession, DEFAULT_SESSION_SIZE, submitResult } from './session-runner';
-import type { SessionRunnerDeps } from './session-runner';
+import { DEFAULT_SESSION_SIZE, openSessionRunner } from './session-runner';
+import type { SessionRunner } from './session-runner';
 
 let scheduler: Scheduler;
 
@@ -18,12 +18,12 @@ beforeAll(async () => {
   scheduler = await createScheduler();
 });
 
-async function setUp(start: string): Promise<{ deps: SessionRunnerDeps; db: SqlDatabase; clock: { at: Date } }> {
+async function setUp(start: string): Promise<{ runner: SessionRunner; db: SqlDatabase; clock: { at: Date } }> {
   const db = createTestDatabase();
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   const clock = { at: new Date(start) };
-  return { db, clock, deps: { db, scheduler, now: () => clock.at } };
+  return { db, clock, runner: await openSessionRunner({ db, now: () => clock.at }) };
 }
 
 const result = (wordId: string, correct: boolean): GameResult => ({
@@ -36,14 +36,14 @@ const result = (wordId: string, correct: boolean): GameResult => ({
 });
 
 /** Plays a whole session: every third word is wrong on the first try and right on the retry. */
-async function play(deps: SessionRunnerDeps, clock: { at: Date }, state: SessionState): Promise<number> {
+async function play(runner: SessionRunner, clock: { at: Date }, state: SessionState): Promise<number> {
   let answers = 0;
   let current = state;
   while (!isSessionComplete(current)) {
     const item = current.queue[0];
     const correct = item.retry || answers % 3 !== 2;
     clock.at = new Date(clock.at.getTime() + 4000);
-    current = await submitResult(deps, current, result(item.wordId, correct));
+    current = await runner.submit(current, result(item.wordId, correct));
     answers += 1;
   }
   return answers;
@@ -51,12 +51,12 @@ async function play(deps: SessionRunnerDeps, clock: { at: Date }, state: Session
 
 describe('session runner', () => {
   it('runs a 20-item session: one event per word, retries unrated, and every word scheduled', async () => {
-    const { deps, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
-    const state = await beginSession(deps);
+    const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
+    const state = await runner.begin();
     expect(state.queue).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(state.queue.every((item) => item.kind === 'new')).toBe(true);
 
-    const answers = await play(deps, clock, state);
+    const answers = await play(runner, clock, state);
     expect(answers).toBeGreaterThan(DEFAULT_SESSION_SIZE);
 
     const events = await listReviewEvents(db);
@@ -77,29 +77,30 @@ describe('session runner', () => {
   });
 
   it('puts the words that are due first in the next session', async () => {
-    const { deps, clock } = await setUp('2026-02-01T09:00:00.000Z');
-    await play(deps, clock, await beginSession(deps));
+    const { runner, clock } = await setUp('2026-02-01T09:00:00.000Z');
+    await play(runner, clock, await runner.begin());
 
     clock.at = new Date('2026-03-01T09:00:00.000Z');
-    const next = await beginSession(deps);
+    const next = await runner.begin();
     const reviews = next.queue.filter((item) => item.kind === 'review');
     expect(reviews).toHaveLength(Math.floor(DEFAULT_SESSION_SIZE * 0.6));
     expect(next.queue.slice(0, reviews.length).every((item) => item.kind === 'review')).toBe(true);
   });
 
   it('stamps the local calendar date, not the UTC one', async () => {
-    const { deps, db } = await setUp('2026-02-01T09:00:00.000Z');
+    const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
     const localEvening = new Date(2026, 1, 1, 23, 30);
-    const state = await beginSession(deps, 1);
-    await submitResult({ ...deps, now: () => localEvening }, state, result(state.queue[0].wordId, true));
+    const state = await runner.begin(1);
+    clock.at = localEvening;
+    await runner.submit(state, result(state.queue[0].wordId, true));
     const [event] = await listReviewEvents(db);
     expect(event.localDate).toBe('2026-02-01');
   });
 
   it('stores nothing for a word that is not in the session', async () => {
-    const { deps, db } = await setUp('2026-02-01T09:00:00.000Z');
-    const state = await beginSession(deps, 3);
-    await expect(submitResult(deps, state, result('not-in-session', true))).rejects.toThrow('not waiting');
+    const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
+    const state = await runner.begin(3);
+    await expect(runner.submit(state, result('not-in-session', true))).rejects.toThrow('not waiting');
     expect(await listReviewEvents(db)).toEqual([]);
   });
 });
