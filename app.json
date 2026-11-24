@@ -8,6 +8,7 @@
     "scheme": "lyra",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.novaelabs.lyra",
       "icon": "./assets/expo.icon"
     },
     "android": {
