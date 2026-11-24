@@ -1,11 +1,9 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import { planSession } from '@/core/session';
-import { loadSessionCandidates } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { countWords } from '@/data/word-repository';
-import { DEFAULT_SESSION_SIZE } from '@/features/games/session-runner';
+import { planNextSession } from '@/features/games/session-runner';
 
 export type NextSession =
   | { status: 'loading' }
@@ -21,7 +19,7 @@ export type NextSession =
     };
 
 /**
- * What the next Aprender session holds, planned exactly as the session runner plans it. Read again every time the
+ * What the next Aprender session holds, from the same planning the session runner uses. Read again every time the
  * screen comes into focus, so the counts are right after a session.
  */
 export function useNextSession(db: SqlDatabase): NextSession {
@@ -30,10 +28,9 @@ export function useNextSession(db: SqlDatabase): NextSession {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      Promise.all([loadSessionCandidates(db, new Date(), DEFAULT_SESSION_SIZE), countWords(db)]).then(
-        ([candidates, totalWords]) => {
+      Promise.all([planNextSession(db, new Date()), countWords(db)]).then(
+        ([plan, totalWords]) => {
           if (!active) return;
-          const plan = planSession(candidates, DEFAULT_SESSION_SIZE);
           setNext({
             status: 'ready',
             newWords: plan.filter((item) => item.kind === 'new').length,

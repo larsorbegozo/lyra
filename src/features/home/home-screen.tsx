@@ -1,6 +1,7 @@
 import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
@@ -13,8 +14,7 @@ import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
 
 /** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
-function useSummary(next: NextSession): string {
-  const { t } = useTranslation();
+function summarize(next: NextSession, t: TFunction): string {
   if (next.status === 'loading') return t('home.counting');
   if (next.status === 'failed') return t('home.countFailed');
   const parts = [
@@ -35,12 +35,15 @@ export function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { db, startupMs } = useDatabase();
   const next = useNextSession(db);
-  const summary = useSummary(next);
+  const summary = summarize(next, t);
 
   return (
     <ScrollView
       style={{ backgroundColor: theme.colors.background }}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 }]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+      ]}
     >
       <Stack.Screen options={{ headerShown: false }} />
       <View style={styles.brand}>
