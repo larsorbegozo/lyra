@@ -175,6 +175,14 @@ screen, says how to try it, and lists plainly what was not verified (`.github/pu
   after merging.
 - Commit messages: imperative, short subject ("Add rating policy"), a body when the why is not obvious.
 
+## Graphify
+
+Graphify indexes `larsorbegozo/lyra` from `main`. Use it for code structure; use grep for literal strings and for docs, content and config.
+- Before changing `src/core/learning` (rating policy, scheduler wrapper): run `graphify_impact` and `graphify_tests_for`.
+- Before adding or changing a game, or a repository/schema function: run `graphify_callers` and `graphify_impact`.
+- Before opening a PR: run `graphify_impact` with `include_risk=true` on the changed symbols.
+- Trust a result only if its `commitSha` equals `git rev-parse HEAD`. Otherwise read the current files.
+
 ## Open decisions
 
 Recorded here so nobody assumes them. Remove a line once it is decided and written into the rules above.
