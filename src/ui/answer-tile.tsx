@@ -76,6 +76,7 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const [tooLongFor, setTooLongFor] = useState<string | null>(null);
   // Padding shrinks as the border grows, so the text does not move when the state changes.
   const padding = { paddingHorizontal: space.s4 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
+  const iconSlot = { width: theme.size.iconSm };
 
   return (
     <PressDown
@@ -102,7 +103,7 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
       <View style={[styles.content, disabled && styles.dimmed]}>
         {/* The icon has a slot on each side in every state, so the text keeps the same width (and line count) when a
             check or X appears, and stays centered. Without it a long answer wrapped and grew taller on answering. */}
-        <View style={{ width: theme.size.iconSm }} />
+        <View style={iconSlot} />
         <ThemedText
           variant={tooLongFor === text ? 'body' : 'bodyStrong'}
           style={styles.text}
@@ -112,7 +113,7 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
         >
           {text}
         </ThemedText>
-        <View testID="answer-tile-icon-slot" style={{ width: theme.size.iconSm }}>
+        <View testID="answer-tile-icon-slot" style={iconSlot}>
           {look.icon !== null && (
             // A fade, not a pop: allowed with reduce motion too (design/DESIGN.md §6).
             <Animated.View key={look.icon.name} entering={FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)}>
