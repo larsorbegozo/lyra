@@ -1,36 +1,462 @@
 # Lyra design
 
-Status: **direction not set yet.** The design session (phase 4, before the first real screen) fills in every section marked
-*To decide*, with numbers. Until then only placeholder screens exist, and nothing ships that a user would see as finished.
+Decided in the design session of 24 November 2026 (phase 4). This file is the visual, motion and feel spec for the whole
+app. Code follows it; when code and this file disagree, the code is wrong or this file is updated first, in the same pull
+request.
 
-## Principles (fixed)
+**Rules marked 🔒 must not be broken unless Lars says so in writing (a pull request or chat message that names the rule).**
+Everything else is the default: change it here, with a reason, before building something different.
 
-- **Playful, not childish.** The audience is adults and teens 13+. Games feel rewarding and alive; screens stay calm.
-- **One thing at a time.** A study screen has one task and one obvious action. No noise: anything that neither informs nor
-  helps is removed.
-- **Feedback you can feel.** Every answer gets immediate visual feedback, with sound and haptics where they help, and
-  never only color (people with color blindness must get it too).
-- **Fast on the A22 5G.** Motion is part of the design, and it holds 60 fps on the reference phone or it is cut.
-- **Built from shared pieces.** Every screen uses the tokens in `src/ui/theme` and the shared components in `src/ui`. A
-  pattern this file does not cover is designed here first, in the same pull request, then built.
-- **Light and dark**, both designed, following the system setting.
-- **Spanish UI**: copy is written for Spanish speakers (natural, tú form), and layouts survive text 30% longer than expected.
+## 1. What Lyra feels like
 
-## Tokens (`src/ui/theme`)
+Anki's engine wearing Drops' clothes. FSRS decides what you study and when; games decide how it feels. The screens around
+the games are calm and premium; the games and the moments of progress are vivid, springy and alive.
 
-*To decide in the design session*, each with exact values:
+- **Audience:** 16–35, beginners to lower-intermediate. Minimum age 13. The tone is mature: playful, never childish.
+- **Identity:** a night sky. Lyra is a constellation, and so is your vocabulary: every word is a star that brightens as you
+  learn it and fades when it needs review. The mascot is Lyra, a dog with a starry coat.
+- **Look:** a calm base (warm paper in light, deep indigo night in dark) with vivid color concentrated where something
+  happens: the next action, a game, progress, feedback.
+- **Type-led:** words are the hero, set big in a characterful display face. Images are optional pack data that some games
+  use later; no screen depends on a word having a picture.
 
-- Color: semantic tokens (background, surface, text, text muted, primary, correct, wrong, hint, border), light and dark
-- Type: font family, scale (sizes and line heights), weights allowed
-- Space: spacing scale
-- Shape: radii, control heights, the 48dp minimum touch target
-- Motion: durations, easing curves, what reduce-motion replaces each with
-- Sound and haptics: which events get which feedback
+### Principles (🔒)
 
-## Components
+1. **Learning first.** Nothing visual may misrepresent learning state. A star's brightness, a label or a percentage always
+   comes from FSRS-derived data, and goes down when the learner forgets.
+2. **One thing at a time.** A study screen has one task and one obvious action. Anything that neither informs nor helps is
+   removed.
+3. **Feedback you can feel, never only color.** Every answer gets immediate feedback through shape and icon as well as
+   color, plus sound and haptics where they help.
+4. **Touch is always 60 fps.** Anything the learner touches runs at 60 fps on the Galaxy A22 5G (see §6).
+5. **Built from shared pieces.** Screens use only the tokens in `src/ui/theme` and components in `src/ui`. A new pattern is
+   designed here first.
+6. **Light and dark, both designed**, following the system, with a manual override in settings.
+7. **No guilt, no dark patterns.** No guilt-trip copy, fake countdowns, confirm-shaming, or purchase prompts inside a session.
+8. **Language-neutral.** Layouts survive text 30% longer than the Spanish, right-to-left scripts and the largest system font.
+   No design assumes the target, learner's or interface language.
 
-*To decide*: buttons, answer options, progress, cards, feedback banner, session header, tab bar.
+## 2. Color
 
-## Screens
+### Brand palette: "Indigo night"
 
-*To decide*: onboarding, home, game session, session results, learn (word list and detail), stats, profile.
+One brand color (indigo) for actions and identity, one star color (gold) for learning moments, neutrals for everything
+else. Category colors identify packs. Semantic colors are reserved for answers and never used as decoration.
+
+### Semantic tokens
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `background` | `#FAF8F3` | `#121027` | Screen background |
+| `surface` | `#FFFFFF` | `#1C1A36` | Cards, sheets, answer tiles |
+| `surfaceSunken` | `#F2EFE7` | `#0C0B1C` | Wells, tracks of progress bars, inputs |
+| `border` | `#E4E0D6` | `#2E2B4D` | Hairlines, tile outlines in dark mode |
+| `text` | `#17152B` | `#F2F0FA` | Primary text |
+| `textMuted` | `#5E5B73` | `#A8A4C4` | Secondary text, captions |
+| `textDisabled` | `#A3A0B3` | `#5D5A7A` | Disabled labels (rare, see components) |
+| `primary` | `#5B4BE8` | `#6E5FFA` | Main action, active tab, focus |
+| `primaryPressed` | `#4A3BD1` | `#5D4EE6` | Pressed main action |
+| `primarySoft` | `#ECEAFD` | `#2A2558` | Selected state, soft highlight |
+| `onPrimary` | `#FFFFFF` | `#FFFFFF` | Text and icons on `primary` |
+| `star` | `#F5B83D` | `#FFD06B` | Stars, mastered words, celebration. Fills and icons only, never small text on light |
+| `starText` | `#8A5A00` | `#FFD06B` | Text that must read as "star" (e.g. "Dominada") |
+| `correct` | `#12865A` | `#3CCB8C` | Correct answer: icon, border, text |
+| `correctSoft` | `#E3F5EC` | `#0F3326` | Correct answer: background |
+| `wrong` | `#D93A41` | `#FF6B70` | Wrong answer: icon, border, text |
+| `wrongSoft` | `#FCE8E8` | `#3A1619` | Wrong answer: background |
+| `hint` | `#B86E00` | `#FFB547` | Hint used: icon, text |
+| `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
+| `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
+| `sky` | `#1C1A3A` | `#0A0918` | Constellation backgrounds (the sky is always night, also in light mode) |
+
+🔒 **Contrast:** body text and icons at least 4.5:1 against their background, large text (24sp+, or 19sp bold) and non-text
+UI at least 3:1, in both themes. `src/ui/theme` gets a test that checks every text/background pair it declares.
+
+🔒 **Semantic colors are reserved.** `correct`, `wrong` and `hint` appear only for answer feedback and learning state, never
+as decoration, category or brand color. Red never means anything except "wrong".
+
+### Category colors
+
+Packs and categories pick one key from this fixed list in their data (`color: "teal"`); the app maps the key to values.
+A pack never stores a hex value. Each key has a vivid fill (cards, constellation tint), a soft fill and readable text.
+
+| Key | Fill light / dark | Soft light / dark | Text light / dark |
+| --- | --- | --- | --- |
+| `coral` | `#F2603F` / `#FF7A5C` | `#FDE9E3` / `#3A1A12` | `#A8321A` / `#FFB09C` |
+| `amber` | `#F5A524` / `#FFB547` | `#FEF2DC` / `#3A2A0C` | `#8A5300` / `#FFD08A` |
+| `lime` | `#7CB342` / `#9CCC65` | `#EEF6E3` / `#1F2E10` | `#3F6B12` / `#C5E3A0` |
+| `teal` | `#14B8A6` / `#2DD4BF` | `#DDF6F2` / `#0D2F2B` | `#0B6E63` / `#99EBDD` |
+| `sky` | `#3B9BF5` / `#5AAEFF` | `#E2F0FE` / `#0F2440` | `#1A5FA8` / `#A8D2FF` |
+| `violet` | `#8B5CF6` / `#A584FF` | `#EFE8FE` / `#251A47` | `#5B2DC2` / `#CDBBFF` |
+| `magenta` | `#E0459B` / `#F06BB4` | `#FCE6F2` / `#3D1029` | `#A11F69` / `#F9B3DA` |
+| `cocoa` | `#A0785A` / `#C29B7C` | `#F3ECE6` / `#2E2219` | `#6B4A31` / `#E2C8B3` |
+
+Category color tints a pack's card, its constellation and the game background accent during a session of that pack. It
+never replaces `primary` on buttons and never carries meaning on its own (the pack name is always shown).
+
+### Dark mode
+
+Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, not by shadow. Saturated fills are lifted
+(see the dark column) so they don't vibrate on the dark background. Images and the mascot get no filter.
+
+## 3. Typography
+
+| Role | Family | Bundled weights |
+| --- | --- | --- |
+| Display: headings, the word on a game card, big numbers | **Bricolage Grotesque** | 700 |
+| UI: everything else | **Figtree** | 400, 600, 700 |
+
+Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
+(already installed). 🔒 Only these four font files ship; another family or weight is a change to this file.
+
+### Scale
+
+Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={false}`).
+
+| Token | Family / weight | Size / line height | Use |
+| --- | --- | --- | --- |
+| `wordHero` | Bricolage 700 | 48 / 54 | The word being studied on a game card |
+| `display` | Bricolage 700 | 34 / 40 | Results headline, onboarding titles, big stats |
+| `title` | Bricolage 700 | 24 / 30 | Screen titles, pack names |
+| `heading` | Figtree 700 | 20 / 26 | Section headings, card titles |
+| `body` | Figtree 400 | 16 / 24 | Body text, example sentences |
+| `bodyStrong` | Figtree 600 | 16 / 24 | Answer tiles, emphasized body |
+| `label` | Figtree 600 | 14 / 20 | Buttons, chips, tab labels |
+| `caption` | Figtree 400 | 12 / 16 | Metadata. 12sp is the smallest text in the app |
+
+- **Long words never truncate.** `wordHero` shrinks step by step down to 28sp, then wraps (hyphenation off: a word is
+  broken only where the language allows). Answer tiles wrap to 3 lines, then shrink to `body`.
+- **Numbers** use tabular figures where they count or change (timers, scores, stats).
+- **Other scripts:** Bricolage and Figtree cover Latin and extended Latin. When a pack's target or learner's language uses
+  another script, that text uses the system font for the script (font chosen from the language data, never from a
+  hardcoded language). The scale stays the same.
+- Case: sentence case everywhere. No all-caps text (it hurts reading and breaks in some languages).
+
+## 4. Space, shape, elevation
+
+### Spacing (dp)
+
+`space`: `0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64` (tokens `s0` … `s10`). Screen side gutter `20`. Gap between related
+items `8–12`, between groups `24–32`. Nothing uses a value outside the scale.
+
+### Shape
+
+| Token | dp | Use |
+| --- | --- | --- |
+| `radiusSm` | 8 | Chips, small badges, inputs |
+| `radiusMd` | 12 | List rows in grouped lists, small tiles |
+| `radiusLg` | 16 | Answer tiles, word cards in lists |
+| `radiusXl` | 24 | Cards, bottom sheets (top corners), the game card |
+| `radiusPill` | 999 | Buttons, progress bars, segmented controls |
+
+| Size token | dp | Use |
+| --- | --- | --- |
+| `touchMin` | 48 | 🔒 Minimum touch target in both directions, everything tappable |
+| `buttonHeight` | 56 | Primary and secondary buttons |
+| `buttonHeightCompact` | 48 | Ghost and inline buttons |
+| `answerTileMinHeight` | 64 | Answer tiles in games |
+| `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
+| `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
+
+### Elevation ("soft rounded + subtle depth")
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `elevation0` | none | none |
+| `elevation1` | shadow y 2, blur 8, `text` at 6% | none, `border` 1dp |
+| `elevation2` | shadow y 6, blur 20, `text` at 10% | `surface` one step lighter (`#24224A`), `border` 1dp |
+
+Cards and answer tiles sit at `elevation1`; sheets and the focused game card at `elevation2`. Nothing goes higher. When
+pressed, an element drops one level and scales to 0.97 (the press-down).
+
+## 5. Iconography and imagery
+
+- **Duotone icons:** a 2dp rounded-cap line in the main color over a soft fill shape in the same hue at ~25% (or the
+  category soft color). The active tab uses the filled version in `primary`. One consistent set, 24dp grid, drawn or
+  adapted by us, stored as SVG and rendered with Skia (pending approval, §12). Every source icon's license is recorded.
+- 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
+- **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
+  that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
+- Learning state icons (used everywhere a state is shown, always next to the label, never alone):
+  - Nueva: star outline
+  - Aprendiendo: half-filled star
+  - Familiar: filled star
+  - Dominada: filled `star` gold star with a ring
+
+## 6. Motion
+
+Lively everywhere, inside a budget. Springs give game pieces weight (pop, settle, fly); navigation and screens use calm
+eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Learn and the results screen.
+
+### Tokens
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `durationInstant` | 100 ms | Press feedback, toggles |
+| `durationFast` | 160 ms | Small fades, exits |
+| `durationBase` | 240 ms | Screen and sheet entry, most transitions |
+| `durationSlow` | 360 ms | Large movement, constellation reveal steps |
+| `durationCelebrate` | 600–1200 ms | Results and milestone sequences (whole sequence ≤ 2.5 s, skippable by tap) |
+| `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
+| `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
+| `easeExit` | cubic-bezier(0.3, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
+| `springPop` | dampingRatio 0.55, duration 350 ms | Correct match pop, badges appearing, stars brightening |
+| `springSettle` | dampingRatio 0.8, duration 400 ms | Tiles sliding into place, drag release |
+| `springSoft` | dampingRatio 1.0, duration 300 ms | Sheets, cards, anything that must not wobble |
+
+Spring values are written as Reanimated 4 `withSpring` duration/dampingRatio configs; check the installed Reanimated docs
+when implementing.
+
+- 🔒 **Nothing pops in or out in one frame.** Everything that appears or leaves animates (at least a 100 ms fade).
+- Leaving is quicker than arriving.
+- 🔒 **Animations run on the UI thread** with Reanimated shared values and worklets, or inside Skia. Never React state per
+  frame.
+
+### Performance budget on the A22 5G (🔒)
+
+- **Touch is 60 fps:** game interactions, answer feedback, drag, scrolling and screen transitions hold 60 fps. If they
+  don't, the change doesn't ship.
+- **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
+  (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
+  its still final state for the rest of that screen visit.
+- **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
+- A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
+- Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
+  the screen is off.
+- Measured on the A22 5G with a release-like build (not Expo Go dev mode) before a pull request claims it.
+
+### Reduce motion (🔒 the system setting is always respected)
+
+| Normally | With reduce motion |
+| --- | --- |
+| Springs and slides | 160 ms opacity fade |
+| Ambient twinkle, drifting sky, parallax | Off, still image |
+| Particles, confetti, constellation draw-in | Final state shown at once, with a short fade; the haptic and sound still play |
+| Wrong-answer shake | None; the X icon and color carry it |
+| Mascot animation | Still pose |
+
+## 7. Sound and haptics
+
+On by default, quiet, each switchable in settings. Word audio (pronunciation) is separate and always available.
+
+| Event | Sound | Haptic |
+| --- | --- | --- |
+| Tap on answer tile / button | none | none (Android system default only) |
+| Drag pick-up / drop | none | selection tick |
+| Correct answer | soft rising two-note chime | light impact |
+| Wrong answer | soft low single note (never a buzzer) | medium impact |
+| Session complete | short warm phrase | success notification |
+| Milestone (word mastered, pack done, streak 7/30/100…) | brighter phrase | success notification |
+
+- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it.
+- Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
+  recorded in `assets/sounds/LICENSES.md`).
+- Haptics use `expo-haptics` (planned dependency, phase 4).
+- 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
+
+## 8. Voice and copy
+
+Spanish first (tú), written for 16–35. **Witty, dry humor** with a warm core: Lyra is the friend who's good at languages
+and doesn't take itself too seriously.
+
+- Humor lives in empty states, loading, results, streak messages, notifications and the mascot's lines.
+- 🔒 **Never joke where clarity matters:** answer feedback (the correct answer is always stated plainly), errors that need
+  an action, purchases, privacy, account and deletion text.
+- 🔒 **Never mock the learner** for a mistake, a lost streak or being slow. No guilt ("Lyra está triste…"), no shame.
+- At most one exclamation mark per screen. Short sentences. Buttons are verbs, 1–3 words ("Empezar", "Seguir", "Repasar").
+- Every string goes through i18n. Jokes are written per locale: a translator may replace a joke with a local one instead
+  of translating it, as long as the meaning of the screen stays the same.
+
+Examples (es):
+
+- Empty Repaso: "Nada que repasar. Tu memoria está presumiendo."
+- Wrong answer: "Era **jacket**: chaqueta." (no joke)
+- Results, high accuracy: "18 de 20. Ya casi das miedo."
+- Streak lost: "Racha a cero. Tu mejor marca, 23 días, sigue ahí."
+
+## 9. The constellation system
+
+The brand idea, and an honest map of what you know.
+
+- **A pack is a constellation.** A pack with more than 30 words is split into chapters of 10–30 words in its data; each
+  chapter is its own constellation, and the pack is a region of the sky. The Learn tab shows the whole sky; Home shows the
+  constellation you are working on.
+- **A word is a star.** Its brightness comes from its derived FSRS state:
+
+  | State | Star |
+  | --- | --- |
+  | Nueva (never studied) | Dim outline point |
+  | Aprendiendo | Small soft glow |
+  | Familiar | Bright white star |
+  | Dominada | Bright `star` gold star with a halo |
+  | Due or overdue (any learned state) | Drops one brightness step and pulses gently until reviewed |
+
+  The thresholds (stability in days per label) are defined once in `src/core/learning` and used by every screen.
+- **Lines** connect a chapter's stars in the order they were first learned, drawn as you learn them.
+- **Positions are deterministic**, computed from word ids with a seeded layout, so the same constellation looks the same on
+  every device and after reinstall.
+- The sky background is always night (`sky` token), in light mode too; it sits inside a card with `radiusXl`.
+- Tapping a star opens that word's detail.
+- 🔒 A star never shows a brighter state than the data supports, and it dims when the word is forgotten.
+
+## 10. The mascot: Lyra
+
+Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars owns it, and the license and ownership note
+live in `assets/mascot/LICENSE.md` like any other content.
+
+- **Where she appears:** onboarding, empty states, session results, streak and milestone moments, the profile, loading
+  longer than 1 s.
+- 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
+- Poses (one file each, Lottie through Skia or static): neutral, happy, celebrating, curious (empty states), sleepy (streak
+  paused, offline), listening (audio games).
+- Never mocks, never sad at the learner. She reacts with the learner, not to them.
+- Until Lars's art is ready, a simple placeholder (a star silhouette in `star`) fills each slot at the same size.
+
+## 11. Components
+
+Each lives in `src/ui` and takes only tokens. Every component has light, dark, pressed, disabled (where it applies),
+largest-font and long-text states.
+
+- **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
+  `ghost` (text only). Pill shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary`
+  button per screen. Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
+  `textDisabled` and say why next to it.
+- **AnswerTile:** `surface`, `radiusLg`, `elevation1`, min height 64dp, `bodyStrong`, wraps to 3 lines. States: idle,
+  pressed (drop + 0.97), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
+  icon), wrong (`wrongSoft` + `wrong` border + X icon), disabled-after-answer (50% opacity of content, not of the tile).
+- **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
+  row. A thin category-colored accent along the top.
+- **SessionHeader:** close button (left, labeled "Salir de la sesión"), progress bar of items done / session size, no
+  timer. Closing asks for confirmation only when answers would otherwise be unsaved; answers already given are kept.
+- **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
+  `springSettle`.
+- **FeedbackSheet:** slides up from the bottom after each answer. Correct: check icon, short line, the word and its
+  translation, audio button, "Seguir". Wrong: X icon, "Era …" with the correct answer, audio, "Seguir". Never covers the
+  answer the learner gave.
+- **AudioButton:** 48dp round, speaker icon, label "Escuchar"; plays word or example audio; shows a playing state.
+- **StateBadge:** learning state icon + label (§5), colors from the state: Nueva `textMuted`, Aprendiendo `primary`,
+  Familiar `text`, Dominada `starText`.
+- **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
+  navigation. Long lists are virtualized.
+- **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
+- **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
+  animated count-up with `springPop` when they change.
+- **TabBar:** up to five tabs (§13), duotone icons with labels always visible, active tab filled `primary`. Shown only for
+  destinations that exist.
+- **Sheet and Dialog:** sheets from the bottom with `radiusXl` top corners, `springSoft`, `scrim` behind; dialogs only for
+  destructive confirmations.
+- **EmptyState:** mascot pose, one line of copy (humor allowed), one action.
+- **Toast:** short confirmations at the bottom above the tab bar, 3 s, never for errors that need an action.
+- **Constellation:** the Skia view from §9, in a static mode (lists, thumbnails) and a live mode (Home, Learn, results).
+- **MascotSlot:** fixed-size frame that shows a mascot pose or the placeholder.
+
+## 12. Libraries this design needs
+
+- `expo-font` (installed): Bricolage Grotesque and Figtree.
+- **`@shopify/react-native-skia`, pending Lars's approval:** the one drawing engine for the constellation, glows,
+  particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files). It replaces
+  react-native-svg and lottie-react-native, which are not added. The approval request comes with its size, native code
+  and maintenance details before install.
+- `expo-haptics` (planned): haptics.
+
+## 13. Navigation
+
+Five destinations, each added to the tab bar only when its feature is built (🔒 no empty "coming soon" tabs):
+
+| Tab | Holds | Ships |
+| --- | --- | --- |
+| **Inicio** (Home) | Today: Aprender, Repaso, current constellation, daily goal, streak. Header: target language switch, profile (avatar) with stats and settings | Phase 4–5 |
+| **Aprender** (Learn) | The sky (all packs), pack and chapter view, word list with filters by state, word detail | Phase 5 |
+| **Misiones** (Quests) | Goals and challenges that reward gems, themes and powerups | After validation |
+| **Ligas** (Leagues) | Weekly leagues and divisions | After validation |
+| **Comunidad** (Community) | Friends, clans, private matches. No free-text chat: presets and emotes only | After validation |
+
+Until there are at least three destinations, there is no tab bar: Home links to Learn. Tab labels are final when the copy
+is reviewed; the routes are in English, the labels come from i18n.
+
+## 14. Screens
+
+Every screen is designed for: empty, loading, error, offline, long text, largest font, light and dark.
+
+### Onboarding (guest first)
+
+1. Welcome: Lyra (mascot) under a night sky, one line, "Empezar". Sign-in link for returning learners.
+2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
+3. Level: "Empiezo de cero" / "Sé algo" (sets the starting point in the pack).
+4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
+5. First session: 5–8 new words through Aprender, as a guest.
+6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
+   ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
+
+### Home (Inicio)
+
+From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
+the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
+words, quiet), daily goal progress. Nothing else above the fold.
+
+### Session (Aprender and Repaso)
+
+- Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
+  (10 / 20 / 30). After the last item, "Seguir" offers more.
+- Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
+- Each item is shown through a game chosen by the session runner from the word's state; the learner doesn't pick games.
+- New words are introduced on a GameCard (word, translation, audio, example) before their first game.
+- **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
+  game. Only the first attempt is rated.
+- No timer, ever visible during a session. Speed never costs points.
+- Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
+  `FeedbackSheet` after each answer.
+
+### Word Match (first game)
+
+Pairs in two columns: words in the target language on one side, translations in the learner's language on the other (up
+to 5 pairs per round; fewer when text is long or the font is large, so tiles never get cramped). Tap one, then its pair.
+A correct pair pops (`springPop`), shows its check, then both tiles fly together and fade. A wrong pair shows X icons on
+both tiles for 600 ms, a small shake (none with reduce motion), and both stay in play. Recognition game: it never earns
+Easy.
+
+### Session results
+
+The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
+static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
+Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Seguir" if more is available).
+
+### Learn
+
+The sky (all packs and chapters, by category color), a pack view with its chapters, the word list (virtualized, filter by
+state, search), and the word detail: word, translation, audio, example with audio, state badge, next review date, history of
+answers (date, exercise type, right or wrong).
+
+### Profile (from the Home avatar)
+
+Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
+sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
+
+### Later (designed here before they are built)
+
+Quests, Leagues, Community and the Store each get their section in this file before their phase starts. Rules already
+fixed for them:
+
+- 🔒 Gems and powerups never change answers, ratings or which words are due. A hint powerup is recorded as a hint.
+- 🔒 League XP multipliers are capped (at most ×2, once a day), count only accurate answers, and are applied on the server.
+- 🔒 No purchase prompt, store link or gem offer during a session or on its feedback.
+- 🔒 Offline study is never behind a paywall.
+- Community has no free-text chat until a moderation plan is designed and approved.
+
+## 15. Accessibility (🔒)
+
+- Touch targets at least 48dp.
+- Text follows the system font size; layouts are checked at the largest setting.
+- TalkBack reads every screen in a sensible order; icon-only controls have labels; game tiles announce their state
+  ("chaqueta, correcta").
+- Feedback never relies on color alone (§1, §7).
+- Reduce motion is respected (§6).
+- Every game can be played without audio, except games whose whole point is listening, which say so and can be skipped in
+  settings.
+
+## 16. Open in this file
+
+- Exact label thresholds (stability per state) are set with the scheduler data in phase 4.
+- Tab labels and all copy get a native-speaker review before the closed test.
+- Mascot art (Lars) and the duotone icon set: placeholders until ready.
+- UI sounds: to source or make in phase 4.

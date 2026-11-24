@@ -18,7 +18,8 @@ opening the change on the phone. Numbers marked *(DESIGN.md)* come from the desi
 - [ ] Spanish copy is natural, and layouts hold with longer text and with the system font size at its largest
 
 ## Feels right
-- [ ] Animations hold 60 fps on the A22 5G, run on the UI thread, and use the motion tokens *(DESIGN.md)*
+- [ ] Touch (games, feedback, drag, scroll, transitions) holds 60 fps on the A22 5G; ambient and celebration animation stays
+  within the budget (never below 45 fps); all of it runs on the UI thread and uses the motion tokens *(DESIGN.md §6)*
 - [ ] Nothing pops in or out in one frame; leaving is quicker than arriving
 - [ ] With reduce motion on, motion is replaced as DESIGN.md says
 - [ ] Answer feedback is immediate and never relies on color alone
