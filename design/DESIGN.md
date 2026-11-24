@@ -380,13 +380,13 @@ Five destinations, each added to the tab bar only when its feature is built (ðŸ”
 | Tab | Holds | Ships |
 | --- | --- | --- |
 | **Inicio** (Home) | Today: Aprender, Repaso, current constellation, daily goal, streak. Header: target language switch, profile (avatar) with stats and settings | Phase 4â€“5 |
-| **Aprender** (Learn) | The sky (all packs), pack and chapter view, word list with filters by state, word detail | Phase 5 |
+| **Palabras** (Learn) | The sky (all packs), pack and chapter view, word list with filters by state, word detail | Phase 5 |
 | **Misiones** (Quests) | Goals and challenges that reward gems, themes and powerups | After validation |
 | **Ligas** (Leagues) | Weekly leagues and divisions | After validation |
 | **Comunidad** (Community) | Friends, clans, private matches. No free-text chat: presets and emotes only | After validation |
 
-Until there are at least three destinations, there is no tab bar: Home links to Learn. Tab labels are final when the copy
-is reviewed; the routes are in English, the labels come from i18n.
+Until there are at least three destinations, there is no tab bar: Home links to Learn. The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender
+session mode. Tab labels are final when the copy is reviewed; the routes are in English, the labels come from i18n.
 
 ## 14. Screens
 
