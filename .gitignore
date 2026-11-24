@@ -26,6 +26,9 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
+# Python environment for content/scripts/generate-audio.py
+.venv-audio/
+
 # macOS
 .DS_Store
 *.pem

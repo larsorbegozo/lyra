@@ -97,6 +97,31 @@ describe('parsePack', () => {
       ]);
     });
 
+    it('rejects an example recording without an example', () => {
+      expect(issuesOf(withWord({ id: 'a', term: 'a', translations: ['a'], exampleAudio: 'audio/a.sentence.m4a' }))).toEqual([
+        'words[0].exampleAudio: needs an "example" to record',
+        'sources: needs a "audio" source with its license',
+      ]);
+    });
+
+    it('needs an audio source when only example recordings are used, and keeps the path', () => {
+      const pack = validPack();
+      pack.words = [{ id: 'a', term: 'a', translations: ['a'], example: 'A.', exampleAudio: 'audio/a.sentence.m4a' }];
+      expect(issuesOf(pack)).toContain('sources: needs a "audio" source with its license');
+      pack.sources = [
+        ...(pack.sources as unknown[]),
+        { kind: 'example', description: 'Sentences from a corpus', license: 'CC0-1.0' },
+        { kind: 'audio', description: 'Synthesized', license: 'CC0-1.0' },
+      ];
+      expect(parsePack(pack).words[0]?.exampleAudio).toBe('audio/a.sentence.m4a');
+    });
+
+    it('rejects an example recording path that leaves the pack', () => {
+      expect(
+        issuesOf(withWord({ id: 'a', term: 'a', translations: ['a'], example: 'A.', exampleAudio: '../a.m4a' })),
+      ).toEqual(expect.arrayContaining(['words[0].exampleAudio: must be a relative path inside the pack']));
+    });
+
     it('rejects duplicate word ids', () => {
       const pack = { ...validPack(), words: [
         { id: 'same', term: 'a', translations: ['a'] },

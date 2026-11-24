@@ -155,6 +155,47 @@ describe('importPack', () => {
     expect((await hints()).map((r) => r.hint)).toEqual([null, null]);
   });
 
+  it('adds recordings to words already installed when a newer version brings them, and keeps the word ids', async () => {
+    const db = await freshDatabase();
+    await importPack(db, pack(), NOW);
+    const recordings = () =>
+      db.getAllAsync<{ id: string; audio_uri: string | null; example_audio_uri: string | null }>(
+        'SELECT id, audio_uri, example_audio_uri FROM words ORDER BY id',
+        [],
+      );
+    expect(await recordings()).toEqual([
+      { id: 'w-cat', audio_uri: null, example_audio_uri: null },
+      { id: 'w-dog', audio_uri: null, example_audio_uri: null },
+    ]);
+
+    const spoken = pack({
+      version: 2,
+      sources: [
+        { kind: 'word-list', description: 'List', license: 'CC0-1.0' },
+        { kind: 'translation', description: 'Translations', license: 'CC0-1.0' },
+        { kind: 'example', description: 'Examples', license: 'CC0-1.0' },
+        { kind: 'audio', description: 'Synthesized voice', license: 'CC0-1.0' },
+      ],
+      words: [
+        {
+          id: 'w-cat',
+          term: 'cat',
+          translations: ['gato'],
+          example: 'The cat sleeps.',
+          exampleTranslation: 'El gato duerme.',
+          audio: 'audio/cat.word.m4a',
+          exampleAudio: 'audio/cat.sentence.m4a',
+        },
+        { id: 'w-dog', term: 'dog', translations: ['perro', 'can'], audio: 'audio/dog.word.m4a' },
+      ],
+    });
+    await expect(importPack(db, spoken, LATER)).resolves.toBe('imported');
+    expect(await recordings()).toEqual([
+      { id: 'w-cat', audio_uri: 'audio/cat.word.m4a', example_audio_uri: 'audio/cat.sentence.m4a' },
+      { id: 'w-dog', audio_uri: 'audio/dog.word.m4a', example_audio_uri: null },
+    ]);
+  });
+
   it('installs packs for other language pairs alongside', async () => {
     const db = await freshDatabase();
     await importPack(db, pack(), NOW);

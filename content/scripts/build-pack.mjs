@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 import packSource from './pack-source.cjs';
 
-const { buildPack, examplesTable, packFolders } = packSource;
+const { buildPack, bundledAudioModule, examplesTable, packFolders } = packSource;
 
 const packsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'packs');
+const audioModulePath = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'data', 'bundled-audio.ts');
 const requested = process.argv.slice(2);
 const folders = requested.length > 0 ? requested : packFolders(packsDir);
 
@@ -18,3 +19,7 @@ for (const folder of folders) {
   writeFileSync(join(packsDir, folder, 'EXAMPLES.md'), examplesTable(pack));
   console.log(`Wrote ${pack.words.length} words to content/packs/${folder}/pack.json`);
 }
+
+// The table of bundled recordings covers every pack, so it is rebuilt from all of them, not only the requested folders.
+writeFileSync(audioModulePath, bundledAudioModule(packsDir));
+console.log('Wrote src/data/bundled-audio.ts');
