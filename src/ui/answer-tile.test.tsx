@@ -8,7 +8,7 @@ describe('AnswerTile', () => {
   it.each(schemes)('announces its text and reacts to taps when idle (%s)', async (scheme) => {
     const onPress = jest.fn();
     await renderThemed(<AnswerTile text="chaqueta" state="idle" onPress={onPress} />, scheme);
-    fireEvent.press(screen.getByRole('button', { name: 'chaqueta' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'chaqueta' }));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
@@ -29,7 +29,7 @@ describe('AnswerTile', () => {
     const onPress = jest.fn();
     await renderThemed(<AnswerTile text="chaqueta" state="disabled" onPress={onPress} />);
     const tile = screen.getByRole('button', { name: 'chaqueta' });
-    fireEvent.press(tile);
+    await fireEvent.press(tile);
     expect(onPress).not.toHaveBeenCalled();
     expect(tile).toBeDisabled();
   });

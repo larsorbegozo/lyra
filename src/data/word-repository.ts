@@ -41,14 +41,10 @@ export async function countWords(db: SqlDatabase): Promise<number> {
   return row?.n ?? 0;
 }
 
-/** The first `limit` words in the order their pack lists them (most frequent first). */
-export async function listWords(db: SqlDatabase, limit: number): Promise<StoredWord[]> {
-  const rows = await db.getAllAsync<WordRow>(
-    `SELECT id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id FROM words
-     WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
-    [limit],
-  );
-  return rows.map((row) => ({
+const WORD_COLUMNS = 'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id';
+
+function wordFromRow(row: WordRow): StoredWord {
+  return {
     id: row.id,
     term: row.term,
     translations: parseTranslations(row.translations, row.id),
@@ -58,5 +54,24 @@ export async function listWords(db: SqlDatabase, limit: number): Promise<StoredW
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
     packId: row.pack_id,
-  }));
+  };
+}
+
+/** The first `limit` words in the order their pack lists them (most frequent first). */
+export async function listWords(db: SqlDatabase, limit: number): Promise<StoredWord[]> {
+  const rows = await db.getAllAsync<WordRow>(
+    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
+    [limit],
+  );
+  return rows.map(wordFromRow);
+}
+
+/** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */
+export async function getWords(db: SqlDatabase, ids: readonly string[]): Promise<Map<string, StoredWord>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db.getAllAsync<WordRow>(
+    `SELECT ${WORD_COLUMNS} FROM words WHERE id IN (${ids.map(() => '?').join(', ')})`,
+    [...ids],
+  );
+  return new Map(rows.map((row) => [row.id, wordFromRow(row)]));
 }

@@ -12,7 +12,7 @@ describe('Button', () => {
     async (scheme, variant) => {
       const onPress = jest.fn();
       await renderThemed(<Button variant={variant} label="Empezar" icon="speaker" onPress={onPress} />, scheme);
-      fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
       expect(onPress).toHaveBeenCalledTimes(1);
     },
   );
@@ -21,7 +21,7 @@ describe('Button', () => {
     const onPress = jest.fn();
     await renderThemed(<Button variant="primary" label="Seguir" onPress={onPress} disabled />);
     const button = screen.getByRole('button', { name: 'Seguir' });
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(onPress).not.toHaveBeenCalled();
     expect(button).toBeDisabled();
   });

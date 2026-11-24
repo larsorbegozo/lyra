@@ -50,8 +50,8 @@ describe('FeedbackSheet', () => {
     );
     const listen = screen.getByRole('button', { name: 'Escuchar' });
     expect(listen).toBeSelected();
-    fireEvent.press(listen);
-    fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(listen);
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(onPlay).toHaveBeenCalledTimes(1);
     expect(onContinue).toHaveBeenCalledTimes(1);
   });
