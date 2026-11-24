@@ -259,7 +259,10 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 | Session complete | short warm phrase | success notification |
 | Milestone (word mastered, pack done, streak 7/30/100…) | brighter phrase | success notification |
 
-- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it.
+- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it, with one exception: a new
+  word's recording plays once by itself when its GameCard introduces it (changed by Lars in writing, 24 November 2026).
+  It plays at the phone's media volume (Android gives no silent-mode signal without native code) and gets an off switch
+  in settings when settings exist. Example sentences, reviews and games never play audio by themselves.
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
@@ -450,6 +453,23 @@ to 5 pairs per round; fewer when text is long or the font is large, so tiles nev
 A correct pair pops (`springPop`), shows its check, then both tiles fly together and fade. A wrong pair shows X icons on
 both tiles for 600 ms, a small shake (none with reduce motion), and both stay in play. Recognition game: it never earns
 Easy.
+
+Decided when building it (phase 4):
+
+- **Rating:** each word sends its result when it is matched; it is correct only if it was not part of a wrong pair earlier
+  in the round. A wrong pair counts against both words in it (cautious: they come back sooner, never later than they
+  should). Response time is measured from the round's start or the previous match.
+- **Matched tiles keep their space** after they fade, so nothing else on the board moves while the learner is aiming.
+- **Small rounds:** a round needs at least 3 pairs to be a choice. With fewer words left, other pack words fill it as
+  unrated pairs (matched like any other, never stored).
+- **Pairs per round:** 5; 4 when the system font scale is at least 1.25 or a text is longer than 24 characters; 3 at a
+  font scale of 1.6 or more.
+- **Hints:** a word that shares a term or translation with another word shows its pack `hint` on its tile, as
+  "other (Los demás)". This is not a "hint used" for the rating.
+- **New words** get their GameCard (word, translation, hint, example, both recordings, "Seguir") right before the round
+  they first appear in. The word's recording plays once when its card appears (§7); everything else waits for a tap.
+- **Session end (until the results screen with the constellation exists):** "Sesión completa", how many words were right
+  on the first try, "Listo" and "Seguir" (another session).
 
 ### Session results
 

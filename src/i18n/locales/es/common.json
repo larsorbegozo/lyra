@@ -19,7 +19,8 @@
     "listenWord": "Escuchar palabra",
     "listenWordFor": "Escuchar «{{term}}»",
     "listenSentence": "Escuchar frase",
-    "listenSentenceFor": "Escuchar la frase de «{{term}}»"
+    "listenSentenceFor": "Escuchar la frase de «{{term}}»",
+    "learn": "Aprender"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -33,7 +34,9 @@
     "continue": "Seguir"
   },
   "audio": {
-    "listen": "Escuchar"
+    "listen": "Escuchar",
+    "listenTo": "Escuchar «{{text}}»",
+    "listenExample": "Escuchar el ejemplo"
   },
   "dev": {
     "open": "Ver componentes (solo en desarrollo)",
@@ -52,5 +55,23 @@
     "ghost": "Discreto",
     "disabled": "Desactivado",
     "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas"
+  },
+  "wordMatch": {
+    "prompt": "Une cada palabra con su traducción.",
+    "withHint": "{{term}} ({{hint}})"
+  },
+  "study": {
+    "loading": "Preparando tu sesión…",
+    "newWord": "Palabra nueva",
+    "continue": "Seguir",
+    "complete": "Sesión completa",
+    "firstTry": "{{correct}} de {{total}} a la primera.",
+    "done": "Listo",
+    "more": "Seguir",
+    "emptyTitle": "Nada que estudiar",
+    "empty": "No hay repasos pendientes ni palabras nuevas. Tu memoria está presumiendo.",
+    "failedTitle": "No se pudo guardar",
+    "failed": "Tu última respuesta no se guardó. Sal de la sesión y vuelve a empezar; lo que ya respondiste está guardado.",
+    "back": "Volver"
   }
 }

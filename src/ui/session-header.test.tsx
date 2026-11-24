@@ -8,7 +8,7 @@ describe('SessionHeader', () => {
     const onClose = jest.fn();
     await renderThemed(<SessionHeader done={3} total={20} onClose={onClose} />, scheme);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Salir de la sesión' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Salir de la sesión' }));
     expect(onClose).toHaveBeenCalledTimes(1);
 
     const bar = screen.getByRole('progressbar', { name: '3 de 20' });

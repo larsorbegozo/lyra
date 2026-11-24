@@ -1,0 +1,105 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
+
+import { audioSource } from '@/data/audio-source';
+import { listReviewEvents } from '@/data/review-repository';
+import { BUNDLED_PACKS } from '@/data/bundled-packs';
+import { installPacks } from '@/data/install-packs';
+import { migrate } from '@/data/migrate';
+import type { SqlDatabase } from '@/data/sql-database';
+import { createTestDatabase } from '@/data/test-database';
+import { listWords } from '@/data/word-repository';
+import { useDatabase } from '@/features/startup/database-provider';
+import { renderThemed } from '@/ui/render-themed';
+
+import { DEFAULT_SESSION_SIZE } from './session-runner';
+import { StudySessionScreen } from './study-session-screen';
+
+jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+const mockPlayer = { replace: jest.fn(), play: jest.fn() };
+jest.mock('expo-audio', () => ({
+  useAudioPlayer: () => mockPlayer,
+  useAudioPlayerStatus: () => ({ playing: false }),
+}));
+jest.mock('expo-haptics', () => ({
+  impactAsync: jest.fn(() => Promise.resolve()),
+  notificationAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: 'light', Medium: 'medium' },
+  NotificationFeedbackType: { Success: 'success' },
+}));
+jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: () => null } }));
+
+jest.setTimeout(30_000);
+
+async function openWith(install: boolean): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
+  await renderThemed(<StudySessionScreen />);
+  return db;
+}
+
+/** Plays the whole session: reads every intro card, then matches each term with its translation. */
+async function playThrough(db: SqlDatabase) {
+  const words = await listWords(db, 1000);
+  for (let step = 0; step < 200; step += 1) {
+    if (screen.queryByText('Sesión completa')) return;
+    const next = screen.queryByRole('button', { name: 'Seguir' });
+    if (next) {
+      await fireEvent.press(next);
+      continue;
+    }
+    const prompt = screen.queryByText('Une cada palabra con su traducción.');
+    if (!prompt) {
+      await waitFor(() => expect(screen.queryByText(/Seguir|Une cada palabra|Sesión completa/)).toBeTruthy());
+      continue;
+    }
+    for (const word of words) {
+      const termName = word.hint === null ? word.term : `${word.term} (${word.hint})`;
+      const term = screen.queryByRole('button', { name: termName });
+      const translation = screen.queryByRole('button', { name: word.translations.join(' / ') });
+      if (term && translation && !term.props.accessibilityState?.disabled) {
+        await fireEvent.press(term);
+        await fireEvent.press(translation);
+      }
+    }
+    await waitFor(() => expect(screen.queryByText('Une cada palabra con su traducción.')).toBeNull(), { timeout: 3000 });
+  }
+  throw new Error('The session did not finish.');
+}
+
+describe('StudySessionScreen', () => {
+  it('introduces new words, plays Word Match rounds, saves one event per word and shows the results', async () => {
+    const db = await openWith(true);
+    expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Salir de la sesión' })).toBeOnTheScreen();
+
+    // The first new word's recording plays by itself, once.
+    const [first] = (await listWords(db, 1)).map((word) => audioSource(word.packId, word.audio));
+    expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
+    expect(mockPlayer.replace).toHaveBeenCalledWith(first);
+    expect(mockPlayer.play).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    const [, second] = (await listWords(db, 2)).map((word) => audioSource(word.packId, word.audio));
+    expect(mockPlayer.replace).toHaveBeenCalledTimes(2);
+    expect(mockPlayer.replace).toHaveBeenLastCalledWith(second);
+
+    await playThrough(db);
+
+    expect(screen.getByText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
+    const events = await listReviewEvents(db);
+    expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
+    expect(events.every((event) => event.exerciseType === 'word-match' && event.rating === 'good')).toBe(true);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
+    expect(router.back).toHaveBeenCalled();
+  });
+
+  it('says there is nothing to study when no words are installed', async () => {
+    await openWith(false);
+    expect(await screen.findByText('Nada que estudiar')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Volver' }));
+    expect(router.back).toHaveBeenCalled();
+  });
+});

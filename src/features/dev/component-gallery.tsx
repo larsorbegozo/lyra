@@ -68,7 +68,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const words = useSampleWords();
-  const play = useClipPlayer();
+  const { play, isPlaying } = useClipPlayer();
   const [done, setDone] = useState(3);
   const [states, setStates] = useState<Record<string, AnswerTileState>>({});
   const [feedback, setFeedback] = useState<AnswerOutcome | null>(null);
@@ -133,7 +133,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
             outcome={feedback}
             term={word.term}
             translation={word.translations.join(' / ')}
-            audio={clip === null ? null : { onPlay: () => play(clip), playing: false }}
+            audio={clip === null ? null : { onPlay: () => play(clip), playing: isPlaying(clip) }}
             onContinue={() => setFeedback(null)}
           />
         )}

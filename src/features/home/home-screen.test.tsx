@@ -1,5 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
-import { useAudioPlayer } from 'expo-audio';
+import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 
 import { audioSource } from '@/data/audio-source';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -13,7 +13,7 @@ import { renderThemed } from '@/ui/render-themed';
 import { HomeScreen } from './home-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
-jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn() }));
+jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn(), useAudioPlayerStatus: jest.fn() }));
 
 const player = { replace: jest.fn(), play: jest.fn() };
 
@@ -25,6 +25,7 @@ beforeEach(() => {
   player.replace.mockClear();
   player.play.mockClear();
   jest.mocked(useAudioPlayer).mockReturnValue(player as unknown as ReturnType<typeof useAudioPlayer>);
+  jest.mocked(useAudioPlayerStatus).mockReturnValue({ playing: false } as ReturnType<typeof useAudioPlayerStatus>);
 });
 
 async function showInstalledPack() {
@@ -57,11 +58,11 @@ describe('HomeScreen', () => {
     const [first] = BUNDLED_PACKS[0]!.words;
     const packId = 'en:es';
 
-    fireEvent.press(await screen.findByLabelText(`Escuchar «${first!.term}»`));
+    await fireEvent.press(await screen.findByLabelText(`Escuchar «${first!.term}»`));
     expect(player.replace).toHaveBeenLastCalledWith(audioSource(packId, first!.audio!));
     expect(player.play).toHaveBeenCalledTimes(1);
 
-    fireEvent.press(screen.getByLabelText(`Escuchar la frase de «${first!.term}»`));
+    await fireEvent.press(screen.getByLabelText(`Escuchar la frase de «${first!.term}»`));
     expect(player.replace).toHaveBeenLastCalledWith(audioSource(packId, first!.exampleAudio!));
     expect(player.play).toHaveBeenCalledTimes(2);
   });

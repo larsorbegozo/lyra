@@ -41,7 +41,7 @@ export function HomeScreen() {
   const { db, startupMs } = useDatabase();
   const [wordCount, setWordCount] = useState<number | null>(null);
   const [sample, setSample] = useState<readonly StoredWord[]>([]);
-  const play = useClipPlayer();
+  const { play } = useClipPlayer();
 
   useEffect(() => {
     let active = true;
@@ -62,6 +62,7 @@ export function HomeScreen() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>{APP_NAME}</Text>
       <Text>{t('app.tagline')}</Text>
+      <Button variant="primary" label={t('home.learn')} onPress={() => router.push('/session')} />
       {__DEV__ && <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />}
       {wordCount !== null && (
         <>
