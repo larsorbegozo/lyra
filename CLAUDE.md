@@ -194,4 +194,5 @@ Recorded here so nobody assumes them. Remove a line once it is decided and writt
 - First games for English-for-Spanish-speakers (the review's article sorter was for German): choose before phase 4, and
   pick games that work for any language pair where possible.
 - Google Play: personal account created after November 13, 2023, so production needs a closed test with 12 testers opted in
-  for 14 continuous days. Create the account and start recruiting testers during phase 3.
+  for 14 continuous days. Decided by Lars (24 November 2026): the account and the tester checklist wait until the app is close
+  to 1.0.0; plan for the 14 days when scheduling the release.
