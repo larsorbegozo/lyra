@@ -18,6 +18,7 @@ export const size = {
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
   tabBarHeight: 64,
+  progressBarHeight: 8,
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,
