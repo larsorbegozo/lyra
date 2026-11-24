@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 import { Text, useColorScheme } from 'react-native';
 
-import { darkPalette, lightPalette } from './colors';
+import { darkPalette, invisible, lightPalette } from './colors';
 import { ThemeProvider, useTheme } from './theme-provider';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ default: jest.fn() }));
@@ -35,5 +35,12 @@ describe('ThemeProvider', () => {
   it('refuses to be used outside the provider', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
     await expect(render(<Probe />)).rejects.toThrow('useTheme must be used inside ThemeProvider');
+  });
+});
+
+describe('invisible', () => {
+  it('keeps the color channels so a fade from it never passes through gray', () => {
+    expect(invisible('#ECEAFD')).toBe('#ECEAFD00');
+    expect(invisible(lightPalette.primarySoft).slice(0, 7)).toBe(lightPalette.primarySoft);
   });
 });

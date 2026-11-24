@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
-import { space, useTheme } from './theme';
+import { invisible, space, useTheme } from './theme';
 import type { Palette, Theme } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -28,13 +28,13 @@ interface Look {
 
 function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): Look {
   if (disabled) {
-    const background = variant === 'ghost' ? 'transparent' : colors.surfaceSunken;
+    const background = variant === 'ghost' ? invisible(colors.primarySoft) : colors.surfaceSunken;
     return { background: () => background, border: 'transparent', label: 'textDisabled' };
   }
   const looks: Record<ButtonVariant, Look> = {
     primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary' },
     secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text' },
-    ghost: { background: (pressed) => (pressed ? colors.primarySoft : 'transparent'), border: 'transparent', label: 'primaryText' },
+    ghost: { background: (pressed) => (pressed ? colors.primarySoft : invisible(colors.primarySoft)), border: 'transparent', label: 'primaryText' },
   };
   return looks[variant];
 }

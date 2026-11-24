@@ -1,9 +1,30 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import * as Haptics from 'expo-haptics';
 
 import { FeedbackSheet } from './feedback-sheet';
 import { renderThemed, schemes } from './render-themed';
 
+jest.mock('expo-haptics', () => ({
+  impactAsync: jest.fn(() => Promise.resolve()),
+  notificationAsync: jest.fn(() => Promise.resolve()),
+  ImpactFeedbackStyle: { Light: 'light', Medium: 'medium' },
+  NotificationFeedbackType: { Success: 'success' },
+}));
+
 describe('FeedbackSheet', () => {
+  beforeEach(() => jest.mocked(Haptics.impactAsync).mockClear());
+
+  it.each([
+    ['correct', 'light'],
+    ['wrong', 'medium'],
+  ] as const)('taps lightly for %s answers and firmer for wrong ones (%s)', async (outcome, style) => {
+    await renderThemed(
+      <FeedbackSheet outcome={outcome} term="jacket" translation="chaqueta" audio={null} onContinue={jest.fn()} />,
+    );
+    expect(Haptics.impactAsync).toHaveBeenCalledTimes(1);
+    expect(Haptics.impactAsync).toHaveBeenCalledWith(style);
+  });
+
   it.each(schemes)('states a correct answer plainly with the word and its translation (%s)', async (scheme) => {
     await renderThemed(
       <FeedbackSheet outcome="correct" term="jacket" translation="chaqueta" audio={null} onContinue={jest.fn()} />,

@@ -262,7 +262,8 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 - 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it.
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
-- Haptics use `expo-haptics` (planned dependency, phase 4).
+- Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
+  event above to its haptic; the settings switch comes with the settings screen.
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -392,7 +393,7 @@ every state with real pack words, in light and dark.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
-- `expo-haptics` (planned): haptics.
+- `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
 
 ## 13. Navigation
 

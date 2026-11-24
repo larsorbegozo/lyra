@@ -7,7 +7,7 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
-import { duration, space, useTheme } from './theme';
+import { duration, invisible, space, useTheme } from './theme';
 import type { Theme } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -36,7 +36,7 @@ function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction
   // In dark mode surfaces separate by a 1dp border instead of a shadow (design/DESIGN.md §4).
   const resting: Look = {
     background: colors.surface,
-    borderColor: scheme === 'dark' ? colors.border : 'transparent',
+    borderColor: scheme === 'dark' ? colors.border : invisible(colors.primary),
     borderWidth: 1,
     icon: null,
     announce: null,

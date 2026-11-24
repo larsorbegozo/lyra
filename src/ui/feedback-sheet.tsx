@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Trans, useTranslation } from 'react-i18next';
 import Animated, {
@@ -14,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AudioButton } from './audio-button';
 import { Button } from './button';
+import { haptics, play } from './haptics';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { duration, ease, exitDurationShare, screenGutter, space, spring, useTheme } from './theme';
@@ -65,6 +67,11 @@ export function FeedbackSheet({ outcome, term, translation, audio, onContinue }:
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const look = looks[outcome];
+
+  // Light tap for a correct answer, a firmer one for a wrong answer (design/DESIGN.md §7).
+  useEffect(() => {
+    play(haptics[outcome]);
+  }, [outcome]);
 
   return (
     <Animated.View

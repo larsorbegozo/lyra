@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
-import { useTheme } from './theme';
+import { invisible, useTheme } from './theme';
 
 interface IconButtonProps {
   icon: IconName;
@@ -29,7 +29,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false }
           width: size.touchMin,
           height: size.touchMin,
           borderRadius: radius.pill,
-          backgroundColor: active || pressed ? colors.primarySoft : 'transparent',
+          backgroundColor: active || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
       ]}
     >
