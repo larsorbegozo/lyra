@@ -20,10 +20,10 @@ Exact versions live in `package.json`; these are the ones that matter when readi
 - Reanimated 4 + react-native-worklets, Gesture Handler 3: game animation and drag-and-drop
 - Planned, each added only when its phase starts (and only after Lars approves it, see Dependencies):
   expo-sqlite (everything persistent), ts-fsrs (behind our scheduler wrapper), Zustand (live session state only),
-  Supabase (Auth, Postgres with RLS, Storage, one Edge Function for sync), expo-haptics,
-  `@shopify/react-native-skia` (constellation, icons, mascot animation; replaces react-native-svg and Lottie, see DESIGN.md §12)
+  Supabase (Auth, Postgres with RLS, Storage, one Edge Function for sync), expo-haptics
 - Installed: i18next + react-i18next + expo-localization (interface text, `src/i18n`), `intl-pluralrules` (Hermes has no
-  `Intl.PluralRules`; imported only in `src/i18n/create-i18n.ts`), expo-audio + expo-asset (playback of the clips in
+  `Intl.PluralRules`; imported only in `src/i18n/create-i18n.ts`), `@shopify/react-native-skia` (all custom drawing: constellation, icons, mascot animation; replaces react-native-svg and
+  Lottie, `design/DESIGN.md` §12), expo-audio + expo-asset (playback of the clips in
   word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`)
 - Tests: Jest 30 with `jest-expo`. Lint: ESLint 9 with `eslint-config-expo` plus Lyra's rules in `eslint.config.js`
 - Node 22.13 or newer (`.node-version` pins 24 for CI). npm is the package manager (`package-lock.json`).

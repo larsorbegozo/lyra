@@ -173,7 +173,7 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
 
 - **Duotone icons:** a 2dp rounded-cap line in the main color over a soft fill shape in the same hue at ~25% (or the
   category soft color). The active tab uses the filled version in `primary`. One consistent set, 24dp grid, drawn or
-  adapted by us, stored as SVG and rendered with Skia (pending approval, §12). Every source icon's license is recorded.
+  adapted by us, stored as SVG and rendered with Skia (§12). Every source icon's license is recorded.
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -302,15 +302,30 @@ The brand idea, and an honest map of what you know.
 ## 10. The mascot: Lyra
 
 Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars owns it, and the license and ownership note
-live in `assets/mascot/LICENSE.md` like any other content.
+live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
+is ready, and nothing waits on it.
 
 - **Where she appears:** onboarding, empty states, session results, streak and milestone moments, the profile, loading
   longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
-- Poses (one file each, Lottie through Skia or static): neutral, happy, celebrating, curious (empty states), sleepy (streak
-  paused, offline), listening (audio games).
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
 - Until Lars's art is ready, a simple placeholder (a star silhouette in `star`) fills each slot at the same size.
+
+### Art brief (what the art needs, when Lars starts on it)
+
+- **Character:** recognizably Lyra (her breed, ears, proportions, one signature trait), simplified into a few flat
+  shapes. The coat carries a constellation pattern: small `star`-gold points joined by thin lines, the pattern consistent
+  in every pose. Mature and friendly, closer to a well-made app icon than a cartoon.
+- **Construction:** flat shapes, no gradients or textures (they cost frames and look muddy at small sizes), 2–3 body
+  colors plus the star gold, a clean silhouette that reads at 48dp. Works on `background`, `surface` and the night `sky`
+  in both themes: test it on `#FAF8F3`, `#121027` and `#1C1A3A`.
+- **Poses (one file each):** neutral, happy, celebrating, curious (empty states), sleepy (streak paused, offline),
+  listening (audio games). Priority if only a few: neutral, happy, curious.
+- **Sizes it must hold:** 48dp (chips, avatar), 96dp (empty states), 200dp (onboarding, results).
+- **Files:** vector SVG per pose (Figma or Illustrator export, outlined text, no embedded images), artboard square with
+  the character centered and ~8% padding. Animation later, optional: Lottie JSON without expressions or image layers
+  (Skottie plays it through Skia), ≤ 3 s loops, ≤ 100 KB each.
+- **Ownership:** a one-line note that Lars made it and grants Lyra the right to use it, for `assets/mascot/LICENSE.md`.
 
 ## 11. Components
 
@@ -353,10 +368,9 @@ largest-font and long-text states.
 ## 12. Libraries this design needs
 
 - `expo-font` (installed): Bricolage Grotesque and Figtree.
-- **`@shopify/react-native-skia`, pending Lars's approval:** the one drawing engine for the constellation, glows,
-  particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files). It replaces
-  react-native-svg and lottie-react-native, which are not added. The approval request comes with its size, native code
-  and maintenance details before install.
+- `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
+  the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
+  🔒 It replaces react-native-svg and lottie-react-native, which are not added.
 - `expo-haptics` (planned): haptics.
 
 ## 13. Navigation
@@ -458,5 +472,6 @@ fixed for them:
 
 - Exact label thresholds (stability per state) are set with the scheduler data in phase 4.
 - Tab labels and all copy get a native-speaker review before the closed test.
-- Mascot art (Lars) and the duotone icon set: placeholders until ready.
-- UI sounds: to source or make in phase 4.
+- Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
+- Duotone icon set and UI sounds: made later. Until then, a temporary open-licensed icon set (license recorded) and no UI
+  sounds; haptics and visuals carry the feedback.
