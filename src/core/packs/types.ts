@@ -4,7 +4,7 @@
 export const PACK_FORMAT_VERSION = 1;
 
 /** What a source record vouches for. Every kind a pack actually uses must have at least one source. */
-export const SOURCE_KINDS = ['word-list', 'translation', 'audio', 'image'] as const;
+export const SOURCE_KINDS = ['word-list', 'translation', 'example', 'audio', 'image'] as const;
 export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 /** Where a piece of content came from and under what license it may ship (CLAUDE.md, Content). */

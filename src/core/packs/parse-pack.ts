@@ -129,6 +129,7 @@ function parseTranslations(raw: unknown, path: string, c: Checker): readonly str
  */
 function requireSources(sources: readonly PackSource[], words: readonly PackWord[], c: Checker): void {
   const needed: SourceKind[] = ['word-list', 'translation'];
+  if (words.some((w) => w.example !== undefined)) needed.push('example');
   if (words.some((w) => w.audio !== undefined)) needed.push('audio');
   if (words.some((w) => w.image !== undefined)) needed.push('image');
   for (const kind of needed) {

@@ -6,7 +6,7 @@ import { importPack } from '@/data/import-pack';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 
-import { buildPack, packFolders } from './scripts/pack-source.cjs';
+import { buildPack, examplesTable, packFolders } from './scripts/pack-source.cjs';
 
 // Runs from the repository root (npm test). Every pack in content/packs must be valid and must match its sources.
 const PACKS_DIR = 'content/packs';
@@ -43,6 +43,10 @@ describe('content packs', () => {
     expect(JSON.parse(readFileSync(`${PACKS_DIR}/${folder}/pack.json`, 'utf8'))).toEqual(buildPack(`${PACKS_DIR}/${folder}`));
   });
 
+  it.each(packFolders(PACKS_DIR))('%s: EXAMPLES.md is the table of its pack, so run `npm run build:pack` after editing', (folder) => {
+    expect(readFileSync(`${PACKS_DIR}/${folder}/EXAMPLES.md`, 'utf8')).toBe(examplesTable(loadPack(folder)));
+  });
+
   it('names each folder after its language pair', () => {
     for (const folder of packFolders(PACKS_DIR)) {
       const pack = loadPack(folder);
@@ -69,5 +73,19 @@ describe('en-es pack', () => {
   it('keeps regional variants inside one word, so any of them is accepted', () => {
     const car = pack.words.find((w) => w.id === 'en-es.car');
     expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
+  });
+
+  it('gives every word an example that ends like a sentence and has a translation', () => {
+    for (const word of pack.words) {
+      expect(word.example).toBeDefined();
+      expect(word.example).toMatch(/[.?!]$/);
+      expect(word.exampleTranslation).toMatch(/[.?!]$/);
+    }
+  });
+
+  it('writes every hint with a capital first letter', () => {
+    for (const word of pack.words) {
+      if (word.hint !== undefined) expect(word.hint).toMatch(/^\p{Lu}/u);
+    }
   });
 });

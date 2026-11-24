@@ -10,6 +10,7 @@ function validPack(): Record<string, unknown> {
     sources: [
       { kind: 'word-list', description: 'Test word list', license: 'CC0-1.0' },
       { kind: 'translation', description: 'Hand translated', license: 'CC0-1.0', attribution: 'Lyra' },
+      { kind: 'example', description: 'Hand written', license: 'CC0-1.0' },
     ],
     words: [
       { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
@@ -124,15 +125,18 @@ describe('parsePack', () => {
       );
     });
 
-    it('needs an audio source once a word has audio, and an image source once a word has an image', () => {
+    it('needs an example, audio or image source once a word has an example, audio or an image', () => {
       const pack = validPack();
-      pack.words = [{ id: 'a', term: 'a', translations: ['a'], audio: 'audio/a.mp3', image: 'img/a.png' }];
+      pack.sources = (pack.sources as { kind: string }[]).filter((source) => source.kind !== 'example');
+      pack.words = [{ id: 'a', term: 'a', translations: ['a'], example: 'A.', audio: 'audio/a.mp3', image: 'img/a.png' }];
       expect(issuesOf(pack)).toEqual([
+        'sources: needs a "example" source with its license',
         'sources: needs a "audio" source with its license',
         'sources: needs a "image" source with its license',
       ]);
       pack.sources = [
         ...(pack.sources as unknown[]),
+        { kind: 'example', description: 'Sentences from a corpus', license: 'CC0-1.0' },
         { kind: 'audio', description: 'Recorded by us', license: 'CC0-1.0' },
         { kind: 'image', description: 'Drawn by us', license: 'CC0-1.0' },
       ];
@@ -148,7 +152,7 @@ describe('parsePack', () => {
       expect(issuesOf(pack)).toEqual(
         expect.arrayContaining([
           'sources[0].license: must be a non-empty string',
-          'sources[1].kind: must be one of word-list, translation, audio, image',
+          'sources[1].kind: must be one of word-list, translation, example, audio, image',
         ]),
       );
     });

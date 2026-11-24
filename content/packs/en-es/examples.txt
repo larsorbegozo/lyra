@@ -1,0 +1,399 @@
+# Example sentences for the en-es pack. One per line:  word id | Tatoeba sentence id | English sentence | Spanish translation
+# - The English sentence is copied unchanged from Tatoeba's CC0 export (https://tatoeba.org/sentences/show/<id>). Public domain.
+# - The Spanish translation was drafted by Claude for Lyra (CC BY-SA 4.0, like the rest of the pack) and is not reviewed yet.
+#   Tatoeba's own Spanish translations are not used: none of them is CC0, and a license with attribution duties is not needed.
+# - Where the source id is `lyra`, the sentence was written for Lyra (CC BY-SA 4.0): no short, clean CC0 sentence fit the sense.
+# - Every Spanish sentence spells out its subject pronoun (yo, tú, él, ella, nosotros, ellos) wherever the English has one: clear
+#   for learners, even though Spanish usually drops it. Imperatives and sentences with a name or noun subject have none.
+# - A word with no line has no example yet (see REVIEW.md). Add lines here, then run `npm run build:pack`.
+en-es.more | 10340787 | I need more sleep. | Yo necesito dormir más.
+en-es.when | 10126466 | When is she leaving? | ¿Cuándo se va ella?
+en-es.other | 12150861 | Give back to others. | Devuelve algo a los demás.
+en-es.good | 12486931 | It's a good song. | Es una buena canción.
+en-es.people | 11480574 | Why do people care? | ¿Por qué le importa a la gente?
+en-es.year | 9323396 | I was here last year. | Yo estuve aquí el año pasado.
+en-es.take | 9805375 | He took a nap. | Él tomó una siesta.
+en-es.because | 10110345 | I can't open it because it's locked. | Yo no puedo abrirlo porque está cerrado con llave.
+en-es.very | 11068382 | He is very tired. | Él está muy cansado.
+en-es.come | 9767282 | You can come, too. | Tú también puedes venir.
+en-es.work | 11885092 | I work in media. | Yo trabajo en los medios.
+en-es.use | 10156882 | Use a glue stick. | Usa una barra de pegamento.
+en-es.also | 10776199 | They'll also be there. | Ellos también estarán allí.
+en-es.only | 8737514 | There were only two. | Solo había dos.
+en-es.look | 12776693 | He looked at her like she was magic. | Él la miró como si ella fuera magia.
+en-es.want | 8737564 | He wants to sing. | Él quiere cantar.
+en-es.give | 10361272 | Tom gave it to John. | Tom se lo dio a John.
+en-es.first | 9056051 | Tom said his first word. | Tom dijo su primera palabra.
+en-es.new | 10094774 | I need a new belt. | Yo necesito un cinturón nuevo.
+en-es.way | 12390977 | I want it that way. | Yo lo quiero de esa manera.
+en-es.find | 12249860 | We found them all. | Nosotros los encontramos a todos.
+en-es.after | 10127385 | There's life after trauma. | Hay vida después del trauma.
+en-es.day | 12105139 | It's a slow day. | Es un día lento.
+en-es.where | 9451282 | Where is my refund? | ¿Dónde está mi reembolso?
+en-es.thing | 11020859 | This thing is nice. | Esta cosa es bonita.
+en-es.most | 11044274 | I am not most people. | Yo no soy como la mayoría de la gente.
+en-es.need | 10066663 | I need a cat. | Yo necesito un gato.
+en-es.much | 10087376 | I love him so much. | Yo lo quiero mucho.
+en-es.right.correct | 7792167 | Even if you're right, what's the difference? | Aunque tú tengas razón, ¿qué más da?
+en-es.right.side | 12147133 | Gas on the right, brake on the left. | El acelerador a la derecha, el freno a la izquierda.
+en-es.how | 9077047 | How can I be sure? | ¿Cómo puedo yo estar seguro?
+en-es.back.body | 10117566 | Put your hands behind your back. | Pon las manos detrás de la espalda.
+en-es.back.return | 10143034 | Come back when you have a warrant. | Vuelve cuando tú tengas una orden judicial.
+en-es.mean | 10830059 | I mean nothing to you. | Yo no significo nada para ti.
+en-es.even | 11128098 | It doesn't even hurt. | Ni siquiera duele.
+en-es.here | 10018183 | Yes, I live here. | Sí, yo vivo aquí.
+en-es.many | 8826451 | I have many reasons. | Yo tengo muchas razones.
+en-es.last | 10658832 | Tom ate the last one. | Tom se comió el último.
+en-es.child | 10111314 | Children can be messy. | Los niños pueden ser desordenados.
+en-es.tell | 11595136 | I cannot tell a lie. | Yo no puedo decir una mentira.
+en-es.really | 9233530 | I really love coffee. | Yo de verdad amo el café.
+en-es.call | 10156687 | I decided to call you. | Yo decidí llamarte.
+en-es.before | 11267024 | I'd been there before. | Yo había estado allí antes.
+en-es.company | 10109894 | Tom owns a landscaping company. | Tom es dueño de una empresa de jardinería.
+en-es.show | 11282592 | Can you show your work? | ¿Tú puedes mostrar tu trabajo?
+en-es.life | 12777721 | Is life a test? | ¿Es la vida una prueba?
+en-es.man | 11281765 | He's an evil man. | Él es un hombre malvado.
+en-es.change | 10171608 | Tom changed his number. | Tom cambió su número.
+en-es.place | 10054513 | Is that a real place? | ¿Es ese un lugar real?
+en-es.long | 10143743 | The rope was long. | La cuerda era larga.
+en-es.between | 12774774 | Is there trust between them? | ¿Hay confianza entre ellos?
+en-es.feel | 10314329 | Do you feel safe? | ¿Tú te sientes seguro?
+en-es.too | 10156772 | It was too spicy. | Estaba demasiado picante.
+en-es.still | 10830068 | I'm still in pain. | Yo todavía tengo dolor.
+en-es.problem | 11019750 | That's a real problem. | Eso es un problema real.
+en-es.write | 10349818 | I wrote an essay. | Yo escribí un ensayo.
+en-es.same | 10543086 | They mean the same thing. | Ellos significan lo mismo.
+en-es.try | 10161538 | I tried to fix it. | Yo intenté arreglarlo.
+en-es.leave | 9043450 | Love it or leave it. | Ámalo o vete.
+en-es.number | 10795839 | Is your number still the same? | ¿Sigue siendo el mismo tu número?
+en-es.both | 10792476 | You both did very well. | Ustedes dos lo hicieron muy bien.
+en-es.own | 12777692 | Are we prisoners of our own minds? | ¿Nosotros somos prisioneros de nuestra propia mente?
+en-es.little | 10159574 | Have a little faith. | Ten un poco de fe.
+en-es.help | 12434371 | Help me pick a movie. | Ayúdame a elegir una película.
+en-es.ask | 10142073 | I need to ask my mom. | Yo necesito preguntarle a mi mamá.
+en-es.meet | 12051040 | Tom met the Pope. | Tom conoció al Papa.
+en-es.start | 11264612 | Do you want to start? | ¿Tú quieres empezar?
+en-es.talk | 12189164 | We can talk here. | Nosotros podemos charlar aquí.
+en-es.put | 10114071 | Put it in the box. | Ponlo en la caja.
+en-es.another | 12361557 | I slept another hour. | Yo dormí una hora más.
+en-es.country | 8134988 | Germany is a big country. | Alemania es un país grande.
+en-es.old | 10116491 | The young boys laughed at the old man. | Los chicos jóvenes se rieron del viejo.
+en-es.each | 11520830 | I'll take one of each. | Yo tomaré uno de cada uno.
+en-es.school | 12777254 | He directs the school choir. | Él dirige el coro de la escuela.
+en-es.high | 12401129 | The potential is high. | El potencial es alto.
+en-es.different | 12029169 | You guys are different. | Ustedes son diferentes.
+en-es.next | 11014479 | We'll go next time. | Nosotros iremos la próxima vez.
+en-es.end | 11520326 | Death is the end. | La muerte es el final.
+en-es.live | 11795522 | I live on Mars. | Yo vivo en Marte.
+en-es.why | 12250211 | Why do we yawn? | ¿Por qué nosotros bostezamos?
+en-es.while | 12155029 | I worked while studying. | Yo trabajaba mientras estudiaba.
+en-es.world | 9165904 | I love this world. | Yo amo este mundo.
+en-es.week | 11080958 | Can we talk this week? | ¿Nosotros podemos hablar esta semana?
+en-es.play.game | 10142353 | Go play outside. | Ve a jugar afuera.
+en-es.play.instrument | 12777188 | She learned to play the guitar. | Ella aprendió a tocar la guitarra.
+en-es.home | 8462035 | Peace begins at home. | La paz empieza en casa.
+en-es.never | 10142269 | I never see my boss. | Yo nunca veo a mi jefe.
+en-es.house | 10361980 | The house was unlocked. | La casa no estaba cerrada con llave.
+en-es.woman | 9030910 | I'm a woman of science. | Yo soy una mujer de ciencia.
+en-es.around | 12130429 | The cat sniffed around. | El gato olfateó alrededor.
+en-es.book | 10115208 | The book is heavy. | El libro es pesado.
+en-es.family | 11745467 | No family is perfect. | Ninguna familia es perfecta.
+en-es.seem | 10774580 | It seems fine to me. | Me parece bien.
+en-es.let | 11587565 | They let Tom out. | Ellos dejaron salir a Tom.
+en-es.again | 10361266 | Tom was drunk again. | Tom estaba borracho otra vez.
+en-es.kind | 10004405 | Be kind and gentle with yourself. | Sé amable y gentil contigo mismo.
+en-es.keep | 8987158 | Tom can't keep a job. | Tom no puede conservar un trabajo.
+en-es.hear | 11559368 | Do you hear birds? | ¿Tú oyes pájaros?
+en-es.question | 10126327 | Can you answer the question? | ¿Tú puedes responder la pregunta?
+en-es.during | 10110299 | Did you take notes during class? | ¿Tú tomaste notas durante la clase?
+en-es.always | 10111315 | I always get up late. | Yo siempre me levanto tarde.
+en-es.big | 10116617 | Their dog is big. | Su perro es grande.
+en-es.small | 10349816 | The font is too small. | La letra es demasiado pequeña.
+en-es.important | 9988089 | Why is Esperanto important? | ¿Por qué es importante el esperanto?
+en-es.since | 8298800 | I have been here since yesterday. | Yo estoy aquí desde ayer.
+en-es.under | 12027138 | Check under the mattress. | Mira debajo del colchón.
+en-es.turn | 7865532 | Turn left onto Fifth Avenue. | Gira a la izquierda en la Quinta Avenida.
+en-es.few | 11069339 | I've seen a few episodes. | Yo he visto unos pocos episodios.
+en-es.bring | 12480074 | I brought some food. | Yo traje algo de comida.
+en-es.early | 11098704 | It'll be arriving early. | Llegará temprano.
+en-es.hand | 10512001 | My hands are freezing. | Mis manos se están congelando.
+en-es.move | 10108820 | I had to move here. | Yo tuve que mudarme aquí.
+en-es.money | 12319009 | I need my money. | Yo necesito mi dinero.
+en-es.read | 12487336 | We read banned books. | Nosotros leemos libros prohibidos.
+en-es.friend | 10116611 | My friend is talkative. | Mi amigo es hablador.
+en-es.month | 11020992 | It'll be a couple of months. | Serán un par de meses.
+en-es.without | 12768811 | She shines without trying. | Ella brilla sin intentarlo.
+en-es.open | 7969647 | Tom didn't open it. | Tom no lo abrió.
+en-es.word | 8737609 | I believe your word. | Yo creo en tu palabra.
+en-es.pay | 12488815 | You paid for it. | Tú lo pagaste.
+en-es.build | 10159590 | I built a shed. | Yo construí un cobertizo.
+en-es.hold | 11469298 | Could you hold this? | ¿Tú podrías sostener esto?
+en-es.against | 10510692 | It's not against the rules. | No va contra las reglas.
+en-es.believe | 12158682 | We all believed Tom. | Todos nosotros le creímos a Tom.
+en-es.second | 8805540 | What's the second one? | ¿Cuál es el segundo?
+en-es.though | 12771034 | Though defeated, they stood tall. | Aunque fueron derrotados, ellos se mantuvieron firmes.
+en-es.love | 9188304 | I love the mask. | Yo amo la máscara.
+en-es.job | 11099174 | I have several jobs. | Yo tengo varios empleos.
+en-es.plan | 10782114 | Just stick to the plan. | Solo sigue el plan.
+en-es.young | 12081307 | I'm young and healthy. | Yo soy joven y sano.
+en-es.buy | 9988287 | I bought a potato. | Yo compré una papa.
+en-es.understand | 11037656 | It's fine; I understand. | Está bien; yo entiendo.
+en-es.thank | 12193850 | Thanks for believing me. | Gracias por creerme.
+en-es.far | 8612808 | How far away is Kyiv? | ¿A qué distancia está Kiev?
+en-es.today | 12021584 | The cat's chatty today. | El gato está hablador hoy.
+en-es.hour | 11817666 | I'm free for the next hour. | Yo estoy libre durante la próxima hora.
+en-es.hope | 12774710 | I hope for peace. | Yo espero la paz.
+en-es.less | 8095418 | The Tube is less crowded today. | El metro está menos lleno hoy.
+en-es.room | 11479358 | I walked into the room. | Yo entré en la habitación.
+en-es.until | 10096228 | Wait until the page loads. | Espera hasta que cargue la página.
+en-es.reason | 12771103 | Everything has its reason. | Todo tiene su razón.
+en-es.spend | 12213438 | I hate spending money on a bad meal. | Yo odio gastar dinero en una mala comida.
+en-es.head | 8737567 | Put your cap on your head. | Ponte la gorra en la cabeza.
+en-es.car | 10362013 | Is the car ready? | ¿Está listo el coche?
+en-es.learn | 10359352 | I can learn this job. | Yo puedo aprender este trabajo.
+en-es.level | 11242606 | The level is uneven. | El nivel es desigual.
+en-es.member | 11927062 | I'm a founding member. | Yo soy miembro fundador.
+en-es.enough | 11027272 | We might have enough. | Quizás nosotros tengamos suficiente.
+en-es.bad | 11276247 | I'm a bad speller. | Yo soy malo en ortografía.
+en-es.city | 9806859 | What city are you from? | ¿De qué ciudad eres tú?
+en-es.night | 12768844 | The night offers peace. | La noche ofrece paz.
+en-es.support | 12774778 | He offered his support. | Él ofreció su apoyo.
+en-es.line | 10832838 | Cut along the dotted line. | Corta por la línea punteada.
+en-es.side | 12129569 | Who's on your side? | ¿Quién está de tu lado?
+en-es.quite | 8033174 | Tom is quite posh. | Tom es bastante pijo.
+en-es.sure | 12770991 | How can we be sure? | ¿Cómo podemos nosotros estar seguros?
+en-es.age | 12336038 | I used to lie about my age. | Yo antes mentía sobre mi edad.
+en-es.speak | 8261659 | Do you speak Ladino? | ¿Tú hablas ladino?
+en-es.often | 9699424 | My father often cooks. | Mi padre cocina a menudo.
+en-es.train | 12128451 | Do you like trains? | ¿A ti te gustan los trenes?
+en-es.possible | 9531933 | In theory, it's possible. | En teoría, es posible.
+en-es.together | 11670063 | Let's fix it together. | Arreglémoslo juntos.
+en-es.price | 10291578 | I can get a better price for it. | Yo puedo conseguir un mejor precio por esto.
+en-es.hard | 9991323 | Why is French so hard? | ¿Por qué es tan difícil el francés?
+en-es.party | 10245770 | No one went to Tom's party. | Nadie fue a la fiesta de Tom.
+en-es.already | 11983533 | Cops can already do that. | La policía ya puede hacer eso.
+en-es.story | 10096846 | This story is very weird. | Esta historia es muy rara.
+en-es.almost | 11601017 | I almost got myself fired. | Yo casi fui despedido.
+en-es.stand | 12490247 | I can't stand ticks. | Yo no soporto las garrapatas.
+en-es.whole | 9963312 | I ate a whole box of dates. | Yo me comí una caja entera de dátiles.
+en-es.fall | 10320577 | What if you fall? | ¿Y si tú te caes?
+en-es.water | 10092679 | The water is too cold. | El agua está demasiado fría.
+en-es.send | 9229544 | Send her my love. | Envíale mi cariño.
+en-es.allow | 12480039 | You're allowed to say no. | Tú tienes permitido decir que no.
+en-es.soon | 8986410 | Talk to you soon. | Yo hablaré contigo pronto.
+en-es.watch | 11889115 | What should I watch? | ¿Qué debería ver yo?
+en-es.visit | 9045965 | Why would Tom visit Boston? | ¿Por qué visitaría Tom Boston?
+en-es.center | 11085176 | Toronto is the center of the universe. | Toronto es el centro del universo.
+en-es.grow | 12772721 | To learn is to grow. | Aprender es crecer.
+en-es.nothing | 11265998 | There's nothing good on. | No hay nada bueno.
+en-es.mother | 8424582 | My mother loves football. | A mi madre le encanta el fútbol.
+en-es.walk | 12768815 | They walk with grace. | Ellos caminan con gracia.
+en-es.mind | 12081304 | The mind is material. | La mente es material.
+en-es.office | 11601022 | Tom decided to leave the office. | Tom decidió dejar la oficina.
+en-es.stay | 10111322 | I always stay up late. | Yo siempre me quedo despierto hasta tarde.
+en-es.stop | 10123264 | Stop spying on me. | Deja de espiarme.
+en-es.several | 8770077 | Tom bought several dresses. | Tom compró varios vestidos.
+en-es.light.lamp | 10142094 | The porch light is on. | La luz del porche está encendida.
+en-es.light.weight | 12768941 | Her steps are light as air. | Sus pasos son ligeros como el aire.
+en-es.remember | 11252146 | I remember how it started. | Yo recuerdo cómo empezó.
+en-es.real | 10107796 | Is that real jade? | ¿Es jade de verdad?
+en-es.answer | 9962783 | His answer was laconic. | Su respuesta fue lacónica.
+en-es.sit | 12105697 | Tom sat on a tree stump. | Tom se sentó en un tocón.
+en-es.letter | 10361987 | Tom opened the letter. | Tom abrió la carta.
+en-es.decide | 11555233 | He decided to go back. | Él decidió volver.
+en-es.class | 10112499 | Tom missed a lot of classes. | Tom faltó a muchas clases.
+en-es.town | 10268946 | This town is cursed. | Este pueblo está maldito.
+en-es.half | 11857200 | Cut the acorn squash in half. | Corta la calabaza por la mitad.
+en-es.minute | 10245832 | Wait a minute, who am I? | Espera un minuto, ¿quién soy yo?
+en-es.food | 10114115 | The food is bland. | La comida es sosa.
+en-es.break.snap | 10164939 | This valve is broken. | Esta válvula está rota.
+en-es.break.pause | 10077154 | Take a break. It's fine. | Tómate un descanso. Está bien.
+en-es.clear | 11043396 | It's all clear now. | Ahora está todo claro.
+en-es.future | 10320628 | The future is not a given. | El futuro no está garantizado.
+en-es.ago | 9836278 | It happened ten years ago. | Ocurrió hace diez años.
+en-es.top | 12775705 | He rode to the top of the hill. | Él cabalgó hasta la cima de la colina.
+en-es.color | 11096527 | It's a lovely vermilion color. | Es un hermoso color bermellón.
+en-es.reach | 12777621 | Can we ever reach true wisdom? | ¿Nosotros podremos alguna vez alcanzar la verdadera sabiduría?
+en-es.across | 10755902 | Tom walked across the yard. | Tom caminó a través del patio.
+en-es.history | 8111505 | Kabylia has a long history. | Cabilia tiene una larga historia.
+en-es.drive | 10545317 | Tom drives a hybrid. | Tom conduce un híbrido.
+en-es.type | 11246636 | Is pizza a type of pie? | ¿Es la pizza un tipo de tarta?
+en-es.eye | 11992024 | I've got brown eyes. | Yo tengo los ojos marrones.
+en-es.music | 12777187 | Music connects us all. | La música nos conecta a todos.
+en-es.game | 10546523 | These are word games. | Estos son juegos de palabras.
+en-es.free | 10465361 | This website is free. | Este sitio web es gratis.
+en-es.body | 11619422 | My body belongs to me. | Mi cuerpo me pertenece.
+en-es.wait | 11215189 | I'm waiting for payday. | Yo estoy esperando el día de pago.
+en-es.toward | 10795664 | It began moving toward us. | Empezó a moverse hacia nosotros.
+en-es.team | 12149057 | Who do you want on your team? | ¿A quién quieres tú en tu equipo?
+en-es.easy | 10755931 | It's a pretty easy job. | Es un trabajo bastante fácil.
+en-es.full | 12367226 | Your inventory is full. | Tu inventario está lleno.
+en-es.black | 8865116 | I like black coffee. | A mí me gusta el café negro.
+en-es.perhaps | 12424666 | Perhaps it's just a matter of opinion. | Quizás sea solo cuestión de opinión.
+en-es.add | 10116362 | Add some olive oil. | Añade un poco de aceite de oliva.
+en-es.pass | 11032571 | Pass me that sponge. | Pásame esa esponja.
+en-es.sell | 11885086 | I sell cat toys. | Yo vendo juguetes para gatos.
+en-es.short | 10110927 | Tom is a short man. | Tom es un hombre bajo.
+en-es.agree | 12774701 | Does she agree with him? | ¿Está ella de acuerdo con él?
+en-es.law | 12776967 | Do they support the new law? | ¿Ellos apoyan la nueva ley?
+en-es.everything | 8995212 | I'm done with everything. | Yo ya terminé con todo.
+en-es.paper | 12026477 | We need more toilet paper. | Nosotros necesitamos más papel higiénico.
+en-es.near | 10108826 | My city is near the sea. | Mi ciudad está cerca del mar.
+en-es.computer | 10143666 | The computer is on. | La computadora está encendida.
+en-es.film | 10159533 | That film was terrible. | Esa película fue terrible.
+en-es.morning | 9805663 | What gets you up in the morning? | ¿Qué te levanta por la mañana?
+en-es.war | 10450965 | We don't want a war. | Nosotros no queremos una guerra.
+en-es.someone | 10109259 | Tell someone who cares. | Díselo a alguien a quien le importe.
+en-es.above | 12774857 | She values justice above all. | Ella valora la justicia por encima de todo.
+en-es.special | 11009642 | It takes a special battery. | Necesita una pila especial.
+en-es.sometimes | 10812940 | Crazy things happen sometimes. | A veces pasan cosas locas.
+en-es.father | 10116608 | His father is polite. | Su padre es educado.
+en-es.table | 12189169 | I set the dinner table. | Yo puse la mesa de la cena.
+en-es.die | 11521415 | No one will die. | Nadie morirá.
+en-es.cut | 10072415 | I never cut your hair. | Yo nunca te corté el pelo.
+en-es.strong | 10143831 | The tea is too strong. | El té está demasiado fuerte.
+en-es.girl | 11401384 | What if Zelda was a girl? | ¿Y si Zelda fuera una chica?
+en-es.maybe | 12051156 | Maybe it'll be OK. | Tal vez todo salga bien.
+en-es.join | 12335980 | Can I join your guild? | ¿Yo puedo unirme a tu gremio?
+en-es.eat | 9302600 | Tom ate my salad. | Tom se comió mi ensalada.
+en-es.phone | 10349847 | My phone shut off. | Mi teléfono se apagó.
+en-es.draw | 12777308 | He loves drawing portraits of strangers. | A él le encanta dibujar retratos de extraños.
+en-es.white | 10112162 | The bowl is white. | El cuenco es blanco.
+en-es.date.calendar | 11488360 | I can't remember the date. | Yo no recuerdo la fecha.
+en-es.door | 10110355 | The door won't shut. | La puerta no se cierra.
+en-es.outside | 10116017 | It's too hot outside. | Hace demasiado calor afuera.
+en-es.behind | 11550132 | It's behind that wall. | Está detrás de esa pared.
+en-es.teacher | 10116610 | My teacher is smart. | Mi profesor es inteligente.
+en-es.finally | 12401121 | We finally met in person. | Nosotros por fin nos conocimos en persona.
+en-es.travel | 9805627 | Are you willing to travel? | ¿Tú estás dispuesto a viajar?
+en-es.enjoy | 12775090 | Do you enjoy learning? | ¿Tú disfrutas aprendiendo?
+en-es.death | 12000272 | Life is a gateway to death. | La vida es una puerta a la muerte.
+en-es.nice | 12249219 | Kazakhstan is a very nice place. | Kazajistán es un lugar muy agradable.
+en-es.picture | 10161824 | The picture is fuzzy. | La imagen está borrosa.
+en-es.boy | 10159486 | The boy doesn't have a bike. | El chico no tiene bicicleta.
+en-es.happy | 12777635 | Can we ever be truly happy? | ¿Nosotros podemos ser realmente felices?
+en-es.road | 10092554 | This is a private road. | Este es un camino privado.
+en-es.wish | 8734128 | I wish we knew. | Ojalá nosotros lo supiéramos.
+en-es.therefore | 9933087 | I think, therefore I drink. | Yo pienso, luego yo bebo.
+en-es.wear | 9957966 | I don't wear shoes. | Yo no uso zapatos.
+en-es.rest | 12104889 | Rest your weary eyes. | Descansa tus ojos cansados.
+en-es.teach | 8808510 | Ruth taught me to knit. | Ruth me enseñó a tejer.
+en-es.air | 12768475 | Mary's laughter filled the air. | La risa de Mary llenó el aire.
+en-es.news | 10109823 | The news was startling. | La noticia fue sorprendente.
+en-es.space | 12422114 | Earth is in space. | La Tierra está en el espacio.
+en-es.instead | 11620723 | Why is there something instead of nothing? | ¿Por qué hay algo en lugar de nada?
+en-es.usually | 11039980 | Tom usually looks so disheveled. | Tom normalmente parece muy desaliñado.
+en-es.save | 12335761 | I was saved by the bell. | Me salvó la campana.
+en-es.listen | 12768869 | He listens, then acts. | Él escucha y luego actúa.
+en-es.wrong | 9567548 | It's OK to be wrong. | Está bien equivocarse.
+en-es.foot | 10264931 | My feet are warm. | Tengo los pies calientes.
+en-es.pick | 10116192 | Pick up your toys. | Recoge tus juguetes.
+en-es.animal | 12434471 | I love petting animals. | A mí me encanta acariciar animales.
+en-es.street | 13141045 | We live on Elm Street. | Nosotros vivimos en la calle Elm.
+en-es.wife | 8759092 | Mary loves her wife. | Mary quiere a su esposa.
+en-es.sport | 10080787 | I'm not a sports fan. | Yo no soy aficionado a los deportes.
+en-es.piece | 10540044 | None of the pieces fit together. | Ninguna de las piezas encaja.
+en-es.fire | 10158652 | I pulled the fire alarm. | Yo activé la alarma de incendios.
+en-es.poor | 12421888 | My mom grew up very poor. | Mi mamá creció siendo muy pobre.
+en-es.laugh | 8737606 | He laughed for joy. | Él se rió de alegría.
+en-es.arm | 9841929 | My arm is sore. | Me duele el brazo.
+en-es.heart | 11501407 | Tom has a cold heart. | Tom tiene un corazón frío.
+en-es.bank | 10152874 | Tom deposited some money into his bank account. | Tom depositó dinero en su cuenta bancaria.
+en-es.fast | 10147169 | How fast are you? | ¿Qué tan rápido eres tú?
+en-es.art | 11523873 | Drag is an art form. | El drag es una forma de arte.
+en-es.everyone | 9832991 | Everyone is a translator. | Todos son traductores.
+en-es.worry | 9984886 | We worry about you, Tom. | Nosotros nos preocupamos por ti, Tom.
+en-es.summer | 7983678 | I'm going on vacation this summer. | Yo me voy de vacaciones este verano.
+en-es.drink | 9054441 | Tom was drinking coffee. | Tom estaba bebiendo café.
+en-es.park | 11166856 | The park's not safe at night. | El parque no es seguro de noche.
+en-es.inside | 10156502 | Tom is trapped inside. | Tom está atrapado dentro.
+en-es.plant | 11541588 | Fungi are closer to animals than to plants. | Los hongos están más cerca de los animales que de las plantas.
+en-es.paint | 10371783 | Tom painted a mural. | Tom pintó un mural.
+en-es.evening | 12768101 | The ocean was calm that evening. | El océano estaba en calma esa tarde.
+en-es.son | 12305035 | Tom is your son. | Tom es tu hijo.
+en-es.bed | 10111317 | I go to bed late. | Yo me acuesto tarde.
+en-es.yesterday | 11855939 | It was colder yesterday. | Ayer hizo más frío.
+en-es.tomorrow | 12774906 | What will we eat tomorrow? | ¿Qué comeremos nosotros mañana?
+en-es.window | 10114101 | Could you shut the window? | ¿Tú podrías cerrar la ventana?
+en-es.tree | 13141044 | This tree is an elm. | Este árbol es un olmo.
+en-es.church | 11236504 | We didn't have a church wedding. | Nosotros no tuvimos una boda por la iglesia.
+en-es.season | 11627115 | Let's finish the first season. | Terminemos la primera temporada.
+en-es.floor | 10795588 | What's this on the floor? | ¿Qué es esto en el suelo?
+en-es.below | 12775773 | They watched the sun dip below the horizon. | Ellos vieron el sol hundirse bajo el horizonte.
+en-es.doctor | 8737570 | Is the doctor in? | ¿Está el doctor?
+en-es.sorry | 10128050 | I'm sorry, did I ask you? | Lo siento, ¿yo te pregunté a ti?
+en-es.ready | 12774719 | Are you ready to negotiate? | ¿Tú estás listo para negociar?
+en-es.marry | 12200739 | Tom is married to a chef. | Tom está casado con una chef.
+en-es.mile | 12768540 | The road stretched on for miles. | El camino se extendía por millas.
+en-es.card | 10152878 | Tom got a credit card. | Tom consiguió una tarjeta de crédito.
+en-es.quickly | 12774876 | The storm passed quickly. | La tormenta pasó rápidamente.
+en-es.beautiful | 11489932 | Your aura is beautiful. | Tu aura es hermosa.
+en-es.fear | 12772760 | Do not fear the unknown. | No temas a lo desconocido.
+en-es.television | 11502035 | Bangladesh Television is a state-owned television network. | Bangladesh Television es una cadena de televisión estatal.
+en-es.red | 8925085 | The apple isn't red. | La manzana no es roja.
+en-es.husband | 8759100 | Tom loves his husband. | Tom quiere a su esposo.
+en-es.bus | 12248986 | The bus is packed. | El autobús está lleno.
+en-es.brother | 10279394 | You're my brother, Tom. | Tú eres mi hermano, Tom.
+en-es.beyond | 12766642 | Is there life beyond Earth? | ¿Hay vida más allá de la Tierra?
+en-es.sleep | 8787802 | Cats sleep a lot. | Los gatos duermen mucho.
+en-es.fish | 12467620 | I'm not a fish. | Yo no soy un pez.
+en-es.touch | 11598069 | Don't touch my mustache. | No toques mi bigote.
+en-es.middle | 12774770 | They found a middle ground. | Ellos encontraron un punto medio.
+en-es.deep | 10257437 | How deep is the pool? | ¿Qué profundidad tiene la piscina?
+en-es.clean | 9805134 | How do I clean a wound? | ¿Cómo limpio yo una herida?
+en-es.star | 12768780 | Stars guide the lost. | Las estrellas guían a los perdidos.
+en-es.seat | 12349534 | Hop in the back seat. | Sube al asiento trasero.
+en-es.throw | 10143771 | Throw it all out. | Tíralo todo.
+en-es.blue | 9992937 | Why is Neptune blue? | ¿Por qué es azul Neptuno?
+en-es.box | 10114075 | This box isn't heavy. | Esta caja no es pesada.
+en-es.cold | 11521310 | The soup got cold. | La sopa se enfrió.
+en-es.baby | 12305036 | The baby is yours. | El bebé es tuyo.
+en-es.sing | 12125525 | Elves love to sing. | A los elfos les encanta cantar.
+en-es.fly.move | 11855897 | Not all birds fly. | No todos los pájaros vuelan.
+en-es.fly.insect | 12487306 | Flies are so annoying. | Las moscas son muy molestas.
+en-es.hot | 11998685 | These are too hot. | Estos están demasiado calientes.
+en-es.dog | 12029127 | Dogs bark a lot. | Los perros ladran mucho.
+en-es.hair | 12154384 | You have thick hair. | Tú tienes el pelo grueso.
+en-es.restaurant | 11021683 | It's a vegan restaurant. | Es un restaurante vegano.
+en-es.dark | 10164867 | These are dark times. | Estos son tiempos oscuros.
+en-es.newspaper | 9835680 | It's a local newspaper. | Es un periódico local.
+en-es.clock | 12768545 | The clock struck noon. | El reloj dio las doce.
+en-es.weekend | 12776683 | How about dinner this weekend? | ¿Qué tal una cena este fin de semana?
+en-es.green | 10545355 | Tom's car is green. | El coche de Tom es verde.
+en-es.song | 12361252 | Play a random song. | Pon una canción al azar.
+en-es.ring.jewelry | 10756504 | Did that ring you were looking for ever turn up? | ¿Apareció alguna vez ese anillo que tú buscabas?
+en-es.ring.sound | 12768550 | The doorbell rang unexpectedly. | El timbre sonó inesperadamente.
+en-es.dead | 7529473 | Tom is dead to me. | Tom está muerto para mí.
+en-es.afternoon | 8813360 | I spent Sunday afternoon at home. | Yo pasé la tarde del domingo en casa.
+en-es.clothes | 10141938 | The clothes are wet. | La ropa está mojada.
+en-es.dance | 8737618 | She sang and danced. | Ella cantó y bailó.
+en-es.sister | 10116613 | My sister is annoying. | Mi hermana es molesta.
+en-es.rock | 11011254 | These rocks are ancient. | Estas rocas son antiguas.
+en-es.dream | 10741582 | You were in my dream. | Tú estabas en mi sueño.
+en-es.easily | 10115996 | I get sunburned easily. | Yo me quemo fácilmente con el sol.
+en-es.garden | 11018580 | There used to be a garden here. | Antes había un jardín aquí.
+en-es.weight | 11889122 | How can I lose weight fast? | ¿Cómo puedo yo perder peso rápido?
+en-es.magazine | 12777267 | She writes music reviews for a magazine. | Ella escribe reseñas musicales para una revista.
+en-es.shape | 10153028 | Tom is in shape. | Tom está en forma.
+en-es.sea | 12768822 | The sea speaks softly. | El mar habla suavemente.
+en-es.smile | 12768218 | She smiled at the memory. | Ella sonrió al recordarlo.
+en-es.suddenly | 12768419 | The sky turned gray suddenly. | El cielo se volvió gris de repente.
+en-es.rich | 11036925 | Only the rich get credit. | Solo los ricos obtienen crédito.
+en-es.safe | 12389977 | Be safe out there. | Cuídate por ahí.
+en-es.heavy | 10147198 | My phone is heavy. | Mi teléfono es pesado.
+en-es.expensive | 10741556 | Why is it so expensive? | ¿Por qué es tan caro?
+en-es.cheap | 12247062 | This is super cheap. | Esto es baratísimo.
+en-es.edge | 12768573 | Mary stood at the water's edge. | Mary estaba al borde del agua.
+en-es.corner | 12434468 | We're at the corner of Park and Main. | Nosotros estamos en la esquina de Park y Main.
+en-es.quiet | 12768756 | Courage is quiet strength. | El coraje es una fuerza tranquila.
+en-es.dangerous | 9712193 | It's a dangerous time. | Es una época peligrosa.
+en-es.sick | 10112500 | Tom missed a lot of classes because he was sick. | Tom faltó a muchas clases porque él estaba enfermo.
+en-es.loud | 12110943 | I heard a loud thud. | Yo oí un golpe fuerte.
+en-es.guy | 10112479 | Does anyone here know this guy? | ¿Alguien aquí conoce a este muchacho?
+en-es.village | 12774881 | Floods destroyed the village. | Las inundaciones destruyeron la villa.
+en-es.run | lyra | I run every morning. | Yo corro todas las mañanas.
+en-es.however | lyra | I like it. However, it is expensive. | Me gusta. Sin embargo, es caro.
+en-es.shop | lyra | The shop is closed today. | La tienda está cerrada hoy.
+en-es.date.meeting | lyra | I have a date with her tonight. | Yo tengo una cita con ella esta noche.
+en-es.wide | lyra | The river is very wide. | El río es muy ancho.
+en-es.trip | lyra | We took a trip to the sea. | Nosotros hicimos un viaje al mar.
