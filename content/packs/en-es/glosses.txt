@@ -1,6 +1,9 @@
-# English -> Spanish glosses for the first Lyra pack (en-es). One word per line:  lemma | meaning ; meaning
-# - The lemma must be in the NGSL 1.2 list (content/ngsl). The build script keeps NGSL frequency order.
-# - First meaning is the most common one. Neutral Spanish (es); regional variants are listed where they differ.
+# English -> Spanish glosses for the first Lyra pack (en-es). One word per line:  term[#sense] | meaning ; variant | hint
+# - The term must be in the NGSL 1.2 list (content/ngsl). The build script keeps NGSL frequency order.
+# - Everything between ";" is one set of equivalent answers (synonyms, regional variants such as coche ; carro ; auto):
+#   any of them is accepted, the first is shown. A different sense of the word is a different line, with a "#sense"
+#   name that never changes (it is part of the word's permanent id) and a hint in Spanish saying which sense it is.
+# - A hint is required whenever two lines share a term or a Spanish meaning; the pack validator enforces it.
 # - Written for Lyra (drafted by Claude, to be reviewed by Lars). Status: see REVIEW.md.
 good | bueno
 people | gente ; personas
@@ -9,22 +12,24 @@ take | tomar ; llevar
 come | venir
 work | trabajar ; trabajo
 use | usar
-look | mirar ; parecer
+look | mirar | dirigir la vista
 want | querer
 give | dar
 new | nuevo
-way | manera ; camino
+way | manera ; modo
 find | encontrar
 day | día
 thing | cosa
 need | necesitar
-right | correcto ; derecho
-back | atrás ; espalda ; de vuelta
+right#correct | correcto | lo contrario de equivocado
+right#side | derecho ; derecha | lo contrario de izquierdo
+back#body | espalda | parte del cuerpo
+back#return | de vuelta ; atrás | volver a un lugar
 mean | significar ; querer decir
 child | niño ; niña
 tell | decir ; contar
 call | llamar
-show | mostrar ; enseñar
+show | mostrar
 life | vida
 man | hombre
 change | cambiar ; cambio
@@ -34,13 +39,13 @@ feel | sentir
 problem | problema
 write | escribir
 try | intentar
-leave | irse ; dejar
+leave | irse ; marcharse
 number | número
 help | ayudar ; ayuda
 ask | preguntar ; pedir
 meet | conocer ; reunirse
 start | empezar ; comenzar
-talk | hablar
+talk | charlar ; conversar
 put | poner
 old | viejo ; antiguo
 school | escuela ; colegio
@@ -50,15 +55,16 @@ end | final ; terminar
 live | vivir
 world | mundo
 week | semana
-play | jugar ; tocar
-home | casa ; hogar
-house | casa
+play#game | jugar | divertirse con un juego
+play#instrument | tocar | hacer música con un instrumento
+home | hogar ; casa | el lugar donde vives
+house | casa | el edificio
 woman | mujer
 book | libro
 family | familia
 seem | parecer
-let | dejar ; permitir
-keep | guardar ; mantener
+let | dejar
+keep | mantener ; conservar
 hear | oír
 big | grande
 small | pequeño
@@ -71,7 +77,6 @@ move | mover ; mudarse
 money | dinero
 friend | amigo ; amiga
 month | mes
-large | grande
 open | abrir ; abierto
 word | palabra
 read | leer
@@ -80,7 +85,7 @@ build | construir
 hold | sostener ; agarrar
 believe | creer
 love | amor ; amar
-job | trabajo ; empleo
+job | empleo ; puesto
 plan | plan
 buy | comprar
 understand | entender
@@ -88,22 +93,22 @@ thank | agradecer
 hour | hora
 room | habitación ; cuarto
 reason | razón ; motivo
-spend | gastar ; pasar
+spend | gastar
 head | cabeza
 car | coche ; carro ; auto
 learn | aprender
-night | noche
+night | noche | cuando está oscuro
 support | apoyar ; apoyo
 speak | hablar
 train | tren ; entrenar
 hard | difícil ; duro
-story | historia ; cuento
+story | cuento ; relato
 stand | estar de pie ; aguantar
 fall | caer ; caída
 water | agua
 send | enviar
 allow | permitir
-watch | mirar ; ver
+watch | mirar ; ver | observar con atención
 visit | visitar
 grow | crecer
 walk | caminar
@@ -112,17 +117,19 @@ mind | mente
 office | oficina
 stay | quedarse
 stop | parar ; detener
-light | luz ; ligero
+light#lamp | luz | lo contrario de oscuridad
+light#weight | ligero ; liviano | lo contrario de pesado
 remember | recordar
 answer | respuesta ; responder
 sit | sentarse
 letter | carta ; letra
 decide | decidir
 class | clase
-town | pueblo ; ciudad
+town | pueblo
 minute | minuto
 food | comida
-break | romper ; descanso
+break#snap | romper | partir en pedazos
+break#pause | descanso ; pausa | parada corta en una actividad
 clear | claro
 future | futuro
 color | color
@@ -133,7 +140,7 @@ eye | ojo
 music | música
 game | juego
 body | cuerpo
-wait | esperar
+wait | esperar ; aguardar | quedarse hasta que algo pase
 team | equipo
 easy | fácil
 add | añadir ; agregar
@@ -145,19 +152,20 @@ law | ley
 paper | papel
 war | guerra
 film | película
-morning | mañana
+morning | mañana | la parte del día antes del mediodía
 shop | tienda
 table | mesa
 father | padre
 die | morir
 cut | cortar
-girl | niña ; chica
+girl | chica ; muchacha
 join | unirse
 eat | comer
 phone | teléfono
 white | blanco
 draw | dibujar
-date | fecha ; cita
+date#calendar | fecha | día del calendario
+date#meeting | cita | encuentro con otra persona
 door | puerta
 outside | fuera ; afuera
 teacher | profesor ; maestro
@@ -166,13 +174,12 @@ enjoy | disfrutar
 death | muerte
 nice | agradable ; simpático
 picture | imagen ; foto ; cuadro
-boy | niño ; chico
+boy | chico ; muchacho
 happy | feliz
 road | carretera ; camino
 wish | desear ; deseo
 wear | llevar puesto ; vestir
-rest | descansar ; descanso
-kid | niño ; chico
+rest | descansar ; reposar
 teach | enseñar
 air | aire
 news | noticias
@@ -201,11 +208,10 @@ worry | preocuparse ; preocupación
 plant | planta
 paint | pintar ; pintura
 bed | cama
-evening | tarde ; noche
+evening | tarde ; noche | al final del día
 son | hijo
-guy | tipo ; chico
 yesterday | ayer
-tomorrow | mañana
+tomorrow | mañana | el día después de hoy
 window | ventana
 tree | árbol
 church | iglesia
@@ -221,7 +227,8 @@ fish | pez ; pescado
 cold | frío
 baby | bebé
 dog | perro
-fly | volar ; mosca
+fly#move | volar | moverse por el aire
+fly#insect | mosca | el insecto
 hot | caliente
 hair | pelo ; cabello
 dark | oscuro
@@ -239,29 +246,29 @@ green | verde
 black | negro
 star | estrella
 rock | roca ; piedra
-ring | anillo ; sonar
+ring#jewelry | anillo | joya para el dedo
+ring#sound | sonar | hacer un sonido, como un timbre
 song | canción
 dream | sueño ; soñar
 clothes | ropa
 weight | peso
 shape | forma
 mile | milla
-village | pueblo ; aldea
 brother | hermano
 trip | viaje
-touch | tocar
-middle | medio ; centro
+touch | tocar | con la mano
+middle | medio
 clean | limpio ; limpiar
 seat | asiento
 throw | lanzar ; tirar
 box | caja
 restaurant | restaurante
 newspaper | periódico
-afternoon | tarde
+afternoon | tarde | después del mediodía
 magazine | revista
 computer | computadora ; ordenador
 television | televisión
-card | tarjeta ; carta
+card | tarjeta
 ready | listo
 marry | casarse
 beautiful | hermoso ; bonito
@@ -272,7 +279,7 @@ question | pregunta
 member | miembro
 party | fiesta ; partido
 price | precio
-hope | esperar ; esperanza
+hope | esperar ; esperanza | desear que algo pase
 line | línea ; fila
 age | edad
 second | segundo
@@ -292,7 +299,7 @@ soon | pronto
 today | hoy
 far | lejos
 ago | hace
-maybe | quizás
+maybe | tal vez
 everything | todo
 everyone | todos
 someone | alguien
@@ -318,7 +325,7 @@ still | todavía
 only | solo
 also | también
 very | muy
-too | demasiado ; también
+too | demasiado
 quite | bastante
 really | realmente
 perhaps | quizás
@@ -332,7 +339,6 @@ suddenly | de repente
 easily | fácilmente
 quickly | rápidamente
 together | juntos
-away | lejos
 here | aquí
 where | dónde
 why | por qué
@@ -343,8 +349,8 @@ last | último
 next | siguiente
 both | ambos
 each | cada
-other | otro
-another | otro
+other | otro | los demás
+another | otro | uno más
 same | mismo
 own | propio
 many | muchos
@@ -363,10 +369,10 @@ young | joven
 bad | malo
 free | libre ; gratis
 real | real ; verdadero
-sure | seguro
+sure | seguro | sin dudas
 full | lleno
 special | especial
-strong | fuerte
+strong | fuerte | con mucha fuerza
 sorry | perdón ; lo siento
 sick | enfermo
 dangerous | peligroso
@@ -374,9 +380,9 @@ cheap | barato
 expensive | caro
 rich | rico
 heavy | pesado
-safe | seguro
+safe | seguro | sin peligro
 quiet | tranquilo ; callado
-loud | fuerte ; ruidoso
+loud | fuerte ; ruidoso | con mucho volumen
 wide | ancho
 deep | profundo
 top | cima ; parte superior
@@ -386,5 +392,5 @@ edge | borde
 center | centro
 level | nivel
 piece | pedazo ; trozo
-kind | tipo ; amable
+kind | amable
 type | tipo

@@ -23,33 +23,52 @@ function readNgslRanks() {
   return ranks;
 }
 
-/** `lemma | meaning ; meaning` per line; `#` starts a comment. */
-function readGlosses() {
-  const glosses = new Map();
+/**
+ * One word per line: `term[#sense] | meaning ; variant | hint`. `#` at the start of a line is a comment.
+ * The sense name is part of the word's permanent id, and is required when a term has more than one line.
+ */
+function readEntries() {
+  const entries = [];
   const lines = readFileSync(join(packDir, 'glosses.txt'), 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
     if (line.trim() === '' || line.startsWith('#')) return;
-    const [lemma, meanings, ...extra] = line.split(' | ');
+    const where = `glosses.txt line ${index + 1}`;
+    const [head, meanings, hint, ...extra] = line.split(' | ').map((part) => part.trim());
+    const [term, sense, ...moreSenses] = (head ?? '').split('#');
     const translations = (meanings ?? '').split(' ; ').map((m) => m.trim()).filter(Boolean);
-    if (!lemma || extra.length > 0 || translations.length === 0) {
-      throw new Error(`glosses.txt line ${index + 1}: expected "lemma | meaning ; meaning"`);
+    if (!term || moreSenses.length > 0 || sense === '' || translations.length === 0 || extra.length > 0 || hint === '') {
+      throw new Error(`${where}: expected "term[#sense] | meaning ; variant | hint"`);
     }
-    if (glosses.has(lemma.trim())) throw new Error(`glosses.txt line ${index + 1}: duplicate word "${lemma}"`);
-    glosses.set(lemma.trim(), translations);
+    entries.push({ term, sense, translations, hint });
   });
-  return glosses;
+
+  const uses = new Map();
+  for (const { term, sense } of entries) uses.set(term, [...(uses.get(term) ?? []), sense]);
+  for (const [term, senses] of uses) {
+    if (senses.length > 1 && senses.some((s) => s === undefined)) {
+      throw new Error(`"${term}" has several lines, so each needs a "#sense" name`);
+    }
+    if (new Set(senses).size !== senses.length) throw new Error(`"${term}" repeats a "#sense" name`);
+  }
+  return entries;
 }
 
 const ranks = readNgslRanks();
-const glosses = readGlosses();
+const entries = readEntries();
 
-for (const lemma of glosses.keys()) {
-  if (!ranks.has(lemma)) throw new Error(`"${lemma}" is not in the NGSL list, so its license is unknown. Remove it.`);
+for (const { term } of entries) {
+  if (!ranks.has(term)) throw new Error(`"${term}" is not in the NGSL list, so its license is unknown. Remove it.`);
 }
 
-const words = [...glosses.keys()]
-  .sort((a, b) => ranks.get(a) - ranks.get(b))
-  .map((lemma) => ({ id: `${TARGET_LANGUAGE}-${LEARNER_LANGUAGE}.${lemma}`, term: lemma, translations: glosses.get(lemma) }));
+const words = entries
+  .map((entry, position) => ({ entry, position }))
+  .sort((a, b) => ranks.get(a.entry.term) - ranks.get(b.entry.term) || a.position - b.position)
+  .map(({ entry: { term, sense, translations, hint } }) => ({
+    id: [`${TARGET_LANGUAGE}-${LEARNER_LANGUAGE}`, term, sense].filter(Boolean).join('.'),
+    term,
+    translations,
+    ...(hint ? { hint } : {}),
+  }));
 
 const pack = {
   formatVersion: 1,

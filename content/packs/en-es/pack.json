@@ -39,7 +39,8 @@
       "term": "other",
       "translations": [
         "otro"
-      ]
+      ],
+      "hint": "los demás"
     },
     {
       "id": "en-es.good",
@@ -125,9 +126,9 @@
       "id": "en-es.look",
       "term": "look",
       "translations": [
-        "mirar",
-        "parecer"
-      ]
+        "mirar"
+      ],
+      "hint": "dirigir la vista"
     },
     {
       "id": "en-es.want",
@@ -162,7 +163,7 @@
       "term": "way",
       "translations": [
         "manera",
-        "camino"
+        "modo"
       ]
     },
     {
@@ -222,12 +223,21 @@
       ]
     },
     {
-      "id": "en-es.right",
+      "id": "en-es.right.correct",
       "term": "right",
       "translations": [
-        "correcto",
-        "derecho"
-      ]
+        "correcto"
+      ],
+      "hint": "lo contrario de equivocado"
+    },
+    {
+      "id": "en-es.right.side",
+      "term": "right",
+      "translations": [
+        "derecho",
+        "derecha"
+      ],
+      "hint": "lo contrario de izquierdo"
     },
     {
       "id": "en-es.how",
@@ -237,13 +247,21 @@
       ]
     },
     {
-      "id": "en-es.back",
+      "id": "en-es.back.body",
       "term": "back",
       "translations": [
-        "atrás",
-        "espalda",
-        "de vuelta"
-      ]
+        "espalda"
+      ],
+      "hint": "parte del cuerpo"
+    },
+    {
+      "id": "en-es.back.return",
+      "term": "back",
+      "translations": [
+        "de vuelta",
+        "atrás"
+      ],
+      "hint": "volver a un lugar"
     },
     {
       "id": "en-es.mean",
@@ -329,8 +347,7 @@
       "id": "en-es.show",
       "term": "show",
       "translations": [
-        "mostrar",
-        "enseñar"
+        "mostrar"
       ]
     },
     {
@@ -387,8 +404,7 @@
       "id": "en-es.too",
       "term": "too",
       "translations": [
-        "demasiado",
-        "también"
+        "demasiado"
       ]
     },
     {
@@ -431,7 +447,7 @@
       "term": "leave",
       "translations": [
         "irse",
-        "dejar"
+        "marcharse"
       ]
     },
     {
@@ -498,7 +514,8 @@
       "id": "en-es.talk",
       "term": "talk",
       "translations": [
-        "hablar"
+        "charlar",
+        "conversar"
       ]
     },
     {
@@ -513,7 +530,8 @@
       "term": "another",
       "translations": [
         "otro"
-      ]
+      ],
+      "hint": "uno más"
     },
     {
       "id": "en-es.country",
@@ -610,20 +628,29 @@
       ]
     },
     {
-      "id": "en-es.play",
+      "id": "en-es.play.game",
       "term": "play",
       "translations": [
-        "jugar",
+        "jugar"
+      ],
+      "hint": "divertirse con un juego"
+    },
+    {
+      "id": "en-es.play.instrument",
+      "term": "play",
+      "translations": [
         "tocar"
-      ]
+      ],
+      "hint": "hacer música con un instrumento"
     },
     {
       "id": "en-es.home",
       "term": "home",
       "translations": [
-        "casa",
-        "hogar"
-      ]
+        "hogar",
+        "casa"
+      ],
+      "hint": "el lugar donde vives"
     },
     {
       "id": "en-es.never",
@@ -637,7 +664,8 @@
       "term": "house",
       "translations": [
         "casa"
-      ]
+      ],
+      "hint": "el edificio"
     },
     {
       "id": "en-es.woman",
@@ -678,8 +706,7 @@
       "id": "en-es.let",
       "term": "let",
       "translations": [
-        "dejar",
-        "permitir"
+        "dejar"
       ]
     },
     {
@@ -693,7 +720,6 @@
       "id": "en-es.kind",
       "term": "kind",
       "translations": [
-        "tipo",
         "amable"
       ]
     },
@@ -701,8 +727,8 @@
       "id": "en-es.keep",
       "term": "keep",
       "translations": [
-        "guardar",
-        "mantener"
+        "mantener",
+        "conservar"
       ]
     },
     {
@@ -856,13 +882,6 @@
       ]
     },
     {
-      "id": "en-es.large",
-      "term": "large",
-      "translations": [
-        "grande"
-      ]
-    },
-    {
       "id": "en-es.without",
       "term": "without",
       "translations": [
@@ -946,8 +965,8 @@
       "id": "en-es.job",
       "term": "job",
       "translations": [
-        "trabajo",
-        "empleo"
+        "empleo",
+        "puesto"
       ]
     },
     {
@@ -955,13 +974,6 @@
       "term": "plan",
       "translations": [
         "plan"
-      ]
-    },
-    {
-      "id": "en-es.away",
-      "term": "away",
-      "translations": [
-        "lejos"
       ]
     },
     {
@@ -1019,7 +1031,8 @@
       "translations": [
         "esperar",
         "esperanza"
-      ]
+      ],
+      "hint": "desear que algo pase"
     },
     {
       "id": "en-es.less",
@@ -1055,8 +1068,7 @@
       "id": "en-es.spend",
       "term": "spend",
       "translations": [
-        "gastar",
-        "pasar"
+        "gastar"
       ]
     },
     {
@@ -1122,7 +1134,8 @@
       "term": "night",
       "translations": [
         "noche"
-      ]
+      ],
+      "hint": "cuando está oscuro"
     },
     {
       "id": "en-es.support",
@@ -1159,7 +1172,8 @@
       "term": "sure",
       "translations": [
         "seguro"
-      ]
+      ],
+      "hint": "sin dudas"
     },
     {
       "id": "en-es.age",
@@ -1238,8 +1252,8 @@
       "id": "en-es.story",
       "term": "story",
       "translations": [
-        "historia",
-        "cuento"
+        "cuento",
+        "relato"
       ]
     },
     {
@@ -1306,7 +1320,8 @@
       "translations": [
         "mirar",
         "ver"
-      ]
+      ],
+      "hint": "observar con atención"
     },
     {
       "id": "en-es.visit",
@@ -1387,12 +1402,21 @@
       ]
     },
     {
-      "id": "en-es.light",
+      "id": "en-es.light.lamp",
       "term": "light",
       "translations": [
-        "luz",
-        "ligero"
-      ]
+        "luz"
+      ],
+      "hint": "lo contrario de oscuridad"
+    },
+    {
+      "id": "en-es.light.weight",
+      "term": "light",
+      "translations": [
+        "ligero",
+        "liviano"
+      ],
+      "hint": "lo contrario de pesado"
     },
     {
       "id": "en-es.remember",
@@ -1450,8 +1474,7 @@
       "id": "en-es.town",
       "term": "town",
       "translations": [
-        "pueblo",
-        "ciudad"
+        "pueblo"
       ]
     },
     {
@@ -1476,12 +1499,21 @@
       ]
     },
     {
-      "id": "en-es.break",
+      "id": "en-es.break.snap",
       "term": "break",
       "translations": [
-        "romper",
-        "descanso"
-      ]
+        "romper"
+      ],
+      "hint": "partir en pedazos"
+    },
+    {
+      "id": "en-es.break.pause",
+      "term": "break",
+      "translations": [
+        "descanso",
+        "pausa"
+      ],
+      "hint": "parada corta en una actividad"
     },
     {
       "id": "en-es.clear",
@@ -1596,8 +1628,10 @@
       "id": "en-es.wait",
       "term": "wait",
       "translations": [
-        "esperar"
-      ]
+        "esperar",
+        "aguardar"
+      ],
+      "hint": "quedarse hasta que algo pase"
     },
     {
       "id": "en-es.toward",
@@ -1726,7 +1760,8 @@
       "term": "morning",
       "translations": [
         "mañana"
-      ]
+      ],
+      "hint": "la parte del día antes del mediodía"
     },
     {
       "id": "en-es.war",
@@ -1803,21 +1838,22 @@
       "term": "strong",
       "translations": [
         "fuerte"
-      ]
+      ],
+      "hint": "con mucha fuerza"
     },
     {
       "id": "en-es.girl",
       "term": "girl",
       "translations": [
-        "niña",
-        "chica"
+        "chica",
+        "muchacha"
       ]
     },
     {
       "id": "en-es.maybe",
       "term": "maybe",
       "translations": [
-        "quizás"
+        "tal vez"
       ]
     },
     {
@@ -1856,12 +1892,20 @@
       ]
     },
     {
-      "id": "en-es.date",
+      "id": "en-es.date.calendar",
       "term": "date",
       "translations": [
-        "fecha",
+        "fecha"
+      ],
+      "hint": "día del calendario"
+    },
+    {
+      "id": "en-es.date.meeting",
+      "term": "date",
+      "translations": [
         "cita"
-      ]
+      ],
+      "hint": "encuentro con otra persona"
     },
     {
       "id": "en-es.door",
@@ -1942,8 +1986,8 @@
       "id": "en-es.boy",
       "term": "boy",
       "translations": [
-        "niño",
-        "chico"
+        "chico",
+        "muchacho"
       ]
     },
     {
@@ -1989,15 +2033,7 @@
       "term": "rest",
       "translations": [
         "descansar",
-        "descanso"
-      ]
-    },
-    {
-      "id": "en-es.kid",
-      "term": "kid",
-      "translations": [
-        "niño",
-        "chico"
+        "reposar"
       ]
     },
     {
@@ -2239,7 +2275,8 @@
       "translations": [
         "tarde",
         "noche"
-      ]
+      ],
+      "hint": "al final del día"
     },
     {
       "id": "en-es.son",
@@ -2256,14 +2293,6 @@
       ]
     },
     {
-      "id": "en-es.guy",
-      "term": "guy",
-      "translations": [
-        "tipo",
-        "chico"
-      ]
-    },
-    {
       "id": "en-es.yesterday",
       "term": "yesterday",
       "translations": [
@@ -2275,7 +2304,8 @@
       "term": "tomorrow",
       "translations": [
         "mañana"
-      ]
+      ],
+      "hint": "el día después de hoy"
     },
     {
       "id": "en-es.window",
@@ -2369,8 +2399,7 @@
       "id": "en-es.card",
       "term": "card",
       "translations": [
-        "tarjeta",
-        "carta"
+        "tarjeta"
       ]
     },
     {
@@ -2426,14 +2455,6 @@
       ]
     },
     {
-      "id": "en-es.village",
-      "term": "village",
-      "translations": [
-        "pueblo",
-        "aldea"
-      ]
-    },
-    {
       "id": "en-es.brother",
       "term": "brother",
       "translations": [
@@ -2474,14 +2495,14 @@
       "term": "touch",
       "translations": [
         "tocar"
-      ]
+      ],
+      "hint": "con la mano"
     },
     {
       "id": "en-es.middle",
       "term": "middle",
       "translations": [
-        "medio",
-        "centro"
+        "medio"
       ]
     },
     {
@@ -2557,12 +2578,20 @@
       ]
     },
     {
-      "id": "en-es.fly",
+      "id": "en-es.fly.move",
       "term": "fly",
       "translations": [
-        "volar",
+        "volar"
+      ],
+      "hint": "moverse por el aire"
+    },
+    {
+      "id": "en-es.fly.insect",
+      "term": "fly",
+      "translations": [
         "mosca"
-      ]
+      ],
+      "hint": "el insecto"
     },
     {
       "id": "en-es.hot",
@@ -2636,12 +2665,20 @@
       ]
     },
     {
-      "id": "en-es.ring",
+      "id": "en-es.ring.jewelry",
       "term": "ring",
       "translations": [
-        "anillo",
+        "anillo"
+      ],
+      "hint": "joya para el dedo"
+    },
+    {
+      "id": "en-es.ring.sound",
+      "term": "ring",
+      "translations": [
         "sonar"
-      ]
+      ],
+      "hint": "hacer un sonido, como un timbre"
     },
     {
       "id": "en-es.dead",
@@ -2655,7 +2692,8 @@
       "term": "afternoon",
       "translations": [
         "tarde"
-      ]
+      ],
+      "hint": "después del mediodía"
     },
     {
       "id": "en-es.clothes",
@@ -2764,7 +2802,8 @@
       "term": "safe",
       "translations": [
         "seguro"
-      ]
+      ],
+      "hint": "sin peligro"
     },
     {
       "id": "en-es.heavy",
@@ -2829,7 +2868,8 @@
       "translations": [
         "fuerte",
         "ruidoso"
-      ]
+      ],
+      "hint": "con mucho volumen"
     }
   ]
 }

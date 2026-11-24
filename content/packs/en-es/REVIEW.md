@@ -1,40 +1,53 @@
 # Review of the en-es pack (English for Spanish speakers)
 
-**Status: not reviewed.** The Spanish meanings in `glosses.txt` were drafted by Claude. Nothing here has been checked by
-Lars or a native speaker yet. Do not call the pack finished, and do not publish it, until the boxes below are ticked.
+**Status: not reviewed.** The Spanish meanings and hints in `glosses.txt` were drafted by Claude. Nothing here has been
+checked by Lars or a native speaker yet. Do not call the pack finished, and do not publish it, until the boxes are ticked.
 
-How to review: edit `glosses.txt` (format `word | meaning ; meaning`, first meaning = most common), run
-`npm run build:pack`, then `npm test`.
+How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Line format:
+`term[#sense] | meaning ; variant | hint`.
 
-## Check first: words where one Spanish word cannot cover the English one
+## How ambiguity is handled (decided, no review needed)
 
-Each of these has several senses; confirm the meanings listed and their order.
+- One line per **sense**. `right#correct` and `right#side` are two words, each with its own card and schedule.
+- Everything between `;` is **one set of equivalent answers** (synonyms and regional variants, for example
+  `coche ; carro ; auto`). Any of them is accepted; the first is the one shown.
+- If two lines share an English word or a Spanish meaning, **both need a hint** in Spanish. The pack validator rejects the
+  pack otherwise, so a clash cannot slip in.
+- The `#sense` name is part of the word's permanent id. Never rename one after the pack has shipped.
 
-- [ ] `right` (correcto ; derecho)  `back` (atrás ; espalda ; de vuelta)  `mean` (significar ; querer decir)
-- [ ] `light` (luz ; ligero)  `kind` (tipo ; amable)  `second` (segundo)  `rest` (descansar ; descanso)
-- [ ] `date` (fecha ; cita)  `season` (estación ; temporada)  `ring` (anillo ; sonar)  `rock` (roca ; piedra)
-- [ ] `fly` (volar ; mosca)  `bank` (banco)  `park` (parque)  `plant` (planta)  `pick` (elegir ; recoger)
-- [ ] `even` (incluso)  `still` (todavía)  `quite` (bastante)  `sorry` (perdón ; lo siento)
+## Check: the hints read naturally in Spanish
 
-## Check next: the same Spanish word for two English words
+Each of these has a hint a learner will see next to the word. Confirm the wording, and that it tells the senses apart.
 
-A game that goes Spanish to English cannot tell these apart, so decide how each should be handled (keep, or change one).
+- [ ] `right` (correcto / derecho)  `back` (espalda / de vuelta)  `light` (luz / ligero)  `date` (fecha / cita)
+- [ ] `ring` (anillo / sonar)  `fly` (volar / mosca)  `break` (romper / descanso)  `play` (jugar / tocar)  `touch` (tocar)
+- [ ] `hope` / `wait` (esperar)  `strong` / `loud` (fuerte)  `home` / `house` (casa)  `other` / `another` (otro)
+- [ ] `sure` / `safe` (seguro)  `morning` / `tomorrow` (mañana)  `evening` / `afternoon` / `night` (tarde, noche)
+- [ ] `look` / `watch` (mirar)
 
-- [ ] `mañana`: `morning` and `tomorrow`
-- [ ] `casa`: `home` and `house`   `grande`: `big` and `large`   `tipo`: `kind` and `type`
-- [ ] `niño`: `child`, `boy` and `kid`   `chico`: `boy`, `kid` and `guy`   `tarde`: `evening` and `afternoon`
-- [ ] `centro`: `middle` and `center`   `pueblo`: `town` and `village`   `historia`: `story` and `history`
-- [ ] `trabajo`: `work` and `job`   `hablar`: `talk` and `speak`   `mirar`: `look` and `watch`   `solo`, `lejos`, `también`
+## Check: choices I made to avoid a clash
 
-## Check last: regional choices
+To keep two English words from sharing one Spanish word, I gave them different Spanish words. Check each is natural, and
+tell me if a better Spanish word shared between them (with hints) would teach more.
 
-The pack uses plain `es` for everyone (CLAUDE.md, open decisions). Where regions differ, several meanings are listed:
+- [ ] `talk` = charlar ; conversar, `speak` = hablar
+- [ ] `maybe` = tal vez, `perhaps` = quizás   `also` = también, `too` = demasiado
+- [ ] `show` = mostrar, `teach` = enseñar   `keep` = mantener ; conservar, `save` = guardar ; ahorrar ; salvar
+- [ ] `story` = cuento ; relato, `history` = historia   `way` = manera ; modo, `road` = carretera ; camino
+- [ ] `boy` = chico ; muchacho, `girl` = chica ; muchacha, `child` = niño ; niña
+- [ ] `job` = empleo ; puesto, `work` = trabajar ; trabajo   `town` = pueblo, `city` = ciudad
+- [ ] `leave` = irse ; marcharse (no `dejar`), `let` = dejar, `allow` = permitir   `spend` = gastar, `pass` = pasar
+- [ ] `letter` = carta ; letra, `card` = tarjeta (no playing card)   `middle` = medio, `center` = centro   `rest` = descansar ; reposar
 
-- [ ] `car` (coche ; carro ; auto)  `computer` (computadora ; ordenador)  `drive` (conducir ; manejar)
-- [ ] `guy` (tipo ; chico)  `kid` (niño ; chico)  `husband` (esposo ; marido)
+## Check: words I dropped as redundant
+
+`large` (same as `big`), `kid` (same as `child`), `guy` (informal), `away`, `village` (same as `town` in Spanish).
+- [ ] Say if you want any of them back; each would need a hint or a distinct Spanish word.
 
 ## Also open
 
 - [ ] No example sentences yet (Tatoeba's CC0 sentences are the planned source; that needs a separate download approval).
 - [ ] No audio yet (a separate decision).
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
+- [ ] Games must use the hint: show it whenever a card's term or answer is shared (the pack's `hint` field is always
+      present in those cases), and accept every answer in `translations`.

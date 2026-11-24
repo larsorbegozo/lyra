@@ -62,15 +62,24 @@ describe('en-es pack', () => {
     return ranks;
   }
 
-  function glosses(): Map<string, string[]> {
-    const entries = readFileSync('content/packs/en-es/glosses.txt', 'utf8')
+  interface GlossLine {
+    id: string;
+    term: string;
+    translations: string[];
+    hint?: string;
+  }
+
+  /** Reads glosses.txt: `term[#sense] | meaning ; variant | hint`. The id follows from the term and the sense. */
+  function glosses(): GlossLine[] {
+    return readFileSync('content/packs/en-es/glosses.txt', 'utf8')
       .split(/\r?\n/)
       .filter((line) => line.trim() !== '' && !line.startsWith('#'))
-      .map((line): [string, string[]] => {
-        const [lemma, meanings] = line.split(' | ');
-        return [lemma.trim(), meanings.split(' ; ').map((m) => m.trim())];
+      .map((line) => {
+        const [head, meanings, hint] = line.split(' | ').map((part) => part.trim());
+        const [term, sense] = head.split('#');
+        const id = ['en-es', term, sense].filter(Boolean).join('.');
+        return { id, term, translations: meanings.split(' ; ').map((m) => m.trim()), ...(hint ? { hint } : {}) };
       });
-    return new Map(entries);
   }
 
   it('is a first pack of a few hundred words', () => {
@@ -91,14 +100,24 @@ describe('en-es pack', () => {
   });
 
   it('matches glosses.txt, so run `npm run build:pack` after editing the glosses', () => {
-    const source = glosses();
-    expect(pack.words.map((w) => [w.term, [...w.translations]])).toEqual(
-      expect.arrayContaining([...source.entries()]),
-    );
-    expect(pack.words).toHaveLength(source.size);
+    const fromPack = pack.words.map((w) => ({
+      id: w.id,
+      term: w.term,
+      translations: [...w.translations],
+      ...(w.hint ? { hint: w.hint } : {}),
+    }));
+    const byId = (a: GlossLine, b: GlossLine) => a.id.localeCompare(b.id);
+    expect([...fromPack].sort(byId)).toEqual([...glosses()].sort(byId));
   });
 
-  it('uses the id pattern <target>-<learner>.<word>', () => {
-    for (const word of pack.words) expect(word.id).toBe(`en-es.${word.term}`);
+  it('gives every sense of a repeated word its own id, ending in the sense name', () => {
+    const repeated = pack.words.filter((w) => pack.words.filter((o) => o.term === w.term).length > 1);
+    expect(repeated.length).toBeGreaterThan(0);
+    for (const word of repeated) expect(word.id).toMatch(new RegExp(`^en-es\\.${word.term}\\.[a-z]+$`));
+  });
+
+  it('keeps regional variants inside one word, so any of them is accepted', () => {
+    const car = pack.words.find((w) => w.id === 'en-es.car');
+    expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
   });
 });
