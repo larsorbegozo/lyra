@@ -1,0 +1,50 @@
+import type { SqlDatabase } from './sql-database';
+
+export interface StoredWord {
+  id: string;
+  term: string;
+  translations: readonly string[];
+  hint: string | null;
+  example: string | null;
+  exampleTranslation: string | null;
+}
+
+interface WordRow {
+  id: string;
+  term: string;
+  translations: string;
+  hint: string | null;
+  example: string | null;
+  example_translation: string | null;
+}
+
+function parseTranslations(raw: string, wordId: string): readonly string[] {
+  const value: unknown = JSON.parse(raw);
+  if (!Array.isArray(value) || !value.every((item): item is string => typeof item === 'string')) {
+    throw new Error(`Word "${wordId}" has translations that are not a list of strings.`);
+  }
+  return value;
+}
+
+/** How many words the learner can study (words dropped from a newer pack version are not counted). */
+export async function countWords(db: SqlDatabase): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM words WHERE deleted_at IS NULL', []);
+  return row?.n ?? 0;
+}
+
+/** The first `limit` words in the order their pack lists them (most frequent first). */
+export async function listWords(db: SqlDatabase, limit: number): Promise<StoredWord[]> {
+  const rows = await db.getAllAsync<WordRow>(
+    `SELECT id, term, translations, hint, example, example_translation FROM words
+     WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
+    [limit],
+  );
+  return rows.map((row) => ({
+    id: row.id,
+    term: row.term,
+    translations: parseTranslations(row.translations, row.id),
+    hint: row.hint,
+    example: row.example,
+    exampleTranslation: row.example_translation,
+  }));
+}

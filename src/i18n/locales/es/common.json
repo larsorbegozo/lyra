@@ -5,5 +5,14 @@
   "session": {
     "wordsLearned_one": "{{count}} palabra aprendida",
     "wordsLearned_other": "{{count}} palabras aprendidas"
+  },
+  "startup": {
+    "loading": "Preparando tus palabras…",
+    "failed": "No se pudieron preparar tus palabras. Cierra la app y vuelve a abrirla."
+  },
+  "home": {
+    "wordsReady_one": "{{count}} palabra lista",
+    "wordsReady_other": "{{count}} palabras listas",
+    "startedIn": "Lista en {{ms}} ms"
   }
 }
