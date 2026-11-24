@@ -1,4 +1,5 @@
 import { router, Stack } from 'expo-router';
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
@@ -37,6 +38,15 @@ export function StudySessionScreen() {
     return source === null ? null : { onPlay: () => clips.play(source), playing: clips.isPlaying(source) };
   };
   const close = () => router.back();
+
+  // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays
+  // only when the learner taps a speaker.
+  const introCard = phase.kind === 'intro' ? phase.card : null;
+  const { play } = clips;
+  useEffect(() => {
+    const source = introCard === null ? null : audioSource(introCard.packId, introCard.audio);
+    if (source !== null) play(source);
+  }, [introCard, play]);
 
   return (
     <View

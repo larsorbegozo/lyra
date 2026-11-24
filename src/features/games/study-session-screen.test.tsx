@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
+import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
@@ -15,8 +16,9 @@ import { DEFAULT_SESSION_SIZE } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+const mockPlayer = { replace: jest.fn(), play: jest.fn() };
 jest.mock('expo-audio', () => ({
-  useAudioPlayer: () => ({ replace: jest.fn(), play: jest.fn() }),
+  useAudioPlayer: () => mockPlayer,
   useAudioPlayerStatus: () => ({ playing: false }),
 }));
 jest.mock('expo-haptics', () => ({
@@ -72,6 +74,16 @@ describe('StudySessionScreen', () => {
     const db = await openWith(true);
     expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Salir de la sesión' })).toBeOnTheScreen();
+
+    // The first new word's recording plays by itself, once.
+    const [first] = (await listWords(db, 1)).map((word) => audioSource(word.packId, word.audio));
+    expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
+    expect(mockPlayer.replace).toHaveBeenCalledWith(first);
+    expect(mockPlayer.play).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    const [, second] = (await listWords(db, 2)).map((word) => audioSource(word.packId, word.audio));
+    expect(mockPlayer.replace).toHaveBeenCalledTimes(2);
+    expect(mockPlayer.replace).toHaveBeenLastCalledWith(second);
 
     await playThrough(db);
 

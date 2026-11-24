@@ -259,7 +259,10 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 | Session complete | short warm phrase | success notification |
 | Milestone (word mastered, pack done, streak 7/30/100…) | brighter phrase | success notification |
 
-- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it.
+- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it, with one exception: a new
+  word's recording plays once by itself when its GameCard introduces it (changed by Lars in writing, 24 November 2026).
+  It plays at the phone's media volume (Android gives no silent-mode signal without native code) and gets an off switch
+  in settings when settings exist. Example sentences, reviews and games never play audio by themselves.
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
@@ -464,7 +467,7 @@ Decided when building it (phase 4):
 - **Hints:** a word that shares a term or translation with another word shows its pack `hint` on its tile, as
   "other (Los demás)". This is not a "hint used" for the rating.
 - **New words** get their GameCard (word, translation, hint, example, both recordings, "Seguir") right before the round
-  they first appear in. Word audio plays only when the learner taps a speaker.
+  they first appear in. The word's recording plays once when its card appears (§7); everything else waits for a tap.
 - **Session end (until the results screen with the constellation exists):** "Sesión completa", how many words were right
   on the first try, "Listo" and "Seguir" (another session).
 
