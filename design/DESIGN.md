@@ -166,6 +166,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `buttonHeightCompact` | 48 | Ghost and inline buttons |
 | `answerTileMinHeight` | 64 | Answer tiles in games |
 | `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
+| `progressBarHeight` | 8 | Track of `ProgressBar` |
 | `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
 
 ### Elevation ("soft rounded + subtle depth")
@@ -261,7 +262,8 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 - 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it.
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
-- Haptics use `expo-haptics` (planned dependency, phase 4).
+- Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
+  event above to its haptic; the settings switch comes with the settings screen.
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -340,7 +342,15 @@ is ready, and nothing waits on it.
 ## 11. Components
 
 Each lives in `src/ui` and takes only tokens. Every component has light, dark, pressed, disabled (where it applies),
-largest-font and long-text states.
+largest-font and long-text states. In development builds, Home links to a component gallery (`/dev/components`) that shows
+every state with real pack words, in light and dark.
+
+- **ThemedText:** every piece of text, in one type-scale style and one palette color. Nothing sets `fontFamily` or a size
+  by hand.
+- **Press-down (shared by everything tappable):** the surface scales to 0.97 and drops one elevation level while pressed.
+  Color, border and scale changes run as Reanimated CSS transitions of `durationInstant` on the UI thread.
+- **IconButton:** 48dp round, one icon, a required accessibility label; a soft `primarySoft` fill when it is on (for
+  example audio playing).
 
 - **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
   `ghost` (text only). Pill shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary`
@@ -355,10 +365,12 @@ largest-font and long-text states.
   timer. Closing asks for confirmation only when answers would otherwise be unsaved; answers already given are kept.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
   `springSettle`.
-- **FeedbackSheet:** slides up from the bottom after each answer. Correct: check icon, short line, the word and its
-  translation, audio button, "Seguir". Wrong: X icon, "Era …" with the correct answer, audio, "Seguir". Never covers the
-  answer the learner gave.
-- **AudioButton:** 48dp round, speaker icon, label "Escuchar"; plays word or example audio; shows a playing state.
+- **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a 160 ms fade with reduce motion; leaves
+  with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
+  `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
+  icon, "Incorrecto", "Era **jacket**: chaqueta.", audio, "Seguir". Never covers the answer the learner gave.
+- **AudioButton:** an IconButton with the speaker icon and the label "Escuchar"; plays word or example audio; the on
+  state shows while it plays.
 - **StateBadge:** learning state icon + label (§5), colors from the state: Nueva `textMuted`, Aprendiendo `primary`,
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
@@ -381,7 +393,7 @@ largest-font and long-text states.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
-- `expo-haptics` (planned): haptics.
+- `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
 
 ## 13. Navigation
 
@@ -483,5 +495,6 @@ fixed for them:
 - Exact label thresholds (stability per state) are set with the scheduler data in phase 4.
 - Tab labels and all copy get a native-speaker review before the closed test.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
-- Duotone icon set and UI sounds: made later. Until then, a temporary open-licensed icon set (license recorded) and no UI
-  sounds; haptics and visuals carry the feedback.
+- Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
+  simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
+  visuals carry the feedback.

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { useAudioPlayer } from 'expo-audio';
 
 import { audioSource } from '@/data/audio-source';
@@ -8,6 +8,7 @@ import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
 import { createI18n } from '@/i18n/create-i18n';
+import { renderThemed } from '@/ui/render-themed';
 
 import { HomeScreen } from './home-screen';
 
@@ -31,7 +32,7 @@ async function showInstalledPack() {
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-02-01T09:00:00.000Z'));
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 123 });
-  await render(<HomeScreen />);
+  await renderThemed(<HomeScreen />);
 }
 
 describe('HomeScreen', () => {
@@ -42,7 +43,7 @@ describe('HomeScreen', () => {
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 123 });
     const [first] = BUNDLED_PACKS[0]!.words;
 
-    await render(<HomeScreen />);
+    await renderThemed(<HomeScreen />);
 
     expect(await screen.findByText(`${BUNDLED_PACKS[0]!.words.length} palabras listas`)).toBeTruthy();
     expect(screen.getByText('Lista en 123 ms')).toBeTruthy();

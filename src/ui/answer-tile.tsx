@@ -1,0 +1,124 @@
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
+
+import { Icon } from './icon';
+import type { IconName } from './icon';
+import { PressDown } from './press-down';
+import { duration, invisible, space, useTheme } from './theme';
+import type { Theme } from './theme';
+import { ThemedText } from './themed-text';
+
+export type AnswerTileState = 'idle' | 'selected' | 'correct' | 'wrong' | 'disabled';
+
+interface AnswerTileProps {
+  text: string;
+  state: AnswerTileState;
+  onPress: () => void;
+}
+
+/** Lines of `bodyStrong` before the text steps down to `body` (design/DESIGN.md §3). It still wraps after that. */
+const MAX_STRONG_LINES = 3;
+const DIMMED_CONTENT_OPACITY = 0.5;
+
+interface Look {
+  background: string;
+  borderColor: string;
+  borderWidth: number;
+  icon: { name: IconName; color: string } | null;
+  /** What a screen reader says: the result is spoken, not only shown in color. */
+  announce: ((text: string) => string) | null;
+}
+
+function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction): Look {
+  // In dark mode surfaces separate by a 1dp border instead of a shadow (design/DESIGN.md §4).
+  const resting: Look = {
+    background: colors.surface,
+    borderColor: scheme === 'dark' ? colors.border : invisible(colors.primary),
+    borderWidth: 1,
+    icon: null,
+    announce: null,
+  };
+  const looks: Record<AnswerTileState, Look> = {
+    idle: resting,
+    disabled: resting,
+    selected: { ...resting, background: colors.primarySoft, borderColor: colors.primary, borderWidth: 2 },
+    correct: {
+      background: colors.correctSoft,
+      borderColor: colors.correct,
+      borderWidth: 2,
+      icon: { name: 'check', color: colors.correct },
+      announce: (text) => t('answer.correct', { text }),
+    },
+    wrong: {
+      background: colors.wrongSoft,
+      borderColor: colors.wrong,
+      borderWidth: 2,
+      icon: { name: 'close', color: colors.wrong },
+      announce: (text) => t('answer.wrong', { text }),
+    },
+  };
+  return looks[state];
+}
+
+/** A tappable answer in a game (design/DESIGN.md §11). State is shown by color, border and icon, never color alone. */
+export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const look = lookFor(state, theme, t);
+  const disabled = state === 'disabled';
+  // The text that measured longer than MAX_STRONG_LINES; a new text starts in `bodyStrong` again.
+  const [tooLongFor, setTooLongFor] = useState<string | null>(null);
+  // Padding shrinks as the border grows, so the text does not move when the state changes.
+  const padding = { paddingHorizontal: space.s4 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
+
+  return (
+    <PressDown
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={look.announce?.(text) ?? text}
+      accessibilityState={{ selected: state === 'selected', disabled }}
+      surfaceStyle={(pressed) => [
+        styles.surface,
+        padding,
+        // Pressed drops one level; a tile that can no longer be answered rests flat.
+        disabled || pressed ? theme.elevation[0] : theme.elevation[1],
+        {
+          minHeight: theme.size.answerTileMinHeight,
+          borderRadius: theme.radius.lg,
+          backgroundColor: look.background,
+          borderColor: look.borderColor,
+          borderWidth: look.borderWidth,
+        },
+      ]}
+    >
+      <View style={[styles.content, disabled && styles.dimmed]}>
+        <ThemedText
+          variant={tooLongFor === text ? 'body' : 'bodyStrong'}
+          style={styles.text}
+          onTextLayout={(event) => {
+            if (tooLongFor !== text && event.nativeEvent.lines.length > MAX_STRONG_LINES) setTooLongFor(text);
+          }}
+        >
+          {text}
+        </ThemedText>
+        {look.icon !== null && (
+          // A fade, not a pop: allowed with reduce motion too (design/DESIGN.md §6).
+          <Animated.View key={look.icon.name} entering={FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)}>
+            <Icon name={look.icon.name} color={look.icon.color} size={theme.size.iconSm} />
+          </Animated.View>
+        )}
+      </View>
+    </PressDown>
+  );
+}
+
+const styles = StyleSheet.create({
+  surface: { justifyContent: 'center' },
+  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s2 },
+  dimmed: { opacity: DIMMED_CONTENT_OPACITY },
+  text: { textAlign: 'center', flexShrink: 1 },
+});

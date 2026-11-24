@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 
 import { audioSource } from '@/data/audio-source';
 import { countWords, listWords } from '@/data/word-repository';
@@ -8,6 +9,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { useClipPlayer } from '@/features/audio/use-clip-player';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
+import { Button } from '@/ui/button';
 
 const SAMPLE_SIZE = 5;
 
@@ -60,6 +62,7 @@ export function HomeScreen() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>{APP_NAME}</Text>
       <Text>{t('app.tagline')}</Text>
+      {__DEV__ && <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />}
       {wordCount !== null && (
         <>
           <Text style={styles.line}>{t('home.wordsReady', { count: wordCount })}</Text>

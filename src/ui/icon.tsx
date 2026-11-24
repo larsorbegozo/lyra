@@ -1,0 +1,60 @@
+import { Canvas, Group, Path } from '@shopify/react-native-skia';
+
+import { size as sizes } from './theme';
+
+interface IconShape {
+  /** Duotone soft fill, drawn at 25% of the icon color. */
+  fill?: string;
+  /** 2dp rounded strokes in the icon color. */
+  strokes: readonly string[];
+}
+
+// Drawn for Lyra on a 24dp grid (design/DESIGN.md §5); license: made for Lyra, see assets/icons/LICENSE.md.
+const shapes = {
+  check: { strokes: ['M5 12.5 L9.5 17 L19 7.5'] },
+  close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
+  speaker: {
+    fill: 'M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z',
+    strokes: ['M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z', 'M15.5 9 A4.5 4.5 0 0 1 15.5 15', 'M18.5 6.5 A8 8 0 0 1 18.5 17.5'],
+  },
+} satisfies Record<string, IconShape>;
+
+export type IconName = keyof typeof shapes;
+
+const GRID = 24;
+const STROKE_WIDTH = 2;
+const FILL_OPACITY = 0.25;
+
+interface IconProps {
+  name: IconName;
+  color: string;
+  size?: number;
+}
+
+/** A decorative duotone icon. Hidden from screen readers: the control around it carries the label. */
+export function Icon({ name, color, size = sizes.iconMd }: IconProps) {
+  const shape: IconShape = shapes[name];
+  return (
+    <Canvas
+      style={{ width: size, height: size }}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      <Group transform={[{ scale: size / GRID }]}>
+        {shape.fill !== undefined && <Path path={shape.fill} color={color} opacity={FILL_OPACITY} />}
+        {shape.strokes.map((path) => (
+          <Path
+            key={path}
+            path={path}
+            color={color}
+            style="stroke"
+            strokeWidth={STROKE_WIDTH}
+            strokeCap="round"
+            strokeJoin="round"
+          />
+        ))}
+      </Group>
+    </Canvas>
+  );
+}

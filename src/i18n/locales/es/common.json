@@ -4,7 +4,9 @@
   },
   "session": {
     "wordsLearned_one": "{{count}} palabra aprendida",
-    "wordsLearned_other": "{{count}} palabras aprendidas"
+    "wordsLearned_other": "{{count}} palabras aprendidas",
+    "close": "Salir de la sesión",
+    "progress": "{{done}} de {{total}}"
   },
   "startup": {
     "loading": "Preparando tus palabras…",
@@ -18,5 +20,37 @@
     "listenWordFor": "Escuchar «{{term}}»",
     "listenSentence": "Escuchar frase",
     "listenSentenceFor": "Escuchar la frase de «{{term}}»"
+  },
+  "answer": {
+    "correct": "{{text}}, correcta",
+    "wrong": "{{text}}, incorrecta"
+  },
+  "feedback": {
+    "correct": "Correcto",
+    "wrong": "Incorrecto",
+    "correctAnswer": "<strong>{{term}}</strong>: {{translation}}",
+    "wrongAnswer": "Era <strong>{{term}}</strong>: {{translation}}.",
+    "continue": "Seguir"
+  },
+  "audio": {
+    "listen": "Escuchar"
+  },
+  "dev": {
+    "open": "Ver componentes (solo en desarrollo)",
+    "title": "Componentes",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "buttons": "Botones",
+    "tiles": "Respuestas",
+    "tilesHint": "Toca una respuesta para cambiar su estado.",
+    "feedback": "Feedback",
+    "showCorrect": "Mostrar correcta",
+    "showWrong": "Mostrar incorrecta",
+    "advance": "Avanzar progreso",
+    "primary": "Principal",
+    "secondary": "Secundario",
+    "ghost": "Discreto",
+    "disabled": "Desactivado",
+    "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas"
   }
 }

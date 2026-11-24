@@ -1,0 +1,152 @@
+import { Redirect, Stack } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { audioSource } from '@/data/audio-source';
+import { countWords, listWords } from '@/data/word-repository';
+import type { StoredWord } from '@/data/word-repository';
+import { useClipPlayer } from '@/features/audio/use-clip-player';
+import { useDatabase } from '@/features/startup/database-provider';
+import { AnswerTile } from '@/ui/answer-tile';
+import type { AnswerTileState } from '@/ui/answer-tile';
+import { Button } from '@/ui/button';
+import { FeedbackSheet } from '@/ui/feedback-sheet';
+import type { AnswerOutcome } from '@/ui/feedback-sheet';
+import { SessionHeader } from '@/ui/session-header';
+import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
+import type { ColorScheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
+
+const tileStates: readonly AnswerTileState[] = ['idle', 'selected', 'correct', 'wrong', 'disabled'];
+const SESSION_SIZE = 20;
+
+const longest = (words: readonly StoredWord[], text: (word: StoredWord) => string) =>
+  words.reduce((best, word) => (text(word).length > text(best).length ? word : best));
+
+/** Real words from the installed pack: the first one, and the ones with the longest term and translation. */
+function useSampleWords(): StoredWord[] {
+  const { db } = useDatabase();
+  const [words, setWords] = useState<StoredWord[]>([]);
+  useEffect(() => {
+    let active = true;
+    countWords(db)
+      .then((count) => listWords(db, count))
+      .then(
+        (all) => {
+          if (!active || all.length === 0) return;
+          const picks = [all[0], longest(all, (w) => w.term), longest(all, (w) => w.translations.join(' / '))];
+          setWords([...new Map(picks.map((word) => [word.id, word])).values()]);
+        },
+        (error: unknown) => console.error('The sample words could not be read.', error),
+      );
+    return () => {
+      active = false;
+    };
+  }, [db]);
+  return words;
+}
+
+/**
+ * Development-only screen that shows every shared component in each of its states, with real pack words, in light and
+ * dark, so they can be checked on the phone (including at the largest system font) before a game uses them.
+ */
+export function ComponentGallery() {
+  const [scheme, setScheme] = useState<ColorScheme>('light');
+  if (!__DEV__) return <Redirect href="/" />;
+  return (
+    <ThemeProvider scheme={scheme}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <Gallery onScheme={setScheme} />
+    </ThemeProvider>
+  );
+}
+
+function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const words = useSampleWords();
+  const play = useClipPlayer();
+  const [done, setDone] = useState(3);
+  const [states, setStates] = useState<Record<string, AnswerTileState>>({});
+  const [feedback, setFeedback] = useState<AnswerOutcome | null>(null);
+
+  const cycle = (key: string) =>
+    setStates((current) => {
+      const next = tileStates[(tileStates.indexOf(current[key] ?? 'idle') + 1) % tileStates.length];
+      return { ...current, [key]: next };
+    });
+
+  const word = words[0];
+  const clip = word ? audioSource(word.packId, word.audio) : null;
+
+  return (
+    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <SessionHeader done={done} total={SESSION_SIZE} onClose={() => setDone(0)} />
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s10 }]}>
+        <ThemedText variant="display" accessibilityRole="header">
+          {t('dev.title')}
+        </ThemedText>
+        <View style={styles.row}>
+          <Button variant="secondary" label={t('dev.themeLight')} onPress={() => onScheme('light')} />
+          <Button variant="secondary" label={t('dev.themeDark')} onPress={() => onScheme('dark')} />
+        </View>
+        <Button variant="ghost" label={t('dev.advance')} onPress={() => setDone((n) => (n + 1) % (SESSION_SIZE + 1))} />
+
+        <ThemedText variant="title">{t('dev.buttons')}</ThemedText>
+        <Button variant="primary" label={t('dev.primary')} onPress={() => undefined} />
+        <Button variant="secondary" label={t('dev.secondary')} icon="speaker" onPress={() => undefined} />
+        <Button variant="ghost" label={t('dev.ghost')} onPress={() => undefined} />
+        <Button variant="secondary" label={t('dev.disabled')} disabled onPress={() => undefined} />
+        <Button variant="secondary" label={t('dev.longLabel')} onPress={() => undefined} />
+
+        <ThemedText variant="title">{t('dev.tiles')}</ThemedText>
+        <ThemedText variant="caption" color="textMuted">
+          {t('dev.tilesHint')}
+        </ThemedText>
+        {words.map((sample) => (
+          <View key={sample.id} style={styles.pair}>
+            {[sample.term, sample.translations.join(' / ')].map((text, side) => {
+              const key = `${sample.id}:${side}`;
+              return (
+                <View key={key} style={styles.half}>
+                  <AnswerTile text={text} state={states[key] ?? 'idle'} onPress={() => cycle(key)} />
+                </View>
+              );
+            })}
+          </View>
+        ))}
+
+        <ThemedText variant="title">{t('dev.feedback')}</ThemedText>
+        <View style={styles.row}>
+          <Button variant="secondary" label={t('dev.showCorrect')} onPress={() => setFeedback('correct')} />
+          <Button variant="secondary" label={t('dev.showWrong')} onPress={() => setFeedback('wrong')} />
+        </View>
+      </ScrollView>
+      {/* The container stays mounted so the sheet's own exit animation runs when it is removed. */}
+      <View style={styles.sheetArea} pointerEvents="box-none">
+        {feedback !== null && word !== undefined && (
+          <FeedbackSheet
+            key={feedback}
+            outcome={feedback}
+            term={word.term}
+            translation={word.translations.join(' / ')}
+            audio={clip === null ? null : { onPlay: () => play(clip), playing: false }}
+            onContinue={() => setFeedback(null)}
+          />
+        )}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s6 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s3 },
+  pair: { flexDirection: 'row', gap: space.s3 },
+  half: { flex: 1 },
+  sheetArea: { position: 'absolute', start: 0, end: 0, bottom: 0 },
+});
