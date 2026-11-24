@@ -1,0 +1,47 @@
+// Space, shape, size and elevation tokens from design/DESIGN.md §4.
+import type { ViewStyle } from 'react-native';
+
+import type { Palette } from './colors';
+
+/** Spacing scale in dp: s0 … s10. Nothing uses a value outside it. */
+export const space = { s0: 0, s1: 4, s2: 8, s3: 12, s4: 16, s5: 20, s6: 24, s7: 32, s8: 40, s9: 48, s10: 64 } as const;
+
+/** Side gutter of a screen. */
+export const screenGutter = space.s5;
+
+export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 } as const;
+
+export const size = {
+  /** 🔒 Minimum touch target in both directions. */
+  touchMin: 48,
+  buttonHeight: 56,
+  buttonHeightCompact: 48,
+  answerTileMinHeight: 64,
+  tabBarHeight: 64,
+  iconSm: 20,
+  iconMd: 24,
+  iconLg: 32,
+} as const;
+
+/** Scale of a pressed element (the press-down). */
+export const pressedScale = 0.97;
+
+export type ElevationLevel = 0 | 1 | 2;
+
+/**
+ * The style of an elevation level for a palette. Light mode uses a soft shadow of the `text` color; dark mode has no
+ * shadow and separates surfaces by tone and a 1dp border. Shadow blur is converted to React Native's radius (half).
+ */
+export function elevationStyle(level: ElevationLevel, scheme: 'light' | 'dark', palette: Palette): ViewStyle {
+  if (level === 0) return {};
+  if (scheme === 'dark') {
+    return {
+      backgroundColor: level === 2 ? palette.surfaceRaised : palette.surface,
+      borderWidth: 1,
+      borderColor: palette.border,
+    };
+  }
+  return level === 1
+    ? { shadowColor: palette.text, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 4, elevation: 2 }
+    : { shadowColor: palette.text, shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.1, shadowRadius: 10, elevation: 6 };
+}

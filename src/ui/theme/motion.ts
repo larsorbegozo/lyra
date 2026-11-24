@@ -1,0 +1,41 @@
+// Motion tokens from design/DESIGN.md §6. Durations in ms; springs as Reanimated 4 `withSpring` duration configs.
+
+export const duration = {
+  /** Press feedback, toggles. */
+  instant: 100,
+  /** Small fades, exits. */
+  fast: 160,
+  /** Screen and sheet entry, most transitions. */
+  base: 240,
+  /** Large movement, constellation reveal steps. */
+  slow: 360,
+  /** Results and milestone sequences: each step is 600–1200 ms, the whole sequence at most `celebrateMax`. */
+  celebrateMin: 600,
+  celebrateMax: 1200,
+  celebrateSequenceMax: 2500,
+} as const;
+
+/** Cubic-bezier control points [x1, y1, x2, y2], for `Easing.bezier(...)`. */
+export const ease = {
+  /** Things that move on screen. */
+  standard: [0.2, 0, 0, 1],
+  /** Arriving. */
+  enter: [0, 0, 0, 1],
+  /** Leaving. Use about 70% of the matching enter duration. */
+  exit: [0.3, 0, 1, 1],
+} as const;
+
+/** Leaving takes this share of the matching enter duration. */
+export const exitDurationShare = 0.7;
+
+export const spring = {
+  /** Correct match pop, badges appearing, stars brightening. */
+  pop: { dampingRatio: 0.55, duration: 350 },
+  /** Tiles sliding into place, drag release. */
+  settle: { dampingRatio: 0.8, duration: 400 },
+  /** Sheets, cards, anything that must not wobble. */
+  soft: { dampingRatio: 1, duration: 300 },
+} as const;
+
+/** The fade that replaces springs and slides when the system's reduce-motion setting is on. */
+export const reducedMotionFadeDuration = duration.fast;

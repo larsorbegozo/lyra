@@ -49,28 +49,37 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | --- | --- | --- | --- |
 | `background` | `#FAF8F3` | `#121027` | Screen background |
 | `surface` | `#FFFFFF` | `#1C1A36` | Cards, sheets, answer tiles |
+| `surfaceRaised` | `#FFFFFF` | `#24224A` | `surface` one step lighter in dark mode (the `elevation2` surface); same as `surface` in light |
 | `surfaceSunken` | `#F2EFE7` | `#0C0B1C` | Wells, tracks of progress bars, inputs |
 | `border` | `#E4E0D6` | `#2E2B4D` | Hairlines, tile outlines in dark mode |
 | `text` | `#17152B` | `#F2F0FA` | Primary text |
 | `textMuted` | `#5E5B73` | `#A8A4C4` | Secondary text, captions |
 | `textDisabled` | `#A3A0B3` | `#5D5A7A` | Disabled labels (rare, see components) |
-| `primary` | `#5B4BE8` | `#6E5FFA` | Main action, active tab, focus |
+| `primary` | `#5B4BE8` | `#6C5DFA` | Main action, active tab icon, focus ring, borders (fills and non-text) |
+| `primaryText` | `#5B4BE8` | `#9185FF` | Text and icons in the brand color on `background`, `surface` and `primarySoft` (links, active tab label, "Aprendiendo") |
 | `primaryPressed` | `#4A3BD1` | `#5D4EE6` | Pressed main action |
 | `primarySoft` | `#ECEAFD` | `#2A2558` | Selected state, soft highlight |
 | `onPrimary` | `#FFFFFF` | `#FFFFFF` | Text and icons on `primary` |
 | `star` | `#F5B83D` | `#FFD06B` | Stars, mastered words, celebration. Fills and icons only, never small text on light |
 | `starText` | `#8A5A00` | `#FFD06B` | Text that must read as "star" (e.g. "Dominada") |
-| `correct` | `#12865A` | `#3CCB8C` | Correct answer: icon, border, text |
+| `correct` | `#0F7A52` | `#3CCB8C` | Correct answer: icon, border, text |
 | `correctSoft` | `#E3F5EC` | `#0F3326` | Correct answer: background |
-| `wrong` | `#D93A41` | `#FF6B70` | Wrong answer: icon, border, text |
+| `wrong` | `#C42B33` | `#FF6B70` | Wrong answer: icon, border, text |
 | `wrongSoft` | `#FCE8E8` | `#3A1619` | Wrong answer: background |
-| `hint` | `#B86E00` | `#FFB547` | Hint used: icon, text |
+| `hint` | `#9E5A00` | `#FFB547` | Hint used: icon, text |
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
 | `sky` | `#1C1A3A` | `#0A0918` | Constellation backgrounds (the sky is always night, also in light mode) |
 
 🔒 **Contrast:** body text and icons at least 4.5:1 against their background, large text (24sp+, or 19sp bold) and non-text
-UI at least 3:1, in both themes. `src/ui/theme` gets a test that checks every text/background pair it declares.
+UI at least 3:1, in both themes. `src/ui/theme` has a test (`contrast.test.ts`) that checks every text/background pair it declares in `contrastPairs`;
+add a pair there when a component starts using a new combination.
+
+*Corrections made when the test first ran (24 November 2026):* in light mode `correct`, `wrong` and `hint` were below 4.5:1
+on their soft backgrounds (4.0, 3.9, 3.6) and are now `#0F7A52`, `#C42B33` and `#9E5A00`. In dark mode no single indigo
+could be both a filled button under white text and readable brand-colored text, so `primary` moved to `#6C5DFA` (white on it
+is 4.6:1) and the new `primaryText` (`#9185FF`) carries brand-colored text. `textDisabled` is exempt (disabled controls),
+and `star` on light surfaces is decorative: it appears on the night `sky`, or next to a label in `starText`.
 
 🔒 **Semantic colors are reserved.** `correct`, `wrong` and `hint` appear only for answer feedback and learning state, never
 as decoration, category or brand color. Red never means anything except "wrong".
@@ -107,7 +116,8 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 | UI: everything else | **Figtree** | 400, 600, 700 |
 
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
-(already installed). 🔒 Only these four font files ship; another family or weight is a change to this file.
+(already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
+optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship; another family or weight is a change to this file.
 
 ### Scale
 
@@ -164,7 +174,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | --- | --- | --- |
 | `elevation0` | none | none |
 | `elevation1` | shadow y 2, blur 8, `text` at 6% | none, `border` 1dp |
-| `elevation2` | shadow y 6, blur 20, `text` at 10% | `surface` one step lighter (`#24224A`), `border` 1dp |
+| `elevation2` | shadow y 6, blur 20, `text` at 10% | `surfaceRaised` (`#24224A`), `border` 1dp |
 
 Cards and answer tiles sit at `elevation1`; sheets and the focused game card at `elevation2`. Nothing goes higher. When
 pressed, an element drops one level and scales to 0.97 (the press-down).

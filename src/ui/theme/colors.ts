@@ -1,0 +1,190 @@
+// Color tokens from design/DESIGN.md §2. Values live only here (the lint rule allows literals in src/ui/theme).
+
+export type ColorScheme = 'light' | 'dark';
+
+export interface Palette {
+  background: string;
+  surface: string;
+  /** `surface` one step lighter in dark mode (the elevation2 surface); the same as `surface` in light mode. */
+  surfaceRaised: string;
+  surfaceSunken: string;
+  border: string;
+  text: string;
+  textMuted: string;
+  /** Disabled labels. Disabled controls are exempt from contrast rules, so no pair is declared for it. */
+  textDisabled: string;
+  primary: string;
+  /** Text and icons in the brand color on `background`, `surface` and `primarySoft` (equal to `primary` in light mode). */
+  primaryText: string;
+  primaryPressed: string;
+  primarySoft: string;
+  onPrimary: string;
+  star: string;
+  starText: string;
+  correct: string;
+  correctSoft: string;
+  wrong: string;
+  wrongSoft: string;
+  hint: string;
+  hintSoft: string;
+  scrim: string;
+  /** Constellation backgrounds: the sky is always night, also in light mode. */
+  sky: string;
+}
+
+export const lightPalette: Palette = {
+  background: '#FAF8F3',
+  surface: '#FFFFFF',
+  surfaceRaised: '#FFFFFF',
+  surfaceSunken: '#F2EFE7',
+  border: '#E4E0D6',
+  text: '#17152B',
+  textMuted: '#5E5B73',
+  textDisabled: '#A3A0B3',
+  primary: '#5B4BE8',
+  primaryText: '#5B4BE8',
+  primaryPressed: '#4A3BD1',
+  primarySoft: '#ECEAFD',
+  onPrimary: '#FFFFFF',
+  star: '#F5B83D',
+  starText: '#8A5A00',
+  correct: '#0F7A52',
+  correctSoft: '#E3F5EC',
+  wrong: '#C42B33',
+  wrongSoft: '#FCE8E8',
+  hint: '#9E5A00',
+  hintSoft: '#FFF1D6',
+  scrim: 'rgba(23, 21, 43, 0.48)',
+  sky: '#1C1A3A',
+};
+
+export const darkPalette: Palette = {
+  background: '#121027',
+  surface: '#1C1A36',
+  surfaceRaised: '#24224A',
+  surfaceSunken: '#0C0B1C',
+  border: '#2E2B4D',
+  text: '#F2F0FA',
+  textMuted: '#A8A4C4',
+  textDisabled: '#5D5A7A',
+  primary: '#6C5DFA',
+  primaryText: '#9185FF',
+  primaryPressed: '#5D4EE6',
+  primarySoft: '#2A2558',
+  onPrimary: '#FFFFFF',
+  star: '#FFD06B',
+  starText: '#FFD06B',
+  correct: '#3CCB8C',
+  correctSoft: '#0F3326',
+  wrong: '#FF6B70',
+  wrongSoft: '#3A1619',
+  hint: '#FFB547',
+  hintSoft: '#3A2A0C',
+  scrim: 'rgba(0, 0, 0, 0.6)',
+  sky: '#0A0918',
+};
+
+/** The fixed list of category color keys. A pack stores one of these keys, never a hex value. */
+export const categoryColorKeys = ['coral', 'amber', 'lime', 'teal', 'sky', 'violet', 'magenta', 'cocoa'] as const;
+export type CategoryColorKey = (typeof categoryColorKeys)[number];
+
+export interface CategoryColor {
+  /** Vivid fill: cards, constellation tint. */
+  fill: string;
+  soft: string;
+  /** Readable text on `soft`. */
+  text: string;
+}
+
+export const lightCategoryColors: Record<CategoryColorKey, CategoryColor> = {
+  coral: { fill: '#F2603F', soft: '#FDE9E3', text: '#A8321A' },
+  amber: { fill: '#F5A524', soft: '#FEF2DC', text: '#8A5300' },
+  lime: { fill: '#7CB342', soft: '#EEF6E3', text: '#3F6B12' },
+  teal: { fill: '#14B8A6', soft: '#DDF6F2', text: '#0B6E63' },
+  sky: { fill: '#3B9BF5', soft: '#E2F0FE', text: '#1A5FA8' },
+  violet: { fill: '#8B5CF6', soft: '#EFE8FE', text: '#5B2DC2' },
+  magenta: { fill: '#E0459B', soft: '#FCE6F2', text: '#A11F69' },
+  cocoa: { fill: '#A0785A', soft: '#F3ECE6', text: '#6B4A31' },
+};
+
+export const darkCategoryColors: Record<CategoryColorKey, CategoryColor> = {
+  coral: { fill: '#FF7A5C', soft: '#3A1A12', text: '#FFB09C' },
+  amber: { fill: '#FFB547', soft: '#3A2A0C', text: '#FFD08A' },
+  lime: { fill: '#9CCC65', soft: '#1F2E10', text: '#C5E3A0' },
+  teal: { fill: '#2DD4BF', soft: '#0D2F2B', text: '#99EBDD' },
+  sky: { fill: '#5AAEFF', soft: '#0F2440', text: '#A8D2FF' },
+  violet: { fill: '#A584FF', soft: '#251A47', text: '#CDBBFF' },
+  magenta: { fill: '#F06BB4', soft: '#3D1029', text: '#F9B3DA' },
+  cocoa: { fill: '#C29B7C', soft: '#2E2219', text: '#E2C8B3' },
+};
+
+export type ContrastKind = 'text' | 'largeText' | 'nonText';
+
+/** Minimum contrast ratio per kind (design/DESIGN.md §2, 🔒). */
+export const contrastMinimum: Record<ContrastKind, number> = { text: 4.5, largeText: 3, nonText: 3 };
+
+export interface ContrastPair {
+  /** Human-readable name, shown when the test fails. */
+  name: string;
+  kind: ContrastKind;
+  foreground: (palette: Palette, category: Record<CategoryColorKey, CategoryColor>) => string;
+  background: (palette: Palette, category: Record<CategoryColorKey, CategoryColor>) => string;
+}
+
+const pair = (
+  name: string,
+  kind: ContrastKind,
+  foreground: ContrastPair['foreground'],
+  background: ContrastPair['background'],
+): ContrastPair => ({ name, kind, foreground, background });
+
+const textOn = (foreground: keyof Palette, background: keyof Palette, kind: ContrastKind = 'text') =>
+  pair(`${foreground} on ${background}`, kind, (p) => p[foreground], (p) => p[background]);
+
+/**
+ * Every foreground/background combination the design uses. The theme test checks each one in both color schemes.
+ * Add the pair here when a component starts using a new combination.
+ */
+export const contrastPairs: readonly ContrastPair[] = [
+  // Body text and captions on the screen and on cards, wells and selected states.
+  textOn('text', 'background'),
+  textOn('text', 'surface'),
+  textOn('text', 'surfaceRaised'),
+  textOn('text', 'surfaceSunken'),
+  textOn('text', 'primarySoft'),
+  textOn('textMuted', 'background'),
+  textOn('textMuted', 'surface'),
+  textOn('textMuted', 'surfaceRaised'),
+  textOn('textMuted', 'surfaceSunken'),
+  // Actions.
+  textOn('onPrimary', 'primary'),
+  textOn('onPrimary', 'primaryPressed'),
+  textOn('primaryText', 'background'),
+  textOn('primaryText', 'surface'),
+  textOn('primaryText', 'surfaceRaised'),
+  textOn('primaryText', 'primarySoft'),
+  textOn('primary', 'background', 'nonText'),
+  textOn('primary', 'surface', 'nonText'),
+  textOn('primary', 'surfaceRaised', 'nonText'),
+  textOn('primary', 'surfaceSunken', 'nonText'),
+  textOn('primary', 'primarySoft', 'nonText'),
+  // Learning state ("Dominada" label) and the gold star on the night sky.
+  textOn('starText', 'background'),
+  textOn('starText', 'surface'),
+  textOn('star', 'sky', 'nonText'),
+  // Answer feedback: text and icons on their soft background, and icons and borders on cards.
+  textOn('correct', 'correctSoft'),
+  textOn('wrong', 'wrongSoft'),
+  textOn('hint', 'hintSoft'),
+  textOn('correct', 'surface', 'nonText'),
+  textOn('wrong', 'surface', 'nonText'),
+  textOn('hint', 'surface', 'nonText'),
+  textOn('text', 'correctSoft'),
+  textOn('text', 'wrongSoft'),
+  textOn('text', 'hintSoft'),
+  // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).
+  ...categoryColorKeys.flatMap((key) => [
+    pair(`category ${key} text on soft`, 'text', (_, c) => c[key].text, (_, c) => c[key].soft),
+    pair(`category ${key} fill on sky`, 'nonText', (_, c) => c[key].fill, (p) => p.sky),
+  ]),
+];
