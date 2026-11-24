@@ -21,8 +21,16 @@ export interface PackWord {
   id: string;
   /** The word in the target language. */
   term: string;
-  /** One or more meanings, in the learner's language. */
+  /**
+   * Equivalent answers in the learner's language: synonyms and regional variants (`coche`, `carro`, `auto`). Any of
+   * them is accepted as correct, and the first is the one shown. A different sense of the word is a different word.
+   */
   translations: readonly string[];
+  /**
+   * Tells the learner which sense is meant, in the learner's language (for example `lo contrario de izquierdo`).
+   * Required whenever another word in the pack has the same term or shares a translation.
+   */
+  hint?: string;
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;

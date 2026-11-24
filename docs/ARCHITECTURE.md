@@ -48,7 +48,9 @@ as versioned files from Supabase Storage.
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
   first session works without a connection; other packs download.
   The file format (version 1) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
-  with a missing source or license for any kind of content it uses. `importPack` (`src/data`) installs a pack or a newer
+  with a missing source or license for any kind of content it uses. One word is one sense: two senses of a term are two
+  words with their own ids and cards. The `translations` of a word are equivalent answers (synonyms, regional variants),
+  all accepted. Words that share a term or a translation must carry a `hint` that tells the senses apart. `importPack` (`src/data`) installs a pack or a newer
   version in one transaction: words are upserted by their stable id, words dropped from a newer version are soft-deleted,
   and a word id already used by another pack is refused.
 - **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).

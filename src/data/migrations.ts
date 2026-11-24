@@ -84,4 +84,11 @@ export const MIGRATIONS: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
     `,
   },
+  {
+    version: 2,
+    sql: `
+      -- Tells the learner which sense of a word a card means (pack words that share a term or a translation).
+      ALTER TABLE words ADD COLUMN hint TEXT;
+    `,
+  },
 ];
