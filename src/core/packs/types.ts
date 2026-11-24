@@ -27,8 +27,9 @@ export interface PackWord {
    */
   translations: readonly string[];
   /**
-   * Tells the learner which sense is meant, in the learner's language (for example `lo contrario de izquierdo`).
-   * Required whenever another word in the pack has the same term or shares a translation.
+   * Optional text that tells the learner which sense is meant, in the learner's language (for example
+   * `lo contrario de izquierdo`). A game that shows words as text uses it when `findAmbiguousWords` lists the word;
+   * a game that shows an image does not need it.
    */
   hint?: string;
   example?: string;

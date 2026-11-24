@@ -144,31 +144,6 @@ function requireUniqueIds(words: readonly PackWord[], c: Checker): void {
   }
 }
 
-/**
- * A learner must always be able to tell which sense a card means. Two words that share a term (`right`, correct vs
- * the side) or a translation (`mañana`, morning vs tomorrow) would look identical in one direction of a game, so
- * each of them needs a hint. Matching ignores case and surrounding spaces.
- */
-function requireHintsWhereAmbiguous(words: readonly PackWord[], c: Checker): void {
-  const sharing = new Map<string, PackWord[]>();
-  const add = (key: string, word: PackWord) => sharing.set(key, [...(sharing.get(key) ?? []), word]);
-  for (const word of words) {
-    add(`term "${word.term.trim().toLowerCase()}"`, word);
-    for (const translation of new Set(word.translations.map((t) => t.trim().toLowerCase()))) {
-      add(`translation "${translation}"`, word);
-    }
-  }
-  const reported = new Set<string>();
-  for (const [what, group] of sharing) {
-    if (group.length < 2) continue;
-    for (const word of group) {
-      if (word.hint !== undefined || reported.has(word.id)) continue;
-      reported.add(word.id);
-      c.fail('words', `"${word.id}" needs a "hint": it shares ${what} with another word`);
-    }
-  }
-}
-
 /** Validates data that crossed a boundary (a file, a download) and returns it typed, or throws PackFormatError. */
 export function parsePack(input: unknown): Pack {
   const c = new Checker();
@@ -199,7 +174,6 @@ export function parsePack(input: unknown): Pack {
 
   requireSources(sources, words, c);
   requireUniqueIds(words, c);
-  requireHintsWhereAmbiguous(words, c);
 
   if (c.issues.length > 0 || !targetLanguage || !learnerLanguage || !title || typeof version !== 'number') {
     throw new PackFormatError(c.issues);

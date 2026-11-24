@@ -11,13 +11,13 @@ How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Li
 - One line per **sense**. `right#correct` and `right#side` are two words, each with its own card and schedule.
 - Everything between `;` is **one set of equivalent answers** (synonyms and regional variants, for example
   `coche ; carro ; auto`). Any of them is accepted; the first is the one shown.
-- If two lines share an English word or a Spanish meaning, **both need a hint** in Spanish. The pack validator rejects the
-  pack otherwise, so a clash cannot slip in.
+- Where two lines share an English word or a Spanish meaning, I wrote a **hint** in Spanish for both. Hints are optional
+  for the validator: a text game shows them (`findAmbiguousWords` says which words need one), an image game ignores them.
 - The `#sense` name is part of the word's permanent id. Never rename one after the pack has shipped.
 
 ## Check: the hints read naturally in Spanish
 
-Each of these has a hint a learner will see next to the word. Confirm the wording, and that it tells the senses apart.
+Each of these has a hint that text games will show next to the word. Confirm the wording, and that it tells the senses apart.
 
 - [ ] `right` (correcto / derecho)  `back` (espalda / de vuelta)  `light` (luz / ligero)  `date` (fecha / cita)
 - [ ] `ring` (anillo / sonar)  `fly` (volar / mosca)  `break` (romper / descanso)  `play` (jugar / tocar)  `touch` (tocar)
@@ -49,5 +49,5 @@ tell me if a better Spanish word shared between them (with hints) would teach mo
 - [ ] No example sentences yet (Tatoeba's CC0 sentences are the planned source; that needs a separate download approval).
 - [ ] No audio yet (a separate decision).
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
-- [ ] Games must use the hint: show it whenever a card's term or answer is shared (the pack's `hint` field is always
-      present in those cases), and accept every answer in `translations`.
+- [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
+      every game accepts every answer in `translations`.

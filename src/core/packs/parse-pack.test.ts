@@ -155,53 +155,20 @@ describe('parsePack', () => {
   });
 });
 
-describe('parsePack: ambiguous words need a hint', () => {
-  function withWords(words: Record<string, unknown>[]): unknown {
-    return { ...validPack(), words };
-  }
-
-  it('accepts two senses of the same term when both have a hint', () => {
-    const pack = parsePack(
-      withWords([
-        { id: 'en-es.right.correct', term: 'right', translations: ['correcto'], hint: 'lo contrario de equivocado' },
-        { id: 'en-es.right.side', term: 'right', translations: ['derecho'], hint: 'lo contrario de izquierdo' },
-      ]),
-    );
-    expect(pack.words.map((w) => w.hint)).toEqual(['lo contrario de equivocado', 'lo contrario de izquierdo']);
-  });
-
-  it('rejects two words with the same term when a hint is missing, naming the word', () => {
-    expect(
-      issuesOf(
-        withWords([
-          { id: 'a', term: 'right', translations: ['correcto'], hint: 'lo contrario de equivocado' },
-          { id: 'b', term: 'Right ', translations: ['derecho'] },
-        ]),
-      ),
-    ).toEqual(['words: "b" needs a "hint": it shares term "right" with another word']);
-  });
-
-  it('rejects two words that share a translation, in any letter case, unless both have a hint', () => {
-    const words = [
-      { id: 'a', term: 'morning', translations: ['mañana'] },
-      { id: 'b', term: 'tomorrow', translations: ['Mañana'] },
-    ];
-    expect(issuesOf(withWords(words))).toEqual([
-      'words: "a" needs a "hint": it shares translation "mañana" with another word',
-      'words: "b" needs a "hint": it shares translation "mañana" with another word',
-    ]);
-    expect(issuesOf(withWords(words.map((w) => ({ ...w, hint: 'una pista' }))))).toEqual([]);
-  });
-
-  it('accepts regional variants inside one word without a hint', () => {
-    expect(
-      issuesOf(withWords([{ id: 'a', term: 'car', translations: ['coche', 'carro', 'auto'] }])),
-    ).toEqual([]);
+describe('parsePack: hints', () => {
+  it('accepts a hint, and accepts words that clash without one (a game decides whether a hint is needed)', () => {
+    const pack = parsePack({
+      ...validPack(),
+      words: [
+        { id: 'a', term: 'morning', translations: ['mañana'], hint: 'antes del mediodía' },
+        { id: 'b', term: 'tomorrow', translations: ['mañana'] },
+      ],
+    });
+    expect(pack.words.map((w) => w.hint)).toEqual(['antes del mediodía', undefined]);
   });
 
   it('rejects a blank hint', () => {
-    expect(issuesOf(withWords([{ id: 'a', term: 'a', translations: ['a'], hint: ' ' }]))).toEqual([
-      'words[0].hint: must be a non-empty string',
-    ]);
+    const words = [{ id: 'a', term: 'a', translations: ['a'], hint: ' ' }];
+    expect(issuesOf({ ...validPack(), words })).toEqual(['words[0].hint: must be a non-empty string']);
   });
 });

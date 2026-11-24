@@ -3,7 +3,8 @@
 # - Everything between ";" is one set of equivalent answers (synonyms, regional variants such as coche ; carro ; auto):
 #   any of them is accepted, the first is shown. A different sense of the word is a different line, with a "#sense"
 #   name that never changes (it is part of the word's permanent id) and a hint in Spanish saying which sense it is.
-# - A hint is required whenever two lines share a term or a Spanish meaning; the pack validator enforces it.
+# - Write a hint wherever two lines share a term or a Spanish meaning. Hints are optional for the validator: games that
+#   show text use them, games with images do not need them.
 # - Written for Lyra (drafted by Claude, to be reviewed by Lars). Status: see REVIEW.md.
 good | bueno
 people | gente ; personas
