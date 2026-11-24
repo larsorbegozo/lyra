@@ -29,7 +29,7 @@ describe('migrate', () => {
     const db = createTestDatabase();
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
-    expect(await tables(db)).toEqual(['cards', 'review_events', 'word_packs', 'words']);
+    expect(await tables(db)).toEqual(['cards', 'device_meta', 'review_events', 'word_packs', 'words']);
   });
 
   it('is safe to run again on every app start', async () => {

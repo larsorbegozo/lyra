@@ -38,7 +38,12 @@ export interface ReviewEvent {
   /** The learner's local calendar date, `YYYY-MM-DD`. */
   localDate: string;
   deviceId: string;
-  packVersion: string;
+  /** BCP 47 code of the language taught, from the word's pack. */
+  targetLanguage: string;
+  /** BCP 47 code of the language the translations are in, from the word's pack. */
+  learnerLanguage: string;
+  /** Version of the word's pack when the answer was given. Word ids are stable across versions. */
+  packVersion: number;
 }
 
 export type CardPhase = 'new' | 'learning' | 'review' | 'relearning';

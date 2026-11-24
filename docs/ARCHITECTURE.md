@@ -41,6 +41,20 @@ as versioned files from Supabase Storage.
 - **Scheduler wrapper**: the only place that imports ts-fsrs. Fuzz off or seeded, so replays are deterministic. Keeping
   the raw events means schedules can be recomputed with any future algorithm.
 - **Replay**: rebuilds every card's state from its ordered events. Used on a new device and to verify sync.
+- **Answer** (`answer` in `src/core/learning`): turns one `GameResult` into its review event and the card's next state,
+  advancing the card exactly as replay would, so the cached `cards` row always equals a replay of the word's events
+  (a test checks this after a whole session).
+
+## Sessions
+
+- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then new words
+  in pack order; reviews fill the space when new words run out. A wrong first try brings the word back once, three items
+  later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
+- **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt
+  saves the event and the card in one transaction (`saveAnswer`) before the session moves on. Retries store nothing.
+- **Ids and device**: every event id is a UUIDv7 made on the device; its random bits come from SQLite's `randomblob()`
+  (the OS secure source), so no crypto library is needed. The device id is made once and kept in `device_meta`.
+  `local_date` is the device's calendar date at the moment of the answer.
 
 ## Data
 
