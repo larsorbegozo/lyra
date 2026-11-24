@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import { Icon } from './icon';
@@ -26,34 +27,38 @@ interface Look {
   background: string;
   borderColor: string;
   borderWidth: number;
-  elevated: boolean;
   icon: { name: IconName; color: string } | null;
-  dimmed: boolean;
+  /** What a screen reader says: the result is spoken, not only shown in color. */
+  announce: ((text: string) => string) | null;
 }
 
-function lookFor(state: AnswerTileState, { colors, scheme }: Theme): Look {
+function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction): Look {
   // In dark mode surfaces separate by a 1dp border instead of a shadow (design/DESIGN.md §4).
-  const restingBorder = scheme === 'dark' ? colors.border : 'transparent';
+  const resting: Look = {
+    background: colors.surface,
+    borderColor: scheme === 'dark' ? colors.border : 'transparent',
+    borderWidth: 1,
+    icon: null,
+    announce: null,
+  };
   const looks: Record<AnswerTileState, Look> = {
-    idle: { background: colors.surface, borderColor: restingBorder, borderWidth: 1, elevated: true, icon: null, dimmed: false },
-    selected: { background: colors.primarySoft, borderColor: colors.primary, borderWidth: 2, elevated: true, icon: null, dimmed: false },
+    idle: resting,
+    disabled: resting,
+    selected: { ...resting, background: colors.primarySoft, borderColor: colors.primary, borderWidth: 2 },
     correct: {
       background: colors.correctSoft,
       borderColor: colors.correct,
       borderWidth: 2,
-      elevated: true,
       icon: { name: 'check', color: colors.correct },
-      dimmed: false,
+      announce: (text) => t('answer.correct', { text }),
     },
     wrong: {
       background: colors.wrongSoft,
       borderColor: colors.wrong,
       borderWidth: 2,
-      elevated: true,
       icon: { name: 'close', color: colors.wrong },
-      dimmed: false,
+      announce: (text) => t('answer.wrong', { text }),
     },
-    disabled: { background: colors.surface, borderColor: restingBorder, borderWidth: 1, elevated: false, icon: null, dimmed: true },
   };
   return looks[state];
 }
@@ -62,24 +67,25 @@ function lookFor(state: AnswerTileState, { colors, scheme }: Theme): Look {
 export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const look = lookFor(state, theme);
+  const look = lookFor(state, theme, t);
+  const disabled = state === 'disabled';
   // The text that measured longer than MAX_STRONG_LINES; a new text starts in `bodyStrong` again.
   const [tooLongFor, setTooLongFor] = useState<string | null>(null);
-  const label = state === 'correct' ? t('answer.correct', { text }) : state === 'wrong' ? t('answer.wrong', { text }) : text;
   // Padding shrinks as the border grows, so the text does not move when the state changes.
   const padding = { paddingHorizontal: space.s4 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
 
   return (
     <PressDown
       onPress={onPress}
-      disabled={state === 'disabled'}
+      disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ selected: state === 'selected', disabled: state === 'disabled' }}
+      accessibilityLabel={look.announce?.(text) ?? text}
+      accessibilityState={{ selected: state === 'selected', disabled }}
       surfaceStyle={(pressed) => [
         styles.surface,
         padding,
-        look.elevated && !pressed ? theme.elevation[1] : theme.elevation[0],
+        // Pressed drops one level; a tile that can no longer be answered rests flat.
+        disabled || pressed ? theme.elevation[0] : theme.elevation[1],
         {
           minHeight: theme.size.answerTileMinHeight,
           borderRadius: theme.radius.lg,
@@ -89,7 +95,7 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
         },
       ]}
     >
-      <View style={[styles.content, look.dimmed && styles.dimmed]}>
+      <View style={[styles.content, disabled && styles.dimmed]}>
         <ThemedText
           variant={tooLongFor === text ? 'body' : 'bodyStrong'}
           style={styles.text}

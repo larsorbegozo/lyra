@@ -24,37 +24,17 @@ interface Look {
   background: (pressed: boolean) => string;
   border: string;
   label: keyof Palette;
-  minHeight: number;
 }
 
-function lookFor(variant: ButtonVariant, disabled: boolean, { colors, size }: Theme): Look {
+function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): Look {
   if (disabled) {
-    return {
-      background: () => (variant === 'ghost' ? 'transparent' : colors.surfaceSunken),
-      border: 'transparent',
-      label: 'textDisabled',
-      minHeight: variant === 'ghost' ? size.buttonHeightCompact : size.buttonHeight,
-    };
+    const background = variant === 'ghost' ? 'transparent' : colors.surfaceSunken;
+    return { background: () => background, border: 'transparent', label: 'textDisabled' };
   }
   const looks: Record<ButtonVariant, Look> = {
-    primary: {
-      background: (pressed) => (pressed ? colors.primaryPressed : colors.primary),
-      border: 'transparent',
-      label: 'onPrimary',
-      minHeight: size.buttonHeight,
-    },
-    secondary: {
-      background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface),
-      border: colors.border,
-      label: 'text',
-      minHeight: size.buttonHeight,
-    },
-    ghost: {
-      background: (pressed) => (pressed ? colors.primarySoft : 'transparent'),
-      border: 'transparent',
-      label: 'primaryText',
-      minHeight: size.buttonHeightCompact,
-    },
+    primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary' },
+    secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text' },
+    ghost: { background: (pressed) => (pressed ? colors.primarySoft : 'transparent'), border: 'transparent', label: 'primaryText' },
   };
   return looks[variant];
 }
@@ -63,6 +43,7 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors, size }: Th
 export function Button({ label, onPress, variant, icon, disabled = false, accessibilityHint }: ButtonProps) {
   const theme = useTheme();
   const look = lookFor(variant, disabled, theme);
+  const minHeight = variant === 'ghost' ? theme.size.buttonHeightCompact : theme.size.buttonHeight;
   return (
     <PressDown
       onPress={onPress}
@@ -73,7 +54,7 @@ export function Button({ label, onPress, variant, icon, disabled = false, access
       accessibilityState={{ disabled }}
       surfaceStyle={(pressed) => [
         styles.surface,
-        { minHeight: look.minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.radius.pill },
+        { minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.radius.pill },
       ]}
     >
       {icon !== undefined && <Icon name={icon} color={theme.colors[look.label]} size={theme.size.iconSm} />}

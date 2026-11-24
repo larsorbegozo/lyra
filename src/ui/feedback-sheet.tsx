@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AudioButton } from './audio-button';
 import { Button } from './button';
 import { Icon } from './icon';
+import type { IconName } from './icon';
 import { duration, ease, exitDurationShare, screenGutter, space, spring, useTheme } from './theme';
 import type { Palette } from './theme';
 import { ThemedText } from './themed-text';
@@ -32,10 +33,10 @@ interface FeedbackSheetProps {
   onContinue: () => void;
 }
 
-const looks: Record<AnswerOutcome, { icon: 'check' | 'close'; tone: keyof Palette; background: keyof Palette }> = {
-  correct: { icon: 'check', tone: 'correct', background: 'correctSoft' },
-  wrong: { icon: 'close', tone: 'wrong', background: 'wrongSoft' },
-};
+const looks = {
+  correct: { icon: 'check', tone: 'correct', background: 'correctSoft', title: 'feedback.correct', answer: 'feedback.correctAnswer' },
+  wrong: { icon: 'close', tone: 'wrong', background: 'wrongSoft', title: 'feedback.wrong', answer: 'feedback.wrongAnswer' },
+} as const satisfies Record<AnswerOutcome, { icon: IconName; tone: keyof Palette; background: keyof Palette; title: string; answer: string }>;
 
 /** Slides up from below its own height with `springSoft` (no wobble). */
 function slideUpSoft(values: EntryAnimationsValues): LayoutAnimation {
@@ -84,13 +85,13 @@ export function FeedbackSheet({ outcome, term, translation, audio, onContinue }:
       <View style={styles.headline}>
         <Icon name={look.icon} color={theme.colors[look.tone]} size={theme.size.iconLg} />
         <ThemedText variant="heading" color={look.tone} accessibilityRole="header" style={styles.flexText}>
-          {t(outcome === 'correct' ? 'feedback.correct' : 'feedback.wrong')}
+          {t(look.title)}
         </ThemedText>
       </View>
       <View style={styles.answer}>
         <ThemedText variant="body" style={styles.flexText}>
           <Trans
-            i18nKey={outcome === 'correct' ? 'feedback.correctAnswer' : 'feedback.wrongAnswer'}
+            i18nKey={look.answer}
             values={{ term, translation }}
             components={{ strong: <ThemedText variant="bodyStrong" /> }}
           />
