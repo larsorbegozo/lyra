@@ -71,12 +71,17 @@ describe('en-es pack', () => {
     expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
   });
 
-  it('gives almost every word an example that ends like a sentence and has a translation', () => {
-    const withExample = pack.words.filter((w) => w.example !== undefined);
-    expect(withExample.length).toBeGreaterThanOrEqual(350);
-    for (const word of withExample) {
+  it('gives every word an example that ends like a sentence and has a translation', () => {
+    for (const word of pack.words) {
+      expect(word.example).toBeDefined();
       expect(word.example).toMatch(/[.?!]$/);
       expect(word.exampleTranslation).toMatch(/[.?!]$/);
+    }
+  });
+
+  it('writes every hint with a capital first letter', () => {
+    for (const word of pack.words) {
+      if (word.hint !== undefined) expect(word.hint).toMatch(/^\p{Lu}/u);
     }
   });
 });

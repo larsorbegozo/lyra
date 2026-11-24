@@ -4,7 +4,7 @@
 #   any of them is accepted, the first is shown. A different sense of the word is a different line, with a "#sense"
 #   name that never changes (it is part of the word's permanent id) and a hint in Spanish saying which sense it is.
 # - Write a hint wherever two lines share a term or a Spanish meaning. Hints are optional for the validator: games that
-#   show text use them, games with images do not need them.
+#   show text use them, games with images do not need them. A hint starts with a capital letter and has no final period.
 # - Written for Lyra (drafted by Claude, to be reviewed by Lars). Status: see REVIEW.md.
 good | bueno
 people | gente ; personas
@@ -13,7 +13,7 @@ take | tomar ; llevar
 come | venir
 work | trabajar ; trabajo
 use | usar
-look | mirar | dirigir la vista
+look | mirar | Dirigir la vista
 want | querer
 give | dar
 new | nuevo
@@ -22,10 +22,10 @@ find | encontrar
 day | día
 thing | cosa
 need | necesitar
-right#correct | correcto | lo contrario de equivocado
-right#side | derecho ; derecha | lo contrario de izquierdo
-back#body | espalda | parte del cuerpo
-back#return | de vuelta ; atrás | volver a un lugar
+right#correct | correcto | Lo contrario de equivocado
+right#side | derecho ; derecha | Lo contrario de izquierdo
+back#body | espalda | Parte posterior del cuerpo humano
+back#return | de vuelta ; atrás | Volver a un lugar
 mean | significar ; querer decir
 child | niño ; niña
 tell | decir ; contar
@@ -56,10 +56,10 @@ end | final ; terminar
 live | vivir
 world | mundo
 week | semana
-play#game | jugar | divertirse con un juego
-play#instrument | tocar | hacer música con un instrumento
-home | hogar ; casa | el lugar donde vives
-house | casa | el edificio
+play#game | jugar | Divertirse con un juego
+play#instrument | tocar | Hacer música con un instrumento
+home | hogar ; casa | El lugar donde vives
+house | casa | El edificio
 woman | mujer
 book | libro
 family | familia
@@ -98,7 +98,7 @@ spend | gastar
 head | cabeza
 car | coche ; carro ; auto
 learn | aprender
-night | noche | cuando está oscuro
+night | noche | Cuando está oscuro
 support | apoyar ; apoyo
 speak | hablar
 train | tren ; entrenar
@@ -109,7 +109,7 @@ fall | caer ; caída
 water | agua
 send | enviar
 allow | permitir
-watch | mirar ; ver | observar con atención
+watch | mirar ; ver | Observar con atención
 visit | visitar
 grow | crecer
 walk | caminar
@@ -118,8 +118,8 @@ mind | mente
 office | oficina
 stay | quedarse
 stop | parar ; detener
-light#lamp | luz | lo contrario de oscuridad
-light#weight | ligero ; liviano | lo contrario de pesado
+light#lamp | luz | Lo contrario de oscuridad
+light#weight | ligero ; liviano | Lo contrario de pesado
 remember | recordar
 answer | respuesta ; responder
 sit | sentarse
@@ -129,8 +129,8 @@ class | clase
 town | pueblo
 minute | minuto
 food | comida
-break#snap | romper | partir en pedazos
-break#pause | descanso ; pausa | parada corta en una actividad
+break#snap | romper | Partir en pedazos
+break#pause | descanso ; pausa | Parada corta en una actividad
 clear | claro
 future | futuro
 color | color
@@ -141,7 +141,7 @@ eye | ojo
 music | música
 game | juego
 body | cuerpo
-wait | esperar ; aguardar | quedarse hasta que algo pase
+wait | esperar ; aguardar | Quedarse hasta que algo pase
 team | equipo
 easy | fácil
 add | añadir ; agregar
@@ -153,7 +153,7 @@ law | ley
 paper | papel
 war | guerra
 film | película
-morning | mañana | la parte del día antes del mediodía
+morning | mañana | La parte del día antes del mediodía
 shop | tienda
 table | mesa
 father | padre
@@ -165,8 +165,8 @@ eat | comer
 phone | teléfono
 white | blanco
 draw | dibujar
-date#calendar | fecha | día del calendario
-date#meeting | cita | encuentro con otra persona
+date#calendar | fecha | Día del calendario
+date#meeting | cita | Encuentro con otra persona
 door | puerta
 outside | fuera ; afuera
 teacher | profesor ; maestro
@@ -175,7 +175,9 @@ enjoy | disfrutar
 death | muerte
 nice | agradable ; simpático
 picture | imagen ; foto ; cuadro
-boy | chico ; muchacho
+boy | chico ; muchacho | Un niño o un joven
+guy | muchacho | Un hombre, de manera informal
+village | villa
 happy | feliz
 road | carretera ; camino
 wish | desear ; deseo
@@ -209,10 +211,10 @@ worry | preocuparse ; preocupación
 plant | planta
 paint | pintar ; pintura
 bed | cama
-evening | tarde ; noche | al final del día
+evening | tarde ; noche | Al final del día
 son | hijo
 yesterday | ayer
-tomorrow | mañana | el día después de hoy
+tomorrow | mañana | El día después de hoy
 window | ventana
 tree | árbol
 church | iglesia
@@ -228,8 +230,8 @@ fish | pez ; pescado
 cold | frío
 baby | bebé
 dog | perro
-fly#move | volar | moverse por el aire
-fly#insect | mosca | el insecto
+fly#move | volar | Moverse por el aire
+fly#insect | mosca | El insecto
 hot | caliente
 hair | pelo ; cabello
 dark | oscuro
@@ -247,8 +249,8 @@ green | verde
 black | negro
 star | estrella
 rock | roca ; piedra
-ring#jewelry | anillo | joya para el dedo
-ring#sound | sonar | hacer un sonido, como un timbre
+ring#jewelry | anillo | Joya para el dedo
+ring#sound | sonar | Hacer un sonido, como un timbre
 song | canción
 dream | sueño ; soñar
 clothes | ropa
@@ -257,7 +259,7 @@ shape | forma
 mile | milla
 brother | hermano
 trip | viaje
-touch | tocar | con la mano
+touch | tocar | Uno de los cinco sentidos, con la mano
 middle | medio
 clean | limpio ; limpiar
 seat | asiento
@@ -265,7 +267,7 @@ throw | lanzar ; tirar
 box | caja
 restaurant | restaurante
 newspaper | periódico
-afternoon | tarde | después del mediodía
+afternoon | tarde | Después del mediodía
 magazine | revista
 computer | computadora ; ordenador
 television | televisión
@@ -280,7 +282,7 @@ question | pregunta
 member | miembro
 party | fiesta ; partido
 price | precio
-hope | esperar ; esperanza | desear que algo pase
+hope | esperar ; esperanza | Desear que algo pase
 line | línea ; fila
 age | edad
 second | segundo
@@ -300,7 +302,7 @@ soon | pronto
 today | hoy
 far | lejos
 ago | hace
-maybe | tal vez
+maybe | tal vez ; a lo mejor
 everything | todo
 everyone | todos
 someone | alguien
@@ -329,7 +331,7 @@ very | muy
 too | demasiado
 quite | bastante
 really | realmente
-perhaps | quizás
+perhaps | quizás ; quizá
 however | sin embargo
 therefore | por lo tanto
 instead | en lugar de
@@ -350,8 +352,8 @@ last | último
 next | siguiente
 both | ambos
 each | cada
-other | otro | los demás
-another | otro | uno más
+other | otro | Los demás
+another | otro | Uno más
 same | mismo
 own | propio
 many | muchos
@@ -370,10 +372,10 @@ young | joven
 bad | malo
 free | libre ; gratis
 real | real ; verdadero
-sure | seguro | sin dudas
+sure | seguro | Sin dudas
 full | lleno
 special | especial
-strong | fuerte | con mucha fuerza
+strong | fuerte | Con mucha fuerza
 sorry | perdón ; lo siento
 sick | enfermo
 dangerous | peligroso
@@ -381,9 +383,9 @@ cheap | barato
 expensive | caro
 rich | rico
 heavy | pesado
-safe | seguro | sin peligro
+safe | seguro | Sin peligro
 quiet | tranquilo ; callado
-loud | fuerte ; ruidoso | con mucho volumen
+loud | fuerte ; ruidoso | Con mucho volumen
 wide | ancho
 deep | profundo
 top | cima ; parte superior
