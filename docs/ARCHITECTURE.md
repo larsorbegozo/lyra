@@ -83,11 +83,11 @@ Each phase finishes (its "done when" checked on the phone) before the next start
 | --- | --- | --- | --- |
 | 1 | Setup | SDK 58 project, rules (`CLAUDE.md`, lint, tests, CI), a development build on the A22 5G | The app runs on the phone; `npm run check` and CI are green |
 | 2 | Engine | `src/core/learning`: types, rating policy, ts-fsrs wrapper, replay, unit tests | Tests prove ratings map correctly and replay rebuilds identical card state |
-| 3 | Content and storage | SQLite schema and migrations, a 200–500 word pack (English for Spanish speakers first, in a format any language pair can use) with audio, local import. Create the Play developer account and recruit testers | A pack loads offline and survives app restarts |
+| 3 | Content and storage | SQLite schema and migrations, a 200–500 word pack (English for Spanish speakers first, in a format any language pair can use) with audio, local import | A pack loads offline and survives app restarts |
 | 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game, saving review events | A five-minute session saves events and schedules next reviews, at 60 fps on the A22 5G |
 | 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
 | 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
-| 7 | Closed test | Google Play closed test, 12+ testers for 14 continuous days, basic analytics | Day-7 retention and session counts say whether to continue |
+| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics | Day-7 retention and session counts say whether to continue |
 | 8 | After validation | XP, streaks, goals; then leagues and async PvP; then iOS, web, subscriptions | Each ships only after the previous one proves its value |
 
 ## Not now

@@ -54,9 +54,9 @@ carry a hint.
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
-- [ ] Audio: every term and example sentence has a clip in `audio/`, spoken by Kokoro (voice `af_heart`, US English,
+- [x] Audio: every term and example sentence has a clip in `audio/`, spoken by Kokoro (voice `af_heart`, US English,
       Apache-2.0), see the `audio` source in `pack.meta.json`. Listen for mispronounced words, odd stress in sentences
-      and the two senses of a repeated word (`fly#move`, `right#...`); say which to regenerate. Not yet checked by a person.
+      and the two senses of a repeated word (`fly#move`, `right#...`); say which to regenerate. Marked done by Lars on 24 November 2026.
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
 - [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
       every game accepts every answer in `translations`.
