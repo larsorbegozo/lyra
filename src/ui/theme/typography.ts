@@ -1,0 +1,52 @@
+// Type scale from design/DESIGN.md §3. Sizes are sp and scale with the system font size (never turn that off).
+import type { TextStyle } from 'react-native';
+
+import bricolageBold from '../../../assets/fonts/BricolageGrotesque-Bold.ttf';
+import figtreeBold from '../../../assets/fonts/Figtree-Bold.ttf';
+import figtreeRegular from '../../../assets/fonts/Figtree-Regular.ttf';
+import figtreeSemiBold from '../../../assets/fonts/Figtree-SemiBold.ttf';
+
+/** The only four font files that ship (🔒). Keys are the font family names used in styles. */
+export const fontAssets = {
+  'BricolageGrotesque-Bold': bricolageBold,
+  'Figtree-Regular': figtreeRegular,
+  'Figtree-SemiBold': figtreeSemiBold,
+  'Figtree-Bold': figtreeBold,
+};
+
+export type FontFamily = keyof typeof fontAssets;
+
+export const textStyleNames = [
+  'wordHero',
+  'display',
+  'title',
+  'heading',
+  'body',
+  'bodyStrong',
+  'label',
+  'caption',
+] as const;
+export type TextStyleName = (typeof textStyleNames)[number];
+
+const style = (fontFamily: FontFamily, fontSize: number, lineHeight: number): TextStyle => ({
+  fontFamily,
+  fontSize,
+  lineHeight,
+});
+
+export const textStyles: Record<TextStyleName, TextStyle> = {
+  wordHero: style('BricolageGrotesque-Bold', 48, 54),
+  display: style('BricolageGrotesque-Bold', 34, 40),
+  title: style('BricolageGrotesque-Bold', 24, 30),
+  heading: style('Figtree-Bold', 20, 26),
+  body: style('Figtree-Regular', 16, 24),
+  bodyStrong: style('Figtree-SemiBold', 16, 24),
+  label: style('Figtree-SemiBold', 14, 20),
+  caption: style('Figtree-Regular', 12, 16),
+};
+
+/** Numbers that count or change (timers, scores, stats) use tabular figures so they don't jitter. */
+export const tabularNumbers: TextStyle = { fontVariant: ['tabular-nums'] };
+
+/** The smallest the word on a game card shrinks to before it wraps (sp). */
+export const wordHeroMinSize = 28;
