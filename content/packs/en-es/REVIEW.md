@@ -49,7 +49,7 @@ carry a hint.
 
 ## Also open
 
-- [ ] Example sentences: every word has one (`examples.txt`). 385 English sentences are copied unchanged from Tatoeba's CC0
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 385 English sentences are copied unchanged from Tatoeba's CC0
       export; six were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
