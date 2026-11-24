@@ -36,15 +36,21 @@ export function planRound(
     if (!word) throw new Error(`Word "${wordId}" was not loaded for this session.`);
     return word;
   };
+  // Two steps: the longest text among the words that could fit decides how many actually fit (long text, fewer pairs).
   const head = session.queue.slice(0, pairsPerRound(fontScale, 0));
-  const longest = Math.max(0, ...head.map((item) => Math.max(lookup(item.wordId).term.length, translationOf(lookup(item.wordId)).length)));
+  const longest = Math.max(
+    0,
+    ...head.map((item) => Math.max(lookup(item.wordId).term.length, translationOf(lookup(item.wordId)).length)),
+  );
   const items = session.queue.slice(0, pairsPerRound(fontScale, longest));
 
   const inRound = new Set(items.map((item) => item.wordId));
   const fill = fillers.filter((word) => !inRound.has(word.id)).slice(0, Math.max(0, MIN_PAIRS - items.length));
 
   return {
-    intro: items.filter((item) => item.kind === 'new' && !item.retry && !introduced.has(item.wordId)).map((item) => lookup(item.wordId)),
+    intro: items
+      .filter((item) => item.kind === 'new' && !item.retry && !introduced.has(item.wordId))
+      .map((item) => lookup(item.wordId)),
     pairs: [...items.map((item) => toPair(lookup(item.wordId), true)), ...fill.map((word) => toPair(word, false))],
   };
 }
