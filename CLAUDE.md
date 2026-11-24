@@ -4,11 +4,12 @@ A mobile app that teaches vocabulary through short games, with spaced repetition
 **The first version teaches English to Spanish speakers, but Lyra is built to grow into more target languages for more
 kinds of speakers.** Nothing in the code, data or content may assume that pair (see "Languages" below).
 Android first, tested on Lars's Samsung Galaxy A22 5G. iOS and web come after the MVP.
-Audience: adults and teens 13+, never designed for or aimed at children.
+Audience: 16–35 (beginners to lower-intermediate), with a mature tone; minimum age 13, never designed for or aimed at children.
 Priorities, in order: **learning that works (correct scheduling, nothing lost), smooth on a mid-range Android phone,
 study works fully offline, a UI that is playful, polished and finished.**
 
-Read before building: `docs/ARCHITECTURE.md` (the decided architecture and why), `design/DESIGN.md` (UI spec) and
+Read before building: `docs/ARCHITECTURE.md` (the decided architecture and why), `design/DESIGN.md` (the design system;
+its 🔒 rules are as binding as the ones here) and
 `design/SHIPPING.md` (the checklist a change must pass).
 
 ## Stack
@@ -21,8 +22,9 @@ Exact versions live in `package.json`; these are the ones that matter when readi
   expo-sqlite (everything persistent), ts-fsrs (behind our scheduler wrapper), Zustand (live session state only),
   Supabase (Auth, Postgres with RLS, Storage, one Edge Function for sync), expo-haptics
 - Installed: i18next + react-i18next + expo-localization (interface text, `src/i18n`), `intl-pluralrules` (Hermes has no
-  `Intl.PluralRules`; imported only in `src/i18n/create-i18n.ts`), expo-audio + expo-asset (playback of the clips in
-  word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`)
+  `Intl.PluralRules`; imported only in `src/i18n/create-i18n.ts`), `@shopify/react-native-skia` (all custom drawing:
+  constellation, icons, mascot animation; replaces react-native-svg and Lottie, `design/DESIGN.md` §12),
+  expo-audio + expo-asset (playback of the clips in word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`)
 - Tests: Jest 30 with `jest-expo`. Lint: ESLint 9 with `eslint-config-expo` plus Lyra's rules in `eslint.config.js`
 - Node 22.13 or newer (`.node-version` pins 24 for CI). npm is the package manager (`package-lock.json`).
 
@@ -140,7 +142,9 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 - Packs are versioned. A new version never breaks events already recorded against the old one (word ids are stable).
 
 ### Performance and accessibility
-- The Galaxy A22 5G is the reference device: games hold 60 fps on it, and anything that misses that does not ship.
+- The Galaxy A22 5G is the reference device. Anything the learner touches (game interactions, answer feedback, drag,
+  scrolling, screen transitions) holds 60 fps on it, and anything that misses that does not ship. Ambient and celebration
+  animation may dip but never below 45 fps, and stops itself if it would (budget in `design/DESIGN.md` §6).
 - Animations run on the UI thread (Reanimated shared values and worklets). Never update React state every frame.
 - Long lists are virtualized. Keep few animated views on screen at once.
 - Touch targets are at least 48dp. Text respects the system font size. Icon-only controls have an accessibility label.
@@ -188,11 +192,9 @@ Graphify indexes `larsorbegozo/lyra` from `main`. Use it for code structure; use
 
 Recorded here so nobody assumes them. Remove a line once it is decided and written into the rules above.
 
-- Design direction (look, palette, type, motion): set in a design session before the first real screen, written into
-  `design/DESIGN.md`. Until then, only placeholder screens.
 - Regional Spanish: plain `es` for everyone for now; add `es-MX`, `es-AR` etc. overrides only when real wording differs.
-- First games for English-for-Spanish-speakers (the review's article sorter was for German): choose before phase 4, and
-  pick games that work for any language pair where possible.
+- Games after Word Match (the first game, decided 24 November 2026): pick before phase 5, games that work for any language
+  pair where possible.
 - Google Play: personal account created after November 13, 2023, so production needs a closed test with 12 testers opted in
   for 14 continuous days. Decided by Lars (24 November 2026): the account and the tester checklist wait until the app is close
   to 1.0.0; plan for the 14 days when scheduling the release.
