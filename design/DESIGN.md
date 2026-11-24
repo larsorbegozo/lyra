@@ -362,6 +362,9 @@ every state with real pack words, in light and dark.
 - **AnswerTile:** `surface`, `radiusLg`, `elevation1`, min height 64dp, `bodyStrong`, wraps to 3 lines. States: idle,
   pressed (drop + 0.97), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
   icon), wrong (`wrongSoft` + `wrong` border + X icon), disabled-after-answer (50% opacity of content, not of the tile).
+  🔒 A tile never changes size with its state: the icon has a reserved `iconSm` slot on each side in every state, so a
+  check or X appearing never re-wraps the text (found on the A22, 24 November 2026). A tile fills the height its parent
+  gives it, so tiles side by side are always the same height.
 - **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
   row. A thin category-colored accent along the top.
 - **SessionHeader:** close button (left, labeled "Salir de la sesión"), progress bar of items done / session size, no
@@ -460,6 +463,9 @@ Decided when building it (phase 4):
   in the round. A wrong pair counts against both words in it (cautious: they come back sooner, never later than they
   should). Response time is measured from the round's start or the previous match.
 - **Matched tiles keep their space** after they fade, so nothing else on the board moves while the learner is aiming.
+- **Rows, not two independent columns:** the board is laid out row by row (row *n* holds the *n*-th term and the *n*-th
+  shuffled translation; a row is not a pair), and both tiles in a row share the row's height. When one answer wraps to
+  more lines, its row grows and the two columns stay aligned.
 - **Small rounds:** a round needs at least 3 pairs to be a choice. With fewer words left, other pack words fill it as
   unrated pairs (matched like any other, never stored).
 - **Pairs per round:** 5; 4 when the system font scale is at least 1.25 or a text is longer than 24 characters; 3 at a

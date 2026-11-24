@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { AnswerTile } from './answer-tile';
 import { renderThemed, schemes } from './render-themed';
-import { textStyles } from './theme';
+import { size, textStyles } from './theme';
 
 describe('AnswerTile', () => {
   it.each(schemes)('announces its text and reacts to taps when idle (%s)', async (scheme) => {
@@ -46,4 +46,12 @@ describe('AnswerTile', () => {
     await rerender(<AnswerTile text="corta" state="idle" onPress={jest.fn()} />);
     expect(screen.getByText('corta')).toHaveStyle({ fontFamily: textStyles.bodyStrong.fontFamily });
   });
+
+  it.each(['idle', 'selected', 'correct', 'wrong', 'disabled'] as const)(
+    'keeps the icon space in every state, so answering never changes the text width (%s)',
+    async (state) => {
+      await renderThemed(<AnswerTile text="guardar / ahorrar / salvar" state={state} onPress={jest.fn()} />);
+      expect(screen.getByTestId('answer-tile-icon-slot')).toHaveStyle({ width: size.iconSm });
+    },
+  );
 });
