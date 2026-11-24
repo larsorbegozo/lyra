@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { prepareAppDatabase } from '@/data/database';
 import type { AppDatabase } from '@/data/database';
 
-type StartupState = { status: 'loading' } | { status: 'failed' } | ({ status: 'ready' } & AppDatabase);
+type StartupState = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; app: AppDatabase };
 
 const DatabaseContext = createContext<AppDatabase | null>(null);
 
@@ -25,7 +25,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     prepareAppDatabase().then(
-      (app) => active && setState({ status: 'ready', ...app }),
+      (app) => active && setState({ status: 'ready', app }),
       (error: unknown) => {
         console.error('The app database could not be prepared.', error);
         if (active) setState({ status: 'failed' });
@@ -37,7 +37,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
   }, []);
 
   if (state.status === 'ready') {
-    return <DatabaseContext.Provider value={state}>{children}</DatabaseContext.Provider>;
+    return <DatabaseContext.Provider value={state.app}>{children}</DatabaseContext.Provider>;
   }
   return (
     <View style={styles.container}>
