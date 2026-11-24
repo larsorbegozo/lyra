@@ -117,6 +117,43 @@ describe('importPack', () => {
     expect(events).toEqual([{ id: 'e1' }]);
   });
 
+  it('stores a hint, updates it on a newer version, and clears it when dropped', async () => {
+    const db = await freshDatabase();
+    const hinted = pack({
+      words: [
+        { id: 'w-right', term: 'right', translations: ['derecho'], hint: 'lo contrario de izquierdo' },
+        { id: 'w-right-ok', term: 'right', translations: ['correcto'], hint: 'lo contrario de equivocado' },
+      ],
+    });
+    await importPack(db, hinted, NOW);
+    const hints = () =>
+      db.getAllAsync<{ id: string; hint: string | null }>('SELECT id, hint FROM words ORDER BY id', []);
+    expect(await hints()).toEqual([
+      { id: 'w-right', hint: 'lo contrario de izquierdo' },
+      { id: 'w-right-ok', hint: 'lo contrario de equivocado' },
+    ]);
+
+    const v2 = pack({
+      version: 2,
+      words: [
+        { id: 'w-right', term: 'right', translations: ['derecho'], hint: 'la mano derecha' },
+        { id: 'w-right-ok', term: 'right', translations: ['correcto'], hint: 'sin errores' },
+      ],
+    });
+    await importPack(db, v2, LATER);
+    expect((await hints()).map((r) => r.hint)).toEqual(['la mano derecha', 'sin errores']);
+
+    const v3 = pack({
+      version: 3,
+      words: [
+        { id: 'w-right', term: 'right', translations: ['derecho'] },
+        { id: 'w-right-ok', term: 'correct', translations: ['correcto'] },
+      ],
+    });
+    await importPack(db, v3, LATER);
+    expect((await hints()).map((r) => r.hint)).toEqual([null, null]);
+  });
+
   it('installs packs for other language pairs alongside', async () => {
     const db = await freshDatabase();
     await importPack(db, pack(), NOW);

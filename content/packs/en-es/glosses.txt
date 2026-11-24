@@ -1,0 +1,397 @@
+# English -> Spanish glosses for the first Lyra pack (en-es). One word per line:  term[#sense] | meaning ; variant | hint
+# - The term must be in the NGSL 1.2 list (content/ngsl). The build script keeps NGSL frequency order.
+# - Everything between ";" is one set of equivalent answers (synonyms, regional variants such as coche ; carro ; auto):
+#   any of them is accepted, the first is shown. A different sense of the word is a different line, with a "#sense"
+#   name that never changes (it is part of the word's permanent id) and a hint in Spanish saying which sense it is.
+# - Write a hint wherever two lines share a term or a Spanish meaning. Hints are optional for the validator: games that
+#   show text use them, games with images do not need them.
+# - Written for Lyra (drafted by Claude, to be reviewed by Lars). Status: see REVIEW.md.
+good | bueno
+people | gente ; personas
+year | año
+take | tomar ; llevar
+come | venir
+work | trabajar ; trabajo
+use | usar
+look | mirar | dirigir la vista
+want | querer
+give | dar
+new | nuevo
+way | manera ; modo
+find | encontrar
+day | día
+thing | cosa
+need | necesitar
+right#correct | correcto | lo contrario de equivocado
+right#side | derecho ; derecha | lo contrario de izquierdo
+back#body | espalda | parte del cuerpo
+back#return | de vuelta ; atrás | volver a un lugar
+mean | significar ; querer decir
+child | niño ; niña
+tell | decir ; contar
+call | llamar
+show | mostrar
+life | vida
+man | hombre
+change | cambiar ; cambio
+place | lugar
+long | largo
+feel | sentir
+problem | problema
+write | escribir
+try | intentar
+leave | irse ; marcharse
+number | número
+help | ayudar ; ayuda
+ask | preguntar ; pedir
+meet | conocer ; reunirse
+start | empezar ; comenzar
+talk | charlar ; conversar
+put | poner
+old | viejo ; antiguo
+school | escuela ; colegio
+high | alto
+different | diferente
+end | final ; terminar
+live | vivir
+world | mundo
+week | semana
+play#game | jugar | divertirse con un juego
+play#instrument | tocar | hacer música con un instrumento
+home | hogar ; casa | el lugar donde vives
+house | casa | el edificio
+woman | mujer
+book | libro
+family | familia
+seem | parecer
+let | dejar
+keep | mantener ; conservar
+hear | oír
+big | grande
+small | pequeño
+run | correr
+turn | girar ; doblar
+bring | traer
+early | temprano
+hand | mano
+move | mover ; mudarse
+money | dinero
+friend | amigo ; amiga
+month | mes
+open | abrir ; abierto
+word | palabra
+read | leer
+pay | pagar
+build | construir
+hold | sostener ; agarrar
+believe | creer
+love | amor ; amar
+job | empleo ; puesto
+plan | plan
+buy | comprar
+understand | entender
+thank | agradecer
+hour | hora
+room | habitación ; cuarto
+reason | razón ; motivo
+spend | gastar
+head | cabeza
+car | coche ; carro ; auto
+learn | aprender
+night | noche | cuando está oscuro
+support | apoyar ; apoyo
+speak | hablar
+train | tren ; entrenar
+hard | difícil ; duro
+story | cuento ; relato
+stand | estar de pie ; aguantar
+fall | caer ; caída
+water | agua
+send | enviar
+allow | permitir
+watch | mirar ; ver | observar con atención
+visit | visitar
+grow | crecer
+walk | caminar
+mother | madre
+mind | mente
+office | oficina
+stay | quedarse
+stop | parar ; detener
+light#lamp | luz | lo contrario de oscuridad
+light#weight | ligero ; liviano | lo contrario de pesado
+remember | recordar
+answer | respuesta ; responder
+sit | sentarse
+letter | carta ; letra
+decide | decidir
+class | clase
+town | pueblo
+minute | minuto
+food | comida
+break#snap | romper | partir en pedazos
+break#pause | descanso ; pausa | parada corta en una actividad
+clear | claro
+future | futuro
+color | color
+reach | llegar a ; alcanzar
+history | historia
+drive | conducir ; manejar
+eye | ojo
+music | música
+game | juego
+body | cuerpo
+wait | esperar ; aguardar | quedarse hasta que algo pase
+team | equipo
+easy | fácil
+add | añadir ; agregar
+pass | pasar
+sell | vender
+short | corto ; bajo
+agree | estar de acuerdo
+law | ley
+paper | papel
+war | guerra
+film | película
+morning | mañana | la parte del día antes del mediodía
+shop | tienda
+table | mesa
+father | padre
+die | morir
+cut | cortar
+girl | chica ; muchacha
+join | unirse
+eat | comer
+phone | teléfono
+white | blanco
+draw | dibujar
+date#calendar | fecha | día del calendario
+date#meeting | cita | encuentro con otra persona
+door | puerta
+outside | fuera ; afuera
+teacher | profesor ; maestro
+travel | viajar
+enjoy | disfrutar
+death | muerte
+nice | agradable ; simpático
+picture | imagen ; foto ; cuadro
+boy | chico ; muchacho
+happy | feliz
+road | carretera ; camino
+wish | desear ; deseo
+wear | llevar puesto ; vestir
+rest | descansar ; reposar
+teach | enseñar
+air | aire
+news | noticias
+space | espacio
+save | guardar ; ahorrar ; salvar
+listen | escuchar
+wrong | equivocado ; incorrecto
+foot | pie
+pick | elegir ; recoger
+animal | animal
+street | calle
+wife | esposa
+sport | deporte
+fire | fuego
+poor | pobre
+laugh | reír ; risa
+arm | brazo
+heart | corazón
+bank | banco
+fast | rápido
+art | arte
+drink | beber ; bebida
+park | parque
+summer | verano
+worry | preocuparse ; preocupación
+plant | planta
+paint | pintar ; pintura
+bed | cama
+evening | tarde ; noche | al final del día
+son | hijo
+yesterday | ayer
+tomorrow | mañana | el día después de hoy
+window | ventana
+tree | árbol
+church | iglesia
+floor | suelo ; piso
+season | estación ; temporada
+doctor | médico ; doctor
+fear | miedo ; temer
+red | rojo
+husband | esposo ; marido
+bus | autobús
+sleep | dormir
+fish | pez ; pescado
+cold | frío
+baby | bebé
+dog | perro
+fly#move | volar | moverse por el aire
+fly#insect | mosca | el insecto
+hot | caliente
+hair | pelo ; cabello
+dark | oscuro
+clock | reloj
+weekend | fin de semana
+dead | muerto
+dance | bailar ; baile
+sister | hermana
+sea | mar
+smile | sonreír ; sonrisa
+garden | jardín
+sing | cantar
+blue | azul
+green | verde
+black | negro
+star | estrella
+rock | roca ; piedra
+ring#jewelry | anillo | joya para el dedo
+ring#sound | sonar | hacer un sonido, como un timbre
+song | canción
+dream | sueño ; soñar
+clothes | ropa
+weight | peso
+shape | forma
+mile | milla
+brother | hermano
+trip | viaje
+touch | tocar | con la mano
+middle | medio
+clean | limpio ; limpiar
+seat | asiento
+throw | lanzar ; tirar
+box | caja
+restaurant | restaurante
+newspaper | periódico
+afternoon | tarde | después del mediodía
+magazine | revista
+computer | computadora ; ordenador
+television | televisión
+card | tarjeta
+ready | listo
+marry | casarse
+beautiful | hermoso ; bonito
+company | empresa
+city | ciudad
+country | país
+question | pregunta
+member | miembro
+party | fiesta ; partido
+price | precio
+hope | esperar ; esperanza | desear que algo pase
+line | línea ; fila
+age | edad
+second | segundo
+against | contra
+without | sin
+until | hasta
+around | alrededor
+during | durante
+always | siempre
+never | nunca
+often | a menudo
+again | otra vez
+already | ya
+almost | casi
+enough | suficiente
+soon | pronto
+today | hoy
+far | lejos
+ago | hace
+maybe | tal vez
+everything | todo
+everyone | todos
+someone | alguien
+nothing | nada
+between | entre
+across | a través de
+under | debajo de
+above | encima de
+behind | detrás de
+near | cerca
+inside | dentro
+below | abajo
+beyond | más allá
+toward | hacia
+though | aunque
+while | mientras
+since | desde
+before | antes
+after | después
+because | porque
+even | incluso
+still | todavía
+only | solo
+also | también
+very | muy
+too | demasiado
+quite | bastante
+really | realmente
+perhaps | quizás
+however | sin embargo
+therefore | por lo tanto
+instead | en lugar de
+usually | normalmente
+sometimes | a veces
+finally | finalmente
+suddenly | de repente
+easily | fácilmente
+quickly | rápidamente
+together | juntos
+here | aquí
+where | dónde
+why | por qué
+how | cómo
+when | cuándo
+first | primero
+last | último
+next | siguiente
+both | ambos
+each | cada
+other | otro | los demás
+another | otro | uno más
+same | mismo
+own | propio
+many | muchos
+much | mucho
+few | pocos
+little | poco
+less | menos
+more | más
+most | la mayoría
+several | varios
+whole | entero
+half | mitad
+important | importante
+possible | posible
+young | joven
+bad | malo
+free | libre ; gratis
+real | real ; verdadero
+sure | seguro | sin dudas
+full | lleno
+special | especial
+strong | fuerte | con mucha fuerza
+sorry | perdón ; lo siento
+sick | enfermo
+dangerous | peligroso
+cheap | barato
+expensive | caro
+rich | rico
+heavy | pesado
+safe | seguro | sin peligro
+quiet | tranquilo ; callado
+loud | fuerte ; ruidoso | con mucho volumen
+wide | ancho
+deep | profundo
+top | cima ; parte superior
+side | lado
+corner | esquina
+edge | borde
+center | centro
+level | nivel
+piece | pedazo ; trozo
+kind | amable
+type | tipo

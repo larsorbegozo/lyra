@@ -154,3 +154,21 @@ describe('parsePack', () => {
     });
   });
 });
+
+describe('parsePack: hints', () => {
+  it('accepts a hint, and accepts words that clash without one (a game decides whether a hint is needed)', () => {
+    const pack = parsePack({
+      ...validPack(),
+      words: [
+        { id: 'a', term: 'morning', translations: ['mañana'], hint: 'antes del mediodía' },
+        { id: 'b', term: 'tomorrow', translations: ['mañana'] },
+      ],
+    });
+    expect(pack.words.map((w) => w.hint)).toEqual(['antes del mediodía', undefined]);
+  });
+
+  it('rejects a blank hint', () => {
+    const words = [{ id: 'a', term: 'a', translations: ['a'], hint: ' ' }];
+    expect(issuesOf({ ...validPack(), words })).toEqual(['words[0].hint: must be a non-empty string']);
+  });
+});

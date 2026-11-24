@@ -1,0 +1,2875 @@
+{
+  "formatVersion": 1,
+  "targetLanguage": "en",
+  "learnerLanguage": "es",
+  "version": 1,
+  "title": "English essentials for Spanish speakers",
+  "sources": [
+    {
+      "kind": "word-list",
+      "description": "New General Service List 1.2: the most frequent content words, in frequency order",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.newgeneralservicelist.com",
+      "attribution": "Browne, C., Culligan, B., & Phillips, J. New General Service List. Licensed under CC BY-SA 4.0."
+    },
+    {
+      "kind": "translation",
+      "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
+      "license": "CC BY-SA 4.0",
+      "attribution": "The Lyra authors"
+    }
+  ],
+  "words": [
+    {
+      "id": "en-es.more",
+      "term": "more",
+      "translations": [
+        "más"
+      ]
+    },
+    {
+      "id": "en-es.when",
+      "term": "when",
+      "translations": [
+        "cuándo"
+      ]
+    },
+    {
+      "id": "en-es.other",
+      "term": "other",
+      "translations": [
+        "otro"
+      ],
+      "hint": "los demás"
+    },
+    {
+      "id": "en-es.good",
+      "term": "good",
+      "translations": [
+        "bueno"
+      ]
+    },
+    {
+      "id": "en-es.people",
+      "term": "people",
+      "translations": [
+        "gente",
+        "personas"
+      ]
+    },
+    {
+      "id": "en-es.year",
+      "term": "year",
+      "translations": [
+        "año"
+      ]
+    },
+    {
+      "id": "en-es.take",
+      "term": "take",
+      "translations": [
+        "tomar",
+        "llevar"
+      ]
+    },
+    {
+      "id": "en-es.because",
+      "term": "because",
+      "translations": [
+        "porque"
+      ]
+    },
+    {
+      "id": "en-es.very",
+      "term": "very",
+      "translations": [
+        "muy"
+      ]
+    },
+    {
+      "id": "en-es.come",
+      "term": "come",
+      "translations": [
+        "venir"
+      ]
+    },
+    {
+      "id": "en-es.work",
+      "term": "work",
+      "translations": [
+        "trabajar",
+        "trabajo"
+      ]
+    },
+    {
+      "id": "en-es.use",
+      "term": "use",
+      "translations": [
+        "usar"
+      ]
+    },
+    {
+      "id": "en-es.also",
+      "term": "also",
+      "translations": [
+        "también"
+      ]
+    },
+    {
+      "id": "en-es.only",
+      "term": "only",
+      "translations": [
+        "solo"
+      ]
+    },
+    {
+      "id": "en-es.look",
+      "term": "look",
+      "translations": [
+        "mirar"
+      ],
+      "hint": "dirigir la vista"
+    },
+    {
+      "id": "en-es.want",
+      "term": "want",
+      "translations": [
+        "querer"
+      ]
+    },
+    {
+      "id": "en-es.give",
+      "term": "give",
+      "translations": [
+        "dar"
+      ]
+    },
+    {
+      "id": "en-es.first",
+      "term": "first",
+      "translations": [
+        "primero"
+      ]
+    },
+    {
+      "id": "en-es.new",
+      "term": "new",
+      "translations": [
+        "nuevo"
+      ]
+    },
+    {
+      "id": "en-es.way",
+      "term": "way",
+      "translations": [
+        "manera",
+        "modo"
+      ]
+    },
+    {
+      "id": "en-es.find",
+      "term": "find",
+      "translations": [
+        "encontrar"
+      ]
+    },
+    {
+      "id": "en-es.after",
+      "term": "after",
+      "translations": [
+        "después"
+      ]
+    },
+    {
+      "id": "en-es.day",
+      "term": "day",
+      "translations": [
+        "día"
+      ]
+    },
+    {
+      "id": "en-es.where",
+      "term": "where",
+      "translations": [
+        "dónde"
+      ]
+    },
+    {
+      "id": "en-es.thing",
+      "term": "thing",
+      "translations": [
+        "cosa"
+      ]
+    },
+    {
+      "id": "en-es.most",
+      "term": "most",
+      "translations": [
+        "la mayoría"
+      ]
+    },
+    {
+      "id": "en-es.need",
+      "term": "need",
+      "translations": [
+        "necesitar"
+      ]
+    },
+    {
+      "id": "en-es.much",
+      "term": "much",
+      "translations": [
+        "mucho"
+      ]
+    },
+    {
+      "id": "en-es.right.correct",
+      "term": "right",
+      "translations": [
+        "correcto"
+      ],
+      "hint": "lo contrario de equivocado"
+    },
+    {
+      "id": "en-es.right.side",
+      "term": "right",
+      "translations": [
+        "derecho",
+        "derecha"
+      ],
+      "hint": "lo contrario de izquierdo"
+    },
+    {
+      "id": "en-es.how",
+      "term": "how",
+      "translations": [
+        "cómo"
+      ]
+    },
+    {
+      "id": "en-es.back.body",
+      "term": "back",
+      "translations": [
+        "espalda"
+      ],
+      "hint": "parte del cuerpo"
+    },
+    {
+      "id": "en-es.back.return",
+      "term": "back",
+      "translations": [
+        "de vuelta",
+        "atrás"
+      ],
+      "hint": "volver a un lugar"
+    },
+    {
+      "id": "en-es.mean",
+      "term": "mean",
+      "translations": [
+        "significar",
+        "querer decir"
+      ]
+    },
+    {
+      "id": "en-es.even",
+      "term": "even",
+      "translations": [
+        "incluso"
+      ]
+    },
+    {
+      "id": "en-es.here",
+      "term": "here",
+      "translations": [
+        "aquí"
+      ]
+    },
+    {
+      "id": "en-es.many",
+      "term": "many",
+      "translations": [
+        "muchos"
+      ]
+    },
+    {
+      "id": "en-es.last",
+      "term": "last",
+      "translations": [
+        "último"
+      ]
+    },
+    {
+      "id": "en-es.child",
+      "term": "child",
+      "translations": [
+        "niño",
+        "niña"
+      ]
+    },
+    {
+      "id": "en-es.tell",
+      "term": "tell",
+      "translations": [
+        "decir",
+        "contar"
+      ]
+    },
+    {
+      "id": "en-es.really",
+      "term": "really",
+      "translations": [
+        "realmente"
+      ]
+    },
+    {
+      "id": "en-es.call",
+      "term": "call",
+      "translations": [
+        "llamar"
+      ]
+    },
+    {
+      "id": "en-es.before",
+      "term": "before",
+      "translations": [
+        "antes"
+      ]
+    },
+    {
+      "id": "en-es.company",
+      "term": "company",
+      "translations": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "en-es.show",
+      "term": "show",
+      "translations": [
+        "mostrar"
+      ]
+    },
+    {
+      "id": "en-es.life",
+      "term": "life",
+      "translations": [
+        "vida"
+      ]
+    },
+    {
+      "id": "en-es.man",
+      "term": "man",
+      "translations": [
+        "hombre"
+      ]
+    },
+    {
+      "id": "en-es.change",
+      "term": "change",
+      "translations": [
+        "cambiar",
+        "cambio"
+      ]
+    },
+    {
+      "id": "en-es.place",
+      "term": "place",
+      "translations": [
+        "lugar"
+      ]
+    },
+    {
+      "id": "en-es.long",
+      "term": "long",
+      "translations": [
+        "largo"
+      ]
+    },
+    {
+      "id": "en-es.between",
+      "term": "between",
+      "translations": [
+        "entre"
+      ]
+    },
+    {
+      "id": "en-es.feel",
+      "term": "feel",
+      "translations": [
+        "sentir"
+      ]
+    },
+    {
+      "id": "en-es.too",
+      "term": "too",
+      "translations": [
+        "demasiado"
+      ]
+    },
+    {
+      "id": "en-es.still",
+      "term": "still",
+      "translations": [
+        "todavía"
+      ]
+    },
+    {
+      "id": "en-es.problem",
+      "term": "problem",
+      "translations": [
+        "problema"
+      ]
+    },
+    {
+      "id": "en-es.write",
+      "term": "write",
+      "translations": [
+        "escribir"
+      ]
+    },
+    {
+      "id": "en-es.same",
+      "term": "same",
+      "translations": [
+        "mismo"
+      ]
+    },
+    {
+      "id": "en-es.try",
+      "term": "try",
+      "translations": [
+        "intentar"
+      ]
+    },
+    {
+      "id": "en-es.leave",
+      "term": "leave",
+      "translations": [
+        "irse",
+        "marcharse"
+      ]
+    },
+    {
+      "id": "en-es.number",
+      "term": "number",
+      "translations": [
+        "número"
+      ]
+    },
+    {
+      "id": "en-es.both",
+      "term": "both",
+      "translations": [
+        "ambos"
+      ]
+    },
+    {
+      "id": "en-es.own",
+      "term": "own",
+      "translations": [
+        "propio"
+      ]
+    },
+    {
+      "id": "en-es.little",
+      "term": "little",
+      "translations": [
+        "poco"
+      ]
+    },
+    {
+      "id": "en-es.help",
+      "term": "help",
+      "translations": [
+        "ayudar",
+        "ayuda"
+      ]
+    },
+    {
+      "id": "en-es.ask",
+      "term": "ask",
+      "translations": [
+        "preguntar",
+        "pedir"
+      ]
+    },
+    {
+      "id": "en-es.meet",
+      "term": "meet",
+      "translations": [
+        "conocer",
+        "reunirse"
+      ]
+    },
+    {
+      "id": "en-es.start",
+      "term": "start",
+      "translations": [
+        "empezar",
+        "comenzar"
+      ]
+    },
+    {
+      "id": "en-es.talk",
+      "term": "talk",
+      "translations": [
+        "charlar",
+        "conversar"
+      ]
+    },
+    {
+      "id": "en-es.put",
+      "term": "put",
+      "translations": [
+        "poner"
+      ]
+    },
+    {
+      "id": "en-es.another",
+      "term": "another",
+      "translations": [
+        "otro"
+      ],
+      "hint": "uno más"
+    },
+    {
+      "id": "en-es.country",
+      "term": "country",
+      "translations": [
+        "país"
+      ]
+    },
+    {
+      "id": "en-es.old",
+      "term": "old",
+      "translations": [
+        "viejo",
+        "antiguo"
+      ]
+    },
+    {
+      "id": "en-es.each",
+      "term": "each",
+      "translations": [
+        "cada"
+      ]
+    },
+    {
+      "id": "en-es.school",
+      "term": "school",
+      "translations": [
+        "escuela",
+        "colegio"
+      ]
+    },
+    {
+      "id": "en-es.high",
+      "term": "high",
+      "translations": [
+        "alto"
+      ]
+    },
+    {
+      "id": "en-es.different",
+      "term": "different",
+      "translations": [
+        "diferente"
+      ]
+    },
+    {
+      "id": "en-es.next",
+      "term": "next",
+      "translations": [
+        "siguiente"
+      ]
+    },
+    {
+      "id": "en-es.end",
+      "term": "end",
+      "translations": [
+        "final",
+        "terminar"
+      ]
+    },
+    {
+      "id": "en-es.live",
+      "term": "live",
+      "translations": [
+        "vivir"
+      ]
+    },
+    {
+      "id": "en-es.why",
+      "term": "why",
+      "translations": [
+        "por qué"
+      ]
+    },
+    {
+      "id": "en-es.while",
+      "term": "while",
+      "translations": [
+        "mientras"
+      ]
+    },
+    {
+      "id": "en-es.world",
+      "term": "world",
+      "translations": [
+        "mundo"
+      ]
+    },
+    {
+      "id": "en-es.week",
+      "term": "week",
+      "translations": [
+        "semana"
+      ]
+    },
+    {
+      "id": "en-es.play.game",
+      "term": "play",
+      "translations": [
+        "jugar"
+      ],
+      "hint": "divertirse con un juego"
+    },
+    {
+      "id": "en-es.play.instrument",
+      "term": "play",
+      "translations": [
+        "tocar"
+      ],
+      "hint": "hacer música con un instrumento"
+    },
+    {
+      "id": "en-es.home",
+      "term": "home",
+      "translations": [
+        "hogar",
+        "casa"
+      ],
+      "hint": "el lugar donde vives"
+    },
+    {
+      "id": "en-es.never",
+      "term": "never",
+      "translations": [
+        "nunca"
+      ]
+    },
+    {
+      "id": "en-es.house",
+      "term": "house",
+      "translations": [
+        "casa"
+      ],
+      "hint": "el edificio"
+    },
+    {
+      "id": "en-es.woman",
+      "term": "woman",
+      "translations": [
+        "mujer"
+      ]
+    },
+    {
+      "id": "en-es.around",
+      "term": "around",
+      "translations": [
+        "alrededor"
+      ]
+    },
+    {
+      "id": "en-es.book",
+      "term": "book",
+      "translations": [
+        "libro"
+      ]
+    },
+    {
+      "id": "en-es.family",
+      "term": "family",
+      "translations": [
+        "familia"
+      ]
+    },
+    {
+      "id": "en-es.seem",
+      "term": "seem",
+      "translations": [
+        "parecer"
+      ]
+    },
+    {
+      "id": "en-es.let",
+      "term": "let",
+      "translations": [
+        "dejar"
+      ]
+    },
+    {
+      "id": "en-es.again",
+      "term": "again",
+      "translations": [
+        "otra vez"
+      ]
+    },
+    {
+      "id": "en-es.kind",
+      "term": "kind",
+      "translations": [
+        "amable"
+      ]
+    },
+    {
+      "id": "en-es.keep",
+      "term": "keep",
+      "translations": [
+        "mantener",
+        "conservar"
+      ]
+    },
+    {
+      "id": "en-es.hear",
+      "term": "hear",
+      "translations": [
+        "oír"
+      ]
+    },
+    {
+      "id": "en-es.question",
+      "term": "question",
+      "translations": [
+        "pregunta"
+      ]
+    },
+    {
+      "id": "en-es.during",
+      "term": "during",
+      "translations": [
+        "durante"
+      ]
+    },
+    {
+      "id": "en-es.always",
+      "term": "always",
+      "translations": [
+        "siempre"
+      ]
+    },
+    {
+      "id": "en-es.big",
+      "term": "big",
+      "translations": [
+        "grande"
+      ]
+    },
+    {
+      "id": "en-es.small",
+      "term": "small",
+      "translations": [
+        "pequeño"
+      ]
+    },
+    {
+      "id": "en-es.important",
+      "term": "important",
+      "translations": [
+        "importante"
+      ]
+    },
+    {
+      "id": "en-es.since",
+      "term": "since",
+      "translations": [
+        "desde"
+      ]
+    },
+    {
+      "id": "en-es.run",
+      "term": "run",
+      "translations": [
+        "correr"
+      ]
+    },
+    {
+      "id": "en-es.under",
+      "term": "under",
+      "translations": [
+        "debajo de"
+      ]
+    },
+    {
+      "id": "en-es.turn",
+      "term": "turn",
+      "translations": [
+        "girar",
+        "doblar"
+      ]
+    },
+    {
+      "id": "en-es.few",
+      "term": "few",
+      "translations": [
+        "pocos"
+      ]
+    },
+    {
+      "id": "en-es.bring",
+      "term": "bring",
+      "translations": [
+        "traer"
+      ]
+    },
+    {
+      "id": "en-es.early",
+      "term": "early",
+      "translations": [
+        "temprano"
+      ]
+    },
+    {
+      "id": "en-es.hand",
+      "term": "hand",
+      "translations": [
+        "mano"
+      ]
+    },
+    {
+      "id": "en-es.move",
+      "term": "move",
+      "translations": [
+        "mover",
+        "mudarse"
+      ]
+    },
+    {
+      "id": "en-es.money",
+      "term": "money",
+      "translations": [
+        "dinero"
+      ]
+    },
+    {
+      "id": "en-es.however",
+      "term": "however",
+      "translations": [
+        "sin embargo"
+      ]
+    },
+    {
+      "id": "en-es.read",
+      "term": "read",
+      "translations": [
+        "leer"
+      ]
+    },
+    {
+      "id": "en-es.friend",
+      "term": "friend",
+      "translations": [
+        "amigo",
+        "amiga"
+      ]
+    },
+    {
+      "id": "en-es.month",
+      "term": "month",
+      "translations": [
+        "mes"
+      ]
+    },
+    {
+      "id": "en-es.without",
+      "term": "without",
+      "translations": [
+        "sin"
+      ]
+    },
+    {
+      "id": "en-es.open",
+      "term": "open",
+      "translations": [
+        "abrir",
+        "abierto"
+      ]
+    },
+    {
+      "id": "en-es.word",
+      "term": "word",
+      "translations": [
+        "palabra"
+      ]
+    },
+    {
+      "id": "en-es.pay",
+      "term": "pay",
+      "translations": [
+        "pagar"
+      ]
+    },
+    {
+      "id": "en-es.build",
+      "term": "build",
+      "translations": [
+        "construir"
+      ]
+    },
+    {
+      "id": "en-es.hold",
+      "term": "hold",
+      "translations": [
+        "sostener",
+        "agarrar"
+      ]
+    },
+    {
+      "id": "en-es.against",
+      "term": "against",
+      "translations": [
+        "contra"
+      ]
+    },
+    {
+      "id": "en-es.believe",
+      "term": "believe",
+      "translations": [
+        "creer"
+      ]
+    },
+    {
+      "id": "en-es.second",
+      "term": "second",
+      "translations": [
+        "segundo"
+      ]
+    },
+    {
+      "id": "en-es.though",
+      "term": "though",
+      "translations": [
+        "aunque"
+      ]
+    },
+    {
+      "id": "en-es.love",
+      "term": "love",
+      "translations": [
+        "amor",
+        "amar"
+      ]
+    },
+    {
+      "id": "en-es.job",
+      "term": "job",
+      "translations": [
+        "empleo",
+        "puesto"
+      ]
+    },
+    {
+      "id": "en-es.plan",
+      "term": "plan",
+      "translations": [
+        "plan"
+      ]
+    },
+    {
+      "id": "en-es.young",
+      "term": "young",
+      "translations": [
+        "joven"
+      ]
+    },
+    {
+      "id": "en-es.buy",
+      "term": "buy",
+      "translations": [
+        "comprar"
+      ]
+    },
+    {
+      "id": "en-es.understand",
+      "term": "understand",
+      "translations": [
+        "entender"
+      ]
+    },
+    {
+      "id": "en-es.thank",
+      "term": "thank",
+      "translations": [
+        "agradecer"
+      ]
+    },
+    {
+      "id": "en-es.far",
+      "term": "far",
+      "translations": [
+        "lejos"
+      ]
+    },
+    {
+      "id": "en-es.today",
+      "term": "today",
+      "translations": [
+        "hoy"
+      ]
+    },
+    {
+      "id": "en-es.hour",
+      "term": "hour",
+      "translations": [
+        "hora"
+      ]
+    },
+    {
+      "id": "en-es.hope",
+      "term": "hope",
+      "translations": [
+        "esperar",
+        "esperanza"
+      ],
+      "hint": "desear que algo pase"
+    },
+    {
+      "id": "en-es.less",
+      "term": "less",
+      "translations": [
+        "menos"
+      ]
+    },
+    {
+      "id": "en-es.room",
+      "term": "room",
+      "translations": [
+        "habitación",
+        "cuarto"
+      ]
+    },
+    {
+      "id": "en-es.until",
+      "term": "until",
+      "translations": [
+        "hasta"
+      ]
+    },
+    {
+      "id": "en-es.reason",
+      "term": "reason",
+      "translations": [
+        "razón",
+        "motivo"
+      ]
+    },
+    {
+      "id": "en-es.spend",
+      "term": "spend",
+      "translations": [
+        "gastar"
+      ]
+    },
+    {
+      "id": "en-es.head",
+      "term": "head",
+      "translations": [
+        "cabeza"
+      ]
+    },
+    {
+      "id": "en-es.car",
+      "term": "car",
+      "translations": [
+        "coche",
+        "carro",
+        "auto"
+      ]
+    },
+    {
+      "id": "en-es.learn",
+      "term": "learn",
+      "translations": [
+        "aprender"
+      ]
+    },
+    {
+      "id": "en-es.level",
+      "term": "level",
+      "translations": [
+        "nivel"
+      ]
+    },
+    {
+      "id": "en-es.member",
+      "term": "member",
+      "translations": [
+        "miembro"
+      ]
+    },
+    {
+      "id": "en-es.enough",
+      "term": "enough",
+      "translations": [
+        "suficiente"
+      ]
+    },
+    {
+      "id": "en-es.bad",
+      "term": "bad",
+      "translations": [
+        "malo"
+      ]
+    },
+    {
+      "id": "en-es.city",
+      "term": "city",
+      "translations": [
+        "ciudad"
+      ]
+    },
+    {
+      "id": "en-es.night",
+      "term": "night",
+      "translations": [
+        "noche"
+      ],
+      "hint": "cuando está oscuro"
+    },
+    {
+      "id": "en-es.support",
+      "term": "support",
+      "translations": [
+        "apoyar",
+        "apoyo"
+      ]
+    },
+    {
+      "id": "en-es.line",
+      "term": "line",
+      "translations": [
+        "línea",
+        "fila"
+      ]
+    },
+    {
+      "id": "en-es.side",
+      "term": "side",
+      "translations": [
+        "lado"
+      ]
+    },
+    {
+      "id": "en-es.quite",
+      "term": "quite",
+      "translations": [
+        "bastante"
+      ]
+    },
+    {
+      "id": "en-es.sure",
+      "term": "sure",
+      "translations": [
+        "seguro"
+      ],
+      "hint": "sin dudas"
+    },
+    {
+      "id": "en-es.age",
+      "term": "age",
+      "translations": [
+        "edad"
+      ]
+    },
+    {
+      "id": "en-es.speak",
+      "term": "speak",
+      "translations": [
+        "hablar"
+      ]
+    },
+    {
+      "id": "en-es.often",
+      "term": "often",
+      "translations": [
+        "a menudo"
+      ]
+    },
+    {
+      "id": "en-es.train",
+      "term": "train",
+      "translations": [
+        "tren",
+        "entrenar"
+      ]
+    },
+    {
+      "id": "en-es.possible",
+      "term": "possible",
+      "translations": [
+        "posible"
+      ]
+    },
+    {
+      "id": "en-es.together",
+      "term": "together",
+      "translations": [
+        "juntos"
+      ]
+    },
+    {
+      "id": "en-es.price",
+      "term": "price",
+      "translations": [
+        "precio"
+      ]
+    },
+    {
+      "id": "en-es.hard",
+      "term": "hard",
+      "translations": [
+        "difícil",
+        "duro"
+      ]
+    },
+    {
+      "id": "en-es.party",
+      "term": "party",
+      "translations": [
+        "fiesta",
+        "partido"
+      ]
+    },
+    {
+      "id": "en-es.already",
+      "term": "already",
+      "translations": [
+        "ya"
+      ]
+    },
+    {
+      "id": "en-es.story",
+      "term": "story",
+      "translations": [
+        "cuento",
+        "relato"
+      ]
+    },
+    {
+      "id": "en-es.almost",
+      "term": "almost",
+      "translations": [
+        "casi"
+      ]
+    },
+    {
+      "id": "en-es.stand",
+      "term": "stand",
+      "translations": [
+        "estar de pie",
+        "aguantar"
+      ]
+    },
+    {
+      "id": "en-es.whole",
+      "term": "whole",
+      "translations": [
+        "entero"
+      ]
+    },
+    {
+      "id": "en-es.fall",
+      "term": "fall",
+      "translations": [
+        "caer",
+        "caída"
+      ]
+    },
+    {
+      "id": "en-es.water",
+      "term": "water",
+      "translations": [
+        "agua"
+      ]
+    },
+    {
+      "id": "en-es.send",
+      "term": "send",
+      "translations": [
+        "enviar"
+      ]
+    },
+    {
+      "id": "en-es.allow",
+      "term": "allow",
+      "translations": [
+        "permitir"
+      ]
+    },
+    {
+      "id": "en-es.soon",
+      "term": "soon",
+      "translations": [
+        "pronto"
+      ]
+    },
+    {
+      "id": "en-es.watch",
+      "term": "watch",
+      "translations": [
+        "mirar",
+        "ver"
+      ],
+      "hint": "observar con atención"
+    },
+    {
+      "id": "en-es.visit",
+      "term": "visit",
+      "translations": [
+        "visitar"
+      ]
+    },
+    {
+      "id": "en-es.center",
+      "term": "center",
+      "translations": [
+        "centro"
+      ]
+    },
+    {
+      "id": "en-es.grow",
+      "term": "grow",
+      "translations": [
+        "crecer"
+      ]
+    },
+    {
+      "id": "en-es.nothing",
+      "term": "nothing",
+      "translations": [
+        "nada"
+      ]
+    },
+    {
+      "id": "en-es.mother",
+      "term": "mother",
+      "translations": [
+        "madre"
+      ]
+    },
+    {
+      "id": "en-es.walk",
+      "term": "walk",
+      "translations": [
+        "caminar"
+      ]
+    },
+    {
+      "id": "en-es.mind",
+      "term": "mind",
+      "translations": [
+        "mente"
+      ]
+    },
+    {
+      "id": "en-es.office",
+      "term": "office",
+      "translations": [
+        "oficina"
+      ]
+    },
+    {
+      "id": "en-es.stay",
+      "term": "stay",
+      "translations": [
+        "quedarse"
+      ]
+    },
+    {
+      "id": "en-es.stop",
+      "term": "stop",
+      "translations": [
+        "parar",
+        "detener"
+      ]
+    },
+    {
+      "id": "en-es.several",
+      "term": "several",
+      "translations": [
+        "varios"
+      ]
+    },
+    {
+      "id": "en-es.light.lamp",
+      "term": "light",
+      "translations": [
+        "luz"
+      ],
+      "hint": "lo contrario de oscuridad"
+    },
+    {
+      "id": "en-es.light.weight",
+      "term": "light",
+      "translations": [
+        "ligero",
+        "liviano"
+      ],
+      "hint": "lo contrario de pesado"
+    },
+    {
+      "id": "en-es.remember",
+      "term": "remember",
+      "translations": [
+        "recordar"
+      ]
+    },
+    {
+      "id": "en-es.real",
+      "term": "real",
+      "translations": [
+        "real",
+        "verdadero"
+      ]
+    },
+    {
+      "id": "en-es.answer",
+      "term": "answer",
+      "translations": [
+        "respuesta",
+        "responder"
+      ]
+    },
+    {
+      "id": "en-es.sit",
+      "term": "sit",
+      "translations": [
+        "sentarse"
+      ]
+    },
+    {
+      "id": "en-es.letter",
+      "term": "letter",
+      "translations": [
+        "carta",
+        "letra"
+      ]
+    },
+    {
+      "id": "en-es.decide",
+      "term": "decide",
+      "translations": [
+        "decidir"
+      ]
+    },
+    {
+      "id": "en-es.class",
+      "term": "class",
+      "translations": [
+        "clase"
+      ]
+    },
+    {
+      "id": "en-es.town",
+      "term": "town",
+      "translations": [
+        "pueblo"
+      ]
+    },
+    {
+      "id": "en-es.half",
+      "term": "half",
+      "translations": [
+        "mitad"
+      ]
+    },
+    {
+      "id": "en-es.minute",
+      "term": "minute",
+      "translations": [
+        "minuto"
+      ]
+    },
+    {
+      "id": "en-es.food",
+      "term": "food",
+      "translations": [
+        "comida"
+      ]
+    },
+    {
+      "id": "en-es.break.snap",
+      "term": "break",
+      "translations": [
+        "romper"
+      ],
+      "hint": "partir en pedazos"
+    },
+    {
+      "id": "en-es.break.pause",
+      "term": "break",
+      "translations": [
+        "descanso",
+        "pausa"
+      ],
+      "hint": "parada corta en una actividad"
+    },
+    {
+      "id": "en-es.clear",
+      "term": "clear",
+      "translations": [
+        "claro"
+      ]
+    },
+    {
+      "id": "en-es.future",
+      "term": "future",
+      "translations": [
+        "futuro"
+      ]
+    },
+    {
+      "id": "en-es.ago",
+      "term": "ago",
+      "translations": [
+        "hace"
+      ]
+    },
+    {
+      "id": "en-es.top",
+      "term": "top",
+      "translations": [
+        "cima",
+        "parte superior"
+      ]
+    },
+    {
+      "id": "en-es.color",
+      "term": "color",
+      "translations": [
+        "color"
+      ]
+    },
+    {
+      "id": "en-es.reach",
+      "term": "reach",
+      "translations": [
+        "llegar a",
+        "alcanzar"
+      ]
+    },
+    {
+      "id": "en-es.across",
+      "term": "across",
+      "translations": [
+        "a través de"
+      ]
+    },
+    {
+      "id": "en-es.history",
+      "term": "history",
+      "translations": [
+        "historia"
+      ]
+    },
+    {
+      "id": "en-es.drive",
+      "term": "drive",
+      "translations": [
+        "conducir",
+        "manejar"
+      ]
+    },
+    {
+      "id": "en-es.type",
+      "term": "type",
+      "translations": [
+        "tipo"
+      ]
+    },
+    {
+      "id": "en-es.eye",
+      "term": "eye",
+      "translations": [
+        "ojo"
+      ]
+    },
+    {
+      "id": "en-es.music",
+      "term": "music",
+      "translations": [
+        "música"
+      ]
+    },
+    {
+      "id": "en-es.game",
+      "term": "game",
+      "translations": [
+        "juego"
+      ]
+    },
+    {
+      "id": "en-es.free",
+      "term": "free",
+      "translations": [
+        "libre",
+        "gratis"
+      ]
+    },
+    {
+      "id": "en-es.body",
+      "term": "body",
+      "translations": [
+        "cuerpo"
+      ]
+    },
+    {
+      "id": "en-es.wait",
+      "term": "wait",
+      "translations": [
+        "esperar",
+        "aguardar"
+      ],
+      "hint": "quedarse hasta que algo pase"
+    },
+    {
+      "id": "en-es.toward",
+      "term": "toward",
+      "translations": [
+        "hacia"
+      ]
+    },
+    {
+      "id": "en-es.team",
+      "term": "team",
+      "translations": [
+        "equipo"
+      ]
+    },
+    {
+      "id": "en-es.easy",
+      "term": "easy",
+      "translations": [
+        "fácil"
+      ]
+    },
+    {
+      "id": "en-es.full",
+      "term": "full",
+      "translations": [
+        "lleno"
+      ]
+    },
+    {
+      "id": "en-es.black",
+      "term": "black",
+      "translations": [
+        "negro"
+      ]
+    },
+    {
+      "id": "en-es.perhaps",
+      "term": "perhaps",
+      "translations": [
+        "quizás"
+      ]
+    },
+    {
+      "id": "en-es.add",
+      "term": "add",
+      "translations": [
+        "añadir",
+        "agregar"
+      ]
+    },
+    {
+      "id": "en-es.pass",
+      "term": "pass",
+      "translations": [
+        "pasar"
+      ]
+    },
+    {
+      "id": "en-es.sell",
+      "term": "sell",
+      "translations": [
+        "vender"
+      ]
+    },
+    {
+      "id": "en-es.short",
+      "term": "short",
+      "translations": [
+        "corto",
+        "bajo"
+      ]
+    },
+    {
+      "id": "en-es.agree",
+      "term": "agree",
+      "translations": [
+        "estar de acuerdo"
+      ]
+    },
+    {
+      "id": "en-es.law",
+      "term": "law",
+      "translations": [
+        "ley"
+      ]
+    },
+    {
+      "id": "en-es.everything",
+      "term": "everything",
+      "translations": [
+        "todo"
+      ]
+    },
+    {
+      "id": "en-es.paper",
+      "term": "paper",
+      "translations": [
+        "papel"
+      ]
+    },
+    {
+      "id": "en-es.near",
+      "term": "near",
+      "translations": [
+        "cerca"
+      ]
+    },
+    {
+      "id": "en-es.computer",
+      "term": "computer",
+      "translations": [
+        "computadora",
+        "ordenador"
+      ]
+    },
+    {
+      "id": "en-es.film",
+      "term": "film",
+      "translations": [
+        "película"
+      ]
+    },
+    {
+      "id": "en-es.morning",
+      "term": "morning",
+      "translations": [
+        "mañana"
+      ],
+      "hint": "la parte del día antes del mediodía"
+    },
+    {
+      "id": "en-es.war",
+      "term": "war",
+      "translations": [
+        "guerra"
+      ]
+    },
+    {
+      "id": "en-es.shop",
+      "term": "shop",
+      "translations": [
+        "tienda"
+      ]
+    },
+    {
+      "id": "en-es.someone",
+      "term": "someone",
+      "translations": [
+        "alguien"
+      ]
+    },
+    {
+      "id": "en-es.above",
+      "term": "above",
+      "translations": [
+        "encima de"
+      ]
+    },
+    {
+      "id": "en-es.special",
+      "term": "special",
+      "translations": [
+        "especial"
+      ]
+    },
+    {
+      "id": "en-es.sometimes",
+      "term": "sometimes",
+      "translations": [
+        "a veces"
+      ]
+    },
+    {
+      "id": "en-es.father",
+      "term": "father",
+      "translations": [
+        "padre"
+      ]
+    },
+    {
+      "id": "en-es.table",
+      "term": "table",
+      "translations": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "en-es.die",
+      "term": "die",
+      "translations": [
+        "morir"
+      ]
+    },
+    {
+      "id": "en-es.cut",
+      "term": "cut",
+      "translations": [
+        "cortar"
+      ]
+    },
+    {
+      "id": "en-es.strong",
+      "term": "strong",
+      "translations": [
+        "fuerte"
+      ],
+      "hint": "con mucha fuerza"
+    },
+    {
+      "id": "en-es.girl",
+      "term": "girl",
+      "translations": [
+        "chica",
+        "muchacha"
+      ]
+    },
+    {
+      "id": "en-es.maybe",
+      "term": "maybe",
+      "translations": [
+        "tal vez"
+      ]
+    },
+    {
+      "id": "en-es.join",
+      "term": "join",
+      "translations": [
+        "unirse"
+      ]
+    },
+    {
+      "id": "en-es.eat",
+      "term": "eat",
+      "translations": [
+        "comer"
+      ]
+    },
+    {
+      "id": "en-es.phone",
+      "term": "phone",
+      "translations": [
+        "teléfono"
+      ]
+    },
+    {
+      "id": "en-es.draw",
+      "term": "draw",
+      "translations": [
+        "dibujar"
+      ]
+    },
+    {
+      "id": "en-es.white",
+      "term": "white",
+      "translations": [
+        "blanco"
+      ]
+    },
+    {
+      "id": "en-es.date.calendar",
+      "term": "date",
+      "translations": [
+        "fecha"
+      ],
+      "hint": "día del calendario"
+    },
+    {
+      "id": "en-es.date.meeting",
+      "term": "date",
+      "translations": [
+        "cita"
+      ],
+      "hint": "encuentro con otra persona"
+    },
+    {
+      "id": "en-es.door",
+      "term": "door",
+      "translations": [
+        "puerta"
+      ]
+    },
+    {
+      "id": "en-es.outside",
+      "term": "outside",
+      "translations": [
+        "fuera",
+        "afuera"
+      ]
+    },
+    {
+      "id": "en-es.behind",
+      "term": "behind",
+      "translations": [
+        "detrás de"
+      ]
+    },
+    {
+      "id": "en-es.teacher",
+      "term": "teacher",
+      "translations": [
+        "profesor",
+        "maestro"
+      ]
+    },
+    {
+      "id": "en-es.finally",
+      "term": "finally",
+      "translations": [
+        "finalmente"
+      ]
+    },
+    {
+      "id": "en-es.travel",
+      "term": "travel",
+      "translations": [
+        "viajar"
+      ]
+    },
+    {
+      "id": "en-es.enjoy",
+      "term": "enjoy",
+      "translations": [
+        "disfrutar"
+      ]
+    },
+    {
+      "id": "en-es.death",
+      "term": "death",
+      "translations": [
+        "muerte"
+      ]
+    },
+    {
+      "id": "en-es.nice",
+      "term": "nice",
+      "translations": [
+        "agradable",
+        "simpático"
+      ]
+    },
+    {
+      "id": "en-es.picture",
+      "term": "picture",
+      "translations": [
+        "imagen",
+        "foto",
+        "cuadro"
+      ]
+    },
+    {
+      "id": "en-es.boy",
+      "term": "boy",
+      "translations": [
+        "chico",
+        "muchacho"
+      ]
+    },
+    {
+      "id": "en-es.happy",
+      "term": "happy",
+      "translations": [
+        "feliz"
+      ]
+    },
+    {
+      "id": "en-es.road",
+      "term": "road",
+      "translations": [
+        "carretera",
+        "camino"
+      ]
+    },
+    {
+      "id": "en-es.wish",
+      "term": "wish",
+      "translations": [
+        "desear",
+        "deseo"
+      ]
+    },
+    {
+      "id": "en-es.therefore",
+      "term": "therefore",
+      "translations": [
+        "por lo tanto"
+      ]
+    },
+    {
+      "id": "en-es.wear",
+      "term": "wear",
+      "translations": [
+        "llevar puesto",
+        "vestir"
+      ]
+    },
+    {
+      "id": "en-es.rest",
+      "term": "rest",
+      "translations": [
+        "descansar",
+        "reposar"
+      ]
+    },
+    {
+      "id": "en-es.teach",
+      "term": "teach",
+      "translations": [
+        "enseñar"
+      ]
+    },
+    {
+      "id": "en-es.air",
+      "term": "air",
+      "translations": [
+        "aire"
+      ]
+    },
+    {
+      "id": "en-es.news",
+      "term": "news",
+      "translations": [
+        "noticias"
+      ]
+    },
+    {
+      "id": "en-es.space",
+      "term": "space",
+      "translations": [
+        "espacio"
+      ]
+    },
+    {
+      "id": "en-es.instead",
+      "term": "instead",
+      "translations": [
+        "en lugar de"
+      ]
+    },
+    {
+      "id": "en-es.usually",
+      "term": "usually",
+      "translations": [
+        "normalmente"
+      ]
+    },
+    {
+      "id": "en-es.save",
+      "term": "save",
+      "translations": [
+        "guardar",
+        "ahorrar",
+        "salvar"
+      ]
+    },
+    {
+      "id": "en-es.listen",
+      "term": "listen",
+      "translations": [
+        "escuchar"
+      ]
+    },
+    {
+      "id": "en-es.wrong",
+      "term": "wrong",
+      "translations": [
+        "equivocado",
+        "incorrecto"
+      ]
+    },
+    {
+      "id": "en-es.foot",
+      "term": "foot",
+      "translations": [
+        "pie"
+      ]
+    },
+    {
+      "id": "en-es.pick",
+      "term": "pick",
+      "translations": [
+        "elegir",
+        "recoger"
+      ]
+    },
+    {
+      "id": "en-es.animal",
+      "term": "animal",
+      "translations": [
+        "animal"
+      ]
+    },
+    {
+      "id": "en-es.street",
+      "term": "street",
+      "translations": [
+        "calle"
+      ]
+    },
+    {
+      "id": "en-es.wife",
+      "term": "wife",
+      "translations": [
+        "esposa"
+      ]
+    },
+    {
+      "id": "en-es.sport",
+      "term": "sport",
+      "translations": [
+        "deporte"
+      ]
+    },
+    {
+      "id": "en-es.piece",
+      "term": "piece",
+      "translations": [
+        "pedazo",
+        "trozo"
+      ]
+    },
+    {
+      "id": "en-es.fire",
+      "term": "fire",
+      "translations": [
+        "fuego"
+      ]
+    },
+    {
+      "id": "en-es.poor",
+      "term": "poor",
+      "translations": [
+        "pobre"
+      ]
+    },
+    {
+      "id": "en-es.laugh",
+      "term": "laugh",
+      "translations": [
+        "reír",
+        "risa"
+      ]
+    },
+    {
+      "id": "en-es.arm",
+      "term": "arm",
+      "translations": [
+        "brazo"
+      ]
+    },
+    {
+      "id": "en-es.heart",
+      "term": "heart",
+      "translations": [
+        "corazón"
+      ]
+    },
+    {
+      "id": "en-es.bank",
+      "term": "bank",
+      "translations": [
+        "banco"
+      ]
+    },
+    {
+      "id": "en-es.fast",
+      "term": "fast",
+      "translations": [
+        "rápido"
+      ]
+    },
+    {
+      "id": "en-es.art",
+      "term": "art",
+      "translations": [
+        "arte"
+      ]
+    },
+    {
+      "id": "en-es.everyone",
+      "term": "everyone",
+      "translations": [
+        "todos"
+      ]
+    },
+    {
+      "id": "en-es.worry",
+      "term": "worry",
+      "translations": [
+        "preocuparse",
+        "preocupación"
+      ]
+    },
+    {
+      "id": "en-es.summer",
+      "term": "summer",
+      "translations": [
+        "verano"
+      ]
+    },
+    {
+      "id": "en-es.drink",
+      "term": "drink",
+      "translations": [
+        "beber",
+        "bebida"
+      ]
+    },
+    {
+      "id": "en-es.park",
+      "term": "park",
+      "translations": [
+        "parque"
+      ]
+    },
+    {
+      "id": "en-es.inside",
+      "term": "inside",
+      "translations": [
+        "dentro"
+      ]
+    },
+    {
+      "id": "en-es.plant",
+      "term": "plant",
+      "translations": [
+        "planta"
+      ]
+    },
+    {
+      "id": "en-es.paint",
+      "term": "paint",
+      "translations": [
+        "pintar",
+        "pintura"
+      ]
+    },
+    {
+      "id": "en-es.evening",
+      "term": "evening",
+      "translations": [
+        "tarde",
+        "noche"
+      ],
+      "hint": "al final del día"
+    },
+    {
+      "id": "en-es.son",
+      "term": "son",
+      "translations": [
+        "hijo"
+      ]
+    },
+    {
+      "id": "en-es.bed",
+      "term": "bed",
+      "translations": [
+        "cama"
+      ]
+    },
+    {
+      "id": "en-es.yesterday",
+      "term": "yesterday",
+      "translations": [
+        "ayer"
+      ]
+    },
+    {
+      "id": "en-es.tomorrow",
+      "term": "tomorrow",
+      "translations": [
+        "mañana"
+      ],
+      "hint": "el día después de hoy"
+    },
+    {
+      "id": "en-es.window",
+      "term": "window",
+      "translations": [
+        "ventana"
+      ]
+    },
+    {
+      "id": "en-es.tree",
+      "term": "tree",
+      "translations": [
+        "árbol"
+      ]
+    },
+    {
+      "id": "en-es.church",
+      "term": "church",
+      "translations": [
+        "iglesia"
+      ]
+    },
+    {
+      "id": "en-es.season",
+      "term": "season",
+      "translations": [
+        "estación",
+        "temporada"
+      ]
+    },
+    {
+      "id": "en-es.floor",
+      "term": "floor",
+      "translations": [
+        "suelo",
+        "piso"
+      ]
+    },
+    {
+      "id": "en-es.wide",
+      "term": "wide",
+      "translations": [
+        "ancho"
+      ]
+    },
+    {
+      "id": "en-es.below",
+      "term": "below",
+      "translations": [
+        "abajo"
+      ]
+    },
+    {
+      "id": "en-es.doctor",
+      "term": "doctor",
+      "translations": [
+        "médico",
+        "doctor"
+      ]
+    },
+    {
+      "id": "en-es.sorry",
+      "term": "sorry",
+      "translations": [
+        "perdón",
+        "lo siento"
+      ]
+    },
+    {
+      "id": "en-es.ready",
+      "term": "ready",
+      "translations": [
+        "listo"
+      ]
+    },
+    {
+      "id": "en-es.marry",
+      "term": "marry",
+      "translations": [
+        "casarse"
+      ]
+    },
+    {
+      "id": "en-es.mile",
+      "term": "mile",
+      "translations": [
+        "milla"
+      ]
+    },
+    {
+      "id": "en-es.card",
+      "term": "card",
+      "translations": [
+        "tarjeta"
+      ]
+    },
+    {
+      "id": "en-es.quickly",
+      "term": "quickly",
+      "translations": [
+        "rápidamente"
+      ]
+    },
+    {
+      "id": "en-es.beautiful",
+      "term": "beautiful",
+      "translations": [
+        "hermoso",
+        "bonito"
+      ]
+    },
+    {
+      "id": "en-es.fear",
+      "term": "fear",
+      "translations": [
+        "miedo",
+        "temer"
+      ]
+    },
+    {
+      "id": "en-es.television",
+      "term": "television",
+      "translations": [
+        "televisión"
+      ]
+    },
+    {
+      "id": "en-es.red",
+      "term": "red",
+      "translations": [
+        "rojo"
+      ]
+    },
+    {
+      "id": "en-es.husband",
+      "term": "husband",
+      "translations": [
+        "esposo",
+        "marido"
+      ]
+    },
+    {
+      "id": "en-es.bus",
+      "term": "bus",
+      "translations": [
+        "autobús"
+      ]
+    },
+    {
+      "id": "en-es.brother",
+      "term": "brother",
+      "translations": [
+        "hermano"
+      ]
+    },
+    {
+      "id": "en-es.trip",
+      "term": "trip",
+      "translations": [
+        "viaje"
+      ]
+    },
+    {
+      "id": "en-es.beyond",
+      "term": "beyond",
+      "translations": [
+        "más allá"
+      ]
+    },
+    {
+      "id": "en-es.sleep",
+      "term": "sleep",
+      "translations": [
+        "dormir"
+      ]
+    },
+    {
+      "id": "en-es.fish",
+      "term": "fish",
+      "translations": [
+        "pez",
+        "pescado"
+      ]
+    },
+    {
+      "id": "en-es.touch",
+      "term": "touch",
+      "translations": [
+        "tocar"
+      ],
+      "hint": "con la mano"
+    },
+    {
+      "id": "en-es.middle",
+      "term": "middle",
+      "translations": [
+        "medio"
+      ]
+    },
+    {
+      "id": "en-es.deep",
+      "term": "deep",
+      "translations": [
+        "profundo"
+      ]
+    },
+    {
+      "id": "en-es.clean",
+      "term": "clean",
+      "translations": [
+        "limpio",
+        "limpiar"
+      ]
+    },
+    {
+      "id": "en-es.star",
+      "term": "star",
+      "translations": [
+        "estrella"
+      ]
+    },
+    {
+      "id": "en-es.seat",
+      "term": "seat",
+      "translations": [
+        "asiento"
+      ]
+    },
+    {
+      "id": "en-es.throw",
+      "term": "throw",
+      "translations": [
+        "lanzar",
+        "tirar"
+      ]
+    },
+    {
+      "id": "en-es.blue",
+      "term": "blue",
+      "translations": [
+        "azul"
+      ]
+    },
+    {
+      "id": "en-es.box",
+      "term": "box",
+      "translations": [
+        "caja"
+      ]
+    },
+    {
+      "id": "en-es.cold",
+      "term": "cold",
+      "translations": [
+        "frío"
+      ]
+    },
+    {
+      "id": "en-es.baby",
+      "term": "baby",
+      "translations": [
+        "bebé"
+      ]
+    },
+    {
+      "id": "en-es.sing",
+      "term": "sing",
+      "translations": [
+        "cantar"
+      ]
+    },
+    {
+      "id": "en-es.fly.move",
+      "term": "fly",
+      "translations": [
+        "volar"
+      ],
+      "hint": "moverse por el aire"
+    },
+    {
+      "id": "en-es.fly.insect",
+      "term": "fly",
+      "translations": [
+        "mosca"
+      ],
+      "hint": "el insecto"
+    },
+    {
+      "id": "en-es.hot",
+      "term": "hot",
+      "translations": [
+        "caliente"
+      ]
+    },
+    {
+      "id": "en-es.dog",
+      "term": "dog",
+      "translations": [
+        "perro"
+      ]
+    },
+    {
+      "id": "en-es.hair",
+      "term": "hair",
+      "translations": [
+        "pelo",
+        "cabello"
+      ]
+    },
+    {
+      "id": "en-es.restaurant",
+      "term": "restaurant",
+      "translations": [
+        "restaurante"
+      ]
+    },
+    {
+      "id": "en-es.dark",
+      "term": "dark",
+      "translations": [
+        "oscuro"
+      ]
+    },
+    {
+      "id": "en-es.newspaper",
+      "term": "newspaper",
+      "translations": [
+        "periódico"
+      ]
+    },
+    {
+      "id": "en-es.clock",
+      "term": "clock",
+      "translations": [
+        "reloj"
+      ]
+    },
+    {
+      "id": "en-es.weekend",
+      "term": "weekend",
+      "translations": [
+        "fin de semana"
+      ]
+    },
+    {
+      "id": "en-es.green",
+      "term": "green",
+      "translations": [
+        "verde"
+      ]
+    },
+    {
+      "id": "en-es.song",
+      "term": "song",
+      "translations": [
+        "canción"
+      ]
+    },
+    {
+      "id": "en-es.ring.jewelry",
+      "term": "ring",
+      "translations": [
+        "anillo"
+      ],
+      "hint": "joya para el dedo"
+    },
+    {
+      "id": "en-es.ring.sound",
+      "term": "ring",
+      "translations": [
+        "sonar"
+      ],
+      "hint": "hacer un sonido, como un timbre"
+    },
+    {
+      "id": "en-es.dead",
+      "term": "dead",
+      "translations": [
+        "muerto"
+      ]
+    },
+    {
+      "id": "en-es.afternoon",
+      "term": "afternoon",
+      "translations": [
+        "tarde"
+      ],
+      "hint": "después del mediodía"
+    },
+    {
+      "id": "en-es.clothes",
+      "term": "clothes",
+      "translations": [
+        "ropa"
+      ]
+    },
+    {
+      "id": "en-es.dance",
+      "term": "dance",
+      "translations": [
+        "bailar",
+        "baile"
+      ]
+    },
+    {
+      "id": "en-es.sister",
+      "term": "sister",
+      "translations": [
+        "hermana"
+      ]
+    },
+    {
+      "id": "en-es.rock",
+      "term": "rock",
+      "translations": [
+        "roca",
+        "piedra"
+      ]
+    },
+    {
+      "id": "en-es.dream",
+      "term": "dream",
+      "translations": [
+        "sueño",
+        "soñar"
+      ]
+    },
+    {
+      "id": "en-es.easily",
+      "term": "easily",
+      "translations": [
+        "fácilmente"
+      ]
+    },
+    {
+      "id": "en-es.garden",
+      "term": "garden",
+      "translations": [
+        "jardín"
+      ]
+    },
+    {
+      "id": "en-es.weight",
+      "term": "weight",
+      "translations": [
+        "peso"
+      ]
+    },
+    {
+      "id": "en-es.magazine",
+      "term": "magazine",
+      "translations": [
+        "revista"
+      ]
+    },
+    {
+      "id": "en-es.shape",
+      "term": "shape",
+      "translations": [
+        "forma"
+      ]
+    },
+    {
+      "id": "en-es.sea",
+      "term": "sea",
+      "translations": [
+        "mar"
+      ]
+    },
+    {
+      "id": "en-es.smile",
+      "term": "smile",
+      "translations": [
+        "sonreír",
+        "sonrisa"
+      ]
+    },
+    {
+      "id": "en-es.suddenly",
+      "term": "suddenly",
+      "translations": [
+        "de repente"
+      ]
+    },
+    {
+      "id": "en-es.rich",
+      "term": "rich",
+      "translations": [
+        "rico"
+      ]
+    },
+    {
+      "id": "en-es.safe",
+      "term": "safe",
+      "translations": [
+        "seguro"
+      ],
+      "hint": "sin peligro"
+    },
+    {
+      "id": "en-es.heavy",
+      "term": "heavy",
+      "translations": [
+        "pesado"
+      ]
+    },
+    {
+      "id": "en-es.expensive",
+      "term": "expensive",
+      "translations": [
+        "caro"
+      ]
+    },
+    {
+      "id": "en-es.cheap",
+      "term": "cheap",
+      "translations": [
+        "barato"
+      ]
+    },
+    {
+      "id": "en-es.edge",
+      "term": "edge",
+      "translations": [
+        "borde"
+      ]
+    },
+    {
+      "id": "en-es.corner",
+      "term": "corner",
+      "translations": [
+        "esquina"
+      ]
+    },
+    {
+      "id": "en-es.quiet",
+      "term": "quiet",
+      "translations": [
+        "tranquilo",
+        "callado"
+      ]
+    },
+    {
+      "id": "en-es.dangerous",
+      "term": "dangerous",
+      "translations": [
+        "peligroso"
+      ]
+    },
+    {
+      "id": "en-es.sick",
+      "term": "sick",
+      "translations": [
+        "enfermo"
+      ]
+    },
+    {
+      "id": "en-es.loud",
+      "term": "loud",
+      "translations": [
+        "fuerte",
+        "ruidoso"
+      ],
+      "hint": "con mucho volumen"
+    }
+  ]
+}

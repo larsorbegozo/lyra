@@ -90,11 +90,21 @@ function parseSource(raw: unknown, path: string, c: Checker): PackSource | null 
 }
 
 function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
-  const o = c.object(raw, path, ['id', 'term', 'translations', 'example', 'exampleTranslation', 'audio', 'image']);
+  const o = c.object(raw, path, [
+    'id',
+    'term',
+    'translations',
+    'hint',
+    'example',
+    'exampleTranslation',
+    'audio',
+    'image',
+  ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
   const term = c.text(o.term, `${path}.term`);
   const translations = parseTranslations(o.translations, `${path}.translations`, c);
+  const hint = c.optionalText(o.hint, `${path}.hint`);
   const example = c.optionalText(o.example, `${path}.example`);
   const exampleTranslation = c.optionalText(o.exampleTranslation, `${path}.exampleTranslation`);
   if (exampleTranslation !== undefined && example === undefined) {
@@ -103,7 +113,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   const audio = c.optionalAsset(o.audio, `${path}.audio`);
   const image = c.optionalAsset(o.image, `${path}.image`);
   if (!id || !term || !translations) return null;
-  return { id, term, translations, example, exampleTranslation, audio, image };
+  return { id, term, translations, hint, example, exampleTranslation, audio, image };
 }
 
 function parseTranslations(raw: unknown, path: string, c: Checker): readonly string[] | null {

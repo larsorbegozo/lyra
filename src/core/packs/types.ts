@@ -21,8 +21,17 @@ export interface PackWord {
   id: string;
   /** The word in the target language. */
   term: string;
-  /** One or more meanings, in the learner's language. */
+  /**
+   * Equivalent answers in the learner's language: synonyms and regional variants (`coche`, `carro`, `auto`). Any of
+   * them is accepted as correct, and the first is the one shown. A different sense of the word is a different word.
+   */
   translations: readonly string[];
+  /**
+   * Optional text that tells the learner which sense is meant, in the learner's language (for example
+   * `lo contrario de izquierdo`). A game that shows words as text uses it when `findAmbiguousWords` lists the word;
+   * a game that shows an image does not need it.
+   */
+  hint?: string;
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;

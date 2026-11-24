@@ -1,0 +1,25 @@
+{
+  "wordList": "ngsl/NGSL_12_stats.csv",
+  "pack": {
+    "formatVersion": 1,
+    "targetLanguage": "en",
+    "learnerLanguage": "es",
+    "version": 1,
+    "title": "English essentials for Spanish speakers",
+    "sources": [
+      {
+        "kind": "word-list",
+        "description": "New General Service List 1.2: the most frequent content words, in frequency order",
+        "license": "CC BY-SA 4.0",
+        "url": "https://www.newgeneralservicelist.com",
+        "attribution": "Browne, C., Culligan, B., & Phillips, J. New General Service List. Licensed under CC BY-SA 4.0."
+      },
+      {
+        "kind": "translation",
+        "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
+        "license": "CC BY-SA 4.0",
+        "attribution": "The Lyra authors"
+      }
+    ]
+  }
+}
