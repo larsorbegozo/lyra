@@ -1,0 +1,70 @@
+import { BUNDLED_PACKS } from './bundled-packs';
+import { installPacks } from './install-packs';
+import { migrate } from './migrate';
+import { createTestDatabase } from './test-database';
+import { countWords, listWords } from './word-repository';
+
+const NOW = new Date('2026-02-01T09:00:00.000Z');
+
+async function freshDatabase() {
+  const db = createTestDatabase();
+  await migrate(db);
+  return db;
+}
+
+describe('bundled packs', () => {
+  it('ships at least one pack, each with words', () => {
+    expect(BUNDLED_PACKS.length).toBeGreaterThan(0);
+    for (const pack of BUNDLED_PACKS) expect(pack.words.length).toBeGreaterThan(0);
+  });
+
+  it('installs on a fresh database, and a second start changes nothing', async () => {
+    const db = await freshDatabase();
+    const total = BUNDLED_PACKS.reduce((sum, pack) => sum + pack.words.length, 0);
+
+    await expect(installPacks(db, BUNDLED_PACKS, NOW)).resolves.toEqual(BUNDLED_PACKS.map(() => 'imported'));
+    await expect(countWords(db)).resolves.toBe(total);
+
+    await expect(installPacks(db, BUNDLED_PACKS, NOW)).resolves.toEqual(BUNDLED_PACKS.map(() => 'already-installed'));
+    await expect(countWords(db)).resolves.toBe(total);
+  });
+});
+
+describe('word repository', () => {
+  it('lists words in pack order with translations, hint and example', async () => {
+    const db = await freshDatabase();
+    await installPacks(db, BUNDLED_PACKS, NOW);
+
+    const [first, second] = await listWords(db, 2);
+    const [expectedFirst, expectedSecond] = BUNDLED_PACKS[0]!.words;
+    expect(first).toEqual({
+      id: expectedFirst!.id,
+      term: expectedFirst!.term,
+      translations: expectedFirst!.translations,
+      hint: expectedFirst!.hint ?? null,
+      example: expectedFirst!.example ?? null,
+      exampleTranslation: expectedFirst!.exampleTranslation ?? null,
+    });
+    expect(second?.id).toBe(expectedSecond!.id);
+  });
+
+  it('does not count or list a word that was soft-deleted', async () => {
+    const db = await freshDatabase();
+    await installPacks(db, BUNDLED_PACKS, NOW);
+    const [first] = await listWords(db, 1);
+    await db.runAsync('UPDATE words SET deleted_at = ? WHERE id = ?', [NOW.toISOString(), first!.id]);
+
+    const total = BUNDLED_PACKS.reduce((sum, pack) => sum + pack.words.length, 0);
+    await expect(countWords(db)).resolves.toBe(total - 1);
+    expect((await listWords(db, 1))[0]?.id).not.toBe(first!.id);
+  });
+
+  it('refuses translations that are not a list of strings', async () => {
+    const db = await freshDatabase();
+    await installPacks(db, BUNDLED_PACKS, NOW);
+    const [first] = await listWords(db, 1);
+    await db.runAsync('UPDATE words SET translations = ? WHERE id = ?', ['{"a":1}', first!.id]);
+
+    await expect(listWords(db, 1)).rejects.toThrow('not a list of strings');
+  });
+});
