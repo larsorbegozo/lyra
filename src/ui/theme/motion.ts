@@ -36,6 +36,3 @@ export const spring = {
   /** Sheets, cards, anything that must not wobble. */
   soft: { dampingRatio: 1, duration: 300 },
 } as const;
-
-/** The fade that replaces springs and slides when the system's reduce-motion setting is on. */
-export const reducedMotionFadeDuration = duration.fast;
