@@ -98,6 +98,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'example',
     'exampleTranslation',
     'audio',
+    'exampleAudio',
     'image',
   ]);
   if (!o) return null;
@@ -111,9 +112,13 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.exampleTranslation`, 'needs an "example" to translate');
   }
   const audio = c.optionalAsset(o.audio, `${path}.audio`);
+  const exampleAudio = c.optionalAsset(o.exampleAudio, `${path}.exampleAudio`);
+  if (exampleAudio !== undefined && example === undefined) {
+    c.fail(`${path}.exampleAudio`, 'needs an "example" to record');
+  }
   const image = c.optionalAsset(o.image, `${path}.image`);
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, image };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image };
 }
 
 function parseTranslations(raw: unknown, path: string, c: Checker): readonly string[] | null {
@@ -130,7 +135,7 @@ function parseTranslations(raw: unknown, path: string, c: Checker): readonly str
 function requireSources(sources: readonly PackSource[], words: readonly PackWord[], c: Checker): void {
   const needed: SourceKind[] = ['word-list', 'translation'];
   if (words.some((w) => w.example !== undefined)) needed.push('example');
-  if (words.some((w) => w.audio !== undefined)) needed.push('audio');
+  if (words.some((w) => w.audio !== undefined || w.exampleAudio !== undefined)) needed.push('audio');
   if (words.some((w) => w.image !== undefined)) needed.push('image');
   for (const kind of needed) {
     if (!sources.some((s) => s.kind === kind)) c.fail('sources', `needs a "${kind}" source with its license`);

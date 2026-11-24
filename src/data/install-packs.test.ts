@@ -31,7 +31,7 @@ describe('bundled packs', () => {
 });
 
 describe('word repository', () => {
-  it('lists words in pack order with translations, hint and example', async () => {
+  it('lists words in pack order with translations, hint, example and recordings', async () => {
     const db = await freshDatabase();
     await installPacks(db, BUNDLED_PACKS, NOW);
 
@@ -44,6 +44,9 @@ describe('word repository', () => {
       hint: expectedFirst!.hint ?? null,
       example: expectedFirst!.example ?? null,
       exampleTranslation: expectedFirst!.exampleTranslation ?? null,
+      audio: expectedFirst!.audio ?? null,
+      exampleAudio: expectedFirst!.exampleAudio ?? null,
+      packId: 'en:es',
     });
     expect(second?.id).toBe(expectedSecond!.id);
   });

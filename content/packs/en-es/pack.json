@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 2,
+  "version": 3,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -30,6 +30,13 @@
       "description": "Six example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
       "license": "CC BY-SA 4.0",
       "attribution": "The Lyra authors"
+    },
+    {
+      "kind": "audio",
+      "description": "Recordings of every term and example sentence, spoken in US English by the Kokoro v1.0 text-to-speech model (82M parameters, ONNX fp16 build), voice af_heart, speed 1.0. Generated locally with content/scripts/generate-audio.py and encoded as AAC (48 kbit/s) in .m4a files. If the voice or model changes, change this record too.",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "attribution": "Kokoro by hexgrad (Apache-2.0 weights; the model card says it is trained on permissive or non-copyrighted audio). ONNX runtime package kokoro-onnx by thewh1teagle (MIT)."
     }
   ],
   "words": [
@@ -40,7 +47,9 @@
         "más"
       ],
       "example": "I need more sleep.",
-      "exampleTranslation": "Yo necesito dormir más."
+      "exampleTranslation": "Yo necesito dormir más.",
+      "audio": "audio/more.word.m4a",
+      "exampleAudio": "audio/more.sentence.m4a"
     },
     {
       "id": "en-es.when",
@@ -49,7 +58,9 @@
         "cuándo"
       ],
       "example": "When is she leaving?",
-      "exampleTranslation": "¿Cuándo se va ella?"
+      "exampleTranslation": "¿Cuándo se va ella?",
+      "audio": "audio/when.word.m4a",
+      "exampleAudio": "audio/when.sentence.m4a"
     },
     {
       "id": "en-es.other",
@@ -59,7 +70,9 @@
       ],
       "hint": "Los demás",
       "example": "Give back to others.",
-      "exampleTranslation": "Devuelve algo a los demás."
+      "exampleTranslation": "Devuelve algo a los demás.",
+      "audio": "audio/other.word.m4a",
+      "exampleAudio": "audio/other.sentence.m4a"
     },
     {
       "id": "en-es.good",
@@ -68,7 +81,9 @@
         "bueno"
       ],
       "example": "It's a good song.",
-      "exampleTranslation": "Es una buena canción."
+      "exampleTranslation": "Es una buena canción.",
+      "audio": "audio/good.word.m4a",
+      "exampleAudio": "audio/good.sentence.m4a"
     },
     {
       "id": "en-es.people",
@@ -78,7 +93,9 @@
         "personas"
       ],
       "example": "Why do people care?",
-      "exampleTranslation": "¿Por qué le importa a la gente?"
+      "exampleTranslation": "¿Por qué le importa a la gente?",
+      "audio": "audio/people.word.m4a",
+      "exampleAudio": "audio/people.sentence.m4a"
     },
     {
       "id": "en-es.year",
@@ -87,7 +104,9 @@
         "año"
       ],
       "example": "I was here last year.",
-      "exampleTranslation": "Yo estuve aquí el año pasado."
+      "exampleTranslation": "Yo estuve aquí el año pasado.",
+      "audio": "audio/year.word.m4a",
+      "exampleAudio": "audio/year.sentence.m4a"
     },
     {
       "id": "en-es.take",
@@ -97,7 +116,9 @@
         "llevar"
       ],
       "example": "He took a nap.",
-      "exampleTranslation": "Él tomó una siesta."
+      "exampleTranslation": "Él tomó una siesta.",
+      "audio": "audio/take.word.m4a",
+      "exampleAudio": "audio/take.sentence.m4a"
     },
     {
       "id": "en-es.because",
@@ -106,7 +127,9 @@
         "porque"
       ],
       "example": "I can't open it because it's locked.",
-      "exampleTranslation": "Yo no puedo abrirlo porque está cerrado con llave."
+      "exampleTranslation": "Yo no puedo abrirlo porque está cerrado con llave.",
+      "audio": "audio/because.word.m4a",
+      "exampleAudio": "audio/because.sentence.m4a"
     },
     {
       "id": "en-es.very",
@@ -115,7 +138,9 @@
         "muy"
       ],
       "example": "He is very tired.",
-      "exampleTranslation": "Él está muy cansado."
+      "exampleTranslation": "Él está muy cansado.",
+      "audio": "audio/very.word.m4a",
+      "exampleAudio": "audio/very.sentence.m4a"
     },
     {
       "id": "en-es.come",
@@ -124,7 +149,9 @@
         "venir"
       ],
       "example": "You can come, too.",
-      "exampleTranslation": "Tú también puedes venir."
+      "exampleTranslation": "Tú también puedes venir.",
+      "audio": "audio/come.word.m4a",
+      "exampleAudio": "audio/come.sentence.m4a"
     },
     {
       "id": "en-es.work",
@@ -134,7 +161,9 @@
         "trabajo"
       ],
       "example": "I work in media.",
-      "exampleTranslation": "Yo trabajo en los medios."
+      "exampleTranslation": "Yo trabajo en los medios.",
+      "audio": "audio/work.word.m4a",
+      "exampleAudio": "audio/work.sentence.m4a"
     },
     {
       "id": "en-es.use",
@@ -143,7 +172,9 @@
         "usar"
       ],
       "example": "Use a glue stick.",
-      "exampleTranslation": "Usa una barra de pegamento."
+      "exampleTranslation": "Usa una barra de pegamento.",
+      "audio": "audio/use.word.m4a",
+      "exampleAudio": "audio/use.sentence.m4a"
     },
     {
       "id": "en-es.also",
@@ -152,7 +183,9 @@
         "también"
       ],
       "example": "They'll also be there.",
-      "exampleTranslation": "Ellos también estarán allí."
+      "exampleTranslation": "Ellos también estarán allí.",
+      "audio": "audio/also.word.m4a",
+      "exampleAudio": "audio/also.sentence.m4a"
     },
     {
       "id": "en-es.only",
@@ -161,7 +194,9 @@
         "solo"
       ],
       "example": "There were only two.",
-      "exampleTranslation": "Solo había dos."
+      "exampleTranslation": "Solo había dos.",
+      "audio": "audio/only.word.m4a",
+      "exampleAudio": "audio/only.sentence.m4a"
     },
     {
       "id": "en-es.look",
@@ -171,7 +206,9 @@
       ],
       "hint": "Dirigir la vista",
       "example": "He looked at her like she was magic.",
-      "exampleTranslation": "Él la miró como si ella fuera magia."
+      "exampleTranslation": "Él la miró como si ella fuera magia.",
+      "audio": "audio/look.word.m4a",
+      "exampleAudio": "audio/look.sentence.m4a"
     },
     {
       "id": "en-es.want",
@@ -180,7 +217,9 @@
         "querer"
       ],
       "example": "He wants to sing.",
-      "exampleTranslation": "Él quiere cantar."
+      "exampleTranslation": "Él quiere cantar.",
+      "audio": "audio/want.word.m4a",
+      "exampleAudio": "audio/want.sentence.m4a"
     },
     {
       "id": "en-es.give",
@@ -189,7 +228,9 @@
         "dar"
       ],
       "example": "Tom gave it to John.",
-      "exampleTranslation": "Tom se lo dio a John."
+      "exampleTranslation": "Tom se lo dio a John.",
+      "audio": "audio/give.word.m4a",
+      "exampleAudio": "audio/give.sentence.m4a"
     },
     {
       "id": "en-es.first",
@@ -198,7 +239,9 @@
         "primero"
       ],
       "example": "Tom said his first word.",
-      "exampleTranslation": "Tom dijo su primera palabra."
+      "exampleTranslation": "Tom dijo su primera palabra.",
+      "audio": "audio/first.word.m4a",
+      "exampleAudio": "audio/first.sentence.m4a"
     },
     {
       "id": "en-es.new",
@@ -207,7 +250,9 @@
         "nuevo"
       ],
       "example": "I need a new belt.",
-      "exampleTranslation": "Yo necesito un cinturón nuevo."
+      "exampleTranslation": "Yo necesito un cinturón nuevo.",
+      "audio": "audio/new.word.m4a",
+      "exampleAudio": "audio/new.sentence.m4a"
     },
     {
       "id": "en-es.way",
@@ -217,7 +262,9 @@
         "modo"
       ],
       "example": "I want it that way.",
-      "exampleTranslation": "Yo lo quiero de esa manera."
+      "exampleTranslation": "Yo lo quiero de esa manera.",
+      "audio": "audio/way.word.m4a",
+      "exampleAudio": "audio/way.sentence.m4a"
     },
     {
       "id": "en-es.find",
@@ -226,7 +273,9 @@
         "encontrar"
       ],
       "example": "We found them all.",
-      "exampleTranslation": "Nosotros los encontramos a todos."
+      "exampleTranslation": "Nosotros los encontramos a todos.",
+      "audio": "audio/find.word.m4a",
+      "exampleAudio": "audio/find.sentence.m4a"
     },
     {
       "id": "en-es.after",
@@ -235,7 +284,9 @@
         "después"
       ],
       "example": "There's life after trauma.",
-      "exampleTranslation": "Hay vida después del trauma."
+      "exampleTranslation": "Hay vida después del trauma.",
+      "audio": "audio/after.word.m4a",
+      "exampleAudio": "audio/after.sentence.m4a"
     },
     {
       "id": "en-es.day",
@@ -244,7 +295,9 @@
         "día"
       ],
       "example": "It's a slow day.",
-      "exampleTranslation": "Es un día lento."
+      "exampleTranslation": "Es un día lento.",
+      "audio": "audio/day.word.m4a",
+      "exampleAudio": "audio/day.sentence.m4a"
     },
     {
       "id": "en-es.where",
@@ -253,7 +306,9 @@
         "dónde"
       ],
       "example": "Where is my refund?",
-      "exampleTranslation": "¿Dónde está mi reembolso?"
+      "exampleTranslation": "¿Dónde está mi reembolso?",
+      "audio": "audio/where.word.m4a",
+      "exampleAudio": "audio/where.sentence.m4a"
     },
     {
       "id": "en-es.thing",
@@ -262,7 +317,9 @@
         "cosa"
       ],
       "example": "This thing is nice.",
-      "exampleTranslation": "Esta cosa es bonita."
+      "exampleTranslation": "Esta cosa es bonita.",
+      "audio": "audio/thing.word.m4a",
+      "exampleAudio": "audio/thing.sentence.m4a"
     },
     {
       "id": "en-es.most",
@@ -271,7 +328,9 @@
         "la mayoría"
       ],
       "example": "I am not most people.",
-      "exampleTranslation": "Yo no soy como la mayoría de la gente."
+      "exampleTranslation": "Yo no soy como la mayoría de la gente.",
+      "audio": "audio/most.word.m4a",
+      "exampleAudio": "audio/most.sentence.m4a"
     },
     {
       "id": "en-es.need",
@@ -280,7 +339,9 @@
         "necesitar"
       ],
       "example": "I need a cat.",
-      "exampleTranslation": "Yo necesito un gato."
+      "exampleTranslation": "Yo necesito un gato.",
+      "audio": "audio/need.word.m4a",
+      "exampleAudio": "audio/need.sentence.m4a"
     },
     {
       "id": "en-es.much",
@@ -289,7 +350,9 @@
         "mucho"
       ],
       "example": "I love him so much.",
-      "exampleTranslation": "Yo lo quiero mucho."
+      "exampleTranslation": "Yo lo quiero mucho.",
+      "audio": "audio/much.word.m4a",
+      "exampleAudio": "audio/much.sentence.m4a"
     },
     {
       "id": "en-es.right.correct",
@@ -299,7 +362,9 @@
       ],
       "hint": "Lo contrario de equivocado",
       "example": "Even if you're right, what's the difference?",
-      "exampleTranslation": "Aunque tú tengas razón, ¿qué más da?"
+      "exampleTranslation": "Aunque tú tengas razón, ¿qué más da?",
+      "audio": "audio/right_correct.word.m4a",
+      "exampleAudio": "audio/right_correct.sentence.m4a"
     },
     {
       "id": "en-es.right.side",
@@ -310,7 +375,9 @@
       ],
       "hint": "Lo contrario de izquierdo",
       "example": "Gas on the right, brake on the left.",
-      "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda."
+      "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda.",
+      "audio": "audio/right_side.word.m4a",
+      "exampleAudio": "audio/right_side.sentence.m4a"
     },
     {
       "id": "en-es.how",
@@ -319,7 +386,9 @@
         "cómo"
       ],
       "example": "How can I be sure?",
-      "exampleTranslation": "¿Cómo puedo yo estar seguro?"
+      "exampleTranslation": "¿Cómo puedo yo estar seguro?",
+      "audio": "audio/how.word.m4a",
+      "exampleAudio": "audio/how.sentence.m4a"
     },
     {
       "id": "en-es.back.body",
@@ -329,7 +398,9 @@
       ],
       "hint": "Parte posterior del cuerpo humano",
       "example": "Put your hands behind your back.",
-      "exampleTranslation": "Pon las manos detrás de la espalda."
+      "exampleTranslation": "Pon las manos detrás de la espalda.",
+      "audio": "audio/back_body.word.m4a",
+      "exampleAudio": "audio/back_body.sentence.m4a"
     },
     {
       "id": "en-es.back.return",
@@ -340,7 +411,9 @@
       ],
       "hint": "Volver a un lugar",
       "example": "Come back when you have a warrant.",
-      "exampleTranslation": "Vuelve cuando tú tengas una orden judicial."
+      "exampleTranslation": "Vuelve cuando tú tengas una orden judicial.",
+      "audio": "audio/back_return.word.m4a",
+      "exampleAudio": "audio/back_return.sentence.m4a"
     },
     {
       "id": "en-es.mean",
@@ -350,7 +423,9 @@
         "querer decir"
       ],
       "example": "I mean nothing to you.",
-      "exampleTranslation": "Yo no significo nada para ti."
+      "exampleTranslation": "Yo no significo nada para ti.",
+      "audio": "audio/mean.word.m4a",
+      "exampleAudio": "audio/mean.sentence.m4a"
     },
     {
       "id": "en-es.even",
@@ -359,7 +434,9 @@
         "incluso"
       ],
       "example": "It doesn't even hurt.",
-      "exampleTranslation": "Ni siquiera duele."
+      "exampleTranslation": "Ni siquiera duele.",
+      "audio": "audio/even.word.m4a",
+      "exampleAudio": "audio/even.sentence.m4a"
     },
     {
       "id": "en-es.here",
@@ -368,7 +445,9 @@
         "aquí"
       ],
       "example": "Yes, I live here.",
-      "exampleTranslation": "Sí, yo vivo aquí."
+      "exampleTranslation": "Sí, yo vivo aquí.",
+      "audio": "audio/here.word.m4a",
+      "exampleAudio": "audio/here.sentence.m4a"
     },
     {
       "id": "en-es.many",
@@ -377,7 +456,9 @@
         "muchos"
       ],
       "example": "I have many reasons.",
-      "exampleTranslation": "Yo tengo muchas razones."
+      "exampleTranslation": "Yo tengo muchas razones.",
+      "audio": "audio/many.word.m4a",
+      "exampleAudio": "audio/many.sentence.m4a"
     },
     {
       "id": "en-es.last",
@@ -386,7 +467,9 @@
         "último"
       ],
       "example": "Tom ate the last one.",
-      "exampleTranslation": "Tom se comió el último."
+      "exampleTranslation": "Tom se comió el último.",
+      "audio": "audio/last.word.m4a",
+      "exampleAudio": "audio/last.sentence.m4a"
     },
     {
       "id": "en-es.child",
@@ -396,7 +479,9 @@
         "niña"
       ],
       "example": "Children can be messy.",
-      "exampleTranslation": "Los niños pueden ser desordenados."
+      "exampleTranslation": "Los niños pueden ser desordenados.",
+      "audio": "audio/child.word.m4a",
+      "exampleAudio": "audio/child.sentence.m4a"
     },
     {
       "id": "en-es.tell",
@@ -406,7 +491,9 @@
         "contar"
       ],
       "example": "I cannot tell a lie.",
-      "exampleTranslation": "Yo no puedo decir una mentira."
+      "exampleTranslation": "Yo no puedo decir una mentira.",
+      "audio": "audio/tell.word.m4a",
+      "exampleAudio": "audio/tell.sentence.m4a"
     },
     {
       "id": "en-es.really",
@@ -415,7 +502,9 @@
         "realmente"
       ],
       "example": "I really love coffee.",
-      "exampleTranslation": "Yo de verdad amo el café."
+      "exampleTranslation": "Yo de verdad amo el café.",
+      "audio": "audio/really.word.m4a",
+      "exampleAudio": "audio/really.sentence.m4a"
     },
     {
       "id": "en-es.call",
@@ -424,7 +513,9 @@
         "llamar"
       ],
       "example": "I decided to call you.",
-      "exampleTranslation": "Yo decidí llamarte."
+      "exampleTranslation": "Yo decidí llamarte.",
+      "audio": "audio/call.word.m4a",
+      "exampleAudio": "audio/call.sentence.m4a"
     },
     {
       "id": "en-es.before",
@@ -433,7 +524,9 @@
         "antes"
       ],
       "example": "I'd been there before.",
-      "exampleTranslation": "Yo había estado allí antes."
+      "exampleTranslation": "Yo había estado allí antes.",
+      "audio": "audio/before.word.m4a",
+      "exampleAudio": "audio/before.sentence.m4a"
     },
     {
       "id": "en-es.company",
@@ -442,7 +535,9 @@
         "empresa"
       ],
       "example": "Tom owns a landscaping company.",
-      "exampleTranslation": "Tom es dueño de una empresa de jardinería."
+      "exampleTranslation": "Tom es dueño de una empresa de jardinería.",
+      "audio": "audio/company.word.m4a",
+      "exampleAudio": "audio/company.sentence.m4a"
     },
     {
       "id": "en-es.show",
@@ -451,7 +546,9 @@
         "mostrar"
       ],
       "example": "Can you show your work?",
-      "exampleTranslation": "¿Tú puedes mostrar tu trabajo?"
+      "exampleTranslation": "¿Tú puedes mostrar tu trabajo?",
+      "audio": "audio/show.word.m4a",
+      "exampleAudio": "audio/show.sentence.m4a"
     },
     {
       "id": "en-es.life",
@@ -460,7 +557,9 @@
         "vida"
       ],
       "example": "Is life a test?",
-      "exampleTranslation": "¿Es la vida una prueba?"
+      "exampleTranslation": "¿Es la vida una prueba?",
+      "audio": "audio/life.word.m4a",
+      "exampleAudio": "audio/life.sentence.m4a"
     },
     {
       "id": "en-es.man",
@@ -469,7 +568,9 @@
         "hombre"
       ],
       "example": "He's an evil man.",
-      "exampleTranslation": "Él es un hombre malvado."
+      "exampleTranslation": "Él es un hombre malvado.",
+      "audio": "audio/man.word.m4a",
+      "exampleAudio": "audio/man.sentence.m4a"
     },
     {
       "id": "en-es.change",
@@ -479,7 +580,9 @@
         "cambio"
       ],
       "example": "Tom changed his number.",
-      "exampleTranslation": "Tom cambió su número."
+      "exampleTranslation": "Tom cambió su número.",
+      "audio": "audio/change.word.m4a",
+      "exampleAudio": "audio/change.sentence.m4a"
     },
     {
       "id": "en-es.place",
@@ -488,7 +591,9 @@
         "lugar"
       ],
       "example": "Is that a real place?",
-      "exampleTranslation": "¿Es ese un lugar real?"
+      "exampleTranslation": "¿Es ese un lugar real?",
+      "audio": "audio/place.word.m4a",
+      "exampleAudio": "audio/place.sentence.m4a"
     },
     {
       "id": "en-es.long",
@@ -497,7 +602,9 @@
         "largo"
       ],
       "example": "The rope was long.",
-      "exampleTranslation": "La cuerda era larga."
+      "exampleTranslation": "La cuerda era larga.",
+      "audio": "audio/long.word.m4a",
+      "exampleAudio": "audio/long.sentence.m4a"
     },
     {
       "id": "en-es.between",
@@ -506,7 +613,9 @@
         "entre"
       ],
       "example": "Is there trust between them?",
-      "exampleTranslation": "¿Hay confianza entre ellos?"
+      "exampleTranslation": "¿Hay confianza entre ellos?",
+      "audio": "audio/between.word.m4a",
+      "exampleAudio": "audio/between.sentence.m4a"
     },
     {
       "id": "en-es.feel",
@@ -515,7 +624,9 @@
         "sentir"
       ],
       "example": "Do you feel safe?",
-      "exampleTranslation": "¿Tú te sientes seguro?"
+      "exampleTranslation": "¿Tú te sientes seguro?",
+      "audio": "audio/feel.word.m4a",
+      "exampleAudio": "audio/feel.sentence.m4a"
     },
     {
       "id": "en-es.too",
@@ -524,7 +635,9 @@
         "demasiado"
       ],
       "example": "It was too spicy.",
-      "exampleTranslation": "Estaba demasiado picante."
+      "exampleTranslation": "Estaba demasiado picante.",
+      "audio": "audio/too.word.m4a",
+      "exampleAudio": "audio/too.sentence.m4a"
     },
     {
       "id": "en-es.still",
@@ -533,7 +646,9 @@
         "todavía"
       ],
       "example": "I'm still in pain.",
-      "exampleTranslation": "Yo todavía tengo dolor."
+      "exampleTranslation": "Yo todavía tengo dolor.",
+      "audio": "audio/still.word.m4a",
+      "exampleAudio": "audio/still.sentence.m4a"
     },
     {
       "id": "en-es.problem",
@@ -542,7 +657,9 @@
         "problema"
       ],
       "example": "That's a real problem.",
-      "exampleTranslation": "Eso es un problema real."
+      "exampleTranslation": "Eso es un problema real.",
+      "audio": "audio/problem.word.m4a",
+      "exampleAudio": "audio/problem.sentence.m4a"
     },
     {
       "id": "en-es.write",
@@ -551,7 +668,9 @@
         "escribir"
       ],
       "example": "I wrote an essay.",
-      "exampleTranslation": "Yo escribí un ensayo."
+      "exampleTranslation": "Yo escribí un ensayo.",
+      "audio": "audio/write.word.m4a",
+      "exampleAudio": "audio/write.sentence.m4a"
     },
     {
       "id": "en-es.same",
@@ -560,7 +679,9 @@
         "mismo"
       ],
       "example": "They mean the same thing.",
-      "exampleTranslation": "Ellos significan lo mismo."
+      "exampleTranslation": "Ellos significan lo mismo.",
+      "audio": "audio/same.word.m4a",
+      "exampleAudio": "audio/same.sentence.m4a"
     },
     {
       "id": "en-es.try",
@@ -569,7 +690,9 @@
         "intentar"
       ],
       "example": "I tried to fix it.",
-      "exampleTranslation": "Yo intenté arreglarlo."
+      "exampleTranslation": "Yo intenté arreglarlo.",
+      "audio": "audio/try.word.m4a",
+      "exampleAudio": "audio/try.sentence.m4a"
     },
     {
       "id": "en-es.leave",
@@ -579,7 +702,9 @@
         "marcharse"
       ],
       "example": "Love it or leave it.",
-      "exampleTranslation": "Ámalo o vete."
+      "exampleTranslation": "Ámalo o vete.",
+      "audio": "audio/leave.word.m4a",
+      "exampleAudio": "audio/leave.sentence.m4a"
     },
     {
       "id": "en-es.number",
@@ -588,7 +713,9 @@
         "número"
       ],
       "example": "Is your number still the same?",
-      "exampleTranslation": "¿Sigue siendo el mismo tu número?"
+      "exampleTranslation": "¿Sigue siendo el mismo tu número?",
+      "audio": "audio/number.word.m4a",
+      "exampleAudio": "audio/number.sentence.m4a"
     },
     {
       "id": "en-es.both",
@@ -597,7 +724,9 @@
         "ambos"
       ],
       "example": "You both did very well.",
-      "exampleTranslation": "Ustedes dos lo hicieron muy bien."
+      "exampleTranslation": "Ustedes dos lo hicieron muy bien.",
+      "audio": "audio/both.word.m4a",
+      "exampleAudio": "audio/both.sentence.m4a"
     },
     {
       "id": "en-es.own",
@@ -606,7 +735,9 @@
         "propio"
       ],
       "example": "Are we prisoners of our own minds?",
-      "exampleTranslation": "¿Nosotros somos prisioneros de nuestra propia mente?"
+      "exampleTranslation": "¿Nosotros somos prisioneros de nuestra propia mente?",
+      "audio": "audio/own.word.m4a",
+      "exampleAudio": "audio/own.sentence.m4a"
     },
     {
       "id": "en-es.little",
@@ -615,7 +746,9 @@
         "poco"
       ],
       "example": "Have a little faith.",
-      "exampleTranslation": "Ten un poco de fe."
+      "exampleTranslation": "Ten un poco de fe.",
+      "audio": "audio/little.word.m4a",
+      "exampleAudio": "audio/little.sentence.m4a"
     },
     {
       "id": "en-es.help",
@@ -625,7 +758,9 @@
         "ayuda"
       ],
       "example": "Help me pick a movie.",
-      "exampleTranslation": "Ayúdame a elegir una película."
+      "exampleTranslation": "Ayúdame a elegir una película.",
+      "audio": "audio/help.word.m4a",
+      "exampleAudio": "audio/help.sentence.m4a"
     },
     {
       "id": "en-es.ask",
@@ -635,7 +770,9 @@
         "pedir"
       ],
       "example": "I need to ask my mom.",
-      "exampleTranslation": "Yo necesito preguntarle a mi mamá."
+      "exampleTranslation": "Yo necesito preguntarle a mi mamá.",
+      "audio": "audio/ask.word.m4a",
+      "exampleAudio": "audio/ask.sentence.m4a"
     },
     {
       "id": "en-es.meet",
@@ -645,7 +782,9 @@
         "reunirse"
       ],
       "example": "Tom met the Pope.",
-      "exampleTranslation": "Tom conoció al Papa."
+      "exampleTranslation": "Tom conoció al Papa.",
+      "audio": "audio/meet.word.m4a",
+      "exampleAudio": "audio/meet.sentence.m4a"
     },
     {
       "id": "en-es.start",
@@ -655,7 +794,9 @@
         "comenzar"
       ],
       "example": "Do you want to start?",
-      "exampleTranslation": "¿Tú quieres empezar?"
+      "exampleTranslation": "¿Tú quieres empezar?",
+      "audio": "audio/start.word.m4a",
+      "exampleAudio": "audio/start.sentence.m4a"
     },
     {
       "id": "en-es.talk",
@@ -665,7 +806,9 @@
         "conversar"
       ],
       "example": "We can talk here.",
-      "exampleTranslation": "Nosotros podemos charlar aquí."
+      "exampleTranslation": "Nosotros podemos charlar aquí.",
+      "audio": "audio/talk.word.m4a",
+      "exampleAudio": "audio/talk.sentence.m4a"
     },
     {
       "id": "en-es.put",
@@ -674,7 +817,9 @@
         "poner"
       ],
       "example": "Put it in the box.",
-      "exampleTranslation": "Ponlo en la caja."
+      "exampleTranslation": "Ponlo en la caja.",
+      "audio": "audio/put.word.m4a",
+      "exampleAudio": "audio/put.sentence.m4a"
     },
     {
       "id": "en-es.another",
@@ -684,7 +829,9 @@
       ],
       "hint": "Uno más",
       "example": "I slept another hour.",
-      "exampleTranslation": "Yo dormí una hora más."
+      "exampleTranslation": "Yo dormí una hora más.",
+      "audio": "audio/another.word.m4a",
+      "exampleAudio": "audio/another.sentence.m4a"
     },
     {
       "id": "en-es.country",
@@ -693,7 +840,9 @@
         "país"
       ],
       "example": "Germany is a big country.",
-      "exampleTranslation": "Alemania es un país grande."
+      "exampleTranslation": "Alemania es un país grande.",
+      "audio": "audio/country.word.m4a",
+      "exampleAudio": "audio/country.sentence.m4a"
     },
     {
       "id": "en-es.old",
@@ -703,7 +852,9 @@
         "antiguo"
       ],
       "example": "The young boys laughed at the old man.",
-      "exampleTranslation": "Los chicos jóvenes se rieron del viejo."
+      "exampleTranslation": "Los chicos jóvenes se rieron del viejo.",
+      "audio": "audio/old.word.m4a",
+      "exampleAudio": "audio/old.sentence.m4a"
     },
     {
       "id": "en-es.each",
@@ -712,7 +863,9 @@
         "cada"
       ],
       "example": "I'll take one of each.",
-      "exampleTranslation": "Yo tomaré uno de cada uno."
+      "exampleTranslation": "Yo tomaré uno de cada uno.",
+      "audio": "audio/each.word.m4a",
+      "exampleAudio": "audio/each.sentence.m4a"
     },
     {
       "id": "en-es.school",
@@ -722,7 +875,9 @@
         "colegio"
       ],
       "example": "He directs the school choir.",
-      "exampleTranslation": "Él dirige el coro de la escuela."
+      "exampleTranslation": "Él dirige el coro de la escuela.",
+      "audio": "audio/school.word.m4a",
+      "exampleAudio": "audio/school.sentence.m4a"
     },
     {
       "id": "en-es.high",
@@ -731,7 +886,9 @@
         "alto"
       ],
       "example": "The potential is high.",
-      "exampleTranslation": "El potencial es alto."
+      "exampleTranslation": "El potencial es alto.",
+      "audio": "audio/high.word.m4a",
+      "exampleAudio": "audio/high.sentence.m4a"
     },
     {
       "id": "en-es.different",
@@ -740,7 +897,9 @@
         "diferente"
       ],
       "example": "You guys are different.",
-      "exampleTranslation": "Ustedes son diferentes."
+      "exampleTranslation": "Ustedes son diferentes.",
+      "audio": "audio/different.word.m4a",
+      "exampleAudio": "audio/different.sentence.m4a"
     },
     {
       "id": "en-es.next",
@@ -749,7 +908,9 @@
         "siguiente"
       ],
       "example": "We'll go next time.",
-      "exampleTranslation": "Nosotros iremos la próxima vez."
+      "exampleTranslation": "Nosotros iremos la próxima vez.",
+      "audio": "audio/next.word.m4a",
+      "exampleAudio": "audio/next.sentence.m4a"
     },
     {
       "id": "en-es.end",
@@ -759,7 +920,9 @@
         "terminar"
       ],
       "example": "Death is the end.",
-      "exampleTranslation": "La muerte es el final."
+      "exampleTranslation": "La muerte es el final.",
+      "audio": "audio/end.word.m4a",
+      "exampleAudio": "audio/end.sentence.m4a"
     },
     {
       "id": "en-es.live",
@@ -768,7 +931,9 @@
         "vivir"
       ],
       "example": "I live on Mars.",
-      "exampleTranslation": "Yo vivo en Marte."
+      "exampleTranslation": "Yo vivo en Marte.",
+      "audio": "audio/live.word.m4a",
+      "exampleAudio": "audio/live.sentence.m4a"
     },
     {
       "id": "en-es.why",
@@ -777,7 +942,9 @@
         "por qué"
       ],
       "example": "Why do we yawn?",
-      "exampleTranslation": "¿Por qué nosotros bostezamos?"
+      "exampleTranslation": "¿Por qué nosotros bostezamos?",
+      "audio": "audio/why.word.m4a",
+      "exampleAudio": "audio/why.sentence.m4a"
     },
     {
       "id": "en-es.while",
@@ -786,7 +953,9 @@
         "mientras"
       ],
       "example": "I worked while studying.",
-      "exampleTranslation": "Yo trabajaba mientras estudiaba."
+      "exampleTranslation": "Yo trabajaba mientras estudiaba.",
+      "audio": "audio/while.word.m4a",
+      "exampleAudio": "audio/while.sentence.m4a"
     },
     {
       "id": "en-es.world",
@@ -795,7 +964,9 @@
         "mundo"
       ],
       "example": "I love this world.",
-      "exampleTranslation": "Yo amo este mundo."
+      "exampleTranslation": "Yo amo este mundo.",
+      "audio": "audio/world.word.m4a",
+      "exampleAudio": "audio/world.sentence.m4a"
     },
     {
       "id": "en-es.week",
@@ -804,7 +975,9 @@
         "semana"
       ],
       "example": "Can we talk this week?",
-      "exampleTranslation": "¿Nosotros podemos hablar esta semana?"
+      "exampleTranslation": "¿Nosotros podemos hablar esta semana?",
+      "audio": "audio/week.word.m4a",
+      "exampleAudio": "audio/week.sentence.m4a"
     },
     {
       "id": "en-es.play.game",
@@ -814,7 +987,9 @@
       ],
       "hint": "Divertirse con un juego",
       "example": "Go play outside.",
-      "exampleTranslation": "Ve a jugar afuera."
+      "exampleTranslation": "Ve a jugar afuera.",
+      "audio": "audio/play_game.word.m4a",
+      "exampleAudio": "audio/play_game.sentence.m4a"
     },
     {
       "id": "en-es.play.instrument",
@@ -824,7 +999,9 @@
       ],
       "hint": "Hacer música con un instrumento",
       "example": "She learned to play the guitar.",
-      "exampleTranslation": "Ella aprendió a tocar la guitarra."
+      "exampleTranslation": "Ella aprendió a tocar la guitarra.",
+      "audio": "audio/play_instrument.word.m4a",
+      "exampleAudio": "audio/play_instrument.sentence.m4a"
     },
     {
       "id": "en-es.home",
@@ -835,7 +1012,9 @@
       ],
       "hint": "El lugar donde vives",
       "example": "Peace begins at home.",
-      "exampleTranslation": "La paz empieza en casa."
+      "exampleTranslation": "La paz empieza en casa.",
+      "audio": "audio/home.word.m4a",
+      "exampleAudio": "audio/home.sentence.m4a"
     },
     {
       "id": "en-es.never",
@@ -844,7 +1023,9 @@
         "nunca"
       ],
       "example": "I never see my boss.",
-      "exampleTranslation": "Yo nunca veo a mi jefe."
+      "exampleTranslation": "Yo nunca veo a mi jefe.",
+      "audio": "audio/never.word.m4a",
+      "exampleAudio": "audio/never.sentence.m4a"
     },
     {
       "id": "en-es.house",
@@ -854,7 +1035,9 @@
       ],
       "hint": "El edificio",
       "example": "The house was unlocked.",
-      "exampleTranslation": "La casa no estaba cerrada con llave."
+      "exampleTranslation": "La casa no estaba cerrada con llave.",
+      "audio": "audio/house.word.m4a",
+      "exampleAudio": "audio/house.sentence.m4a"
     },
     {
       "id": "en-es.woman",
@@ -863,7 +1046,9 @@
         "mujer"
       ],
       "example": "I'm a woman of science.",
-      "exampleTranslation": "Yo soy una mujer de ciencia."
+      "exampleTranslation": "Yo soy una mujer de ciencia.",
+      "audio": "audio/woman.word.m4a",
+      "exampleAudio": "audio/woman.sentence.m4a"
     },
     {
       "id": "en-es.around",
@@ -872,7 +1057,9 @@
         "alrededor"
       ],
       "example": "The cat sniffed around.",
-      "exampleTranslation": "El gato olfateó alrededor."
+      "exampleTranslation": "El gato olfateó alrededor.",
+      "audio": "audio/around.word.m4a",
+      "exampleAudio": "audio/around.sentence.m4a"
     },
     {
       "id": "en-es.book",
@@ -881,7 +1068,9 @@
         "libro"
       ],
       "example": "The book is heavy.",
-      "exampleTranslation": "El libro es pesado."
+      "exampleTranslation": "El libro es pesado.",
+      "audio": "audio/book.word.m4a",
+      "exampleAudio": "audio/book.sentence.m4a"
     },
     {
       "id": "en-es.family",
@@ -890,7 +1079,9 @@
         "familia"
       ],
       "example": "No family is perfect.",
-      "exampleTranslation": "Ninguna familia es perfecta."
+      "exampleTranslation": "Ninguna familia es perfecta.",
+      "audio": "audio/family.word.m4a",
+      "exampleAudio": "audio/family.sentence.m4a"
     },
     {
       "id": "en-es.seem",
@@ -899,7 +1090,9 @@
         "parecer"
       ],
       "example": "It seems fine to me.",
-      "exampleTranslation": "Me parece bien."
+      "exampleTranslation": "Me parece bien.",
+      "audio": "audio/seem.word.m4a",
+      "exampleAudio": "audio/seem.sentence.m4a"
     },
     {
       "id": "en-es.let",
@@ -908,7 +1101,9 @@
         "dejar"
       ],
       "example": "They let Tom out.",
-      "exampleTranslation": "Ellos dejaron salir a Tom."
+      "exampleTranslation": "Ellos dejaron salir a Tom.",
+      "audio": "audio/let.word.m4a",
+      "exampleAudio": "audio/let.sentence.m4a"
     },
     {
       "id": "en-es.again",
@@ -917,7 +1112,9 @@
         "otra vez"
       ],
       "example": "Tom was drunk again.",
-      "exampleTranslation": "Tom estaba borracho otra vez."
+      "exampleTranslation": "Tom estaba borracho otra vez.",
+      "audio": "audio/again.word.m4a",
+      "exampleAudio": "audio/again.sentence.m4a"
     },
     {
       "id": "en-es.kind",
@@ -926,7 +1123,9 @@
         "amable"
       ],
       "example": "Be kind and gentle with yourself.",
-      "exampleTranslation": "Sé amable y gentil contigo mismo."
+      "exampleTranslation": "Sé amable y gentil contigo mismo.",
+      "audio": "audio/kind.word.m4a",
+      "exampleAudio": "audio/kind.sentence.m4a"
     },
     {
       "id": "en-es.keep",
@@ -936,7 +1135,9 @@
         "conservar"
       ],
       "example": "Tom can't keep a job.",
-      "exampleTranslation": "Tom no puede conservar un trabajo."
+      "exampleTranslation": "Tom no puede conservar un trabajo.",
+      "audio": "audio/keep.word.m4a",
+      "exampleAudio": "audio/keep.sentence.m4a"
     },
     {
       "id": "en-es.hear",
@@ -945,7 +1146,9 @@
         "oír"
       ],
       "example": "Do you hear birds?",
-      "exampleTranslation": "¿Tú oyes pájaros?"
+      "exampleTranslation": "¿Tú oyes pájaros?",
+      "audio": "audio/hear.word.m4a",
+      "exampleAudio": "audio/hear.sentence.m4a"
     },
     {
       "id": "en-es.question",
@@ -954,7 +1157,9 @@
         "pregunta"
       ],
       "example": "Can you answer the question?",
-      "exampleTranslation": "¿Tú puedes responder la pregunta?"
+      "exampleTranslation": "¿Tú puedes responder la pregunta?",
+      "audio": "audio/question.word.m4a",
+      "exampleAudio": "audio/question.sentence.m4a"
     },
     {
       "id": "en-es.during",
@@ -963,7 +1168,9 @@
         "durante"
       ],
       "example": "Did you take notes during class?",
-      "exampleTranslation": "¿Tú tomaste notas durante la clase?"
+      "exampleTranslation": "¿Tú tomaste notas durante la clase?",
+      "audio": "audio/during.word.m4a",
+      "exampleAudio": "audio/during.sentence.m4a"
     },
     {
       "id": "en-es.always",
@@ -972,7 +1179,9 @@
         "siempre"
       ],
       "example": "I always get up late.",
-      "exampleTranslation": "Yo siempre me levanto tarde."
+      "exampleTranslation": "Yo siempre me levanto tarde.",
+      "audio": "audio/always.word.m4a",
+      "exampleAudio": "audio/always.sentence.m4a"
     },
     {
       "id": "en-es.big",
@@ -981,7 +1190,9 @@
         "grande"
       ],
       "example": "Their dog is big.",
-      "exampleTranslation": "Su perro es grande."
+      "exampleTranslation": "Su perro es grande.",
+      "audio": "audio/big.word.m4a",
+      "exampleAudio": "audio/big.sentence.m4a"
     },
     {
       "id": "en-es.small",
@@ -990,7 +1201,9 @@
         "pequeño"
       ],
       "example": "The font is too small.",
-      "exampleTranslation": "La letra es demasiado pequeña."
+      "exampleTranslation": "La letra es demasiado pequeña.",
+      "audio": "audio/small.word.m4a",
+      "exampleAudio": "audio/small.sentence.m4a"
     },
     {
       "id": "en-es.important",
@@ -999,7 +1212,9 @@
         "importante"
       ],
       "example": "Why is Esperanto important?",
-      "exampleTranslation": "¿Por qué es importante el esperanto?"
+      "exampleTranslation": "¿Por qué es importante el esperanto?",
+      "audio": "audio/important.word.m4a",
+      "exampleAudio": "audio/important.sentence.m4a"
     },
     {
       "id": "en-es.since",
@@ -1008,7 +1223,9 @@
         "desde"
       ],
       "example": "I have been here since yesterday.",
-      "exampleTranslation": "Yo estoy aquí desde ayer."
+      "exampleTranslation": "Yo estoy aquí desde ayer.",
+      "audio": "audio/since.word.m4a",
+      "exampleAudio": "audio/since.sentence.m4a"
     },
     {
       "id": "en-es.run",
@@ -1017,7 +1234,9 @@
         "correr"
       ],
       "example": "I run every morning.",
-      "exampleTranslation": "Yo corro todas las mañanas."
+      "exampleTranslation": "Yo corro todas las mañanas.",
+      "audio": "audio/run.word.m4a",
+      "exampleAudio": "audio/run.sentence.m4a"
     },
     {
       "id": "en-es.under",
@@ -1026,7 +1245,9 @@
         "debajo de"
       ],
       "example": "Check under the mattress.",
-      "exampleTranslation": "Mira debajo del colchón."
+      "exampleTranslation": "Mira debajo del colchón.",
+      "audio": "audio/under.word.m4a",
+      "exampleAudio": "audio/under.sentence.m4a"
     },
     {
       "id": "en-es.turn",
@@ -1036,7 +1257,9 @@
         "doblar"
       ],
       "example": "Turn left onto Fifth Avenue.",
-      "exampleTranslation": "Gira a la izquierda en la Quinta Avenida."
+      "exampleTranslation": "Gira a la izquierda en la Quinta Avenida.",
+      "audio": "audio/turn.word.m4a",
+      "exampleAudio": "audio/turn.sentence.m4a"
     },
     {
       "id": "en-es.few",
@@ -1045,7 +1268,9 @@
         "pocos"
       ],
       "example": "I've seen a few episodes.",
-      "exampleTranslation": "Yo he visto unos pocos episodios."
+      "exampleTranslation": "Yo he visto unos pocos episodios.",
+      "audio": "audio/few.word.m4a",
+      "exampleAudio": "audio/few.sentence.m4a"
     },
     {
       "id": "en-es.bring",
@@ -1054,7 +1279,9 @@
         "traer"
       ],
       "example": "I brought some food.",
-      "exampleTranslation": "Yo traje algo de comida."
+      "exampleTranslation": "Yo traje algo de comida.",
+      "audio": "audio/bring.word.m4a",
+      "exampleAudio": "audio/bring.sentence.m4a"
     },
     {
       "id": "en-es.early",
@@ -1063,7 +1290,9 @@
         "temprano"
       ],
       "example": "It'll be arriving early.",
-      "exampleTranslation": "Llegará temprano."
+      "exampleTranslation": "Llegará temprano.",
+      "audio": "audio/early.word.m4a",
+      "exampleAudio": "audio/early.sentence.m4a"
     },
     {
       "id": "en-es.hand",
@@ -1072,7 +1301,9 @@
         "mano"
       ],
       "example": "My hands are freezing.",
-      "exampleTranslation": "Mis manos se están congelando."
+      "exampleTranslation": "Mis manos se están congelando.",
+      "audio": "audio/hand.word.m4a",
+      "exampleAudio": "audio/hand.sentence.m4a"
     },
     {
       "id": "en-es.move",
@@ -1082,7 +1313,9 @@
         "mudarse"
       ],
       "example": "I had to move here.",
-      "exampleTranslation": "Yo tuve que mudarme aquí."
+      "exampleTranslation": "Yo tuve que mudarme aquí.",
+      "audio": "audio/move.word.m4a",
+      "exampleAudio": "audio/move.sentence.m4a"
     },
     {
       "id": "en-es.money",
@@ -1091,7 +1324,9 @@
         "dinero"
       ],
       "example": "I need my money.",
-      "exampleTranslation": "Yo necesito mi dinero."
+      "exampleTranslation": "Yo necesito mi dinero.",
+      "audio": "audio/money.word.m4a",
+      "exampleAudio": "audio/money.sentence.m4a"
     },
     {
       "id": "en-es.however",
@@ -1100,7 +1335,9 @@
         "sin embargo"
       ],
       "example": "I like it. However, it is expensive.",
-      "exampleTranslation": "Me gusta. Sin embargo, es caro."
+      "exampleTranslation": "Me gusta. Sin embargo, es caro.",
+      "audio": "audio/however.word.m4a",
+      "exampleAudio": "audio/however.sentence.m4a"
     },
     {
       "id": "en-es.read",
@@ -1109,7 +1346,9 @@
         "leer"
       ],
       "example": "We read banned books.",
-      "exampleTranslation": "Nosotros leemos libros prohibidos."
+      "exampleTranslation": "Nosotros leemos libros prohibidos.",
+      "audio": "audio/read.word.m4a",
+      "exampleAudio": "audio/read.sentence.m4a"
     },
     {
       "id": "en-es.friend",
@@ -1119,7 +1358,9 @@
         "amiga"
       ],
       "example": "My friend is talkative.",
-      "exampleTranslation": "Mi amigo es hablador."
+      "exampleTranslation": "Mi amigo es hablador.",
+      "audio": "audio/friend.word.m4a",
+      "exampleAudio": "audio/friend.sentence.m4a"
     },
     {
       "id": "en-es.month",
@@ -1128,7 +1369,9 @@
         "mes"
       ],
       "example": "It'll be a couple of months.",
-      "exampleTranslation": "Serán un par de meses."
+      "exampleTranslation": "Serán un par de meses.",
+      "audio": "audio/month.word.m4a",
+      "exampleAudio": "audio/month.sentence.m4a"
     },
     {
       "id": "en-es.without",
@@ -1137,7 +1380,9 @@
         "sin"
       ],
       "example": "She shines without trying.",
-      "exampleTranslation": "Ella brilla sin intentarlo."
+      "exampleTranslation": "Ella brilla sin intentarlo.",
+      "audio": "audio/without.word.m4a",
+      "exampleAudio": "audio/without.sentence.m4a"
     },
     {
       "id": "en-es.open",
@@ -1147,7 +1392,9 @@
         "abierto"
       ],
       "example": "Tom didn't open it.",
-      "exampleTranslation": "Tom no lo abrió."
+      "exampleTranslation": "Tom no lo abrió.",
+      "audio": "audio/open.word.m4a",
+      "exampleAudio": "audio/open.sentence.m4a"
     },
     {
       "id": "en-es.word",
@@ -1156,7 +1403,9 @@
         "palabra"
       ],
       "example": "I believe your word.",
-      "exampleTranslation": "Yo creo en tu palabra."
+      "exampleTranslation": "Yo creo en tu palabra.",
+      "audio": "audio/word.word.m4a",
+      "exampleAudio": "audio/word.sentence.m4a"
     },
     {
       "id": "en-es.pay",
@@ -1165,7 +1414,9 @@
         "pagar"
       ],
       "example": "You paid for it.",
-      "exampleTranslation": "Tú lo pagaste."
+      "exampleTranslation": "Tú lo pagaste.",
+      "audio": "audio/pay.word.m4a",
+      "exampleAudio": "audio/pay.sentence.m4a"
     },
     {
       "id": "en-es.build",
@@ -1174,7 +1425,9 @@
         "construir"
       ],
       "example": "I built a shed.",
-      "exampleTranslation": "Yo construí un cobertizo."
+      "exampleTranslation": "Yo construí un cobertizo.",
+      "audio": "audio/build.word.m4a",
+      "exampleAudio": "audio/build.sentence.m4a"
     },
     {
       "id": "en-es.hold",
@@ -1184,7 +1437,9 @@
         "agarrar"
       ],
       "example": "Could you hold this?",
-      "exampleTranslation": "¿Tú podrías sostener esto?"
+      "exampleTranslation": "¿Tú podrías sostener esto?",
+      "audio": "audio/hold.word.m4a",
+      "exampleAudio": "audio/hold.sentence.m4a"
     },
     {
       "id": "en-es.against",
@@ -1193,7 +1448,9 @@
         "contra"
       ],
       "example": "It's not against the rules.",
-      "exampleTranslation": "No va contra las reglas."
+      "exampleTranslation": "No va contra las reglas.",
+      "audio": "audio/against.word.m4a",
+      "exampleAudio": "audio/against.sentence.m4a"
     },
     {
       "id": "en-es.believe",
@@ -1202,7 +1459,9 @@
         "creer"
       ],
       "example": "We all believed Tom.",
-      "exampleTranslation": "Todos nosotros le creímos a Tom."
+      "exampleTranslation": "Todos nosotros le creímos a Tom.",
+      "audio": "audio/believe.word.m4a",
+      "exampleAudio": "audio/believe.sentence.m4a"
     },
     {
       "id": "en-es.second",
@@ -1211,7 +1470,9 @@
         "segundo"
       ],
       "example": "What's the second one?",
-      "exampleTranslation": "¿Cuál es el segundo?"
+      "exampleTranslation": "¿Cuál es el segundo?",
+      "audio": "audio/second.word.m4a",
+      "exampleAudio": "audio/second.sentence.m4a"
     },
     {
       "id": "en-es.though",
@@ -1220,7 +1481,9 @@
         "aunque"
       ],
       "example": "Though defeated, they stood tall.",
-      "exampleTranslation": "Aunque fueron derrotados, ellos se mantuvieron firmes."
+      "exampleTranslation": "Aunque fueron derrotados, ellos se mantuvieron firmes.",
+      "audio": "audio/though.word.m4a",
+      "exampleAudio": "audio/though.sentence.m4a"
     },
     {
       "id": "en-es.love",
@@ -1230,7 +1493,9 @@
         "amar"
       ],
       "example": "I love the mask.",
-      "exampleTranslation": "Yo amo la máscara."
+      "exampleTranslation": "Yo amo la máscara.",
+      "audio": "audio/love.word.m4a",
+      "exampleAudio": "audio/love.sentence.m4a"
     },
     {
       "id": "en-es.job",
@@ -1240,7 +1505,9 @@
         "puesto"
       ],
       "example": "I have several jobs.",
-      "exampleTranslation": "Yo tengo varios empleos."
+      "exampleTranslation": "Yo tengo varios empleos.",
+      "audio": "audio/job.word.m4a",
+      "exampleAudio": "audio/job.sentence.m4a"
     },
     {
       "id": "en-es.plan",
@@ -1249,7 +1516,9 @@
         "plan"
       ],
       "example": "Just stick to the plan.",
-      "exampleTranslation": "Solo sigue el plan."
+      "exampleTranslation": "Solo sigue el plan.",
+      "audio": "audio/plan.word.m4a",
+      "exampleAudio": "audio/plan.sentence.m4a"
     },
     {
       "id": "en-es.young",
@@ -1258,7 +1527,9 @@
         "joven"
       ],
       "example": "I'm young and healthy.",
-      "exampleTranslation": "Yo soy joven y sano."
+      "exampleTranslation": "Yo soy joven y sano.",
+      "audio": "audio/young.word.m4a",
+      "exampleAudio": "audio/young.sentence.m4a"
     },
     {
       "id": "en-es.buy",
@@ -1267,7 +1538,9 @@
         "comprar"
       ],
       "example": "I bought a potato.",
-      "exampleTranslation": "Yo compré una papa."
+      "exampleTranslation": "Yo compré una papa.",
+      "audio": "audio/buy.word.m4a",
+      "exampleAudio": "audio/buy.sentence.m4a"
     },
     {
       "id": "en-es.understand",
@@ -1276,7 +1549,9 @@
         "entender"
       ],
       "example": "It's fine; I understand.",
-      "exampleTranslation": "Está bien; yo entiendo."
+      "exampleTranslation": "Está bien; yo entiendo.",
+      "audio": "audio/understand.word.m4a",
+      "exampleAudio": "audio/understand.sentence.m4a"
     },
     {
       "id": "en-es.thank",
@@ -1285,7 +1560,9 @@
         "agradecer"
       ],
       "example": "Thanks for believing me.",
-      "exampleTranslation": "Gracias por creerme."
+      "exampleTranslation": "Gracias por creerme.",
+      "audio": "audio/thank.word.m4a",
+      "exampleAudio": "audio/thank.sentence.m4a"
     },
     {
       "id": "en-es.far",
@@ -1294,7 +1571,9 @@
         "lejos"
       ],
       "example": "How far away is Kyiv?",
-      "exampleTranslation": "¿A qué distancia está Kiev?"
+      "exampleTranslation": "¿A qué distancia está Kiev?",
+      "audio": "audio/far.word.m4a",
+      "exampleAudio": "audio/far.sentence.m4a"
     },
     {
       "id": "en-es.today",
@@ -1303,7 +1582,9 @@
         "hoy"
       ],
       "example": "The cat's chatty today.",
-      "exampleTranslation": "El gato está hablador hoy."
+      "exampleTranslation": "El gato está hablador hoy.",
+      "audio": "audio/today.word.m4a",
+      "exampleAudio": "audio/today.sentence.m4a"
     },
     {
       "id": "en-es.hour",
@@ -1312,7 +1593,9 @@
         "hora"
       ],
       "example": "I'm free for the next hour.",
-      "exampleTranslation": "Yo estoy libre durante la próxima hora."
+      "exampleTranslation": "Yo estoy libre durante la próxima hora.",
+      "audio": "audio/hour.word.m4a",
+      "exampleAudio": "audio/hour.sentence.m4a"
     },
     {
       "id": "en-es.hope",
@@ -1323,7 +1606,9 @@
       ],
       "hint": "Desear que algo pase",
       "example": "I hope for peace.",
-      "exampleTranslation": "Yo espero la paz."
+      "exampleTranslation": "Yo espero la paz.",
+      "audio": "audio/hope.word.m4a",
+      "exampleAudio": "audio/hope.sentence.m4a"
     },
     {
       "id": "en-es.less",
@@ -1332,7 +1617,9 @@
         "menos"
       ],
       "example": "The Tube is less crowded today.",
-      "exampleTranslation": "El metro está menos lleno hoy."
+      "exampleTranslation": "El metro está menos lleno hoy.",
+      "audio": "audio/less.word.m4a",
+      "exampleAudio": "audio/less.sentence.m4a"
     },
     {
       "id": "en-es.room",
@@ -1342,7 +1629,9 @@
         "cuarto"
       ],
       "example": "I walked into the room.",
-      "exampleTranslation": "Yo entré en la habitación."
+      "exampleTranslation": "Yo entré en la habitación.",
+      "audio": "audio/room.word.m4a",
+      "exampleAudio": "audio/room.sentence.m4a"
     },
     {
       "id": "en-es.until",
@@ -1351,7 +1640,9 @@
         "hasta"
       ],
       "example": "Wait until the page loads.",
-      "exampleTranslation": "Espera hasta que cargue la página."
+      "exampleTranslation": "Espera hasta que cargue la página.",
+      "audio": "audio/until.word.m4a",
+      "exampleAudio": "audio/until.sentence.m4a"
     },
     {
       "id": "en-es.reason",
@@ -1361,7 +1652,9 @@
         "motivo"
       ],
       "example": "Everything has its reason.",
-      "exampleTranslation": "Todo tiene su razón."
+      "exampleTranslation": "Todo tiene su razón.",
+      "audio": "audio/reason.word.m4a",
+      "exampleAudio": "audio/reason.sentence.m4a"
     },
     {
       "id": "en-es.spend",
@@ -1370,7 +1663,9 @@
         "gastar"
       ],
       "example": "I hate spending money on a bad meal.",
-      "exampleTranslation": "Yo odio gastar dinero en una mala comida."
+      "exampleTranslation": "Yo odio gastar dinero en una mala comida.",
+      "audio": "audio/spend.word.m4a",
+      "exampleAudio": "audio/spend.sentence.m4a"
     },
     {
       "id": "en-es.head",
@@ -1379,7 +1674,9 @@
         "cabeza"
       ],
       "example": "Put your cap on your head.",
-      "exampleTranslation": "Ponte la gorra en la cabeza."
+      "exampleTranslation": "Ponte la gorra en la cabeza.",
+      "audio": "audio/head.word.m4a",
+      "exampleAudio": "audio/head.sentence.m4a"
     },
     {
       "id": "en-es.car",
@@ -1390,7 +1687,9 @@
         "auto"
       ],
       "example": "Is the car ready?",
-      "exampleTranslation": "¿Está listo el coche?"
+      "exampleTranslation": "¿Está listo el coche?",
+      "audio": "audio/car.word.m4a",
+      "exampleAudio": "audio/car.sentence.m4a"
     },
     {
       "id": "en-es.learn",
@@ -1399,7 +1698,9 @@
         "aprender"
       ],
       "example": "I can learn this job.",
-      "exampleTranslation": "Yo puedo aprender este trabajo."
+      "exampleTranslation": "Yo puedo aprender este trabajo.",
+      "audio": "audio/learn.word.m4a",
+      "exampleAudio": "audio/learn.sentence.m4a"
     },
     {
       "id": "en-es.level",
@@ -1408,7 +1709,9 @@
         "nivel"
       ],
       "example": "The level is uneven.",
-      "exampleTranslation": "El nivel es desigual."
+      "exampleTranslation": "El nivel es desigual.",
+      "audio": "audio/level.word.m4a",
+      "exampleAudio": "audio/level.sentence.m4a"
     },
     {
       "id": "en-es.member",
@@ -1417,7 +1720,9 @@
         "miembro"
       ],
       "example": "I'm a founding member.",
-      "exampleTranslation": "Yo soy miembro fundador."
+      "exampleTranslation": "Yo soy miembro fundador.",
+      "audio": "audio/member.word.m4a",
+      "exampleAudio": "audio/member.sentence.m4a"
     },
     {
       "id": "en-es.enough",
@@ -1426,7 +1731,9 @@
         "suficiente"
       ],
       "example": "We might have enough.",
-      "exampleTranslation": "Quizás nosotros tengamos suficiente."
+      "exampleTranslation": "Quizás nosotros tengamos suficiente.",
+      "audio": "audio/enough.word.m4a",
+      "exampleAudio": "audio/enough.sentence.m4a"
     },
     {
       "id": "en-es.bad",
@@ -1435,7 +1742,9 @@
         "malo"
       ],
       "example": "I'm a bad speller.",
-      "exampleTranslation": "Yo soy malo en ortografía."
+      "exampleTranslation": "Yo soy malo en ortografía.",
+      "audio": "audio/bad.word.m4a",
+      "exampleAudio": "audio/bad.sentence.m4a"
     },
     {
       "id": "en-es.city",
@@ -1444,7 +1753,9 @@
         "ciudad"
       ],
       "example": "What city are you from?",
-      "exampleTranslation": "¿De qué ciudad eres tú?"
+      "exampleTranslation": "¿De qué ciudad eres tú?",
+      "audio": "audio/city.word.m4a",
+      "exampleAudio": "audio/city.sentence.m4a"
     },
     {
       "id": "en-es.night",
@@ -1454,7 +1765,9 @@
       ],
       "hint": "Cuando está oscuro",
       "example": "The night offers peace.",
-      "exampleTranslation": "La noche ofrece paz."
+      "exampleTranslation": "La noche ofrece paz.",
+      "audio": "audio/night.word.m4a",
+      "exampleAudio": "audio/night.sentence.m4a"
     },
     {
       "id": "en-es.support",
@@ -1464,7 +1777,9 @@
         "apoyo"
       ],
       "example": "He offered his support.",
-      "exampleTranslation": "Él ofreció su apoyo."
+      "exampleTranslation": "Él ofreció su apoyo.",
+      "audio": "audio/support.word.m4a",
+      "exampleAudio": "audio/support.sentence.m4a"
     },
     {
       "id": "en-es.line",
@@ -1474,7 +1789,9 @@
         "fila"
       ],
       "example": "Cut along the dotted line.",
-      "exampleTranslation": "Corta por la línea punteada."
+      "exampleTranslation": "Corta por la línea punteada.",
+      "audio": "audio/line.word.m4a",
+      "exampleAudio": "audio/line.sentence.m4a"
     },
     {
       "id": "en-es.side",
@@ -1483,7 +1800,9 @@
         "lado"
       ],
       "example": "Who's on your side?",
-      "exampleTranslation": "¿Quién está de tu lado?"
+      "exampleTranslation": "¿Quién está de tu lado?",
+      "audio": "audio/side.word.m4a",
+      "exampleAudio": "audio/side.sentence.m4a"
     },
     {
       "id": "en-es.quite",
@@ -1492,7 +1811,9 @@
         "bastante"
       ],
       "example": "Tom is quite posh.",
-      "exampleTranslation": "Tom es bastante pijo."
+      "exampleTranslation": "Tom es bastante pijo.",
+      "audio": "audio/quite.word.m4a",
+      "exampleAudio": "audio/quite.sentence.m4a"
     },
     {
       "id": "en-es.sure",
@@ -1502,7 +1823,9 @@
       ],
       "hint": "Sin dudas",
       "example": "How can we be sure?",
-      "exampleTranslation": "¿Cómo podemos nosotros estar seguros?"
+      "exampleTranslation": "¿Cómo podemos nosotros estar seguros?",
+      "audio": "audio/sure.word.m4a",
+      "exampleAudio": "audio/sure.sentence.m4a"
     },
     {
       "id": "en-es.age",
@@ -1511,7 +1834,9 @@
         "edad"
       ],
       "example": "I used to lie about my age.",
-      "exampleTranslation": "Yo antes mentía sobre mi edad."
+      "exampleTranslation": "Yo antes mentía sobre mi edad.",
+      "audio": "audio/age.word.m4a",
+      "exampleAudio": "audio/age.sentence.m4a"
     },
     {
       "id": "en-es.speak",
@@ -1520,7 +1845,9 @@
         "hablar"
       ],
       "example": "Do you speak Ladino?",
-      "exampleTranslation": "¿Tú hablas ladino?"
+      "exampleTranslation": "¿Tú hablas ladino?",
+      "audio": "audio/speak.word.m4a",
+      "exampleAudio": "audio/speak.sentence.m4a"
     },
     {
       "id": "en-es.often",
@@ -1529,7 +1856,9 @@
         "a menudo"
       ],
       "example": "My father often cooks.",
-      "exampleTranslation": "Mi padre cocina a menudo."
+      "exampleTranslation": "Mi padre cocina a menudo.",
+      "audio": "audio/often.word.m4a",
+      "exampleAudio": "audio/often.sentence.m4a"
     },
     {
       "id": "en-es.train",
@@ -1539,7 +1868,9 @@
         "entrenar"
       ],
       "example": "Do you like trains?",
-      "exampleTranslation": "¿A ti te gustan los trenes?"
+      "exampleTranslation": "¿A ti te gustan los trenes?",
+      "audio": "audio/train.word.m4a",
+      "exampleAudio": "audio/train.sentence.m4a"
     },
     {
       "id": "en-es.possible",
@@ -1548,7 +1879,9 @@
         "posible"
       ],
       "example": "In theory, it's possible.",
-      "exampleTranslation": "En teoría, es posible."
+      "exampleTranslation": "En teoría, es posible.",
+      "audio": "audio/possible.word.m4a",
+      "exampleAudio": "audio/possible.sentence.m4a"
     },
     {
       "id": "en-es.together",
@@ -1557,7 +1890,9 @@
         "juntos"
       ],
       "example": "Let's fix it together.",
-      "exampleTranslation": "Arreglémoslo juntos."
+      "exampleTranslation": "Arreglémoslo juntos.",
+      "audio": "audio/together.word.m4a",
+      "exampleAudio": "audio/together.sentence.m4a"
     },
     {
       "id": "en-es.price",
@@ -1566,7 +1901,9 @@
         "precio"
       ],
       "example": "I can get a better price for it.",
-      "exampleTranslation": "Yo puedo conseguir un mejor precio por esto."
+      "exampleTranslation": "Yo puedo conseguir un mejor precio por esto.",
+      "audio": "audio/price.word.m4a",
+      "exampleAudio": "audio/price.sentence.m4a"
     },
     {
       "id": "en-es.hard",
@@ -1576,7 +1913,9 @@
         "duro"
       ],
       "example": "Why is French so hard?",
-      "exampleTranslation": "¿Por qué es tan difícil el francés?"
+      "exampleTranslation": "¿Por qué es tan difícil el francés?",
+      "audio": "audio/hard.word.m4a",
+      "exampleAudio": "audio/hard.sentence.m4a"
     },
     {
       "id": "en-es.party",
@@ -1586,7 +1925,9 @@
         "partido"
       ],
       "example": "No one went to Tom's party.",
-      "exampleTranslation": "Nadie fue a la fiesta de Tom."
+      "exampleTranslation": "Nadie fue a la fiesta de Tom.",
+      "audio": "audio/party.word.m4a",
+      "exampleAudio": "audio/party.sentence.m4a"
     },
     {
       "id": "en-es.already",
@@ -1595,7 +1936,9 @@
         "ya"
       ],
       "example": "Cops can already do that.",
-      "exampleTranslation": "La policía ya puede hacer eso."
+      "exampleTranslation": "La policía ya puede hacer eso.",
+      "audio": "audio/already.word.m4a",
+      "exampleAudio": "audio/already.sentence.m4a"
     },
     {
       "id": "en-es.story",
@@ -1605,7 +1948,9 @@
         "relato"
       ],
       "example": "This story is very weird.",
-      "exampleTranslation": "Esta historia es muy rara."
+      "exampleTranslation": "Esta historia es muy rara.",
+      "audio": "audio/story.word.m4a",
+      "exampleAudio": "audio/story.sentence.m4a"
     },
     {
       "id": "en-es.almost",
@@ -1614,7 +1959,9 @@
         "casi"
       ],
       "example": "I almost got myself fired.",
-      "exampleTranslation": "Yo casi fui despedido."
+      "exampleTranslation": "Yo casi fui despedido.",
+      "audio": "audio/almost.word.m4a",
+      "exampleAudio": "audio/almost.sentence.m4a"
     },
     {
       "id": "en-es.stand",
@@ -1624,7 +1971,9 @@
         "aguantar"
       ],
       "example": "I can't stand ticks.",
-      "exampleTranslation": "Yo no soporto las garrapatas."
+      "exampleTranslation": "Yo no soporto las garrapatas.",
+      "audio": "audio/stand.word.m4a",
+      "exampleAudio": "audio/stand.sentence.m4a"
     },
     {
       "id": "en-es.whole",
@@ -1633,7 +1982,9 @@
         "entero"
       ],
       "example": "I ate a whole box of dates.",
-      "exampleTranslation": "Yo me comí una caja entera de dátiles."
+      "exampleTranslation": "Yo me comí una caja entera de dátiles.",
+      "audio": "audio/whole.word.m4a",
+      "exampleAudio": "audio/whole.sentence.m4a"
     },
     {
       "id": "en-es.fall",
@@ -1643,7 +1994,9 @@
         "caída"
       ],
       "example": "What if you fall?",
-      "exampleTranslation": "¿Y si tú te caes?"
+      "exampleTranslation": "¿Y si tú te caes?",
+      "audio": "audio/fall.word.m4a",
+      "exampleAudio": "audio/fall.sentence.m4a"
     },
     {
       "id": "en-es.water",
@@ -1652,7 +2005,9 @@
         "agua"
       ],
       "example": "The water is too cold.",
-      "exampleTranslation": "El agua está demasiado fría."
+      "exampleTranslation": "El agua está demasiado fría.",
+      "audio": "audio/water.word.m4a",
+      "exampleAudio": "audio/water.sentence.m4a"
     },
     {
       "id": "en-es.send",
@@ -1661,7 +2016,9 @@
         "enviar"
       ],
       "example": "Send her my love.",
-      "exampleTranslation": "Envíale mi cariño."
+      "exampleTranslation": "Envíale mi cariño.",
+      "audio": "audio/send.word.m4a",
+      "exampleAudio": "audio/send.sentence.m4a"
     },
     {
       "id": "en-es.allow",
@@ -1670,7 +2027,9 @@
         "permitir"
       ],
       "example": "You're allowed to say no.",
-      "exampleTranslation": "Tú tienes permitido decir que no."
+      "exampleTranslation": "Tú tienes permitido decir que no.",
+      "audio": "audio/allow.word.m4a",
+      "exampleAudio": "audio/allow.sentence.m4a"
     },
     {
       "id": "en-es.soon",
@@ -1679,7 +2038,9 @@
         "pronto"
       ],
       "example": "Talk to you soon.",
-      "exampleTranslation": "Yo hablaré contigo pronto."
+      "exampleTranslation": "Yo hablaré contigo pronto.",
+      "audio": "audio/soon.word.m4a",
+      "exampleAudio": "audio/soon.sentence.m4a"
     },
     {
       "id": "en-es.watch",
@@ -1690,7 +2051,9 @@
       ],
       "hint": "Observar con atención",
       "example": "What should I watch?",
-      "exampleTranslation": "¿Qué debería ver yo?"
+      "exampleTranslation": "¿Qué debería ver yo?",
+      "audio": "audio/watch.word.m4a",
+      "exampleAudio": "audio/watch.sentence.m4a"
     },
     {
       "id": "en-es.visit",
@@ -1699,7 +2062,9 @@
         "visitar"
       ],
       "example": "Why would Tom visit Boston?",
-      "exampleTranslation": "¿Por qué visitaría Tom Boston?"
+      "exampleTranslation": "¿Por qué visitaría Tom Boston?",
+      "audio": "audio/visit.word.m4a",
+      "exampleAudio": "audio/visit.sentence.m4a"
     },
     {
       "id": "en-es.center",
@@ -1708,7 +2073,9 @@
         "centro"
       ],
       "example": "Toronto is the center of the universe.",
-      "exampleTranslation": "Toronto es el centro del universo."
+      "exampleTranslation": "Toronto es el centro del universo.",
+      "audio": "audio/center.word.m4a",
+      "exampleAudio": "audio/center.sentence.m4a"
     },
     {
       "id": "en-es.grow",
@@ -1717,7 +2084,9 @@
         "crecer"
       ],
       "example": "To learn is to grow.",
-      "exampleTranslation": "Aprender es crecer."
+      "exampleTranslation": "Aprender es crecer.",
+      "audio": "audio/grow.word.m4a",
+      "exampleAudio": "audio/grow.sentence.m4a"
     },
     {
       "id": "en-es.nothing",
@@ -1726,7 +2095,9 @@
         "nada"
       ],
       "example": "There's nothing good on.",
-      "exampleTranslation": "No hay nada bueno."
+      "exampleTranslation": "No hay nada bueno.",
+      "audio": "audio/nothing.word.m4a",
+      "exampleAudio": "audio/nothing.sentence.m4a"
     },
     {
       "id": "en-es.mother",
@@ -1735,7 +2106,9 @@
         "madre"
       ],
       "example": "My mother loves football.",
-      "exampleTranslation": "A mi madre le encanta el fútbol."
+      "exampleTranslation": "A mi madre le encanta el fútbol.",
+      "audio": "audio/mother.word.m4a",
+      "exampleAudio": "audio/mother.sentence.m4a"
     },
     {
       "id": "en-es.walk",
@@ -1744,7 +2117,9 @@
         "caminar"
       ],
       "example": "They walk with grace.",
-      "exampleTranslation": "Ellos caminan con gracia."
+      "exampleTranslation": "Ellos caminan con gracia.",
+      "audio": "audio/walk.word.m4a",
+      "exampleAudio": "audio/walk.sentence.m4a"
     },
     {
       "id": "en-es.mind",
@@ -1753,7 +2128,9 @@
         "mente"
       ],
       "example": "The mind is material.",
-      "exampleTranslation": "La mente es material."
+      "exampleTranslation": "La mente es material.",
+      "audio": "audio/mind.word.m4a",
+      "exampleAudio": "audio/mind.sentence.m4a"
     },
     {
       "id": "en-es.office",
@@ -1762,7 +2139,9 @@
         "oficina"
       ],
       "example": "Tom decided to leave the office.",
-      "exampleTranslation": "Tom decidió dejar la oficina."
+      "exampleTranslation": "Tom decidió dejar la oficina.",
+      "audio": "audio/office.word.m4a",
+      "exampleAudio": "audio/office.sentence.m4a"
     },
     {
       "id": "en-es.stay",
@@ -1771,7 +2150,9 @@
         "quedarse"
       ],
       "example": "I always stay up late.",
-      "exampleTranslation": "Yo siempre me quedo despierto hasta tarde."
+      "exampleTranslation": "Yo siempre me quedo despierto hasta tarde.",
+      "audio": "audio/stay.word.m4a",
+      "exampleAudio": "audio/stay.sentence.m4a"
     },
     {
       "id": "en-es.stop",
@@ -1781,7 +2162,9 @@
         "detener"
       ],
       "example": "Stop spying on me.",
-      "exampleTranslation": "Deja de espiarme."
+      "exampleTranslation": "Deja de espiarme.",
+      "audio": "audio/stop.word.m4a",
+      "exampleAudio": "audio/stop.sentence.m4a"
     },
     {
       "id": "en-es.several",
@@ -1790,7 +2173,9 @@
         "varios"
       ],
       "example": "Tom bought several dresses.",
-      "exampleTranslation": "Tom compró varios vestidos."
+      "exampleTranslation": "Tom compró varios vestidos.",
+      "audio": "audio/several.word.m4a",
+      "exampleAudio": "audio/several.sentence.m4a"
     },
     {
       "id": "en-es.light.lamp",
@@ -1800,7 +2185,9 @@
       ],
       "hint": "Lo contrario de oscuridad",
       "example": "The porch light is on.",
-      "exampleTranslation": "La luz del porche está encendida."
+      "exampleTranslation": "La luz del porche está encendida.",
+      "audio": "audio/light_lamp.word.m4a",
+      "exampleAudio": "audio/light_lamp.sentence.m4a"
     },
     {
       "id": "en-es.light.weight",
@@ -1811,7 +2198,9 @@
       ],
       "hint": "Lo contrario de pesado",
       "example": "Her steps are light as air.",
-      "exampleTranslation": "Sus pasos son ligeros como el aire."
+      "exampleTranslation": "Sus pasos son ligeros como el aire.",
+      "audio": "audio/light_weight.word.m4a",
+      "exampleAudio": "audio/light_weight.sentence.m4a"
     },
     {
       "id": "en-es.remember",
@@ -1820,7 +2209,9 @@
         "recordar"
       ],
       "example": "I remember how it started.",
-      "exampleTranslation": "Yo recuerdo cómo empezó."
+      "exampleTranslation": "Yo recuerdo cómo empezó.",
+      "audio": "audio/remember.word.m4a",
+      "exampleAudio": "audio/remember.sentence.m4a"
     },
     {
       "id": "en-es.real",
@@ -1830,7 +2221,9 @@
         "verdadero"
       ],
       "example": "Is that real jade?",
-      "exampleTranslation": "¿Es jade de verdad?"
+      "exampleTranslation": "¿Es jade de verdad?",
+      "audio": "audio/real.word.m4a",
+      "exampleAudio": "audio/real.sentence.m4a"
     },
     {
       "id": "en-es.answer",
@@ -1840,7 +2233,9 @@
         "responder"
       ],
       "example": "His answer was laconic.",
-      "exampleTranslation": "Su respuesta fue lacónica."
+      "exampleTranslation": "Su respuesta fue lacónica.",
+      "audio": "audio/answer.word.m4a",
+      "exampleAudio": "audio/answer.sentence.m4a"
     },
     {
       "id": "en-es.sit",
@@ -1849,7 +2244,9 @@
         "sentarse"
       ],
       "example": "Tom sat on a tree stump.",
-      "exampleTranslation": "Tom se sentó en un tocón."
+      "exampleTranslation": "Tom se sentó en un tocón.",
+      "audio": "audio/sit.word.m4a",
+      "exampleAudio": "audio/sit.sentence.m4a"
     },
     {
       "id": "en-es.letter",
@@ -1859,7 +2256,9 @@
         "letra"
       ],
       "example": "Tom opened the letter.",
-      "exampleTranslation": "Tom abrió la carta."
+      "exampleTranslation": "Tom abrió la carta.",
+      "audio": "audio/letter.word.m4a",
+      "exampleAudio": "audio/letter.sentence.m4a"
     },
     {
       "id": "en-es.decide",
@@ -1868,7 +2267,9 @@
         "decidir"
       ],
       "example": "He decided to go back.",
-      "exampleTranslation": "Él decidió volver."
+      "exampleTranslation": "Él decidió volver.",
+      "audio": "audio/decide.word.m4a",
+      "exampleAudio": "audio/decide.sentence.m4a"
     },
     {
       "id": "en-es.class",
@@ -1877,7 +2278,9 @@
         "clase"
       ],
       "example": "Tom missed a lot of classes.",
-      "exampleTranslation": "Tom faltó a muchas clases."
+      "exampleTranslation": "Tom faltó a muchas clases.",
+      "audio": "audio/class.word.m4a",
+      "exampleAudio": "audio/class.sentence.m4a"
     },
     {
       "id": "en-es.town",
@@ -1886,7 +2289,9 @@
         "pueblo"
       ],
       "example": "This town is cursed.",
-      "exampleTranslation": "Este pueblo está maldito."
+      "exampleTranslation": "Este pueblo está maldito.",
+      "audio": "audio/town.word.m4a",
+      "exampleAudio": "audio/town.sentence.m4a"
     },
     {
       "id": "en-es.half",
@@ -1895,7 +2300,9 @@
         "mitad"
       ],
       "example": "Cut the acorn squash in half.",
-      "exampleTranslation": "Corta la calabaza por la mitad."
+      "exampleTranslation": "Corta la calabaza por la mitad.",
+      "audio": "audio/half.word.m4a",
+      "exampleAudio": "audio/half.sentence.m4a"
     },
     {
       "id": "en-es.minute",
@@ -1904,7 +2311,9 @@
         "minuto"
       ],
       "example": "Wait a minute, who am I?",
-      "exampleTranslation": "Espera un minuto, ¿quién soy yo?"
+      "exampleTranslation": "Espera un minuto, ¿quién soy yo?",
+      "audio": "audio/minute.word.m4a",
+      "exampleAudio": "audio/minute.sentence.m4a"
     },
     {
       "id": "en-es.food",
@@ -1913,7 +2322,9 @@
         "comida"
       ],
       "example": "The food is bland.",
-      "exampleTranslation": "La comida es sosa."
+      "exampleTranslation": "La comida es sosa.",
+      "audio": "audio/food.word.m4a",
+      "exampleAudio": "audio/food.sentence.m4a"
     },
     {
       "id": "en-es.break.snap",
@@ -1923,7 +2334,9 @@
       ],
       "hint": "Partir en pedazos",
       "example": "This valve is broken.",
-      "exampleTranslation": "Esta válvula está rota."
+      "exampleTranslation": "Esta válvula está rota.",
+      "audio": "audio/break_snap.word.m4a",
+      "exampleAudio": "audio/break_snap.sentence.m4a"
     },
     {
       "id": "en-es.break.pause",
@@ -1934,7 +2347,9 @@
       ],
       "hint": "Parada corta en una actividad",
       "example": "Take a break. It's fine.",
-      "exampleTranslation": "Tómate un descanso. Está bien."
+      "exampleTranslation": "Tómate un descanso. Está bien.",
+      "audio": "audio/break_pause.word.m4a",
+      "exampleAudio": "audio/break_pause.sentence.m4a"
     },
     {
       "id": "en-es.clear",
@@ -1943,7 +2358,9 @@
         "claro"
       ],
       "example": "It's all clear now.",
-      "exampleTranslation": "Ahora está todo claro."
+      "exampleTranslation": "Ahora está todo claro.",
+      "audio": "audio/clear.word.m4a",
+      "exampleAudio": "audio/clear.sentence.m4a"
     },
     {
       "id": "en-es.future",
@@ -1952,7 +2369,9 @@
         "futuro"
       ],
       "example": "The future is not a given.",
-      "exampleTranslation": "El futuro no está garantizado."
+      "exampleTranslation": "El futuro no está garantizado.",
+      "audio": "audio/future.word.m4a",
+      "exampleAudio": "audio/future.sentence.m4a"
     },
     {
       "id": "en-es.ago",
@@ -1961,7 +2380,9 @@
         "hace"
       ],
       "example": "It happened ten years ago.",
-      "exampleTranslation": "Ocurrió hace diez años."
+      "exampleTranslation": "Ocurrió hace diez años.",
+      "audio": "audio/ago.word.m4a",
+      "exampleAudio": "audio/ago.sentence.m4a"
     },
     {
       "id": "en-es.top",
@@ -1971,7 +2392,9 @@
         "parte superior"
       ],
       "example": "He rode to the top of the hill.",
-      "exampleTranslation": "Él cabalgó hasta la cima de la colina."
+      "exampleTranslation": "Él cabalgó hasta la cima de la colina.",
+      "audio": "audio/top.word.m4a",
+      "exampleAudio": "audio/top.sentence.m4a"
     },
     {
       "id": "en-es.color",
@@ -1980,7 +2403,9 @@
         "color"
       ],
       "example": "It's a lovely vermilion color.",
-      "exampleTranslation": "Es un hermoso color bermellón."
+      "exampleTranslation": "Es un hermoso color bermellón.",
+      "audio": "audio/color.word.m4a",
+      "exampleAudio": "audio/color.sentence.m4a"
     },
     {
       "id": "en-es.reach",
@@ -1990,7 +2415,9 @@
         "alcanzar"
       ],
       "example": "Can we ever reach true wisdom?",
-      "exampleTranslation": "¿Nosotros podremos alguna vez alcanzar la verdadera sabiduría?"
+      "exampleTranslation": "¿Nosotros podremos alguna vez alcanzar la verdadera sabiduría?",
+      "audio": "audio/reach.word.m4a",
+      "exampleAudio": "audio/reach.sentence.m4a"
     },
     {
       "id": "en-es.across",
@@ -1999,7 +2426,9 @@
         "a través de"
       ],
       "example": "Tom walked across the yard.",
-      "exampleTranslation": "Tom caminó a través del patio."
+      "exampleTranslation": "Tom caminó a través del patio.",
+      "audio": "audio/across.word.m4a",
+      "exampleAudio": "audio/across.sentence.m4a"
     },
     {
       "id": "en-es.history",
@@ -2008,7 +2437,9 @@
         "historia"
       ],
       "example": "Kabylia has a long history.",
-      "exampleTranslation": "Cabilia tiene una larga historia."
+      "exampleTranslation": "Cabilia tiene una larga historia.",
+      "audio": "audio/history.word.m4a",
+      "exampleAudio": "audio/history.sentence.m4a"
     },
     {
       "id": "en-es.drive",
@@ -2018,7 +2449,9 @@
         "manejar"
       ],
       "example": "Tom drives a hybrid.",
-      "exampleTranslation": "Tom conduce un híbrido."
+      "exampleTranslation": "Tom conduce un híbrido.",
+      "audio": "audio/drive.word.m4a",
+      "exampleAudio": "audio/drive.sentence.m4a"
     },
     {
       "id": "en-es.type",
@@ -2027,7 +2460,9 @@
         "tipo"
       ],
       "example": "Is pizza a type of pie?",
-      "exampleTranslation": "¿Es la pizza un tipo de tarta?"
+      "exampleTranslation": "¿Es la pizza un tipo de tarta?",
+      "audio": "audio/type.word.m4a",
+      "exampleAudio": "audio/type.sentence.m4a"
     },
     {
       "id": "en-es.eye",
@@ -2036,7 +2471,9 @@
         "ojo"
       ],
       "example": "I've got brown eyes.",
-      "exampleTranslation": "Yo tengo los ojos marrones."
+      "exampleTranslation": "Yo tengo los ojos marrones.",
+      "audio": "audio/eye.word.m4a",
+      "exampleAudio": "audio/eye.sentence.m4a"
     },
     {
       "id": "en-es.music",
@@ -2045,7 +2482,9 @@
         "música"
       ],
       "example": "Music connects us all.",
-      "exampleTranslation": "La música nos conecta a todos."
+      "exampleTranslation": "La música nos conecta a todos.",
+      "audio": "audio/music.word.m4a",
+      "exampleAudio": "audio/music.sentence.m4a"
     },
     {
       "id": "en-es.game",
@@ -2054,7 +2493,9 @@
         "juego"
       ],
       "example": "These are word games.",
-      "exampleTranslation": "Estos son juegos de palabras."
+      "exampleTranslation": "Estos son juegos de palabras.",
+      "audio": "audio/game.word.m4a",
+      "exampleAudio": "audio/game.sentence.m4a"
     },
     {
       "id": "en-es.free",
@@ -2064,7 +2505,9 @@
         "gratis"
       ],
       "example": "This website is free.",
-      "exampleTranslation": "Este sitio web es gratis."
+      "exampleTranslation": "Este sitio web es gratis.",
+      "audio": "audio/free.word.m4a",
+      "exampleAudio": "audio/free.sentence.m4a"
     },
     {
       "id": "en-es.body",
@@ -2073,7 +2516,9 @@
         "cuerpo"
       ],
       "example": "My body belongs to me.",
-      "exampleTranslation": "Mi cuerpo me pertenece."
+      "exampleTranslation": "Mi cuerpo me pertenece.",
+      "audio": "audio/body.word.m4a",
+      "exampleAudio": "audio/body.sentence.m4a"
     },
     {
       "id": "en-es.wait",
@@ -2084,7 +2529,9 @@
       ],
       "hint": "Quedarse hasta que algo pase",
       "example": "I'm waiting for payday.",
-      "exampleTranslation": "Yo estoy esperando el día de pago."
+      "exampleTranslation": "Yo estoy esperando el día de pago.",
+      "audio": "audio/wait.word.m4a",
+      "exampleAudio": "audio/wait.sentence.m4a"
     },
     {
       "id": "en-es.toward",
@@ -2093,7 +2540,9 @@
         "hacia"
       ],
       "example": "It began moving toward us.",
-      "exampleTranslation": "Empezó a moverse hacia nosotros."
+      "exampleTranslation": "Empezó a moverse hacia nosotros.",
+      "audio": "audio/toward.word.m4a",
+      "exampleAudio": "audio/toward.sentence.m4a"
     },
     {
       "id": "en-es.team",
@@ -2102,7 +2551,9 @@
         "equipo"
       ],
       "example": "Who do you want on your team?",
-      "exampleTranslation": "¿A quién quieres tú en tu equipo?"
+      "exampleTranslation": "¿A quién quieres tú en tu equipo?",
+      "audio": "audio/team.word.m4a",
+      "exampleAudio": "audio/team.sentence.m4a"
     },
     {
       "id": "en-es.easy",
@@ -2111,7 +2562,9 @@
         "fácil"
       ],
       "example": "It's a pretty easy job.",
-      "exampleTranslation": "Es un trabajo bastante fácil."
+      "exampleTranslation": "Es un trabajo bastante fácil.",
+      "audio": "audio/easy.word.m4a",
+      "exampleAudio": "audio/easy.sentence.m4a"
     },
     {
       "id": "en-es.full",
@@ -2120,7 +2573,9 @@
         "lleno"
       ],
       "example": "Your inventory is full.",
-      "exampleTranslation": "Tu inventario está lleno."
+      "exampleTranslation": "Tu inventario está lleno.",
+      "audio": "audio/full.word.m4a",
+      "exampleAudio": "audio/full.sentence.m4a"
     },
     {
       "id": "en-es.black",
@@ -2129,7 +2584,9 @@
         "negro"
       ],
       "example": "I like black coffee.",
-      "exampleTranslation": "A mí me gusta el café negro."
+      "exampleTranslation": "A mí me gusta el café negro.",
+      "audio": "audio/black.word.m4a",
+      "exampleAudio": "audio/black.sentence.m4a"
     },
     {
       "id": "en-es.perhaps",
@@ -2139,7 +2596,9 @@
         "quizá"
       ],
       "example": "Perhaps it's just a matter of opinion.",
-      "exampleTranslation": "Quizás sea solo cuestión de opinión."
+      "exampleTranslation": "Quizás sea solo cuestión de opinión.",
+      "audio": "audio/perhaps.word.m4a",
+      "exampleAudio": "audio/perhaps.sentence.m4a"
     },
     {
       "id": "en-es.add",
@@ -2149,7 +2608,9 @@
         "agregar"
       ],
       "example": "Add some olive oil.",
-      "exampleTranslation": "Añade un poco de aceite de oliva."
+      "exampleTranslation": "Añade un poco de aceite de oliva.",
+      "audio": "audio/add.word.m4a",
+      "exampleAudio": "audio/add.sentence.m4a"
     },
     {
       "id": "en-es.pass",
@@ -2158,7 +2619,9 @@
         "pasar"
       ],
       "example": "Pass me that sponge.",
-      "exampleTranslation": "Pásame esa esponja."
+      "exampleTranslation": "Pásame esa esponja.",
+      "audio": "audio/pass.word.m4a",
+      "exampleAudio": "audio/pass.sentence.m4a"
     },
     {
       "id": "en-es.sell",
@@ -2167,7 +2630,9 @@
         "vender"
       ],
       "example": "I sell cat toys.",
-      "exampleTranslation": "Yo vendo juguetes para gatos."
+      "exampleTranslation": "Yo vendo juguetes para gatos.",
+      "audio": "audio/sell.word.m4a",
+      "exampleAudio": "audio/sell.sentence.m4a"
     },
     {
       "id": "en-es.short",
@@ -2177,7 +2642,9 @@
         "bajo"
       ],
       "example": "Tom is a short man.",
-      "exampleTranslation": "Tom es un hombre bajo."
+      "exampleTranslation": "Tom es un hombre bajo.",
+      "audio": "audio/short.word.m4a",
+      "exampleAudio": "audio/short.sentence.m4a"
     },
     {
       "id": "en-es.agree",
@@ -2186,7 +2653,9 @@
         "estar de acuerdo"
       ],
       "example": "Does she agree with him?",
-      "exampleTranslation": "¿Está ella de acuerdo con él?"
+      "exampleTranslation": "¿Está ella de acuerdo con él?",
+      "audio": "audio/agree.word.m4a",
+      "exampleAudio": "audio/agree.sentence.m4a"
     },
     {
       "id": "en-es.law",
@@ -2195,7 +2664,9 @@
         "ley"
       ],
       "example": "Do they support the new law?",
-      "exampleTranslation": "¿Ellos apoyan la nueva ley?"
+      "exampleTranslation": "¿Ellos apoyan la nueva ley?",
+      "audio": "audio/law.word.m4a",
+      "exampleAudio": "audio/law.sentence.m4a"
     },
     {
       "id": "en-es.everything",
@@ -2204,7 +2675,9 @@
         "todo"
       ],
       "example": "I'm done with everything.",
-      "exampleTranslation": "Yo ya terminé con todo."
+      "exampleTranslation": "Yo ya terminé con todo.",
+      "audio": "audio/everything.word.m4a",
+      "exampleAudio": "audio/everything.sentence.m4a"
     },
     {
       "id": "en-es.paper",
@@ -2213,7 +2686,9 @@
         "papel"
       ],
       "example": "We need more toilet paper.",
-      "exampleTranslation": "Nosotros necesitamos más papel higiénico."
+      "exampleTranslation": "Nosotros necesitamos más papel higiénico.",
+      "audio": "audio/paper.word.m4a",
+      "exampleAudio": "audio/paper.sentence.m4a"
     },
     {
       "id": "en-es.near",
@@ -2222,7 +2697,9 @@
         "cerca"
       ],
       "example": "My city is near the sea.",
-      "exampleTranslation": "Mi ciudad está cerca del mar."
+      "exampleTranslation": "Mi ciudad está cerca del mar.",
+      "audio": "audio/near.word.m4a",
+      "exampleAudio": "audio/near.sentence.m4a"
     },
     {
       "id": "en-es.computer",
@@ -2232,7 +2709,9 @@
         "ordenador"
       ],
       "example": "The computer is on.",
-      "exampleTranslation": "La computadora está encendida."
+      "exampleTranslation": "La computadora está encendida.",
+      "audio": "audio/computer.word.m4a",
+      "exampleAudio": "audio/computer.sentence.m4a"
     },
     {
       "id": "en-es.film",
@@ -2241,7 +2720,9 @@
         "película"
       ],
       "example": "That film was terrible.",
-      "exampleTranslation": "Esa película fue terrible."
+      "exampleTranslation": "Esa película fue terrible.",
+      "audio": "audio/film.word.m4a",
+      "exampleAudio": "audio/film.sentence.m4a"
     },
     {
       "id": "en-es.morning",
@@ -2251,7 +2732,9 @@
       ],
       "hint": "La parte del día antes del mediodía",
       "example": "What gets you up in the morning?",
-      "exampleTranslation": "¿Qué te levanta por la mañana?"
+      "exampleTranslation": "¿Qué te levanta por la mañana?",
+      "audio": "audio/morning.word.m4a",
+      "exampleAudio": "audio/morning.sentence.m4a"
     },
     {
       "id": "en-es.war",
@@ -2260,7 +2743,9 @@
         "guerra"
       ],
       "example": "We don't want a war.",
-      "exampleTranslation": "Nosotros no queremos una guerra."
+      "exampleTranslation": "Nosotros no queremos una guerra.",
+      "audio": "audio/war.word.m4a",
+      "exampleAudio": "audio/war.sentence.m4a"
     },
     {
       "id": "en-es.shop",
@@ -2269,7 +2754,9 @@
         "tienda"
       ],
       "example": "The shop is closed today.",
-      "exampleTranslation": "La tienda está cerrada hoy."
+      "exampleTranslation": "La tienda está cerrada hoy.",
+      "audio": "audio/shop.word.m4a",
+      "exampleAudio": "audio/shop.sentence.m4a"
     },
     {
       "id": "en-es.someone",
@@ -2278,7 +2765,9 @@
         "alguien"
       ],
       "example": "Tell someone who cares.",
-      "exampleTranslation": "Díselo a alguien a quien le importe."
+      "exampleTranslation": "Díselo a alguien a quien le importe.",
+      "audio": "audio/someone.word.m4a",
+      "exampleAudio": "audio/someone.sentence.m4a"
     },
     {
       "id": "en-es.above",
@@ -2287,7 +2776,9 @@
         "encima de"
       ],
       "example": "She values justice above all.",
-      "exampleTranslation": "Ella valora la justicia por encima de todo."
+      "exampleTranslation": "Ella valora la justicia por encima de todo.",
+      "audio": "audio/above.word.m4a",
+      "exampleAudio": "audio/above.sentence.m4a"
     },
     {
       "id": "en-es.special",
@@ -2296,7 +2787,9 @@
         "especial"
       ],
       "example": "It takes a special battery.",
-      "exampleTranslation": "Necesita una pila especial."
+      "exampleTranslation": "Necesita una pila especial.",
+      "audio": "audio/special.word.m4a",
+      "exampleAudio": "audio/special.sentence.m4a"
     },
     {
       "id": "en-es.sometimes",
@@ -2305,7 +2798,9 @@
         "a veces"
       ],
       "example": "Crazy things happen sometimes.",
-      "exampleTranslation": "A veces pasan cosas locas."
+      "exampleTranslation": "A veces pasan cosas locas.",
+      "audio": "audio/sometimes.word.m4a",
+      "exampleAudio": "audio/sometimes.sentence.m4a"
     },
     {
       "id": "en-es.father",
@@ -2314,7 +2809,9 @@
         "padre"
       ],
       "example": "His father is polite.",
-      "exampleTranslation": "Su padre es educado."
+      "exampleTranslation": "Su padre es educado.",
+      "audio": "audio/father.word.m4a",
+      "exampleAudio": "audio/father.sentence.m4a"
     },
     {
       "id": "en-es.table",
@@ -2323,7 +2820,9 @@
         "mesa"
       ],
       "example": "I set the dinner table.",
-      "exampleTranslation": "Yo puse la mesa de la cena."
+      "exampleTranslation": "Yo puse la mesa de la cena.",
+      "audio": "audio/table.word.m4a",
+      "exampleAudio": "audio/table.sentence.m4a"
     },
     {
       "id": "en-es.die",
@@ -2332,7 +2831,9 @@
         "morir"
       ],
       "example": "No one will die.",
-      "exampleTranslation": "Nadie morirá."
+      "exampleTranslation": "Nadie morirá.",
+      "audio": "audio/die.word.m4a",
+      "exampleAudio": "audio/die.sentence.m4a"
     },
     {
       "id": "en-es.cut",
@@ -2341,7 +2842,9 @@
         "cortar"
       ],
       "example": "I never cut your hair.",
-      "exampleTranslation": "Yo nunca te corté el pelo."
+      "exampleTranslation": "Yo nunca te corté el pelo.",
+      "audio": "audio/cut.word.m4a",
+      "exampleAudio": "audio/cut.sentence.m4a"
     },
     {
       "id": "en-es.strong",
@@ -2351,7 +2854,9 @@
       ],
       "hint": "Con mucha fuerza",
       "example": "The tea is too strong.",
-      "exampleTranslation": "El té está demasiado fuerte."
+      "exampleTranslation": "El té está demasiado fuerte.",
+      "audio": "audio/strong.word.m4a",
+      "exampleAudio": "audio/strong.sentence.m4a"
     },
     {
       "id": "en-es.girl",
@@ -2361,7 +2866,9 @@
         "muchacha"
       ],
       "example": "What if Zelda was a girl?",
-      "exampleTranslation": "¿Y si Zelda fuera una chica?"
+      "exampleTranslation": "¿Y si Zelda fuera una chica?",
+      "audio": "audio/girl.word.m4a",
+      "exampleAudio": "audio/girl.sentence.m4a"
     },
     {
       "id": "en-es.maybe",
@@ -2371,7 +2878,9 @@
         "a lo mejor"
       ],
       "example": "Maybe it'll be OK.",
-      "exampleTranslation": "Tal vez todo salga bien."
+      "exampleTranslation": "Tal vez todo salga bien.",
+      "audio": "audio/maybe.word.m4a",
+      "exampleAudio": "audio/maybe.sentence.m4a"
     },
     {
       "id": "en-es.join",
@@ -2380,7 +2889,9 @@
         "unirse"
       ],
       "example": "Can I join your guild?",
-      "exampleTranslation": "¿Yo puedo unirme a tu gremio?"
+      "exampleTranslation": "¿Yo puedo unirme a tu gremio?",
+      "audio": "audio/join.word.m4a",
+      "exampleAudio": "audio/join.sentence.m4a"
     },
     {
       "id": "en-es.eat",
@@ -2389,7 +2900,9 @@
         "comer"
       ],
       "example": "Tom ate my salad.",
-      "exampleTranslation": "Tom se comió mi ensalada."
+      "exampleTranslation": "Tom se comió mi ensalada.",
+      "audio": "audio/eat.word.m4a",
+      "exampleAudio": "audio/eat.sentence.m4a"
     },
     {
       "id": "en-es.phone",
@@ -2398,7 +2911,9 @@
         "teléfono"
       ],
       "example": "My phone shut off.",
-      "exampleTranslation": "Mi teléfono se apagó."
+      "exampleTranslation": "Mi teléfono se apagó.",
+      "audio": "audio/phone.word.m4a",
+      "exampleAudio": "audio/phone.sentence.m4a"
     },
     {
       "id": "en-es.draw",
@@ -2407,7 +2922,9 @@
         "dibujar"
       ],
       "example": "He loves drawing portraits of strangers.",
-      "exampleTranslation": "A él le encanta dibujar retratos de extraños."
+      "exampleTranslation": "A él le encanta dibujar retratos de extraños.",
+      "audio": "audio/draw.word.m4a",
+      "exampleAudio": "audio/draw.sentence.m4a"
     },
     {
       "id": "en-es.white",
@@ -2416,7 +2933,9 @@
         "blanco"
       ],
       "example": "The bowl is white.",
-      "exampleTranslation": "El cuenco es blanco."
+      "exampleTranslation": "El cuenco es blanco.",
+      "audio": "audio/white.word.m4a",
+      "exampleAudio": "audio/white.sentence.m4a"
     },
     {
       "id": "en-es.date.calendar",
@@ -2426,7 +2945,9 @@
       ],
       "hint": "Día del calendario",
       "example": "I can't remember the date.",
-      "exampleTranslation": "Yo no recuerdo la fecha."
+      "exampleTranslation": "Yo no recuerdo la fecha.",
+      "audio": "audio/date_calendar.word.m4a",
+      "exampleAudio": "audio/date_calendar.sentence.m4a"
     },
     {
       "id": "en-es.date.meeting",
@@ -2436,7 +2957,9 @@
       ],
       "hint": "Encuentro con otra persona",
       "example": "I have a date with her tonight.",
-      "exampleTranslation": "Yo tengo una cita con ella esta noche."
+      "exampleTranslation": "Yo tengo una cita con ella esta noche.",
+      "audio": "audio/date_meeting.word.m4a",
+      "exampleAudio": "audio/date_meeting.sentence.m4a"
     },
     {
       "id": "en-es.door",
@@ -2445,7 +2968,9 @@
         "puerta"
       ],
       "example": "The door won't shut.",
-      "exampleTranslation": "La puerta no se cierra."
+      "exampleTranslation": "La puerta no se cierra.",
+      "audio": "audio/door.word.m4a",
+      "exampleAudio": "audio/door.sentence.m4a"
     },
     {
       "id": "en-es.outside",
@@ -2455,7 +2980,9 @@
         "afuera"
       ],
       "example": "It's too hot outside.",
-      "exampleTranslation": "Hace demasiado calor afuera."
+      "exampleTranslation": "Hace demasiado calor afuera.",
+      "audio": "audio/outside.word.m4a",
+      "exampleAudio": "audio/outside.sentence.m4a"
     },
     {
       "id": "en-es.behind",
@@ -2464,7 +2991,9 @@
         "detrás de"
       ],
       "example": "It's behind that wall.",
-      "exampleTranslation": "Está detrás de esa pared."
+      "exampleTranslation": "Está detrás de esa pared.",
+      "audio": "audio/behind.word.m4a",
+      "exampleAudio": "audio/behind.sentence.m4a"
     },
     {
       "id": "en-es.teacher",
@@ -2474,7 +3003,9 @@
         "maestro"
       ],
       "example": "My teacher is smart.",
-      "exampleTranslation": "Mi profesor es inteligente."
+      "exampleTranslation": "Mi profesor es inteligente.",
+      "audio": "audio/teacher.word.m4a",
+      "exampleAudio": "audio/teacher.sentence.m4a"
     },
     {
       "id": "en-es.finally",
@@ -2483,7 +3014,9 @@
         "finalmente"
       ],
       "example": "We finally met in person.",
-      "exampleTranslation": "Nosotros por fin nos conocimos en persona."
+      "exampleTranslation": "Nosotros por fin nos conocimos en persona.",
+      "audio": "audio/finally.word.m4a",
+      "exampleAudio": "audio/finally.sentence.m4a"
     },
     {
       "id": "en-es.travel",
@@ -2492,7 +3025,9 @@
         "viajar"
       ],
       "example": "Are you willing to travel?",
-      "exampleTranslation": "¿Tú estás dispuesto a viajar?"
+      "exampleTranslation": "¿Tú estás dispuesto a viajar?",
+      "audio": "audio/travel.word.m4a",
+      "exampleAudio": "audio/travel.sentence.m4a"
     },
     {
       "id": "en-es.enjoy",
@@ -2501,7 +3036,9 @@
         "disfrutar"
       ],
       "example": "Do you enjoy learning?",
-      "exampleTranslation": "¿Tú disfrutas aprendiendo?"
+      "exampleTranslation": "¿Tú disfrutas aprendiendo?",
+      "audio": "audio/enjoy.word.m4a",
+      "exampleAudio": "audio/enjoy.sentence.m4a"
     },
     {
       "id": "en-es.death",
@@ -2510,7 +3047,9 @@
         "muerte"
       ],
       "example": "Life is a gateway to death.",
-      "exampleTranslation": "La vida es una puerta a la muerte."
+      "exampleTranslation": "La vida es una puerta a la muerte.",
+      "audio": "audio/death.word.m4a",
+      "exampleAudio": "audio/death.sentence.m4a"
     },
     {
       "id": "en-es.nice",
@@ -2520,7 +3059,9 @@
         "simpático"
       ],
       "example": "Kazakhstan is a very nice place.",
-      "exampleTranslation": "Kazajistán es un lugar muy agradable."
+      "exampleTranslation": "Kazajistán es un lugar muy agradable.",
+      "audio": "audio/nice.word.m4a",
+      "exampleAudio": "audio/nice.sentence.m4a"
     },
     {
       "id": "en-es.picture",
@@ -2531,7 +3072,9 @@
         "cuadro"
       ],
       "example": "The picture is fuzzy.",
-      "exampleTranslation": "La imagen está borrosa."
+      "exampleTranslation": "La imagen está borrosa.",
+      "audio": "audio/picture.word.m4a",
+      "exampleAudio": "audio/picture.sentence.m4a"
     },
     {
       "id": "en-es.boy",
@@ -2542,7 +3085,9 @@
       ],
       "hint": "Un niño o un joven",
       "example": "The boy doesn't have a bike.",
-      "exampleTranslation": "El chico no tiene bicicleta."
+      "exampleTranslation": "El chico no tiene bicicleta.",
+      "audio": "audio/boy.word.m4a",
+      "exampleAudio": "audio/boy.sentence.m4a"
     },
     {
       "id": "en-es.happy",
@@ -2551,7 +3096,9 @@
         "feliz"
       ],
       "example": "Can we ever be truly happy?",
-      "exampleTranslation": "¿Nosotros podemos ser realmente felices?"
+      "exampleTranslation": "¿Nosotros podemos ser realmente felices?",
+      "audio": "audio/happy.word.m4a",
+      "exampleAudio": "audio/happy.sentence.m4a"
     },
     {
       "id": "en-es.road",
@@ -2561,7 +3108,9 @@
         "camino"
       ],
       "example": "This is a private road.",
-      "exampleTranslation": "Este es un camino privado."
+      "exampleTranslation": "Este es un camino privado.",
+      "audio": "audio/road.word.m4a",
+      "exampleAudio": "audio/road.sentence.m4a"
     },
     {
       "id": "en-es.wish",
@@ -2571,7 +3120,9 @@
         "deseo"
       ],
       "example": "I wish we knew.",
-      "exampleTranslation": "Ojalá nosotros lo supiéramos."
+      "exampleTranslation": "Ojalá nosotros lo supiéramos.",
+      "audio": "audio/wish.word.m4a",
+      "exampleAudio": "audio/wish.sentence.m4a"
     },
     {
       "id": "en-es.therefore",
@@ -2580,7 +3131,9 @@
         "por lo tanto"
       ],
       "example": "I think, therefore I drink.",
-      "exampleTranslation": "Yo pienso, luego yo bebo."
+      "exampleTranslation": "Yo pienso, luego yo bebo.",
+      "audio": "audio/therefore.word.m4a",
+      "exampleAudio": "audio/therefore.sentence.m4a"
     },
     {
       "id": "en-es.wear",
@@ -2590,7 +3143,9 @@
         "vestir"
       ],
       "example": "I don't wear shoes.",
-      "exampleTranslation": "Yo no uso zapatos."
+      "exampleTranslation": "Yo no uso zapatos.",
+      "audio": "audio/wear.word.m4a",
+      "exampleAudio": "audio/wear.sentence.m4a"
     },
     {
       "id": "en-es.rest",
@@ -2600,7 +3155,9 @@
         "reposar"
       ],
       "example": "Rest your weary eyes.",
-      "exampleTranslation": "Descansa tus ojos cansados."
+      "exampleTranslation": "Descansa tus ojos cansados.",
+      "audio": "audio/rest.word.m4a",
+      "exampleAudio": "audio/rest.sentence.m4a"
     },
     {
       "id": "en-es.teach",
@@ -2609,7 +3166,9 @@
         "enseñar"
       ],
       "example": "Ruth taught me to knit.",
-      "exampleTranslation": "Ruth me enseñó a tejer."
+      "exampleTranslation": "Ruth me enseñó a tejer.",
+      "audio": "audio/teach.word.m4a",
+      "exampleAudio": "audio/teach.sentence.m4a"
     },
     {
       "id": "en-es.air",
@@ -2618,7 +3177,9 @@
         "aire"
       ],
       "example": "Mary's laughter filled the air.",
-      "exampleTranslation": "La risa de Mary llenó el aire."
+      "exampleTranslation": "La risa de Mary llenó el aire.",
+      "audio": "audio/air.word.m4a",
+      "exampleAudio": "audio/air.sentence.m4a"
     },
     {
       "id": "en-es.news",
@@ -2627,7 +3188,9 @@
         "noticias"
       ],
       "example": "The news was startling.",
-      "exampleTranslation": "La noticia fue sorprendente."
+      "exampleTranslation": "La noticia fue sorprendente.",
+      "audio": "audio/news.word.m4a",
+      "exampleAudio": "audio/news.sentence.m4a"
     },
     {
       "id": "en-es.space",
@@ -2636,7 +3199,9 @@
         "espacio"
       ],
       "example": "Earth is in space.",
-      "exampleTranslation": "La Tierra está en el espacio."
+      "exampleTranslation": "La Tierra está en el espacio.",
+      "audio": "audio/space.word.m4a",
+      "exampleAudio": "audio/space.sentence.m4a"
     },
     {
       "id": "en-es.instead",
@@ -2645,7 +3210,9 @@
         "en lugar de"
       ],
       "example": "Why is there something instead of nothing?",
-      "exampleTranslation": "¿Por qué hay algo en lugar de nada?"
+      "exampleTranslation": "¿Por qué hay algo en lugar de nada?",
+      "audio": "audio/instead.word.m4a",
+      "exampleAudio": "audio/instead.sentence.m4a"
     },
     {
       "id": "en-es.usually",
@@ -2654,7 +3221,9 @@
         "normalmente"
       ],
       "example": "Tom usually looks so disheveled.",
-      "exampleTranslation": "Tom normalmente parece muy desaliñado."
+      "exampleTranslation": "Tom normalmente parece muy desaliñado.",
+      "audio": "audio/usually.word.m4a",
+      "exampleAudio": "audio/usually.sentence.m4a"
     },
     {
       "id": "en-es.save",
@@ -2665,7 +3234,9 @@
         "salvar"
       ],
       "example": "I was saved by the bell.",
-      "exampleTranslation": "Me salvó la campana."
+      "exampleTranslation": "Me salvó la campana.",
+      "audio": "audio/save.word.m4a",
+      "exampleAudio": "audio/save.sentence.m4a"
     },
     {
       "id": "en-es.listen",
@@ -2674,7 +3245,9 @@
         "escuchar"
       ],
       "example": "He listens, then acts.",
-      "exampleTranslation": "Él escucha y luego actúa."
+      "exampleTranslation": "Él escucha y luego actúa.",
+      "audio": "audio/listen.word.m4a",
+      "exampleAudio": "audio/listen.sentence.m4a"
     },
     {
       "id": "en-es.wrong",
@@ -2684,7 +3257,9 @@
         "incorrecto"
       ],
       "example": "It's OK to be wrong.",
-      "exampleTranslation": "Está bien equivocarse."
+      "exampleTranslation": "Está bien equivocarse.",
+      "audio": "audio/wrong.word.m4a",
+      "exampleAudio": "audio/wrong.sentence.m4a"
     },
     {
       "id": "en-es.foot",
@@ -2693,7 +3268,9 @@
         "pie"
       ],
       "example": "My feet are warm.",
-      "exampleTranslation": "Tengo los pies calientes."
+      "exampleTranslation": "Tengo los pies calientes.",
+      "audio": "audio/foot.word.m4a",
+      "exampleAudio": "audio/foot.sentence.m4a"
     },
     {
       "id": "en-es.pick",
@@ -2703,7 +3280,9 @@
         "recoger"
       ],
       "example": "Pick up your toys.",
-      "exampleTranslation": "Recoge tus juguetes."
+      "exampleTranslation": "Recoge tus juguetes.",
+      "audio": "audio/pick.word.m4a",
+      "exampleAudio": "audio/pick.sentence.m4a"
     },
     {
       "id": "en-es.animal",
@@ -2712,7 +3291,9 @@
         "animal"
       ],
       "example": "I love petting animals.",
-      "exampleTranslation": "A mí me encanta acariciar animales."
+      "exampleTranslation": "A mí me encanta acariciar animales.",
+      "audio": "audio/animal.word.m4a",
+      "exampleAudio": "audio/animal.sentence.m4a"
     },
     {
       "id": "en-es.street",
@@ -2721,7 +3302,9 @@
         "calle"
       ],
       "example": "We live on Elm Street.",
-      "exampleTranslation": "Nosotros vivimos en la calle Elm."
+      "exampleTranslation": "Nosotros vivimos en la calle Elm.",
+      "audio": "audio/street.word.m4a",
+      "exampleAudio": "audio/street.sentence.m4a"
     },
     {
       "id": "en-es.wife",
@@ -2730,7 +3313,9 @@
         "esposa"
       ],
       "example": "Mary loves her wife.",
-      "exampleTranslation": "Mary quiere a su esposa."
+      "exampleTranslation": "Mary quiere a su esposa.",
+      "audio": "audio/wife.word.m4a",
+      "exampleAudio": "audio/wife.sentence.m4a"
     },
     {
       "id": "en-es.sport",
@@ -2739,7 +3324,9 @@
         "deporte"
       ],
       "example": "I'm not a sports fan.",
-      "exampleTranslation": "Yo no soy aficionado a los deportes."
+      "exampleTranslation": "Yo no soy aficionado a los deportes.",
+      "audio": "audio/sport.word.m4a",
+      "exampleAudio": "audio/sport.sentence.m4a"
     },
     {
       "id": "en-es.piece",
@@ -2749,7 +3336,9 @@
         "trozo"
       ],
       "example": "None of the pieces fit together.",
-      "exampleTranslation": "Ninguna de las piezas encaja."
+      "exampleTranslation": "Ninguna de las piezas encaja.",
+      "audio": "audio/piece.word.m4a",
+      "exampleAudio": "audio/piece.sentence.m4a"
     },
     {
       "id": "en-es.fire",
@@ -2758,7 +3347,9 @@
         "fuego"
       ],
       "example": "I pulled the fire alarm.",
-      "exampleTranslation": "Yo activé la alarma de incendios."
+      "exampleTranslation": "Yo activé la alarma de incendios.",
+      "audio": "audio/fire.word.m4a",
+      "exampleAudio": "audio/fire.sentence.m4a"
     },
     {
       "id": "en-es.poor",
@@ -2767,7 +3358,9 @@
         "pobre"
       ],
       "example": "My mom grew up very poor.",
-      "exampleTranslation": "Mi mamá creció siendo muy pobre."
+      "exampleTranslation": "Mi mamá creció siendo muy pobre.",
+      "audio": "audio/poor.word.m4a",
+      "exampleAudio": "audio/poor.sentence.m4a"
     },
     {
       "id": "en-es.laugh",
@@ -2777,7 +3370,9 @@
         "risa"
       ],
       "example": "He laughed for joy.",
-      "exampleTranslation": "Él se rió de alegría."
+      "exampleTranslation": "Él se rió de alegría.",
+      "audio": "audio/laugh.word.m4a",
+      "exampleAudio": "audio/laugh.sentence.m4a"
     },
     {
       "id": "en-es.arm",
@@ -2786,7 +3381,9 @@
         "brazo"
       ],
       "example": "My arm is sore.",
-      "exampleTranslation": "Me duele el brazo."
+      "exampleTranslation": "Me duele el brazo.",
+      "audio": "audio/arm.word.m4a",
+      "exampleAudio": "audio/arm.sentence.m4a"
     },
     {
       "id": "en-es.heart",
@@ -2795,7 +3392,9 @@
         "corazón"
       ],
       "example": "Tom has a cold heart.",
-      "exampleTranslation": "Tom tiene un corazón frío."
+      "exampleTranslation": "Tom tiene un corazón frío.",
+      "audio": "audio/heart.word.m4a",
+      "exampleAudio": "audio/heart.sentence.m4a"
     },
     {
       "id": "en-es.bank",
@@ -2804,7 +3403,9 @@
         "banco"
       ],
       "example": "Tom deposited some money into his bank account.",
-      "exampleTranslation": "Tom depositó dinero en su cuenta bancaria."
+      "exampleTranslation": "Tom depositó dinero en su cuenta bancaria.",
+      "audio": "audio/bank.word.m4a",
+      "exampleAudio": "audio/bank.sentence.m4a"
     },
     {
       "id": "en-es.fast",
@@ -2813,7 +3414,9 @@
         "rápido"
       ],
       "example": "How fast are you?",
-      "exampleTranslation": "¿Qué tan rápido eres tú?"
+      "exampleTranslation": "¿Qué tan rápido eres tú?",
+      "audio": "audio/fast.word.m4a",
+      "exampleAudio": "audio/fast.sentence.m4a"
     },
     {
       "id": "en-es.art",
@@ -2822,7 +3425,9 @@
         "arte"
       ],
       "example": "Drag is an art form.",
-      "exampleTranslation": "El drag es una forma de arte."
+      "exampleTranslation": "El drag es una forma de arte.",
+      "audio": "audio/art.word.m4a",
+      "exampleAudio": "audio/art.sentence.m4a"
     },
     {
       "id": "en-es.everyone",
@@ -2831,7 +3436,9 @@
         "todos"
       ],
       "example": "Everyone is a translator.",
-      "exampleTranslation": "Todos son traductores."
+      "exampleTranslation": "Todos son traductores.",
+      "audio": "audio/everyone.word.m4a",
+      "exampleAudio": "audio/everyone.sentence.m4a"
     },
     {
       "id": "en-es.worry",
@@ -2841,7 +3448,9 @@
         "preocupación"
       ],
       "example": "We worry about you, Tom.",
-      "exampleTranslation": "Nosotros nos preocupamos por ti, Tom."
+      "exampleTranslation": "Nosotros nos preocupamos por ti, Tom.",
+      "audio": "audio/worry.word.m4a",
+      "exampleAudio": "audio/worry.sentence.m4a"
     },
     {
       "id": "en-es.summer",
@@ -2850,7 +3459,9 @@
         "verano"
       ],
       "example": "I'm going on vacation this summer.",
-      "exampleTranslation": "Yo me voy de vacaciones este verano."
+      "exampleTranslation": "Yo me voy de vacaciones este verano.",
+      "audio": "audio/summer.word.m4a",
+      "exampleAudio": "audio/summer.sentence.m4a"
     },
     {
       "id": "en-es.drink",
@@ -2860,7 +3471,9 @@
         "bebida"
       ],
       "example": "Tom was drinking coffee.",
-      "exampleTranslation": "Tom estaba bebiendo café."
+      "exampleTranslation": "Tom estaba bebiendo café.",
+      "audio": "audio/drink.word.m4a",
+      "exampleAudio": "audio/drink.sentence.m4a"
     },
     {
       "id": "en-es.park",
@@ -2869,7 +3482,9 @@
         "parque"
       ],
       "example": "The park's not safe at night.",
-      "exampleTranslation": "El parque no es seguro de noche."
+      "exampleTranslation": "El parque no es seguro de noche.",
+      "audio": "audio/park.word.m4a",
+      "exampleAudio": "audio/park.sentence.m4a"
     },
     {
       "id": "en-es.inside",
@@ -2878,7 +3493,9 @@
         "dentro"
       ],
       "example": "Tom is trapped inside.",
-      "exampleTranslation": "Tom está atrapado dentro."
+      "exampleTranslation": "Tom está atrapado dentro.",
+      "audio": "audio/inside.word.m4a",
+      "exampleAudio": "audio/inside.sentence.m4a"
     },
     {
       "id": "en-es.plant",
@@ -2887,7 +3504,9 @@
         "planta"
       ],
       "example": "Fungi are closer to animals than to plants.",
-      "exampleTranslation": "Los hongos están más cerca de los animales que de las plantas."
+      "exampleTranslation": "Los hongos están más cerca de los animales que de las plantas.",
+      "audio": "audio/plant.word.m4a",
+      "exampleAudio": "audio/plant.sentence.m4a"
     },
     {
       "id": "en-es.paint",
@@ -2897,7 +3516,9 @@
         "pintura"
       ],
       "example": "Tom painted a mural.",
-      "exampleTranslation": "Tom pintó un mural."
+      "exampleTranslation": "Tom pintó un mural.",
+      "audio": "audio/paint.word.m4a",
+      "exampleAudio": "audio/paint.sentence.m4a"
     },
     {
       "id": "en-es.evening",
@@ -2908,7 +3529,9 @@
       ],
       "hint": "Al final del día",
       "example": "The ocean was calm that evening.",
-      "exampleTranslation": "El océano estaba en calma esa tarde."
+      "exampleTranslation": "El océano estaba en calma esa tarde.",
+      "audio": "audio/evening.word.m4a",
+      "exampleAudio": "audio/evening.sentence.m4a"
     },
     {
       "id": "en-es.son",
@@ -2917,7 +3540,9 @@
         "hijo"
       ],
       "example": "Tom is your son.",
-      "exampleTranslation": "Tom es tu hijo."
+      "exampleTranslation": "Tom es tu hijo.",
+      "audio": "audio/son.word.m4a",
+      "exampleAudio": "audio/son.sentence.m4a"
     },
     {
       "id": "en-es.bed",
@@ -2926,7 +3551,9 @@
         "cama"
       ],
       "example": "I go to bed late.",
-      "exampleTranslation": "Yo me acuesto tarde."
+      "exampleTranslation": "Yo me acuesto tarde.",
+      "audio": "audio/bed.word.m4a",
+      "exampleAudio": "audio/bed.sentence.m4a"
     },
     {
       "id": "en-es.guy",
@@ -2936,7 +3563,9 @@
       ],
       "hint": "Un hombre, de manera informal",
       "example": "Does anyone here know this guy?",
-      "exampleTranslation": "¿Alguien aquí conoce a este muchacho?"
+      "exampleTranslation": "¿Alguien aquí conoce a este muchacho?",
+      "audio": "audio/guy.word.m4a",
+      "exampleAudio": "audio/guy.sentence.m4a"
     },
     {
       "id": "en-es.yesterday",
@@ -2945,7 +3574,9 @@
         "ayer"
       ],
       "example": "It was colder yesterday.",
-      "exampleTranslation": "Ayer hizo más frío."
+      "exampleTranslation": "Ayer hizo más frío.",
+      "audio": "audio/yesterday.word.m4a",
+      "exampleAudio": "audio/yesterday.sentence.m4a"
     },
     {
       "id": "en-es.tomorrow",
@@ -2955,7 +3586,9 @@
       ],
       "hint": "El día después de hoy",
       "example": "What will we eat tomorrow?",
-      "exampleTranslation": "¿Qué comeremos nosotros mañana?"
+      "exampleTranslation": "¿Qué comeremos nosotros mañana?",
+      "audio": "audio/tomorrow.word.m4a",
+      "exampleAudio": "audio/tomorrow.sentence.m4a"
     },
     {
       "id": "en-es.window",
@@ -2964,7 +3597,9 @@
         "ventana"
       ],
       "example": "Could you shut the window?",
-      "exampleTranslation": "¿Tú podrías cerrar la ventana?"
+      "exampleTranslation": "¿Tú podrías cerrar la ventana?",
+      "audio": "audio/window.word.m4a",
+      "exampleAudio": "audio/window.sentence.m4a"
     },
     {
       "id": "en-es.tree",
@@ -2973,7 +3608,9 @@
         "árbol"
       ],
       "example": "This tree is an elm.",
-      "exampleTranslation": "Este árbol es un olmo."
+      "exampleTranslation": "Este árbol es un olmo.",
+      "audio": "audio/tree.word.m4a",
+      "exampleAudio": "audio/tree.sentence.m4a"
     },
     {
       "id": "en-es.church",
@@ -2982,7 +3619,9 @@
         "iglesia"
       ],
       "example": "We didn't have a church wedding.",
-      "exampleTranslation": "Nosotros no tuvimos una boda por la iglesia."
+      "exampleTranslation": "Nosotros no tuvimos una boda por la iglesia.",
+      "audio": "audio/church.word.m4a",
+      "exampleAudio": "audio/church.sentence.m4a"
     },
     {
       "id": "en-es.season",
@@ -2992,7 +3631,9 @@
         "temporada"
       ],
       "example": "Let's finish the first season.",
-      "exampleTranslation": "Terminemos la primera temporada."
+      "exampleTranslation": "Terminemos la primera temporada.",
+      "audio": "audio/season.word.m4a",
+      "exampleAudio": "audio/season.sentence.m4a"
     },
     {
       "id": "en-es.floor",
@@ -3002,7 +3643,9 @@
         "piso"
       ],
       "example": "What's this on the floor?",
-      "exampleTranslation": "¿Qué es esto en el suelo?"
+      "exampleTranslation": "¿Qué es esto en el suelo?",
+      "audio": "audio/floor.word.m4a",
+      "exampleAudio": "audio/floor.sentence.m4a"
     },
     {
       "id": "en-es.wide",
@@ -3011,7 +3654,9 @@
         "ancho"
       ],
       "example": "The river is very wide.",
-      "exampleTranslation": "El río es muy ancho."
+      "exampleTranslation": "El río es muy ancho.",
+      "audio": "audio/wide.word.m4a",
+      "exampleAudio": "audio/wide.sentence.m4a"
     },
     {
       "id": "en-es.below",
@@ -3020,7 +3665,9 @@
         "abajo"
       ],
       "example": "They watched the sun dip below the horizon.",
-      "exampleTranslation": "Ellos vieron el sol hundirse bajo el horizonte."
+      "exampleTranslation": "Ellos vieron el sol hundirse bajo el horizonte.",
+      "audio": "audio/below.word.m4a",
+      "exampleAudio": "audio/below.sentence.m4a"
     },
     {
       "id": "en-es.doctor",
@@ -3030,7 +3677,9 @@
         "doctor"
       ],
       "example": "Is the doctor in?",
-      "exampleTranslation": "¿Está el doctor?"
+      "exampleTranslation": "¿Está el doctor?",
+      "audio": "audio/doctor.word.m4a",
+      "exampleAudio": "audio/doctor.sentence.m4a"
     },
     {
       "id": "en-es.sorry",
@@ -3040,7 +3689,9 @@
         "lo siento"
       ],
       "example": "I'm sorry, did I ask you?",
-      "exampleTranslation": "Lo siento, ¿yo te pregunté a ti?"
+      "exampleTranslation": "Lo siento, ¿yo te pregunté a ti?",
+      "audio": "audio/sorry.word.m4a",
+      "exampleAudio": "audio/sorry.sentence.m4a"
     },
     {
       "id": "en-es.ready",
@@ -3049,7 +3700,9 @@
         "listo"
       ],
       "example": "Are you ready to negotiate?",
-      "exampleTranslation": "¿Tú estás listo para negociar?"
+      "exampleTranslation": "¿Tú estás listo para negociar?",
+      "audio": "audio/ready.word.m4a",
+      "exampleAudio": "audio/ready.sentence.m4a"
     },
     {
       "id": "en-es.marry",
@@ -3058,7 +3711,9 @@
         "casarse"
       ],
       "example": "Tom is married to a chef.",
-      "exampleTranslation": "Tom está casado con una chef."
+      "exampleTranslation": "Tom está casado con una chef.",
+      "audio": "audio/marry.word.m4a",
+      "exampleAudio": "audio/marry.sentence.m4a"
     },
     {
       "id": "en-es.mile",
@@ -3067,7 +3722,9 @@
         "milla"
       ],
       "example": "The road stretched on for miles.",
-      "exampleTranslation": "El camino se extendía por millas."
+      "exampleTranslation": "El camino se extendía por millas.",
+      "audio": "audio/mile.word.m4a",
+      "exampleAudio": "audio/mile.sentence.m4a"
     },
     {
       "id": "en-es.card",
@@ -3076,7 +3733,9 @@
         "tarjeta"
       ],
       "example": "Tom got a credit card.",
-      "exampleTranslation": "Tom consiguió una tarjeta de crédito."
+      "exampleTranslation": "Tom consiguió una tarjeta de crédito.",
+      "audio": "audio/card.word.m4a",
+      "exampleAudio": "audio/card.sentence.m4a"
     },
     {
       "id": "en-es.quickly",
@@ -3085,7 +3744,9 @@
         "rápidamente"
       ],
       "example": "The storm passed quickly.",
-      "exampleTranslation": "La tormenta pasó rápidamente."
+      "exampleTranslation": "La tormenta pasó rápidamente.",
+      "audio": "audio/quickly.word.m4a",
+      "exampleAudio": "audio/quickly.sentence.m4a"
     },
     {
       "id": "en-es.beautiful",
@@ -3095,7 +3756,9 @@
         "bonito"
       ],
       "example": "Your aura is beautiful.",
-      "exampleTranslation": "Tu aura es hermosa."
+      "exampleTranslation": "Tu aura es hermosa.",
+      "audio": "audio/beautiful.word.m4a",
+      "exampleAudio": "audio/beautiful.sentence.m4a"
     },
     {
       "id": "en-es.fear",
@@ -3105,7 +3768,9 @@
         "temer"
       ],
       "example": "Do not fear the unknown.",
-      "exampleTranslation": "No temas a lo desconocido."
+      "exampleTranslation": "No temas a lo desconocido.",
+      "audio": "audio/fear.word.m4a",
+      "exampleAudio": "audio/fear.sentence.m4a"
     },
     {
       "id": "en-es.television",
@@ -3114,7 +3779,9 @@
         "televisión"
       ],
       "example": "Bangladesh Television is a state-owned television network.",
-      "exampleTranslation": "Bangladesh Television es una cadena de televisión estatal."
+      "exampleTranslation": "Bangladesh Television es una cadena de televisión estatal.",
+      "audio": "audio/television.word.m4a",
+      "exampleAudio": "audio/television.sentence.m4a"
     },
     {
       "id": "en-es.red",
@@ -3123,7 +3790,9 @@
         "rojo"
       ],
       "example": "The apple isn't red.",
-      "exampleTranslation": "La manzana no es roja."
+      "exampleTranslation": "La manzana no es roja.",
+      "audio": "audio/red.word.m4a",
+      "exampleAudio": "audio/red.sentence.m4a"
     },
     {
       "id": "en-es.husband",
@@ -3133,7 +3802,9 @@
         "marido"
       ],
       "example": "Tom loves his husband.",
-      "exampleTranslation": "Tom quiere a su esposo."
+      "exampleTranslation": "Tom quiere a su esposo.",
+      "audio": "audio/husband.word.m4a",
+      "exampleAudio": "audio/husband.sentence.m4a"
     },
     {
       "id": "en-es.bus",
@@ -3142,7 +3813,9 @@
         "autobús"
       ],
       "example": "The bus is packed.",
-      "exampleTranslation": "El autobús está lleno."
+      "exampleTranslation": "El autobús está lleno.",
+      "audio": "audio/bus.word.m4a",
+      "exampleAudio": "audio/bus.sentence.m4a"
     },
     {
       "id": "en-es.village",
@@ -3151,7 +3824,9 @@
         "villa"
       ],
       "example": "Floods destroyed the village.",
-      "exampleTranslation": "Las inundaciones destruyeron la villa."
+      "exampleTranslation": "Las inundaciones destruyeron la villa.",
+      "audio": "audio/village.word.m4a",
+      "exampleAudio": "audio/village.sentence.m4a"
     },
     {
       "id": "en-es.brother",
@@ -3160,7 +3835,9 @@
         "hermano"
       ],
       "example": "You're my brother, Tom.",
-      "exampleTranslation": "Tú eres mi hermano, Tom."
+      "exampleTranslation": "Tú eres mi hermano, Tom.",
+      "audio": "audio/brother.word.m4a",
+      "exampleAudio": "audio/brother.sentence.m4a"
     },
     {
       "id": "en-es.trip",
@@ -3169,7 +3846,9 @@
         "viaje"
       ],
       "example": "We took a trip to the sea.",
-      "exampleTranslation": "Nosotros hicimos un viaje al mar."
+      "exampleTranslation": "Nosotros hicimos un viaje al mar.",
+      "audio": "audio/trip.word.m4a",
+      "exampleAudio": "audio/trip.sentence.m4a"
     },
     {
       "id": "en-es.beyond",
@@ -3178,7 +3857,9 @@
         "más allá"
       ],
       "example": "Is there life beyond Earth?",
-      "exampleTranslation": "¿Hay vida más allá de la Tierra?"
+      "exampleTranslation": "¿Hay vida más allá de la Tierra?",
+      "audio": "audio/beyond.word.m4a",
+      "exampleAudio": "audio/beyond.sentence.m4a"
     },
     {
       "id": "en-es.sleep",
@@ -3187,7 +3868,9 @@
         "dormir"
       ],
       "example": "Cats sleep a lot.",
-      "exampleTranslation": "Los gatos duermen mucho."
+      "exampleTranslation": "Los gatos duermen mucho.",
+      "audio": "audio/sleep.word.m4a",
+      "exampleAudio": "audio/sleep.sentence.m4a"
     },
     {
       "id": "en-es.fish",
@@ -3197,7 +3880,9 @@
         "pescado"
       ],
       "example": "I'm not a fish.",
-      "exampleTranslation": "Yo no soy un pez."
+      "exampleTranslation": "Yo no soy un pez.",
+      "audio": "audio/fish.word.m4a",
+      "exampleAudio": "audio/fish.sentence.m4a"
     },
     {
       "id": "en-es.touch",
@@ -3207,7 +3892,9 @@
       ],
       "hint": "Uno de los cinco sentidos, con la mano",
       "example": "Don't touch my mustache.",
-      "exampleTranslation": "No toques mi bigote."
+      "exampleTranslation": "No toques mi bigote.",
+      "audio": "audio/touch.word.m4a",
+      "exampleAudio": "audio/touch.sentence.m4a"
     },
     {
       "id": "en-es.middle",
@@ -3216,7 +3903,9 @@
         "medio"
       ],
       "example": "They found a middle ground.",
-      "exampleTranslation": "Ellos encontraron un punto medio."
+      "exampleTranslation": "Ellos encontraron un punto medio.",
+      "audio": "audio/middle.word.m4a",
+      "exampleAudio": "audio/middle.sentence.m4a"
     },
     {
       "id": "en-es.deep",
@@ -3225,7 +3914,9 @@
         "profundo"
       ],
       "example": "How deep is the pool?",
-      "exampleTranslation": "¿Qué profundidad tiene la piscina?"
+      "exampleTranslation": "¿Qué profundidad tiene la piscina?",
+      "audio": "audio/deep.word.m4a",
+      "exampleAudio": "audio/deep.sentence.m4a"
     },
     {
       "id": "en-es.clean",
@@ -3235,7 +3926,9 @@
         "limpiar"
       ],
       "example": "How do I clean a wound?",
-      "exampleTranslation": "¿Cómo limpio yo una herida?"
+      "exampleTranslation": "¿Cómo limpio yo una herida?",
+      "audio": "audio/clean.word.m4a",
+      "exampleAudio": "audio/clean.sentence.m4a"
     },
     {
       "id": "en-es.star",
@@ -3244,7 +3937,9 @@
         "estrella"
       ],
       "example": "Stars guide the lost.",
-      "exampleTranslation": "Las estrellas guían a los perdidos."
+      "exampleTranslation": "Las estrellas guían a los perdidos.",
+      "audio": "audio/star.word.m4a",
+      "exampleAudio": "audio/star.sentence.m4a"
     },
     {
       "id": "en-es.seat",
@@ -3253,7 +3948,9 @@
         "asiento"
       ],
       "example": "Hop in the back seat.",
-      "exampleTranslation": "Sube al asiento trasero."
+      "exampleTranslation": "Sube al asiento trasero.",
+      "audio": "audio/seat.word.m4a",
+      "exampleAudio": "audio/seat.sentence.m4a"
     },
     {
       "id": "en-es.throw",
@@ -3263,7 +3960,9 @@
         "tirar"
       ],
       "example": "Throw it all out.",
-      "exampleTranslation": "Tíralo todo."
+      "exampleTranslation": "Tíralo todo.",
+      "audio": "audio/throw.word.m4a",
+      "exampleAudio": "audio/throw.sentence.m4a"
     },
     {
       "id": "en-es.blue",
@@ -3272,7 +3971,9 @@
         "azul"
       ],
       "example": "Why is Neptune blue?",
-      "exampleTranslation": "¿Por qué es azul Neptuno?"
+      "exampleTranslation": "¿Por qué es azul Neptuno?",
+      "audio": "audio/blue.word.m4a",
+      "exampleAudio": "audio/blue.sentence.m4a"
     },
     {
       "id": "en-es.box",
@@ -3281,7 +3982,9 @@
         "caja"
       ],
       "example": "This box isn't heavy.",
-      "exampleTranslation": "Esta caja no es pesada."
+      "exampleTranslation": "Esta caja no es pesada.",
+      "audio": "audio/box.word.m4a",
+      "exampleAudio": "audio/box.sentence.m4a"
     },
     {
       "id": "en-es.cold",
@@ -3290,7 +3993,9 @@
         "frío"
       ],
       "example": "The soup got cold.",
-      "exampleTranslation": "La sopa se enfrió."
+      "exampleTranslation": "La sopa se enfrió.",
+      "audio": "audio/cold.word.m4a",
+      "exampleAudio": "audio/cold.sentence.m4a"
     },
     {
       "id": "en-es.baby",
@@ -3299,7 +4004,9 @@
         "bebé"
       ],
       "example": "The baby is yours.",
-      "exampleTranslation": "El bebé es tuyo."
+      "exampleTranslation": "El bebé es tuyo.",
+      "audio": "audio/baby.word.m4a",
+      "exampleAudio": "audio/baby.sentence.m4a"
     },
     {
       "id": "en-es.sing",
@@ -3308,7 +4015,9 @@
         "cantar"
       ],
       "example": "Elves love to sing.",
-      "exampleTranslation": "A los elfos les encanta cantar."
+      "exampleTranslation": "A los elfos les encanta cantar.",
+      "audio": "audio/sing.word.m4a",
+      "exampleAudio": "audio/sing.sentence.m4a"
     },
     {
       "id": "en-es.fly.move",
@@ -3318,7 +4027,9 @@
       ],
       "hint": "Moverse por el aire",
       "example": "Not all birds fly.",
-      "exampleTranslation": "No todos los pájaros vuelan."
+      "exampleTranslation": "No todos los pájaros vuelan.",
+      "audio": "audio/fly_move.word.m4a",
+      "exampleAudio": "audio/fly_move.sentence.m4a"
     },
     {
       "id": "en-es.fly.insect",
@@ -3328,7 +4039,9 @@
       ],
       "hint": "El insecto",
       "example": "Flies are so annoying.",
-      "exampleTranslation": "Las moscas son muy molestas."
+      "exampleTranslation": "Las moscas son muy molestas.",
+      "audio": "audio/fly_insect.word.m4a",
+      "exampleAudio": "audio/fly_insect.sentence.m4a"
     },
     {
       "id": "en-es.hot",
@@ -3337,7 +4050,9 @@
         "caliente"
       ],
       "example": "These are too hot.",
-      "exampleTranslation": "Estos están demasiado calientes."
+      "exampleTranslation": "Estos están demasiado calientes.",
+      "audio": "audio/hot.word.m4a",
+      "exampleAudio": "audio/hot.sentence.m4a"
     },
     {
       "id": "en-es.dog",
@@ -3346,7 +4061,9 @@
         "perro"
       ],
       "example": "Dogs bark a lot.",
-      "exampleTranslation": "Los perros ladran mucho."
+      "exampleTranslation": "Los perros ladran mucho.",
+      "audio": "audio/dog.word.m4a",
+      "exampleAudio": "audio/dog.sentence.m4a"
     },
     {
       "id": "en-es.hair",
@@ -3356,7 +4073,9 @@
         "cabello"
       ],
       "example": "You have thick hair.",
-      "exampleTranslation": "Tú tienes el pelo grueso."
+      "exampleTranslation": "Tú tienes el pelo grueso.",
+      "audio": "audio/hair.word.m4a",
+      "exampleAudio": "audio/hair.sentence.m4a"
     },
     {
       "id": "en-es.restaurant",
@@ -3365,7 +4084,9 @@
         "restaurante"
       ],
       "example": "It's a vegan restaurant.",
-      "exampleTranslation": "Es un restaurante vegano."
+      "exampleTranslation": "Es un restaurante vegano.",
+      "audio": "audio/restaurant.word.m4a",
+      "exampleAudio": "audio/restaurant.sentence.m4a"
     },
     {
       "id": "en-es.dark",
@@ -3374,7 +4095,9 @@
         "oscuro"
       ],
       "example": "These are dark times.",
-      "exampleTranslation": "Estos son tiempos oscuros."
+      "exampleTranslation": "Estos son tiempos oscuros.",
+      "audio": "audio/dark.word.m4a",
+      "exampleAudio": "audio/dark.sentence.m4a"
     },
     {
       "id": "en-es.newspaper",
@@ -3383,7 +4106,9 @@
         "periódico"
       ],
       "example": "It's a local newspaper.",
-      "exampleTranslation": "Es un periódico local."
+      "exampleTranslation": "Es un periódico local.",
+      "audio": "audio/newspaper.word.m4a",
+      "exampleAudio": "audio/newspaper.sentence.m4a"
     },
     {
       "id": "en-es.clock",
@@ -3392,7 +4117,9 @@
         "reloj"
       ],
       "example": "The clock struck noon.",
-      "exampleTranslation": "El reloj dio las doce."
+      "exampleTranslation": "El reloj dio las doce.",
+      "audio": "audio/clock.word.m4a",
+      "exampleAudio": "audio/clock.sentence.m4a"
     },
     {
       "id": "en-es.weekend",
@@ -3401,7 +4128,9 @@
         "fin de semana"
       ],
       "example": "How about dinner this weekend?",
-      "exampleTranslation": "¿Qué tal una cena este fin de semana?"
+      "exampleTranslation": "¿Qué tal una cena este fin de semana?",
+      "audio": "audio/weekend.word.m4a",
+      "exampleAudio": "audio/weekend.sentence.m4a"
     },
     {
       "id": "en-es.green",
@@ -3410,7 +4139,9 @@
         "verde"
       ],
       "example": "Tom's car is green.",
-      "exampleTranslation": "El coche de Tom es verde."
+      "exampleTranslation": "El coche de Tom es verde.",
+      "audio": "audio/green.word.m4a",
+      "exampleAudio": "audio/green.sentence.m4a"
     },
     {
       "id": "en-es.song",
@@ -3419,7 +4150,9 @@
         "canción"
       ],
       "example": "Play a random song.",
-      "exampleTranslation": "Pon una canción al azar."
+      "exampleTranslation": "Pon una canción al azar.",
+      "audio": "audio/song.word.m4a",
+      "exampleAudio": "audio/song.sentence.m4a"
     },
     {
       "id": "en-es.ring.jewelry",
@@ -3429,7 +4162,9 @@
       ],
       "hint": "Joya para el dedo",
       "example": "Did that ring you were looking for ever turn up?",
-      "exampleTranslation": "¿Apareció alguna vez ese anillo que tú buscabas?"
+      "exampleTranslation": "¿Apareció alguna vez ese anillo que tú buscabas?",
+      "audio": "audio/ring_jewelry.word.m4a",
+      "exampleAudio": "audio/ring_jewelry.sentence.m4a"
     },
     {
       "id": "en-es.ring.sound",
@@ -3439,7 +4174,9 @@
       ],
       "hint": "Hacer un sonido, como un timbre",
       "example": "The doorbell rang unexpectedly.",
-      "exampleTranslation": "El timbre sonó inesperadamente."
+      "exampleTranslation": "El timbre sonó inesperadamente.",
+      "audio": "audio/ring_sound.word.m4a",
+      "exampleAudio": "audio/ring_sound.sentence.m4a"
     },
     {
       "id": "en-es.dead",
@@ -3448,7 +4185,9 @@
         "muerto"
       ],
       "example": "Tom is dead to me.",
-      "exampleTranslation": "Tom está muerto para mí."
+      "exampleTranslation": "Tom está muerto para mí.",
+      "audio": "audio/dead.word.m4a",
+      "exampleAudio": "audio/dead.sentence.m4a"
     },
     {
       "id": "en-es.afternoon",
@@ -3458,7 +4197,9 @@
       ],
       "hint": "Después del mediodía",
       "example": "I spent Sunday afternoon at home.",
-      "exampleTranslation": "Yo pasé la tarde del domingo en casa."
+      "exampleTranslation": "Yo pasé la tarde del domingo en casa.",
+      "audio": "audio/afternoon.word.m4a",
+      "exampleAudio": "audio/afternoon.sentence.m4a"
     },
     {
       "id": "en-es.clothes",
@@ -3467,7 +4208,9 @@
         "ropa"
       ],
       "example": "The clothes are wet.",
-      "exampleTranslation": "La ropa está mojada."
+      "exampleTranslation": "La ropa está mojada.",
+      "audio": "audio/clothes.word.m4a",
+      "exampleAudio": "audio/clothes.sentence.m4a"
     },
     {
       "id": "en-es.dance",
@@ -3477,7 +4220,9 @@
         "baile"
       ],
       "example": "She sang and danced.",
-      "exampleTranslation": "Ella cantó y bailó."
+      "exampleTranslation": "Ella cantó y bailó.",
+      "audio": "audio/dance.word.m4a",
+      "exampleAudio": "audio/dance.sentence.m4a"
     },
     {
       "id": "en-es.sister",
@@ -3486,7 +4231,9 @@
         "hermana"
       ],
       "example": "My sister is annoying.",
-      "exampleTranslation": "Mi hermana es molesta."
+      "exampleTranslation": "Mi hermana es molesta.",
+      "audio": "audio/sister.word.m4a",
+      "exampleAudio": "audio/sister.sentence.m4a"
     },
     {
       "id": "en-es.rock",
@@ -3496,7 +4243,9 @@
         "piedra"
       ],
       "example": "These rocks are ancient.",
-      "exampleTranslation": "Estas rocas son antiguas."
+      "exampleTranslation": "Estas rocas son antiguas.",
+      "audio": "audio/rock.word.m4a",
+      "exampleAudio": "audio/rock.sentence.m4a"
     },
     {
       "id": "en-es.dream",
@@ -3506,7 +4255,9 @@
         "soñar"
       ],
       "example": "You were in my dream.",
-      "exampleTranslation": "Tú estabas en mi sueño."
+      "exampleTranslation": "Tú estabas en mi sueño.",
+      "audio": "audio/dream.word.m4a",
+      "exampleAudio": "audio/dream.sentence.m4a"
     },
     {
       "id": "en-es.easily",
@@ -3515,7 +4266,9 @@
         "fácilmente"
       ],
       "example": "I get sunburned easily.",
-      "exampleTranslation": "Yo me quemo fácilmente con el sol."
+      "exampleTranslation": "Yo me quemo fácilmente con el sol.",
+      "audio": "audio/easily.word.m4a",
+      "exampleAudio": "audio/easily.sentence.m4a"
     },
     {
       "id": "en-es.garden",
@@ -3524,7 +4277,9 @@
         "jardín"
       ],
       "example": "There used to be a garden here.",
-      "exampleTranslation": "Antes había un jardín aquí."
+      "exampleTranslation": "Antes había un jardín aquí.",
+      "audio": "audio/garden.word.m4a",
+      "exampleAudio": "audio/garden.sentence.m4a"
     },
     {
       "id": "en-es.weight",
@@ -3533,7 +4288,9 @@
         "peso"
       ],
       "example": "How can I lose weight fast?",
-      "exampleTranslation": "¿Cómo puedo yo perder peso rápido?"
+      "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
+      "audio": "audio/weight.word.m4a",
+      "exampleAudio": "audio/weight.sentence.m4a"
     },
     {
       "id": "en-es.magazine",
@@ -3542,7 +4299,9 @@
         "revista"
       ],
       "example": "She writes music reviews for a magazine.",
-      "exampleTranslation": "Ella escribe reseñas musicales para una revista."
+      "exampleTranslation": "Ella escribe reseñas musicales para una revista.",
+      "audio": "audio/magazine.word.m4a",
+      "exampleAudio": "audio/magazine.sentence.m4a"
     },
     {
       "id": "en-es.shape",
@@ -3551,7 +4310,9 @@
         "forma"
       ],
       "example": "Tom is in shape.",
-      "exampleTranslation": "Tom está en forma."
+      "exampleTranslation": "Tom está en forma.",
+      "audio": "audio/shape.word.m4a",
+      "exampleAudio": "audio/shape.sentence.m4a"
     },
     {
       "id": "en-es.sea",
@@ -3560,7 +4321,9 @@
         "mar"
       ],
       "example": "The sea speaks softly.",
-      "exampleTranslation": "El mar habla suavemente."
+      "exampleTranslation": "El mar habla suavemente.",
+      "audio": "audio/sea.word.m4a",
+      "exampleAudio": "audio/sea.sentence.m4a"
     },
     {
       "id": "en-es.smile",
@@ -3570,7 +4333,9 @@
         "sonrisa"
       ],
       "example": "She smiled at the memory.",
-      "exampleTranslation": "Ella sonrió al recordarlo."
+      "exampleTranslation": "Ella sonrió al recordarlo.",
+      "audio": "audio/smile.word.m4a",
+      "exampleAudio": "audio/smile.sentence.m4a"
     },
     {
       "id": "en-es.suddenly",
@@ -3579,7 +4344,9 @@
         "de repente"
       ],
       "example": "The sky turned gray suddenly.",
-      "exampleTranslation": "El cielo se volvió gris de repente."
+      "exampleTranslation": "El cielo se volvió gris de repente.",
+      "audio": "audio/suddenly.word.m4a",
+      "exampleAudio": "audio/suddenly.sentence.m4a"
     },
     {
       "id": "en-es.rich",
@@ -3588,7 +4355,9 @@
         "rico"
       ],
       "example": "Only the rich get credit.",
-      "exampleTranslation": "Solo los ricos obtienen crédito."
+      "exampleTranslation": "Solo los ricos obtienen crédito.",
+      "audio": "audio/rich.word.m4a",
+      "exampleAudio": "audio/rich.sentence.m4a"
     },
     {
       "id": "en-es.safe",
@@ -3598,7 +4367,9 @@
       ],
       "hint": "Sin peligro",
       "example": "Be safe out there.",
-      "exampleTranslation": "Cuídate por ahí."
+      "exampleTranslation": "Cuídate por ahí.",
+      "audio": "audio/safe.word.m4a",
+      "exampleAudio": "audio/safe.sentence.m4a"
     },
     {
       "id": "en-es.heavy",
@@ -3607,7 +4378,9 @@
         "pesado"
       ],
       "example": "My phone is heavy.",
-      "exampleTranslation": "Mi teléfono es pesado."
+      "exampleTranslation": "Mi teléfono es pesado.",
+      "audio": "audio/heavy.word.m4a",
+      "exampleAudio": "audio/heavy.sentence.m4a"
     },
     {
       "id": "en-es.expensive",
@@ -3616,7 +4389,9 @@
         "caro"
       ],
       "example": "Why is it so expensive?",
-      "exampleTranslation": "¿Por qué es tan caro?"
+      "exampleTranslation": "¿Por qué es tan caro?",
+      "audio": "audio/expensive.word.m4a",
+      "exampleAudio": "audio/expensive.sentence.m4a"
     },
     {
       "id": "en-es.cheap",
@@ -3625,7 +4400,9 @@
         "barato"
       ],
       "example": "This is super cheap.",
-      "exampleTranslation": "Esto es baratísimo."
+      "exampleTranslation": "Esto es baratísimo.",
+      "audio": "audio/cheap.word.m4a",
+      "exampleAudio": "audio/cheap.sentence.m4a"
     },
     {
       "id": "en-es.edge",
@@ -3634,7 +4411,9 @@
         "borde"
       ],
       "example": "Mary stood at the water's edge.",
-      "exampleTranslation": "Mary estaba al borde del agua."
+      "exampleTranslation": "Mary estaba al borde del agua.",
+      "audio": "audio/edge.word.m4a",
+      "exampleAudio": "audio/edge.sentence.m4a"
     },
     {
       "id": "en-es.corner",
@@ -3643,7 +4422,9 @@
         "esquina"
       ],
       "example": "We're at the corner of Park and Main.",
-      "exampleTranslation": "Nosotros estamos en la esquina de Park y Main."
+      "exampleTranslation": "Nosotros estamos en la esquina de Park y Main.",
+      "audio": "audio/corner.word.m4a",
+      "exampleAudio": "audio/corner.sentence.m4a"
     },
     {
       "id": "en-es.quiet",
@@ -3653,7 +4434,9 @@
         "callado"
       ],
       "example": "Courage is quiet strength.",
-      "exampleTranslation": "El coraje es una fuerza tranquila."
+      "exampleTranslation": "El coraje es una fuerza tranquila.",
+      "audio": "audio/quiet.word.m4a",
+      "exampleAudio": "audio/quiet.sentence.m4a"
     },
     {
       "id": "en-es.dangerous",
@@ -3662,7 +4445,9 @@
         "peligroso"
       ],
       "example": "It's a dangerous time.",
-      "exampleTranslation": "Es una época peligrosa."
+      "exampleTranslation": "Es una época peligrosa.",
+      "audio": "audio/dangerous.word.m4a",
+      "exampleAudio": "audio/dangerous.sentence.m4a"
     },
     {
       "id": "en-es.sick",
@@ -3671,7 +4456,9 @@
         "enfermo"
       ],
       "example": "Tom missed a lot of classes because he was sick.",
-      "exampleTranslation": "Tom faltó a muchas clases porque él estaba enfermo."
+      "exampleTranslation": "Tom faltó a muchas clases porque él estaba enfermo.",
+      "audio": "audio/sick.word.m4a",
+      "exampleAudio": "audio/sick.sentence.m4a"
     },
     {
       "id": "en-es.loud",
@@ -3682,7 +4469,9 @@
       ],
       "hint": "Con mucho volumen",
       "example": "I heard a loud thud.",
-      "exampleTranslation": "Yo oí un golpe fuerte."
+      "exampleTranslation": "Yo oí un golpe fuerte.",
+      "audio": "audio/loud.word.m4a",
+      "exampleAudio": "audio/loud.sentence.m4a"
     }
   ]
 }

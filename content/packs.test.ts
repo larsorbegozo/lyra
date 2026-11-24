@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 import { parsePack } from '@/core/packs';
 import type { Pack } from '@/core/packs';
@@ -6,7 +6,7 @@ import { importPack } from '@/data/import-pack';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 
-import { buildPack, examplesTable, packFolders } from './scripts/pack-source.cjs';
+import { buildPack, bundledAudioModule, examplesTable, packFolders } from './scripts/pack-source.cjs';
 
 // Runs from the repository root (npm test). Every pack in content/packs must be valid and must match its sources.
 const PACKS_DIR = 'content/packs';
@@ -47,6 +47,20 @@ describe('content packs', () => {
     expect(readFileSync(`${PACKS_DIR}/${folder}/EXAMPLES.md`, 'utf8')).toBe(examplesTable(loadPack(folder)));
   });
 
+  it('has every recording a word points to, so nothing is missing at runtime', () => {
+    for (const folder of packFolders(PACKS_DIR)) {
+      for (const word of loadPack(folder).words) {
+        for (const path of [word.audio, word.exampleAudio]) {
+          if (path !== undefined) expect(existsSync(`${PACKS_DIR}/${folder}/${path}`)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('src/data/bundled-audio.ts lists the recordings of every pack, so run `npm run build:pack` after adding audio', () => {
+    expect(readFileSync('src/data/bundled-audio.ts', 'utf8')).toBe(bundledAudioModule(PACKS_DIR));
+  });
+
   it('names each folder after its language pair', () => {
     for (const folder of packFolders(PACKS_DIR)) {
       const pack = loadPack(folder);
@@ -80,6 +94,13 @@ describe('en-es pack', () => {
       expect(word.example).toBeDefined();
       expect(word.example).toMatch(/[.?!]$/);
       expect(word.exampleTranslation).toMatch(/[.?!]$/);
+    }
+  });
+
+  it('has a recording of every term and every example sentence', () => {
+    for (const word of pack.words) {
+      expect(word.audio).toBe(`audio/${word.id.slice('en-es.'.length).replaceAll('.', '_')}.word.m4a`);
+      expect(word.exampleAudio).toBe(`audio/${word.id.slice('en-es.'.length).replaceAll('.', '_')}.sentence.m4a`);
     }
   });
 

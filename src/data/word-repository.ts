@@ -7,6 +7,12 @@ export interface StoredWord {
   hint: string | null;
   example: string | null;
   exampleTranslation: string | null;
+  /** Recording of the term, relative to the word's pack, or null when the pack has none. */
+  audio: string | null;
+  /** Recording of the example sentence, relative to the word's pack, or null. */
+  exampleAudio: string | null;
+  /** The pack the word belongs to: `<target language>:<learner's language>`. */
+  packId: string;
 }
 
 interface WordRow {
@@ -16,6 +22,9 @@ interface WordRow {
   hint: string | null;
   example: string | null;
   example_translation: string | null;
+  audio_uri: string | null;
+  example_audio_uri: string | null;
+  pack_id: string;
 }
 
 function parseTranslations(raw: string, wordId: string): readonly string[] {
@@ -35,7 +44,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 /** The first `limit` words in the order their pack lists them (most frequent first). */
 export async function listWords(db: SqlDatabase, limit: number): Promise<StoredWord[]> {
   const rows = await db.getAllAsync<WordRow>(
-    `SELECT id, term, translations, hint, example, example_translation FROM words
+    `SELECT id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id FROM words
      WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
     [limit],
   );
@@ -46,5 +55,8 @@ export async function listWords(db: SqlDatabase, limit: number): Promise<StoredW
     hint: row.hint,
     example: row.example,
     exampleTranslation: row.example_translation,
+    audio: row.audio_uri,
+    exampleAudio: row.example_audio_uri,
+    packId: row.pack_id,
   }));
 }

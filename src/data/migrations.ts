@@ -91,4 +91,11 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN hint TEXT;
     `,
   },
+  {
+    version: 3,
+    sql: `
+      -- Path of the recording of the example sentence, relative to the pack (audio_uri is the term's recording).
+      ALTER TABLE words ADD COLUMN example_audio_uri TEXT;
+    `,
+  },
 ];

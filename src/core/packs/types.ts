@@ -35,8 +35,10 @@ export interface PackWord {
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;
-  /** Path of a recording inside the pack, relative to the pack folder. */
+  /** Path of a recording of the term inside the pack, relative to the pack folder. */
   audio?: string;
+  /** Path of a recording of the example sentence inside the pack. Only allowed together with `example`. */
+  exampleAudio?: string;
   /** Path of an image inside the pack, relative to the pack folder. */
   image?: string;
 }

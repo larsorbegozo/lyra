@@ -43,12 +43,13 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
 
     for (const word of pack.words) {
       await db.runAsync(
-        `INSERT INTO words (id, pack_id, term, translations, hint, example, example_translation, audio_uri, image_uri)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO words (id, pack_id, term, translations, hint, example, example_translation, audio_uri,
+           example_audio_uri, image_uri)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET
            term = excluded.term, translations = excluded.translations, hint = excluded.hint, example = excluded.example,
            example_translation = excluded.example_translation, audio_uri = excluded.audio_uri,
-           image_uri = excluded.image_uri, deleted_at = NULL`,
+           example_audio_uri = excluded.example_audio_uri, image_uri = excluded.image_uri, deleted_at = NULL`,
         [
           word.id,
           packId,
@@ -58,6 +59,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
           word.example ?? null,
           word.exampleTranslation ?? null,
           word.audio ?? null,
+          word.exampleAudio ?? null,
           word.image ?? null,
         ],
       );
