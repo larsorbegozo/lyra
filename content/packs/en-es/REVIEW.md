@@ -46,7 +46,12 @@ tell me if a better Spanish word shared between them (with hints) would teach mo
 
 ## Also open
 
-- [ ] No example sentences yet (Tatoeba's CC0 sentences are the planned source; that needs a separate download approval).
+- [ ] Example sentences: 383 of 389 words have one (`examples.txt`). The English is copied unchanged from Tatoeba's CC0
+      export. Tatoeba has no CC0 English-Spanish pairs, so I drafted the Spanish; it is unreviewed like the glosses.
+      Check the Spanish reads naturally, and that each English sentence shows the right sense of its word. Some Tatoeba
+      sentences are informal or odd (internet slang, names); say which to swap.
+- [ ] No example yet for: `run`, `however`, `shop`, `date.meeting`, `wide`, `trip` (no short, clean CC0 sentence fit
+      the sense). Write one, or pick another from Tatoeba, and add it to `examples.txt`.
 - [ ] No audio yet (a separate decision).
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
 - [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;

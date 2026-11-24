@@ -70,4 +70,13 @@ describe('en-es pack', () => {
     const car = pack.words.find((w) => w.id === 'en-es.car');
     expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
   });
+
+  it('gives almost every word an example that ends like a sentence and has a translation', () => {
+    const withExample = pack.words.filter((w) => w.example !== undefined);
+    expect(withExample.length).toBeGreaterThanOrEqual(350);
+    for (const word of withExample) {
+      expect(word.example).toMatch(/[.?!]$/);
+      expect(word.exampleTranslation).toMatch(/[.?!]$/);
+    }
+  });
 });

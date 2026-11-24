@@ -45,12 +45,35 @@ function readEntries(glossesPath) {
   return entries;
 }
 
+/**
+ * One example per line: `word id | source sentence id | sentence | translation`. The source sentence id is kept in the
+ * file for provenance (it is not stored in the pack). `#` at the start of a line is a comment. The file is optional.
+ */
+function readExamples(examplesPath) {
+  const examples = new Map();
+  if (!existsSync(examplesPath)) return examples;
+  readFileSync(examplesPath, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (line.trim() === '' || line.startsWith('#')) return;
+      const where = `examples.txt line ${index + 1}`;
+      const [id, sourceId, example, exampleTranslation, ...extra] = line.split(' | ').map((part) => part.trim());
+      if (!id || !sourceId || !example || !exampleTranslation || extra.length > 0) {
+        throw new Error(`${where}: expected "word id | source id | sentence | translation"`);
+      }
+      if (examples.has(id)) throw new Error(`${where}: "${id}" already has an example`);
+      examples.set(id, { example, exampleTranslation });
+    });
+  return examples;
+}
+
 /** Builds the pack for one folder. Deterministic: the same inputs always give the same pack. */
 function buildPack(packDir) {
   const contentDir = resolve(packDir, '..', '..');
   const { wordList, pack: header } = JSON.parse(readFileSync(join(packDir, 'pack.meta.json'), 'utf8'));
   const ranks = readWordRanks(join(contentDir, wordList));
   const entries = readEntries(join(packDir, 'glosses.txt'));
+  const examples = readExamples(join(packDir, 'examples.txt'));
 
   for (const { term } of entries) {
     if (!ranks.has(term)) throw new Error(`"${term}" is not in ${wordList}, so its license is unknown. Remove it.`);
@@ -65,8 +88,13 @@ function buildPack(packDir) {
       term,
       translations,
       ...(hint ? { hint } : {}),
+      ...examples.get([idPrefix, term, sense].filter(Boolean).join('.')),
     }));
 
+  const wordIds = new Set(words.map((word) => word.id));
+  for (const id of examples.keys()) {
+    if (!wordIds.has(id)) throw new Error(`examples.txt: "${id}" is not a word of this pack`);
+  }
   return { ...header, words };
 }
 

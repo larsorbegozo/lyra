@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 1,
+  "version": 2,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -17,6 +17,13 @@
       "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
       "license": "CC BY-SA 4.0",
       "attribution": "The Lyra authors"
+    },
+    {
+      "kind": "example",
+      "description": "English example sentences copied unchanged from Tatoeba's CC0 export (sentence ids in content/packs/en-es/examples.txt). Their Spanish translations were drafted with Claude (Anthropic) and are covered by the translation source above.",
+      "license": "CC0-1.0",
+      "url": "https://tatoeba.org/en/downloads",
+      "attribution": "Tatoeba contributors (CC0, no attribution required)"
     }
   ],
   "words": [
@@ -25,14 +32,18 @@
       "term": "more",
       "translations": [
         "más"
-      ]
+      ],
+      "example": "I need more sleep.",
+      "exampleTranslation": "Necesito dormir más."
     },
     {
       "id": "en-es.when",
       "term": "when",
       "translations": [
         "cuándo"
-      ]
+      ],
+      "example": "When is she leaving?",
+      "exampleTranslation": "¿Cuándo se va ella?"
     },
     {
       "id": "en-es.other",
@@ -40,14 +51,18 @@
       "translations": [
         "otro"
       ],
-      "hint": "los demás"
+      "hint": "los demás",
+      "example": "Give back to others.",
+      "exampleTranslation": "Devuelve algo a los demás."
     },
     {
       "id": "en-es.good",
       "term": "good",
       "translations": [
         "bueno"
-      ]
+      ],
+      "example": "It's a good song.",
+      "exampleTranslation": "Es una buena canción."
     },
     {
       "id": "en-es.people",
@@ -55,14 +70,18 @@
       "translations": [
         "gente",
         "personas"
-      ]
+      ],
+      "example": "Why do people care?",
+      "exampleTranslation": "¿Por qué le importa a la gente?"
     },
     {
       "id": "en-es.year",
       "term": "year",
       "translations": [
         "año"
-      ]
+      ],
+      "example": "I was here last year.",
+      "exampleTranslation": "Estuve aquí el año pasado."
     },
     {
       "id": "en-es.take",
@@ -70,28 +89,36 @@
       "translations": [
         "tomar",
         "llevar"
-      ]
+      ],
+      "example": "He took a nap.",
+      "exampleTranslation": "Él tomó una siesta."
     },
     {
       "id": "en-es.because",
       "term": "because",
       "translations": [
         "porque"
-      ]
+      ],
+      "example": "I can't open it because it's locked.",
+      "exampleTranslation": "No puedo abrirlo porque está cerrado con llave."
     },
     {
       "id": "en-es.very",
       "term": "very",
       "translations": [
         "muy"
-      ]
+      ],
+      "example": "He is very tired.",
+      "exampleTranslation": "Está muy cansado."
     },
     {
       "id": "en-es.come",
       "term": "come",
       "translations": [
         "venir"
-      ]
+      ],
+      "example": "You can come, too.",
+      "exampleTranslation": "Tú también puedes venir."
     },
     {
       "id": "en-es.work",
@@ -99,28 +126,36 @@
       "translations": [
         "trabajar",
         "trabajo"
-      ]
+      ],
+      "example": "I work in media.",
+      "exampleTranslation": "Trabajo en los medios."
     },
     {
       "id": "en-es.use",
       "term": "use",
       "translations": [
         "usar"
-      ]
+      ],
+      "example": "Use a glue stick.",
+      "exampleTranslation": "Usa una barra de pegamento."
     },
     {
       "id": "en-es.also",
       "term": "also",
       "translations": [
         "también"
-      ]
+      ],
+      "example": "They'll also be there.",
+      "exampleTranslation": "También estarán allí."
     },
     {
       "id": "en-es.only",
       "term": "only",
       "translations": [
         "solo"
-      ]
+      ],
+      "example": "There were only two.",
+      "exampleTranslation": "Solo había dos."
     },
     {
       "id": "en-es.look",
@@ -128,35 +163,45 @@
       "translations": [
         "mirar"
       ],
-      "hint": "dirigir la vista"
+      "hint": "dirigir la vista",
+      "example": "He looked at her like she was magic.",
+      "exampleTranslation": "La miró como si fuera magia."
     },
     {
       "id": "en-es.want",
       "term": "want",
       "translations": [
         "querer"
-      ]
+      ],
+      "example": "He wants to sing.",
+      "exampleTranslation": "Quiere cantar."
     },
     {
       "id": "en-es.give",
       "term": "give",
       "translations": [
         "dar"
-      ]
+      ],
+      "example": "Tom gave it to John.",
+      "exampleTranslation": "Tom se lo dio a John."
     },
     {
       "id": "en-es.first",
       "term": "first",
       "translations": [
         "primero"
-      ]
+      ],
+      "example": "Tom said his first word.",
+      "exampleTranslation": "Tom dijo su primera palabra."
     },
     {
       "id": "en-es.new",
       "term": "new",
       "translations": [
         "nuevo"
-      ]
+      ],
+      "example": "I need a new belt.",
+      "exampleTranslation": "Necesito un cinturón nuevo."
     },
     {
       "id": "en-es.way",
@@ -164,63 +209,81 @@
       "translations": [
         "manera",
         "modo"
-      ]
+      ],
+      "example": "I want it that way.",
+      "exampleTranslation": "Lo quiero de esa manera."
     },
     {
       "id": "en-es.find",
       "term": "find",
       "translations": [
         "encontrar"
-      ]
+      ],
+      "example": "We found them all.",
+      "exampleTranslation": "Los encontramos a todos."
     },
     {
       "id": "en-es.after",
       "term": "after",
       "translations": [
         "después"
-      ]
+      ],
+      "example": "There's life after trauma.",
+      "exampleTranslation": "Hay vida después del trauma."
     },
     {
       "id": "en-es.day",
       "term": "day",
       "translations": [
         "día"
-      ]
+      ],
+      "example": "It's a slow day.",
+      "exampleTranslation": "Es un día lento."
     },
     {
       "id": "en-es.where",
       "term": "where",
       "translations": [
         "dónde"
-      ]
+      ],
+      "example": "Where is my refund?",
+      "exampleTranslation": "¿Dónde está mi reembolso?"
     },
     {
       "id": "en-es.thing",
       "term": "thing",
       "translations": [
         "cosa"
-      ]
+      ],
+      "example": "This thing is nice.",
+      "exampleTranslation": "Esta cosa es bonita."
     },
     {
       "id": "en-es.most",
       "term": "most",
       "translations": [
         "la mayoría"
-      ]
+      ],
+      "example": "I am not most people.",
+      "exampleTranslation": "No soy como la mayoría de la gente."
     },
     {
       "id": "en-es.need",
       "term": "need",
       "translations": [
         "necesitar"
-      ]
+      ],
+      "example": "I need a cat.",
+      "exampleTranslation": "Necesito un gato."
     },
     {
       "id": "en-es.much",
       "term": "much",
       "translations": [
         "mucho"
-      ]
+      ],
+      "example": "I love him so much.",
+      "exampleTranslation": "Lo quiero mucho."
     },
     {
       "id": "en-es.right.correct",
@@ -228,7 +291,9 @@
       "translations": [
         "correcto"
       ],
-      "hint": "lo contrario de equivocado"
+      "hint": "lo contrario de equivocado",
+      "example": "Even if you're right, what's the difference?",
+      "exampleTranslation": "Aunque tengas razón, ¿qué más da?"
     },
     {
       "id": "en-es.right.side",
@@ -237,14 +302,18 @@
         "derecho",
         "derecha"
       ],
-      "hint": "lo contrario de izquierdo"
+      "hint": "lo contrario de izquierdo",
+      "example": "Gas on the right, brake on the left.",
+      "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda."
     },
     {
       "id": "en-es.how",
       "term": "how",
       "translations": [
         "cómo"
-      ]
+      ],
+      "example": "How can I be sure?",
+      "exampleTranslation": "¿Cómo puedo estar seguro?"
     },
     {
       "id": "en-es.back.body",
@@ -252,7 +321,9 @@
       "translations": [
         "espalda"
       ],
-      "hint": "parte del cuerpo"
+      "hint": "parte del cuerpo",
+      "example": "Put your hands behind your back.",
+      "exampleTranslation": "Pon las manos detrás de la espalda."
     },
     {
       "id": "en-es.back.return",
@@ -261,7 +332,9 @@
         "de vuelta",
         "atrás"
       ],
-      "hint": "volver a un lugar"
+      "hint": "volver a un lugar",
+      "example": "Come back when you have a warrant.",
+      "exampleTranslation": "Vuelve cuando tengas una orden judicial."
     },
     {
       "id": "en-es.mean",
@@ -269,35 +342,45 @@
       "translations": [
         "significar",
         "querer decir"
-      ]
+      ],
+      "example": "I mean nothing to you.",
+      "exampleTranslation": "No significo nada para ti."
     },
     {
       "id": "en-es.even",
       "term": "even",
       "translations": [
         "incluso"
-      ]
+      ],
+      "example": "It doesn't even hurt.",
+      "exampleTranslation": "Ni siquiera duele."
     },
     {
       "id": "en-es.here",
       "term": "here",
       "translations": [
         "aquí"
-      ]
+      ],
+      "example": "Yes, I live here.",
+      "exampleTranslation": "Sí, vivo aquí."
     },
     {
       "id": "en-es.many",
       "term": "many",
       "translations": [
         "muchos"
-      ]
+      ],
+      "example": "I have many reasons.",
+      "exampleTranslation": "Tengo muchas razones."
     },
     {
       "id": "en-es.last",
       "term": "last",
       "translations": [
         "último"
-      ]
+      ],
+      "example": "Tom ate the last one.",
+      "exampleTranslation": "Tom se comió el último."
     },
     {
       "id": "en-es.child",
@@ -305,7 +388,9 @@
       "translations": [
         "niño",
         "niña"
-      ]
+      ],
+      "example": "Children can be messy.",
+      "exampleTranslation": "Los niños pueden ser desordenados."
     },
     {
       "id": "en-es.tell",
@@ -313,56 +398,72 @@
       "translations": [
         "decir",
         "contar"
-      ]
+      ],
+      "example": "I cannot tell a lie.",
+      "exampleTranslation": "No puedo decir una mentira."
     },
     {
       "id": "en-es.really",
       "term": "really",
       "translations": [
         "realmente"
-      ]
+      ],
+      "example": "I really love coffee.",
+      "exampleTranslation": "De verdad me encanta el café."
     },
     {
       "id": "en-es.call",
       "term": "call",
       "translations": [
         "llamar"
-      ]
+      ],
+      "example": "I decided to call you.",
+      "exampleTranslation": "Decidí llamarte."
     },
     {
       "id": "en-es.before",
       "term": "before",
       "translations": [
         "antes"
-      ]
+      ],
+      "example": "I'd been there before.",
+      "exampleTranslation": "Había estado allí antes."
     },
     {
       "id": "en-es.company",
       "term": "company",
       "translations": [
         "empresa"
-      ]
+      ],
+      "example": "Tom owns a landscaping company.",
+      "exampleTranslation": "Tom es dueño de una empresa de jardinería."
     },
     {
       "id": "en-es.show",
       "term": "show",
       "translations": [
         "mostrar"
-      ]
+      ],
+      "example": "Can you show your work?",
+      "exampleTranslation": "¿Puedes mostrar tu trabajo?"
     },
     {
       "id": "en-es.life",
       "term": "life",
       "translations": [
         "vida"
-      ]
+      ],
+      "example": "Is life a test?",
+      "exampleTranslation": "¿Es la vida una prueba?"
     },
     {
       "id": "en-es.man",
       "term": "man",
       "translations": [
         "hombre"
-      ]
+      ],
+      "example": "He's an evil man.",
+      "exampleTranslation": "Es un hombre malvado."
     },
     {
       "id": "en-es.change",
@@ -370,77 +471,99 @@
       "translations": [
         "cambiar",
         "cambio"
-      ]
+      ],
+      "example": "Tom changed his number.",
+      "exampleTranslation": "Tom cambió su número."
     },
     {
       "id": "en-es.place",
       "term": "place",
       "translations": [
         "lugar"
-      ]
+      ],
+      "example": "Is that a real place?",
+      "exampleTranslation": "¿Es ese un lugar real?"
     },
     {
       "id": "en-es.long",
       "term": "long",
       "translations": [
         "largo"
-      ]
+      ],
+      "example": "The rope was long.",
+      "exampleTranslation": "La cuerda era larga."
     },
     {
       "id": "en-es.between",
       "term": "between",
       "translations": [
         "entre"
-      ]
+      ],
+      "example": "Is there trust between them?",
+      "exampleTranslation": "¿Hay confianza entre ellos?"
     },
     {
       "id": "en-es.feel",
       "term": "feel",
       "translations": [
         "sentir"
-      ]
+      ],
+      "example": "Do you feel safe?",
+      "exampleTranslation": "¿Te sientes seguro?"
     },
     {
       "id": "en-es.too",
       "term": "too",
       "translations": [
         "demasiado"
-      ]
+      ],
+      "example": "It was too spicy.",
+      "exampleTranslation": "Estaba demasiado picante."
     },
     {
       "id": "en-es.still",
       "term": "still",
       "translations": [
         "todavía"
-      ]
+      ],
+      "example": "I'm still in pain.",
+      "exampleTranslation": "Todavía tengo dolor."
     },
     {
       "id": "en-es.problem",
       "term": "problem",
       "translations": [
         "problema"
-      ]
+      ],
+      "example": "That's a real problem.",
+      "exampleTranslation": "Eso es un problema real."
     },
     {
       "id": "en-es.write",
       "term": "write",
       "translations": [
         "escribir"
-      ]
+      ],
+      "example": "I wrote an essay.",
+      "exampleTranslation": "Escribí un ensayo."
     },
     {
       "id": "en-es.same",
       "term": "same",
       "translations": [
         "mismo"
-      ]
+      ],
+      "example": "They mean the same thing.",
+      "exampleTranslation": "Significan lo mismo."
     },
     {
       "id": "en-es.try",
       "term": "try",
       "translations": [
         "intentar"
-      ]
+      ],
+      "example": "I tried to fix it.",
+      "exampleTranslation": "Intenté arreglarlo."
     },
     {
       "id": "en-es.leave",
@@ -448,35 +571,45 @@
       "translations": [
         "irse",
         "marcharse"
-      ]
+      ],
+      "example": "Love it or leave it.",
+      "exampleTranslation": "Ámalo o vete."
     },
     {
       "id": "en-es.number",
       "term": "number",
       "translations": [
         "número"
-      ]
+      ],
+      "example": "Is your number still the same?",
+      "exampleTranslation": "¿Sigue siendo el mismo tu número?"
     },
     {
       "id": "en-es.both",
       "term": "both",
       "translations": [
         "ambos"
-      ]
+      ],
+      "example": "You both did very well.",
+      "exampleTranslation": "Los dos lo hicieron muy bien."
     },
     {
       "id": "en-es.own",
       "term": "own",
       "translations": [
         "propio"
-      ]
+      ],
+      "example": "Are we prisoners of our own minds?",
+      "exampleTranslation": "¿Somos prisioneros de nuestra propia mente?"
     },
     {
       "id": "en-es.little",
       "term": "little",
       "translations": [
         "poco"
-      ]
+      ],
+      "example": "Have a little faith.",
+      "exampleTranslation": "Ten un poco de fe."
     },
     {
       "id": "en-es.help",
@@ -484,7 +617,9 @@
       "translations": [
         "ayudar",
         "ayuda"
-      ]
+      ],
+      "example": "Help me pick a movie.",
+      "exampleTranslation": "Ayúdame a elegir una película."
     },
     {
       "id": "en-es.ask",
@@ -492,7 +627,9 @@
       "translations": [
         "preguntar",
         "pedir"
-      ]
+      ],
+      "example": "I need to ask my mom.",
+      "exampleTranslation": "Necesito preguntarle a mi mamá."
     },
     {
       "id": "en-es.meet",
@@ -500,7 +637,9 @@
       "translations": [
         "conocer",
         "reunirse"
-      ]
+      ],
+      "example": "Tom met the Pope.",
+      "exampleTranslation": "Tom conoció al Papa."
     },
     {
       "id": "en-es.start",
@@ -508,7 +647,9 @@
       "translations": [
         "empezar",
         "comenzar"
-      ]
+      ],
+      "example": "Do you want to start?",
+      "exampleTranslation": "¿Quieres empezar?"
     },
     {
       "id": "en-es.talk",
@@ -516,14 +657,18 @@
       "translations": [
         "charlar",
         "conversar"
-      ]
+      ],
+      "example": "We can talk here.",
+      "exampleTranslation": "Podemos charlar aquí."
     },
     {
       "id": "en-es.put",
       "term": "put",
       "translations": [
         "poner"
-      ]
+      ],
+      "example": "Put it in the box.",
+      "exampleTranslation": "Ponlo en la caja."
     },
     {
       "id": "en-es.another",
@@ -531,14 +676,18 @@
       "translations": [
         "otro"
       ],
-      "hint": "uno más"
+      "hint": "uno más",
+      "example": "I slept another hour.",
+      "exampleTranslation": "Dormí una hora más."
     },
     {
       "id": "en-es.country",
       "term": "country",
       "translations": [
         "país"
-      ]
+      ],
+      "example": "Germany is a big country.",
+      "exampleTranslation": "Alemania es un país grande."
     },
     {
       "id": "en-es.old",
@@ -546,14 +695,18 @@
       "translations": [
         "viejo",
         "antiguo"
-      ]
+      ],
+      "example": "The young boys laughed at the old man.",
+      "exampleTranslation": "Los chicos jóvenes se rieron del viejo."
     },
     {
       "id": "en-es.each",
       "term": "each",
       "translations": [
         "cada"
-      ]
+      ],
+      "example": "I'll take one of each.",
+      "exampleTranslation": "Tomaré uno de cada uno."
     },
     {
       "id": "en-es.school",
@@ -561,28 +714,36 @@
       "translations": [
         "escuela",
         "colegio"
-      ]
+      ],
+      "example": "He directs the school choir.",
+      "exampleTranslation": "Dirige el coro de la escuela."
     },
     {
       "id": "en-es.high",
       "term": "high",
       "translations": [
         "alto"
-      ]
+      ],
+      "example": "The potential is high.",
+      "exampleTranslation": "El potencial es alto."
     },
     {
       "id": "en-es.different",
       "term": "different",
       "translations": [
         "diferente"
-      ]
+      ],
+      "example": "You guys are different.",
+      "exampleTranslation": "Ustedes son diferentes."
     },
     {
       "id": "en-es.next",
       "term": "next",
       "translations": [
         "siguiente"
-      ]
+      ],
+      "example": "We'll go next time.",
+      "exampleTranslation": "Iremos la próxima vez."
     },
     {
       "id": "en-es.end",
@@ -590,42 +751,54 @@
       "translations": [
         "final",
         "terminar"
-      ]
+      ],
+      "example": "Death is the end.",
+      "exampleTranslation": "La muerte es el final."
     },
     {
       "id": "en-es.live",
       "term": "live",
       "translations": [
         "vivir"
-      ]
+      ],
+      "example": "I live on Mars.",
+      "exampleTranslation": "Vivo en Marte."
     },
     {
       "id": "en-es.why",
       "term": "why",
       "translations": [
         "por qué"
-      ]
+      ],
+      "example": "Why do we yawn?",
+      "exampleTranslation": "¿Por qué bostezamos?"
     },
     {
       "id": "en-es.while",
       "term": "while",
       "translations": [
         "mientras"
-      ]
+      ],
+      "example": "I worked while studying.",
+      "exampleTranslation": "Trabajaba mientras estudiaba."
     },
     {
       "id": "en-es.world",
       "term": "world",
       "translations": [
         "mundo"
-      ]
+      ],
+      "example": "I love this world.",
+      "exampleTranslation": "Amo este mundo."
     },
     {
       "id": "en-es.week",
       "term": "week",
       "translations": [
         "semana"
-      ]
+      ],
+      "example": "Can we talk this week?",
+      "exampleTranslation": "¿Podemos hablar esta semana?"
     },
     {
       "id": "en-es.play.game",
@@ -633,7 +806,9 @@
       "translations": [
         "jugar"
       ],
-      "hint": "divertirse con un juego"
+      "hint": "divertirse con un juego",
+      "example": "Go play outside.",
+      "exampleTranslation": "Ve a jugar afuera."
     },
     {
       "id": "en-es.play.instrument",
@@ -641,7 +816,9 @@
       "translations": [
         "tocar"
       ],
-      "hint": "hacer música con un instrumento"
+      "hint": "hacer música con un instrumento",
+      "example": "She learned to play the guitar.",
+      "exampleTranslation": "Aprendió a tocar la guitarra."
     },
     {
       "id": "en-es.home",
@@ -650,14 +827,18 @@
         "hogar",
         "casa"
       ],
-      "hint": "el lugar donde vives"
+      "hint": "el lugar donde vives",
+      "example": "Peace begins at home.",
+      "exampleTranslation": "La paz empieza en casa."
     },
     {
       "id": "en-es.never",
       "term": "never",
       "translations": [
         "nunca"
-      ]
+      ],
+      "example": "I never see my boss.",
+      "exampleTranslation": "Nunca veo a mi jefe."
     },
     {
       "id": "en-es.house",
@@ -665,63 +846,81 @@
       "translations": [
         "casa"
       ],
-      "hint": "el edificio"
+      "hint": "el edificio",
+      "example": "The house was unlocked.",
+      "exampleTranslation": "La casa no estaba cerrada con llave."
     },
     {
       "id": "en-es.woman",
       "term": "woman",
       "translations": [
         "mujer"
-      ]
+      ],
+      "example": "I'm a woman of science.",
+      "exampleTranslation": "Soy una mujer de ciencia."
     },
     {
       "id": "en-es.around",
       "term": "around",
       "translations": [
         "alrededor"
-      ]
+      ],
+      "example": "The cat sniffed around.",
+      "exampleTranslation": "El gato olfateó alrededor."
     },
     {
       "id": "en-es.book",
       "term": "book",
       "translations": [
         "libro"
-      ]
+      ],
+      "example": "The book is heavy.",
+      "exampleTranslation": "El libro es pesado."
     },
     {
       "id": "en-es.family",
       "term": "family",
       "translations": [
         "familia"
-      ]
+      ],
+      "example": "No family is perfect.",
+      "exampleTranslation": "Ninguna familia es perfecta."
     },
     {
       "id": "en-es.seem",
       "term": "seem",
       "translations": [
         "parecer"
-      ]
+      ],
+      "example": "It seems fine to me.",
+      "exampleTranslation": "Me parece bien."
     },
     {
       "id": "en-es.let",
       "term": "let",
       "translations": [
         "dejar"
-      ]
+      ],
+      "example": "They let Tom out.",
+      "exampleTranslation": "Dejaron salir a Tom."
     },
     {
       "id": "en-es.again",
       "term": "again",
       "translations": [
         "otra vez"
-      ]
+      ],
+      "example": "Tom was drunk again.",
+      "exampleTranslation": "Tom estaba borracho otra vez."
     },
     {
       "id": "en-es.kind",
       "term": "kind",
       "translations": [
         "amable"
-      ]
+      ],
+      "example": "Be kind and gentle with yourself.",
+      "exampleTranslation": "Sé amable y gentil contigo mismo."
     },
     {
       "id": "en-es.keep",
@@ -729,63 +928,81 @@
       "translations": [
         "mantener",
         "conservar"
-      ]
+      ],
+      "example": "Tom can't keep a job.",
+      "exampleTranslation": "Tom no puede conservar un trabajo."
     },
     {
       "id": "en-es.hear",
       "term": "hear",
       "translations": [
         "oír"
-      ]
+      ],
+      "example": "Do you hear birds?",
+      "exampleTranslation": "¿Oyes pájaros?"
     },
     {
       "id": "en-es.question",
       "term": "question",
       "translations": [
         "pregunta"
-      ]
+      ],
+      "example": "Can you answer the question?",
+      "exampleTranslation": "¿Puedes responder la pregunta?"
     },
     {
       "id": "en-es.during",
       "term": "during",
       "translations": [
         "durante"
-      ]
+      ],
+      "example": "Did you take notes during class?",
+      "exampleTranslation": "¿Tomaste notas durante la clase?"
     },
     {
       "id": "en-es.always",
       "term": "always",
       "translations": [
         "siempre"
-      ]
+      ],
+      "example": "I always get up late.",
+      "exampleTranslation": "Siempre me levanto tarde."
     },
     {
       "id": "en-es.big",
       "term": "big",
       "translations": [
         "grande"
-      ]
+      ],
+      "example": "Their dog is big.",
+      "exampleTranslation": "Su perro es grande."
     },
     {
       "id": "en-es.small",
       "term": "small",
       "translations": [
         "pequeño"
-      ]
+      ],
+      "example": "The font is too small.",
+      "exampleTranslation": "La letra es demasiado pequeña."
     },
     {
       "id": "en-es.important",
       "term": "important",
       "translations": [
         "importante"
-      ]
+      ],
+      "example": "Why is Esperanto important?",
+      "exampleTranslation": "¿Por qué es importante el esperanto?"
     },
     {
       "id": "en-es.since",
       "term": "since",
       "translations": [
         "desde"
-      ]
+      ],
+      "example": "I have been here since yesterday.",
+      "exampleTranslation": "Estoy aquí desde ayer."
     },
     {
       "id": "en-es.run",
@@ -799,7 +1016,9 @@
       "term": "under",
       "translations": [
         "debajo de"
-      ]
+      ],
+      "example": "Check under the mattress.",
+      "exampleTranslation": "Mira debajo del colchón."
     },
     {
       "id": "en-es.turn",
@@ -807,35 +1026,45 @@
       "translations": [
         "girar",
         "doblar"
-      ]
+      ],
+      "example": "Turn left onto Fifth Avenue.",
+      "exampleTranslation": "Gira a la izquierda en la Quinta Avenida."
     },
     {
       "id": "en-es.few",
       "term": "few",
       "translations": [
         "pocos"
-      ]
+      ],
+      "example": "I've seen a few episodes.",
+      "exampleTranslation": "He visto unos pocos episodios."
     },
     {
       "id": "en-es.bring",
       "term": "bring",
       "translations": [
         "traer"
-      ]
+      ],
+      "example": "I brought some food.",
+      "exampleTranslation": "Traje algo de comida."
     },
     {
       "id": "en-es.early",
       "term": "early",
       "translations": [
         "temprano"
-      ]
+      ],
+      "example": "It'll be arriving early.",
+      "exampleTranslation": "Llegará temprano."
     },
     {
       "id": "en-es.hand",
       "term": "hand",
       "translations": [
         "mano"
-      ]
+      ],
+      "example": "My hands are freezing.",
+      "exampleTranslation": "Mis manos se están congelando."
     },
     {
       "id": "en-es.move",
@@ -843,14 +1072,18 @@
       "translations": [
         "mover",
         "mudarse"
-      ]
+      ],
+      "example": "I had to move here.",
+      "exampleTranslation": "Tuve que mudarme aquí."
     },
     {
       "id": "en-es.money",
       "term": "money",
       "translations": [
         "dinero"
-      ]
+      ],
+      "example": "I need my money.",
+      "exampleTranslation": "Necesito mi dinero."
     },
     {
       "id": "en-es.however",
@@ -864,7 +1097,9 @@
       "term": "read",
       "translations": [
         "leer"
-      ]
+      ],
+      "example": "We read banned books.",
+      "exampleTranslation": "Leemos libros prohibidos."
     },
     {
       "id": "en-es.friend",
@@ -872,21 +1107,27 @@
       "translations": [
         "amigo",
         "amiga"
-      ]
+      ],
+      "example": "My friend is talkative.",
+      "exampleTranslation": "Mi amigo es hablador."
     },
     {
       "id": "en-es.month",
       "term": "month",
       "translations": [
         "mes"
-      ]
+      ],
+      "example": "It'll be a couple of months.",
+      "exampleTranslation": "Serán un par de meses."
     },
     {
       "id": "en-es.without",
       "term": "without",
       "translations": [
         "sin"
-      ]
+      ],
+      "example": "She shines without trying.",
+      "exampleTranslation": "Brilla sin intentarlo."
     },
     {
       "id": "en-es.open",
@@ -894,28 +1135,36 @@
       "translations": [
         "abrir",
         "abierto"
-      ]
+      ],
+      "example": "Tom didn't open it.",
+      "exampleTranslation": "Tom no lo abrió."
     },
     {
       "id": "en-es.word",
       "term": "word",
       "translations": [
         "palabra"
-      ]
+      ],
+      "example": "I believe your word.",
+      "exampleTranslation": "Creo en tu palabra."
     },
     {
       "id": "en-es.pay",
       "term": "pay",
       "translations": [
         "pagar"
-      ]
+      ],
+      "example": "You paid for it.",
+      "exampleTranslation": "Lo pagaste tú."
     },
     {
       "id": "en-es.build",
       "term": "build",
       "translations": [
         "construir"
-      ]
+      ],
+      "example": "I built a shed.",
+      "exampleTranslation": "Construí un cobertizo."
     },
     {
       "id": "en-es.hold",
@@ -923,35 +1172,45 @@
       "translations": [
         "sostener",
         "agarrar"
-      ]
+      ],
+      "example": "Could you hold this?",
+      "exampleTranslation": "¿Podrías sostener esto?"
     },
     {
       "id": "en-es.against",
       "term": "against",
       "translations": [
         "contra"
-      ]
+      ],
+      "example": "It's not against the rules.",
+      "exampleTranslation": "No va contra las reglas."
     },
     {
       "id": "en-es.believe",
       "term": "believe",
       "translations": [
         "creer"
-      ]
+      ],
+      "example": "We all believed Tom.",
+      "exampleTranslation": "Todos le creímos a Tom."
     },
     {
       "id": "en-es.second",
       "term": "second",
       "translations": [
         "segundo"
-      ]
+      ],
+      "example": "What's the second one?",
+      "exampleTranslation": "¿Cuál es el segundo?"
     },
     {
       "id": "en-es.though",
       "term": "though",
       "translations": [
         "aunque"
-      ]
+      ],
+      "example": "Though defeated, they stood tall.",
+      "exampleTranslation": "Aunque derrotados, se mantuvieron firmes."
     },
     {
       "id": "en-es.love",
@@ -959,7 +1218,9 @@
       "translations": [
         "amor",
         "amar"
-      ]
+      ],
+      "example": "I love the mask.",
+      "exampleTranslation": "Me encanta la máscara."
     },
     {
       "id": "en-es.job",
@@ -967,63 +1228,81 @@
       "translations": [
         "empleo",
         "puesto"
-      ]
+      ],
+      "example": "I have several jobs.",
+      "exampleTranslation": "Tengo varios empleos."
     },
     {
       "id": "en-es.plan",
       "term": "plan",
       "translations": [
         "plan"
-      ]
+      ],
+      "example": "Just stick to the plan.",
+      "exampleTranslation": "Solo sigue el plan."
     },
     {
       "id": "en-es.young",
       "term": "young",
       "translations": [
         "joven"
-      ]
+      ],
+      "example": "I'm young and healthy.",
+      "exampleTranslation": "Soy joven y sano."
     },
     {
       "id": "en-es.buy",
       "term": "buy",
       "translations": [
         "comprar"
-      ]
+      ],
+      "example": "I bought a potato.",
+      "exampleTranslation": "Compré una papa."
     },
     {
       "id": "en-es.understand",
       "term": "understand",
       "translations": [
         "entender"
-      ]
+      ],
+      "example": "It's fine; I understand.",
+      "exampleTranslation": "Está bien; entiendo."
     },
     {
       "id": "en-es.thank",
       "term": "thank",
       "translations": [
         "agradecer"
-      ]
+      ],
+      "example": "Thanks for believing me.",
+      "exampleTranslation": "Gracias por creerme."
     },
     {
       "id": "en-es.far",
       "term": "far",
       "translations": [
         "lejos"
-      ]
+      ],
+      "example": "How far away is Kyiv?",
+      "exampleTranslation": "¿A qué distancia está Kiev?"
     },
     {
       "id": "en-es.today",
       "term": "today",
       "translations": [
         "hoy"
-      ]
+      ],
+      "example": "The cat's chatty today.",
+      "exampleTranslation": "El gato está hablador hoy."
     },
     {
       "id": "en-es.hour",
       "term": "hour",
       "translations": [
         "hora"
-      ]
+      ],
+      "example": "I'm free for the next hour.",
+      "exampleTranslation": "Estoy libre durante la próxima hora."
     },
     {
       "id": "en-es.hope",
@@ -1032,14 +1311,18 @@
         "esperar",
         "esperanza"
       ],
-      "hint": "desear que algo pase"
+      "hint": "desear que algo pase",
+      "example": "I hope for peace.",
+      "exampleTranslation": "Espero la paz."
     },
     {
       "id": "en-es.less",
       "term": "less",
       "translations": [
         "menos"
-      ]
+      ],
+      "example": "The Tube is less crowded today.",
+      "exampleTranslation": "El metro está menos lleno hoy."
     },
     {
       "id": "en-es.room",
@@ -1047,14 +1330,18 @@
       "translations": [
         "habitación",
         "cuarto"
-      ]
+      ],
+      "example": "I walked into the room.",
+      "exampleTranslation": "Entré en la habitación."
     },
     {
       "id": "en-es.until",
       "term": "until",
       "translations": [
         "hasta"
-      ]
+      ],
+      "example": "Wait until the page loads.",
+      "exampleTranslation": "Espera hasta que cargue la página."
     },
     {
       "id": "en-es.reason",
@@ -1062,21 +1349,27 @@
       "translations": [
         "razón",
         "motivo"
-      ]
+      ],
+      "example": "Everything has its reason.",
+      "exampleTranslation": "Todo tiene su razón."
     },
     {
       "id": "en-es.spend",
       "term": "spend",
       "translations": [
         "gastar"
-      ]
+      ],
+      "example": "I hate spending money on a bad meal.",
+      "exampleTranslation": "Odio gastar dinero en una mala comida."
     },
     {
       "id": "en-es.head",
       "term": "head",
       "translations": [
         "cabeza"
-      ]
+      ],
+      "example": "Put your cap on your head.",
+      "exampleTranslation": "Ponte la gorra en la cabeza."
     },
     {
       "id": "en-es.car",
@@ -1085,49 +1378,63 @@
         "coche",
         "carro",
         "auto"
-      ]
+      ],
+      "example": "Is the car ready?",
+      "exampleTranslation": "¿Está listo el coche?"
     },
     {
       "id": "en-es.learn",
       "term": "learn",
       "translations": [
         "aprender"
-      ]
+      ],
+      "example": "I can learn this job.",
+      "exampleTranslation": "Puedo aprender este trabajo."
     },
     {
       "id": "en-es.level",
       "term": "level",
       "translations": [
         "nivel"
-      ]
+      ],
+      "example": "The level is uneven.",
+      "exampleTranslation": "El nivel es desigual."
     },
     {
       "id": "en-es.member",
       "term": "member",
       "translations": [
         "miembro"
-      ]
+      ],
+      "example": "I'm a founding member.",
+      "exampleTranslation": "Soy miembro fundador."
     },
     {
       "id": "en-es.enough",
       "term": "enough",
       "translations": [
         "suficiente"
-      ]
+      ],
+      "example": "We might have enough.",
+      "exampleTranslation": "Quizás tengamos suficiente."
     },
     {
       "id": "en-es.bad",
       "term": "bad",
       "translations": [
         "malo"
-      ]
+      ],
+      "example": "I'm a bad speller.",
+      "exampleTranslation": "Soy malo en ortografía."
     },
     {
       "id": "en-es.city",
       "term": "city",
       "translations": [
         "ciudad"
-      ]
+      ],
+      "example": "What city are you from?",
+      "exampleTranslation": "¿De qué ciudad eres?"
     },
     {
       "id": "en-es.night",
@@ -1135,7 +1442,9 @@
       "translations": [
         "noche"
       ],
-      "hint": "cuando está oscuro"
+      "hint": "cuando está oscuro",
+      "example": "The night offers peace.",
+      "exampleTranslation": "La noche ofrece paz."
     },
     {
       "id": "en-es.support",
@@ -1143,7 +1452,9 @@
       "translations": [
         "apoyar",
         "apoyo"
-      ]
+      ],
+      "example": "He offered his support.",
+      "exampleTranslation": "Ofreció su apoyo."
     },
     {
       "id": "en-es.line",
@@ -1151,21 +1462,27 @@
       "translations": [
         "línea",
         "fila"
-      ]
+      ],
+      "example": "Cut along the dotted line.",
+      "exampleTranslation": "Corta por la línea punteada."
     },
     {
       "id": "en-es.side",
       "term": "side",
       "translations": [
         "lado"
-      ]
+      ],
+      "example": "Who's on your side?",
+      "exampleTranslation": "¿Quién está de tu lado?"
     },
     {
       "id": "en-es.quite",
       "term": "quite",
       "translations": [
         "bastante"
-      ]
+      ],
+      "example": "Tom is quite posh.",
+      "exampleTranslation": "Tom es bastante pijo."
     },
     {
       "id": "en-es.sure",
@@ -1173,28 +1490,36 @@
       "translations": [
         "seguro"
       ],
-      "hint": "sin dudas"
+      "hint": "sin dudas",
+      "example": "How can we be sure?",
+      "exampleTranslation": "¿Cómo podemos estar seguros?"
     },
     {
       "id": "en-es.age",
       "term": "age",
       "translations": [
         "edad"
-      ]
+      ],
+      "example": "I used to lie about my age.",
+      "exampleTranslation": "Antes mentía sobre mi edad."
     },
     {
       "id": "en-es.speak",
       "term": "speak",
       "translations": [
         "hablar"
-      ]
+      ],
+      "example": "Do you speak Ladino?",
+      "exampleTranslation": "¿Hablas ladino?"
     },
     {
       "id": "en-es.often",
       "term": "often",
       "translations": [
         "a menudo"
-      ]
+      ],
+      "example": "My father often cooks.",
+      "exampleTranslation": "Mi padre cocina a menudo."
     },
     {
       "id": "en-es.train",
@@ -1202,28 +1527,36 @@
       "translations": [
         "tren",
         "entrenar"
-      ]
+      ],
+      "example": "Do you like trains?",
+      "exampleTranslation": "¿Te gustan los trenes?"
     },
     {
       "id": "en-es.possible",
       "term": "possible",
       "translations": [
         "posible"
-      ]
+      ],
+      "example": "In theory, it's possible.",
+      "exampleTranslation": "En teoría, es posible."
     },
     {
       "id": "en-es.together",
       "term": "together",
       "translations": [
         "juntos"
-      ]
+      ],
+      "example": "Let's fix it together.",
+      "exampleTranslation": "Arreglémoslo juntos."
     },
     {
       "id": "en-es.price",
       "term": "price",
       "translations": [
         "precio"
-      ]
+      ],
+      "example": "I can get a better price for it.",
+      "exampleTranslation": "Puedo conseguir un mejor precio por esto."
     },
     {
       "id": "en-es.hard",
@@ -1231,7 +1564,9 @@
       "translations": [
         "difícil",
         "duro"
-      ]
+      ],
+      "example": "Why is French so hard?",
+      "exampleTranslation": "¿Por qué es tan difícil el francés?"
     },
     {
       "id": "en-es.party",
@@ -1239,14 +1574,18 @@
       "translations": [
         "fiesta",
         "partido"
-      ]
+      ],
+      "example": "No one went to Tom's party.",
+      "exampleTranslation": "Nadie fue a la fiesta de Tom."
     },
     {
       "id": "en-es.already",
       "term": "already",
       "translations": [
         "ya"
-      ]
+      ],
+      "example": "Cops can already do that.",
+      "exampleTranslation": "La policía ya puede hacer eso."
     },
     {
       "id": "en-es.story",
@@ -1254,14 +1593,18 @@
       "translations": [
         "cuento",
         "relato"
-      ]
+      ],
+      "example": "This story is very weird.",
+      "exampleTranslation": "Esta historia es muy rara."
     },
     {
       "id": "en-es.almost",
       "term": "almost",
       "translations": [
         "casi"
-      ]
+      ],
+      "example": "I almost got myself fired.",
+      "exampleTranslation": "Casi me despiden."
     },
     {
       "id": "en-es.stand",
@@ -1269,14 +1612,18 @@
       "translations": [
         "estar de pie",
         "aguantar"
-      ]
+      ],
+      "example": "I can't stand ticks.",
+      "exampleTranslation": "No soporto las garrapatas."
     },
     {
       "id": "en-es.whole",
       "term": "whole",
       "translations": [
         "entero"
-      ]
+      ],
+      "example": "I ate a whole box of dates.",
+      "exampleTranslation": "Me comí una caja entera de dátiles."
     },
     {
       "id": "en-es.fall",
@@ -1284,35 +1631,45 @@
       "translations": [
         "caer",
         "caída"
-      ]
+      ],
+      "example": "What if you fall?",
+      "exampleTranslation": "¿Y si te caes?"
     },
     {
       "id": "en-es.water",
       "term": "water",
       "translations": [
         "agua"
-      ]
+      ],
+      "example": "The water is too cold.",
+      "exampleTranslation": "El agua está demasiado fría."
     },
     {
       "id": "en-es.send",
       "term": "send",
       "translations": [
         "enviar"
-      ]
+      ],
+      "example": "Send her my love.",
+      "exampleTranslation": "Envíale mi cariño."
     },
     {
       "id": "en-es.allow",
       "term": "allow",
       "translations": [
         "permitir"
-      ]
+      ],
+      "example": "You're allowed to say no.",
+      "exampleTranslation": "Se te permite decir que no."
     },
     {
       "id": "en-es.soon",
       "term": "soon",
       "translations": [
         "pronto"
-      ]
+      ],
+      "example": "Talk to you soon.",
+      "exampleTranslation": "Hablamos pronto."
     },
     {
       "id": "en-es.watch",
@@ -1321,70 +1678,90 @@
         "mirar",
         "ver"
       ],
-      "hint": "observar con atención"
+      "hint": "observar con atención",
+      "example": "What should I watch?",
+      "exampleTranslation": "¿Qué debería ver?"
     },
     {
       "id": "en-es.visit",
       "term": "visit",
       "translations": [
         "visitar"
-      ]
+      ],
+      "example": "Why would Tom visit Boston?",
+      "exampleTranslation": "¿Por qué visitaría Tom Boston?"
     },
     {
       "id": "en-es.center",
       "term": "center",
       "translations": [
         "centro"
-      ]
+      ],
+      "example": "Toronto is the center of the universe.",
+      "exampleTranslation": "Toronto es el centro del universo."
     },
     {
       "id": "en-es.grow",
       "term": "grow",
       "translations": [
         "crecer"
-      ]
+      ],
+      "example": "To learn is to grow.",
+      "exampleTranslation": "Aprender es crecer."
     },
     {
       "id": "en-es.nothing",
       "term": "nothing",
       "translations": [
         "nada"
-      ]
+      ],
+      "example": "There's nothing good on.",
+      "exampleTranslation": "No hay nada bueno."
     },
     {
       "id": "en-es.mother",
       "term": "mother",
       "translations": [
         "madre"
-      ]
+      ],
+      "example": "My mother loves football.",
+      "exampleTranslation": "A mi madre le encanta el fútbol."
     },
     {
       "id": "en-es.walk",
       "term": "walk",
       "translations": [
         "caminar"
-      ]
+      ],
+      "example": "They walk with grace.",
+      "exampleTranslation": "Caminan con gracia."
     },
     {
       "id": "en-es.mind",
       "term": "mind",
       "translations": [
         "mente"
-      ]
+      ],
+      "example": "The mind is material.",
+      "exampleTranslation": "La mente es material."
     },
     {
       "id": "en-es.office",
       "term": "office",
       "translations": [
         "oficina"
-      ]
+      ],
+      "example": "Tom decided to leave the office.",
+      "exampleTranslation": "Tom decidió dejar la oficina."
     },
     {
       "id": "en-es.stay",
       "term": "stay",
       "translations": [
         "quedarse"
-      ]
+      ],
+      "example": "I always stay up late.",
+      "exampleTranslation": "Siempre me quedo despierto hasta tarde."
     },
     {
       "id": "en-es.stop",
@@ -1392,14 +1769,18 @@
       "translations": [
         "parar",
         "detener"
-      ]
+      ],
+      "example": "Stop spying on me.",
+      "exampleTranslation": "Deja de espiarme."
     },
     {
       "id": "en-es.several",
       "term": "several",
       "translations": [
         "varios"
-      ]
+      ],
+      "example": "Tom bought several dresses.",
+      "exampleTranslation": "Tom compró varios vestidos."
     },
     {
       "id": "en-es.light.lamp",
@@ -1407,7 +1788,9 @@
       "translations": [
         "luz"
       ],
-      "hint": "lo contrario de oscuridad"
+      "hint": "lo contrario de oscuridad",
+      "example": "The porch light is on.",
+      "exampleTranslation": "La luz del porche está encendida."
     },
     {
       "id": "en-es.light.weight",
@@ -1416,14 +1799,18 @@
         "ligero",
         "liviano"
       ],
-      "hint": "lo contrario de pesado"
+      "hint": "lo contrario de pesado",
+      "example": "Her steps are light as air.",
+      "exampleTranslation": "Sus pasos son ligeros como el aire."
     },
     {
       "id": "en-es.remember",
       "term": "remember",
       "translations": [
         "recordar"
-      ]
+      ],
+      "example": "I remember how it started.",
+      "exampleTranslation": "Recuerdo cómo empezó."
     },
     {
       "id": "en-es.real",
@@ -1431,7 +1818,9 @@
       "translations": [
         "real",
         "verdadero"
-      ]
+      ],
+      "example": "Is that real jade?",
+      "exampleTranslation": "¿Es jade de verdad?"
     },
     {
       "id": "en-es.answer",
@@ -1439,14 +1828,18 @@
       "translations": [
         "respuesta",
         "responder"
-      ]
+      ],
+      "example": "His answer was laconic.",
+      "exampleTranslation": "Su respuesta fue lacónica."
     },
     {
       "id": "en-es.sit",
       "term": "sit",
       "translations": [
         "sentarse"
-      ]
+      ],
+      "example": "Tom sat on a tree stump.",
+      "exampleTranslation": "Tom se sentó en un tocón."
     },
     {
       "id": "en-es.letter",
@@ -1454,49 +1847,63 @@
       "translations": [
         "carta",
         "letra"
-      ]
+      ],
+      "example": "Tom opened the letter.",
+      "exampleTranslation": "Tom abrió la carta."
     },
     {
       "id": "en-es.decide",
       "term": "decide",
       "translations": [
         "decidir"
-      ]
+      ],
+      "example": "He decided to go back.",
+      "exampleTranslation": "Decidió volver."
     },
     {
       "id": "en-es.class",
       "term": "class",
       "translations": [
         "clase"
-      ]
+      ],
+      "example": "Tom missed a lot of classes.",
+      "exampleTranslation": "Tom faltó a muchas clases."
     },
     {
       "id": "en-es.town",
       "term": "town",
       "translations": [
         "pueblo"
-      ]
+      ],
+      "example": "This town is cursed.",
+      "exampleTranslation": "Este pueblo está maldito."
     },
     {
       "id": "en-es.half",
       "term": "half",
       "translations": [
         "mitad"
-      ]
+      ],
+      "example": "Cut the acorn squash in half.",
+      "exampleTranslation": "Corta la calabaza por la mitad."
     },
     {
       "id": "en-es.minute",
       "term": "minute",
       "translations": [
         "minuto"
-      ]
+      ],
+      "example": "Wait a minute, who am I?",
+      "exampleTranslation": "Espera un minuto, ¿quién soy yo?"
     },
     {
       "id": "en-es.food",
       "term": "food",
       "translations": [
         "comida"
-      ]
+      ],
+      "example": "The food is bland.",
+      "exampleTranslation": "La comida es sosa."
     },
     {
       "id": "en-es.break.snap",
@@ -1504,7 +1911,9 @@
       "translations": [
         "romper"
       ],
-      "hint": "partir en pedazos"
+      "hint": "partir en pedazos",
+      "example": "This valve is broken.",
+      "exampleTranslation": "Esta válvula está rota."
     },
     {
       "id": "en-es.break.pause",
@@ -1513,28 +1922,36 @@
         "descanso",
         "pausa"
       ],
-      "hint": "parada corta en una actividad"
+      "hint": "parada corta en una actividad",
+      "example": "Take a break. It's fine.",
+      "exampleTranslation": "Tómate un descanso. Está bien."
     },
     {
       "id": "en-es.clear",
       "term": "clear",
       "translations": [
         "claro"
-      ]
+      ],
+      "example": "It's all clear now.",
+      "exampleTranslation": "Ahora está todo claro."
     },
     {
       "id": "en-es.future",
       "term": "future",
       "translations": [
         "futuro"
-      ]
+      ],
+      "example": "The future is not a given.",
+      "exampleTranslation": "El futuro no está garantizado."
     },
     {
       "id": "en-es.ago",
       "term": "ago",
       "translations": [
         "hace"
-      ]
+      ],
+      "example": "It happened ten years ago.",
+      "exampleTranslation": "Ocurrió hace diez años."
     },
     {
       "id": "en-es.top",
@@ -1542,14 +1959,18 @@
       "translations": [
         "cima",
         "parte superior"
-      ]
+      ],
+      "example": "He rode to the top of the hill.",
+      "exampleTranslation": "Cabalgó hasta la cima de la colina."
     },
     {
       "id": "en-es.color",
       "term": "color",
       "translations": [
         "color"
-      ]
+      ],
+      "example": "It's a lovely vermilion color.",
+      "exampleTranslation": "Es un hermoso color bermellón."
     },
     {
       "id": "en-es.reach",
@@ -1557,21 +1978,27 @@
       "translations": [
         "llegar a",
         "alcanzar"
-      ]
+      ],
+      "example": "Can we ever reach true wisdom?",
+      "exampleTranslation": "¿Podremos alguna vez alcanzar la verdadera sabiduría?"
     },
     {
       "id": "en-es.across",
       "term": "across",
       "translations": [
         "a través de"
-      ]
+      ],
+      "example": "Tom walked across the yard.",
+      "exampleTranslation": "Tom caminó a través del patio."
     },
     {
       "id": "en-es.history",
       "term": "history",
       "translations": [
         "historia"
-      ]
+      ],
+      "example": "Kabylia has a long history.",
+      "exampleTranslation": "Cabilia tiene una larga historia."
     },
     {
       "id": "en-es.drive",
@@ -1579,35 +2006,45 @@
       "translations": [
         "conducir",
         "manejar"
-      ]
+      ],
+      "example": "Tom drives a hybrid.",
+      "exampleTranslation": "Tom conduce un híbrido."
     },
     {
       "id": "en-es.type",
       "term": "type",
       "translations": [
         "tipo"
-      ]
+      ],
+      "example": "Is pizza a type of pie?",
+      "exampleTranslation": "¿Es la pizza un tipo de tarta?"
     },
     {
       "id": "en-es.eye",
       "term": "eye",
       "translations": [
         "ojo"
-      ]
+      ],
+      "example": "I've got brown eyes.",
+      "exampleTranslation": "Tengo los ojos marrones."
     },
     {
       "id": "en-es.music",
       "term": "music",
       "translations": [
         "música"
-      ]
+      ],
+      "example": "Music connects us all.",
+      "exampleTranslation": "La música nos conecta a todos."
     },
     {
       "id": "en-es.game",
       "term": "game",
       "translations": [
         "juego"
-      ]
+      ],
+      "example": "These are word games.",
+      "exampleTranslation": "Estos son juegos de palabras."
     },
     {
       "id": "en-es.free",
@@ -1615,14 +2052,18 @@
       "translations": [
         "libre",
         "gratis"
-      ]
+      ],
+      "example": "This website is free.",
+      "exampleTranslation": "Este sitio web es gratis."
     },
     {
       "id": "en-es.body",
       "term": "body",
       "translations": [
         "cuerpo"
-      ]
+      ],
+      "example": "My body belongs to me.",
+      "exampleTranslation": "Mi cuerpo me pertenece."
     },
     {
       "id": "en-es.wait",
@@ -1631,49 +2072,63 @@
         "esperar",
         "aguardar"
       ],
-      "hint": "quedarse hasta que algo pase"
+      "hint": "quedarse hasta que algo pase",
+      "example": "I'm waiting for payday.",
+      "exampleTranslation": "Estoy esperando el día de pago."
     },
     {
       "id": "en-es.toward",
       "term": "toward",
       "translations": [
         "hacia"
-      ]
+      ],
+      "example": "It began moving toward us.",
+      "exampleTranslation": "Empezó a moverse hacia nosotros."
     },
     {
       "id": "en-es.team",
       "term": "team",
       "translations": [
         "equipo"
-      ]
+      ],
+      "example": "Who do you want on your team?",
+      "exampleTranslation": "¿A quién quieres en tu equipo?"
     },
     {
       "id": "en-es.easy",
       "term": "easy",
       "translations": [
         "fácil"
-      ]
+      ],
+      "example": "It's a pretty easy job.",
+      "exampleTranslation": "Es un trabajo bastante fácil."
     },
     {
       "id": "en-es.full",
       "term": "full",
       "translations": [
         "lleno"
-      ]
+      ],
+      "example": "Your inventory is full.",
+      "exampleTranslation": "Tu inventario está lleno."
     },
     {
       "id": "en-es.black",
       "term": "black",
       "translations": [
         "negro"
-      ]
+      ],
+      "example": "I like black coffee.",
+      "exampleTranslation": "Me gusta el café negro."
     },
     {
       "id": "en-es.perhaps",
       "term": "perhaps",
       "translations": [
         "quizás"
-      ]
+      ],
+      "example": "Perhaps it's just a matter of opinion.",
+      "exampleTranslation": "Quizás sea solo cuestión de opinión."
     },
     {
       "id": "en-es.add",
@@ -1681,21 +2136,27 @@
       "translations": [
         "añadir",
         "agregar"
-      ]
+      ],
+      "example": "Add some olive oil.",
+      "exampleTranslation": "Añade un poco de aceite de oliva."
     },
     {
       "id": "en-es.pass",
       "term": "pass",
       "translations": [
         "pasar"
-      ]
+      ],
+      "example": "Pass me that sponge.",
+      "exampleTranslation": "Pásame esa esponja."
     },
     {
       "id": "en-es.sell",
       "term": "sell",
       "translations": [
         "vender"
-      ]
+      ],
+      "example": "I sell cat toys.",
+      "exampleTranslation": "Vendo juguetes para gatos."
     },
     {
       "id": "en-es.short",
@@ -1703,42 +2164,54 @@
       "translations": [
         "corto",
         "bajo"
-      ]
+      ],
+      "example": "Tom is a short man.",
+      "exampleTranslation": "Tom es un hombre bajo."
     },
     {
       "id": "en-es.agree",
       "term": "agree",
       "translations": [
         "estar de acuerdo"
-      ]
+      ],
+      "example": "Does she agree with him?",
+      "exampleTranslation": "¿Está ella de acuerdo con él?"
     },
     {
       "id": "en-es.law",
       "term": "law",
       "translations": [
         "ley"
-      ]
+      ],
+      "example": "Do they support the new law?",
+      "exampleTranslation": "¿Apoyan la nueva ley?"
     },
     {
       "id": "en-es.everything",
       "term": "everything",
       "translations": [
         "todo"
-      ]
+      ],
+      "example": "I'm done with everything.",
+      "exampleTranslation": "Ya terminé con todo."
     },
     {
       "id": "en-es.paper",
       "term": "paper",
       "translations": [
         "papel"
-      ]
+      ],
+      "example": "We need more toilet paper.",
+      "exampleTranslation": "Necesitamos más papel higiénico."
     },
     {
       "id": "en-es.near",
       "term": "near",
       "translations": [
         "cerca"
-      ]
+      ],
+      "example": "My city is near the sea.",
+      "exampleTranslation": "Mi ciudad está cerca del mar."
     },
     {
       "id": "en-es.computer",
@@ -1746,14 +2219,18 @@
       "translations": [
         "computadora",
         "ordenador"
-      ]
+      ],
+      "example": "The computer is on.",
+      "exampleTranslation": "La computadora está encendida."
     },
     {
       "id": "en-es.film",
       "term": "film",
       "translations": [
         "película"
-      ]
+      ],
+      "example": "That film was terrible.",
+      "exampleTranslation": "Esa película fue terrible."
     },
     {
       "id": "en-es.morning",
@@ -1761,14 +2238,18 @@
       "translations": [
         "mañana"
       ],
-      "hint": "la parte del día antes del mediodía"
+      "hint": "la parte del día antes del mediodía",
+      "example": "What gets you up in the morning?",
+      "exampleTranslation": "¿Qué te levanta por la mañana?"
     },
     {
       "id": "en-es.war",
       "term": "war",
       "translations": [
         "guerra"
-      ]
+      ],
+      "example": "We don't want a war.",
+      "exampleTranslation": "No queremos una guerra."
     },
     {
       "id": "en-es.shop",
@@ -1782,56 +2263,72 @@
       "term": "someone",
       "translations": [
         "alguien"
-      ]
+      ],
+      "example": "Tell someone who cares.",
+      "exampleTranslation": "Díselo a alguien a quien le importe."
     },
     {
       "id": "en-es.above",
       "term": "above",
       "translations": [
         "encima de"
-      ]
+      ],
+      "example": "She values justice above all.",
+      "exampleTranslation": "Valora la justicia por encima de todo."
     },
     {
       "id": "en-es.special",
       "term": "special",
       "translations": [
         "especial"
-      ]
+      ],
+      "example": "It takes a special battery.",
+      "exampleTranslation": "Necesita una pila especial."
     },
     {
       "id": "en-es.sometimes",
       "term": "sometimes",
       "translations": [
         "a veces"
-      ]
+      ],
+      "example": "Crazy things happen sometimes.",
+      "exampleTranslation": "A veces pasan cosas locas."
     },
     {
       "id": "en-es.father",
       "term": "father",
       "translations": [
         "padre"
-      ]
+      ],
+      "example": "His father is polite.",
+      "exampleTranslation": "Su padre es educado."
     },
     {
       "id": "en-es.table",
       "term": "table",
       "translations": [
         "mesa"
-      ]
+      ],
+      "example": "I set the dinner table.",
+      "exampleTranslation": "Puse la mesa de la cena."
     },
     {
       "id": "en-es.die",
       "term": "die",
       "translations": [
         "morir"
-      ]
+      ],
+      "example": "No one will die.",
+      "exampleTranslation": "Nadie morirá."
     },
     {
       "id": "en-es.cut",
       "term": "cut",
       "translations": [
         "cortar"
-      ]
+      ],
+      "example": "I never cut your hair.",
+      "exampleTranslation": "Nunca te corté el pelo."
     },
     {
       "id": "en-es.strong",
@@ -1839,7 +2336,9 @@
       "translations": [
         "fuerte"
       ],
-      "hint": "con mucha fuerza"
+      "hint": "con mucha fuerza",
+      "example": "The tea is too strong.",
+      "exampleTranslation": "El té está demasiado fuerte."
     },
     {
       "id": "en-es.girl",
@@ -1847,49 +2346,63 @@
       "translations": [
         "chica",
         "muchacha"
-      ]
+      ],
+      "example": "What if Zelda was a girl?",
+      "exampleTranslation": "¿Y si Zelda fuera una chica?"
     },
     {
       "id": "en-es.maybe",
       "term": "maybe",
       "translations": [
         "tal vez"
-      ]
+      ],
+      "example": "Maybe it'll be OK.",
+      "exampleTranslation": "Tal vez todo salga bien."
     },
     {
       "id": "en-es.join",
       "term": "join",
       "translations": [
         "unirse"
-      ]
+      ],
+      "example": "Can I join your guild?",
+      "exampleTranslation": "¿Puedo unirme a tu gremio?"
     },
     {
       "id": "en-es.eat",
       "term": "eat",
       "translations": [
         "comer"
-      ]
+      ],
+      "example": "Tom ate my salad.",
+      "exampleTranslation": "Tom se comió mi ensalada."
     },
     {
       "id": "en-es.phone",
       "term": "phone",
       "translations": [
         "teléfono"
-      ]
+      ],
+      "example": "My phone shut off.",
+      "exampleTranslation": "Mi teléfono se apagó."
     },
     {
       "id": "en-es.draw",
       "term": "draw",
       "translations": [
         "dibujar"
-      ]
+      ],
+      "example": "He loves drawing portraits of strangers.",
+      "exampleTranslation": "Le encanta dibujar retratos de extraños."
     },
     {
       "id": "en-es.white",
       "term": "white",
       "translations": [
         "blanco"
-      ]
+      ],
+      "example": "The bowl is white.",
+      "exampleTranslation": "El cuenco es blanco."
     },
     {
       "id": "en-es.date.calendar",
@@ -1897,7 +2410,9 @@
       "translations": [
         "fecha"
       ],
-      "hint": "día del calendario"
+      "hint": "día del calendario",
+      "example": "I can't remember the date.",
+      "exampleTranslation": "No recuerdo la fecha."
     },
     {
       "id": "en-es.date.meeting",
@@ -1912,7 +2427,9 @@
       "term": "door",
       "translations": [
         "puerta"
-      ]
+      ],
+      "example": "The door won't shut.",
+      "exampleTranslation": "La puerta no se cierra."
     },
     {
       "id": "en-es.outside",
@@ -1920,14 +2437,18 @@
       "translations": [
         "fuera",
         "afuera"
-      ]
+      ],
+      "example": "It's too hot outside.",
+      "exampleTranslation": "Hace demasiado calor afuera."
     },
     {
       "id": "en-es.behind",
       "term": "behind",
       "translations": [
         "detrás de"
-      ]
+      ],
+      "example": "It's behind that wall.",
+      "exampleTranslation": "Está detrás de esa pared."
     },
     {
       "id": "en-es.teacher",
@@ -1935,35 +2456,45 @@
       "translations": [
         "profesor",
         "maestro"
-      ]
+      ],
+      "example": "My teacher is smart.",
+      "exampleTranslation": "Mi profesor es inteligente."
     },
     {
       "id": "en-es.finally",
       "term": "finally",
       "translations": [
         "finalmente"
-      ]
+      ],
+      "example": "We finally met in person.",
+      "exampleTranslation": "Por fin nos conocimos en persona."
     },
     {
       "id": "en-es.travel",
       "term": "travel",
       "translations": [
         "viajar"
-      ]
+      ],
+      "example": "Are you willing to travel?",
+      "exampleTranslation": "¿Estás dispuesto a viajar?"
     },
     {
       "id": "en-es.enjoy",
       "term": "enjoy",
       "translations": [
         "disfrutar"
-      ]
+      ],
+      "example": "Do you enjoy learning?",
+      "exampleTranslation": "¿Disfrutas aprendiendo?"
     },
     {
       "id": "en-es.death",
       "term": "death",
       "translations": [
         "muerte"
-      ]
+      ],
+      "example": "Life is a gateway to death.",
+      "exampleTranslation": "La vida es una puerta a la muerte."
     },
     {
       "id": "en-es.nice",
@@ -1971,7 +2502,9 @@
       "translations": [
         "agradable",
         "simpático"
-      ]
+      ],
+      "example": "Kazakhstan is a very nice place.",
+      "exampleTranslation": "Kazajistán es un lugar muy agradable."
     },
     {
       "id": "en-es.picture",
@@ -1980,7 +2513,9 @@
         "imagen",
         "foto",
         "cuadro"
-      ]
+      ],
+      "example": "The picture is fuzzy.",
+      "exampleTranslation": "La imagen está borrosa."
     },
     {
       "id": "en-es.boy",
@@ -1988,14 +2523,18 @@
       "translations": [
         "chico",
         "muchacho"
-      ]
+      ],
+      "example": "The boy doesn't have a bike.",
+      "exampleTranslation": "El chico no tiene bicicleta."
     },
     {
       "id": "en-es.happy",
       "term": "happy",
       "translations": [
         "feliz"
-      ]
+      ],
+      "example": "Can we ever be truly happy?",
+      "exampleTranslation": "¿Podemos ser realmente felices?"
     },
     {
       "id": "en-es.road",
@@ -2003,7 +2542,9 @@
       "translations": [
         "carretera",
         "camino"
-      ]
+      ],
+      "example": "This is a private road.",
+      "exampleTranslation": "Este es un camino privado."
     },
     {
       "id": "en-es.wish",
@@ -2011,14 +2552,18 @@
       "translations": [
         "desear",
         "deseo"
-      ]
+      ],
+      "example": "I wish we knew.",
+      "exampleTranslation": "Ojalá lo supiéramos."
     },
     {
       "id": "en-es.therefore",
       "term": "therefore",
       "translations": [
         "por lo tanto"
-      ]
+      ],
+      "example": "I think, therefore I drink.",
+      "exampleTranslation": "Pienso, luego bebo."
     },
     {
       "id": "en-es.wear",
@@ -2026,7 +2571,9 @@
       "translations": [
         "llevar puesto",
         "vestir"
-      ]
+      ],
+      "example": "I don't wear shoes.",
+      "exampleTranslation": "No uso zapatos."
     },
     {
       "id": "en-es.rest",
@@ -2034,49 +2581,63 @@
       "translations": [
         "descansar",
         "reposar"
-      ]
+      ],
+      "example": "Rest your weary eyes.",
+      "exampleTranslation": "Descansa tus ojos cansados."
     },
     {
       "id": "en-es.teach",
       "term": "teach",
       "translations": [
         "enseñar"
-      ]
+      ],
+      "example": "Ruth taught me to knit.",
+      "exampleTranslation": "Ruth me enseñó a tejer."
     },
     {
       "id": "en-es.air",
       "term": "air",
       "translations": [
         "aire"
-      ]
+      ],
+      "example": "Mary's laughter filled the air.",
+      "exampleTranslation": "La risa de Mary llenó el aire."
     },
     {
       "id": "en-es.news",
       "term": "news",
       "translations": [
         "noticias"
-      ]
+      ],
+      "example": "The news was startling.",
+      "exampleTranslation": "La noticia fue sorprendente."
     },
     {
       "id": "en-es.space",
       "term": "space",
       "translations": [
         "espacio"
-      ]
+      ],
+      "example": "Earth is in space.",
+      "exampleTranslation": "La Tierra está en el espacio."
     },
     {
       "id": "en-es.instead",
       "term": "instead",
       "translations": [
         "en lugar de"
-      ]
+      ],
+      "example": "Why is there something instead of nothing?",
+      "exampleTranslation": "¿Por qué hay algo en lugar de nada?"
     },
     {
       "id": "en-es.usually",
       "term": "usually",
       "translations": [
         "normalmente"
-      ]
+      ],
+      "example": "Tom usually looks so disheveled.",
+      "exampleTranslation": "Tom normalmente parece muy desaliñado."
     },
     {
       "id": "en-es.save",
@@ -2085,14 +2646,18 @@
         "guardar",
         "ahorrar",
         "salvar"
-      ]
+      ],
+      "example": "I was saved by the bell.",
+      "exampleTranslation": "Me salvó la campana."
     },
     {
       "id": "en-es.listen",
       "term": "listen",
       "translations": [
         "escuchar"
-      ]
+      ],
+      "example": "He listens, then acts.",
+      "exampleTranslation": "Escucha y luego actúa."
     },
     {
       "id": "en-es.wrong",
@@ -2100,14 +2665,18 @@
       "translations": [
         "equivocado",
         "incorrecto"
-      ]
+      ],
+      "example": "It's OK to be wrong.",
+      "exampleTranslation": "Está bien equivocarse."
     },
     {
       "id": "en-es.foot",
       "term": "foot",
       "translations": [
         "pie"
-      ]
+      ],
+      "example": "My feet are warm.",
+      "exampleTranslation": "Tengo los pies calientes."
     },
     {
       "id": "en-es.pick",
@@ -2115,35 +2684,45 @@
       "translations": [
         "elegir",
         "recoger"
-      ]
+      ],
+      "example": "Pick up your toys.",
+      "exampleTranslation": "Recoge tus juguetes."
     },
     {
       "id": "en-es.animal",
       "term": "animal",
       "translations": [
         "animal"
-      ]
+      ],
+      "example": "I love petting animals.",
+      "exampleTranslation": "Me encanta acariciar animales."
     },
     {
       "id": "en-es.street",
       "term": "street",
       "translations": [
         "calle"
-      ]
+      ],
+      "example": "We live on Elm Street.",
+      "exampleTranslation": "Vivimos en la calle Elm."
     },
     {
       "id": "en-es.wife",
       "term": "wife",
       "translations": [
         "esposa"
-      ]
+      ],
+      "example": "Mary loves her wife.",
+      "exampleTranslation": "Mary quiere a su esposa."
     },
     {
       "id": "en-es.sport",
       "term": "sport",
       "translations": [
         "deporte"
-      ]
+      ],
+      "example": "I'm not a sports fan.",
+      "exampleTranslation": "No soy aficionado a los deportes."
     },
     {
       "id": "en-es.piece",
@@ -2151,21 +2730,27 @@
       "translations": [
         "pedazo",
         "trozo"
-      ]
+      ],
+      "example": "None of the pieces fit together.",
+      "exampleTranslation": "Ninguna de las piezas encaja."
     },
     {
       "id": "en-es.fire",
       "term": "fire",
       "translations": [
         "fuego"
-      ]
+      ],
+      "example": "I pulled the fire alarm.",
+      "exampleTranslation": "Activé la alarma de incendios."
     },
     {
       "id": "en-es.poor",
       "term": "poor",
       "translations": [
         "pobre"
-      ]
+      ],
+      "example": "My mom grew up very poor.",
+      "exampleTranslation": "Mi mamá creció siendo muy pobre."
     },
     {
       "id": "en-es.laugh",
@@ -2173,49 +2758,63 @@
       "translations": [
         "reír",
         "risa"
-      ]
+      ],
+      "example": "He laughed for joy.",
+      "exampleTranslation": "Se rió de alegría."
     },
     {
       "id": "en-es.arm",
       "term": "arm",
       "translations": [
         "brazo"
-      ]
+      ],
+      "example": "My arm is sore.",
+      "exampleTranslation": "Me duele el brazo."
     },
     {
       "id": "en-es.heart",
       "term": "heart",
       "translations": [
         "corazón"
-      ]
+      ],
+      "example": "Tom has a cold heart.",
+      "exampleTranslation": "Tom tiene un corazón frío."
     },
     {
       "id": "en-es.bank",
       "term": "bank",
       "translations": [
         "banco"
-      ]
+      ],
+      "example": "Tom deposited some money into his bank account.",
+      "exampleTranslation": "Tom depositó dinero en su cuenta bancaria."
     },
     {
       "id": "en-es.fast",
       "term": "fast",
       "translations": [
         "rápido"
-      ]
+      ],
+      "example": "How fast are you?",
+      "exampleTranslation": "¿Qué tan rápido eres?"
     },
     {
       "id": "en-es.art",
       "term": "art",
       "translations": [
         "arte"
-      ]
+      ],
+      "example": "Drag is an art form.",
+      "exampleTranslation": "El drag es una forma de arte."
     },
     {
       "id": "en-es.everyone",
       "term": "everyone",
       "translations": [
         "todos"
-      ]
+      ],
+      "example": "Everyone is a translator.",
+      "exampleTranslation": "Todos son traductores."
     },
     {
       "id": "en-es.worry",
@@ -2223,14 +2822,18 @@
       "translations": [
         "preocuparse",
         "preocupación"
-      ]
+      ],
+      "example": "We worry about you, Tom.",
+      "exampleTranslation": "Nos preocupamos por ti, Tom."
     },
     {
       "id": "en-es.summer",
       "term": "summer",
       "translations": [
         "verano"
-      ]
+      ],
+      "example": "I'm going on vacation this summer.",
+      "exampleTranslation": "Me voy de vacaciones este verano."
     },
     {
       "id": "en-es.drink",
@@ -2238,28 +2841,36 @@
       "translations": [
         "beber",
         "bebida"
-      ]
+      ],
+      "example": "Tom was drinking coffee.",
+      "exampleTranslation": "Tom estaba bebiendo café."
     },
     {
       "id": "en-es.park",
       "term": "park",
       "translations": [
         "parque"
-      ]
+      ],
+      "example": "The park's not safe at night.",
+      "exampleTranslation": "El parque no es seguro de noche."
     },
     {
       "id": "en-es.inside",
       "term": "inside",
       "translations": [
         "dentro"
-      ]
+      ],
+      "example": "Tom is trapped inside.",
+      "exampleTranslation": "Tom está atrapado dentro."
     },
     {
       "id": "en-es.plant",
       "term": "plant",
       "translations": [
         "planta"
-      ]
+      ],
+      "example": "Fungi are closer to animals than to plants.",
+      "exampleTranslation": "Los hongos están más cerca de los animales que de las plantas."
     },
     {
       "id": "en-es.paint",
@@ -2267,7 +2878,9 @@
       "translations": [
         "pintar",
         "pintura"
-      ]
+      ],
+      "example": "Tom painted a mural.",
+      "exampleTranslation": "Tom pintó un mural."
     },
     {
       "id": "en-es.evening",
@@ -2276,28 +2889,36 @@
         "tarde",
         "noche"
       ],
-      "hint": "al final del día"
+      "hint": "al final del día",
+      "example": "The ocean was calm that evening.",
+      "exampleTranslation": "El océano estaba en calma esa tarde."
     },
     {
       "id": "en-es.son",
       "term": "son",
       "translations": [
         "hijo"
-      ]
+      ],
+      "example": "Tom is your son.",
+      "exampleTranslation": "Tom es tu hijo."
     },
     {
       "id": "en-es.bed",
       "term": "bed",
       "translations": [
         "cama"
-      ]
+      ],
+      "example": "I go to bed late.",
+      "exampleTranslation": "Me acuesto tarde."
     },
     {
       "id": "en-es.yesterday",
       "term": "yesterday",
       "translations": [
         "ayer"
-      ]
+      ],
+      "example": "It was colder yesterday.",
+      "exampleTranslation": "Ayer hizo más frío."
     },
     {
       "id": "en-es.tomorrow",
@@ -2305,28 +2926,36 @@
       "translations": [
         "mañana"
       ],
-      "hint": "el día después de hoy"
+      "hint": "el día después de hoy",
+      "example": "What will we eat tomorrow?",
+      "exampleTranslation": "¿Qué comeremos mañana?"
     },
     {
       "id": "en-es.window",
       "term": "window",
       "translations": [
         "ventana"
-      ]
+      ],
+      "example": "Could you shut the window?",
+      "exampleTranslation": "¿Podrías cerrar la ventana?"
     },
     {
       "id": "en-es.tree",
       "term": "tree",
       "translations": [
         "árbol"
-      ]
+      ],
+      "example": "This tree is an elm.",
+      "exampleTranslation": "Este árbol es un olmo."
     },
     {
       "id": "en-es.church",
       "term": "church",
       "translations": [
         "iglesia"
-      ]
+      ],
+      "example": "We didn't have a church wedding.",
+      "exampleTranslation": "No tuvimos una boda por la iglesia."
     },
     {
       "id": "en-es.season",
@@ -2334,7 +2963,9 @@
       "translations": [
         "estación",
         "temporada"
-      ]
+      ],
+      "example": "Let's finish the first season.",
+      "exampleTranslation": "Terminemos la primera temporada."
     },
     {
       "id": "en-es.floor",
@@ -2342,7 +2973,9 @@
       "translations": [
         "suelo",
         "piso"
-      ]
+      ],
+      "example": "What's this on the floor?",
+      "exampleTranslation": "¿Qué es esto en el suelo?"
     },
     {
       "id": "en-es.wide",
@@ -2356,7 +2989,9 @@
       "term": "below",
       "translations": [
         "abajo"
-      ]
+      ],
+      "example": "They watched the sun dip below the horizon.",
+      "exampleTranslation": "Vieron el sol hundirse bajo el horizonte."
     },
     {
       "id": "en-es.doctor",
@@ -2364,7 +2999,9 @@
       "translations": [
         "médico",
         "doctor"
-      ]
+      ],
+      "example": "Is the doctor in?",
+      "exampleTranslation": "¿Está el doctor?"
     },
     {
       "id": "en-es.sorry",
@@ -2372,42 +3009,54 @@
       "translations": [
         "perdón",
         "lo siento"
-      ]
+      ],
+      "example": "I'm sorry, did I ask you?",
+      "exampleTranslation": "Lo siento, ¿te pregunté a ti?"
     },
     {
       "id": "en-es.ready",
       "term": "ready",
       "translations": [
         "listo"
-      ]
+      ],
+      "example": "Are you ready to negotiate?",
+      "exampleTranslation": "¿Estás listo para negociar?"
     },
     {
       "id": "en-es.marry",
       "term": "marry",
       "translations": [
         "casarse"
-      ]
+      ],
+      "example": "Tom is married to a chef.",
+      "exampleTranslation": "Tom está casado con una chef."
     },
     {
       "id": "en-es.mile",
       "term": "mile",
       "translations": [
         "milla"
-      ]
+      ],
+      "example": "The road stretched on for miles.",
+      "exampleTranslation": "El camino se extendía por millas."
     },
     {
       "id": "en-es.card",
       "term": "card",
       "translations": [
         "tarjeta"
-      ]
+      ],
+      "example": "Tom got a credit card.",
+      "exampleTranslation": "Tom consiguió una tarjeta de crédito."
     },
     {
       "id": "en-es.quickly",
       "term": "quickly",
       "translations": [
         "rápidamente"
-      ]
+      ],
+      "example": "The storm passed quickly.",
+      "exampleTranslation": "La tormenta pasó rápidamente."
     },
     {
       "id": "en-es.beautiful",
@@ -2415,7 +3064,9 @@
       "translations": [
         "hermoso",
         "bonito"
-      ]
+      ],
+      "example": "Your aura is beautiful.",
+      "exampleTranslation": "Tu aura es hermosa."
     },
     {
       "id": "en-es.fear",
@@ -2423,21 +3074,27 @@
       "translations": [
         "miedo",
         "temer"
-      ]
+      ],
+      "example": "Do not fear the unknown.",
+      "exampleTranslation": "No temas a lo desconocido."
     },
     {
       "id": "en-es.television",
       "term": "television",
       "translations": [
         "televisión"
-      ]
+      ],
+      "example": "Bangladesh Television is a state-owned television network.",
+      "exampleTranslation": "Bangladesh Television es una cadena de televisión estatal."
     },
     {
       "id": "en-es.red",
       "term": "red",
       "translations": [
         "rojo"
-      ]
+      ],
+      "example": "The apple isn't red.",
+      "exampleTranslation": "La manzana no es roja."
     },
     {
       "id": "en-es.husband",
@@ -2445,21 +3102,27 @@
       "translations": [
         "esposo",
         "marido"
-      ]
+      ],
+      "example": "Tom loves his husband.",
+      "exampleTranslation": "Tom quiere a su esposo."
     },
     {
       "id": "en-es.bus",
       "term": "bus",
       "translations": [
         "autobús"
-      ]
+      ],
+      "example": "The bus is packed.",
+      "exampleTranslation": "El autobús está lleno."
     },
     {
       "id": "en-es.brother",
       "term": "brother",
       "translations": [
         "hermano"
-      ]
+      ],
+      "example": "You're my brother, Tom.",
+      "exampleTranslation": "Eres mi hermano, Tom."
     },
     {
       "id": "en-es.trip",
@@ -2473,14 +3136,18 @@
       "term": "beyond",
       "translations": [
         "más allá"
-      ]
+      ],
+      "example": "Is there life beyond Earth?",
+      "exampleTranslation": "¿Hay vida más allá de la Tierra?"
     },
     {
       "id": "en-es.sleep",
       "term": "sleep",
       "translations": [
         "dormir"
-      ]
+      ],
+      "example": "Cats sleep a lot.",
+      "exampleTranslation": "Los gatos duermen mucho."
     },
     {
       "id": "en-es.fish",
@@ -2488,7 +3155,9 @@
       "translations": [
         "pez",
         "pescado"
-      ]
+      ],
+      "example": "I'm not a fish.",
+      "exampleTranslation": "No soy un pez."
     },
     {
       "id": "en-es.touch",
@@ -2496,21 +3165,27 @@
       "translations": [
         "tocar"
       ],
-      "hint": "con la mano"
+      "hint": "con la mano",
+      "example": "Don't touch my mustache.",
+      "exampleTranslation": "No toques mi bigote."
     },
     {
       "id": "en-es.middle",
       "term": "middle",
       "translations": [
         "medio"
-      ]
+      ],
+      "example": "They found a middle ground.",
+      "exampleTranslation": "Encontraron un punto medio."
     },
     {
       "id": "en-es.deep",
       "term": "deep",
       "translations": [
         "profundo"
-      ]
+      ],
+      "example": "How deep is the pool?",
+      "exampleTranslation": "¿Qué profundidad tiene la piscina?"
     },
     {
       "id": "en-es.clean",
@@ -2518,21 +3193,27 @@
       "translations": [
         "limpio",
         "limpiar"
-      ]
+      ],
+      "example": "How do I clean a wound?",
+      "exampleTranslation": "¿Cómo limpio una herida?"
     },
     {
       "id": "en-es.star",
       "term": "star",
       "translations": [
         "estrella"
-      ]
+      ],
+      "example": "Stars guide the lost.",
+      "exampleTranslation": "Las estrellas guían a los perdidos."
     },
     {
       "id": "en-es.seat",
       "term": "seat",
       "translations": [
         "asiento"
-      ]
+      ],
+      "example": "Hop in the back seat.",
+      "exampleTranslation": "Sube al asiento trasero."
     },
     {
       "id": "en-es.throw",
@@ -2540,42 +3221,54 @@
       "translations": [
         "lanzar",
         "tirar"
-      ]
+      ],
+      "example": "Throw it all out.",
+      "exampleTranslation": "Tíralo todo."
     },
     {
       "id": "en-es.blue",
       "term": "blue",
       "translations": [
         "azul"
-      ]
+      ],
+      "example": "Why is Neptune blue?",
+      "exampleTranslation": "¿Por qué es azul Neptuno?"
     },
     {
       "id": "en-es.box",
       "term": "box",
       "translations": [
         "caja"
-      ]
+      ],
+      "example": "This box isn't heavy.",
+      "exampleTranslation": "Esta caja no es pesada."
     },
     {
       "id": "en-es.cold",
       "term": "cold",
       "translations": [
         "frío"
-      ]
+      ],
+      "example": "The soup got cold.",
+      "exampleTranslation": "La sopa se enfrió."
     },
     {
       "id": "en-es.baby",
       "term": "baby",
       "translations": [
         "bebé"
-      ]
+      ],
+      "example": "The baby is yours.",
+      "exampleTranslation": "El bebé es tuyo."
     },
     {
       "id": "en-es.sing",
       "term": "sing",
       "translations": [
         "cantar"
-      ]
+      ],
+      "example": "Elves love to sing.",
+      "exampleTranslation": "A los elfos les encanta cantar."
     },
     {
       "id": "en-es.fly.move",
@@ -2583,7 +3276,9 @@
       "translations": [
         "volar"
       ],
-      "hint": "moverse por el aire"
+      "hint": "moverse por el aire",
+      "example": "Not all birds fly.",
+      "exampleTranslation": "No todos los pájaros vuelan."
     },
     {
       "id": "en-es.fly.insect",
@@ -2591,21 +3286,27 @@
       "translations": [
         "mosca"
       ],
-      "hint": "el insecto"
+      "hint": "el insecto",
+      "example": "Flies are so annoying.",
+      "exampleTranslation": "Las moscas son muy molestas."
     },
     {
       "id": "en-es.hot",
       "term": "hot",
       "translations": [
         "caliente"
-      ]
+      ],
+      "example": "These are too hot.",
+      "exampleTranslation": "Estos están demasiado calientes."
     },
     {
       "id": "en-es.dog",
       "term": "dog",
       "translations": [
         "perro"
-      ]
+      ],
+      "example": "Dogs bark a lot.",
+      "exampleTranslation": "Los perros ladran mucho."
     },
     {
       "id": "en-es.hair",
@@ -2613,56 +3314,72 @@
       "translations": [
         "pelo",
         "cabello"
-      ]
+      ],
+      "example": "You have thick hair.",
+      "exampleTranslation": "Tienes el pelo grueso."
     },
     {
       "id": "en-es.restaurant",
       "term": "restaurant",
       "translations": [
         "restaurante"
-      ]
+      ],
+      "example": "It's a vegan restaurant.",
+      "exampleTranslation": "Es un restaurante vegano."
     },
     {
       "id": "en-es.dark",
       "term": "dark",
       "translations": [
         "oscuro"
-      ]
+      ],
+      "example": "These are dark times.",
+      "exampleTranslation": "Estos son tiempos oscuros."
     },
     {
       "id": "en-es.newspaper",
       "term": "newspaper",
       "translations": [
         "periódico"
-      ]
+      ],
+      "example": "It's a local newspaper.",
+      "exampleTranslation": "Es un periódico local."
     },
     {
       "id": "en-es.clock",
       "term": "clock",
       "translations": [
         "reloj"
-      ]
+      ],
+      "example": "The clock struck noon.",
+      "exampleTranslation": "El reloj dio las doce."
     },
     {
       "id": "en-es.weekend",
       "term": "weekend",
       "translations": [
         "fin de semana"
-      ]
+      ],
+      "example": "How about dinner this weekend?",
+      "exampleTranslation": "¿Qué tal una cena este fin de semana?"
     },
     {
       "id": "en-es.green",
       "term": "green",
       "translations": [
         "verde"
-      ]
+      ],
+      "example": "Tom's car is green.",
+      "exampleTranslation": "El coche de Tom es verde."
     },
     {
       "id": "en-es.song",
       "term": "song",
       "translations": [
         "canción"
-      ]
+      ],
+      "example": "Play a random song.",
+      "exampleTranslation": "Pon una canción al azar."
     },
     {
       "id": "en-es.ring.jewelry",
@@ -2670,7 +3387,9 @@
       "translations": [
         "anillo"
       ],
-      "hint": "joya para el dedo"
+      "hint": "joya para el dedo",
+      "example": "Did that ring you were looking for ever turn up?",
+      "exampleTranslation": "¿Apareció alguna vez ese anillo que buscabas?"
     },
     {
       "id": "en-es.ring.sound",
@@ -2678,14 +3397,18 @@
       "translations": [
         "sonar"
       ],
-      "hint": "hacer un sonido, como un timbre"
+      "hint": "hacer un sonido, como un timbre",
+      "example": "The doorbell rang unexpectedly.",
+      "exampleTranslation": "El timbre sonó inesperadamente."
     },
     {
       "id": "en-es.dead",
       "term": "dead",
       "translations": [
         "muerto"
-      ]
+      ],
+      "example": "Tom is dead to me.",
+      "exampleTranslation": "Tom está muerto para mí."
     },
     {
       "id": "en-es.afternoon",
@@ -2693,14 +3416,18 @@
       "translations": [
         "tarde"
       ],
-      "hint": "después del mediodía"
+      "hint": "después del mediodía",
+      "example": "I spent Sunday afternoon at home.",
+      "exampleTranslation": "Pasé la tarde del domingo en casa."
     },
     {
       "id": "en-es.clothes",
       "term": "clothes",
       "translations": [
         "ropa"
-      ]
+      ],
+      "example": "The clothes are wet.",
+      "exampleTranslation": "La ropa está mojada."
     },
     {
       "id": "en-es.dance",
@@ -2708,14 +3435,18 @@
       "translations": [
         "bailar",
         "baile"
-      ]
+      ],
+      "example": "She sang and danced.",
+      "exampleTranslation": "Ella cantó y bailó."
     },
     {
       "id": "en-es.sister",
       "term": "sister",
       "translations": [
         "hermana"
-      ]
+      ],
+      "example": "My sister is annoying.",
+      "exampleTranslation": "Mi hermana es molesta."
     },
     {
       "id": "en-es.rock",
@@ -2723,7 +3454,9 @@
       "translations": [
         "roca",
         "piedra"
-      ]
+      ],
+      "example": "These rocks are ancient.",
+      "exampleTranslation": "Estas rocas son antiguas."
     },
     {
       "id": "en-es.dream",
@@ -2731,49 +3464,63 @@
       "translations": [
         "sueño",
         "soñar"
-      ]
+      ],
+      "example": "You were in my dream.",
+      "exampleTranslation": "Estabas en mi sueño."
     },
     {
       "id": "en-es.easily",
       "term": "easily",
       "translations": [
         "fácilmente"
-      ]
+      ],
+      "example": "I get sunburned easily.",
+      "exampleTranslation": "Me quemo fácilmente con el sol."
     },
     {
       "id": "en-es.garden",
       "term": "garden",
       "translations": [
         "jardín"
-      ]
+      ],
+      "example": "There used to be a garden here.",
+      "exampleTranslation": "Antes había un jardín aquí."
     },
     {
       "id": "en-es.weight",
       "term": "weight",
       "translations": [
         "peso"
-      ]
+      ],
+      "example": "How can I lose weight fast?",
+      "exampleTranslation": "¿Cómo puedo perder peso rápido?"
     },
     {
       "id": "en-es.magazine",
       "term": "magazine",
       "translations": [
         "revista"
-      ]
+      ],
+      "example": "She writes music reviews for a magazine.",
+      "exampleTranslation": "Escribe reseñas musicales para una revista."
     },
     {
       "id": "en-es.shape",
       "term": "shape",
       "translations": [
         "forma"
-      ]
+      ],
+      "example": "Tom is in shape.",
+      "exampleTranslation": "Tom está en forma."
     },
     {
       "id": "en-es.sea",
       "term": "sea",
       "translations": [
         "mar"
-      ]
+      ],
+      "example": "The sea speaks softly.",
+      "exampleTranslation": "El mar habla suavemente."
     },
     {
       "id": "en-es.smile",
@@ -2781,21 +3528,27 @@
       "translations": [
         "sonreír",
         "sonrisa"
-      ]
+      ],
+      "example": "She smiled at the memory.",
+      "exampleTranslation": "Sonrió al recordarlo."
     },
     {
       "id": "en-es.suddenly",
       "term": "suddenly",
       "translations": [
         "de repente"
-      ]
+      ],
+      "example": "The sky turned gray suddenly.",
+      "exampleTranslation": "El cielo se volvió gris de repente."
     },
     {
       "id": "en-es.rich",
       "term": "rich",
       "translations": [
         "rico"
-      ]
+      ],
+      "example": "Only the rich get credit.",
+      "exampleTranslation": "Solo los ricos obtienen crédito."
     },
     {
       "id": "en-es.safe",
@@ -2803,42 +3556,54 @@
       "translations": [
         "seguro"
       ],
-      "hint": "sin peligro"
+      "hint": "sin peligro",
+      "example": "Be safe out there.",
+      "exampleTranslation": "Cuídate por ahí."
     },
     {
       "id": "en-es.heavy",
       "term": "heavy",
       "translations": [
         "pesado"
-      ]
+      ],
+      "example": "My phone is heavy.",
+      "exampleTranslation": "Mi teléfono es pesado."
     },
     {
       "id": "en-es.expensive",
       "term": "expensive",
       "translations": [
         "caro"
-      ]
+      ],
+      "example": "Why is it so expensive?",
+      "exampleTranslation": "¿Por qué es tan caro?"
     },
     {
       "id": "en-es.cheap",
       "term": "cheap",
       "translations": [
         "barato"
-      ]
+      ],
+      "example": "This is super cheap.",
+      "exampleTranslation": "Esto es baratísimo."
     },
     {
       "id": "en-es.edge",
       "term": "edge",
       "translations": [
         "borde"
-      ]
+      ],
+      "example": "Mary stood at the water's edge.",
+      "exampleTranslation": "Mary estaba al borde del agua."
     },
     {
       "id": "en-es.corner",
       "term": "corner",
       "translations": [
         "esquina"
-      ]
+      ],
+      "example": "We're at the corner of Park and Main.",
+      "exampleTranslation": "Estamos en la esquina de Park y Main."
     },
     {
       "id": "en-es.quiet",
@@ -2846,21 +3611,27 @@
       "translations": [
         "tranquilo",
         "callado"
-      ]
+      ],
+      "example": "Courage is quiet strength.",
+      "exampleTranslation": "El coraje es una fuerza tranquila."
     },
     {
       "id": "en-es.dangerous",
       "term": "dangerous",
       "translations": [
         "peligroso"
-      ]
+      ],
+      "example": "It's a dangerous time.",
+      "exampleTranslation": "Es una época peligrosa."
     },
     {
       "id": "en-es.sick",
       "term": "sick",
       "translations": [
         "enfermo"
-      ]
+      ],
+      "example": "Tom missed a lot of classes because he was sick.",
+      "exampleTranslation": "Tom faltó a muchas clases porque estaba enfermo."
     },
     {
       "id": "en-es.loud",
@@ -2869,7 +3640,9 @@
         "fuerte",
         "ruidoso"
       ],
-      "hint": "con mucho volumen"
+      "hint": "con mucho volumen",
+      "example": "I heard a loud thud.",
+      "exampleTranslation": "Oí un golpe fuerte."
     }
   ]
 }

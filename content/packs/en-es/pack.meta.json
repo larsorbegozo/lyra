@@ -4,7 +4,7 @@
     "formatVersion": 1,
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 1,
+    "version": 2,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {
@@ -19,6 +19,13 @@
         "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
         "license": "CC BY-SA 4.0",
         "attribution": "The Lyra authors"
+      },
+      {
+        "kind": "example",
+        "description": "English example sentences copied unchanged from Tatoeba's CC0 export (sentence ids in content/packs/en-es/examples.txt). Their Spanish translations were drafted with Claude (Anthropic) and are covered by the translation source above.",
+        "license": "CC0-1.0",
+        "url": "https://tatoeba.org/en/downloads",
+        "attribution": "Tatoeba contributors (CC0, no attribution required)"
       }
     ]
   }

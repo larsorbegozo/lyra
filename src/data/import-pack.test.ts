@@ -19,6 +19,7 @@ function pack(overrides: Record<string, unknown> = {}): Pack {
     sources: [
       { kind: 'word-list', description: 'List', license: 'CC0-1.0' },
       { kind: 'translation', description: 'Translations', license: 'CC0-1.0' },
+      { kind: 'example', description: 'Examples', license: 'CC0-1.0' },
     ],
     words: [
       { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
@@ -59,7 +60,7 @@ describe('importPack', () => {
       [],
     );
     expect(row).toMatchObject({ id: 'en:es', version: 1, imported_at: NOW.toISOString() });
-    expect(JSON.parse(row?.sources ?? '[]')).toHaveLength(2);
+    expect(JSON.parse(row?.sources ?? '[]')).toHaveLength(3);
   });
 
   it('ignores the same or an older version', async () => {
