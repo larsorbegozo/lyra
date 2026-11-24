@@ -1,0 +1,53 @@
+import { answer, createScheduler } from '@/core/learning';
+import type { GameResult } from '@/core/learning';
+import { planSession, recordAnswer, startSession } from '@/core/session';
+import type { SessionState } from '@/core/session';
+import { localDateOf } from '@/core/time/local-date';
+import { getDeviceId } from '@/data/device';
+import { newId } from '@/data/new-id';
+import { loadCard, loadSessionCandidates, loadWordPackInfo, saveAnswer } from '@/data/review-repository';
+import type { SqlDatabase } from '@/data/sql-database';
+
+/** Items in a session until the learner picks 10 / 20 / 30 in settings (design/DESIGN.md §14). */
+export const DEFAULT_SESSION_SIZE = 20;
+
+export interface SessionRunner {
+  /** Plans an Aprender session from what is due and what is new right now. */
+  begin(size?: number): Promise<SessionState>;
+  /**
+   * Takes a game's result for one word. The first attempt at a word in the session becomes a review event and an
+   * updated card, saved together before the session moves on, so an answer the learner saw confirmed is never lost.
+   * A retry after a mistake is practice only: it moves the session forward but stores nothing.
+   */
+  submit(state: SessionState, result: GameResult): Promise<SessionState>;
+}
+
+interface RunnerOptions {
+  db: SqlDatabase;
+  /** The current time; injected so tests control "now". */
+  now: () => Date;
+}
+
+/** Loads what every answer needs once (the scheduler and this device's id) and returns the runner. */
+export async function openSessionRunner({ db, now }: RunnerOptions): Promise<SessionRunner> {
+  const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
+  return {
+    async begin(size = DEFAULT_SESSION_SIZE) {
+      return startSession(planSession(await loadSessionCandidates(db, now(), size), size));
+    },
+    async submit(state, result) {
+      const at = now();
+      const recorded = recordAnswer(state, result.wordId, result.correct);
+      if (recorded.firstAttempt) {
+        const [card, pack, eventId] = await Promise.all([
+          loadCard(db, result.wordId),
+          loadWordPackInfo(db, result.wordId),
+          newId(db, at),
+        ]);
+        const next = answer(scheduler, card, result, { eventId, at, localDate: localDateOf(at), deviceId, ...pack });
+        await saveAnswer(db, next.event, next.card);
+      }
+      return recorded.state;
+    },
+  };
+}

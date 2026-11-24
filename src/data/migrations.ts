@@ -98,4 +98,15 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN example_audio_uri TEXT;
     `,
   },
+  {
+    version: 4,
+    sql: `
+      -- Facts about this install that never sync, such as the device id stamped on every review event.
+      -- Rows are written once and never changed or removed.
+      CREATE TABLE device_meta (
+        key TEXT PRIMARY KEY NOT NULL,
+        value TEXT NOT NULL
+      );
+    `,
+  },
 ];

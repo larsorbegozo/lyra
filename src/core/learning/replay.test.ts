@@ -23,7 +23,9 @@ function event(wordId: string, rating: Rating, answeredAt: string, id?: string):
     answeredAt,
     localDate: answeredAt.slice(0, 10),
     deviceId: 'device-a',
-    packVersion: '1',
+    targetLanguage: 'en',
+    learnerLanguage: 'es',
+    packVersion: 1,
   };
 }
 

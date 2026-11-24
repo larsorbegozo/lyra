@@ -1,0 +1,193 @@
+import type { CardPhase, CardState, Rating, ReviewEvent, SchedulerMemory } from '@/core/learning';
+import type { SessionCandidates } from '@/core/session';
+
+import type { SqlDatabase } from './sql-database';
+
+interface CardRow {
+  word_id: string;
+  phase: string;
+  due_at: string;
+  last_review_at: string | null;
+  reps: number;
+  lapses: number;
+  memory: string;
+}
+
+interface EventRow {
+  id: string;
+  word_id: string;
+  exercise_type: string;
+  rating: string;
+  correct: number;
+  hints_used: number;
+  response_time_ms: number;
+  answered_at: string;
+  local_date: string;
+  device_id: string;
+  target_language: string;
+  learner_language: string;
+  pack_version: number;
+}
+
+const PHASES: readonly CardPhase[] = ['new', 'learning', 'review', 'relearning'];
+const RATINGS: readonly Rating[] = ['again', 'hard', 'good', 'easy'];
+const SCHEDULE_STATUSES: readonly SchedulerMemory['scheduleStatus'][] = ['new', 'learning', 'review'];
+
+function oneOf<T extends string>(allowed: readonly T[], value: string, what: string): T {
+  const match = allowed.find((item) => item === value);
+  if (match === undefined) throw new Error(`Stored ${what} "${value}" is not one of ${allowed.join(', ')}.`);
+  return match;
+}
+
+function parseMemory(raw: string, wordId: string): SchedulerMemory {
+  const value: unknown = JSON.parse(raw);
+  if (typeof value !== 'object' || value === null) throw new Error(`Card "${wordId}" has no scheduler memory.`);
+  const field = (key: string): unknown => (value as Record<string, unknown>)[key];
+  const number = (key: string): number => {
+    const found = field(key);
+    if (typeof found !== 'number') throw new Error(`Card "${wordId}" has a bad scheduler memory (${key}).`);
+    return found;
+  };
+  return {
+    stability: number('stability'),
+    stabilityFast: number('stabilityFast'),
+    difficulty: number('difficulty'),
+    scheduledDays: number('scheduledDays'),
+    learningStep: number('learningStep'),
+    scheduleStatus: oneOf(SCHEDULE_STATUSES, String(field('scheduleStatus')), 'schedule status'),
+  };
+}
+
+function cardFromRow(row: CardRow): CardState {
+  return {
+    wordId: row.word_id,
+    phase: oneOf(PHASES, row.phase, 'card phase'),
+    dueAt: row.due_at,
+    lastReviewAt: row.last_review_at,
+    reps: row.reps,
+    lapses: row.lapses,
+    memory: parseMemory(row.memory, row.word_id),
+  };
+}
+
+function eventFromRow(row: EventRow): ReviewEvent {
+  return {
+    id: row.id,
+    wordId: row.word_id,
+    exerciseType: row.exercise_type,
+    rating: oneOf(RATINGS, row.rating, 'rating'),
+    correct: row.correct === 1,
+    hintsUsed: row.hints_used,
+    responseTimeMs: row.response_time_ms,
+    answeredAt: row.answered_at,
+    localDate: row.local_date,
+    deviceId: row.device_id,
+    targetLanguage: row.target_language,
+    learnerLanguage: row.learner_language,
+    packVersion: row.pack_version,
+  };
+}
+
+/**
+ * What a session can draw from: words due by `now` (most overdue first) and words never studied (in pack order),
+ * at most `limit` of each. Words dropped from their pack are left out.
+ */
+export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
+  const [due, fresh] = await Promise.all([
+    db.getAllAsync<{ word_id: string }>(
+      `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
+       WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
+      [now.toISOString(), limit],
+    ),
+    db.getAllAsync<{ id: string }>(
+      `SELECT w.id FROM words w
+       WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.word_id = w.id)
+       ORDER BY w.rowid LIMIT ?`,
+      [limit],
+    ),
+  ]);
+  return { dueWordIds: due.map((row) => row.word_id), newWordIds: fresh.map((row) => row.id) };
+}
+
+/** The cached card of a word, or null when it has never been answered. */
+export async function loadCard(db: SqlDatabase, wordId: string): Promise<CardState | null> {
+  const row = await db.getFirstAsync<CardRow>(
+    'SELECT word_id, phase, due_at, last_review_at, reps, lapses, memory FROM cards WHERE word_id = ?',
+    [wordId],
+  );
+  return row ? cardFromRow(row) : null;
+}
+
+/** The pack a word belongs to, as stamped on its review events. */
+export interface WordPackInfo {
+  targetLanguage: string;
+  learnerLanguage: string;
+  packVersion: number;
+}
+
+export async function loadWordPackInfo(db: SqlDatabase, wordId: string): Promise<WordPackInfo> {
+  const row = await db.getFirstAsync<{ target_language: string; learner_language: string; version: number }>(
+    `SELECT p.target_language, p.learner_language, p.version FROM words w JOIN word_packs p ON p.id = w.pack_id
+     WHERE w.id = ?`,
+    [wordId],
+  );
+  if (!row) throw new Error(`Word "${wordId}" is not installed.`);
+  return { targetLanguage: row.target_language, learnerLanguage: row.learner_language, packVersion: row.version };
+}
+
+/**
+ * Appends a review event and stores the card it produced, in one transaction: either both are saved or neither is,
+ * so the cached card never runs ahead of (or behind) the events it is derived from.
+ */
+export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: CardState): Promise<void> {
+  if (event.wordId !== card.wordId) throw new Error('An answer and its card must be for the same word.');
+  await db.withTransactionAsync(async () => {
+    await db.runAsync(
+      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+         answered_at, local_date, device_id, target_language, learner_language, pack_version)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        event.id,
+        event.wordId,
+        event.exerciseType,
+        event.rating,
+        event.correct ? 1 : 0,
+        event.hintsUsed,
+        event.responseTimeMs,
+        event.answeredAt,
+        event.localDate,
+        event.deviceId,
+        event.targetLanguage,
+        event.learnerLanguage,
+        event.packVersion,
+      ],
+    );
+    await db.runAsync(
+      `INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (word_id) DO UPDATE SET phase = excluded.phase, due_at = excluded.due_at,
+         last_review_at = excluded.last_review_at, reps = excluded.reps, lapses = excluded.lapses,
+         memory = excluded.memory`,
+      [card.wordId, card.phase, card.dueAt, card.lastReviewAt, card.reps, card.lapses, JSON.stringify(card.memory)],
+    );
+  });
+}
+
+/** Every stored review event, for rebuilding cards (replay) and, later, for sync. */
+export async function listReviewEvents(db: SqlDatabase): Promise<ReviewEvent[]> {
+  const rows = await db.getAllAsync<EventRow>(
+    `SELECT id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
+       device_id, target_language, learner_language, pack_version
+     FROM review_events ORDER BY answered_at, id`,
+    [],
+  );
+  return rows.map(eventFromRow);
+}
+
+/** Every cached card, keyed by word id. */
+export async function listCards(db: SqlDatabase): Promise<Map<string, CardState>> {
+  const rows = await db.getAllAsync<CardRow>(
+    'SELECT word_id, phase, due_at, last_review_at, reps, lapses, memory FROM cards',
+    [],
+  );
+  return new Map(rows.map((row) => [row.word_id, cardFromRow(row)]));
+}

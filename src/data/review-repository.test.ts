@@ -1,0 +1,107 @@
+import { answer, createScheduler } from '@/core/learning';
+import type { Scheduler } from '@/core/learning';
+
+import { getDeviceId } from './device';
+import { migrate } from './migrate';
+import { newId } from './new-id';
+import { listCards, listReviewEvents, loadCard, loadSessionCandidates, loadWordPackInfo, saveAnswer } from './review-repository';
+import type { SqlDatabase } from './sql-database';
+import { createTestDatabase } from './test-database';
+
+let scheduler: Scheduler;
+const now = new Date('2026-02-01T09:00:00.000Z');
+
+beforeAll(async () => {
+  scheduler = await createScheduler();
+});
+
+async function seeded(): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  await db.runAsync(
+    `INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
+     VALUES ('en:es', 'en', 'es', 3, 'Starter', '[]', '2026-01-01T00:00:00.000Z')`,
+    [],
+  );
+  for (const [id, deleted] of [['cat', null], ['dog', null], ['old', '2026-01-02T00:00:00.000Z']] as const) {
+    await db.runAsync(`INSERT INTO words (id, pack_id, term, translations, deleted_at) VALUES (?, 'en:es', ?, '["x"]', ?)`, [
+      id,
+      id,
+      deleted,
+    ]);
+  }
+  return db;
+}
+
+async function answered(db: SqlDatabase, wordId: string, correct: boolean, at: Date) {
+  const pack = await loadWordPackInfo(db, wordId);
+  return answer(
+    scheduler,
+    await loadCard(db, wordId),
+    { wordId, exerciseType: 'word-match', recallKind: 'recognition', correct, hintsUsed: 0, responseTimeMs: 900 },
+    { eventId: await newId(db, at), at, localDate: '2026-02-01', deviceId: await getDeviceId(db, at), ...pack },
+  );
+}
+
+describe('review repository', () => {
+  it('saves the event and its card together, and reads both back unchanged', async () => {
+    const db = await seeded();
+    const { event, card } = await answered(db, 'cat', true, now);
+    await saveAnswer(db, event, card);
+    expect(await listReviewEvents(db)).toEqual([event]);
+    expect(await loadCard(db, 'cat')).toEqual(card);
+    expect(event.packVersion).toBe(3);
+  });
+
+  it('saves neither when the event cannot be stored (same id twice)', async () => {
+    const db = await seeded();
+    const first = await answered(db, 'cat', true, now);
+    await saveAnswer(db, first.event, first.card);
+    const second = await answered(db, 'cat', false, new Date('2026-02-02T09:00:00.000Z'));
+    await expect(saveAnswer(db, { ...second.event, id: first.event.id }, second.card)).rejects.toThrow();
+    expect(await loadCard(db, 'cat')).toEqual(first.card);
+    expect(await listReviewEvents(db)).toHaveLength(1);
+  });
+
+  it('refuses an event and a card for different words', async () => {
+    const db = await seeded();
+    const { event, card } = await answered(db, 'cat', true, now);
+    await expect(saveAnswer(db, event, { ...card, wordId: 'dog' })).rejects.toThrow('same word');
+  });
+
+  it('lists due words (most overdue first) and new words, leaving out words dropped from the pack', async () => {
+    const db = await seeded();
+    const cat = await answered(db, 'cat', true, now);
+    await saveAnswer(db, cat.event, cat.card);
+    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWordIds: ['dog'] });
+    const later = new Date(Date.parse(cat.card.dueAt) + 1000);
+    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWordIds: ['dog'] });
+  });
+
+  it('refuses a stored card whose scheduler memory is damaged', async () => {
+    const db = await seeded();
+    const { event, card } = await answered(db, 'cat', true, now);
+    await saveAnswer(db, event, card);
+    await db.runAsync(`UPDATE cards SET memory = '{"stability":"lots"}' WHERE word_id = 'cat'`, []);
+    await expect(loadCard(db, 'cat')).rejects.toThrow('bad scheduler memory');
+    await expect(listCards(db)).rejects.toThrow('bad scheduler memory');
+  });
+});
+
+describe('device id and new ids', () => {
+  it('makes the device id once and keeps it', async () => {
+    const db = await seeded();
+    const first = await getDeviceId(db, now);
+    expect(await getDeviceId(db, new Date('2030-01-01T00:00:00.000Z'))).toBe(first);
+  });
+
+  it('makes distinct UUIDv7 ids that sort by time', async () => {
+    const db = await seeded();
+    const a = await newId(db, now);
+    const b = await newId(db, now);
+    const c = await newId(db, new Date(now.getTime() + 1));
+    expect(a).not.toBe(b);
+    expect(a).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(c > a && c > b).toBe(true);
+  });
+});
