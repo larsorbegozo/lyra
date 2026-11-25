@@ -9,13 +9,11 @@ import { FeedbackSheet } from '@/ui/feedback-sheet';
 import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { clock } from '../clock';
 import type { BoardProps } from '../game';
 import { OptionTile } from './option-tile';
 import { optionStatus, translationOf } from './round';
 import type { MeaningRound } from './round';
-
-/** Wall-clock milliseconds for the response time. Read in event handlers and initializers only, never while rendering. */
-const clock = (): number => Date.now();
 
 /**
  * Elige el significado: the word, four translations, one tap. The answer is reported on the tap; the feedback sheet

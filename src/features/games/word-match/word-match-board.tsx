@@ -6,6 +6,7 @@ import { haptics, play } from '@/ui/haptics';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { clock } from '../clock';
 import type { BoardProps } from '../game';
 import type { WordMatchRound } from './game';
 
@@ -18,9 +19,6 @@ import type { MatchPair, MatchSide, RoundState } from './round';
 const WRONG_MS = 600;
 
 type Flash = { term: string; translation: string } | null;
-
-/** Wall-clock milliseconds for response times. Read in event handlers only, never while rendering. */
-const clock = (): number => Date.now();
 
 function statusOf(round: RoundState, flash: Flash, side: MatchSide, wordId: string): MatchTileStatus {
   if (round.matched.has(wordId)) return 'matched';

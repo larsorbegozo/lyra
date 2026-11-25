@@ -2,13 +2,12 @@ import { useEffect } from 'react';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { AnswerTile } from '@/ui/answer-tile';
+import type { AnswerTileState } from '@/ui/answer-tile';
 import { spring } from '@/ui/theme';
-
-import type { OptionStatus } from './round';
 
 interface OptionTileProps {
   text: string;
-  status: OptionStatus;
+  status: AnswerTileState;
   onPress: () => void;
 }
 

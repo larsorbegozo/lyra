@@ -2,6 +2,7 @@
 // unit-tested. One word, a handful of translations, exactly one of them right.
 
 import type { StoredWord } from '@/data/word-repository';
+import type { AnswerTileState } from '@/ui/answer-tile';
 
 import { shuffle } from '../shuffle';
 
@@ -44,13 +45,11 @@ export function planMeaningRound(
   return { word, options: shuffle([{ wordId: word.id, text: translationOf(word) }, ...distractors], random) };
 }
 
-export type OptionStatus = 'idle' | 'correct' | 'wrong' | 'disabled';
-
 /**
  * How each tile looks once `chosen` (the option's word id, or null before the learner has tapped) is known. The right
  * tile is always revealed; a wrong choice shows its X; the rest dim.
  */
-export function optionStatus(round: MeaningRound, option: MeaningOption, chosen: string | null): OptionStatus {
+export function optionStatus(round: MeaningRound, option: MeaningOption, chosen: string | null): AnswerTileState {
   if (chosen === null) return 'idle';
   if (option.wordId === round.word.id) return 'correct';
   return option.wordId === chosen ? 'wrong' : 'disabled';
