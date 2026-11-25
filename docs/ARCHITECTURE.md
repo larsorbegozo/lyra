@@ -149,6 +149,14 @@ progress the next time it comes into view. A new device therefore downloads its 
 conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed: the schema is kept compatible with
 Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it is not adopted and phase 6 does not change.
 
+**Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
+`delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
+deletes the learner's `auth.users` row and the cascade removes their `review_events`. An Edge Function is not needed. The
+function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
+for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
+leave the server; the app still has no delete policy or privilege on `review_events`. Whether the phone keeps the studied
+progress as a guest or erases it too is decided in the app (design/DESIGN.md, Cuenta).
+
 ## Web
 
 Later, the same Expo code runs on web as the logged-in app, online-first (expo-sqlite on web is still alpha and needs
