@@ -1,63 +1,124 @@
+import { isValidElement } from 'react';
+
+import type { GameResult } from '@/core/learning';
 import { startSession } from '@/core/session';
-import type { SessionItem } from '@/core/session';
 import type { StoredWord } from '@/data/word-repository';
 
-import { planRound } from './plan-round';
+import { defineGame } from './game';
+import type { BoardAnswer, BoardProps, ItemRole } from './game';
+import { pickGame, planRound } from './plan-round';
+import { dictionary, testItem, testWord } from './test-words';
 
-const word = (id: string, term = id, translations = [`t-${id}`]): StoredWord => ({
-  id,
-  term,
-  translations,
-  hint: null,
-  example: null,
-  exampleTranslation: null,
-  audio: null,
-  exampleAudio: null,
-  packId: 'en:es',
+interface FakeRound {
+  words: readonly string[];
+  others: readonly string[];
+}
+const FakeBoard = (_props: BoardProps<FakeRound>) => null;
+
+/** A game that takes up to `size` words, for the roles given, and only words the filter accepts. */
+const fakeGame = (exerciseType: string, roles: ItemRole[], size: number, accepts = (_word: StoredWord) => true) =>
+  defineGame<FakeRound>({
+    exerciseType,
+    recallKind: 'recognition',
+    roles,
+    accepts,
+    roundSize: () => size,
+    planRound: (words, others) => ({ words: words.map((w) => w.id), others: others.map((w) => w.id) }),
+    Board: FakeBoard,
+  });
+
+const ids = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
+const words = dictionary(ids.map((id) => testWord(id)));
+const context = { fontScale: 1 };
+
+/** The props the round hands its board, for checking what a board's answer turns into. */
+function boardProps(round: ReturnType<typeof planRound>['round'], onResult: (result: GameResult) => void) {
+  const element = round.render({ onResult, onComplete: () => undefined });
+  if (!isValidElement<BoardProps<FakeRound>>(element)) throw new Error('A round renders one board element.');
+  return element.props;
+}
+
+describe('pickGame', () => {
+  const easy = fakeGame('easy', ['retry'], 3);
+  const choice = fakeGame('choice', ['new', 'review', 'retry'], 3, (word) => word.term !== 'w2');
+  const fallback = fakeGame('fallback', ['new', 'review', 'retry'], 3);
+  const games = [easy, choice, fallback];
+
+  it('takes the first game, in registry order, used for the item role', () => {
+    expect(pickGame(games, testItem('w1', 'new'), testWord('w1')).exerciseType).toBe('choice');
+    expect(pickGame(games, testItem('w1', 'review'), testWord('w1')).exerciseType).toBe('choice');
+    expect(pickGame(games, testItem('w1', 'new', true), testWord('w1')).exerciseType).toBe('easy');
+  });
+
+  it('skips a game that cannot show the word', () => {
+    expect(pickGame(games, testItem('w2', 'review'), testWord('w2')).exerciseType).toBe('fallback');
+  });
+
+  it('refuses a word no game can show', () => {
+    expect(() => pickGame([easy], testItem('w1', 'new'), testWord('w1'))).toThrow('No game can show "w1"');
+  });
 });
-const item = (wordId: string, kind: SessionItem['kind'] = 'new', retry = false): SessionItem => ({ wordId, kind, retry });
-const dictionary = (list: StoredWord[]) => new Map(list.map((w) => [w.id, w]));
-
-const ids = Array.from({ length: 8 }, (_, i) => `w${i + 1}`);
-const words = dictionary(ids.map((id) => word(id)));
-const fillers = [word('f1'), word('f2'), word('f3')];
 
 describe('planRound', () => {
-  it('takes five pairs from the head of the queue and introduces the new words not yet seen', () => {
-    const session = startSession([item('w1', 'review'), ...ids.slice(1).map((id) => item(id))]);
-    const round = planRound(session, words, fillers, new Set(['w2']), 1);
-    expect(round.pairs.map((pair) => pair.wordId)).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
-    expect(round.pairs.every((pair) => pair.rated)).toBe(true);
-    expect(round.intro.map((w) => w.id)).toEqual(['w3', 'w4', 'w5']);
+  it('takes as many items from the head of the queue as the game says fit, and introduces new words not yet seen', () => {
+    const session = startSession([testItem('w1', 'review'), ...ids.slice(1).map((id) => testItem(id))]);
+    const plan = planRound([fakeGame('g', ['new', 'review'], 4)], session, words, [], new Set(['w2']), context);
+    expect(plan.round.wordIds).toEqual(['w1', 'w2', 'w3', 'w4']);
+    expect(plan.intro.map((w) => w.id)).toEqual(['w3', 'w4']);
   });
 
-  it('never re-introduces a retry', () => {
-    const round = planRound(startSession([item('w1', 'new', true), item('w2'), item('w3')]), words, fillers, new Set(), 1);
-    expect(round.intro.map((w) => w.id)).toEqual(['w2', 'w3']);
-  });
-
-  it('uses fewer pairs at large font sizes and with long text', () => {
-    const session = startSession(ids.map((id) => item(id)));
-    expect(planRound(session, words, fillers, new Set(), 2).pairs).toHaveLength(3);
-    const long = dictionary([...words.values(), word('w1', 'w1', ['una traducción larguísima, de verdad'])]);
-    expect(planRound(session, long, fillers, new Set(), 1).pairs).toHaveLength(4);
-  });
-
-  it('adds unrated filler pairs when fewer than three words are left, never one already in the round', () => {
-    const round = planRound(startSession([item('f1', 'review')]), dictionary([...words.values(), fillers[0]]), fillers, new Set(), 1);
-    expect(round.pairs.map((pair) => [pair.wordId, pair.rated])).toEqual([
-      ['f1', true],
-      ['f2', false],
-      ['f3', false],
+  it('ends a round where the next item needs a different game', () => {
+    const session = startSession([testItem('w1'), testItem('w2', 'new', true), testItem('w3')]);
+    const games = [fakeGame('retries', ['retry'], 5), fakeGame('main', ['new'], 5)];
+    expect(planRound(games, session, words, [], new Set(), context).round.wordIds).toEqual(['w1']);
+    const afterFirst = startSession(session.queue.slice(1));
+    const retryRound = planRound(games, afterFirst, words, [], new Set(), context);
+    expect([retryRound.round.exerciseType, retryRound.round.wordIds, retryRound.intro]).toEqual([
+      'retries',
+      ['w2'],
+      [],
     ]);
   });
 
-  it('shows all translations of a word on its tile', () => {
-    const round = planRound(startSession([item('x')]), dictionary([word('x', 'save', ['guardar', 'ahorrar'])]), fillers, new Set(), 1);
-    expect(round.pairs[0].translation).toBe('guardar / ahorrar');
+  it('always takes at least the head item, and never more than the run', () => {
+    const session = startSession(ids.slice(0, 2).map((id) => testItem(id, 'review')));
+    expect(planRound([fakeGame('g', ['review'], 0)], session, words, [], new Set(), context).round.wordIds).toEqual([
+      'w1',
+    ]);
+    expect(planRound([fakeGame('g', ['review'], 9)], session, words, [], new Set(), context).round.wordIds).toEqual([
+      'w1',
+      'w2',
+    ]);
+  });
+
+  it('hands the game the other words without any word of the round', () => {
+    const session = startSession([testItem('w1', 'review')]);
+    const others = [testWord('w1'), testWord('f1')];
+    const plan = planRound([fakeGame('g', ['review'], 3)], session, words, others, new Set(), context);
+    expect(boardProps(plan.round, () => undefined).round.others).toEqual(['f1']);
   });
 
   it('refuses a queued word that was not loaded', () => {
-    expect(() => planRound(startSession([item('missing')]), words, fillers, new Set(), 1)).toThrow('not loaded');
+    const session = startSession([testItem('missing')]);
+    expect(() => planRound([fakeGame('g', ['new'], 3)], session, words, [], new Set(), context)).toThrow('not loaded');
+  });
+});
+
+describe('defineGame', () => {
+  const session = startSession([testItem('w1', 'review')]);
+  const answer: BoardAnswer = { wordId: 'w1', correct: true, hintsUsed: 0, responseTimeMs: 900 };
+
+  it('stamps every answer with the game exercise type and recall kind', () => {
+    const plan = planRound([fakeGame('stamped', ['review'], 3)], session, words, [], new Set(), context);
+    const results: GameResult[] = [];
+    boardProps(plan.round, (result) => results.push(result)).onAnswer(answer);
+    expect(results).toEqual([{ ...answer, exerciseType: 'stamped', recallKind: 'recognition' }]);
+  });
+
+  it('refuses an answer for a word the round does not rate', () => {
+    const plan = planRound([fakeGame('g', ['review'], 3)], session, words, [testWord('f1')], new Set(), context);
+    expect(() => boardProps(plan.round, () => undefined).onAnswer({ ...answer, wordId: 'f1' })).toThrow(
+      'does not rate',
+    );
   });
 });

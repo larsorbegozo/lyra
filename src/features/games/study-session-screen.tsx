@@ -16,7 +16,6 @@ import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useStudySession } from './use-study-session';
-import { WordMatchBoard } from './word-match/word-match-board';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 
@@ -56,7 +55,7 @@ export function StudySessionScreen() {
       ]}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      {(phase.kind === 'intro' || phase.kind === 'match') && (
+      {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
       <ScrollView contentContainerStyle={styles.content}>
@@ -85,10 +84,9 @@ export function StudySessionScreen() {
           </Animated.View>
         )}
 
-        {phase.kind === 'match' && (
-          <Animated.View key={phase.round} entering={enter} style={styles.stack}>
-            <ThemedText variant="heading">{t('wordMatch.prompt')}</ThemedText>
-            <WordMatchBoard pairs={phase.pairs} onResult={study.onResult} onComplete={study.onRoundComplete} />
+        {phase.kind === 'play' && (
+          <Animated.View key={phase.roundNumber} entering={enter}>
+            {phase.round.render({ onResult: study.onResult, onComplete: study.onRoundComplete })}
           </Animated.View>
         )}
 

@@ -69,6 +69,10 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.
+- Games are registered in `src/features/games/registry.ts`, easiest first; each declares its exercise type, recall kind, the
+  items it serves (new, review, retry) and the words it can show. A board reports answers without its exercise type or
+  recall kind; the registry adds them. Games so far (decided by Lars, 24 November 2026): Word Match, Elige el significado,
+  Completa la frase, all recognition.
 - Scheduler fuzz is off or seeded, so replaying the same events on any device produces identical card state.
   A test proves it (replay determinism) and must stay green.
 - Any change to the rating policy or the scheduler wrapper comes with a unit test for the new behavior.
@@ -193,8 +197,6 @@ Graphify indexes `larsorbegozo/lyra` from `main`. Use it for code structure; use
 Recorded here so nobody assumes them. Remove a line once it is decided and written into the rules above.
 
 - Regional Spanish: plain `es` for everyone for now; add `es-MX`, `es-AR` etc. overrides only when real wording differs.
-- Games after Word Match (the first game, decided 24 November 2026): pick before phase 5, games that work for any language
-  pair where possible.
 - Google Play: personal account created after November 13, 2023, so production needs a closed test with 12 testers opted in
   for 14 continuous days. Decided by Lars (24 November 2026): the account and the tester checklist wait until the app is close
   to 1.0.0; plan for the 14 days when scheduling the release.

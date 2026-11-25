@@ -1,0 +1,23 @@
+// Test-only builders for session words and items, shared by the games' unit tests.
+import type { SessionItem } from '@/core/session';
+import type { StoredWord } from '@/data/word-repository';
+
+export const testWord = (id: string, term = id, translations: readonly string[] = [`t-${id}`]): StoredWord => ({
+  id,
+  term,
+  translations,
+  hint: null,
+  example: null,
+  exampleTranslation: null,
+  audio: null,
+  exampleAudio: null,
+  packId: 'en:es',
+});
+
+export const testItem = (wordId: string, kind: SessionItem['kind'] = 'new', retry = false): SessionItem => ({
+  wordId,
+  kind,
+  retry,
+});
+
+export const dictionary = (list: readonly StoredWord[]): Map<string, StoredWord> => new Map(list.map((w) => [w.id, w]));

@@ -1,56 +1,69 @@
-import type { SessionState } from '@/core/session';
+import type { SessionItem, SessionState } from '@/core/session';
 import type { StoredWord } from '@/data/word-repository';
 
-import { MIN_PAIRS, pairsPerRound } from './word-match/round';
-import type { MatchPair } from './word-match/round';
+import { roleOf } from './game';
+import type { Game, GameRound, RoundContext } from './game';
 
 export interface PlannedRound {
   /** New words to introduce on a GameCard before the round (design/DESIGN.md §14), in order. */
   intro: StoredWord[];
-  pairs: MatchPair[];
+  round: GameRound;
 }
 
-const translationOf = (word: StoredWord) => word.translations.join(' / ');
-
-const toPair = (word: StoredWord, rated: boolean): MatchPair => ({
-  wordId: word.id,
-  term: word.term,
-  translation: translationOf(word),
-  hint: word.hint,
-  rated,
-});
+/**
+ * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The
+ * order of `games` is the order of preference, so the registry lists easier games first.
+ */
+export function pickGame(games: readonly Game[], item: SessionItem, word: StoredWord): Game {
+  const role = roleOf(item);
+  const game = games.find((candidate) => candidate.roles.includes(role) && candidate.accepts(word));
+  if (!game) throw new Error(`No game can show "${word.id}" as a ${role} item.`);
+  return game;
+}
 
 /**
- * The next Word Match round from the head of the session queue: as many pairs as fit the font size and text length,
- * an intro card for each new word not yet introduced, and unrated filler pairs when fewer than MIN_PAIRS words are left.
+ * The next round from the head of the session queue. The head item picks the game; the round then takes the following
+ * items that would get the same game, as many as the game says fit. New words in it not yet introduced get an intro
+ * card first. `others` are pack words outside the session, which games may use as distractors or unrated fillers.
  */
 export function planRound(
+  games: readonly Game[],
   session: SessionState,
   words: ReadonlyMap<string, StoredWord>,
-  fillers: readonly StoredWord[],
+  others: readonly StoredWord[],
   introduced: ReadonlySet<string>,
-  fontScale: number,
+  context: RoundContext,
 ): PlannedRound {
   const lookup = (wordId: string) => {
     const word = words.get(wordId);
     if (!word) throw new Error(`Word "${wordId}" was not loaded for this session.`);
     return word;
   };
-  // Two steps: the longest text among the words that could fit decides how many actually fit (long text, fewer pairs).
-  const head = session.queue.slice(0, pairsPerRound(fontScale, 0));
-  const longest = Math.max(
-    0,
-    ...head.map((item) => Math.max(lookup(item.wordId).term.length, translationOf(lookup(item.wordId)).length)),
+  const [head] = session.queue;
+  if (head === undefined) throw new Error('The session has nothing left to plan.');
+  const game = pickGame(games, head, lookup(head.wordId));
+
+  const run: SessionItem[] = [];
+  for (const item of session.queue) {
+    if (pickGame(games, item, lookup(item.wordId)) !== game) break;
+    run.push(item);
+  }
+  const fits = game.roundSize(
+    run.map((item) => lookup(item.wordId)),
+    context,
   );
-  const items = session.queue.slice(0, pairsPerRound(fontScale, longest));
+  const size = Math.max(1, Math.min(run.length, fits));
+  const items = run.slice(0, size);
 
   const inRound = new Set(items.map((item) => item.wordId));
-  const fill = fillers.filter((word) => !inRound.has(word.id)).slice(0, Math.max(0, MIN_PAIRS - items.length));
-
   return {
     intro: items
       .filter((item) => item.kind === 'new' && !item.retry && !introduced.has(item.wordId))
       .map((item) => lookup(item.wordId)),
-    pairs: [...items.map((item) => toPair(lookup(item.wordId), true)), ...fill.map((word) => toPair(word, false))],
+    round: game.plan(
+      items.map((item) => lookup(item.wordId)),
+      others.filter((word) => !inRound.has(word.id)),
+      context,
+    ),
   };
 }
