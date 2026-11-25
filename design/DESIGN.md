@@ -433,6 +433,12 @@ From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avat
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), daily goal progress. Nothing else above the fold.
 
+**Phase 4 Home** (built 24 November 2026): the brand ("Lyra" in `display`, the tagline in `textMuted`), the Aprender card
+(`title` "Aprender", what the next session holds, "12 nuevas · 2 repasos" or "Nada pendiente por ahora.", and the
+primary "Empezar"), and the pack size as a caption. The counts are planned exactly as the session runner plans the
+session and refresh whenever Home comes back into view. The constellation, streak, gems, daily goal and Repaso join it
+when their features exist; until then they are left out, not shown empty.
+
 ### Session (Aprender and Repaso)
 
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count

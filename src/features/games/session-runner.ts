@@ -1,7 +1,7 @@
 import { answer, createScheduler } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
 import { planSession, recordAnswer, startSession } from '@/core/session';
-import type { SessionState } from '@/core/session';
+import type { SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
@@ -22,6 +22,18 @@ export interface SessionRunner {
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
 }
 
+/**
+ * The items of the next Aprender session, as `begin()` will plan them. Home uses it to say what the session holds, so
+ * the card and the session can never disagree.
+ */
+export async function planNextSession(
+  db: SqlDatabase,
+  now: Date,
+  size: number = DEFAULT_SESSION_SIZE,
+): Promise<SessionItem[]> {
+  return planSession(await loadSessionCandidates(db, now, size), size);
+}
+
 interface RunnerOptions {
   db: SqlDatabase;
   /** The current time; injected so tests control "now". */
@@ -33,7 +45,7 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   return {
     async begin(size = DEFAULT_SESSION_SIZE) {
-      return startSession(planSession(await loadSessionCandidates(db, now(), size), size));
+      return startSession(await planNextSession(db, now(), size));
     },
     async submit(state, result) {
       const at = now();

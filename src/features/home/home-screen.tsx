@@ -1,111 +1,95 @@
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, Stack } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { router } from 'expo-router';
+import type { TFunction } from 'i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { audioSource } from '@/data/audio-source';
-import { countWords, listWords } from '@/data/word-repository';
-import type { StoredWord } from '@/data/word-repository';
-import { useClipPlayer } from '@/features/audio/use-clip-player';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
+import { screenGutter, space, useTheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
 
-const SAMPLE_SIZE = 5;
+import { useNextSession } from './use-next-session';
+import type { NextSession } from './use-next-session';
 
-interface ListenButtonProps {
-  /** The recording to play, or null when the pack has none (then nothing is shown). */
-  clip: number | null;
-  label: string;
-  accessibilityLabel: string;
-  onPlay: (clip: number) => void;
+/** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
+function summarize(next: NextSession, t: TFunction): string {
+  if (next.status === 'loading') return t('home.counting');
+  if (next.status === 'failed') return t('home.countFailed');
+  const parts = [
+    next.newWords > 0 ? t('home.newWords', { count: next.newWords }) : null,
+    next.reviews > 0 ? t('home.reviews', { count: next.reviews }) : null,
+  ].filter((part): part is string => part !== null);
+  if (parts.length === 0) return t('home.nothingDue');
+  return parts.length === 2 ? t('home.both', { first: parts[0], second: parts[1] }) : parts[0];
 }
 
-function ListenButton({ clip, label, accessibilityLabel, onPlay }: ListenButtonProps) {
-  if (clip === null) return null;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      onPress={() => onPlay(clip)}
-      style={styles.listenButton}
-    >
-      <Text style={styles.listenText}>{label}</Text>
-    </Pressable>
-  );
-}
-
-// Placeholder until the design session (design/DESIGN.md): shows what is stored, so the pack can be checked on the phone.
+/**
+ * Home (design/DESIGN.md §14), as far as phase 4 goes: the brand, and the Aprender card as the one primary action.
+ * The constellation, streak, gems and daily goal join it when their features exist (no empty placeholders).
+ */
 export function HomeScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const { db, startupMs } = useDatabase();
-  const [wordCount, setWordCount] = useState<number | null>(null);
-  const [sample, setSample] = useState<readonly StoredWord[]>([]);
-  const { play } = useClipPlayer();
-
-  useEffect(() => {
-    let active = true;
-    Promise.all([countWords(db), listWords(db, SAMPLE_SIZE)]).then(
-      ([count, words]) => {
-        if (!active) return;
-        setWordCount(count);
-        setSample(words);
-      },
-      (error: unknown) => console.error('The stored words could not be read.', error),
-    );
-    return () => {
-      active = false;
-    };
-  }, [db]);
+  const next = useNextSession(db);
+  const summary = summarize(next, t);
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>{APP_NAME}</Text>
-      <Text>{t('app.tagline')}</Text>
-      <Button variant="primary" label={t('home.learn')} onPress={() => router.push('/session')} />
-      {__DEV__ && <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />}
-      {wordCount !== null && (
-        <>
-          <Text style={styles.line}>{t('home.wordsReady', { count: wordCount })}</Text>
-          <Text>{t('home.startedIn', { ms: startupMs })}</Text>
-        </>
+    <ScrollView
+      style={{ backgroundColor: theme.colors.background }}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+      ]}
+    >
+      <Stack.Screen options={{ headerShown: false }} />
+      <View style={styles.brand}>
+        <ThemedText variant="display" accessibilityRole="header">
+          {APP_NAME}
+        </ThemedText>
+        <ThemedText variant="body" color="textMuted">
+          {t('app.tagline')}
+        </ThemedText>
+      </View>
+
+      <View
+        style={[
+          styles.card,
+          theme.elevation[1],
+          { backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl },
+        ]}
+      >
+        <ThemedText variant="title">{t('home.learnTitle')}</ThemedText>
+        <ThemedText variant="body" color="textMuted">
+          {summary}
+        </ThemedText>
+        <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
+      </View>
+
+      {next.status === 'ready' && next.totalWords > 0 && (
+        <ThemedText variant="caption" color="textMuted">
+          {t('home.packSize', { count: next.totalWords })}
+        </ThemedText>
       )}
-      {sample.map((word) => {
-        const wordClip = audioSource(word.packId, word.audio);
-        const sentenceClip = audioSource(word.packId, word.exampleAudio);
-        return (
-          <View key={word.id} style={styles.word}>
-            <Text style={styles.term}>{`${word.term} = ${word.translations.join(' / ')}`}</Text>
-            {word.example !== null && <Text>{word.example}</Text>}
-            {word.exampleTranslation !== null && <Text>{word.exampleTranslation}</Text>}
-            <View style={styles.listen}>
-              <ListenButton
-                clip={wordClip}
-                label={t('home.listenWord')}
-                accessibilityLabel={t('home.listenWordFor', { term: word.term })}
-                onPlay={play}
-              />
-              <ListenButton
-                clip={sentenceClip}
-                label={t('home.listenSentence')}
-                accessibilityLabel={t('home.listenSentenceFor', { term: word.term })}
-                onPlay={play}
-              />
-            </View>
-          </View>
-        );
-      })}
+
+      {__DEV__ && (
+        <View style={styles.dev}>
+          <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />
+          <ThemedText variant="caption" color="textMuted">
+            {t('home.startedIn', { ms: startupMs })}
+          </ThemedText>
+        </View>
+      )}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8 },
-  title: { fontSize: 32, fontWeight: '700' },
-  line: { marginTop: 16 },
-  word: { alignItems: 'center', marginTop: 12 },
-  term: { fontWeight: '600' },
-  listen: { flexDirection: 'row', gap: 16 },
-  listenButton: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 8 },
-  listenText: { textDecorationLine: 'underline' },
+  content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
+  brand: { gap: space.s1 },
+  card: { gap: space.s3, padding: space.s6 },
+  dev: { alignItems: 'center', gap: space.s1 },
 });
