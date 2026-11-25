@@ -1,11 +1,10 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { getSupabase } from '@/data/supabase';
 import { Button } from '@/ui/button';
 import { CodeField } from '@/ui/code-field';
 import { ScreenHeader } from '@/ui/screen-header';
@@ -16,6 +15,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
 import { useAuthSession } from './use-auth-session';
+import { useSupabaseClient } from './use-supabase-client';
 import { useResendCooldown } from './use-resend-cooldown';
 
 /** What the screen can tell the learner: a failure from Supabase, or a code that is not complete yet. */
@@ -212,18 +212,6 @@ export function AccountView({ auth }: { auth: AuthClient }) {
   return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} />;
 }
 
-/** The auth client, or null when the app was built without its Supabase settings (study still works without it). */
-function useAuthClient(): AuthClient | null {
-  return useMemo(() => {
-    try {
-      return getSupabase().auth;
-    } catch (error) {
-      console.error('Sign-in is unavailable.', error);
-      return null;
-    }
-  }, []);
-}
-
 /**
  * Account (design/DESIGN.md §14): "Guardar mi progreso". Signing in is optional, never needed to study, and uses an
  * emailed code instead of a password. Reached from the Cuenta button on Home.
@@ -232,7 +220,7 @@ export function AccountScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const auth = useAuthClient();
+  const client = useSupabaseClient();
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView
@@ -241,12 +229,12 @@ export function AccountScreen() {
       >
         <ScreenHeader title={t('account.title')} closeLabel={t('account.close')} onClose={() => router.back()} />
         <View style={styles.body}>
-          {auth === null ? (
+          {client === null ? (
             <ThemedText variant="body" color="textMuted">
               {t('account.unavailable')}
             </ThemedText>
           ) : (
-            <AccountView auth={auth} />
+            <AccountView auth={client.auth} />
           )}
         </View>
       </ScrollView>

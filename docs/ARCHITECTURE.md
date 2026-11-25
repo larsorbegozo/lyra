@@ -129,7 +129,14 @@ learner of Norwegian never holds Finnish.
 
 ## Sync (phase 6)
 
-Upload unsynced events in batches to one Edge Function that inserts them idempotently (duplicate ids ignored). A new
+Upload unsynced events in batches, inserting them into `review_events` with `ON CONFLICT (id) DO NOTHING` so a repeated
+upload is harmless (duplicate ids ignored). **Decided 25 November 2026: the app inserts directly through Supabase's
+API, protected by Row Level Security (a learner can only insert their own rows; there is no update or delete), instead
+of through an Edge Function.** That is one less thing to deploy and keeps the one idempotent path. An Edge Function comes
+when the server must validate or compute something from events (league scores, `CLAUDE.md`). Which events the server has is
+kept in the local `event_uploads` table (`review_events` can never be updated, so the mark cannot live on the event).
+Uploading runs while a learner is signed in: after signing in, when the app returns to the foreground and when a session
+ends; offline or failing just leaves the events waiting. A new
 device downloads its events and replays them. Two devices reviewing the same word produce an ordered replay, not a merge
 conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed: the schema is kept compatible with
 Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it is not adopted and phase 6 does not change.

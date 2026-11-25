@@ -196,7 +196,7 @@
     "otherEmail": "Usar otro correo",
     "signedInTitle": "Sesión iniciada",
     "signedInAs": "Tu cuenta es {{email}}.",
-    "syncSoon": "Guardar tu progreso en la nube llegará pronto.",
+    "syncSoon": "Tus respuestas se suben a tu cuenta cuando hay conexión.",
     "signOut": "Cerrar sesión",
     "signOutNote": "Cerrar sesión no borra nada de lo que has estudiado en este teléfono.",
     "errors": {

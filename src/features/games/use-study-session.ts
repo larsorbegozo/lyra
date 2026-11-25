@@ -9,6 +9,7 @@ import { getWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadSky } from '@/features/constellation/load-sky';
 import type { Sky } from '@/features/constellation/sky';
+import { requestSync } from '@/features/sync/syncer';
 import { haptics, play as playHaptic } from '@/ui/haptics';
 
 import type { GameRound } from './game';
@@ -104,6 +105,8 @@ export function useStudySession(db: SqlDatabase): StudySession {
         : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
     setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary });
     playHaptic(haptics.sessionComplete);
+    // Once the last answer is saved, the signed-in learner's answers go up. Nothing here waits for it.
+    void state.saving.then(requestSync);
   }, [db]);
 
   const advance = useCallback(() => {

@@ -58,6 +58,9 @@ function parseMemory(raw: string, wordId: string): SchedulerMemory {
   };
 }
 
+const EVENT_COLUMNS = `id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
+  device_id, target_language, learner_language, pack_version`;
+
 function cardFromRow(row: CardRow): CardState {
   return {
     wordId: row.word_id,
@@ -175,9 +178,7 @@ export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: Card
 /** Every stored review event, for rebuilding cards (replay) and, later, for sync. */
 export async function listReviewEvents(db: SqlDatabase): Promise<ReviewEvent[]> {
   const rows = await db.getAllAsync<EventRow>(
-    `SELECT id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
-       device_id, target_language, learner_language, pack_version
-     FROM review_events ORDER BY answered_at, id`,
+    `SELECT ${EVENT_COLUMNS} FROM review_events ORDER BY answered_at, id`,
     [],
   );
   return rows.map(eventFromRow);
@@ -195,10 +196,29 @@ export async function listCards(db: SqlDatabase): Promise<Map<string, CardState>
 /** The latest answers to one word, newest first, for its history. */
 export async function listWordEvents(db: SqlDatabase, wordId: string, limit: number): Promise<ReviewEvent[]> {
   const rows = await db.getAllAsync<EventRow>(
-    `SELECT id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
-       device_id, target_language, learner_language, pack_version
-     FROM review_events WHERE word_id = ? ORDER BY answered_at DESC, id DESC LIMIT ?`,
+    `SELECT ${EVENT_COLUMNS} FROM review_events WHERE word_id = ? ORDER BY answered_at DESC, id DESC LIMIT ?`,
     [wordId, limit],
   );
   return rows.map(eventFromRow);
+}
+
+/** The oldest events the server has not received yet, at most `limit`, in the order they were answered. */
+export async function listUnuploadedEvents(db: SqlDatabase, limit: number): Promise<ReviewEvent[]> {
+  const rows = await db.getAllAsync<EventRow>(
+    `SELECT ${EVENT_COLUMNS} FROM review_events e
+     WHERE NOT EXISTS (SELECT 1 FROM event_uploads u WHERE u.event_id = e.id)
+     ORDER BY answered_at, id LIMIT ?`,
+    [limit],
+  );
+  return rows.map(eventFromRow);
+}
+
+/** Records that the server has these events. Marking one twice is harmless. */
+export async function markEventsUploaded(db: SqlDatabase, eventIds: readonly string[], uploadedAt: string): Promise<void> {
+  if (eventIds.length === 0) return;
+  const rows = eventIds.map(() => '(?, ?)').join(', ');
+  await db.runAsync(
+    `INSERT OR IGNORE INTO event_uploads (event_id, uploaded_at) VALUES ${rows}`,
+    eventIds.flatMap((id) => [id, uploadedAt]),
+  );
 }
