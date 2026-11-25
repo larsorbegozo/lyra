@@ -69,7 +69,7 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.
-- Games are registered in `src/features/games/registry.ts`, easiest first; each declares its exercise type, recall kind, the
+- Games are registered in `src/features/games/registry.ts`, in order of preference; each declares its exercise type, recall kind, the
   items it serves (new, review, retry) and the words it can show. A board reports answers without its exercise type or
   recall kind; the registry adds them. Games so far (decided by Lars, 24 November 2026): Word Match, Elige el significado,
   Completa la frase, all recognition.

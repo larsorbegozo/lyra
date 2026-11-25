@@ -68,6 +68,10 @@
   "chooseMeaning": {
     "prompt": "¿Qué significa?"
   },
+  "completeSentence": {
+    "prompt": "Completa la frase.",
+    "blank": "espacio en blanco"
+  },
   "study": {
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
