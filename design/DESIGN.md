@@ -520,8 +520,8 @@ Decided when building it (phase 4):
   "other (Los demás)". This is not a "hint used" for the rating.
 - **New words** get their GameCard (word, translation, hint, example, both recordings, "Seguir") right before the round
   they first appear in. The word's recording plays once when its card appears (§7); everything else waits for a tap.
-- **Session end (until the results screen with the constellation exists):** "Sesión completa", how many words were right
-  on the first try, "Listo" and "Seguir" (another session).
+- **Session end:** the results screen (§14, "Session results"): "Sesión completa", the chapter's constellation lighting up,
+  how many words were right on the first try, "Listo" and "Seguir" (another session).
 
 ### Elige el significado (second game)
 
@@ -566,6 +566,16 @@ than one pack exists.
 The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
 static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
 Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Seguir" if more is available).
+
+**Built 25 November 2026, as decided with Lars:** the title ("Sesión completa"), the constellation with the chapter's title under
+it, then "N de M a la primera", "N palabras nuevas" and "N palabras avanzaron de estado" (a line with a count of 0 is left out);
+when the next reviews are due and the streak join in a later change. Each star the session brightened takes a step of
+`duration.slow`, whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); in each step the line joining the star to
+the one learned before it draws first, then the star cross-fades from how bright it was to how bright it is. The chapter shown
+is the one the session brightened most (the one being worked on if tied). Tapping the sky jumps to the end; reduce motion
+shows the end at once; the frame-time watchdog (22 ms average over a second, shared with the ambient pulse) ends it early.
+The only haptic is the existing "session complete" one, with no tick per star. If the sky cannot be read, the results show
+only the answers.
 
 ### Learn
 

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import {
   cancelAnimation,
   useDerivedValue,
-  useFrameCallback,
   useReducedMotion,
   useSharedValue,
   withRepeat,
@@ -10,10 +9,10 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
+import { useFrameWatchdog } from './use-frame-watchdog';
+
 const PULSE_LOW = 0.45;
 const PULSE_HALF_MS = 1100;
-/** Ambient animation stops if frames average slower than this over a second: below 45 fps (design/DESIGN.md §6). */
-const SLOW_FRAME_MS = 22;
 
 /**
  * A value that pulses between 1 and `PULSE_LOW` while `active` (for the stars that are due) until the screen is left. It stays still with reduce
@@ -22,9 +21,7 @@ const SLOW_FRAME_MS = 22;
 export function useAmbientPulse(active: boolean) {
   const pulse = useSharedValue(1);
   const reduceMotion = useReducedMotion();
-  const stopped = useSharedValue(false);
-  const elapsed = useSharedValue(0);
-  const frames = useSharedValue(0);
+  const stopped = useFrameWatchdog(active);
 
   useEffect(() => {
     if (!active || reduceMotion) return;
@@ -37,18 +34,6 @@ export function useAmbientPulse(active: boolean) {
       pulse.value = 1;
     };
   }, [active, reduceMotion, pulse]);
-
-  useFrameCallback((frame) => {
-    if (!active || stopped.value || frame.timeSincePreviousFrame === null) return;
-    elapsed.value += frame.timeSincePreviousFrame;
-    frames.value += 1;
-    if (elapsed.value < 1000) return;
-    if (elapsed.value / frames.value > SLOW_FRAME_MS) {
-      stopped.value = true;
-    }
-    elapsed.value = 0;
-    frames.value = 0;
-  });
 
   // Once stopped the stars hold full strength, so nothing about them changes and nothing redraws.
   return useDerivedValue(() => (stopped.value ? 1 : pulse.value));

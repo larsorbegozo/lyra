@@ -7,6 +7,8 @@ import type { SessionState } from '@/core/session';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
+import { loadSky } from '@/features/constellation/load-sky';
+import type { Sky } from '@/features/constellation/sky';
 import { haptics, play as playHaptic } from '@/ui/haptics';
 
 import type { GameRound } from './game';
@@ -14,6 +16,8 @@ import { planRound } from './plan-round';
 import { GAMES } from './registry';
 import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
+import { summarizeSession } from './session-summary';
+import type { SessionSummary } from './session-summary';
 
 /** Pack words outside the session that games can use as distractors or unrated fillers. */
 const OTHERS_POOL = 40;
@@ -24,7 +28,8 @@ export type StudyPhase =
   | { kind: 'failed' }
   | { kind: 'intro'; card: StoredWord; remaining: StoredWord[]; round: GameRound; roundNumber: number }
   | { kind: 'play'; round: GameRound; roundNumber: number }
-  | { kind: 'results'; correct: number; total: number };
+  /** `summary` is null when the sky could not be read: the results then show only the answers. */
+  | { kind: 'results'; correct: number; total: number; summary: SessionSummary | null };
 
 export interface StudySession {
   phase: StudyPhase;
@@ -47,9 +52,21 @@ interface Live {
   introduced: Set<string>;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
+  /** The sky as the session found it, for the results screen to show what the session changed. */
+  skyBefore: Sky | null;
   /** Answers are saved one after another, in the order they were given. */
   saving: Promise<void>;
   roundNumber: number;
+}
+
+/** The sky only decorates the results, so a sky that cannot be read costs the results their constellation, not the session. */
+async function readSky(db: SqlDatabase): Promise<Sky | null> {
+  try {
+    return await loadSky(db);
+  } catch (error) {
+    console.error('The sky could not be read for the results.', error);
+    return null;
+  }
 }
 
 /**
@@ -67,6 +84,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
     others: [],
     introduced: new Set(),
     firstAnswers: new Map(),
+    skyBefore: null,
     saving: Promise.resolve(),
     roundNumber: 0,
   });
@@ -76,12 +94,22 @@ export function useStudySession(db: SqlDatabase): StudySession {
     setPhase({ kind: 'failed' });
   }, []);
 
+  const finish = useCallback(async () => {
+    const state = live.current;
+    const answers = [...state.firstAnswers.values()];
+    const skyAfter = state.skyBefore === null ? null : await readSky(db);
+    const summary =
+      state.skyBefore === null || skyAfter === null
+        ? null
+        : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
+    setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary });
+    playHaptic(haptics.sessionComplete);
+  }, [db]);
+
   const advance = useCallback(() => {
     const state = live.current;
     if (isSessionComplete(state.session)) {
-      const answers = [...state.firstAnswers.values()];
-      setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length });
-      playHaptic(haptics.sessionComplete);
+      finish().catch(fail);
       return;
     }
     const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, { fontScale });
@@ -93,7 +121,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
         ? { kind: 'play', round: plan.round, roundNumber: state.roundNumber }
         : { kind: 'intro', card, remaining, round: plan.round, roundNumber: state.roundNumber },
     );
-  }, [fontScale]);
+  }, [fontScale, finish, fail]);
 
   // Callers show the loading phase first; the first session starts in it.
   const start = useCallback(async () => {
@@ -110,6 +138,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
     state.words = words;
     state.others = pool.filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
+    state.skyBefore = await readSky(db);
     setSession(next);
     advance();
   }, [db, advance]);

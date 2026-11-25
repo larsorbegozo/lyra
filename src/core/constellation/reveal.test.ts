@@ -1,0 +1,90 @@
+import { revealSteps, sessionGains, sessionReveal } from './reveal';
+import type { ChapterSky } from './reveal';
+
+const sky = (levels: Record<string, 0 | 1 | 2 | 3>, lines: [string, string][] = []): ChapterSky => ({
+  stars: Object.entries(levels).map(([id, level]) => ({ id, level })),
+  lines,
+});
+
+describe('revealSteps', () => {
+  it('lists the stars the session brightened, in the order the words were first answered', () => {
+    const before = sky({ a: 0, b: 1, c: 2, d: 0 });
+    const after = sky({ a: 1, b: 2, c: 3, d: 0 });
+    expect(revealSteps(before, after, ['c', 'a', 'b']).map(({ id, from, to }) => [id, from, to])).toEqual([
+      ['c', 2, 3],
+      ['a', 0, 1],
+      ['b', 1, 2],
+    ]);
+  });
+
+  it('skips stars that did not get brighter, were not answered, or are not in the chapter', () => {
+    const before = sky({ a: 2, b: 1, c: 0 });
+    const after = sky({ a: 1, b: 1, c: 1 });
+    expect(revealSteps(before, after, ['a', 'b', 'elsewhere'])).toEqual([]);
+  });
+
+  it('attaches the line the session added that ends at a star', () => {
+    const before = sky({ a: 1, b: 0, c: 0 }, []);
+    const after = sky({ a: 1, b: 1, c: 1 }, [['a', 'b'], ['b', 'c']]);
+    expect(revealSteps(before, after, ['b', 'c']).map((step) => step.line)).toEqual([['a', 'b'], ['b', 'c']]);
+  });
+
+  it('does not redraw a line that was already there, and gives the first star of a chapter no line', () => {
+    const before = sky({ a: 1, b: 1, c: 0 }, [['a', 'b']]);
+    const after = sky({ a: 2, b: 1, c: 1 }, [['a', 'b'], ['b', 'c']]);
+    expect(revealSteps(before, after, ['a', 'c']).map((step) => [step.id, step.line])).toEqual([
+      ['a', null],
+      ['c', ['b', 'c']],
+    ]);
+  });
+
+  it('starts every star at level 0 when the chapter had no sky before', () => {
+    expect(revealSteps(undefined, sky({ a: 1 }), ['a'])).toEqual([{ id: 'a', from: 0, to: 1, line: null }]);
+  });
+});
+
+describe('sessionReveal', () => {
+  const before = [sky({ a: 0, b: 0 }), sky({ c: 0, d: 0 })];
+
+  it('shows the chapter the session brightened the most', () => {
+    const after = [sky({ a: 1, b: 0 }), sky({ c: 1, d: 1 })];
+    expect(sessionReveal(before, after, ['a', 'c', 'd'], 0).chapter).toBe(1);
+  });
+
+  it('prefers the chapter being worked on when two are tied', () => {
+    const after = [sky({ a: 1, b: 0 }), sky({ c: 1, d: 0 })];
+    expect(sessionReveal(before, after, ['a', 'c'], 1).chapter).toBe(1);
+    expect(sessionReveal(before, after, ['a', 'c'], 0).chapter).toBe(0);
+  });
+
+  it('shows the chapter being worked on, with nothing to reveal, when no star got brighter', () => {
+    expect(sessionReveal(before, before, ['a', 'c'], 1)).toEqual({ chapter: 1, steps: [] });
+  });
+});
+
+describe('sessionGains', () => {
+  const before = new Map([
+    ['a', 'learning'],
+    ['b', 'familiar'],
+    ['c', 'mastered'],
+  ] as const);
+
+  it('counts words met for the first time and known words that reached a higher state', () => {
+    const after = new Map([
+      ['a', 'familiar'],
+      ['b', 'familiar'],
+      ['c', 'mastered'],
+      ['n1', 'learning'],
+      ['n2', 'learning'],
+    ] as const);
+    expect(sessionGains(before, after, ['a', 'b', 'c', 'n1', 'n2'])).toEqual({ newWords: 2, movedUp: 1 });
+  });
+
+  it('counts a word that fell back as neither', () => {
+    expect(sessionGains(before, new Map([['b', 'learning']] as const), ['b'])).toEqual({ newWords: 0, movedUp: 0 });
+  });
+
+  it('counts only the words answered in the session', () => {
+    expect(sessionGains(before, new Map([['a', 'mastered']] as const), [])).toEqual({ newWords: 0, movedUp: 0 });
+  });
+});

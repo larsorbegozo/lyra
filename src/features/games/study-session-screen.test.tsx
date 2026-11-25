@@ -96,6 +96,14 @@ describe('StudySessionScreen', () => {
     await playThrough(db);
 
     expect(screen.getByText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
+    // Every word of this first session was new, and all of them come from the first chapter, whose sky is lit.
+    const [firstChapter] = BUNDLED_PACKS[0]!.chapters;
+    expect(screen.getByText(`${DEFAULT_SESSION_SIZE} palabras nuevas.`)).toBeOnTheScreen();
+    expect(
+      screen.getByRole('image', {
+        name: `Constelación de ${firstChapter!.title}: ${DEFAULT_SESSION_SIZE} de ${firstChapter!.wordIds.length} estrellas encendidas`,
+      }),
+    ).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
