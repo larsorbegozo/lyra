@@ -647,8 +647,9 @@ Signing in is optional and never needed to study. It uses an emailed code, never
   there are two `ghost` buttons: "Reenviar código" and "Usar otro correo".
   Supabase allows one code per address every 60 seconds, so the resend button stays enabled but reads "Reenviar código en N
   segundos" and does nothing until it reaches zero.
-- **Signed in:** "Sesión iniciada", the address, a line saying the answers go up to the account when there is a
-  connection (they are sent in the background, never block studying, and wait on the phone while offline), "Cerrar sesión" as
+- **Signed in:** "Sesión iniciada", the address, a line saying the answers are saved to the account when there
+  is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
+  waits while offline), "Cerrar sesión" as
   `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an

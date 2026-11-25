@@ -145,4 +145,17 @@ export const MIGRATIONS: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 7,
+    sql: `
+      -- How far this phone has read an account's events from the server, so a restore only asks for what is new.
+      -- 'received_at' is the server's own timestamp, kept exactly as sent, and with the event id it marks the last event
+      -- read. Local only; unlike the events it is updated as the restore goes on.
+      CREATE TABLE download_cursors (
+        user_id TEXT PRIMARY KEY NOT NULL,
+        received_at TEXT NOT NULL,
+        event_id TEXT NOT NULL
+      );
+    `,
+  },
 ];

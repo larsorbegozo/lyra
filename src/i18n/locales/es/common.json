@@ -196,7 +196,7 @@
     "otherEmail": "Usar otro correo",
     "signedInTitle": "Sesión iniciada",
     "signedInAs": "Tu cuenta es {{email}}.",
-    "syncSoon": "Tus respuestas se suben a tu cuenta cuando hay conexión.",
+    "syncSoon": "Tus respuestas se guardan en tu cuenta cuando hay conexión, y las recuperas al iniciar sesión en otro teléfono.",
     "signOut": "Cerrar sesión",
     "signOutNote": "Cerrar sesión no borra nada de lo que has estudiado en este teléfono.",
     "errors": {

@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { createScheduler } from '@/core/learning';
+import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
-import { sendEventsToSupabase } from '@/data/supabase-events';
+import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -11,20 +13,26 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { createSyncer, setSyncRequest } from './syncer';
 
 /**
- * While a learner is signed in, sends the answers the server has not received yet: right after signing in, whenever the
- * app comes back to the foreground, and when a study session ends (`requestSync`). Offline or failing is normal: the
- * answers stay on the phone and go up on the next try. Studying never waits for it.
+ * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
+ * answers the phone does not have (a new phone, or another one the learner studies on) and rebuilds the cards they change,
+ * then it sends the answers the server does not have. It runs right after signing in, whenever the app comes back to the
+ * foreground, and when a study session ends (`requestSync`). Offline or failing is normal: nothing is lost and the next
+ * try carries on. Studying never waits for it.
  */
 function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
   const { db } = useDatabase();
   const session = useAuthSession(client.auth);
-  const signedIn = session.status === 'signedIn';
+  const userId = session.status === 'signedIn' ? session.userId : null;
 
   useEffect(() => {
-    if (!signedIn) return;
+    if (userId === null) return;
     const send = sendEventsToSupabase(client);
+    const fetchPage = fetchEventsFromSupabase(client);
+    const now = () => new Date();
+    const scheduler = createScheduler();
     const request = createSyncer(async () => {
-      await uploadPendingEvents(db, send, () => new Date());
+      await restoreEvents(db, await scheduler, userId, fetchPage, now);
+      await uploadPendingEvents(db, send, now);
     });
     setSyncRequest(request);
     request();
@@ -35,7 +43,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       subscription.remove();
       setSyncRequest(null);
     };
-  }, [signedIn, db, client]);
+  }, [userId, db, client]);
 
   return null;
 }
