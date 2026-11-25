@@ -1,8 +1,10 @@
-// Turns a pack folder (pack.meta.json + glosses.txt + its frequency word list) into the pack file.
+// Turns a pack folder (pack.meta.json + glosses.txt + chapters.txt + its frequency word list) into the pack file.
 // Shared by `npm run build:pack` and content/packs.test.ts, so the line format is parsed in exactly one place.
 // A pack folder is `content/packs/<target>-<learner>/`; nothing here knows which languages a pack teaches.
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
+
+const { readChapters, wordId } = require('./chapters-file.cjs');
 
 /** Word -> frequency rank (1 = most frequent), from a CSV whose first column is the word. */
 function readWordRanks(csvPath) {
@@ -117,7 +119,20 @@ function buildPack(packDir) {
   for (const id of examples.keys()) {
     if (!wordIds.has(id)) throw new Error(`examples.txt: "${id}" is not a word of this pack`);
   }
-  return { ...header, words };
+
+  const chaptersPath = join(packDir, 'chapters.txt');
+  if (!existsSync(chaptersPath)) throw new Error(`${chaptersPath} is missing: write topics.txt, then run \`npm run build:chapters\``);
+  const chapters = readChapters(chaptersPath).map(({ id, title, words: keys }) => ({
+    id,
+    title,
+    wordIds: keys.map((key) => wordId(key, idPrefix)),
+  }));
+  for (const chapter of chapters) {
+    for (const id of chapter.wordIds) {
+      if (!wordIds.has(id)) throw new Error(`chapters.txt: "${id}" in "${chapter.id}" is not a word of this pack`);
+    }
+  }
+  return { ...header, words, chapters };
 }
 
 /** A markdown table of every word, its accepted answers and its example, for reading the whole pack at a glance. */

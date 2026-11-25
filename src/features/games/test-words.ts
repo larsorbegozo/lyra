@@ -12,6 +12,7 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   audio: null,
   exampleAudio: null,
   packId: 'en:es',
+  chapterId: null,
 });
 
 export const testItem = (wordId: string, kind: SessionItem['kind'] = 'new', retry = false): SessionItem => ({

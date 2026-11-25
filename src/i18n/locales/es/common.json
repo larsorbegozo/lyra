@@ -166,7 +166,8 @@
     "previous": "Capítulo anterior",
     "next": "Capítulo siguiente",
     "label_one": "Constelación del capítulo {{chapter}}: {{count}} de {{total}} estrellas encendida",
-    "label_other": "Constelación del capítulo {{chapter}}: {{count}} de {{total}} estrellas encendidas",
+    "label_other": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendidas",
+    "progress": "{{title}} · {{count}} de {{total}}",
     "open": "{{label}}. Toca para abrir tu constelación."
   }
 }

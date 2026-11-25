@@ -318,14 +318,14 @@ The brand idea, and an honest map of what you know.
 
 **Built in phase 5 (25 November 2026), as decided with Lars:**
 
-- **Chapters, provisionally:** the pack has no chapters in its data yet, so a chapter is every 20 consecutive words of the pack
-  in the order it teaches them (`CHAPTER_SIZE` in `src/core/constellation`). When packs define chapters, they replace this
-  rule and nothing else changes.
+- **Chapters come from the pack:** a chapter is one of the pack's own chapters (a topic at one level, in the pack's data), in
+  the order the pack teaches them. Its title ("Casa y comida 1") names it on Home, with how many of its words are lit, and
+  on the sky screen, with "Capítulo 3 de 21" under it.
 - **The chapter you are working on** is the one holding the word first answered most recently, or the first chapter.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
-  along the sky like a constellation instead of crossing it. Words are taught in pack order, so neighbours in the pack
-  are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
+  along the sky like a constellation instead of crossing it. Words are taught in their chapter's order, so neighbours in the
+  chapter are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
 - **Stars:** level 0 a dim outline (r 3, 50%); level 1 a soft glow (white, 75%, blurred halo); level 2 bright white with a
   glow; level 3 `star` gold with a glow and a ring (r 10). Level is the state's step minus one while a review is due; the
   due stars pulse together between 100% and 45% every 2.2 s (still with reduce motion). Colors: `starlight` and `star`.
@@ -554,8 +554,8 @@ to the sentence. The sentence never plays before the answer, since it would say 
 
 ### Constelación (the sky, built 25 November 2026)
 
-Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of "Capítulo 3 de 20"),
-the chapter's constellation (live, tappable) and the chapter's twenty words as the same rows as the word list (§14 Learn).
+Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
+the chapter's constellation (live, tappable) and the chapter's words as the same rows as the word list (§14 Learn).
 It opens on the chapter you are working on. The whole sky of all packs and a pack view with its chapters join it when more
 than one pack exists.
 

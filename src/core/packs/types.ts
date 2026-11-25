@@ -1,7 +1,7 @@
-// The word pack file format (version 1): one JSON file per (target language, learner's language) pair.
+// The word pack file format (version 2): one JSON file per (target language, learner's language) pair.
 // Packs are content, not code: a new language pair is a new file, never a code change (CLAUDE.md, Languages).
 
-export const PACK_FORMAT_VERSION = 1;
+export const PACK_FORMAT_VERSION = 2;
 
 /** What a source record vouches for. Every kind a pack actually uses must have at least one source. */
 export const SOURCE_KINDS = ['word-list', 'translation', 'example', 'audio', 'image'] as const;
@@ -43,6 +43,19 @@ export interface PackWord {
   image?: string;
 }
 
+/**
+ * A group of words taught together: a topic at one level (design/DESIGN.md §9, docs/ARCHITECTURE.md, Chapters). The pack
+ * lists its chapters in teaching order, and a chapter lists its words in the order they are taught.
+ */
+export interface PackChapter {
+  /** Stable across pack versions, unique inside the pack. */
+  id: string;
+  /** In the learner's language, for example `Casa y comida 1`. */
+  title: string;
+  /** Ids of the words of this chapter. Every word of the pack is in exactly one chapter. */
+  wordIds: readonly string[];
+}
+
 export interface Pack {
   formatVersion: typeof PACK_FORMAT_VERSION;
   /** BCP 47 code of the language taught, for example `en`. */
@@ -54,4 +67,6 @@ export interface Pack {
   title: string;
   sources: readonly PackSource[];
   words: readonly PackWord[];
+  /** In teaching order: the order new words are taught is the chapters' order, then each chapter's `wordIds`. */
+  chapters: readonly PackChapter[];
 }

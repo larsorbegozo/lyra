@@ -1,5 +1,5 @@
 import { PACK_FORMAT_VERSION, SOURCE_KINDS } from './types';
-import type { Pack, PackSource, PackWord, SourceKind } from './types';
+import type { Pack, PackChapter, PackSource, PackWord, SourceKind } from './types';
 
 /** Thrown for a pack that breaks the format. `issues` lists every problem found, each with its path. */
 export class PackFormatError extends Error {
@@ -121,6 +121,17 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image };
 }
 
+function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {
+  const o = c.object(raw, path, ['id', 'title', 'wordIds']);
+  if (!o) return null;
+  const id = c.text(o.id, `${path}.id`);
+  const title = c.text(o.title, `${path}.title`);
+  const items = c.list(o.wordIds, `${path}.wordIds`);
+  const wordIds = items?.map((item, i) => c.text(item, `${path}.wordIds[${i}]`));
+  if (!id || !title || !wordIds || !wordIds.every((wordId): wordId is string => wordId !== null)) return null;
+  return { id, title, wordIds };
+}
+
 function parseTranslations(raw: unknown, path: string, c: Checker): readonly string[] | null {
   const items = c.list(raw, path);
   if (!items) return null;
@@ -150,6 +161,26 @@ function requireUniqueIds(words: readonly PackWord[], c: Checker): void {
   }
 }
 
+/** Chapter ids are unique, and every word is taught in exactly one chapter, so the teaching order covers the pack. */
+function requireChaptersCoverWords(chapters: readonly PackChapter[], words: readonly PackWord[], c: Checker): void {
+  const chapterIds = new Set<string>();
+  const taughtIn = new Map<string, string>();
+  const known = new Set(words.map((word) => word.id));
+  for (const chapter of chapters) {
+    if (chapterIds.has(chapter.id)) c.fail('chapters', `duplicate chapter id "${chapter.id}"`);
+    chapterIds.add(chapter.id);
+    for (const wordId of chapter.wordIds) {
+      if (!known.has(wordId)) c.fail(`chapters.${chapter.id}`, `"${wordId}" is not a word of this pack`);
+      const first = taughtIn.get(wordId);
+      if (first !== undefined) c.fail(`chapters.${chapter.id}`, `"${wordId}" is already in chapter "${first}"`);
+      taughtIn.set(wordId, chapter.id);
+    }
+  }
+  for (const word of words) {
+    if (!taughtIn.has(word.id)) c.fail('chapters', `word "${word.id}" is in no chapter`);
+  }
+}
+
 /** Validates data that crossed a boundary (a file, a download) and returns it typed, or throws PackFormatError. */
 export function parsePack(input: unknown): Pack {
   const c = new Checker();
@@ -161,6 +192,7 @@ export function parsePack(input: unknown): Pack {
     'title',
     'sources',
     'words',
+    'chapters',
   ]);
   if (!o) throw new PackFormatError(c.issues);
 
@@ -178,11 +210,15 @@ export function parsePack(input: unknown): Pack {
   const rawWords = c.list(o.words, 'words') ?? [];
   const words = rawWords.map((w, i) => parseWord(w, `words[${i}]`, c)).filter((w) => w !== null);
 
+  const rawChapters = c.list(o.chapters, 'chapters') ?? [];
+  const chapters = rawChapters.map((chapter, i) => parseChapter(chapter, `chapters[${i}]`, c)).filter((chapter) => chapter !== null);
+
   requireSources(sources, words, c);
   requireUniqueIds(words, c);
+  requireChaptersCoverWords(chapters, words, c);
 
   if (c.issues.length > 0 || !targetLanguage || !learnerLanguage || !title || typeof version !== 'number') {
     throw new PackFormatError(c.issues);
   }
-  return { formatVersion: PACK_FORMAT_VERSION, targetLanguage, learnerLanguage, version, title, sources, words };
+  return { formatVersion: PACK_FORMAT_VERSION, targetLanguage, learnerLanguage, version, title, sources, words, chapters };
 }

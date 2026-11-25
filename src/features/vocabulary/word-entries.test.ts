@@ -13,6 +13,7 @@ const word = (id: string, term: string, translations: string[]): StoredWord => (
   audio: null,
   exampleAudio: null,
   packId: 'en:es',
+  chapterId: null,
 });
 
 const card = (wordId: string, phase: CardState['phase'], stability: number, dueAt: string): CardState => ({

@@ -4,20 +4,8 @@ import type { ReviewEvent, WordState } from '../learning';
 // each one is and which stars are joined. Pure and deterministic, so a chapter looks the same on every device and after a
 // reinstall. Nothing here draws; the Skia view in src/ui does.
 
-/**
- * Words per chapter. Until packs define their own chapters in their data, a chapter is this many consecutive words of
- * the pack, in the order the pack teaches them.
- */
-export const CHAPTER_SIZE = 20;
-
 /** The shape of a constellation card (width over height), shared by the layout and the view so they always agree. */
 export const SKY_ASPECT = 4 / 3;
-
-export function splitChapters<T>(items: readonly T[], size: number = CHAPTER_SIZE): T[][] {
-  const chapters: T[][] = [];
-  for (let start = 0; start < items.length; start += size) chapters.push(items.slice(start, start + size));
-  return chapters;
-}
 
 export interface Point {
   /** 0 (left) to 1 (right). */

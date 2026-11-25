@@ -1,30 +1,15 @@
 import type { ReviewEvent } from '../learning';
 import {
-  CHAPTER_SIZE,
   SKY_ASPECT,
   constellationLines,
   currentChapter,
   layoutStars,
   learningOrder,
   nearestStar,
-  splitChapters,
   starLevel,
 } from './constellation';
 
 const ids = Array.from({ length: 20 }, (_, i) => `en-es.word${i}`);
-
-describe('splitChapters', () => {
-  it('cuts consecutive chapters of 20, the last one shorter', () => {
-    const chapters = splitChapters(Array.from({ length: 45 }, (_, i) => i));
-    expect(chapters.map((chapter) => chapter.length)).toEqual([20, 20, 5]);
-    expect(chapters[1]?.[0]).toBe(20);
-    expect(CHAPTER_SIZE).toBe(20);
-  });
-
-  it('gives no chapters for no words', () => {
-    expect(splitChapters([])).toEqual([]);
-  });
-});
 
 describe('layoutStars', () => {
   it('gives the same points for the same ids, however often it runs', () => {

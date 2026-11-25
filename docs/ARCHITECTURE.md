@@ -48,7 +48,7 @@ as versioned files from Supabase Storage.
 ## Sessions
 
 - **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then new words
-  in pack order; reviews fill the space when new words run out. A wrong first try brings the word back once, three items
+  from one chapter, in teaching order; reviews fill the space when that chapter runs out of new words. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
 - **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt
   saves the event and the card in one transaction (`saveAnswer`) before the session moves on. Retries store nothing.
@@ -61,8 +61,10 @@ as versioned files from Supabase Storage.
 - **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
   first session works without a connection; other packs download.
-  The file format (version 1) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
-  with a missing source or license for any kind of content it uses. One word is one sense: two senses of a term are two
+  The file format (version 2) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
+  with a missing source or license for any kind of content it uses. A pack lists its `chapters` in teaching order, each
+  with its word ids, and every word is in exactly one; `importPack` stores each word's chapter and its place in that
+  order, and the app reads words by it (never by `rowid`). One word is one sense: two senses of a term are two
   words with their own ids and cards. The `translations` of a word are equivalent answers (synonyms, regional variants),
   all accepted. A word may carry a `hint` that tells its sense apart; `findAmbiguousWords` lists the words that clash, so
   a text game shows the hint for those and an image game ignores it. Examples need an `example` source: the en-es pack

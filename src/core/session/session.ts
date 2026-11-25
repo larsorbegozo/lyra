@@ -15,20 +15,32 @@ export const REVIEW_SHARE = 0.6;
 /** A wrong word comes back this many items later (or at the end of a shorter session). */
 export const RETRY_GAP = 3;
 
+/** A word never studied, with the chapter that teaches it (null for a word installed before packs had chapters). */
+export interface NewWordCandidate {
+  wordId: string;
+  chapterId: string | null;
+}
+
 export interface SessionCandidates {
   /** Words due for review, most overdue first. */
   dueWordIds: readonly string[];
   /** Words never studied, in the order the pack teaches them. */
-  newWordIds: readonly string[];
+  newWords: readonly NewWordCandidate[];
 }
 
 /**
- * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then new words. When there
- * are not enough new words, more reviews fill the space; when there is not enough of either, the session is shorter.
+ * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then new words, all from the
+ * one chapter the learner is on: the first that still has a word never studied. When that chapter has too few words
+ * left, more reviews fill the space rather than words of the next chapter; when there is not enough of either, the
+ * session is shorter.
  */
-export function planSession({ dueWordIds, newWordIds }: SessionCandidates, size: number): SessionItem[] {
+export function planSession({ dueWordIds, newWords }: SessionCandidates, size: number): SessionItem[] {
   const reviewSlots = Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
-  const fresh = newWordIds.slice(0, size - reviewSlots);
+  const chapterId = newWords[0]?.chapterId;
+  const fresh = newWords
+    .filter((candidate) => candidate.chapterId === chapterId)
+    .slice(0, size - reviewSlots)
+    .map((candidate) => candidate.wordId);
   const reviews = dueWordIds.slice(0, size - fresh.length);
   return [
     ...reviews.map((wordId) => ({ wordId, kind: 'review' as const, retry: false })),

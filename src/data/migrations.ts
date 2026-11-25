@@ -109,4 +109,28 @@ export const MIGRATIONS: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 5,
+    sql: `
+      -- Chapters: the groups of words a pack teaches together, in the order the pack lists them. A chapter's id is
+      -- '<pack id>/<the pack's own chapter id>', so it is unique across packs like a word id. A chapter dropped from a
+      -- newer pack version is soft-deleted.
+      CREATE TABLE chapters (
+        id TEXT PRIMARY KEY NOT NULL,
+        pack_id TEXT NOT NULL REFERENCES word_packs (id),
+        title TEXT NOT NULL,
+        position INTEGER NOT NULL CHECK (position >= 0),
+        deleted_at TEXT
+      );
+      CREATE INDEX chapters_pack_position ON chapters (pack_id, position);
+
+      -- Where a word is taught: its chapter, and its place in the pack's whole teaching order (0 is first). Both are
+      -- set by every pack import; before a pack with chapters is imported a word has no chapter, and keeps the place
+      -- it was installed in.
+      ALTER TABLE words ADD COLUMN chapter_id TEXT REFERENCES chapters (id);
+      ALTER TABLE words ADD COLUMN position INTEGER;
+      UPDATE words SET position = rowid;
+      CREATE INDEX words_pack_position ON words (pack_id, position);
+    `,
+  },
 ];

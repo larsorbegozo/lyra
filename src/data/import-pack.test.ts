@@ -9,9 +9,16 @@ import { createTestDatabase } from './test-database';
 const NOW = new Date('2026-02-01T09:00:00.000Z');
 const LATER = new Date('2026-03-01T09:00:00.000Z');
 
+const STARTER_WORDS = [
+  { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
+  { id: 'w-dog', term: 'dog', translations: ['perro', 'can'] },
+];
+
+/** A starter pack. Unless a test gives its own chapters, one chapter holds every word, in the order given. */
 function pack(overrides: Record<string, unknown> = {}): Pack {
+  const words = (overrides.words ?? STARTER_WORDS) as { id: string }[];
   return parsePack({
-    formatVersion: 1,
+    formatVersion: 2,
     targetLanguage: 'en',
     learnerLanguage: 'es',
     version: 1,
@@ -21,10 +28,8 @@ function pack(overrides: Record<string, unknown> = {}): Pack {
       { kind: 'translation', description: 'Translations', license: 'CC0-1.0' },
       { kind: 'example', description: 'Examples', license: 'CC0-1.0' },
     ],
-    words: [
-      { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
-      { id: 'w-dog', term: 'dog', translations: ['perro', 'can'] },
-    ],
+    words: STARTER_WORDS,
+    chapters: [{ id: 'all', title: 'Todo', wordIds: words.map((word) => word.id) }],
     ...overrides,
   });
 }
@@ -61,6 +66,54 @@ describe('importPack', () => {
     );
     expect(row).toMatchObject({ id: 'en:es', version: 1, imported_at: NOW.toISOString() });
     expect(JSON.parse(row?.sources ?? '[]')).toHaveLength(3);
+  });
+
+  it('stores the chapters and each word\'s chapter and place in the teaching order', async () => {
+    const db = await freshDatabase();
+    const chaptered = pack({
+      chapters: [
+        { id: 'pets.2', title: 'Mascotas 2', wordIds: ['w-dog'] },
+        { id: 'pets.1', title: 'Mascotas 1', wordIds: ['w-cat'] },
+      ],
+    });
+    await importPack(db, chaptered, NOW);
+    expect(
+      await db.getAllAsync('SELECT id, pack_id, title, position, deleted_at FROM chapters ORDER BY position', []),
+    ).toEqual([
+      { id: 'en:es/pets.2', pack_id: 'en:es', title: 'Mascotas 2', position: 0, deleted_at: null },
+      { id: 'en:es/pets.1', pack_id: 'en:es', title: 'Mascotas 1', position: 1, deleted_at: null },
+    ]);
+    expect(await db.getAllAsync('SELECT id, chapter_id, position FROM words ORDER BY position', [])).toEqual([
+      { id: 'w-dog', chapter_id: 'en:es/pets.2', position: 0 },
+      { id: 'w-cat', chapter_id: 'en:es/pets.1', position: 1 },
+    ]);
+  });
+
+  it('moves words between chapters on a newer version, and soft-deletes a chapter it drops', async () => {
+    const db = await freshDatabase();
+    await importPack(
+      db,
+      pack({
+        chapters: [
+          { id: 'a', title: 'A', wordIds: ['w-cat'] },
+          { id: 'b', title: 'B', wordIds: ['w-dog'] },
+        ],
+      }),
+      NOW,
+    );
+    await importPack(
+      db,
+      pack({ version: 2, chapters: [{ id: 'a', title: 'A, retitled', wordIds: ['w-dog', 'w-cat'] }] }),
+      LATER,
+    );
+    expect(await db.getAllAsync('SELECT id, title, deleted_at FROM chapters ORDER BY id', [])).toEqual([
+      { id: 'en:es/a', title: 'A, retitled', deleted_at: null },
+      { id: 'en:es/b', title: 'B', deleted_at: LATER.toISOString() },
+    ]);
+    expect(await db.getAllAsync('SELECT id, chapter_id, position FROM words ORDER BY position', [])).toEqual([
+      { id: 'w-dog', chapter_id: 'en:es/a', position: 0 },
+      { id: 'w-cat', chapter_id: 'en:es/a', position: 1 },
+    ]);
   });
 
   it('ignores the same or an older version', async () => {

@@ -3,10 +3,13 @@ import type { SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
 const words = (items: readonly SessionItem[]) => items.map((item) => item.wordId);
+/** `n` new words, numbered from 1, all taught by one chapter. */
+const fresh = (prefix: string, n: number, chapterId: string | null = 'c1') =>
+  ids(prefix, n).map((wordId) => ({ wordId, chapterId }));
 
 describe('planSession', () => {
   it('puts due reviews first, capped at 60% of the session, then new words', () => {
-    const plan = planSession({ dueWordIds: ids('due', 30), newWordIds: ids('new', 30) }, 20);
+    const plan = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 30) }, 20);
     expect(plan).toHaveLength(20);
     expect(plan.filter((item) => item.kind === 'review')).toHaveLength(12);
     expect(words(plan).slice(0, 12)).toEqual(ids('due', 12));
@@ -15,23 +18,38 @@ describe('planSession', () => {
   });
 
   it('fills with new words when few reviews are due', () => {
-    const plan = planSession({ dueWordIds: ids('due', 3), newWordIds: ids('new', 30) }, 10);
+    const plan = planSession({ dueWordIds: ids('due', 3), newWords: fresh('new', 30) }, 10);
     expect(words(plan)).toEqual([...ids('due', 3), ...ids('new', 7)]);
   });
 
   it('fills with more reviews when new words run out', () => {
-    const plan = planSession({ dueWordIds: ids('due', 30), newWordIds: ids('new', 2) }, 10);
+    const plan = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 2) }, 10);
     expect(words(plan)).toEqual([...ids('due', 8), ...ids('new', 2)]);
   });
 
+  it('takes every new word from the chapter of the first one, never mixing in the next chapter', () => {
+    const newWords = [...fresh('a', 4, 'c1'), ...fresh('b', 30, 'c2')];
+    expect(words(planSession({ dueWordIds: [], newWords }, 10))).toEqual(ids('a', 4));
+  });
+
+  it('fills the rest of the session with reviews when the chapter has few words left', () => {
+    const newWords = [...fresh('a', 3, 'c1'), ...fresh('b', 30, 'c2')];
+    const plan = planSession({ dueWordIds: ids('due', 30), newWords }, 10);
+    expect(words(plan)).toEqual([...ids('due', 7), ...ids('a', 3)]);
+  });
+
+  it('treats words with no chapter as one chapter, so a pack installed before chapters still works', () => {
+    expect(words(planSession({ dueWordIds: [], newWords: fresh('old', 5, null) }, 3))).toEqual(ids('old', 3));
+  });
+
   it('is shorter when there is not enough to study, and empty when there is nothing', () => {
-    expect(planSession({ dueWordIds: ids('due', 2), newWordIds: ids('new', 1) }, 20)).toHaveLength(3);
-    expect(planSession({ dueWordIds: [], newWordIds: [] }, 20)).toEqual([]);
+    expect(planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 1) }, 20)).toHaveLength(3);
+    expect(planSession({ dueWordIds: [], newWords: [] }, 20)).toEqual([]);
   });
 });
 
 describe('session queue', () => {
-  const plan = planSession({ dueWordIds: [], newWordIds: ids('w', 6) }, 6);
+  const plan = planSession({ dueWordIds: [], newWords: fresh('w', 6) }, 6);
 
   it('removes answered words and counts progress', () => {
     const { state, firstAttempt } = recordAnswer(startSession(plan), 'w1', true);
