@@ -65,6 +65,16 @@ describe('SkyScreen', () => {
     expect(screen.getByText(first.term)).toBeOnTheScreen();
   });
 
+  it('names the sky with the chapter title when only one star is lit', async () => {
+    await database(1);
+    await renderThemed(<SkyScreen />);
+    expect(
+      await screen.findByRole('image', {
+        name: `Constelación de ${firstChapter!.title}: 1 de ${firstChapter!.wordIds.length} estrellas encendida`,
+      }),
+    ).toBeOnTheScreen();
+  });
+
   it('moves between chapters with the arrows and stops at both ends', async () => {
     await database(0);
     await renderThemed(<SkyScreen />);
