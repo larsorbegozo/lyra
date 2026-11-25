@@ -448,6 +448,10 @@ when their features exist; until then they are left out, not shown empty.
   (10 / 20 / 30). After the last item, "Seguir" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
 - Each item is shown through a game chosen by the session runner from the word's state; the learner doesn't pick games.
+  The game registry (`src/features/games/registry.ts`) lists games easiest first; each item gets the first game that serves
+  its role (new, review or retry) and can show the word, and a round takes the following items that get the same game.
+  Games after Word Match (decided by Lars, 24 November 2026): **Elige el significado** (a word, four meanings) and
+  **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game.
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
   game. Only the first attempt is rated.

@@ -9,20 +9,21 @@ import { getWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { haptics, play as playHaptic } from '@/ui/haptics';
 
+import type { GameRound } from './game';
 import { planRound } from './plan-round';
+import { GAMES } from './registry';
 import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
-import type { MatchPair } from './word-match/round';
 
-/** Words outside the session that can fill a round when fewer than three are left. */
-const FILLER_POOL = 12;
+/** Pack words outside the session that games can use as distractors or unrated fillers. */
+const OTHERS_POOL = 12;
 
 export type StudyPhase =
   | { kind: 'loading' }
   | { kind: 'empty' }
   | { kind: 'failed' }
-  | { kind: 'intro'; card: StoredWord; remaining: StoredWord[]; pairs: MatchPair[] }
-  | { kind: 'match'; pairs: MatchPair[]; round: number }
+  | { kind: 'intro'; card: StoredWord; remaining: StoredWord[]; round: GameRound; roundNumber: number }
+  | { kind: 'play'; round: GameRound; roundNumber: number }
   | { kind: 'results'; correct: number; total: number };
 
 export interface StudySession {
@@ -42,13 +43,13 @@ interface Live {
   runner: SessionRunner | null;
   session: SessionState;
   words: Map<string, StoredWord>;
-  fillers: StoredWord[];
+  others: StoredWord[];
   introduced: Set<string>;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
   /** Answers are saved one after another, in the order they were given. */
   saving: Promise<void>;
-  round: number;
+  roundNumber: number;
 }
 
 /**
@@ -63,11 +64,11 @@ export function useStudySession(db: SqlDatabase): StudySession {
     runner: null,
     session: startSession([]),
     words: new Map(),
-    fillers: [],
+    others: [],
     introduced: new Set(),
     firstAnswers: new Map(),
     saving: Promise.resolve(),
-    round: 0,
+    roundNumber: 0,
   });
 
   const fail = useCallback((error: unknown) => {
@@ -83,14 +84,14 @@ export function useStudySession(db: SqlDatabase): StudySession {
       playHaptic(haptics.sessionComplete);
       return;
     }
-    const plan = planRound(state.session, state.words, state.fillers, state.introduced, fontScale);
+    const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, { fontScale });
     plan.intro.forEach((word) => state.introduced.add(word.id));
-    state.round += 1;
+    state.roundNumber += 1;
     const [card, ...remaining] = plan.intro;
     setPhase(
       card === undefined
-        ? { kind: 'match', pairs: plan.pairs, round: state.round }
-        : { kind: 'intro', card, remaining, pairs: plan.pairs },
+        ? { kind: 'play', round: plan.round, roundNumber: state.roundNumber }
+        : { kind: 'intro', card, remaining, round: plan.round, roundNumber: state.roundNumber },
     );
   }, [fontScale]);
 
@@ -104,10 +105,10 @@ export function useStudySession(db: SqlDatabase): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, pool] = await Promise.all([getWords(db, ids), listWords(db, FILLER_POOL + ids.length)]);
+    const [words, pool] = await Promise.all([getWords(db, ids), listWords(db, OTHERS_POOL + ids.length)]);
     state.session = next;
     state.words = words;
-    state.fillers = pool.filter((word) => !words.has(word.id));
+    state.others = pool.filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
     setSession(next);
     advance();
@@ -136,7 +137,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
       const [card, ...remaining] = phase.remaining;
       setPhase(
         card === undefined
-          ? { kind: 'match', pairs: phase.pairs, round: live.current.round }
+          ? { kind: 'play', round: phase.round, roundNumber: phase.roundNumber }
           : { ...phase, card, remaining },
       );
     },
