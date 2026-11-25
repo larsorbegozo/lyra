@@ -25,7 +25,8 @@
     "nothingDue": "Nada pendiente por ahora.",
     "packSize_one": "{{count}} palabra en tu paquete",
     "packSize_other": "{{count}} palabras en tu paquete",
-    "startedIn": "Lista en {{ms}} ms"
+    "startedIn": "Lista en {{ms}} ms",
+    "words": "Palabras"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -85,5 +86,49 @@
     "failedTitle": "No se pudo guardar",
     "failed": "Tu última respuesta no se guardó. Sal de la sesión y vuelve a empezar; lo que ya respondiste está guardado.",
     "back": "Volver"
+  },
+  "wordState": {
+    "new": "Nueva",
+    "learning": "Aprendiendo",
+    "familiar": "Familiar",
+    "mastered": "Dominada"
+  },
+  "words": {
+    "title": "Palabras",
+    "back": "Volver",
+    "backToList": "Volver a la lista",
+    "count_one": "{{count}} palabra",
+    "count_other": "{{count}} palabras",
+    "search": "Buscar palabra",
+    "filterBy": "Filtrar por estado",
+    "filter": {
+      "all": "Todas",
+      "new": "Nuevas",
+      "learning": "Aprendiendo",
+      "familiar": "Familiares",
+      "mastered": "Dominadas"
+    },
+    "rowLabel": "{{term}}, {{translation}}, {{state}}",
+    "due": "Para repasar",
+    "loading": "Cargando tus palabras…",
+    "failed": "No se pudieron cargar las palabras. Cierra la app y ábrela de nuevo.",
+    "none": "Aún no hay palabras.",
+    "noMatch": "Ninguna palabra coincide.",
+    "clear": "Quitar filtros"
+  },
+  "wordDetail": {
+    "neverStudied": "Aún no la has estudiado.",
+    "dueNow": "Toca repasarla ahora.",
+    "dueOn": "Próximo repaso: {{date}}",
+    "history": "Historial",
+    "noHistory": "Sin respuestas todavía.",
+    "right": "Acierto",
+    "wrong": "Fallo",
+    "missing": "Esta palabra ya no está en tu paquete."
+  },
+  "exercise": {
+    "wordMatch": "Une cada palabra",
+    "chooseMeaning": "Elige el significado",
+    "completeSentence": "Completa la frase"
   }
 }

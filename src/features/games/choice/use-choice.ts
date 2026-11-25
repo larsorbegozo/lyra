@@ -1,16 +1,11 @@
 import { useState } from 'react';
 
-import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
-import { useClipPlayer } from '@/features/audio/use-clip-player';
+import { useWordClips } from '@/features/audio/use-word-clips';
+import type { Clip } from '@/features/audio/use-word-clips';
 
 import { clock } from '../clock';
 import type { OnAnswer } from '../game';
-
-export interface Clip {
-  onPlay: () => void;
-  playing: boolean;
-}
 
 export interface Choice {
   /** The option's word id the learner tapped, or null before they have answered. */
@@ -26,7 +21,7 @@ export interface Choice {
  * later taps are ignored, and recordings play one at a time.
  */
 export function useChoice(word: StoredWord, onAnswer: OnAnswer): Choice {
-  const clips = useClipPlayer();
+  const clips = useWordClips();
   const [shownAt] = useState(clock);
   const [chosen, setChosen] = useState<string | null>(null);
 
@@ -35,10 +30,7 @@ export function useChoice(word: StoredWord, onAnswer: OnAnswer): Choice {
     setChosen(optionWordId);
     onAnswer({ wordId: word.id, correct: optionWordId === word.id, hintsUsed: 0, responseTimeMs: clock() - shownAt });
   };
-  const clipFor = (path: string | null): Clip | null => {
-    const source = audioSource(word.packId, path);
-    return source === null ? null : { onPlay: () => clips.play(source), playing: clips.isPlaying(source) };
-  };
+  const clipFor = (path: string | null): Clip | null => clips.clipFor(word.packId, path);
   let outcome: Choice['outcome'] = null;
   if (chosen !== null) outcome = chosen === word.id ? 'correct' : 'wrong';
   return { chosen, outcome, choose, clipFor };

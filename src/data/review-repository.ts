@@ -191,3 +191,14 @@ export async function listCards(db: SqlDatabase): Promise<Map<string, CardState>
   );
   return new Map(rows.map((row) => [row.word_id, cardFromRow(row)]));
 }
+
+/** The latest answers to one word, newest first, for its history. */
+export async function listWordEvents(db: SqlDatabase, wordId: string, limit: number): Promise<ReviewEvent[]> {
+  const rows = await db.getAllAsync<EventRow>(
+    `SELECT id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
+       device_id, target_language, learner_language, pack_version
+     FROM review_events WHERE word_id = ? ORDER BY answered_at DESC, id DESC LIMIT ?`,
+    [wordId, limit],
+  );
+  return rows.map(eventFromRow);
+}

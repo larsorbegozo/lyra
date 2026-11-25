@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
-import { useClipPlayer } from '@/features/audio/use-clip-player';
+import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
@@ -28,14 +28,11 @@ export function StudySessionScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const clips = useClipPlayer();
+  const clips = useWordClips();
   const study = useStudySession(db);
   const { phase } = study;
 
-  const clip = (word: StoredWord, path: string | null) => {
-    const source = audioSource(word.packId, path);
-    return source === null ? null : { onPlay: () => clips.play(source), playing: clips.isPlaying(source) };
-  };
+  const clip = (word: StoredWord, path: string | null) => clips.clipFor(word.packId, path);
   const close = () => router.back();
 
   // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays

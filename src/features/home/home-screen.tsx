@@ -69,6 +69,8 @@ export function HomeScreen() {
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
 
+      <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
+
       {next.status === 'ready' && next.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">
           {t('home.packSize', { count: next.totalWords })}

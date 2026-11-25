@@ -1,0 +1,41 @@
+import { StyleSheet, TextInput } from 'react-native';
+
+import { space, useTheme } from './theme';
+
+interface SearchFieldProps {
+  value: string;
+  onChangeText: (text: string) => void;
+  /** Shown while empty, and what a screen reader calls the field. */
+  placeholder: string;
+}
+
+/** A one-line search box (design/DESIGN.md §11): `surface`, `radiusLg`, at least 48dp tall, `body` type. */
+export function SearchField({ value, onChangeText, placeholder }: SearchFieldProps) {
+  const { colors, radius, size, text } = useTheme();
+  return (
+    <TextInput
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      placeholderTextColor={colors.textMuted}
+      accessibilityLabel={placeholder}
+      returnKeyType="search"
+      autoCapitalize="none"
+      autoCorrect={false}
+      clearButtonMode="while-editing"
+      style={[
+        text.body,
+        styles.field,
+        {
+          minHeight: size.touchMin,
+          borderRadius: radius.lg,
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+          color: colors.text,
+        },
+      ]}
+    />
+  );
+}
+
+const styles = StyleSheet.create({ field: { borderWidth: 1, paddingHorizontal: space.s4 } });
