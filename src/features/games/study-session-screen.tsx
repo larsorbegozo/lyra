@@ -15,6 +15,7 @@ import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { SessionResults } from './session-results';
 import { useStudySession } from './use-study-session';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -83,13 +84,8 @@ export function StudySessionScreen() {
         )}
 
         {phase.kind === 'results' && (
-          <Animated.View entering={enter} style={styles.stack}>
-            <ThemedText variant="display" accessibilityRole="header">
-              {t('study.complete')}
-            </ThemedText>
-            <ThemedText variant="body">
-              {t('study.firstTry', { correct: phase.correct, total: phase.total })}
-            </ThemedText>
+          <Animated.View entering={enter}>
+            <SessionResults correct={phase.correct} total={phase.total} summary={phase.summary} />
           </Animated.View>
         )}
 

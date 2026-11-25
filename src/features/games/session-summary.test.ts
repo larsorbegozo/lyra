@@ -1,0 +1,61 @@
+import type { WordState } from '@/core/learning';
+import type { StoredWord } from '@/data/word-repository';
+import type { Sky } from '@/features/constellation/sky';
+
+import { summarizeSession } from './session-summary';
+
+const word = (id: string): StoredWord => ({
+  id,
+  term: id,
+  translations: ['x'],
+  hint: null,
+  example: null,
+  exampleTranslation: null,
+  audio: null,
+  exampleAudio: null,
+  packId: 'en:es',
+  chapterId: 'c',
+});
+
+/** A sky of chapters, each a list of [word id, state, star level]. */
+function skyOf(chapters: [string, WordState, 0 | 1 | 2 | 3][][], current = 0, lines: [string, string][][] = []): Sky {
+  return {
+    current,
+    chapters: chapters.map((chapter, index) => ({
+      title: `Chapter ${index + 1}`,
+      entries: chapter.map(([id, state]) => ({ word: word(id), state, due: false })),
+      stars: chapter.map(([id, , level], i) => ({ id, x: i / 10, y: 0.5, level, due: false })),
+      lines: lines[index] ?? [],
+    })),
+  };
+}
+
+describe('summarizeSession', () => {
+  const before = skyOf([[['a', 'learning', 1], ['b', 'new', 0], ['c', 'new', 0]], [['d', 'familiar', 2]]]);
+  const after = skyOf(
+    [[['a', 'familiar', 2], ['b', 'learning', 1], ['c', 'new', 0]], [['d', 'familiar', 2]]],
+    0,
+    [[['a', 'b']]],
+  );
+
+  it('counts the new words and the known words that moved up, and picks the chapter it brightened', () => {
+    const summary = summarizeSession(before, after, ['b', 'a']);
+    expect(summary.newWords).toBe(1);
+    expect(summary.movedUp).toBe(1);
+    expect(summary.sky?.chapter.title).toBe('Chapter 1');
+    expect(summary.sky?.steps.map((step) => [step.id, step.from, step.to])).toEqual([
+      ['b', 0, 1],
+      ['a', 1, 2],
+    ]);
+  });
+
+  it('shows the chapter being worked on, with nothing to light, after a session that brightened nothing', () => {
+    const summary = summarizeSession(before, before, ['d']);
+    expect(summary.sky?.chapter.title).toBe('Chapter 1');
+    expect(summary.sky?.steps).toEqual([]);
+  });
+
+  it('has no sky when there are no chapters', () => {
+    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null });
+  });
+});
