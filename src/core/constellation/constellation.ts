@@ -104,13 +104,17 @@ export function layoutStars(ids: readonly string[]): Point[] {
 
 export type StarLevel = 0 | 1 | 2 | 3;
 
+const BASE_LEVEL: Record<WordState, StarLevel> = { new: 0, learning: 1, familiar: 2, mastered: 3 };
+/** The level one step dimmer. */
+const STEP_DOWN: Record<StarLevel, StarLevel> = { 0: 0, 1: 0, 2: 1, 3: 2 };
+
 /**
  * How bright a star is, from 0 (a dim outline) to 3 (bright gold with a halo): the word's state, one step dimmer while a
  * review is waiting. A word never studied has nothing to dim. 🔒 Never brighter than the data supports (DESIGN §9).
  */
 export function starLevel(state: WordState, due: boolean): StarLevel {
-  const base: StarLevel = state === 'new' ? 0 : state === 'learning' ? 1 : state === 'familiar' ? 2 : 3;
-  return due && base > 0 ? ((base - 1) as StarLevel) : base;
+  const base = BASE_LEVEL[state];
+  return due && base > 0 ? STEP_DOWN[base] : base;
 }
 
 /** The words in the order each was first answered, oldest first. Words never answered are absent. */

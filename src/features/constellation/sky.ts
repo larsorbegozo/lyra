@@ -29,7 +29,7 @@ export function buildSky(entries: readonly WordEntry[], learned: readonly string
       entries: group,
       stars: group.map(({ word, state, due }, index): SkyStar => {
         const { x, y } = points[index] ?? { x: 0.5, y: 0.5 };
-        return { id: word.id, x, y, level: starLevel(state, due), due: due && state !== 'new' };
+        return { id: word.id, x, y, level: starLevel(state, due), due };
       }),
       lines: constellationLines(learned.filter((wordId) => ids.has(wordId))),
     };

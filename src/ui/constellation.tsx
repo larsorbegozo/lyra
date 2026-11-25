@@ -1,22 +1,13 @@
 import { BlurMask, Canvas, Circle, Group, Path } from '@shopify/react-native-skia';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
-import {
-  cancelAnimation,
-  useDerivedValue,
-  useFrameCallback,
-  useReducedMotion,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
 
 import { nearestStar, SKY_ASPECT } from '@/core/constellation';
 import type { StarLevel } from '@/core/constellation';
 
 import { useTheme } from './theme';
+import { useAmbientPulse } from './use-ambient-pulse';
 
 export interface SkyStar {
   id: string;
@@ -44,54 +35,11 @@ interface ConstellationProps {
 const LINE_WIDTH = 1;
 /** How near a tap must land to a star to choose it, in dp (a finger is wider than a star). */
 const TAP_RADIUS = 32;
-const PULSE_LOW = 0.45;
-const PULSE_HALF_MS = 1100;
-/** Ambient animation stops if frames average slower than this over a second: below 45 fps (design/DESIGN.md §6). */
-const SLOW_FRAME_MS = 22;
 
 // Body radius, glow blur and halo per level: dim outline, soft glow, bright white, bright gold with a halo.
 const BODY = [3, 3.4, 4.4, 5.2] as const;
 const GLOW = [0, 4, 5, 7] as const;
 const HALO_RADIUS = 10;
-
-/**
- * Pulses the stars that are due, between full and `PULSE_LOW`, until the screen is left. It stays still with reduce
- * motion, and stops by itself if the phone cannot keep 45 fps (the stars then hold full strength).
- */
-function usePulse(active: boolean) {
-  const pulse = useSharedValue(1);
-  const reduceMotion = useReducedMotion();
-  const stopped = useSharedValue(false);
-  const elapsed = useSharedValue(0);
-  const frames = useSharedValue(0);
-
-  useEffect(() => {
-    if (!active || reduceMotion) return;
-    pulse.value = withRepeat(
-      withSequence(withTiming(PULSE_LOW, { duration: PULSE_HALF_MS }), withTiming(1, { duration: PULSE_HALF_MS })),
-      -1,
-    );
-    return () => {
-      cancelAnimation(pulse);
-      pulse.value = 1;
-    };
-  }, [active, reduceMotion, pulse]);
-
-  useFrameCallback((frame) => {
-    if (!active || stopped.value || frame.timeSincePreviousFrame === null) return;
-    elapsed.value += frame.timeSincePreviousFrame;
-    frames.value += 1;
-    if (elapsed.value < 1000) return;
-    if (elapsed.value / frames.value > SLOW_FRAME_MS) {
-      stopped.value = true;
-    }
-    elapsed.value = 0;
-    frames.value = 0;
-  });
-
-  // Once stopped the stars hold full strength, so nothing about them changes and nothing redraws.
-  return useDerivedValue(() => (stopped.value ? 1 : pulse.value));
-}
 
 /**
  * A chapter's constellation (design/DESIGN.md §9): night sky, a star per word brighter the better it is known, lines in
@@ -106,7 +54,7 @@ export function Constellation({
 }: ConstellationProps) {
   const { colors, radius } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const pulse = usePulse(stars.some((star) => star.due));
+  const pulse = useAmbientPulse(stars.some((star) => star.due));
 
   const onLayout = (event: LayoutChangeEvent) => setSize(event.nativeEvent.layout);
   const at = (star: SkyStar) => ({ x: star.x * size.width, y: star.y * size.height });
