@@ -554,6 +554,20 @@ Dominada (stability from 60 days). With the scheduler as it is, a word answered 
 after two reviews and Dominada after four. A forgotten word falls back to Aprendiendo while it is relearned. Stability is
 the days until the chance of recalling the word falls to 90%.
 
+**Phase 5 Stats (built 25 November 2026; the Home avatar, settings and account join the Profile later):** reached from an
+"Estadísticas" button on Home. Cards, top to bottom, each derived from review events and cards (never stored):
+
+- **Palabras:** how many words are in each state (§9), with the `StateBadge`.
+- **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
+  these are first tries) and *Recuerdo* (retention: of the answers to a word already seen before, how many were right; a
+  first meeting is left out because it cannot be remembered). A figure with nothing to divide shows "—", never 0 %.
+- **Constancia:** the current streak (days in a row with an answer up to today; it stays alive through today until today
+  ends without one) and the best streak, by the learner's local date. Neutral, no flame and no loss copy (🔒 principle 7).
+- **Actividad:** a calendar of the last 12 weeks, one square per local day, a column per week (Monday at the top), in four
+  strengths of `primary` (none, 1–9, 10–19, 20 or more answers). A screen reader hears one sentence, not 84 squares.
+
+With no answers yet, only the word counts and an invitation to start a session show.
+
 ### Profile (from the Home avatar)
 
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,

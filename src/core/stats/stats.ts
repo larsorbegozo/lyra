@@ -1,0 +1,117 @@
+import type { CardState, ReviewEvent, WordState } from '../learning';
+import { wordState } from '../learning';
+import { addDays, weekdayOf } from '../time/local-date';
+
+// Everything on the stats screen (design/DESIGN.md §14, Profile), derived from review events and cards. Nothing here is
+// stored: events are the source of truth (CLAUDE.md), so every number can be rebuilt on any device. Pure TypeScript.
+
+export interface Share {
+  correct: number;
+  total: number;
+  /** correct / total, or null when there is nothing to divide. */
+  rate: number | null;
+}
+
+const share = (correct: number, total: number): Share => ({
+  correct,
+  total,
+  rate: total === 0 ? null : correct / total,
+});
+
+/** How many answers were right. Only the first attempt at a word in a session is ever stored, so this is first tries. */
+export function accuracy(events: readonly ReviewEvent[]): Share {
+  return share(events.filter((event) => event.correct).length, events.length);
+}
+
+/**
+ * How often a word already seen was remembered: the answers to a word that had at least one earlier answer, so a first
+ * meeting (which cannot be remembered) is left out. `events` are in any order; they are ordered by time here.
+ */
+export function retention(events: readonly ReviewEvent[]): Share {
+  const seen = new Set<string>();
+  let correct = 0;
+  let total = 0;
+  for (const event of [...events].sort(
+    (a, b) => a.answeredAt.localeCompare(b.answeredAt) || a.id.localeCompare(b.id),
+  )) {
+    if (seen.has(event.wordId)) {
+      total += 1;
+      if (event.correct) correct += 1;
+    }
+    seen.add(event.wordId);
+  }
+  return share(correct, total);
+}
+
+/** Answers given on each local calendar date (`YYYY-MM-DD`). Dates with none are absent. */
+export function activityByDate(events: readonly ReviewEvent[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const event of events) counts.set(event.localDate, (counts.get(event.localDate) ?? 0) + 1);
+  return counts;
+}
+
+export interface Streaks {
+  /** Days in a row up to today. A streak that reached yesterday is still alive today, until today ends without an answer. */
+  current: number;
+  best: number;
+}
+
+/** Runs of consecutive days with at least one answer. `today` is the learner's local date. */
+export function streaks(activeDates: ReadonlySet<string>, today: string): Streaks {
+  let best = 0;
+  for (const date of activeDates) {
+    if (activeDates.has(addDays(date, -1))) continue; // not the start of a run
+    let length = 1;
+    while (activeDates.has(addDays(date, length))) length += 1;
+    best = Math.max(best, length);
+  }
+  let current = 0;
+  let day = activeDates.has(today) ? today : addDays(today, -1);
+  while (activeDates.has(day)) {
+    current += 1;
+    day = addDays(day, -1);
+  }
+  return { current, best };
+}
+
+/** How many words are in each state. A word with no card is new. */
+export function countByState(
+  wordIds: readonly string[],
+  cards: ReadonlyMap<string, CardState>,
+): Record<WordState, number> {
+  const counts: Record<WordState, number> = { new: 0, learning: 0, familiar: 0, mastered: 0 };
+  for (const wordId of wordIds) counts[wordState(cards.get(wordId) ?? null)] += 1;
+  return counts;
+}
+
+export interface CalendarDay {
+  date: string;
+  count: number;
+}
+
+/**
+ * The last `weeks` weeks of activity as a grid of weeks (oldest first), each a Monday-to-Sunday column. Days after
+ * today are null, so the last week may be short.
+ */
+export function activityCalendar(
+  activity: ReadonlyMap<string, number>,
+  today: string,
+  weeks: number,
+): (CalendarDay | null)[][] {
+  const lastMonday = addDays(today, -weekdayOf(today));
+  const firstMonday = addDays(lastMonday, -7 * (weeks - 1));
+  return Array.from({ length: weeks }, (_, week) =>
+    Array.from({ length: 7 }, (_, weekday) => {
+      const date = addDays(firstMonday, week * 7 + weekday);
+      return date > today ? null : { date, count: activity.get(date) ?? 0 };
+    }),
+  );
+}
+
+/** How strongly a day is drawn on the calendar: 0 none, 1 a few answers, 2 a good session, 3 a long one. */
+export function activityLevel(count: number): 0 | 1 | 2 | 3 {
+  if (count <= 0) return 0;
+  if (count < 10) return 1;
+  if (count < 20) return 2;
+  return 3;
+}
