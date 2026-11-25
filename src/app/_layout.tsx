@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
@@ -11,12 +11,30 @@ import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
 SplashScreen.preventAutoHideAsync();
 
 /**
- * The navigator, with every screen's backdrop in the theme's background. Without it a pushed or revealed screen shows
- * the navigator's own white for a frame while it slides, which flashes in light mode and glares in dark mode.
+ * The navigator, painted in Lyra's colors. Its own theme is white (light) or near-black, and that shows behind and
+ * between screens while they slide: a white flash when going back in light mode, a glare in dark mode. Both the
+ * navigator's theme and every screen's backdrop take the app's background instead, and the screens slide (Android's
+ * default fades them, which lets whatever is behind show through for a moment).
  */
 function ThemedStack() {
-  const { colors } = useTheme();
-  return <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background } }} />;
+  const { colors, scheme } = useTheme();
+  const navigationTheme = {
+    ...DefaultTheme,
+    dark: scheme === 'dark',
+    colors: {
+      ...DefaultTheme.colors,
+      background: colors.background,
+      card: colors.background,
+      text: colors.text,
+      border: colors.border,
+      primary: colors.primary,
+    },
+  };
+  return (
+    <NavigationThemeProvider value={navigationTheme}>
+      <Stack screenOptions={{ animation: 'slide_from_right', contentStyle: { backgroundColor: colors.background } }} />
+    </NavigationThemeProvider>
+  );
 }
 
 export default function RootLayout() {
