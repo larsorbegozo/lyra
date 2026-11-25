@@ -411,6 +411,11 @@ every state with real pack words, in light and dark.
 - **SearchField:** a one-line box for searching a list: `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type,
   the placeholder in `textMuted` (also its screen reader label). No auto-correct or auto-capitals; it clears with the
   keyboard's own button.
+- **TextField:** a one-line box to type into, with its label above in `label` type (`textMuted`; also what a screen reader
+  calls it) and an optional error under it. `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type, no
+  auto-correct or auto-capitals. With an error, the border turns `wrong` and the error is written in words in `caption`
+  `wrong`, announced politely: the border is never the only sign. It takes a keyboard kind (`email`, `numeric`) and
+  `maxLength`, so a code box cannot take a seventh digit.
 - **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
@@ -623,6 +628,28 @@ required attribution, read from the same records as `content/LICENSES.md` (word 
 a CC BY sentence is used, audio, icons, fonts, mascot). It comes with the settings screen; until then the records are kept
 complete so nothing has to be reconstructed.
 
+### Cuenta (built 25 November 2026, from Home's "Cuenta" button)
+
+Signing in is optional and never needed to study. It uses an emailed six-digit code, never a password. A `ScreenHeader`
+("Cuenta") over one `surface` card whose content follows the state:
+
+- **Signed out, address:** "Guardar mi progreso", one line saying a code is coming and there are no passwords, a
+  `TextField` for the email and the one `primary` button "Enviar código".
+- **Signed out, code:** "Revisa tu correo" and where it was sent, a numeric `TextField` for the code (up to 6 digits, other
+  characters dropped), "Entrar" as the `primary` button, and two `ghost` buttons: "Reenviar código" and "Usar otro correo".
+  Supabase allows one code per address every 60 seconds, so the resend button stays enabled but reads "Reenviar código en N
+  segundos" and does nothing until it reaches zero.
+- **Signed in:** "Sesión iniciada", the address, a line saying saving progress to the cloud is coming, "Cerrar sesión" as
+  `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
+- **Errors, in words under the field:** not an address, wrong or expired code (asking for a new one), too many codes, no
+  connection, and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
+  second tap does nothing; what was typed is kept.
+- **Unavailable:** if the app was built without its Supabase settings, one line says sign-in is not available. Study is
+  unaffected.
+
+An address Lyra has not seen creates the account with the same code. The terms and privacy notice a new account must accept
+are not designed yet and come before the closed test (§16).
+
 ### Later (designed here before they are built)
 
 Quests, Leagues, Community and the Store each get their section in this file before their phase starts. Rules already
@@ -654,3 +681,5 @@ fixed for them:
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
   visuals carry the feedback.
+- Terms of use and privacy notice: a new account must accept them (and Google Play needs a privacy policy and an in-app way
+  to delete the account). Not written or designed yet; they come before the closed test. Minimum age is 13 (`CLAUDE.md`).

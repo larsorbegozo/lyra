@@ -76,6 +76,7 @@ export function HomeScreen() {
       <View style={styles.links}>
         <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
         <Button variant="secondary" label={t('home.stats')} onPress={() => router.push('/stats')} />
+        <Button variant="secondary" label={t('home.account')} onPress={() => router.push('/account')} />
       </View>
 
       {next.status === 'ready' && next.data.totalWords > 0 && (
