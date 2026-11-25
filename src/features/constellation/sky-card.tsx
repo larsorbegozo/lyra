@@ -8,6 +8,7 @@ import { PressDown } from '@/ui/press-down';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { litCount } from './sky';
 import { skyLabel } from './sky-label';
 import { useSky } from './use-sky';
 
@@ -31,18 +32,18 @@ export function SkyCard() {
     <PressDown
       onPress={() => router.push('/sky')}
       accessibilityRole="button"
-      accessibilityLabel={t('sky.open', { label: skyLabel(t, current, chapter) })}
+      accessibilityLabel={t('sky.open', { label: skyLabel(t, chapter) })}
       surfaceStyle={() => styles.card}
     >
       <Constellation
         stars={chapter.stars}
         lines={chapter.lines}
-        accessibilityLabel={skyLabel(t, current, chapter)}
+        accessibilityLabel={skyLabel(t, chapter)}
         aspectRatio={HOME_ASPECT}
       />
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <ThemedText variant="caption" color="textMuted">
-          {t('sky.chapter', { current: current + 1, total: chapters.length })}
+          {t('sky.progress', { title: chapter.title, count: litCount(chapter), total: chapter.entries.length })}
         </ThemedText>
       </View>
     </PressDown>

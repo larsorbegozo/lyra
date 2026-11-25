@@ -2,7 +2,7 @@ import { PackFormatError, parsePack } from './parse-pack';
 
 function validPack(): Record<string, unknown> {
   return {
-    formatVersion: 1,
+    formatVersion: 2,
     targetLanguage: 'en',
     learnerLanguage: 'es',
     version: 1,
@@ -16,10 +16,14 @@ function validPack(): Record<string, unknown> {
       { id: 'w-cat', term: 'cat', translations: ['gato'], example: 'The cat sleeps.', exampleTranslation: 'El gato duerme.' },
       { id: 'w-dog', term: 'dog', translations: ['perro', 'can'] },
     ],
+    chapters: [{ id: 'basics', title: 'Lo básico', wordIds: ['w-cat', 'w-dog'] }],
   };
 }
 
-function issuesOf(input: unknown): readonly string[] {
+/** A chapter that holds exactly these word ids, for tests that replace the words of validPack. */
+const chapterOf = (wordIds: string[]) => [{ id: 'all', title: 'Todo', wordIds }];
+
+function allIssuesOf(input: unknown): readonly string[] {
   try {
     parsePack(input);
   } catch (error) {
@@ -28,6 +32,10 @@ function issuesOf(input: unknown): readonly string[] {
   }
   return [];
 }
+
+// Most tests replace a pack's words without caring about chapters, so they look at every problem but the chapters'.
+const issuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => !issue.startsWith('chapters'));
+const chapterIssuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => issue.startsWith('chapters'));
 
 describe('parsePack', () => {
   it('accepts a valid pack and returns it typed', () => {
@@ -60,7 +68,7 @@ describe('parsePack', () => {
   });
 
   it('rejects an unknown format version and unknown fields', () => {
-    expect(issuesOf({ ...validPack(), formatVersion: 2 })).toEqual(['formatVersion: must be 1']);
+    expect(issuesOf({ ...validPack(), formatVersion: 1 })).toEqual(['formatVersion: must be 2']);
     expect(issuesOf({ ...validPack(), tittle: 'typo' })).toEqual(['pack.tittle: unknown field (typo?)']);
   });
 
@@ -113,6 +121,7 @@ describe('parsePack', () => {
         { kind: 'example', description: 'Sentences from a corpus', license: 'CC0-1.0' },
         { kind: 'audio', description: 'Synthesized', license: 'CC0-1.0' },
       ];
+      pack.chapters = chapterOf(['a']);
       expect(parsePack(pack).words[0]?.exampleAudio).toBe('audio/a.sentence.m4a');
     });
 
@@ -184,6 +193,58 @@ describe('parsePack', () => {
   });
 });
 
+describe('parsePack: chapters', () => {
+  it('keeps the chapters in the pack, in teaching order, each with its words in order', () => {
+    const pack = parsePack({
+      ...validPack(),
+      chapters: [
+        { id: 'dogs', title: 'Perros', wordIds: ['w-dog'] },
+        { id: 'cats', title: 'Gatos', wordIds: ['w-cat'] },
+      ],
+    });
+    expect(pack.chapters).toEqual([
+      { id: 'dogs', title: 'Perros', wordIds: ['w-dog'] },
+      { id: 'cats', title: 'Gatos', wordIds: ['w-cat'] },
+    ]);
+  });
+
+  it('needs at least one chapter, each with an id, a title and words', () => {
+    expect(chapterIssuesOf({ ...validPack(), chapters: [] })).toContain('chapters: must be a non-empty list');
+    expect(chapterIssuesOf({ ...validPack(), chapters: [{ id: '', title: ' ', wordIds: [] }] })).toEqual(
+      expect.arrayContaining([
+        'chapters[0].id: must be a non-empty string',
+        'chapters[0].title: must be a non-empty string',
+        'chapters[0].wordIds: must be a non-empty list',
+      ]),
+    );
+  });
+
+  it('rejects a word that is in no chapter', () => {
+    expect(chapterIssuesOf({ ...validPack(), chapters: chapterOf(['w-cat']) })).toEqual([
+      'chapters: word "w-dog" is in no chapter',
+    ]);
+  });
+
+  it('rejects a word in two chapters, and a chapter naming a word the pack does not have', () => {
+    const chapters = [
+      { id: 'a', title: 'A', wordIds: ['w-cat', 'w-dog'] },
+      { id: 'b', title: 'B', wordIds: ['w-cat', 'w-bird'] },
+    ];
+    expect(chapterIssuesOf({ ...validPack(), chapters })).toEqual([
+      'chapters.b: "w-cat" is already in chapter "a"',
+      'chapters.b: "w-bird" is not a word of this pack',
+    ]);
+  });
+
+  it('rejects duplicate chapter ids', () => {
+    const chapters = [
+      { id: 'a', title: 'A', wordIds: ['w-cat'] },
+      { id: 'a', title: 'B', wordIds: ['w-dog'] },
+    ];
+    expect(chapterIssuesOf({ ...validPack(), chapters })).toEqual(['chapters: duplicate chapter id "a"']);
+  });
+});
+
 describe('parsePack: hints', () => {
   it('accepts a hint, and accepts words that clash without one (a game decides whether a hint is needed)', () => {
     const pack = parsePack({
@@ -192,6 +253,7 @@ describe('parsePack: hints', () => {
         { id: 'a', term: 'morning', translations: ['mañana'], hint: 'antes del mediodía' },
         { id: 'b', term: 'tomorrow', translations: ['mañana'] },
       ],
+      chapters: chapterOf(['a', 'b']),
     });
     expect(pack.words.map((w) => w.hint)).toEqual(['antes del mediodía', undefined]);
   });

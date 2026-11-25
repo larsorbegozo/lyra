@@ -1,10 +1,10 @@
 {
   "wordList": "ngsl/NGSL_12_stats.csv",
   "pack": {
-    "formatVersion": 1,
+    "formatVersion": 2,
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 3,
+    "version": 4,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {

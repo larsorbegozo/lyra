@@ -31,14 +31,21 @@ async function seeded(): Promise<SqlDatabase> {
      VALUES ('en:es', 'en', 'es', 3, 'Starter', '[]', '2026-01-01T00:00:00.000Z')`,
     [],
   );
-  for (const [id, deleted] of [
-    ['cat', null],
-    ['dog', null],
-    ['old', '2026-01-02T00:00:00.000Z'],
-  ] as const) {
+  await db.runAsync(
+    `INSERT INTO chapters (id, pack_id, title, position) VALUES ('en:es/c1', 'en:es', 'Chapter 1', 0)`,
+    [],
+  );
+  for (const [position, [id, deleted]] of (
+    [
+      ['cat', null],
+      ['dog', null],
+      ['old', '2026-01-02T00:00:00.000Z'],
+    ] as const
+  ).entries()) {
     await db.runAsync(
-      `INSERT INTO words (id, pack_id, term, translations, deleted_at) VALUES (?, 'en:es', ?, '["x"]', ?)`,
-      [id, id, deleted],
+      `INSERT INTO words (id, pack_id, term, translations, deleted_at, chapter_id, position)
+       VALUES (?, 'en:es', ?, '["x"]', ?, 'en:es/c1', ?)`,
+      [id, id, deleted, position],
     );
   }
   return db;
@@ -84,9 +91,16 @@ describe('review repository', () => {
     const db = await seeded();
     const cat = await answered(db, 'cat', true, now);
     await saveAnswer(db, cat.event, cat.card);
-    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWordIds: ['dog'] });
+    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
     const later = new Date(Date.parse(cat.card.dueAt) + 1000);
-    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWordIds: ['dog'] });
+    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
+  });
+
+  it('lists new words in the order the pack teaches them, whatever order they were installed in', async () => {
+    const db = await seeded();
+    await db.runAsync("UPDATE words SET position = 5 WHERE id = 'cat'", []);
+    await db.runAsync("UPDATE words SET position = 1 WHERE id = 'dog'", []);
+    expect((await loadSessionCandidates(db, now, 10)).newWords.map((word) => word.wordId)).toEqual(['dog', 'cat']);
   });
 
   it("lists one word's latest answers, newest first, up to the limit", async () => {

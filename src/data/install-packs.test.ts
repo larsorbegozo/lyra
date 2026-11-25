@@ -31,12 +31,15 @@ describe('bundled packs', () => {
 });
 
 describe('word repository', () => {
-  it('lists words in pack order with translations, hint, example and recordings', async () => {
+  it('lists words in the order the pack teaches them, with translations, hint, example, recordings and chapter', async () => {
     const db = await freshDatabase();
     await installPacks(db, BUNDLED_PACKS, NOW);
 
     const [first, second] = await listWords(db, 2);
-    const [expectedFirst, expectedSecond] = BUNDLED_PACKS[0]!.words;
+    const [firstChapter] = BUNDLED_PACKS[0]!.chapters;
+    const byId = new Map(BUNDLED_PACKS[0]!.words.map((word) => [word.id, word]));
+    const expectedFirst = byId.get(firstChapter!.wordIds[0]!);
+    const expectedSecond = byId.get(firstChapter!.wordIds[1]!);
     expect(first).toEqual({
       id: expectedFirst!.id,
       term: expectedFirst!.term,
@@ -47,6 +50,7 @@ describe('word repository', () => {
       audio: expectedFirst!.audio ?? null,
       exampleAudio: expectedFirst!.exampleAudio ?? null,
       packId: 'en:es',
+      chapterId: `en:es/${firstChapter!.id}`,
     });
     expect(second?.id).toBe(expectedSecond!.id);
   });

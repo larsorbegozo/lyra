@@ -50,16 +50,21 @@ export function SkyScreen() {
           <>
             <View style={styles.pager}>
               <IconButton icon="chevronLeft" accessibilityLabel={t('sky.previous')} onPress={() => goTo(index - 1)} />
-              <ThemedText variant="heading" style={styles.chapterName}>
-                {t('sky.chapter', { current: index + 1, total })}
-              </ThemedText>
+              <View style={styles.chapterName}>
+                <ThemedText variant="heading" style={styles.centered}>
+                  {chapter.title}
+                </ThemedText>
+                <ThemedText variant="caption" color="textMuted" style={styles.centered}>
+                  {t('sky.chapter', { current: index + 1, total })}
+                </ThemedText>
+              </View>
               <IconButton icon="chevronRight" accessibilityLabel={t('sky.next')} onPress={() => goTo(index + 1)} />
             </View>
             <Constellation
               stars={chapter.stars}
               lines={chapter.lines}
               onStarPress={openWord}
-              accessibilityLabel={skyLabel(t, index, chapter)}
+              accessibilityLabel={skyLabel(t, chapter)}
             />
             <View style={styles.words}>
               {chapter.entries.map((entry) => (
@@ -77,6 +82,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   pager: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  chapterName: { flex: 1, textAlign: 'center' },
+  chapterName: { flex: 1 },
+  centered: { textAlign: 'center' },
   words: { gap: space.s2 },
 });

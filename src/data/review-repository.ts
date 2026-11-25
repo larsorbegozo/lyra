@@ -99,14 +99,14 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
        WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
       [now.toISOString(), limit],
     ),
-    db.getAllAsync<{ id: string }>(
-      `SELECT w.id FROM words w
+    db.getAllAsync<{ id: string; chapter_id: string | null }>(
+      `SELECT w.id, w.chapter_id FROM words w
        WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.word_id = w.id)
-       ORDER BY w.rowid LIMIT ?`,
+       ORDER BY w.pack_id, w.position LIMIT ?`,
       [limit],
     ),
   ]);
-  return { dueWordIds: due.map((row) => row.word_id), newWordIds: fresh.map((row) => row.id) };
+  return { dueWordIds: due.map((row) => row.word_id), newWords: fresh.map((row) => ({ wordId: row.id, chapterId: row.chapter_id })) };
 }
 
 /** The cached card of a word, or null when it has never been answered. */

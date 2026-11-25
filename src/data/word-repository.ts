@@ -13,6 +13,16 @@ export interface StoredWord {
   exampleAudio: string | null;
   /** The pack the word belongs to: `<target language>:<learner's language>`. */
   packId: string;
+  /** The chapter that teaches the word (a `StoredChapter` id), or null before its pack was installed with chapters. */
+  chapterId: string | null;
+}
+
+/** A group of words a pack teaches together. */
+export interface StoredChapter {
+  /** `<pack id>/<the pack's own chapter id>`, unique across packs. */
+  id: string;
+  /** In the learner's language, for example `Casa y comida 1`. */
+  title: string;
 }
 
 interface WordRow {
@@ -25,6 +35,7 @@ interface WordRow {
   audio_uri: string | null;
   example_audio_uri: string | null;
   pack_id: string;
+  chapter_id: string | null;
 }
 
 function parseTranslations(raw: string, wordId: string): readonly string[] {
@@ -42,7 +53,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id, chapter_id';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -55,25 +66,34 @@ function wordFromRow(row: WordRow): StoredWord {
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
     packId: row.pack_id,
+    chapterId: row.chapter_id,
   };
 }
 
-/** The first `limit` words in the order their pack lists them (most frequent first). */
+/** The first `limit` words in the order their pack teaches them. */
 export async function listWords(db: SqlDatabase, limit: number): Promise<StoredWord[]> {
   const rows = await db.getAllAsync<WordRow>(
-    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
+    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY pack_id, position LIMIT ?`,
     [limit],
   );
   return rows.map(wordFromRow);
 }
 
-/** Every word the learner can study, in the order its pack lists them. */
+/** Every word the learner can study, in the order its pack teaches them. */
 export async function listAllWords(db: SqlDatabase): Promise<StoredWord[]> {
   const rows = await db.getAllAsync<WordRow>(
-    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY rowid`,
+    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY pack_id, position`,
     [],
   );
   return rows.map(wordFromRow);
+}
+
+/** Every chapter of an installed pack, in the order they are taught. */
+export async function listChapters(db: SqlDatabase): Promise<StoredChapter[]> {
+  return db.getAllAsync<StoredChapter>(
+    'SELECT id, title FROM chapters WHERE deleted_at IS NULL ORDER BY pack_id, position',
+    [],
+  );
 }
 
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */

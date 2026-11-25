@@ -24,12 +24,35 @@ describe('migrations list', () => {
   });
 });
 
+describe('migrate from a database installed before chapters', () => {
+  it('keeps every word and the order it was installed in, with no chapter until its pack is installed again', async () => {
+    const db = createTestDatabase();
+    await migrate(db, MIGRATIONS.slice(0, 4));
+    await db.runAsync(
+      `INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
+       VALUES ('en:es', 'en', 'es', 3, 'Starter', '[]', '2026-01-01T00:00:00.000Z')`,
+      [],
+    );
+    for (const id of ['b', 'a', 'c']) {
+      await db.runAsync(`INSERT INTO words (id, pack_id, term, translations) VALUES (?, 'en:es', ?, '["x"]')`, [id, id]);
+    }
+
+    await migrate(db);
+
+    expect(await db.getAllAsync('SELECT id, chapter_id, position FROM words ORDER BY position', [])).toEqual([
+      { id: 'b', chapter_id: null, position: 1 },
+      { id: 'a', chapter_id: null, position: 2 },
+      { id: 'c', chapter_id: null, position: 3 },
+    ]);
+  });
+});
+
 describe('migrate', () => {
   it('builds the schema on a new database and records the version', async () => {
     const db = createTestDatabase();
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
-    expect(await tables(db)).toEqual(['cards', 'device_meta', 'review_events', 'word_packs', 'words']);
+    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'review_events', 'word_packs', 'words']);
   });
 
   it('is safe to run again on every app start', async () => {
