@@ -47,3 +47,4 @@ example
 
 # test coverage
 coverage/
+supabase/.temp/
