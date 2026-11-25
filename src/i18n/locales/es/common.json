@@ -27,7 +27,8 @@
     "packSize_other": "{{count}} palabras en tu paquete",
     "startedIn": "Lista en {{ms}} ms",
     "words": "Palabras",
-    "stats": "Estadísticas"
+    "stats": "Estadísticas",
+    "account": "Cuenta"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -173,5 +174,39 @@
     "label_other": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendidas",
     "progress": "{{title}} · {{count}} de {{total}}",
     "open": "{{label}}. Toca para abrir tu constelación."
+  },
+  "account": {
+    "title": "Cuenta",
+    "close": "Cerrar cuenta",
+    "unavailable": "El inicio de sesión no está disponible en esta versión.",
+    "loading": "Un momento…",
+    "emailTitle": "Guardar mi progreso",
+    "emailIntro": "Escribe tu correo y te enviaremos un código de {{length}} dígitos. Sin contraseñas.",
+    "emailLabel": "Correo electrónico",
+    "sendCode": "Enviar código",
+    "sending": "Enviando…",
+    "codeTitle": "Revisa tu correo",
+    "codeIntro": "Enviamos un código de {{length}} dígitos a {{email}}.",
+    "codeLabel": "Código",
+    "verify": "Entrar",
+    "verifying": "Comprobando…",
+    "resend": "Reenviar código",
+    "resendIn_one": "Reenviar código en {{count}} segundo",
+    "resendIn_other": "Reenviar código en {{count}} segundos",
+    "otherEmail": "Usar otro correo",
+    "signedInTitle": "Sesión iniciada",
+    "signedInAs": "Tu cuenta es {{email}}.",
+    "syncSoon": "Guardar tu progreso en la nube llegará pronto.",
+    "signOut": "Cerrar sesión",
+    "signOutNote": "Cerrar sesión no borra nada de lo que has estudiado en este teléfono.",
+    "errors": {
+      "invalidEmail": "Revisa el correo: no parece una dirección válida.",
+      "shortCode": "Escribe los {{length}} dígitos del código.",
+      "wrongCode": "El código no es correcto o ya venció. Pide uno nuevo.",
+      "rateLimited": "Has pedido demasiados códigos. Espera un poco e inténtalo de nuevo.",
+      "network": "No hay conexión. Conéctate a internet e inténtalo de nuevo.",
+      "server": "No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }
