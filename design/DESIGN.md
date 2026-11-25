@@ -416,6 +416,13 @@ every state with real pack words, in light and dark.
   auto-correct or auto-capitals. With an error, the border turns `wrong` and the error is written in words in `caption`
   `wrong`, announced politely: the border is never the only sign. It takes a keyboard kind (`email`, `numeric`) and
   `maxLength`, so a code box cannot take a seventh digit.
+- **CodeField:** a code typed into one box per digit, for the emailed sign-in code. The label sits above in `label` type
+  (`textMuted`). The boxes share the row equally, at least `buttonHeight` (56dp) tall, `surface` with a 2dp `border`,
+  `radiusMd`, the digit in `title` type; the box waiting for the next digit has a `primary` border while the field has
+  focus, and every box turns `wrong` with an error. One invisible input lies over the whole row, so a tap anywhere focuses
+  it, and the keyboard, pasting, the phone's code suggestion and a screen reader work as in any text field; the boxes are
+  hidden from a screen reader, which reads the input ("Código", with its digits). Non-digits are dropped and it never takes
+  more digits than it has boxes. The error is written in words under the row, announced politely.
 - **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
@@ -635,8 +642,9 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 
 - **Signed out, address:** "Guardar mi progreso", one line saying a code is coming and there are no passwords, a
   `TextField` for the email and the one `primary` button "Enviar código".
-- **Signed out, code:** "Revisa tu correo" and where it was sent, a numeric `TextField` for the code (6 to 10 digits, whatever length Supabase is set to send; other
-  characters dropped), "Entrar" as the `primary` button, and two `ghost` buttons: "Reenviar código" and "Usar otro correo".
+- **Signed out, code:** "Revisa tu correo" and where it was sent, a `CodeField` of 6 boxes (Supabase's Email OTP Length must be 6). The sixth digit sends the code at
+  once; a code that is refused is cleared so the next can be typed straight away. "Entrar" stays as the `primary` button, and
+  there are two `ghost` buttons: "Reenviar código" and "Usar otro correo".
   Supabase allows one code per address every 60 seconds, so the resend button stays enabled but reads "Reenviar código en N
   segundos" and does nothing until it reaches zero.
 - **Signed in:** "Sesión iniciada", the address, a line saying saving progress to the cloud is coming, "Cerrar sesión" as

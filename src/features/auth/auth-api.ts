@@ -8,12 +8,10 @@ export type AuthClient = Pick<SupabaseClient['auth'], 'signInWithOtp' | 'verifyO
 export type AuthFailure = 'invalid-email' | 'wrong-code' | 'rate-limited' | 'network' | 'server' | 'unknown';
 
 /**
- * How many digits the emailed code may have. The length is a Supabase setting (Authentication > Sign In / Providers >
- * Email) that can be changed without touching the app, so the app takes any length in Supabase's range and leaves
- * checking the code itself to the server.
+ * How many digits the emailed code has. It is a Supabase setting (Authentication > Sign In / Providers > Email > Email
+ * OTP Length) and must be 6 there: the app asks for exactly this many.
  */
-export const CODE_MIN_LENGTH = 6;
-export const CODE_MAX_LENGTH = 10;
+export const CODE_LENGTH = 6;
 
 type Step = 'send' | 'verify';
 

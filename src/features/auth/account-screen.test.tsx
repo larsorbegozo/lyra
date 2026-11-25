@@ -27,13 +27,12 @@ describe('AccountView', () => {
 
     await type('Correo electrónico', ' ana@example.com ');
     await fireEvent.press(screen.getByText('Enviar código'));
-    await screen.findByText('Enviamos un código a ana@example.com.');
+    await screen.findByText('Enviamos un código de 6 dígitos a ana@example.com.');
     expect(test.sent).toEqual(['ana@example.com']);
 
-    await type('Código', '12ab345678');
-    await fireEvent.press(screen.getByText('Entrar'));
+    await type('Código', '12ab3456');
     await screen.findByText('Tu cuenta es ana@example.com.');
-    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '12345678' }]);
+    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
 
     await fireEvent.press(screen.getByText('Cerrar sesión'));
     await screen.findByText('Guardar mi progreso');
@@ -48,21 +47,36 @@ describe('AccountView', () => {
 
     test.failNext(ERRORS.expired);
     await type('Código', '123456');
-    await fireEvent.press(screen.getByText('Entrar'));
     await screen.findByText('El código no es correcto o ya venció. Pide uno nuevo.');
     expect(screen.queryByText('Tu cuenta es ana@example.com.')).toBeNull();
+    // The wrong code is cleared so the next one can be typed straight away.
+    expect(screen.getByLabelText('Código').props.value).toBe('');
   });
 
-  it('asks for all the digits before checking a code', async () => {
+  it('sends the code as soon as the sixth digit is typed', async () => {
     const test = createTestAuth();
     await renderThemed(<AccountView auth={test.auth} />);
     await type('Correo electrónico', 'ana@example.com');
     await fireEvent.press(screen.getByText('Enviar código'));
     await screen.findByText('Revisa tu correo');
 
-    await type('Código', '123');
+    await type('Código', '12345');
+    expect(test.verified).toEqual([]);
+    await type('Código', '123456');
+    await screen.findByText('Tu cuenta es ana@example.com.');
+    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
+  });
+
+  it('checks the code from the button too', async () => {
+    const test = createTestAuth();
+    await renderThemed(<AccountView auth={test.auth} />);
+    await type('Correo electrónico', 'ana@example.com');
+    await fireEvent.press(screen.getByText('Enviar código'));
+    await screen.findByText('Revisa tu correo');
+
+    await type('Código', '12345');
     await fireEvent.press(screen.getByText('Entrar'));
-    expect(screen.getByText('Escribe el código completo, tal como llegó a tu correo.')).toBeTruthy();
+    expect(screen.getByText('Escribe los 6 dígitos del código.')).toBeTruthy();
     expect(test.verified).toEqual([]);
   });
 
