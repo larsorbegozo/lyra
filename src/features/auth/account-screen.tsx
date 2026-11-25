@@ -115,7 +115,10 @@ function SignIn({ auth }: { auth: AuthClient }) {
         <TextField
           label={t('account.emailLabel')}
           value={email}
-          onChangeText={setEmail}
+          onChangeText={(text) => {
+            setEmail(text);
+            setFailure(null);
+          }}
           error={error}
           inputMode="email"
           autoComplete="email"

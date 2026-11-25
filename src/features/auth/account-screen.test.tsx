@@ -21,6 +21,16 @@ describe('AccountView', () => {
     expect(sent).toEqual([]);
   });
 
+  it('takes the error away as soon as the address is corrected', async () => {
+    const { auth } = createTestAuth();
+    await renderThemed(<AccountView auth={auth} />);
+    await type('Correo electrónico', 'ana');
+    await fireEvent.press(screen.getByText('Enviar código'));
+    expect(screen.getByText('Revisa el correo: no parece una dirección válida.')).toBeTruthy();
+    await type('Correo electrónico', 'ana@');
+    expect(screen.queryByText('Revisa el correo: no parece una dirección válida.')).toBeNull();
+  });
+
   it('signs in with the emailed code, then signs out', async () => {
     const test = createTestAuth();
     await renderThemed(<AccountView auth={test.auth} />);
