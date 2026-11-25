@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Loaded } from '@/features/data-loading/use-focus-load';
+import { SkyCard } from '@/features/constellation/sky-card';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
@@ -55,6 +56,8 @@ export function HomeScreen() {
           {t('app.tagline')}
         </ThemedText>
       </View>
+
+      <SkyCard />
 
       <View
         style={[

@@ -155,5 +155,18 @@
     "activityNote": "Últimas {{weeks}} semanas. Más oscuro, más respuestas ese día.",
     "calendarLabel_one": "Actividad de las últimas {{weeks}} semanas: {{count}} día con respuestas",
     "calendarLabel_other": "Actividad de las últimas {{weeks}} semanas: {{count}} días con respuestas"
+  },
+  "sky": {
+    "title": "Constelación",
+    "back": "Volver",
+    "loading": "Mirando el cielo…",
+    "failed": "No se pudo cargar la constelación. Cierra la app y ábrela de nuevo.",
+    "empty": "Aún no hay palabras que formen una constelación.",
+    "chapter": "Capítulo {{current}} de {{total}}",
+    "previous": "Capítulo anterior",
+    "next": "Capítulo siguiente",
+    "label_one": "Constelación del capítulo {{chapter}}: {{count}} de {{total}} estrellas encendida",
+    "label_other": "Constelación del capítulo {{chapter}}: {{count}} de {{total}} estrellas encendidas",
+    "open": "{{label}}. Toca para abrir tu constelación."
   }
 }

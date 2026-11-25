@@ -8,5 +8,5 @@ require('react-native-reanimated').setUpTests();
 jest.mock('@shopify/react-native-skia', () => {
   const { View } = require('react-native');
   const Passthrough = ({ children }: { children?: unknown }) => children ?? null;
-  return { Canvas: View, Group: Passthrough, Path: () => null };
+  return { Canvas: View, Group: Passthrough, Path: () => null, Circle: () => null, BlurMask: () => null };
 });

@@ -30,6 +30,8 @@ export interface Palette {
   scrim: string;
   /** Constellation backgrounds: the sky is always night, also in light mode. */
   sky: string;
+  /** Stars and the lines between them, drawn on `sky`. */
+  starlight: string;
 }
 
 export const lightPalette: Palette = {
@@ -56,6 +58,7 @@ export const lightPalette: Palette = {
   hintSoft: '#FFF1D6',
   scrim: 'rgba(23, 21, 43, 0.48)',
   sky: '#1C1A3A',
+  starlight: '#F5F3FF',
 };
 
 export const darkPalette: Palette = {
@@ -82,6 +85,7 @@ export const darkPalette: Palette = {
   hintSoft: '#3A2A0C',
   scrim: 'rgba(0, 0, 0, 0.6)',
   sky: '#0A0918',
+  starlight: '#EDEBFF',
 };
 
 /** The fixed list of category color keys. A pack stores one of these keys, never a hex value. */
@@ -139,7 +143,12 @@ const pair = (
 ): ContrastPair => ({ name, kind, foreground, background });
 
 const textOn = (foreground: keyof Palette, background: keyof Palette, kind: ContrastKind = 'text') =>
-  pair(`${foreground} on ${background}`, kind, (p) => p[foreground], (p) => p[background]);
+  pair(
+    `${foreground} on ${background}`,
+    kind,
+    (p) => p[foreground],
+    (p) => p[background],
+  );
 
 /**
  * Every foreground/background combination the design uses. The theme test checks each one in both color schemes.
@@ -172,6 +181,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starText', 'background'),
   textOn('starText', 'surface'),
   textOn('star', 'sky', 'nonText'),
+  textOn('starlight', 'sky', 'nonText'),
   // Answer feedback: text and icons on their soft background, and icons and borders on cards.
   textOn('correct', 'correctSoft'),
   textOn('wrong', 'wrongSoft'),
@@ -184,8 +194,18 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('text', 'hintSoft'),
   // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).
   ...categoryColorKeys.flatMap((key) => [
-    pair(`category ${key} text on soft`, 'text', (_, c) => c[key].text, (_, c) => c[key].soft),
-    pair(`category ${key} fill on sky`, 'nonText', (_, c) => c[key].fill, (p) => p.sky),
+    pair(
+      `category ${key} text on soft`,
+      'text',
+      (_, c) => c[key].text,
+      (_, c) => c[key].soft,
+    ),
+    pair(
+      `category ${key} fill on sky`,
+      'nonText',
+      (_, c) => c[key].fill,
+      (p) => p.sky,
+    ),
   ]),
 ];
 
