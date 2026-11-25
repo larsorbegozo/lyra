@@ -4,6 +4,8 @@ import { createTestAuth, ERRORS } from './test-auth';
 describe('classifyAuthError', () => {
   it('tells a missing connection from a refusal', () => {
     expect(classifyAuthError(ERRORS.offline, 'send')).toBe('network');
+    // The server answered (a 504 from a slow mail server): not the learner's connection.
+    expect(classifyAuthError(ERRORS.serverTimeout, 'send')).toBe('server');
     expect(classifyAuthError(ERRORS.rateLimited, 'send')).toBe('rate-limited');
   });
 

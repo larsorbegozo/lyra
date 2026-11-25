@@ -205,6 +205,7 @@
       "wrongCode": "El código no es correcto o ya venció. Pide uno nuevo.",
       "rateLimited": "Has pedido demasiados códigos. Espera un poco e inténtalo de nuevo.",
       "network": "No hay conexión. Conéctate a internet e inténtalo de nuevo.",
+      "server": "No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
     }
   }

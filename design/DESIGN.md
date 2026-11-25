@@ -642,7 +642,8 @@ Signing in is optional and never needed to study. It uses an emailed six-digit c
 - **Signed in:** "Sesión iniciada", the address, a line saying saving progress to the cloud is coming, "Cerrar sesión" as
   `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
-  one), too many codes, no connection, and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
+  one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an
+  error), and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
   second tap does nothing; what was typed is kept.
 - **Unavailable:** if the app was built without its Supabase settings, one line says sign-in is not available. Study is
   unaffected.

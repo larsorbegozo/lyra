@@ -26,6 +26,7 @@ const FAILURE_KEYS = {
   'wrong-code': 'account.errors.wrongCode',
   'rate-limited': 'account.errors.rateLimited',
   network: 'account.errors.network',
+  server: 'account.errors.server',
   unknown: 'account.errors.unknown',
 } as const satisfies Record<Failure, string>;
 

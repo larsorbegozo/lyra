@@ -76,6 +76,15 @@ describe('AccountView', () => {
     expect(screen.getByLabelText('Correo electrónico').props.value).toBe('ana@example.com');
   });
 
+  it('does not blame the connection when the server is the one that failed', async () => {
+    const test = createTestAuth();
+    await renderThemed(<AccountView auth={test.auth} />);
+    test.failNext(ERRORS.serverTimeout);
+    await type('Correo electrónico', 'ana@example.com');
+    await fireEvent.press(screen.getByText('Enviar código'));
+    await screen.findByText('No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.');
+  });
+
   it('makes the learner wait before asking for another code, and lets them change the address', async () => {
     const test = createTestAuth();
     await renderThemed(<AccountView auth={test.auth} />);

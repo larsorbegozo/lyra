@@ -5,7 +5,7 @@ import type { AuthError, SupabaseClient } from '@supabase/supabase-js';
 export type AuthClient = Pick<SupabaseClient['auth'], 'signInWithOtp' | 'verifyOtp' | 'signOut' | 'onAuthStateChange'>;
 
 /** What went wrong, in the terms the screen explains to the learner. `null` from the calls below means it worked. */
-export type AuthFailure = 'invalid-email' | 'wrong-code' | 'rate-limited' | 'network' | 'unknown';
+export type AuthFailure = 'invalid-email' | 'wrong-code' | 'rate-limited' | 'network' | 'server' | 'unknown';
 
 /** The code's length, as Supabase sends it by default (Authentication > Sign In / Providers > Email). */
 export const CODE_LENGTH = 6;
@@ -14,7 +14,11 @@ type Step = 'send' | 'verify';
 
 /** Turns a Supabase Auth error into the few failures the screen words differently. */
 export function classifyAuthError(error: AuthError, step: Step): AuthFailure {
-  if (isAuthRetryableFetchError(error)) return 'network';
+  if (isAuthRetryableFetchError(error)) {
+    // Status 0 means the request never got an answer. A 502, 503 or 504 is an answer: the server (or the mail server
+    // behind it) is down or slow, which is not the learner's connection.
+    return error.status === 0 ? 'network' : 'server';
+  }
   if (error.status === 429 || error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit') {
     return 'rate-limited';
   }
@@ -26,16 +30,22 @@ export function classifyAuthError(error: AuthError, step: Step): AuthFailure {
   return 'unknown';
 }
 
+/** Classifies the error and leaves what Supabase really said in the log, so a vague message can still be traced. */
+function failed(error: AuthError, step: Step): AuthFailure {
+  console.warn(`Sign-in ${step} failed: ${error.name} (status ${error.status}, code ${error.code}): ${error.message}`);
+  return classifyAuthError(error, step);
+}
+
 /** Emails a six-digit code. An address Lyra has not seen creates the account (the same code signs both in). */
 export async function sendCode(auth: AuthClient, email: string): Promise<AuthFailure | null> {
   const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-  return error ? classifyAuthError(error, 'send') : null;
+  return error ? failed(error, 'send') : null;
 }
 
 /** Checks the code. On success the session is stored on the phone and `onAuthStateChange` reports it. */
 export async function verifyCode(auth: AuthClient, email: string, code: string): Promise<AuthFailure | null> {
   const { error } = await auth.verifyOtp({ email, token: code, type: 'email' });
-  return error ? classifyAuthError(error, 'verify') : null;
+  return error ? failed(error, 'verify') : null;
 }
 
 /** Signs out of this phone only. Nothing the learner studied is removed: events and cards stay in SQLite. */
