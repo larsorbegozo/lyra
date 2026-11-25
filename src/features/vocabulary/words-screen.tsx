@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,7 @@ import { WORD_STATES } from '@/core/learning';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
-import { IconButton } from '@/ui/icon-button';
+import { ScreenHeader } from '@/ui/screen-header';
 import { SearchField } from '@/ui/search-field';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -46,20 +46,12 @@ export function WordsScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <Stack.Screen options={{ headerShown: false }} />
-      <View style={styles.header}>
-        <View style={styles.title}>
-          <ThemedText variant="display" accessibilityRole="header">
-            {t('words.title')}
-          </ThemedText>
-          {entries !== null && (
-            <ThemedText variant="caption" color="textMuted">
-              {t('words.count', { count: entries.length })}
-            </ThemedText>
-          )}
-        </View>
-        <IconButton icon="close" accessibilityLabel={t('words.back')} onPress={() => router.back()} />
-      </View>
+      <ScreenHeader
+        title={t('words.title')}
+        subtitle={entries === null ? undefined : t('words.count', { count: entries.length })}
+        closeLabel={t('words.back')}
+        onClose={() => router.back()}
+      />
       <View style={styles.controls}>
         <SearchField value={search} onChangeText={setSearch} placeholder={t('words.search')} />
         <FilterChips options={options} value={filter} onChange={setFilter} accessibilityLabel={t('words.filterBy')} />

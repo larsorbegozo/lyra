@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -10,7 +10,7 @@ import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { GameCard } from '@/ui/game-card';
 import { Icon } from '@/ui/icon';
-import { IconButton } from '@/ui/icon-button';
+import { ScreenHeader } from '@/ui/screen-header';
 import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -68,10 +68,7 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <Stack.Screen options={{ headerShown: false }} />
-      <View style={styles.header}>
-        <IconButton icon="close" accessibilityLabel={t('words.backToList')} onPress={() => router.back()} />
-      </View>
+      <ScreenHeader closeLabel={t('words.backToList')} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {loaded.status === 'loading' && (
           <ThemedText variant="body" color="textMuted">
@@ -122,7 +119,6 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { alignItems: 'flex-end', paddingHorizontal: screenGutter, paddingTop: space.s4 },
   content: { gap: space.s6, paddingHorizontal: screenGutter, paddingTop: space.s2 },
   section: { gap: space.s3 },
   historyRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3, minHeight: size.touchMin },

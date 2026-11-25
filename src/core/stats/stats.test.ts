@@ -1,0 +1,160 @@
+import type { CardState, ReviewEvent } from '../learning';
+import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streaks } from './stats';
+
+let counter = 0;
+const event = (
+  wordId: string,
+  correct: boolean,
+  answeredAt: string,
+  localDate = answeredAt.slice(0, 10),
+): ReviewEvent => {
+  counter += 1;
+  return {
+    id: `e${String(counter).padStart(4, '0')}`,
+    wordId,
+    exerciseType: 'choose-meaning',
+    rating: correct ? 'good' : 'again',
+    correct,
+    hintsUsed: 0,
+    responseTimeMs: 900,
+    answeredAt,
+    localDate,
+    deviceId: 'd',
+    targetLanguage: 'en',
+    learnerLanguage: 'es',
+    packVersion: 1,
+  };
+};
+
+describe('accuracy', () => {
+  it('is the share of right answers, and null without answers', () => {
+    expect(accuracy([])).toEqual({ correct: 0, total: 0, rate: null });
+    const events = [event('a', true, '2026-01-01T10:00:00Z'), event('b', false, '2026-01-01T10:01:00Z')];
+    expect(accuracy(events)).toEqual({ correct: 1, total: 2, rate: 0.5 });
+  });
+});
+
+describe('retention', () => {
+  it('leaves out the first answer to each word, and counts the later ones', () => {
+    const events = [
+      event('a', false, '2026-01-01T10:00:00Z'), // first meeting: not counted, even though wrong
+      event('a', true, '2026-01-02T10:00:00Z'),
+      event('a', false, '2026-01-09T10:00:00Z'),
+      event('b', true, '2026-01-02T10:00:00Z'), // first meeting
+    ];
+    expect(retention(events)).toEqual({ correct: 1, total: 2, rate: 0.5 });
+  });
+
+  it('orders events by time, whatever order they come in', () => {
+    const later = event('a', false, '2026-01-02T10:00:00Z');
+    const first = event('a', true, '2026-01-01T10:00:00Z');
+    expect(retention([later, first])).toEqual({ correct: 0, total: 1, rate: 0 });
+  });
+
+  it('is null when no word was seen twice', () => {
+    expect(retention([event('a', true, '2026-01-01T10:00:00Z')]).rate).toBeNull();
+  });
+});
+
+describe('activityByDate', () => {
+  it('counts answers per local date, by the stored local date and not the UTC timestamp', () => {
+    const events = [
+      event('a', true, '2026-01-02T02:30:00Z', '2026-01-01'), // evening of the 1st in Buenos Aires
+      event('b', true, '2026-01-01T12:00:00Z', '2026-01-01'),
+      event('c', true, '2026-01-03T12:00:00Z', '2026-01-03'),
+    ];
+    expect([...activityByDate(events)]).toEqual([
+      ['2026-01-01', 2],
+      ['2026-01-03', 1],
+    ]);
+  });
+});
+
+describe('streaks', () => {
+  const days = (...dates: string[]) => new Set(dates);
+
+  it('finds the best run and the current one', () => {
+    const active = days('2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-10', '2026-11-11');
+    expect(streaks(active, '2026-11-11')).toEqual({ current: 2, best: 4 });
+  });
+
+  it('keeps a streak alive through today until today ends without an answer', () => {
+    const active = days('2026-11-09', '2026-11-10');
+    expect(streaks(active, '2026-11-10')).toEqual({ current: 2, best: 2 });
+    expect(streaks(active, '2026-11-11')).toEqual({ current: 2, best: 2 });
+    expect(streaks(active, '2026-11-12')).toEqual({ current: 0, best: 2 });
+  });
+
+  it('runs across month and year boundaries and has nothing without activity', () => {
+    expect(streaks(days('2026-12-30', '2026-12-31', '2027-01-01'), '2027-01-01')).toEqual({ current: 3, best: 3 });
+    expect(streaks(days(), '2026-11-11')).toEqual({ current: 0, best: 0 });
+  });
+});
+
+describe('countByState', () => {
+  const card = (wordId: string, phase: CardState['phase'], stability: number): CardState => ({
+    wordId,
+    phase,
+    dueAt: '2026-03-01T00:00:00.000Z',
+    lastReviewAt: '2026-01-01T00:00:00.000Z',
+    reps: 3,
+    lapses: 0,
+    memory: {
+      stability,
+      stabilityFast: stability,
+      difficulty: 5,
+      scheduledDays: 1,
+      learningStep: 0,
+      scheduleStatus: 'review',
+    },
+  });
+
+  it('counts each state, with words that have no card as new', () => {
+    const cards = new Map([
+      ['b', card('b', 'learning', 1)],
+      ['c', card('c', 'review', 10)],
+      ['d', card('d', 'review', 100)],
+      ['e', card('e', 'review', 200)],
+    ]);
+    expect(countByState(['a', 'b', 'c', 'd', 'e', 'f'], cards)).toEqual({
+      new: 2,
+      learning: 1,
+      familiar: 1,
+      mastered: 2,
+    });
+  });
+});
+
+describe('activityCalendar', () => {
+  it('lays out whole weeks from Monday, oldest first, with nothing after today', () => {
+    // 2026-11-25 is a Wednesday.
+    const grid = activityCalendar(new Map([['2026-11-24', 5]]), '2026-11-25', 2);
+    expect(grid).toHaveLength(2);
+    expect(grid[0]?.map((day) => day?.date)).toEqual([
+      '2026-11-16',
+      '2026-11-17',
+      '2026-11-18',
+      '2026-11-19',
+      '2026-11-20',
+      '2026-11-21',
+      '2026-11-22',
+    ]);
+    expect(grid[1]?.map((day) => day?.date ?? null)).toEqual([
+      '2026-11-23',
+      '2026-11-24',
+      '2026-11-25',
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(grid[1]?.[1]).toEqual({ date: '2026-11-24', count: 5 });
+    expect(grid[0]?.[0]).toEqual({ date: '2026-11-16', count: 0 });
+  });
+});
+
+describe('activityLevel', () => {
+  it('has four levels with the boundaries where a session grows', () => {
+    expect([0, 1, 9, 10, 19, 20, 80].map(activityLevel)).toEqual([0, 1, 1, 2, 2, 3, 3]);
+  });
+});

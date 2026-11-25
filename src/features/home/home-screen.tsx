@@ -70,7 +70,10 @@ export function HomeScreen() {
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
 
-      <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
+      <View style={styles.links}>
+        <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
+        <Button variant="secondary" label={t('home.stats')} onPress={() => router.push('/stats')} />
+      </View>
 
       {next.status === 'ready' && next.data.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">
@@ -94,5 +97,6 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
   brand: { gap: space.s1 },
   card: { gap: space.s3, padding: space.s6 },
+  links: { gap: space.s3 },
   dev: { alignItems: 'center', gap: space.s1 },
 });

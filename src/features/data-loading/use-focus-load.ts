@@ -1,7 +1,10 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-const sameData = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+/** JSON drops a Map's contents (it writes `{}`), so maps are compared by their entries. */
+const asJson = (data: unknown): string =>
+  JSON.stringify(data, (_key, value: unknown) => (value instanceof Map ? [...value] : value));
+const sameData = (a: unknown, b: unknown): boolean => asJson(a) === asJson(b);
 
 export type Loaded<T> = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; data: T };
 

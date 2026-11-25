@@ -382,6 +382,8 @@ every state with real pack words, in light and dark.
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.
+- **ScreenHeader:** the top of a screen that opens over another (Palabras, a word, Estadísticas): the title in `display` with
+  an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
   chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
   fit and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
@@ -553,6 +555,20 @@ its learning steps or being relearned, or reviewed with a stability under 7 days
 Dominada (stability from 60 days). With the scheduler as it is, a word answered right each time it falls due is Familiar
 after two reviews and Dominada after four. A forgotten word falls back to Aprendiendo while it is relearned. Stability is
 the days until the chance of recalling the word falls to 90%.
+
+**Phase 5 Stats (built 25 November 2026; the Home avatar, settings and account join the Profile later):** reached from an
+"Estadísticas" button on Home. Cards, top to bottom, each derived from review events and cards (never stored):
+
+- **Palabras:** how many words are in each state (§9), with the `StateBadge`.
+- **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
+  these are first tries) and *Recuerdo* (retention: of the answers to a word already seen before, how many were right; a
+  first meeting is left out because it cannot be remembered). A figure with nothing to divide shows "—", never 0 %.
+- **Constancia:** the current streak (days in a row with an answer up to today; it stays alive through today until today
+  ends without one) and the best streak, by the learner's local date. Neutral, no flame and no loss copy (🔒 principle 7).
+- **Actividad:** a calendar of the last 12 weeks, one square per local day, a column per week (Monday at the top), in four
+  strengths of `primary` (none, 1–9, 10–19, 20 or more answers). A screen reader hears one sentence, not 84 squares.
+
+With no answers yet, only the word counts and an invitation to start a session show.
 
 ### Profile (from the Home avatar)
 

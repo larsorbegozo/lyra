@@ -46,4 +46,15 @@ describe('useFocusLoad', () => {
     await waitFor(() => expect(load).toHaveBeenCalled());
     expect(result.current).toBe(first);
   });
+
+  it('sees a change inside a Map, which plain JSON would not', async () => {
+    let load = jest.fn().mockResolvedValue({ days: new Map([['2026-01-01', 1]]) });
+    const { result, rerender } = await renderHook(() => useFocusLoad(load, 'The days'));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    load = jest.fn().mockResolvedValue({ days: new Map([['2026-01-01', 2]]) });
+    await rerender({});
+    await waitFor(() =>
+      expect(result.current).toEqual({ status: 'ready', data: { days: new Map([['2026-01-01', 2]]) } }),
+    );
+  });
 });
