@@ -318,9 +318,11 @@ The brand idea, and an honest map of what you know.
 
 **Built in phase 5 (25 November 2026), as decided with Lars:**
 
-- **Chapters come from the pack:** a chapter is one of the pack's own chapters (a topic at one level, in the pack's data), in
-  the order the pack teaches them. Its title ("Casa y comida 1") names it on Home, with how many of its words are lit, and
-  on the sky screen, with "Capítulo 3 de 21" under it.
+- **Chapters come from the pack:** a chapter is a topic cut into levels of 20 words, easiest first ("Comida 2": topic name
+  and level number, both content in the learner's language), in the order the pack teaches them. Its title names it on
+  Home, with how many of its words are lit, and on the sky screen, with "Capítulo 3 de 21" under it. The rules (leftover
+  chapters, teaching order, levels never re-cut so stars never change constellation) live in `docs/ARCHITECTURE.md` (Data);
+  a chapter is drawn like any other.
 - **The chapter you are working on** is the one holding the word first answered most recently, or the first chapter.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
@@ -605,6 +607,11 @@ With no answers yet, only the word counts and an invitation to start a session s
 
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
+
+**Credits:** a screen reached from settings lists every dataset and recording the app ships with its source, license and
+required attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when
+a CC BY sentence is used, audio, icons, fonts, mascot). It comes with the settings screen; until then the records are kept
+complete so nothing has to be reconstructed.
 
 ### Later (designed here before they are built)
 
