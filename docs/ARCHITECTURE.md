@@ -74,6 +74,33 @@ as versioned files from Supabase Storage.
   source); `npm run build:pack` finds them on disk and writes `src/data/bundled-audio.ts`, the static table Metro needs.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a
   downloaded pack (phase 6) changes that function and nothing that plays audio.
+- **Chapters (decided 25 November 2026, not built yet)**: a pack's words are grouped by **topic** (house, sports, food,
+  travel, body, weather…; start with about 15–20) and cut into numbered **levels** of 20 words, easiest first (Casa 1 is
+  the easiest, Casa 7 the hardest; the number of levels follows the topic's size). A level is a chapter and a constellation
+  (`design/DESIGN.md` §9).
+  - A topic with fewer than 20 words is merged into a related topic or becomes one short level.
+  - Each word has exactly one primary topic. Secondary tags may come later, for review modes only, never for teaching.
+  - **Verbos, Adjetivos and Conectores** are leftover topics: a word goes to a concrete topic when one fits ("eat" to Food)
+    and only falls into these when none does.
+  - **Teaching order:** every topic's level 1 first (ordered by usefulness), then the level 2s, and so on, so easy words
+    from every topic come first. The new words of one session come from a single chapter; a gap is filled with reviews or
+    the session is shorter. The learner cannot pick a chapter yet.
+  - **Published levels are never re-cut.** A word added later joins a new level at the end of its topic. Word ids stay
+    stable, so events and cards never break.
+  - **Difficulty** orders the words inside a topic: frequency rank is the main signal, plus word length and whether the
+    word is a cognate of the learner's language (so the order belongs to the language pair). CEFR level joins it only if an
+    openly licensed list exists for the language; none is known for English today.
+  - Until chapters ship, `CHAPTER_SIZE` (20 consecutive words in pack order) stays in place.
+- **Content pipeline** (`content/`, scripts separate from app code, generated data in `content/packs/<pair>/`): headword
+  extraction, frequency cross-check, topic and part-of-speech tagging (LLM-assisted, structured JSON, ambiguous words
+  flagged for manual review), difficulty scoring, sorting and chunking into levels, then import. Every stage is
+  re-runnable, parametrized by language and its output is human-reviewable (as `glosses.txt` and `REVIEW.md` are today)
+  before it enters the database. Headwords come from an open frequency list; the sourcing and license rules are in
+  `CLAUDE.md` (Content) and every dataset is recorded in `content/LICENSES.md`.
+- **Data model direction (to document, not implement yet)**: `words`, `topics`, `chapters` (language pair + topic + level)
+  and `chapter_words` (chapter, word, position). Rows keep UUIDv7 ids, soft deletes and no autoincrement, so the same tables
+  can live in Postgres and sync later. This replaces ordering new words by `rowid`: a word's place comes from its chapter
+  and position, which also fixes devices that already hold an older pack version.
 - **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
   response time, `answered_at`, local date, device id, pack version.
@@ -82,7 +109,8 @@ as versioned files from Supabase Storage.
 
 Upload unsynced events in batches to one Edge Function that inserts them idempotently (duplicate ids ignored). A new
 device downloads its events and replays them. Two devices reviewing the same word produce an ordered replay, not a merge
-conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed.
+conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed: the schema is kept compatible with
+Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it is not adopted and phase 6 does not change.
 
 ## Web
 

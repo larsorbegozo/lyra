@@ -321,6 +321,12 @@ The brand idea, and an honest map of what you know.
 - **Chapters, provisionally:** the pack has no chapters in its data yet, so a chapter is every 20 consecutive words of the pack
   in the order it teaches them (`CHAPTER_SIZE` in `src/core/constellation`). When packs define chapters, they replace this
   rule and nothing else changes.
+- **Chapters by topic and level (decided 25 November 2026, not built yet; the rule above stays until it is):** a chapter is
+  a topic cut into levels of 20 words, easiest first, named "Comida 2" (topic name and level number, both content in the
+  learner's language). The pack's data defines them and they replace the 20-consecutive-words rule; nothing else here
+  changes. Rules and teaching order are in `docs/ARCHITECTURE.md` (Data). A level is never re-cut after it is published, so
+  a constellation's stars never move to another one. Verbos, Adjetivos and Conectores are leftover chapters for words with
+  no concrete topic, drawn like any other.
 - **The chapter you are working on** is the one holding the word first answered most recently, or the first chapter.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
@@ -605,6 +611,11 @@ With no answers yet, only the word counts and an invitation to start a session s
 
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
+
+**Credits:** a screen reached from settings lists every dataset and recording the app ships with its source, license and
+required attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when
+a CC BY sentence is used, audio, icons, fonts, mascot). It comes with the settings screen; until then the records are kept
+complete so nothing has to be reconstructed.
 
 ### Later (designed here before they are built)
 
