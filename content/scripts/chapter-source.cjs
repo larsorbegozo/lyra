@@ -21,11 +21,29 @@ const termOf = (key) => key.split('#')[0];
 /** The word id the pack stores, for example `right#side` in en-es is `en-es.right.side`. */
 const wordId = (key, idPrefix) => `${idPrefix}.${key.replaceAll('#', '.')}`;
 
-function dataLines(path) {
-  return readFileSync(path, 'utf8')
+/**
+ * The blocks of a topics.txt or chapters.txt: a `## id | Title` line, then one word per line. `#` lines are comments.
+ * `describe` says what the file's headers look like, for the error message.
+ */
+function readBlocks(path, describe) {
+  const blocks = [];
+  readFileSync(path, 'utf8')
     .split(/\r?\n/)
-    .map((text, index) => ({ text: text.trim(), where: `${path} line ${index + 1}` }))
-    .filter(({ text }) => text.startsWith('##') || (text !== '' && !text.startsWith('#')));
+    .forEach((line, index) => {
+      const text = line.trim();
+      const where = `${path} line ${index + 1}`;
+      if (text.startsWith('##')) {
+        const [id, title, ...extra] = text.slice(2).split('|').map((part) => part.trim());
+        if (!id || !title || extra.length > 0 || blocks.some((block) => block.id === id)) {
+          throw new Error(`${where}: expected a new "## ${describe}"`);
+        }
+        blocks.push({ id, title, lines: [] });
+      } else if (text !== '' && !text.startsWith('#')) {
+        if (blocks.length === 0) throw new Error(`${where}: a word before any "## ${describe}" line`);
+        blocks.at(-1).lines.push(text);
+      }
+    });
+  return blocks;
 }
 
 /**
@@ -33,40 +51,23 @@ function dataLines(path) {
  * Returns the topics in file order.
  */
 function readTopics(topicsPath) {
-  const topics = [];
-  for (const { text, where } of dataLines(topicsPath)) {
-    if (text.startsWith('##')) {
-      const [id, title, ...extra] = text.slice(2).split('|').map((part) => part.trim());
-      if (!id || !title || extra.length > 0 || topics.some((topic) => topic.id === id)) {
-        throw new Error(`${where}: expected a new "## topic id | Title"`);
-      }
-      topics.push({ id, title, words: [] });
-      continue;
-    }
-    const topic = topics.at(-1);
-    if (!topic) throw new Error(`${where}: a word before any "## topic" line`);
-    const cognate = text.endsWith('*');
-    topic.words.push({ key: cognate ? text.slice(0, -1).trim() : text, cognate });
-  }
-  return topics;
+  return readBlocks(topicsPath, 'topic id | Title').map(({ id, title, lines }) => ({
+    id,
+    title,
+    words: lines.map((line) => {
+      const cognate = line.endsWith('*');
+      return { key: cognate ? line.slice(0, -1).trim() : line, cognate };
+    }),
+  }));
 }
 
 /** chapters.txt: `## topic id.level | Title`, then one word per line. Returns the chapters in teaching order. */
 function readChapters(chaptersPath) {
-  const chapters = [];
-  for (const { text, where } of dataLines(chaptersPath)) {
-    if (text.startsWith('##')) {
-      const [id, title, ...extra] = text.slice(2).split('|').map((part) => part.trim());
-      const match = /^(.+)\.(\d+)$/.exec(id ?? '');
-      if (!match || !title || extra.length > 0) throw new Error(`${where}: expected "## topic id.level | Title"`);
-      chapters.push({ id, topicId: match[1], level: Number(match[2]), title, words: [] });
-      continue;
-    }
-    const chapter = chapters.at(-1);
-    if (!chapter) throw new Error(`${where}: a word before any "## chapter" line`);
-    chapter.words.push(text);
-  }
-  return chapters;
+  return readBlocks(chaptersPath, 'topic id.level | Title').map(({ id, title, lines }) => {
+    const match = /^(.+)\.(\d+)$/.exec(id);
+    if (!match) throw new Error(`${chaptersPath}: "${id}" is not "topic id.level"`);
+    return { id, topicId: match[1], level: Number(match[2]), title, words: lines };
+  });
 }
 
 const difficulty = ({ rank, key, cognate }) => rank + LENGTH_WEIGHT * termOf(key).length - (cognate ? COGNATE_BONUS : 0);
@@ -87,16 +88,11 @@ function sliceLevels(sorted) {
  * Teaching order: every topic's level 1 first, then the level 2s, and so on, so easy words from every topic come
  * first. Inside a level, the topic whose words are most frequent (lowest mean rank) comes first.
  */
-function teachingOrder(chapters) {
-  return chapters
-    .map((chapter, position) => ({ chapter, position }))
-    .sort(
-      (a, b) =>
-        a.chapter.level - b.chapter.level ||
-        a.chapter.meanRank - b.chapter.meanRank ||
-        a.position - b.position,
-    )
-    .map(({ chapter }) => chapter);
+function teachingOrder(items) {
+  return items
+    .map((item, position) => ({ item, position }))
+    .sort((a, b) => a.item.level - b.item.level || a.item.meanRank - b.item.meanRank || a.position - b.position)
+    .map(({ item }) => item);
 }
 
 /** Builds the chapters of one pack folder from its topics.txt, glosses.txt and frequency list. Deterministic. */
@@ -118,18 +114,24 @@ function buildChapters(packDir) {
 
   const chapters = topics.flatMap((topic) => {
     const sorted = topic.words
-      .map(({ key, cognate }) => ({ key, score: difficulty({ rank: ranks.get(termOf(key)), key, cognate }), rank: ranks.get(termOf(key)) }))
+      .map(({ key, cognate }) => {
+        const rank = ranks.get(termOf(key));
+        return { key, rank, score: difficulty({ rank, key, cognate }) };
+      })
       .sort((a, b) => a.score - b.score || a.rank - b.rank || a.key.localeCompare(b.key));
     return sliceLevels(sorted).map((level, index) => ({
-      id: `${topic.id}.${index + 1}`,
-      topicId: topic.id,
       level: index + 1,
-      title: `${topic.title} ${index + 1}`,
-      words: level.map(({ key }) => key),
       meanRank: level.reduce((sum, { rank }) => sum + rank, 0) / level.length,
+      chapter: {
+        id: `${topic.id}.${index + 1}`,
+        topicId: topic.id,
+        level: index + 1,
+        title: `${topic.title} ${index + 1}`,
+        words: level.map(({ key }) => key),
+      },
     }));
   });
-  return teachingOrder(chapters).map(({ meanRank, ...chapter }) => chapter);
+  return teachingOrder(chapters).map(({ chapter }) => chapter);
 }
 
 /** The text of chapters.txt: one block per chapter, in teaching order. */
@@ -142,7 +144,18 @@ function chaptersFile(chapters) {
     '',
   ];
   const blocks = chapters.map((chapter) => [`## ${chapter.id} | ${chapter.title}`, ...chapter.words, ''].join('\n'));
-  return `${[...header, ...blocks].join('\n')}`;
+  return [...header, ...blocks].join('\n');
 }
 
-module.exports = { LEVEL_SIZE, MIN_LEVEL, buildChapters, chaptersFile, readChapters, readTopics, sliceLevels, teachingOrder, wordId };
+module.exports = {
+  LEVEL_SIZE,
+  MIN_LEVEL,
+  buildChapters,
+  chaptersFile,
+  keyOf,
+  readChapters,
+  readTopics,
+  sliceLevels,
+  teachingOrder,
+  wordId,
+};

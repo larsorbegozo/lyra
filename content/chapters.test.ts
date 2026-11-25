@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { LEVEL_SIZE, MIN_LEVEL, buildChapters, readChapters, readTopics, sliceLevels, teachingOrder, wordId } from './scripts/chapter-source.cjs';
+import { LEVEL_SIZE, MIN_LEVEL, buildChapters, keyOf, readChapters, readTopics, sliceLevels, teachingOrder, wordId } from './scripts/chapter-source.cjs';
 import { packFolders, readEntries } from './scripts/pack-source.cjs';
 
 // Runs from the repository root (npm test). chapters.txt is the reviewed, frozen result: a published level is never
@@ -44,7 +44,7 @@ describe.each(packFolders(PACKS_DIR).filter((folder) => folder === FIRST_PACK))(
   const chapters = readChapters(`${packDir}/chapters.txt`);
   const topics = readTopics(`${packDir}/topics.txt`);
   const pack = JSON.parse(readFileSync(`${packDir}/pack.json`, 'utf8')) as { words: { id: string }[] };
-  const keys = readEntries(`${packDir}/glosses.txt`).map(({ term, sense }) => (sense ? `${term}#${sense}` : term));
+  const keys = readEntries(`${packDir}/glosses.txt`).map(keyOf);
 
   it('puts every word of the pack in exactly one chapter', () => {
     const inChapters = chapters.flatMap((chapter) => chapter.words);

@@ -32,5 +32,7 @@ export function chaptersFile(chapters: readonly Chapter[]): string;
 /** Cuts an already sorted list into levels of `LEVEL_SIZE`, a short remainder joining the level before it. */
 export function sliceLevels<T>(sorted: readonly T[]): T[][];
 export function teachingOrder<T extends { level: number; meanRank: number }>(chapters: readonly T[]): T[];
+/** `term[#sense]` as written in glosses.txt and topics.txt. */
+export function keyOf(entry: { term: string; sense?: string | undefined }): string;
 /** The word id a pack stores for a key: `right#side` in en-es is `en-es.right.side`. */
 export function wordId(key: string, idPrefix: string): string;
