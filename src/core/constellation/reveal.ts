@@ -22,7 +22,8 @@ export interface RevealStep {
   line: Line | null;
 }
 
-const lineKey = ([from, to]: Line): string => `${from}>${to}`;
+/** A line as a string, to tell lines apart in a set. */
+export const lineKey = ([from, to]: Line): string => `${from}>${to}`;
 
 /**
  * The stars of one chapter that the session brightened, in the order the learner first answered their words. A star
@@ -66,11 +67,6 @@ export function sessionReveal(
     }
   }
   return best;
-}
-
-/** The share of the whole reveal, from 0 to 1, that each of `count` steps takes: equal slots, one after another. */
-export function revealSlots(count: number): { start: number; end: number }[] {
-  return Array.from({ length: count }, (_, index) => ({ start: index / count, end: (index + 1) / count }));
 }
 
 export interface SessionGains {
