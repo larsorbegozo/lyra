@@ -106,6 +106,27 @@ as versioned files from Supabase Storage.
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
+## Pack distribution (decided 25 November 2026, built after phase 6, when the second language pair arrives)
+
+The app ships one small starter pack; every other pack is downloaded when the learner chooses that language, so a
+learner of Norwegian never holds Finnish.
+
+- **On the device there is one SQLite database, not one per language.** A downloaded pack goes through the same
+  `parsePack` and `importPack` as the bundled one. Games, screens and `src/core` do not change when a pair is added.
+- **On the server (Supabase, already adopted in phase 6):** a small `packs` catalog table in Postgres (target language,
+  learner's language, version, size, checksum, sources and licenses; RLS lets anyone read it) and the pack files in
+  Storage. The app reads the catalog to list available pairs and downloads one pack file, not word rows one by one, so
+  the pack works whole and offline once installed.
+- **Audio is the heavy part.** If a pack grows large, its text installs first and the audio is fetched per chapter as the
+  learner reaches it. `audioSource` in `src/data` is the only place that knows where a clip lives (bundled or downloaded).
+- **Verify before install:** the checksum must match and `parsePack` must accept the file; a failed or interrupted
+  download changes nothing and can be retried.
+- **Removing a language from the phone** deletes its words and audio files from the device. It never touches
+  `review_events`: they are append-only and synced, so downloading the pack again restores the learner's progress by replay.
+- **Updates:** a newer pack version installs over the old one as today (stable word ids, dropped words soft-deleted).
+- **Offline study is never behind a paywall:** whether some packs become paid later is a business decision that does not
+  change this design.
+
 ## Sync (phase 6)
 
 Upload unsynced events in batches to one Edge Function that inserts them idempotently (duplicate ids ignored). A new
