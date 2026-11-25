@@ -14,8 +14,7 @@ SplashScreen.preventAutoHideAsync();
 /**
  * The navigator, painted in Lyra's colors. Its own theme is white (light) or near-black, and that shows behind and
  * between screens while they slide: a white flash when going back in light mode, a glare in dark mode. Both the
- * navigator's theme and every screen's backdrop take the app's background instead, and the screens slide (Android's
- * default fades them, which lets whatever is behind show through for a moment).
+ * navigator's theme and every screen's backdrop take the app's background instead.
  */
 function ThemedStack() {
   const { colors, scheme } = useTheme();
@@ -38,7 +37,18 @@ function ThemedStack() {
   };
   return (
     <NavigationThemeProvider value={navigationTheme}>
-      <Stack screenOptions={{ animation: 'slide_from_right', contentStyle: { backgroundColor: colors.background } }} />
+      <Stack
+        screenOptions={{
+          // A screen opens over the one below instead of replacing it, so that one stays attached and painted. With
+          // the default push Android detaches the screen below and attaches it again when going back, and it is the
+          // lists of Skia icons that make that slow: the screen left vanished and the root background showed until
+          // the one returned to was drawn. The screens are opaque, so nothing shows through.
+          headerShown: false,
+          presentation: 'transparentModal',
+          animation: 'slide_from_bottom',
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      />
     </NavigationThemeProvider>
   );
 }

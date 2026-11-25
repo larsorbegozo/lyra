@@ -35,4 +35,15 @@ describe('useFocusLoad', () => {
     await rerender({});
     await waitFor(() => expect(result.current).toEqual({ status: 'ready', data: 'b' }));
   });
+
+  it('keeps the very same state when it loads again and nothing changed, so the screen does not re-render', async () => {
+    let load = jest.fn().mockResolvedValue({ words: ['a', 'b'] });
+    const { result, rerender } = await renderHook(() => useFocusLoad(load, 'The words'));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const first = result.current;
+    load = jest.fn().mockResolvedValue({ words: ['a', 'b'] });
+    await rerender({});
+    await waitFor(() => expect(load).toHaveBeenCalled());
+    expect(result.current).toBe(first);
+  });
 });

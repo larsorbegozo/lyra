@@ -1,6 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
+const sameData = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
 export type Loaded<T> = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; data: T };
 
 /**
@@ -16,7 +18,9 @@ export function useFocusLoad<T>(load: () => Promise<T>, what: string): Loaded<T>
       let active = true;
       load().then(
         (data) => {
-          if (active) setLoaded({ status: 'ready', data });
+          // Coming back to a screen whose data did not change must not re-render it, least of all during the transition.
+          if (active)
+            setLoaded((now) => (now.status === 'ready' && sameData(now.data, data) ? now : { status: 'ready', data }));
         },
         (error: unknown) => {
           console.error(`${what} could not be loaded.`, error);
