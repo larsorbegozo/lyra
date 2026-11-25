@@ -19,6 +19,8 @@ export function classifyAuthError(error: AuthError, step: Step): AuthFailure {
     // behind it) is down or slow, which is not the learner's connection.
     return error.status === 0 ? 'network' : 'server';
   }
+  // A 500 from signing in is the mail server behind Supabase refusing or failing to send, not something the learner did.
+  if (error.status !== undefined && error.status >= 500) return 'server';
   if (error.status === 429 || error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit') {
     return 'rate-limited';
   }

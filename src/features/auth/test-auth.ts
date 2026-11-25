@@ -9,6 +9,7 @@ export const ERRORS = {
   rateLimited: new AuthApiError('Email rate limit exceeded', 429, 'over_email_send_rate_limit'),
   invalidEmail: new AuthApiError('Unable to validate email address', 400, 'validation_failed'),
   offline: new AuthRetryableFetchError('Failed to fetch', 0),
+  mailFailed: new AuthApiError('Error sending confirmation email', 500, 'unexpected_failure'),
   serverTimeout: new AuthRetryableFetchError('Gateway Timeout', 504),
 } as const;
 

@@ -6,6 +6,8 @@ describe('classifyAuthError', () => {
     expect(classifyAuthError(ERRORS.offline, 'send')).toBe('network');
     // The server answered (a 504 from a slow mail server): not the learner's connection.
     expect(classifyAuthError(ERRORS.serverTimeout, 'send')).toBe('server');
+    // Supabase answers 500 when its mail server rejects the send.
+    expect(classifyAuthError(ERRORS.mailFailed, 'send')).toBe('server');
     expect(classifyAuthError(ERRORS.rateLimited, 'send')).toBe('rate-limited');
   });
 
