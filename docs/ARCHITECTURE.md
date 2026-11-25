@@ -122,6 +122,8 @@ COOP/COEP headers). A separate marketing site (Next.js) only if search traffic b
 
 Each phase finishes (its "done when" checked on the phone) before the next starts.
 
+**Status:** phases 1–5 are done; Lars checked phase 5 on the A22 5G on 25 November 2026. Phase 6 is next.
+
 | # | Phase | Scope | Done when |
 | --- | --- | --- | --- |
 | 1 | Setup | SDK 58 project, rules (`CLAUDE.md`, lint, tests, CI), a development build on the A22 5G | The app runs on the phone; `npm run check` and CI are green |
