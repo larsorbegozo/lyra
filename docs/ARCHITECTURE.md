@@ -92,7 +92,6 @@ as versioned files from Supabase Storage.
   - **Difficulty** orders the words inside a topic: frequency rank is the main signal, plus word length and whether the
     word is a cognate of the learner's language (so the order belongs to the language pair). CEFR level joins it only if an
     openly licensed list exists for the language; none is known for English today.
-  - Until chapters ship, `CHAPTER_SIZE` (20 consecutive words in pack order) stays in place.
 - **Content pipeline** (`content/`, scripts separate from app code, generated data in `content/packs/<pair>/`): headword
   extraction, frequency cross-check, topic and part-of-speech tagging (LLM-assisted, structured JSON, ambiguous words
   flagged for manual review), difficulty scoring, sorting and chunking into levels, then import. Every stage is
