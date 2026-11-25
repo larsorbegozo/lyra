@@ -382,6 +382,8 @@ every state with real pack words, in light and dark.
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.
+- **ScreenHeader:** the top of a screen that opens over another (Palabras, a word, Estadísticas): the title in `display` with
+  an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
   chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
   fit and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.

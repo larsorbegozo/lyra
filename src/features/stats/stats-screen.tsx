@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WORD_STATES } from '@/core/learning';
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
-import { IconButton } from '@/ui/icon-button';
+import { ScreenHeader } from '@/ui/screen-header';
 import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -59,13 +59,7 @@ export function StatsScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <Stack.Screen options={{ headerShown: false }} />
-      <View style={styles.header}>
-        <ThemedText variant="display" accessibilityRole="header" style={styles.title}>
-          {t('stats.title')}
-        </ThemedText>
-        <IconButton icon="close" accessibilityLabel={t('stats.back')} onPress={() => router.back()} />
-      </View>
+      <ScreenHeader title={t('stats.title')} closeLabel={t('stats.back')} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {loaded.status === 'loading' && (
           <ThemedText variant="body" color="textMuted">
