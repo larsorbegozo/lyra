@@ -324,9 +324,8 @@ The brand idea, and an honest map of what you know.
 - **Chapters by topic and level (decided 25 November 2026, not built yet; the rule above stays until it is):** a chapter is
   a topic cut into levels of 20 words, easiest first, named "Comida 2" (topic name and level number, both content in the
   learner's language). The pack's data defines them and they replace the 20-consecutive-words rule; nothing else here
-  changes. Rules and teaching order are in `docs/ARCHITECTURE.md` (Data). A level is never re-cut after it is published, so
-  a constellation's stars never move to another one. Verbos, Adjetivos and Conectores are leftover chapters for words with
-  no concrete topic, drawn like any other.
+  changes. The rules (leftover chapters, teaching order, levels never re-cut so stars never change constellation) live in
+  `docs/ARCHITECTURE.md` (Data); a chapter is drawn like any other.
 - **The chapter you are working on** is the one holding the word first answered most recently, or the first chapter.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
