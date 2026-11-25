@@ -1,6 +1,7 @@
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import '@/i18n';
@@ -18,6 +19,11 @@ SplashScreen.preventAutoHideAsync();
  */
 function ThemedStack() {
   const { colors, scheme } = useTheme();
+  // The app's root view sits behind every screen. While a screen is detached or sliding away it is the only thing in
+  // view, and its default is white, which flashed across the whole screen when going back.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
+  }, [colors.background]);
   const navigationTheme = {
     ...DefaultTheme,
     dark: scheme === 'dark',
