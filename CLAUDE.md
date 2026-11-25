@@ -64,7 +64,8 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 
 ### Learning and data
 - **Review events are append-only.** Every answer is stored as an immutable `review_events` row and is never updated or
-  deleted by the app. Card state (FSRS), streaks, XP, accuracy and every stat are derived from events. If a derived value
+  deleted by the app. The one exception is the learner deleting their account and choosing to erase this phone too
+  (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), streaks, XP, accuracy and every stat are derived from events. If a derived value
   is cached for speed, it can always be rebuilt from events and is never the source of truth.
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.

@@ -1,0 +1,66 @@
+import { erasePhoneProgress, forgetAccountSync } from './erase-progress';
+import { migrate } from './migrate';
+import type { SqlDatabase } from './sql-database';
+import { createTestDatabase } from './test-database';
+
+async function studiedDatabase(): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  await db.execAsync(`
+    INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
+      VALUES ('p', 'en', 'es', 1, 'Starter', '[]', '2026-01-01T00:00:00.000Z');
+    INSERT INTO words (id, pack_id, term, translations) VALUES ('cat', 'p', 'cat', '["gato"]');
+    INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+        answered_at, local_date, device_id, target_language, learner_language, pack_version)
+      VALUES ('e1', 'cat', 'word-match', 'good', 1, 0, 900, '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', 'en', 'es', 1);
+    INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory)
+      VALUES ('cat', 'review', '2026-01-05T10:00:00.000Z', '2026-01-02T10:00:00.000Z', 1, 0, '{}');
+    INSERT INTO event_uploads (event_id, uploaded_at) VALUES ('e1', '2026-01-02T11:00:00.000Z');
+    INSERT INTO download_cursors (user_id, received_at, event_id) VALUES ('u1', '2026-01-02T11:00:00.000Z', 'e1');
+    INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
+  `);
+  return db;
+}
+
+async function count(db: SqlDatabase, table: string): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`, []);
+  return row?.n ?? 0;
+}
+
+describe('forgetAccountSync', () => {
+  it('forgets the sync marks and keeps everything studied', async () => {
+    const db = await studiedDatabase();
+    await forgetAccountSync(db);
+    expect(await count(db, 'event_uploads')).toBe(0);
+    expect(await count(db, 'download_cursors')).toBe(0);
+    expect(await count(db, 'review_events')).toBe(1);
+    expect(await count(db, 'cards')).toBe(1);
+  });
+});
+
+describe('erasePhoneProgress', () => {
+  it('erases events, cards and sync marks, and keeps words, packs and the device id', async () => {
+    const db = await studiedDatabase();
+    await erasePhoneProgress(db);
+    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors']) {
+      expect(await count(db, table)).toBe(0);
+    }
+    expect(await count(db, 'words')).toBe(1);
+    expect(await count(db, 'word_packs')).toBe(1);
+    expect(await count(db, 'device_meta')).toBe(1);
+  });
+
+  it('leaves the append-only protection in place afterwards', async () => {
+    const db = await studiedDatabase();
+    await erasePhoneProgress(db);
+    await db.execAsync(`
+      INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+          answered_at, local_date, device_id, target_language, learner_language, pack_version)
+        VALUES ('e2', 'cat', 'word-match', 'good', 1, 0, 900, '2026-01-03T10:00:00.000Z', '2026-01-03', 'device-a', 'en', 'es', 1);
+    `);
+    await expect(db.runAsync("DELETE FROM review_events WHERE id = 'e2'", [])).rejects.toThrow(/append-only/);
+    await expect(db.runAsync("UPDATE review_events SET rating = 'easy' WHERE id = 'e2'", [])).rejects.toThrow(
+      /append-only/,
+    );
+  });
+});

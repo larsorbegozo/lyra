@@ -1,0 +1,37 @@
+import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
+
+/**
+ * Forgets that this phone ever synced: no event counts as uploaded and no account is remembered as downloaded from. What
+ * the learner studied stays. Used after an account is deleted and the learner keeps their progress as a guest, so that the
+ * events upload to the next account they sign in with instead of being treated as already on a server that no longer has
+ * them.
+ */
+export function forgetAccountSync(db: SqlDatabase): Promise<void> {
+  return withWriteTransaction(db, async () => {
+    await db.execAsync('DELETE FROM event_uploads; DELETE FROM download_cursors;');
+  });
+}
+
+/**
+ * Erases everything the learner did on this phone: every review event, every card and the sync marks. Words and packs stay
+ * (they are content), and so does the device id.
+ *
+ * This is the one place the app deletes review events, and it is the learner's own request (deleting their account and
+ * choosing to erase this phone too). The append-only trigger is dropped and put back in the same transaction, so a failure
+ * leaves everything as it was, and nothing else can delete an event. The trigger text must stay the same as in migration 1;
+ * a test proves deleting is blocked again afterwards.
+ */
+export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
+  return withWriteTransaction(db, async () => {
+    await db.execAsync(`
+      DROP TRIGGER review_events_no_delete;
+      DELETE FROM event_uploads;
+      DELETE FROM download_cursors;
+      DELETE FROM cards;
+      DELETE FROM review_events;
+      CREATE TRIGGER review_events_no_delete BEFORE DELETE ON review_events
+      BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
+    `);
+  });
+}

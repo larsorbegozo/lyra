@@ -650,7 +650,8 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 - **Signed in:** "Sesión iniciada", the address, a line saying the answers are saved to the account when there
   is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
   waits while offline), "Cerrar sesión" as
-  `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
+  `secondary`, a note that signing out removes nothing studied on this phone (events and cards stay in SQLite), and
+  "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an
   error), and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
@@ -660,6 +661,27 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 
 An address Lyra has not seen creates the account with the same code. The terms and privacy notice a new account must accept
 are not designed yet and come before the closed test (§16).
+
+### Borrar cuenta (built 25 November 2026, from "Borrar cuenta" in Cuenta while signed in)
+
+A screen that opens over Cuenta (`ScreenHeader` "Borrar mi cuenta"), on the plain background, not in a card, so the
+choice chips line up with the gutter. Plain, serious copy (🔒 §8: no jokes in account and deletion text). Three steps:
+
+1. **Choose:** one line saying the account and every answer saved on the server will be deleted and that it cannot be
+   undone; "¿Y lo que estudiaste en este teléfono?" with two chips, *Conservarlo* (default) and *Borrarlo*, and a line
+   under them for the selected one. Keeping leaves the phone a guest with its words and reviews as they are, ready to
+   save into another account; erasing deletes this phone's answers and card progress (words, packs and the device id
+   stay). `primary` "Enviar código" (a code to the signed-in address that can never create an account) and `ghost`
+   "Cancelar".
+2. **Code:** "Confirma con un código" and the 6-box `CodeField`. Unlike sign-in, the sixth digit does **not** send
+   anything: deleting waits for the `primary` "Borrar cuenta" button ("Borrando…" while it runs). A code that is refused is
+   cleared; errors reuse Cuenta's wording (wrong or expired code, no connection, server, too many codes).
+3. **Done:** "Cuenta borrada", one line saying what happened to the server and to this phone, and `primary` "Listo".
+
+Order of events: the code is checked, the server deletes the account (the server also insists on a code from the last
+5 minutes), then this phone is cleaned in one transaction, then it signs out. If only the phone cleanup fails, the same
+button finishes the phone without asking for another code. The buttons use the existing variants; a red destructive
+button is not designed yet (§16).
 
 ### Later (designed here before they are built)
 
@@ -692,5 +714,7 @@ fixed for them:
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
   visuals carry the feedback.
+- A destructive button variant (the `wrong` color) for "Borrar cuenta"; until then it is a `primary` button, and the
+  warning text carries the weight.
 - Terms of use and privacy notice: a new account must accept them (and Google Play needs a privacy policy and an in-app way
   to delete the account). Not written or designed yet; they come before the closed test. Minimum age is 13 (`CLAUDE.md`).

@@ -2,7 +2,7 @@
 import { AuthApiError, AuthRetryableFetchError } from '@supabase/supabase-js';
 import type { AuthChangeEvent, AuthError, Session } from '@supabase/supabase-js';
 
-import type { AuthClient } from './auth-api';
+import type { AuthClient, DeleteAccountClient } from './auth-api';
 
 export const ERRORS = {
   expired: new AuthApiError('Token has expired or is invalid', 403, 'otp_expired'),
@@ -32,8 +32,16 @@ export function sessionFor(email: string): Session {
 
 export interface TestAuth {
   auth: AuthClient;
+  /** The same auth plus the server function that deletes the account. */
+  client: DeleteAccountClient;
+  /** How many times the server was asked to delete the account. */
+  deletions: () => number;
+  /** The next deletion fails like this (a Postgres error code, and the HTTP status). */
+  failNextDeletion: (error: { code: string; message: string }, status: number) => void;
   /** The addresses a code was asked for, in order. */
   sent: string[];
+  /** For each code asked, whether it could have created an account (false when it only confirms an existing one). */
+  mayCreate: boolean[];
   verified: { email: string; token: string }[];
   /** The next call fails with this error. */
   failNext: (error: AuthError) => void;
@@ -41,10 +49,11 @@ export interface TestAuth {
 
 type Listener = (event: AuthChangeEvent, session: Session | null) => void;
 
-/** Starts signed out. `verifyOtp` succeeds and signs in the address it was given, like the real one. */
-export function createTestAuth(): TestAuth {
+/** Starts signed out, or signed in as `signedInAs`. `verifyOtp` succeeds and signs in the address it was given, like the real one. */
+export function createTestAuth(signedInAs?: string): TestAuth {
   const listeners = new Set<Listener>();
   const sent: string[] = [];
+  const mayCreate: boolean[] = [];
   const verified: { email: string; token: string }[] = [];
   let next: AuthError | null = null;
   const takeFailure = () => {
@@ -52,11 +61,16 @@ export function createTestAuth(): TestAuth {
     next = null;
     return error;
   };
+  let deletions = 0;
+  let deletionFailure: { error: { code: string; message: string }; status: number } | null = null;
   const emit: Listener = (event, session) => listeners.forEach((listener) => listener(event, session));
 
   const auth: AuthClient = {
     signInWithOtp: async (credentials) => {
-      if ('email' in credentials) sent.push(credentials.email);
+      if ('email' in credentials) {
+        sent.push(credentials.email);
+        mayCreate.push(credentials.options?.shouldCreateUser ?? true);
+      }
       const error = takeFailure();
       if (error) return { data: { user: null, session: null }, error };
       return { data: { user: null, session: null, messageId: undefined }, error: null };
@@ -78,10 +92,28 @@ export function createTestAuth(): TestAuth {
     },
     onAuthStateChange: (callback) => {
       listeners.add(callback);
-      // Supabase reports the stored session right away; this one starts signed out.
-      callback('INITIAL_SESSION', null);
+      // Supabase reports the stored session right away.
+      callback('INITIAL_SESSION', signedInAs === undefined ? null : sessionFor(signedInAs));
       return { data: { subscription: { id: 'test', callback, unsubscribe: () => void listeners.delete(callback) } } };
     },
   };
-  return { auth, sent, verified, failNext: (error) => (next = error) };
+  const client: DeleteAccountClient = {
+    auth,
+    rpc: async () => {
+      deletions += 1;
+      const failure = deletionFailure;
+      deletionFailure = null;
+      return failure ?? { error: null, status: 204 };
+    },
+  };
+  return {
+    auth,
+    client,
+    deletions: () => deletions,
+    failNextDeletion: (error, status) => (deletionFailure = { error, status }),
+    sent,
+    mayCreate,
+    verified,
+    failNext: (error) => (next = error),
+  };
 }

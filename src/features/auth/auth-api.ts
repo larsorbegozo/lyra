@@ -41,10 +41,37 @@ function failed(error: AuthError, step: Step): AuthFailure {
   return classifyAuthError(error, step);
 }
 
-/** Emails a code. An address Lyra has not seen creates the account (the same code signs both in). */
-export async function sendCode(auth: AuthClient, email: string): Promise<AuthFailure | null> {
-  const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+async function emailCode(auth: AuthClient, email: string, shouldCreateUser: boolean): Promise<AuthFailure | null> {
+  const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser } });
   return error ? failed(error, 'send') : null;
+}
+
+/** Emails a code. An address Lyra has not seen creates the account (the same code signs both in). */
+export const sendCode = (auth: AuthClient, email: string) => emailCode(auth, email, true);
+
+/** Emails a code to confirm deleting the account of this address. It never creates an account. */
+export const sendDeletionCode = (auth: AuthClient, email: string) => emailCode(auth, email, false);
+
+/** The part of the Supabase client that deleting an account uses: sign-in with a code, and the server function. */
+export interface DeleteAccountClient {
+  auth: AuthClient;
+  rpc(fn: 'delete_my_account'): PromiseLike<{ error: { code: string; message: string } | null; status: number }>;
+}
+
+/**
+ * Deletes the signed-in learner's account and every answer stored for it on the server. The server accepts it only for a
+ * sign-in with an emailed code from the last 5 minutes, so the code has to be checked just before. Nothing on this phone
+ * changes here.
+ */
+export async function deleteAccountOnServer(client: DeleteAccountClient): Promise<AuthFailure | null> {
+  const { error, status } = await client.rpc('delete_my_account');
+  if (!error) return null;
+  console.warn(`Account deletion failed (status ${status}, code ${error.code}): ${error.message}`);
+  // 42501: the sign-in is too old, which the learner fixes with a new code, like a wrong one.
+  if (error.code === '42501') return 'wrong-code';
+  // Status 0 means the request never got an answer.
+  if (status === 0) return 'network';
+  return status >= 500 ? 'server' : 'unknown';
 }
 
 /** Checks the code. On success the session is stored on the phone and `onAuthStateChange` reports it. */

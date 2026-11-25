@@ -194,6 +194,7 @@ function SignedIn({ auth, email }: { auth: AuthClient; email: string }) {
       <ThemedText variant="caption" color="textMuted">
         {t('account.signOutNote')}
       </ThemedText>
+      <Button variant="ghost" label={t('account.delete')} onPress={() => router.push('/delete-account')} />
     </Card>
   );
 }
