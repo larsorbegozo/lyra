@@ -171,4 +171,4 @@ function bundledAudioModule(packsDir) {
   ].join('\n');
 }
 
-module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders };
+module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders, readEntries, readWordRanks };
