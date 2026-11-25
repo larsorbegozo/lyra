@@ -63,7 +63,10 @@ function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction
   return looks[state];
 }
 
-/** A tappable answer in a game (design/DESIGN.md §11). State is shown by color, border and icon, never color alone. */
+/**
+ * A tappable answer in a game (design/DESIGN.md §11). State is shown by color, border and icon, never color alone.
+ * Its size never changes with its state, so answering never moves the tiles around it.
+ */
 export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -73,9 +76,11 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const [tooLongFor, setTooLongFor] = useState<string | null>(null);
   // Padding shrinks as the border grows, so the text does not move when the state changes.
   const padding = { paddingHorizontal: space.s4 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
+  const iconSlot = { width: theme.size.iconSm };
 
   return (
     <PressDown
+      style={styles.fill}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -96,6 +101,9 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
       ]}
     >
       <View style={[styles.content, disabled && styles.dimmed]}>
+        {/* The icon has a slot on each side in every state, so the text keeps the same width (and line count) when a
+            check or X appears, and stays centered. Without it a long answer wrapped and grew taller on answering. */}
+        <View style={iconSlot} />
         <ThemedText
           variant={tooLongFor === text ? 'body' : 'bodyStrong'}
           style={styles.text}
@@ -105,20 +113,24 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
         >
           {text}
         </ThemedText>
-        {look.icon !== null && (
-          // A fade, not a pop: allowed with reduce motion too (design/DESIGN.md §6).
-          <Animated.View key={look.icon.name} entering={FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)}>
-            <Icon name={look.icon.name} color={look.icon.color} size={theme.size.iconSm} />
-          </Animated.View>
-        )}
+        <View testID="answer-tile-icon-slot" style={iconSlot}>
+          {look.icon !== null && (
+            // A fade, not a pop: allowed with reduce motion too (design/DESIGN.md §6).
+            <Animated.View key={look.icon.name} entering={FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)}>
+              <Icon name={look.icon.name} color={look.icon.color} size={theme.size.iconSm} />
+            </Animated.View>
+          )}
+        </View>
       </View>
     </PressDown>
   );
 }
 
 const styles = StyleSheet.create({
-  surface: { justifyContent: 'center' },
-  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s2 },
+  // A tile fills the height its parent gives it, so tiles side by side in a row are always the same height.
+  fill: { flexGrow: 1 },
+  surface: { flexGrow: 1, justifyContent: 'center' },
+  content: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   dimmed: { opacity: DIMMED_CONTENT_OPACITY },
-  text: { textAlign: 'center', flexShrink: 1 },
+  text: { flex: 1, textAlign: 'center' },
 });

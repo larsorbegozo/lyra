@@ -79,35 +79,34 @@ export function WordMatchBoard({ pairs, onResult, onComplete }: WordMatchBoardPr
   const label = (pair: MatchPair) =>
     pair.hint === null ? pair.term : t('wordMatch.withHint', { term: pair.term, hint: pair.hint });
 
+  // Laid out in rows, not two independent columns: the two tiles in a row always share a height, so when one answer
+  // wraps to more lines the columns stay aligned (rows are not pairs; the translations are shuffled).
   return (
     <View style={styles.board}>
-      <View style={styles.column}>
-        {pairs.map((pair) => (
-          <MatchTile
-            key={pair.wordId}
-            text={label(pair)}
-            column="start"
-            status={statusOf(round, flash, 'term', pair.wordId)}
-            onPress={() => onTap('term', pair.wordId)}
-          />
-        ))}
-      </View>
-      <View style={styles.column}>
-        {round.translationOrder.map((pair) => (
-          <MatchTile
-            key={pair.wordId}
-            text={pair.translation}
-            column="end"
-            status={statusOf(round, flash, 'translation', pair.wordId)}
-            onPress={() => onTap('translation', pair.wordId)}
-          />
-        ))}
-      </View>
+      {pairs.map((pair, row) => {
+        const translation = round.translationOrder[row];
+        return (
+          <View key={pair.wordId} style={styles.row}>
+            <MatchTile
+              text={label(pair)}
+              column="start"
+              status={statusOf(round, flash, 'term', pair.wordId)}
+              onPress={() => onTap('term', pair.wordId)}
+            />
+            <MatchTile
+              text={translation.translation}
+              column="end"
+              status={statusOf(round, flash, 'translation', translation.wordId)}
+              onPress={() => onTap('translation', translation.wordId)}
+            />
+          </View>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  board: { flexDirection: 'row', gap: space.s3 },
-  column: { flex: 1, gap: space.s3 },
+  board: { gap: space.s3 },
+  row: { flexDirection: 'row', gap: space.s3 },
 });

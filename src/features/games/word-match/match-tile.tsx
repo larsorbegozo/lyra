@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -81,11 +81,20 @@ export function MatchTile({ text, status, column, onPress }: MatchTileProps) {
 
   const gone = status === 'matched';
   return (
-    <Animated.View style={motion} pointerEvents={gone ? 'none' : 'auto'}>
+    <Animated.View style={[styles.cell, motion]} pointerEvents={gone ? 'none' : 'auto'}>
       {/* A matched tile keeps its space (so nothing else moves) but leaves the screen reader once it has faded. */}
-      <View importantForAccessibility={gone ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={gone}>
+      <View
+        style={styles.cell}
+        importantForAccessibility={gone ? 'no-hide-descendants' : 'auto'}
+        accessibilityElementsHidden={gone}
+      >
         <AnswerTile text={text} state={tileStates[status]} onPress={onPress} />
       </View>
     </Animated.View>
   );
 }
+
+const styles = StyleSheet.create({
+  // Takes half the row and its full height, so both tiles in a row are the same size.
+  cell: { flex: 1 },
+});
