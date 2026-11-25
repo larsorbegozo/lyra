@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
-import { nearestStar, revealSlots, SKY_ASPECT } from '@/core/constellation';
+import { lineKey, nearestStar, SKY_ASPECT } from '@/core/constellation';
 import type { StarLevel } from '@/core/constellation';
 
-import { RevealedLine, RevealedStar } from './constellation-reveal';
+import { RevealedLines, RevealedStars } from './constellation-reveal';
 import type { Reveal } from './constellation-reveal';
 import { StarMark } from './star-mark';
 import { useTheme } from './theme';
@@ -64,23 +64,19 @@ export function Constellation({
 
   const onLayout = (event: LayoutChangeEvent) => setSize(event.nativeEvent.layout);
   const at = (star: SkyStar) => ({ x: star.x * size.width, y: star.y * size.height });
-  const byId = new Map(stars.map((star) => [star.id, star]));
+  const points = new Map(stars.map((star) => [star.id, at(star)]));
   const pathOf = (pairs: readonly (readonly [string, string])[]) =>
     pairs
       .map(([from, to]) => {
-        const [a, b] = [byId.get(from), byId.get(to)];
-        return a === undefined || b === undefined ? '' : `M${at(a).x} ${at(a).y} L${at(b).x} ${at(b).y}`;
+        const [a, b] = [points.get(from), points.get(to)];
+        return a === undefined || b === undefined ? '' : `M${a.x} ${a.y} L${b.x} ${b.y}`;
       })
       .join(' ');
 
   // While revealing, the stars and lines the session changed are animated and every other one is drawn as it is.
-  const steps = reveal?.steps ?? [];
-  const slots = revealSlots(steps.length);
-  const revealedStars = new Set(steps.map((step) => step.id));
-  const revealedLines = steps.flatMap((step) => (step.line === null ? [] : [step.line]));
-  const isRevealedLine = ([from, to]: readonly [string, string]) =>
-    revealedLines.some(([a, b]) => a === from && b === to);
-  const linePath = pathOf(lines.filter((line) => !isRevealedLine(line)));
+  const revealedStars = new Set(reveal?.steps.map((step) => step.id));
+  const revealedLines = new Set(reveal?.steps.flatMap((step) => (step.line === null ? [] : [lineKey(step.line)])));
+  const linePath = pathOf(lines.filter((line) => !revealedLines.has(lineKey(line))));
   const starColors = { star: colors.star, starlight: colors.starlight };
   const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} level={star.level} colors={starColors} />;
   const fixedStars = stars.filter((star) => !revealedStars.has(star.id));
@@ -106,38 +102,12 @@ export function Constellation({
         {linePath !== '' && (
           <Path path={linePath} color={colors.starlight} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
-        {reveal !== undefined &&
-          steps.map((step, index) => {
-            const slot = slots[index];
-            return slot === undefined || step.line === null ? null : (
-              <RevealedLine
-                key={`line-${step.id}`}
-                path={pathOf([step.line])}
-                slot={slot}
-                progress={reveal.progress}
-                color={colors.starlight}
-                width={LINE_WIDTH}
-                opacity={LINE_OPACITY}
-              />
-            );
-          })}
+        {reveal !== undefined && (
+          <RevealedLines reveal={reveal} points={points} colors={starColors} width={LINE_WIDTH} opacity={LINE_OPACITY} />
+        )}
         {fixedStars.filter((star) => !star.due).map(drawStar)}
         <Group opacity={pulse}>{fixedStars.filter((star) => star.due).map(drawStar)}</Group>
-        {reveal !== undefined &&
-          steps.map((step, index) => {
-            const star = byId.get(step.id);
-            const slot = slots[index];
-            return star === undefined || slot === undefined ? null : (
-              <RevealedStar
-                key={`star-${step.id}`}
-                {...at(star)}
-                step={step}
-                slot={slot}
-                progress={reveal.progress}
-                colors={starColors}
-              />
-            );
-          })}
+        {reveal !== undefined && <RevealedStars reveal={reveal} points={points} colors={starColors} />}
       </Canvas>
     </View>
   );

@@ -12,10 +12,17 @@ export interface Reveal {
   progress: SharedValue<number>;
 }
 
-/** Where a step sits in the whole reveal, from 0 to 1 (from `revealSlots`). */
+/** Where a step sits in the whole reveal, from 0 to 1: the steps take equal slots, one after another. */
 interface Slot {
   start: number;
   end: number;
+}
+
+const slotOf = (index: number, count: number): Slot => ({ start: index / count, end: (index + 1) / count });
+
+interface Point {
+  x: number;
+  y: number;
 }
 
 /** A step with a line spends this share of its slot drawing the line, then lights the star in the rest. */
@@ -37,7 +44,7 @@ interface RevealedStarProps {
 }
 
 /** A star that cross-fades from how bright it was to how bright it is now, after its line has been drawn. */
-export function RevealedStar({ x, y, step, slot, progress, colors }: RevealedStarProps) {
+function RevealedStar({ x, y, step, slot, progress, colors }: RevealedStarProps) {
   const litFrom = slot.start + (step.line === null ? 0 : LINE_SHARE) * (slot.end - slot.start);
   const lit = useDerivedValue(() => between(progress.value, litFrom, slot.end));
   const dimmer = useDerivedValue(() => 1 - lit.value);
@@ -64,8 +71,59 @@ interface RevealedLineProps {
 }
 
 /** A line that draws itself from the earlier star to the later one, in the first part of its step's slot. */
-export function RevealedLine({ path, slot, progress, color, width, opacity }: RevealedLineProps) {
+function RevealedLine({ path, slot, progress, color, width, opacity }: RevealedLineProps) {
   const lineEnd = slot.start + LINE_SHARE * (slot.end - slot.start);
   const drawn = useDerivedValue(() => between(progress.value, slot.start, lineEnd));
   return <Path path={path} color={color} style="stroke" strokeWidth={width} opacity={opacity} start={0} end={drawn} />;
+}
+
+interface RevealLayerProps {
+  reveal: Reveal;
+  /** Where each star is on the canvas, in dp, by star id. */
+  points: ReadonlyMap<string, Point>;
+  colors: { star: string; starlight: string };
+}
+
+/** The lines the session added, each drawing itself in its step. Drawn under the stars. */
+export function RevealedLines({
+  reveal,
+  points,
+  colors,
+  width,
+  opacity,
+}: RevealLayerProps & { width: number; opacity: number }) {
+  return reveal.steps.map((step, index) => {
+    const from = step.line === null ? undefined : points.get(step.line[0]);
+    const to = step.line === null ? undefined : points.get(step.line[1]);
+    if (from === undefined || to === undefined) return null;
+    return (
+      <RevealedLine
+        key={step.id}
+        path={`M${from.x} ${from.y} L${to.x} ${to.y}`}
+        slot={slotOf(index, reveal.steps.length)}
+        progress={reveal.progress}
+        color={colors.starlight}
+        width={width}
+        opacity={opacity}
+      />
+    );
+  });
+}
+
+/** The stars the session brightened, each lighting in its step. */
+export function RevealedStars({ reveal, points, colors }: RevealLayerProps) {
+  return reveal.steps.map((step, index) => {
+    const point = points.get(step.id);
+    if (point === undefined) return null;
+    return (
+      <RevealedStar
+        key={step.id}
+        {...point}
+        step={step}
+        slot={slotOf(index, reveal.steps.length)}
+        progress={reveal.progress}
+        colors={colors}
+      />
+    );
+  });
 }

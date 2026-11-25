@@ -1,4 +1,4 @@
-import { revealSlots, revealSteps, sessionGains, sessionReveal } from './reveal';
+import { revealSteps, sessionGains, sessionReveal } from './reveal';
 import type { ChapterSky } from './reveal';
 
 const sky = (levels: Record<string, 0 | 1 | 2 | 3>, lines: [string, string][] = []): ChapterSky => ({
@@ -59,18 +59,6 @@ describe('sessionReveal', () => {
 
   it('shows the chapter being worked on, with nothing to reveal, when no star got brighter', () => {
     expect(sessionReveal(before, before, ['a', 'c'], 1)).toEqual({ chapter: 1, steps: [] });
-  });
-});
-
-describe('revealSlots', () => {
-  it('gives each step an equal slot, one after another, covering the whole reveal', () => {
-    expect(revealSlots(4)).toEqual([
-      { start: 0, end: 0.25 },
-      { start: 0.25, end: 0.5 },
-      { start: 0.5, end: 0.75 },
-      { start: 0.75, end: 1 },
-    ]);
-    expect(revealSlots(0)).toEqual([]);
   });
 });
 
