@@ -165,6 +165,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `buttonHeight` | 56 | Primary and secondary buttons |
 | `buttonHeightCompact` | 48 | Ghost and inline buttons |
 | `answerTileMinHeight` | 64 | Answer tiles in games |
+| `listRowMin` | 56 | List rows (word list) |
 | `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
 | `progressBarHeight` | 8 | Track of `ProgressBar` |
 | `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
@@ -381,6 +382,12 @@ every state with real pack words, in light and dark.
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.
+- **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
+  chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
+  fit and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
+- **SearchField:** a one-line box for searching a list: `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type,
+  the placeholder in `textMuted` (also its screen reader label). No auto-correct or auto-capitals; it clears with the
+  keyboard's own button.
 - **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
@@ -531,6 +538,22 @@ The sky (all packs and chapters, by category color), a pack view with its chapte
 state, search), and the word detail: word, translation, audio, example with audio, state badge, next review date, history of
 answers (date, exercise type, right or wrong).
 
+**Phase 5 Learn ("Palabras", built 25 November 2026; the sky and the pack and chapter view join it with the
+constellation):** reached from a "Palabras" button on Home until there are three destinations (§13). A title with the
+word count, a `SearchField`, the `FilterChips` (Todas, Nuevas, Aprendiendo, Familiares, Dominadas) and the virtualized
+list: each row (`ListRow`) shows the term, its translations and a `StateBadge`, with "Para repasar" under it when a
+review is waiting. Searching matches the term and every translation, ignoring case and accents. Empty states: no words
+installed, and no word matching (with "Quitar filtros"). A row opens the word's detail: the `GameCard` (word,
+translation, hint, example, both recordings), the `StateBadge` with when the word is next due ("Toca repasarla ahora" or
+"Próximo repaso: 12 dic", "Aún no la has estudiado" for a new word), and the history of its latest 30 answers (date, the
+game's name, and "Acierto" or "Fallo" with a check or an X). A game this version does not know shows its stored id.
+
+**Word states (🔒 defined once, `src/core/learning/word-state.ts`):** Nueva (never answered); Aprendiendo (a card still in
+its learning steps or being relearned, or reviewed with a stability under 7 days); Familiar (stability from 7 days);
+Dominada (stability from 60 days). With the scheduler as it is, a word answered right each time it falls due is Familiar
+after two reviews and Dominada after four. A forgotten word falls back to Aprendiendo while it is relearned. Stability is
+the days until the chance of recalling the word falls to 90%.
+
 ### Profile (from the Home avatar)
 
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
@@ -560,7 +583,8 @@ fixed for them:
 
 ## 16. Open in this file
 
-- Exact label thresholds (stability per state) are set with the scheduler data in phase 4.
+- The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
+  learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are

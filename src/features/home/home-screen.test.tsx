@@ -47,6 +47,12 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
+  it('links to the list of words', async () => {
+    await show(await database(true));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Palabras' }));
+    expect(router.push).toHaveBeenCalledWith('/words');
+  });
+
   it('counts the reviews that are due next to the new words', async () => {
     const db = await database(true);
     const past = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);

@@ -59,7 +59,7 @@ export interface CardState {
   lastReviewAt: string | null;
   reps: number;
   lapses: number;
-  /** Opaque memory numbers owned by the scheduler wrapper. Only `scheduler.ts` reads them. */
+  /** Memory numbers owned by the scheduler wrapper. Only `scheduler.ts` and `word-state.ts` (the state labels) read them. */
   memory: SchedulerMemory;
 }
 

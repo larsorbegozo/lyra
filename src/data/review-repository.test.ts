@@ -4,7 +4,15 @@ import type { Scheduler } from '@/core/learning';
 import { getDeviceId } from './device';
 import { migrate } from './migrate';
 import { newId } from './new-id';
-import { listCards, listReviewEvents, loadCard, loadSessionCandidates, loadWordPackInfo, saveAnswer } from './review-repository';
+import {
+  listCards,
+  listReviewEvents,
+  listWordEvents,
+  loadCard,
+  loadSessionCandidates,
+  loadWordPackInfo,
+  saveAnswer,
+} from './review-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
 
@@ -23,12 +31,15 @@ async function seeded(): Promise<SqlDatabase> {
      VALUES ('en:es', 'en', 'es', 3, 'Starter', '[]', '2026-01-01T00:00:00.000Z')`,
     [],
   );
-  for (const [id, deleted] of [['cat', null], ['dog', null], ['old', '2026-01-02T00:00:00.000Z']] as const) {
-    await db.runAsync(`INSERT INTO words (id, pack_id, term, translations, deleted_at) VALUES (?, 'en:es', ?, '["x"]', ?)`, [
-      id,
-      id,
-      deleted,
-    ]);
+  for (const [id, deleted] of [
+    ['cat', null],
+    ['dog', null],
+    ['old', '2026-01-02T00:00:00.000Z'],
+  ] as const) {
+    await db.runAsync(
+      `INSERT INTO words (id, pack_id, term, translations, deleted_at) VALUES (?, 'en:es', ?, '["x"]', ?)`,
+      [id, id, deleted],
+    );
   }
   return db;
 }
@@ -76,6 +87,22 @@ describe('review repository', () => {
     expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWordIds: ['dog'] });
     const later = new Date(Date.parse(cat.card.dueAt) + 1000);
     expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWordIds: ['dog'] });
+  });
+
+  it("lists one word's latest answers, newest first, up to the limit", async () => {
+    const db = await seeded();
+    const times = [now, new Date('2026-02-02T09:00:00.000Z'), new Date('2026-02-03T09:00:00.000Z')];
+    const events = [];
+    for (const at of times) {
+      const next = await answered(db, 'cat', true, at);
+      await saveAnswer(db, next.event, next.card);
+      events.push(next.event);
+    }
+    const dog = await answered(db, 'dog', false, now);
+    await saveAnswer(db, dog.event, dog.card);
+    expect(await listWordEvents(db, 'cat', 10)).toEqual([events[2], events[1], events[0]]);
+    expect(await listWordEvents(db, 'cat', 2)).toEqual([events[2], events[1]]);
+    expect(await listWordEvents(db, 'bird', 10)).toEqual([]);
   });
 
   it('refuses a stored card whose scheduler memory is damaged', async () => {

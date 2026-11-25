@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
@@ -14,12 +15,12 @@ import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
 
 /** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
-function summarize(next: NextSession, t: TFunction): string {
+function summarize(next: Loaded<NextSession>, t: TFunction): string {
   if (next.status === 'loading') return t('home.counting');
   if (next.status === 'failed') return t('home.countFailed');
   const parts = [
-    next.newWords > 0 ? t('home.newWords', { count: next.newWords }) : null,
-    next.reviews > 0 ? t('home.reviews', { count: next.reviews }) : null,
+    next.data.newWords > 0 ? t('home.newWords', { count: next.data.newWords }) : null,
+    next.data.reviews > 0 ? t('home.reviews', { count: next.data.reviews }) : null,
   ].filter((part): part is string => part !== null);
   if (parts.length === 0) return t('home.nothingDue');
   return parts.length === 2 ? t('home.both', { first: parts[0], second: parts[1] }) : parts[0];
@@ -69,9 +70,11 @@ export function HomeScreen() {
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
 
-      {next.status === 'ready' && next.totalWords > 0 && (
+      <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
+
+      {next.status === 'ready' && next.data.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">
-          {t('home.packSize', { count: next.totalWords })}
+          {t('home.packSize', { count: next.data.totalWords })}
         </ThemedText>
       )}
 

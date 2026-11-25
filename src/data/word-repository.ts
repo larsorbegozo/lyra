@@ -41,7 +41,8 @@ export async function countWords(db: SqlDatabase): Promise<number> {
   return row?.n ?? 0;
 }
 
-const WORD_COLUMNS = 'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id';
+const WORD_COLUMNS =
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -62,6 +63,15 @@ export async function listWords(db: SqlDatabase, limit: number): Promise<StoredW
   const rows = await db.getAllAsync<WordRow>(
     `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY rowid LIMIT ?`,
     [limit],
+  );
+  return rows.map(wordFromRow);
+}
+
+/** Every word the learner can study, in the order its pack lists them. */
+export async function listAllWords(db: SqlDatabase): Promise<StoredWord[]> {
+  const rows = await db.getAllAsync<WordRow>(
+    `SELECT ${WORD_COLUMNS} FROM words WHERE deleted_at IS NULL ORDER BY rowid`,
+    [],
   );
   return rows.map(wordFromRow);
 }
