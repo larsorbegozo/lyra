@@ -7,8 +7,13 @@ export type AuthClient = Pick<SupabaseClient['auth'], 'signInWithOtp' | 'verifyO
 /** What went wrong, in the terms the screen explains to the learner. `null` from the calls below means it worked. */
 export type AuthFailure = 'invalid-email' | 'wrong-code' | 'rate-limited' | 'network' | 'server' | 'unknown';
 
-/** The code's length, as Supabase sends it by default (Authentication > Sign In / Providers > Email). */
-export const CODE_LENGTH = 6;
+/**
+ * How many digits the emailed code may have. The length is a Supabase setting (Authentication > Sign In / Providers >
+ * Email) that can be changed without touching the app, so the app takes any length in Supabase's range and leaves
+ * checking the code itself to the server.
+ */
+export const CODE_MIN_LENGTH = 6;
+export const CODE_MAX_LENGTH = 10;
 
 type Step = 'send' | 'verify';
 
@@ -38,7 +43,7 @@ function failed(error: AuthError, step: Step): AuthFailure {
   return classifyAuthError(error, step);
 }
 
-/** Emails a six-digit code. An address Lyra has not seen creates the account (the same code signs both in). */
+/** Emails a code. An address Lyra has not seen creates the account (the same code signs both in). */
 export async function sendCode(auth: AuthClient, email: string): Promise<AuthFailure | null> {
   const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
   return error ? failed(error, 'send') : null;

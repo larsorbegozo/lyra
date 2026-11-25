@@ -630,12 +630,12 @@ complete so nothing has to be reconstructed.
 
 ### Cuenta (built 25 November 2026, from Home's "Cuenta" button)
 
-Signing in is optional and never needed to study. It uses an emailed six-digit code, never a password. A `ScreenHeader`
+Signing in is optional and never needed to study. It uses an emailed code, never a password. A `ScreenHeader`
 ("Cuenta") over one `surface` card whose content follows the state:
 
 - **Signed out, address:** "Guardar mi progreso", one line saying a code is coming and there are no passwords, a
   `TextField` for the email and the one `primary` button "Enviar código".
-- **Signed out, code:** "Revisa tu correo" and where it was sent, a numeric `TextField` for the code (up to 6 digits, other
+- **Signed out, code:** "Revisa tu correo" and where it was sent, a numeric `TextField` for the code (6 to 10 digits, whatever length Supabase is set to send; other
   characters dropped), "Entrar" as the `primary` button, and two `ghost` buttons: "Reenviar código" and "Usar otro correo".
   Supabase allows one code per address every 60 seconds, so the resend button stays enabled but reads "Reenviar código en N
   segundos" and does nothing until it reaches zero.

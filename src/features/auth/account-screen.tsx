@@ -12,7 +12,7 @@ import { TextField } from '@/ui/text-field';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
+import { CODE_MAX_LENGTH, CODE_MIN_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
 import { useAuthSession } from './use-auth-session';
 import { useResendCooldown } from './use-resend-cooldown';
@@ -42,7 +42,7 @@ function Card({ children }: { children: ReactNode }) {
   );
 }
 
-/** The signed-out flow: an address, then the six-digit code emailed to it. */
+/** The signed-out flow: an address, then the code emailed to it. */
 function SignIn({ auth }: { auth: AuthClient }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>({ name: 'email' });
@@ -81,11 +81,11 @@ function SignIn({ auth }: { auth: AuthClient }) {
 
   // A successful code needs no `onDone`: the session arrives through `onAuthStateChange` and the screen changes.
   const submitCode = (address: string) => {
-    if (code.length !== CODE_LENGTH) setFailure('short-code');
+    if (code.length < CODE_MIN_LENGTH) setFailure('short-code');
     else void run(() => verifyCode(auth, address, code), () => undefined);
   };
 
-  const error = failure === null ? undefined : t(FAILURE_KEYS[failure], { length: CODE_LENGTH });
+  const error = failure === null ? undefined : t(FAILURE_KEYS[failure]);
 
   if (step.name === 'email') {
     return (
@@ -94,7 +94,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
           {t('account.emailTitle')}
         </ThemedText>
         <ThemedText variant="body" color="textMuted">
-          {t('account.emailIntro', { length: CODE_LENGTH })}
+          {t('account.emailIntro')}
         </ThemedText>
         <TextField
           label={t('account.emailLabel')}
@@ -119,7 +119,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
         {t('account.codeTitle')}
       </ThemedText>
       <ThemedText variant="body" color="textMuted">
-        {t('account.codeIntro', { email: address, length: CODE_LENGTH })}
+        {t('account.codeIntro', { email: address })}
       </ThemedText>
       <TextField
         label={t('account.codeLabel')}
@@ -129,7 +129,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
         inputMode="numeric"
         autoComplete="one-time-code"
         textContentType="oneTimeCode"
-        maxLength={CODE_LENGTH}
+        maxLength={CODE_MAX_LENGTH}
         returnKeyType="done"
         onSubmitEditing={() => submitCode(address)}
         autoFocus

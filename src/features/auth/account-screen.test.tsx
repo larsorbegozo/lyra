@@ -27,13 +27,13 @@ describe('AccountView', () => {
 
     await type('Correo electrónico', ' ana@example.com ');
     await fireEvent.press(screen.getByText('Enviar código'));
-    await screen.findByText('Enviamos un código de 6 dígitos a ana@example.com.');
+    await screen.findByText('Enviamos un código a ana@example.com.');
     expect(test.sent).toEqual(['ana@example.com']);
 
-    await type('Código', '12ab3456');
+    await type('Código', '12ab345678');
     await fireEvent.press(screen.getByText('Entrar'));
     await screen.findByText('Tu cuenta es ana@example.com.');
-    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
+    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '12345678' }]);
 
     await fireEvent.press(screen.getByText('Cerrar sesión'));
     await screen.findByText('Guardar mi progreso');
@@ -62,7 +62,7 @@ describe('AccountView', () => {
 
     await type('Código', '123');
     await fireEvent.press(screen.getByText('Entrar'));
-    expect(screen.getByText('Escribe los 6 dígitos del código.')).toBeTruthy();
+    expect(screen.getByText('Escribe el código completo, tal como llegó a tu correo.')).toBeTruthy();
     expect(test.verified).toEqual([]);
   });
 
