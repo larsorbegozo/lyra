@@ -115,8 +115,16 @@ of through an Edge Function.** That is one less thing to deploy and keeps the on
 when the server must validate or compute something from events (league scores, `CLAUDE.md`). Which events the server has is
 kept in the local `event_uploads` table (`review_events` can never be updated, so the mark cannot live on the event).
 Uploading runs while a learner is signed in: after signing in, when the app returns to the foreground and when a session
-ends; offline or failing just leaves the events waiting. A new
-device downloads its events and replays them. Two devices reviewing the same word produce an ordered replay, not a merge
+ends; offline or failing just leaves the events waiting.
+
+**Restore (built 25 November 2026).** Before uploading, the same pass reads the account's events it does not have yet:
+pages of 500 ordered by the server's own `received_at` (then `id`), after a per-account cursor kept in the local
+`download_cursors` table. The server's clock is used, not the answer's time, so an event another phone uploaded late is
+still read. Each page is stored in one transaction with the cards it changes and the cursor: events are checked
+(`parseServerEvent`), inserted if new, marked as uploaded, and each affected word's card is rebuilt by replaying all of that
+word's answers, the phone's own included. Two limits: an event for a word whose pack is not installed on the phone is
+left out, so installing a pack later must reset the cursor (to do with pack downloads); and Home shows the restored
+progress the next time it comes into view. A new device therefore downloads its events and replays them. Two devices reviewing the same word produce an ordered replay, not a merge
 conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed: the schema is kept compatible with
 Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it is not adopted and phase 6 does not change.
 

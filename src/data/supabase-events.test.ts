@@ -1,7 +1,7 @@
 import type { ReviewEvent } from '@/core/learning';
 
-import { sendEventsToSupabase } from './supabase-events';
-import type { EventsClient } from './supabase-events';
+import { fetchEventsFromSupabase, sendEventsToSupabase } from './supabase-events';
+import type { EventsClient, EventsQuery } from './supabase-events';
 
 const event: ReviewEvent = {
   id: '01890a5d-ac96-774b-bcce-b302099a8057',
@@ -19,11 +19,18 @@ const event: ReviewEvent = {
   packVersion: 3,
 };
 
-function fakeClient(error: { message: string } | null) {
+function fakeClient(error: { message: string } | null, data: unknown[] | null = []) {
   const upsert = jest.fn(async () => ({ error }));
-  const from = jest.fn(() => ({ upsert }));
+  const calls: string[] = [];
+  const query: EventsQuery = {
+    or: (filter) => (calls.push(`or ${filter}`), query),
+    order: (column, { ascending }) => (calls.push(`order ${column} ${ascending ? 'asc' : 'desc'}`), query),
+    limit: async (count) => (calls.push(`limit ${count}`), { data, error }),
+  };
+  const select = jest.fn(() => query);
+  const from = jest.fn(() => ({ upsert, select }));
   const client: EventsClient = { from };
-  return { client, from, upsert };
+  return { client, from, upsert, select, calls };
 }
 
 describe('sendEventsToSupabase', () => {
@@ -56,5 +63,27 @@ describe('sendEventsToSupabase', () => {
   it('throws when the server refuses, so the events stay waiting', async () => {
     const { client } = fakeClient({ message: 'JWT expired' });
     await expect(sendEventsToSupabase(client)([event])).rejects.toThrow('JWT expired');
+  });
+});
+
+describe('fetchEventsFromSupabase', () => {
+  it('reads from the start in the order the events reached the server', async () => {
+    const { client, select, calls } = fakeClient(null, [{ id: 'a' }]);
+    expect(await fetchEventsFromSupabase(client)(null, 500)).toEqual([{ id: 'a' }]);
+    expect(select).toHaveBeenCalledWith(expect.stringContaining('received_at'));
+    expect(calls).toEqual(['order received_at asc', 'order id asc', 'limit 500']);
+  });
+
+  it('asks only for what comes after the cursor, with the id breaking ties on the same timestamp', async () => {
+    const { client, calls } = fakeClient(null);
+    await fetchEventsFromSupabase(client)({ receivedAt: '2026-11-25T19:36:00.123456+00:00', eventId: 'abc' }, 10);
+    expect(calls[0]).toBe(
+      'or received_at.gt."2026-11-25T19:36:00.123456+00:00",and(received_at.eq."2026-11-25T19:36:00.123456+00:00",id.gt.abc)',
+    );
+  });
+
+  it('throws when the server refuses, and treats no rows as an empty page', async () => {
+    await expect(fetchEventsFromSupabase(fakeClient({ message: 'JWT expired' }).client)(null, 10)).rejects.toThrow('JWT expired');
+    expect(await fetchEventsFromSupabase(fakeClient(null, null).client)(null, 10)).toEqual([]);
   });
 });

@@ -145,34 +145,42 @@ export async function loadWordPackInfo(db: SqlDatabase, wordId: string): Promise
 export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: CardState): Promise<void> {
   if (event.wordId !== card.wordId) throw new Error('An answer and its card must be for the same word.');
   await db.withTransactionAsync(async () => {
-    await db.runAsync(
-      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
-         answered_at, local_date, device_id, target_language, learner_language, pack_version)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        event.id,
-        event.wordId,
-        event.exerciseType,
-        event.rating,
-        event.correct ? 1 : 0,
-        event.hintsUsed,
-        event.responseTimeMs,
-        event.answeredAt,
-        event.localDate,
-        event.deviceId,
-        event.targetLanguage,
-        event.learnerLanguage,
-        event.packVersion,
-      ],
-    );
-    await db.runAsync(
-      `INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory) VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT (word_id) DO UPDATE SET phase = excluded.phase, due_at = excluded.due_at,
-         last_review_at = excluded.last_review_at, reps = excluded.reps, lapses = excluded.lapses,
-         memory = excluded.memory`,
-      [card.wordId, card.phase, card.dueAt, card.lastReviewAt, card.reps, card.lapses, JSON.stringify(card.memory)],
-    );
+    await insertEvent(db, event);
+    await saveCard(db, card);
   });
+}
+
+/** Appends one review event. Callers wrap it in a transaction together with the card it changes. */
+export async function insertEvent(db: SqlDatabase, event: ReviewEvent): Promise<void> {
+  await db.runAsync(
+    `INSERT INTO review_events (${EVENT_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      event.id,
+      event.wordId,
+      event.exerciseType,
+      event.rating,
+      event.correct ? 1 : 0,
+      event.hintsUsed,
+      event.responseTimeMs,
+      event.answeredAt,
+      event.localDate,
+      event.deviceId,
+      event.targetLanguage,
+      event.learnerLanguage,
+      event.packVersion,
+    ],
+  );
+}
+
+/** Stores a word's card, replacing the one there. The card is a cache of its events, never the source of truth. */
+export async function saveCard(db: SqlDatabase, card: CardState): Promise<void> {
+  await db.runAsync(
+    `INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (word_id) DO UPDATE SET phase = excluded.phase, due_at = excluded.due_at,
+       last_review_at = excluded.last_review_at, reps = excluded.reps, lapses = excluded.lapses,
+       memory = excluded.memory`,
+    [card.wordId, card.phase, card.dueAt, card.lastReviewAt, card.reps, card.lapses, JSON.stringify(card.memory)],
+  );
 }
 
 /** Every stored review event, for rebuilding cards (replay) and, later, for sync. */
@@ -221,4 +229,13 @@ export async function markEventsUploaded(db: SqlDatabase, eventIds: readonly str
     `INSERT OR IGNORE INTO event_uploads (event_id, uploaded_at) VALUES ${rows}`,
     eventIds.flatMap((id) => [id, uploadedAt]),
   );
+}
+
+/** Every answer to one word, oldest first: what its card is rebuilt from. */
+export async function listEventsOfWord(db: SqlDatabase, wordId: string): Promise<ReviewEvent[]> {
+  const rows = await db.getAllAsync<EventRow>(
+    `SELECT ${EVENT_COLUMNS} FROM review_events WHERE word_id = ? ORDER BY answered_at, id`,
+    [wordId],
+  );
+  return rows.map(eventFromRow);
 }

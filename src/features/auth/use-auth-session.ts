@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import type { AuthClient } from './auth-api';
 
-export type AuthSession = { status: 'loading' } | { status: 'signedOut' } | { status: 'signedIn'; email: string };
+export type AuthSession = { status: 'loading' } | { status: 'signedOut' } | { status: 'signedIn'; email: string; userId: string };
 
 /**
  * Who is signed in on this phone. The session is read from storage, so it is known offline. Supabase reports the stored
@@ -13,7 +13,7 @@ export function useAuthSession(auth: Pick<AuthClient, 'onAuthStateChange'>): Aut
   useEffect(() => {
     const { data } = auth.onAuthStateChange((_event, next) => {
       const email = next?.user.email;
-      setSession(next && email ? { status: 'signedIn', email } : { status: 'signedOut' });
+      setSession(next && email ? { status: 'signedIn', email, userId: next.user.id } : { status: 'signedOut' });
     });
     return () => data.subscription.unsubscribe();
   }, [auth]);
