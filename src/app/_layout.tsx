@@ -5,10 +5,19 @@ import { useEffect } from 'react';
 
 import '@/i18n';
 import { DatabaseProvider } from '@/features/startup/database-provider';
-import { fontAssets, ThemeProvider } from '@/ui/theme';
+import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
 
 // Keep the splash screen up until the fonts are ready, so no text appears in a fallback font first.
 SplashScreen.preventAutoHideAsync();
+
+/**
+ * The navigator, with every screen's backdrop in the theme's background. Without it a pushed or revealed screen shows
+ * the navigator's own white for a frame while it slides, which flashes in light mode and glares in dark mode.
+ */
+function ThemedStack() {
+  const { colors } = useTheme();
+  return <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background } }} />;
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
@@ -24,7 +33,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <DatabaseProvider>
-        <Stack />
+        <ThemedStack />
       </DatabaseProvider>
     </ThemeProvider>
   );
