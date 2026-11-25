@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 import { radius, size, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
@@ -24,6 +25,7 @@ interface CodeFieldProps {
  */
 export function CodeField({ label, value, onChangeText, length, error, autoFocus }: CodeFieldProps) {
   const { colors } = useTheme();
+  const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(autoFocus === true);
   const next = Math.min(value.length, length - 1);
 
@@ -32,7 +34,8 @@ export function CodeField({ label, value, onChangeText, length, error, autoFocus
       <ThemedText variant="label" color="textMuted">
         {label}
       </ThemedText>
-      <View style={styles.row}>
+      {/* iOS ignores touches on a view this transparent, so the boxes focus the input themselves. */}
+      <Pressable accessible={false} onPress={() => input.current?.focus()} style={styles.row}>
         {Array.from({ length }, (_, index) => (
           <View
             key={index}
@@ -52,6 +55,7 @@ export function CodeField({ label, value, onChangeText, length, error, autoFocus
           </View>
         ))}
         <TextInput
+          ref={input}
           value={value}
           onChangeText={(text) => onChangeText(text.replace(/\D/g, '').slice(0, length))}
           onFocus={() => setFocused(true)}
@@ -65,7 +69,7 @@ export function CodeField({ label, value, onChangeText, length, error, autoFocus
           autoFocus={autoFocus}
           style={styles.input}
         />
-      </View>
+      </Pressable>
       {error !== undefined && (
         <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite">
           {error}
