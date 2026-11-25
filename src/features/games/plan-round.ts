@@ -1,14 +1,15 @@
 import type { SessionItem, SessionState } from '@/core/session';
 import type { StoredWord } from '@/data/word-repository';
 
-import { roleOf } from './game';
-import type { Game, GameRound, RoundContext } from './game';
+import type { Game, GameRound, ItemRole, RoundContext } from './game';
 
 export interface PlannedRound {
   /** New words to introduce on a GameCard before the round (design/DESIGN.md §14), in order. */
   intro: StoredWord[];
   round: GameRound;
 }
+
+const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kind);
 
 /**
  * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The

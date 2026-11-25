@@ -6,13 +6,10 @@ import { createElement } from 'react';
 import type { ComponentType, ReactElement } from 'react';
 
 import type { GameResult, RecallKind } from '@/core/learning';
-import type { SessionItem } from '@/core/session';
 import type { StoredWord } from '@/data/word-repository';
 
 /** What a session item asks of a game: a word met for the first time, a due review, or the second chance after a mistake. */
 export type ItemRole = 'new' | 'review' | 'retry';
-
-export const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kind);
 
 /** What a game may take into account when sizing and planning a round. */
 export interface RoundContext {
@@ -59,14 +56,9 @@ export interface GameRound {
 }
 
 /** A registered game, with its round type hidden so games of different shapes share one list. */
-export interface Game {
-  exerciseType: string;
-  recallKind: RecallKind;
-  roles: readonly ItemRole[];
-  accepts: (word: StoredWord) => boolean;
-  roundSize: (candidates: readonly StoredWord[], context: RoundContext) => number;
+export type Game = Pick<GameDefinition<unknown>, 'exerciseType' | 'recallKind' | 'roles' | 'accepts' | 'roundSize'> & {
   plan: (words: readonly StoredWord[], others: readonly StoredWord[], context: RoundContext) => GameRound;
-}
+};
 
 export function defineGame<Round>(definition: GameDefinition<Round>): Game {
   const { exerciseType, recallKind, roles, accepts, roundSize, planRound, Board } = definition;

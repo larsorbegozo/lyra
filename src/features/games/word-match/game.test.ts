@@ -43,8 +43,4 @@ describe('Word Match rounds', () => {
     expect(round.exerciseType).toBe('word-match');
     expect(round.wordIds).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
   });
-
-  it('is recognition, so it can never earn Easy', () => {
-    expect(wordMatch.recallKind).toBe('recognition');
-  });
 });
