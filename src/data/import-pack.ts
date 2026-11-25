@@ -12,6 +12,46 @@ function packRowId(pack: Pick<Pack, 'targetLanguage' | 'learnerLanguage'>): stri
 /** A chapter's row id: its own id in the pack, made unique across packs by the pack's id. */
 export const chapterRowId = (packId: string, chapterId: string): string => `${packId}/${chapterId}`;
 
+interface Placement {
+  chapterId: string;
+  /** The word's index in the pack's whole teaching order. */
+  position: number;
+}
+
+/** Soft-deletes the rows of a pack that a newer version no longer lists, so nothing is ever removed for good. */
+async function softDeleteMissing(
+  db: SqlDatabase,
+  table: 'words' | 'chapters',
+  packId: string,
+  kept: ReadonlySet<string>,
+  deletedAt: string,
+): Promise<void> {
+  const live = await db.getAllAsync<{ id: string }>(`SELECT id FROM ${table} WHERE pack_id = ? AND deleted_at IS NULL`, [packId]);
+  for (const { id } of live) {
+    if (!kept.has(id)) await db.runAsync(`UPDATE ${table} SET deleted_at = ? WHERE id = ?`, [deletedAt, id]);
+  }
+}
+
+/**
+ * Stores the pack's chapters (before its words, which refer to them) and returns where each word is taught: the words go
+ * chapter by chapter, so a word's place is its index in the chapters' flattened word ids.
+ */
+async function installChapters(db: SqlDatabase, packId: string, pack: Pack, importedAt: string): Promise<Map<string, Placement>> {
+  const placement = new Map<string, Placement>();
+  for (const [index, chapter] of pack.chapters.entries()) {
+    const chapterId = chapterRowId(packId, chapter.id);
+    await db.runAsync(
+      `INSERT INTO chapters (id, pack_id, title, position) VALUES (?, ?, ?, ?)
+       ON CONFLICT (id) DO UPDATE SET title = excluded.title, position = excluded.position, deleted_at = NULL`,
+      [chapterId, packId, chapter.title, index],
+    );
+    for (const wordId of chapter.wordIds) placement.set(wordId, { chapterId, position: placement.size });
+  }
+  const kept = new Set(pack.chapters.map((chapter) => chapterRowId(packId, chapter.id)));
+  await softDeleteMissing(db, 'chapters', packId, kept, importedAt);
+  return placement;
+}
+
 /**
  * Installs a validated pack, or a newer version of one already installed, in a single transaction: either every
  * word lands or none does. Word ids are stable across versions, so cards and review events stay valid. A word
@@ -45,29 +85,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
       [packId, pack.targetLanguage, pack.learnerLanguage, pack.version, pack.title, JSON.stringify(pack.sources), importedAt],
     );
 
-    for (const [position, chapter] of pack.chapters.entries()) {
-      await db.runAsync(
-        `INSERT INTO chapters (id, pack_id, title, position) VALUES (?, ?, ?, ?)
-         ON CONFLICT (id) DO UPDATE SET title = excluded.title, position = excluded.position, deleted_at = NULL`,
-        [chapterRowId(packId, chapter.id), packId, chapter.title, position],
-      );
-    }
-    const keptChapters = new Set(pack.chapters.map((chapter) => chapterRowId(packId, chapter.id)));
-    const liveChapters = await db.getAllAsync<{ id: string }>(
-      'SELECT id FROM chapters WHERE pack_id = ? AND deleted_at IS NULL',
-      [packId],
-    );
-    for (const { id } of liveChapters) {
-      if (!keptChapters.has(id)) await db.runAsync('UPDATE chapters SET deleted_at = ? WHERE id = ?', [importedAt, id]);
-    }
-
-    // The words are taught chapter by chapter, so a word's place is its index in the chapters' flattened word ids.
-    const placement = new Map<string, { chapterId: string; position: number }>();
-    for (const chapter of pack.chapters) {
-      for (const wordId of chapter.wordIds) {
-        placement.set(wordId, { chapterId: chapterRowId(packId, chapter.id), position: placement.size });
-      }
-    }
+    const placement = await installChapters(db, packId, pack, importedAt);
 
     for (const word of pack.words) {
       const place = placement.get(word.id);
@@ -98,11 +116,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
       );
     }
 
-    const kept = new Set(pack.words.map((word) => word.id));
-    const live = await db.getAllAsync<{ id: string }>('SELECT id FROM words WHERE pack_id = ? AND deleted_at IS NULL', [packId]);
-    for (const { id } of live) {
-      if (!kept.has(id)) await db.runAsync('UPDATE words SET deleted_at = ? WHERE id = ?', [importedAt, id]);
-    }
+    await softDeleteMissing(db, 'words', packId, new Set(pack.words.map((word) => word.id)), importedAt);
     result = 'imported';
   });
 

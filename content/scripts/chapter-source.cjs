@@ -2,7 +2,7 @@
 // words, the levels of every topic then put in teaching order. Shared by `npm run build:chapters` and
 // content/chapters.test.ts, so the file formats are parsed in exactly one place. Nothing here knows which languages a
 // pack teaches: cognates are marked in the pack's own topics.txt, for its learner's language.
-const { existsSync, readFileSync } = require('node:fs');
+const { readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 
 const { keyOf, readBlocks, readChapters, wordId } = require('./chapters-file.cjs');

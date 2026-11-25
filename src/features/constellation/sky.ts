@@ -38,7 +38,10 @@ export function buildSky(
   const byChapter = new Map<string, WordEntry[]>();
   for (const entry of entries) {
     const { chapterId } = entry.word;
-    if (chapterId !== null) byChapter.set(chapterId, [...(byChapter.get(chapterId) ?? []), entry]);
+    if (chapterId === null) continue;
+    const group = byChapter.get(chapterId);
+    if (group === undefined) byChapter.set(chapterId, [entry]);
+    else group.push(entry);
   }
   const groups = chapters.flatMap(({ id, title }) => {
     const group = byChapter.get(id);
