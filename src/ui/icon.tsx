@@ -19,6 +19,8 @@ const RING = 'M12 1.5 A10.5 10.5 0 1 1 11.99 1.5';
 const shapes = {
   check: { strokes: ['M5 12.5 L9.5 17 L19 7.5'] },
   close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
+  chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
+  chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
   speaker: {
     fill: 'M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z',
     strokes: [
