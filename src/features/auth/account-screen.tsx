@@ -17,13 +17,17 @@ import type { AuthClient, AuthFailure } from './auth-api';
 import { useAuthSession } from './use-auth-session';
 import { useResendCooldown } from './use-resend-cooldown';
 
+/** What the screen can tell the learner: a failure from Supabase, or a code that is not complete yet. */
+type Failure = AuthFailure | 'short-code';
+
 const FAILURE_KEYS = {
+  'short-code': 'account.errors.shortCode',
   'invalid-email': 'account.errors.invalidEmail',
   'wrong-code': 'account.errors.wrongCode',
   'rate-limited': 'account.errors.rateLimited',
   network: 'account.errors.network',
   unknown: 'account.errors.unknown',
-} as const satisfies Record<AuthFailure, string>;
+} as const satisfies Record<Failure, string>;
 
 /** Where the learner is in signing in: typing an address, or typing the code sent to it. */
 type Step = { name: 'email' } | { name: 'code'; email: string };
@@ -43,7 +47,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
   const [step, setStep] = useState<Step>({ name: 'email' });
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [failure, setFailure] = useState<AuthFailure | null>(null);
+  const [failure, setFailure] = useState<Failure | null>(null);
   const [busy, setBusy] = useState(false);
   const cooldown = useResendCooldown();
 
@@ -76,11 +80,11 @@ function SignIn({ auth }: { auth: AuthClient }) {
 
   // A successful code needs no `onDone`: the session arrives through `onAuthStateChange` and the screen changes.
   const submitCode = (address: string) => {
-    if (code.length !== CODE_LENGTH) setFailure('wrong-code');
+    if (code.length !== CODE_LENGTH) setFailure('short-code');
     else void run(() => verifyCode(auth, address, code), () => undefined);
   };
 
-  const error = failure === null ? undefined : t(FAILURE_KEYS[failure]);
+  const error = failure === null ? undefined : t(FAILURE_KEYS[failure], { length: CODE_LENGTH });
 
   if (step.name === 'email') {
     return (
@@ -89,7 +93,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
           {t('account.emailTitle')}
         </ThemedText>
         <ThemedText variant="body" color="textMuted">
-          {t('account.emailIntro')}
+          {t('account.emailIntro', { length: CODE_LENGTH })}
         </ThemedText>
         <TextField
           label={t('account.emailLabel')}
@@ -114,7 +118,7 @@ function SignIn({ auth }: { auth: AuthClient }) {
         {t('account.codeTitle')}
       </ThemedText>
       <ThemedText variant="body" color="textMuted">
-        {t('account.codeIntro', { email: address })}
+        {t('account.codeIntro', { email: address, length: CODE_LENGTH })}
       </ThemedText>
       <TextField
         label={t('account.codeLabel')}

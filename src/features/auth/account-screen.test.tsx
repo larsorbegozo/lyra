@@ -53,6 +53,19 @@ describe('AccountView', () => {
     expect(screen.queryByText('Tu cuenta es ana@example.com.')).toBeNull();
   });
 
+  it('asks for all the digits before checking a code', async () => {
+    const test = createTestAuth();
+    await renderThemed(<AccountView auth={test.auth} />);
+    await type('Correo electrónico', 'ana@example.com');
+    await fireEvent.press(screen.getByText('Enviar código'));
+    await screen.findByText('Revisa tu correo');
+
+    await type('Código', '123');
+    await fireEvent.press(screen.getByText('Entrar'));
+    expect(screen.getByText('Escribe los 6 dígitos del código.')).toBeTruthy();
+    expect(test.verified).toEqual([]);
+  });
+
   it('explains a missing connection when asking for the code', async () => {
     const test = createTestAuth();
     await renderThemed(<AccountView auth={test.auth} />);

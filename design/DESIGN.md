@@ -473,7 +473,7 @@ the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 rep
 words, quiet), daily goal progress. Nothing else above the fold.
 
 **Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
-live, "Capítulo 3 de 20" under it; pressing it opens the sky), and under it the Palabras and Estadísticas buttons. Nothing
+live, "Capítulo 3 de 20" under it; pressing it opens the sky), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
 shows in its place while it loads or when no words are installed.
 
 **Phase 4 Home** (built 24 November 2026): the brand ("Lyra" in `display`, the tagline in `textMuted`), the Aprender card
@@ -641,8 +641,8 @@ Signing in is optional and never needed to study. It uses an emailed six-digit c
   segundos" and does nothing until it reaches zero.
 - **Signed in:** "Sesión iniciada", the address, a line saying saving progress to the cloud is coming, "Cerrar sesión" as
   `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
-- **Errors, in words under the field:** not an address, wrong or expired code (asking for a new one), too many codes, no
-  connection, and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
+- **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
+  one), too many codes, no connection, and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
   second tap does nothing; what was typed is kept.
 - **Unavailable:** if the app was built without its Supabase settings, one line says sign-in is not available. Study is
   unaffected.

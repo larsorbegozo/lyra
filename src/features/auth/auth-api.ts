@@ -41,7 +41,7 @@ export async function verifyCode(auth: AuthClient, email: string, code: string):
 /** Signs out of this phone only. Nothing the learner studied is removed: events and cards stay in SQLite. */
 export async function signOut(auth: AuthClient): Promise<AuthFailure | null> {
   const { error } = await auth.signOut({ scope: 'local' });
-  return error ? classifyAuthError(error, 'verify') : null;
+  return error ? 'unknown' : null;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
