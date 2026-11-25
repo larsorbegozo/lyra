@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 
 import '@/i18n';
 import { DatabaseProvider } from '@/features/startup/database-provider';
+import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
 
 // Keep the splash screen up until the fonts are ready, so no text appears in a fallback font first.
@@ -67,6 +68,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <DatabaseProvider>
+        <SyncRunner />
         <ThemedStack />
       </DatabaseProvider>
     </ThemeProvider>

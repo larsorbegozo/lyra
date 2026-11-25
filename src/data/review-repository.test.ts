@@ -7,10 +7,12 @@ import { newId } from './new-id';
 import {
   listCards,
   listReviewEvents,
+  listUnuploadedEvents,
   listWordEvents,
   loadCard,
   loadSessionCandidates,
   loadWordPackInfo,
+  markEventsUploaded,
   saveAnswer,
 } from './review-repository';
 import type { SqlDatabase } from './sql-database';
@@ -144,5 +146,40 @@ describe('device id and new ids', () => {
     expect(a).not.toBe(b);
     expect(a).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(c > a && c > b).toBe(true);
+  });
+});
+
+describe('events waiting to be uploaded', () => {
+  async function saved(db: SqlDatabase, wordId: string, at: Date) {
+    const { event, card } = await answered(db, wordId, true, at);
+    await saveAnswer(db, event, card);
+    return event;
+  }
+
+  it('lists the events the server has not received, oldest first, up to the limit', async () => {
+    const db = await seeded();
+    const first = await saved(db, 'cat', now);
+    const second = await saved(db, 'dog', new Date('2026-02-02T09:00:00.000Z'));
+    expect(await listUnuploadedEvents(db, 10)).toEqual([first, second]);
+    expect(await listUnuploadedEvents(db, 1)).toEqual([first]);
+  });
+
+  it('stops listing an event once it is marked, and marking twice does no harm', async () => {
+    const db = await seeded();
+    const first = await saved(db, 'cat', now);
+    const second = await saved(db, 'dog', new Date('2026-02-02T09:00:00.000Z'));
+    await markEventsUploaded(db, [first.id], '2026-02-03T00:00:00.000Z');
+    await markEventsUploaded(db, [first.id], '2026-02-04T00:00:00.000Z');
+    expect(await listUnuploadedEvents(db, 10)).toEqual([second]);
+    expect(await db.getAllAsync('SELECT uploaded_at FROM event_uploads', [])).toEqual([
+      { uploaded_at: '2026-02-03T00:00:00.000Z' },
+    ]);
+  });
+
+  it('never touches the events themselves', async () => {
+    const db = await seeded();
+    const event = await saved(db, 'cat', now);
+    await markEventsUploaded(db, [event.id], '2026-02-03T00:00:00.000Z');
+    expect(await listReviewEvents(db)).toEqual([event]);
   });
 });

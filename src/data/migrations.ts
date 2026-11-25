@@ -133,4 +133,16 @@ export const MIGRATIONS: readonly Migration[] = [
       CREATE INDEX words_pack_position ON words (pack_id, position);
     `,
   },
+  {
+    version: 6,
+    sql: `
+      -- Which review events the server has received. review_events can never be updated, so "uploaded" lives here, not
+      -- on the event: a row means the server has that event, and uploading again is harmless because the server
+      -- ignores an id it already has. Events written before anyone signed in have no row until the first upload.
+      CREATE TABLE event_uploads (
+        event_id TEXT PRIMARY KEY NOT NULL REFERENCES review_events (id),
+        uploaded_at TEXT NOT NULL
+      );
+    `,
+  },
 ];
