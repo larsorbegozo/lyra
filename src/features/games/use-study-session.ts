@@ -16,7 +16,7 @@ import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
 
 /** Pack words outside the session that games can use as distractors or unrated fillers. */
-const OTHERS_POOL = 12;
+const OTHERS_POOL = 40;
 
 export type StudyPhase =
   | { kind: 'loading' }

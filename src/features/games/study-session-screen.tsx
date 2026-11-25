@@ -48,12 +48,7 @@ export function StudySessionScreen() {
   }, [introCard, play]);
 
   return (
-    <View
-      style={[
-        styles.screen,
-        { backgroundColor: colors.background, paddingTop: insets.top, paddingBottom: insets.bottom },
-      ]}
-    >
+    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
@@ -85,7 +80,7 @@ export function StudySessionScreen() {
         )}
 
         {phase.kind === 'play' && (
-          <Animated.View key={phase.roundNumber} entering={enter}>
+          <Animated.View key={phase.roundNumber} entering={enter} style={styles.round}>
             {phase.round.render({ onResult: study.onResult, onComplete: study.onRoundComplete })}
           </Animated.View>
         )}
@@ -122,20 +117,23 @@ export function StudySessionScreen() {
         )}
       </ScrollView>
 
-      <View style={styles.actions}>
-        {phase.kind === 'intro' && (
-          <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
-        )}
-        {phase.kind === 'results' && (
-          <>
-            <Button variant="primary" label={t('study.done')} onPress={close} />
-            <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
-          </>
-        )}
-        {(phase.kind === 'empty' || phase.kind === 'failed') && (
-          <Button variant="primary" label={t('study.back')} onPress={close} />
-        )}
-      </View>
+      {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. */}
+      {phase.kind !== 'play' && phase.kind !== 'loading' && (
+        <View style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}>
+          {phase.kind === 'intro' && (
+            <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
+          )}
+          {phase.kind === 'results' && (
+            <>
+              <Button variant="primary" label={t('study.done')} onPress={close} />
+              <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+            </>
+          )}
+          {(phase.kind === 'empty' || phase.kind === 'failed') && (
+            <Button variant="primary" label={t('study.back')} onPress={close} />
+          )}
+        </View>
+      )}
     </View>
   );
 }
@@ -144,6 +142,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingVertical: space.s6 },
   stack: { gap: space.s4 },
+  // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
+  round: { flex: 1 },
   centerText: { textAlign: 'center' },
-  actions: { gap: space.s3, paddingHorizontal: screenGutter, paddingBottom: space.s4 },
+  actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });

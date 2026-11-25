@@ -487,6 +487,21 @@ Decided when building it (phase 4):
 - **Session end (until the results screen with the constellation exists):** "Sesión completa", how many words were right
   on the first try, "Listo" and "Seguir" (another session).
 
+### Elige el significado (second game)
+
+One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played by
+itself), then four `AnswerTile`s with translations, one right and three from other pack words. Tap one: the right tile
+pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong, that tile shows its X, the other
+tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio;
+"Seguir" ends the round. Recognition game: it never earns Easy.
+
+- **Used for:** new words (right after their GameCard) and retries (the easier game after a mistake, §14 Session). Reviews
+  go to Word Match until a harder game exists.
+- **One try:** the first tap is the answer, rated like any first attempt; the wrong tile is not retried inside the round.
+- **Options:** 4 when the pack gives enough other words, fewer otherwise. A distractor never shares a translation with
+  the right answer, and no two options read the same, so there is exactly one right tile.
+- **Text:** a translation list ("guardar / ahorrar") is one tile; tiles keep their fixed size in every state (§11).
+
 ### Session results
 
 The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,

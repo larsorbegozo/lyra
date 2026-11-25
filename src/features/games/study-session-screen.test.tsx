@@ -40,7 +40,7 @@ async function openWith(install: boolean): Promise<SqlDatabase> {
   return db;
 }
 
-/** Plays the whole session: reads every intro card, then matches each term with its translation. */
+/** Plays the whole session: reads every intro card, then answers each game (picks the translation, matches pairs). */
 async function playThrough(db: SqlDatabase) {
   const words = await listWords(db, 1000);
   for (let step = 0; step < 200; step += 1) {
@@ -50,9 +50,17 @@ async function playThrough(db: SqlDatabase) {
       await fireEvent.press(next);
       continue;
     }
+    if (screen.queryByText('¿Qué significa?')) {
+      const asked = words.find((word) => screen.queryByRole('header', { name: word.term }));
+      if (!asked) throw new Error('Elige el significado shows no known word.');
+      await fireEvent.press(screen.getByRole('button', { name: asked.translations.join(' / ') }));
+      continue;
+    }
     const prompt = screen.queryByText('Une cada palabra con su traducción.');
     if (!prompt) {
-      await waitFor(() => expect(screen.queryByText(/Seguir|Une cada palabra|Sesión completa/)).toBeTruthy());
+      await waitFor(() =>
+        expect(screen.queryByText(/Seguir|¿Qué significa|Une cada palabra|Sesión completa/)).toBeTruthy(),
+      );
       continue;
     }
     for (const word of words) {
@@ -64,13 +72,15 @@ async function playThrough(db: SqlDatabase) {
         await fireEvent.press(translation);
       }
     }
-    await waitFor(() => expect(screen.queryByText('Une cada palabra con su traducción.')).toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(screen.queryByText('Une cada palabra con su traducción.')).toBeNull(), {
+      timeout: 3000,
+    });
   }
   throw new Error('The session did not finish.');
 }
 
 describe('StudySessionScreen', () => {
-  it('introduces new words, plays Word Match rounds, saves one event per word and shows the results', async () => {
+  it('introduces new words, plays Elige el significado rounds, saves one event per word and shows the results', async () => {
     const db = await openWith(true);
     expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Salir de la sesión' })).toBeOnTheScreen();
@@ -81,16 +91,14 @@ describe('StudySessionScreen', () => {
     expect(mockPlayer.replace).toHaveBeenCalledWith(first);
     expect(mockPlayer.play).toHaveBeenCalledTimes(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
-    const [, second] = (await listWords(db, 2)).map((word) => audioSource(word.packId, word.audio));
-    expect(mockPlayer.replace).toHaveBeenCalledTimes(2);
-    expect(mockPlayer.replace).toHaveBeenLastCalledWith(second);
+    expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
 
     await playThrough(db);
 
     expect(screen.getByText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
-    expect(events.every((event) => event.exerciseType === 'word-match' && event.rating === 'good')).toBe(true);
+    expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
     expect(router.back).toHaveBeenCalled();
