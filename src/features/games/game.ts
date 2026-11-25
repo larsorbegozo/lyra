@@ -20,10 +20,12 @@ export interface RoundContext {
 /** A board's answer for one rated word. The game's identity is added by `defineGame`, so it can never be misstated. */
 export type BoardAnswer = Omit<GameResult, 'exerciseType' | 'recallKind'>;
 
+/** Called once per rated word, when the learner has answered it. */
+export type OnAnswer = (answer: BoardAnswer) => void;
+
 export interface BoardProps<Round> {
   round: Round;
-  /** Called once per rated word, when the learner has answered it. */
-  onAnswer: (answer: BoardAnswer) => void;
+  onAnswer: OnAnswer;
   /** Called once the round is over and its last animation has finished. */
   onComplete: () => void;
 }

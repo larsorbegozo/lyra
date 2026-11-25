@@ -5,7 +5,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { useClipPlayer } from '@/features/audio/use-clip-player';
 
 import { clock } from '../clock';
-import type { BoardProps } from '../game';
+import type { OnAnswer } from '../game';
 
 export interface Clip {
   onPlay: () => void;
@@ -25,7 +25,7 @@ export interface Choice {
  * The state every one-word, pick-one game shares: the first tap is the answer (reported once, with its response time),
  * later taps are ignored, and recordings play one at a time.
  */
-export function useChoice(word: StoredWord, onAnswer: BoardProps<unknown>['onAnswer']): Choice {
+export function useChoice(word: StoredWord, onAnswer: OnAnswer): Choice {
   const clips = useClipPlayer();
   const [shownAt] = useState(clock);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -39,6 +39,7 @@ export function useChoice(word: StoredWord, onAnswer: BoardProps<unknown>['onAns
     const source = audioSource(word.packId, path);
     return source === null ? null : { onPlay: () => clips.play(source), playing: clips.isPlaying(source) };
   };
-  const outcome = chosen === null ? null : chosen === word.id ? 'correct' : 'wrong';
+  let outcome: Choice['outcome'] = null;
+  if (chosen !== null) outcome = chosen === word.id ? 'correct' : 'wrong';
   return { chosen, outcome, choose, clipFor };
 }

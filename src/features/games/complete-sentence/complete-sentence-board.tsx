@@ -23,8 +23,9 @@ export function CompleteSentenceBoard({ round, onAnswer, onComplete }: BoardProp
   const { t } = useTranslation();
   const { word, before, after } = round;
   const choice = useChoice(word, onAnswer);
-  const sentenceAudio = choice.outcome === null ? null : choice.clipFor(word.exampleAudio);
   const answered = choice.outcome !== null;
+  // Hearing the sentence before answering would give the term away.
+  const sentenceAudio = answered ? choice.clipFor(word.exampleAudio) : null;
   // The eye sees a line; a screen reader hears "espacio en blanco" until the answer is in.
   const blank = answered ? word.term : BLANK;
   const spoken = answered ? undefined : `${before}${t('completeSentence.blank')}${after}`;
