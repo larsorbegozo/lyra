@@ -2,6 +2,7 @@ import type { CardPhase, CardState, Rating, ReviewEvent, SchedulerMemory } from 
 import type { SessionCandidates } from '@/core/session';
 
 import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
 
 interface CardRow {
   word_id: string;
@@ -144,7 +145,7 @@ export async function loadWordPackInfo(db: SqlDatabase, wordId: string): Promise
  */
 export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: CardState): Promise<void> {
   if (event.wordId !== card.wordId) throw new Error('An answer and its card must be for the same word.');
-  await db.withTransactionAsync(async () => {
+  await withWriteTransaction(db, async () => {
     await insertEvent(db, event);
     await saveCard(db, card);
   });

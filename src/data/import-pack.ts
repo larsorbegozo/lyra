@@ -1,6 +1,7 @@
 import type { Pack } from '@/core/packs';
 
 import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
 
 export type ImportResult = 'imported' | 'already-installed';
 
@@ -64,7 +65,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
   const importedAt = now.toISOString();
   let result: ImportResult = 'already-installed';
 
-  await db.withTransactionAsync(async () => {
+  await withWriteTransaction(db, async () => {
     const installed = await db.getFirstAsync<{ version: number; deleted_at: string | null }>(
       'SELECT version, deleted_at FROM word_packs WHERE id = ?',
       [packId],

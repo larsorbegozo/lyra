@@ -3,6 +3,7 @@ import type { Rating, ReviewEvent, Scheduler } from '@/core/learning';
 
 import { insertEvent, listEventsOfWord, markEventsUploaded, saveCard } from './review-repository';
 import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
 
 /** Events per request while restoring. */
 export const DOWNLOAD_PAGE_SIZE = 500;
@@ -120,7 +121,7 @@ async function storePage(
   now: () => Date,
 ): Promise<RestoreResult> {
   const result: RestoreResult = { added: 0, skipped: 0 };
-  await db.withTransactionAsync(async () => {
+  await withWriteTransaction(db, async () => {
     const have = await presentIds(db, 'review_events', events.map((event) => event.id));
     const knownWords = await presentIds(db, 'words', [...new Set(events.map((event) => event.wordId))]);
     const fresh = events.filter((event) => !have.has(event.id) && knownWords.has(event.wordId));
