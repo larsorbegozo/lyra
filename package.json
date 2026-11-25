@@ -58,7 +58,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "check": "npm run typecheck && npm run lint && npm test",
-    "build:pack": "node content/scripts/build-pack.mjs"
+    "build:pack": "node content/scripts/build-pack.mjs",
+    "build:chapters": "node content/scripts/build-chapters.mjs"
   },
   "private": true,
   "jest": {

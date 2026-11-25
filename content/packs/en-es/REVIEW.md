@@ -60,3 +60,23 @@ carry a hint.
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
 - [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
       every game accepts every answer in `translations`.
+
+## Check: chapters (topics, levels and cognates)
+
+Drafted by Claude on 25 November 2026. `topics.txt` gives every word exactly one primary topic and marks cognates with
+`*`; `chapters.txt` is the result of `npm run build:chapters`: each topic sorted from easiest to hardest and cut into
+levels of 20 (a remainder under 10 joins the level before it), then taught level by level across topics, the most
+frequent topic first. Difficulty is frequency rank first, plus word length, minus a bonus for cognates
+(`content/scripts/chapter-source.cjs`). 21 chapters, 391 words. To change a topic: edit `topics.txt`, then run
+`npm run build:chapters -- en-es --force` (only allowed before the pack ships: a published level is never re-cut).
+
+- [ ] Each topic holds words that belong together, and its Spanish title reads naturally (17 topics).
+- [ ] Words with no concrete topic fell into `Verbos`, `Adjetivos` and `Conectores y palabras comodín` only. Say if a word
+      there has a better topic.
+- [ ] Odd fits to look at: `life`, `law`, `war`, `problem` (in Cuerpo y salud and Dinero y trabajo), `marry` (Personas),
+      `clothes`, `wear`, `ring#jewelry` (Casa y comida), `computer` (Arte, juegos y ocio), `number` (Escuela).
+- [ ] The `*` cognates are right for a Spanish speaker. Say if a word is a false friend or is missing one.
+- [ ] The teaching order feels right: it starts with Conectores 1, Verbos 1 and Adjetivos 1 (the most frequent words) and
+      ends with Verbos 3. Say if you want a different order (it would be set by hand in `chapters.txt`).
+- [ ] The three small chapters (Escuela y estudio, Naturaleza y animales, Colores y formas, 12 words each) are fine as
+      they are, or should be merged with a related topic.
