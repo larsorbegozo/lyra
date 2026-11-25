@@ -1,10 +1,11 @@
 import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDue, wordState } from '@/core/learning';
-import type { CardState, ReviewEvent } from '@/core/learning';
+import type { ReviewEvent } from '@/core/learning';
 import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { GameCard } from '@/ui/game-card';
@@ -17,14 +18,14 @@ import { ThemedText } from '@/ui/themed-text';
 import { exerciseNameKey } from './exercise-names';
 import { formatDay, parseLocalDate } from './format-date';
 import { useWordDetail } from './use-word-detail';
+import type { WordDetail } from './use-word-detail';
 
-/** The line under the state: when the word is next due, in words. */
-function useNextReview(card: CardState | null): string {
-  const { t, i18n } = useTranslation();
+/** The line under the state: when the word is next due, in words. Judged at the moment the word was read. */
+function nextReviewText(detail: WordDetail, t: TFunction, language: string): string {
+  const { card, loadedAt } = detail;
   if (card === null) return t('wordDetail.neverStudied');
-  // Read when the screen renders: it is shown right after loading, so "now" cannot be stale.
-  if (isDue(card, new Date())) return t('wordDetail.dueNow');
-  return t('wordDetail.dueOn', { date: formatDay(i18n.language, new Date(card.dueAt)) });
+  if (isDue(card, loadedAt)) return t('wordDetail.dueNow');
+  return t('wordDetail.dueOn', { date: formatDay(language, new Date(card.dueAt)) });
 }
 
 function HistoryRow({ event }: { event: ReviewEvent }) {
@@ -57,14 +58,13 @@ function HistoryRow({ event }: { event: ReviewEvent }) {
  * due and the history of its answers.
  */
 export function WordDetailScreen({ wordId }: { wordId: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const detail = useWordDetail(db, wordId);
+  const loaded = useWordDetail(db, wordId);
   const clips = useWordClips();
-  const card = detail.status === 'ready' ? detail.card : null;
-  const nextReview = useNextReview(card);
+  const detail = loaded.status === 'ready' ? loaded.data : null;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -73,14 +73,16 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
         <IconButton icon="close" accessibilityLabel={t('words.backToList')} onPress={() => router.back()} />
       </View>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
-        {detail.status === 'loading' && (
+        {loaded.status === 'loading' && (
           <ThemedText variant="body" color="textMuted">
             {t('words.loading')}
           </ThemedText>
         )}
-        {detail.status === 'failed' && <ThemedText variant="body">{t('words.failed')}</ThemedText>}
-        {detail.status === 'missing' && <ThemedText variant="body">{t('wordDetail.missing')}</ThemedText>}
-        {detail.status === 'ready' && (
+        {loaded.status === 'failed' && <ThemedText variant="body">{t('words.failed')}</ThemedText>}
+        {loaded.status === 'ready' && detail === null && (
+          <ThemedText variant="body">{t('wordDetail.missing')}</ThemedText>
+        )}
+        {detail !== null && (
           <>
             <GameCard
               key={detail.word.id}
@@ -96,7 +98,7 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
             <View style={styles.section}>
               <StateBadge state={wordState(detail.card)} />
               <ThemedText variant="body" color="textMuted">
-                {nextReview}
+                {nextReviewText(detail, t, i18n.language)}
               </ThemedText>
             </View>
             <View style={styles.section}>

@@ -33,7 +33,7 @@ export function WordsScreen() {
   const [filter, setFilter] = useState<StateFilter>('all');
   const [search, setSearch] = useState('');
 
-  const entries = vocabulary.status === 'ready' ? vocabulary.entries : null;
+  const entries = vocabulary.status === 'ready' ? vocabulary.data : null;
   const shown = useMemo(
     () => (entries === null ? [] : filterEntries(entries, filter, search)),
     [entries, filter, search],
