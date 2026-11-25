@@ -13,7 +13,7 @@ const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kin
 
 /**
  * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The
- * order of `games` is the order of preference, so the registry lists easier games first.
+ * order of `games` is the order of preference.
  */
 export function pickGame(games: readonly Game[], item: SessionItem, word: StoredWord): Game {
   const role = roleOf(item);

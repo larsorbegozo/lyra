@@ -448,10 +448,11 @@ when their features exist; until then they are left out, not shown empty.
   (10 / 20 / 30). After the last item, "Seguir" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
 - Each item is shown through a game chosen by the session runner from the word's state; the learner doesn't pick games.
-  The game registry (`src/features/games/registry.ts`) lists games easiest first; each item gets the first game that serves
+  The game registry (`src/features/games/registry.ts`) lists games in order of preference; each item gets the first game that serves
   its role (new, review or retry) and can show the word, and a round takes the following items that get the same game.
   Games after Word Match (decided by Lars, 24 November 2026): **Elige el significado** (a word, four meanings) and
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
+  Which game serves which item is in each game's section below; the registry's order is the order of preference.
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game.
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
   game. Only the first attempt is rated.
@@ -501,6 +502,22 @@ tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up
 - **Options:** 4 when the pack gives enough other words, fewer otherwise. A distractor never shares a translation with
   the right answer, and no two options read the same, so there is exactly one right tile.
 - **Text:** a translation list ("guardar / ahorrar") is one tile; tiles keep their fixed size in every state (§11).
+
+### Completa la frase (third game)
+
+One word per round: its example sentence with the word blanked out (`title` type, the blank is "_____" to the eye and
+"espacio en blanco" to a screen reader), the example's translation under it as the clue (`textMuted`), and four terms as
+`AnswerTile`s: the right one and three other pack words. Answering works exactly like Elige el significado (the first tap
+is the answer; a wrong tap shows its X, the right tile is revealed, the rest dim; then the `FeedbackSheet`). After the
+answer the blank fills in with the term (`primaryText`, or `wrong` after a mistake) and an `AudioButton` appears to listen
+to the sentence. The sentence never plays before the answer, since it would say it. Recognition game: it never earns Easy.
+
+- **Used for:** reviews of words whose example contains the term as written, as a whole word, ignoring case ("take" does
+  not match "took"; 337 of the 391 words of the first pack qualify). The other reviews stay with Word Match, and a retry
+  goes to Elige el significado.
+- **Distractors:** the same rules as Elige el significado, plus no other word with the same term. They are shown as terms,
+  so a distractor that is a synonym of the answer is excluded: the translation shown would fit it too.
+- **Whole word** means not touching a letter or digit of any script, so it holds for any language pair.
 
 ### Session results
 
