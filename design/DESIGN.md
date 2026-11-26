@@ -659,8 +659,9 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 - **Distractors:** the same rules as Elige el significado, plus the meaning of a word that sounds like the one played is
   never an option ("here" never sits next to the translation of "hear"). Which words sound alike is data in the word
   pack, so it holds for any language pair.
-- **"Ahora no puedo escuchar"** (`ghost`, always there): rates nothing, shows this word through Escribe la palabra
-  instead, and leaves listening out for the rest of the session.
+- **"Ahora no puedo escuchar"** (`ghost`, always there): rates nothing and leaves listening out for the rest of the
+  session. The word moves to the end of the session and comes back through Escribe la palabra, so a recording just
+  heard is not written straight back.
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
 
