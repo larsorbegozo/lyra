@@ -37,8 +37,12 @@ export interface GameDefinition<Round> {
   recallKind: RecallKind;
   /** The kinds of item this game is used for. */
   roles: readonly ItemRole[];
-  /** Whether this game can show a word with the data it has (for example, an example sentence that contains it). */
-  accepts: (word: StoredWord) => boolean;
+  /**
+   * Whether this game can be used for a word: the data it needs (for example, an example sentence that contains it) and
+   * how far the learner is with it. `graduated` is true once the word's card had left the learning phase when the
+   * session began.
+   */
+  accepts: (word: StoredWord, graduated: boolean) => boolean;
   /** How many of `candidates` (the next queued words this game accepts, in order, at least one) one round takes. */
   roundSize: (candidates: readonly StoredWord[], context: RoundContext) => number;
   /**

@@ -39,7 +39,7 @@ describe('Word Match rounds', () => {
 
   it('plans a session round of five words through the registry contract, rating only session words', () => {
     const session = startSession(ids.map((id) => testItem(id)));
-    const { round } = planRound([wordMatch], session, dictionary(words), others, new Set(), { fontScale: 1 });
+    const { round } = planRound([wordMatch], session, dictionary(words), others, new Set(), { fontScale: 1, graduated: new Set() });
     expect(round.exerciseType).toBe('word-match');
     expect(round.wordIds).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
   });

@@ -113,6 +113,16 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
   return { dueWordIds: due.map((row) => row.word_id), newWords: fresh.map((row) => ({ wordId: row.id, chapterId: row.chapter_id })) };
 }
 
+/** Which of these words have a card that has left the learning phase (a lapsed card is relearning, so it has not). */
+export async function loadGraduatedWordIds(db: SqlDatabase, wordIds: readonly string[]): Promise<Set<string>> {
+  if (wordIds.length === 0) return new Set();
+  const rows = await db.getAllAsync<{ word_id: string }>(
+    `SELECT word_id FROM cards WHERE phase = 'review' AND word_id IN (${wordIds.map(() => '?').join(', ')})`,
+    [...wordIds],
+  );
+  return new Set(rows.map((row) => row.word_id));
+}
+
 /** The cached card of a word, or null when it has never been answered. */
 export async function loadCard(db: SqlDatabase, wordId: string): Promise<CardState | null> {
   const row = await db.getFirstAsync<CardRow>(

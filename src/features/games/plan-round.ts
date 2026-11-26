@@ -4,6 +4,8 @@ import type { StoredWord } from '@/data/word-repository';
 import type { Game, GameRound, ItemRole, RoundContext } from './game';
 
 export interface PlanContext extends RoundContext {
+  /** The session words whose card had left the learning phase when the session began. */
+  graduated: ReadonlySet<string>;
   /**
    * Ask a new word before teaching it (a learner who knows some): it gets its GameCard only if it is answered wrong.
    * This changes what is shown, never how an answer is rated or stored.
@@ -23,9 +25,9 @@ const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kin
  * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The
  * order of `games` is the order of preference.
  */
-export function pickGame(games: readonly Game[], item: SessionItem, word: StoredWord): Game {
+export function pickGame(games: readonly Game[], item: SessionItem, word: StoredWord, graduated: boolean): Game {
   const role = roleOf(item);
-  const game = games.find((candidate) => candidate.roles.includes(role) && candidate.accepts(word));
+  const game = games.find((candidate) => candidate.roles.includes(role) && candidate.accepts(word, graduated));
   if (!game) throw new Error(`No game can show "${word.id}" as a ${role} item.`);
   return game;
 }
@@ -49,13 +51,14 @@ export function planRound(
     if (!word) throw new Error(`Word "${wordId}" was not loaded for this session.`);
     return word;
   };
+  const gameFor = (item: SessionItem) => pickGame(games, item, lookup(item.wordId), context.graduated.has(item.wordId));
   const [head] = session.queue;
   if (head === undefined) throw new Error('The session has nothing left to plan.');
-  const game = pickGame(games, head, lookup(head.wordId));
+  const game = gameFor(head);
 
   const run: SessionItem[] = [];
   for (const item of session.queue) {
-    if (pickGame(games, item, lookup(item.wordId)) !== game) break;
+    if (gameFor(item) !== game) break;
     run.push(item);
   }
   const fits = game.roundSize(
