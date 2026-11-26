@@ -61,6 +61,7 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "build:pack": "node content/scripts/build-pack.mjs",
     "build:chapters": "node content/scripts/build-chapters.mjs",
+    "review:audio": "node content/scripts/review-audio.mjs",
     "build:legal": "node legal/build-site.mjs"
   },
   "private": true,

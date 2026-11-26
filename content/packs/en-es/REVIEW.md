@@ -8,8 +8,17 @@ How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Li
 
 ## Open: some recordings are mispronounced
 
-Lars heard on the A22 5G (26 November 2026) that some word recordings are pronounced wrong. The words are not listed
-yet: add them here, then regenerate those files with `content/scripts/generate-audio.py`. Listening games depend on it.
+Lars heard on the A22 5G (26 November 2026) that some word recordings are pronounced wrong. Listening games depend on
+it. Known so far: `here`. Note that `here` and `hear` (also `where` / `wear`, `wait` / `weight`, `right` / `write`) are
+homophones and Kokoro renders each pair as the very same sound, so a fix to one is a fix to both.
+
+How to review: run `npm run review:audio -- en-es` and open http://localhost:4321 (add `--lan` to open it on the phone
+over the same Wi-Fi). It plays every word and example sentence, one at a time, and saves each Good / Bad mark with an
+optional note to `audio-review.json` here, so a review can stop and continue another day. It never touches the app or
+the learner's progress. A clip rendered again after it was marked shows as "Changed" until it is heard again.
+
+Kokoro has no random sampling, so rendering a bad clip again with the same text and voice should give the same clip:
+the text, its phonemes or the voice must change (to be confirmed on the first regeneration).
 
 ## How ambiguity is handled (decided, no review needed)
 
