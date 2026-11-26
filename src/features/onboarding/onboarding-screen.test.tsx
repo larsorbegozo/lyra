@@ -14,7 +14,7 @@ import { renderThemed } from '@/ui/render-themed';
 import { OnboardingScreen } from './onboarding-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
-jest.mock('@/features/auth/use-supabase-client', () => ({ useSupabaseClient: () => null }));
+jest.mock('@/features/auth/use-supabase-client', () => ({ useSupabaseClient: () => mockClient }));
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
@@ -24,11 +24,25 @@ jest.mock('expo-router', () => {
   };
 });
 
+/** Null (a build without Supabase) unless a test signs someone in. */
+let mockClient: unknown = null;
+type Session = { user: { id: string; email: string } } | null;
+let emit: (session: Session) => void;
+const fakeClient = {
+  auth: {
+    onAuthStateChange: (listener: (event: string, session: Session) => void) => {
+      emit = (session) => listener('change', session);
+      return { data: { subscription: { unsubscribe: jest.fn() } } };
+    },
+  },
+};
+
 /** The hardware back button: the latest listener, as Android calls it. */
 let pressBack: () => boolean | null | undefined;
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockClient = null;
   jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
     pressBack = () => handler({ timeStamp: 0 } as Parameters<typeof handler>[0]);
     return { remove: jest.fn() };
@@ -75,6 +89,20 @@ describe('OnboardingScreen', () => {
     await show();
     await fireEvent.press(await screen.findByRole('button', { name: 'Ya tengo cuenta' }));
     expect(router.push).toHaveBeenCalledWith('/account');
+  });
+
+  it('is done once a returning learner signs in, but not for a session that was already there', async () => {
+    mockClient = fakeClient;
+    const db = await show();
+    await screen.findByRole('button', { name: 'Ya tengo cuenta' });
+    const learner = { user: { id: 'u1', email: 'someone@example.com' } };
+
+    await act(async () => emit(learner));
+    expect(await loadOnboardingDone(db)).toBe(false);
+
+    await act(async () => emit(null));
+    await act(async () => emit(learner));
+    await waitFor(async () => expect(await loadOnboardingDone(db)).toBe(true));
   });
 
   it('resumes after the level when it was already chosen, and goes back one step at a time', async () => {
