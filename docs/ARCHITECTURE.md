@@ -149,9 +149,15 @@ progress the next time it comes into view. A new device therefore downloads its 
 conflict. PowerSync stays the upgrade path if real-time multi-device sync is ever needed: the schema is kept compatible with
 Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it is not adopted and phase 6 does not change.
 
+**Terms acceptance.** An account's acceptance of the terms and privacy notice is stored in the append-only
+`terms_acceptances` table: the version (the pages' effective date, `TERMS_VERSION` in the app) and when. The phone keeps
+it in a local table of the same name until the server has it, and each sync pass sends it before anything else. Not
+built yet: the checkbox that records it, and then, in a later migration, a `review_events` insert policy that requires
+an acceptance. That policy cannot come before the checkbox, or signed-in phones would stop uploading.
+
 **Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
 `delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
-deletes the learner's `auth.users` row and the cascade removes their `review_events`. An Edge Function is not needed. The
+deletes the learner's `auth.users` row and the cascade removes their `review_events` and `terms_acceptances`. An Edge Function is not needed. The
 function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
 for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
 leave the server; the app still has no delete policy or privilege on `review_events`.

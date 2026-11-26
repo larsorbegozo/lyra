@@ -1,3 +1,4 @@
+import { TERMS_VERSION } from '../src/features/auth/terms';
 import es from '../src/i18n/locales/es/common.json';
 
 import { fill, readLegalFolder, renderSite } from './site-source.cjs';
@@ -33,6 +34,11 @@ describe('legal pages', () => {
     expect(html).toContain(String(controllerName));
     expect(html).toContain(String(contactEmail));
     expect(html).toContain(String(effectiveDate));
+  });
+
+  it('takes effect on the date the app records as the accepted version', () => {
+    const written = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    expect(written.format(new Date(TERMS_VERSION))).toBe(effectiveDate);
   });
 
   it('names every company that receives data in the privacy policy', () => {
