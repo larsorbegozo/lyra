@@ -13,8 +13,12 @@ import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
+import { ChoiceList } from '@/ui/choice-list';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
 import type { AnswerOutcome } from '@/ui/feedback-sheet';
+import { MascotSlot } from '@/ui/mascot-slot';
+import { NightSky } from '@/ui/night-sky';
+import { SegmentedControl } from '@/ui/segmented-control';
 import { SessionHeader } from '@/ui/session-header';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/theme';
@@ -22,6 +26,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 const tileStates: readonly AnswerTileState[] = ['idle', 'selected', 'correct', 'wrong', 'disabled'];
 const SESSION_SIZE = 20;
+const segments = [10, 20, 30].map((value) => ({ value, label: String(value) }));
 
 const longest = (words: readonly StoredWord[], text: (word: StoredWord) => string) =>
   words.reduce((best, word) => (text(word).length > text(best).length ? word : best));
@@ -72,6 +77,8 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
   const { play, isPlaying } = useClipPlayer();
   const [done, setDone] = useState(3);
   const [ticked, setTicked] = useState(true);
+  const [segment, setSegment] = useState(20);
+  const [choice, setChoice] = useState<'short' | 'long' | null>(null);
   const [states, setStates] = useState<Record<string, AnswerTileState>>({});
   const [feedback, setFeedback] = useState<AnswerOutcome | null>(null);
 
@@ -108,6 +115,29 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <ThemedText variant="title">{t('dev.checkbox')}</ThemedText>
         <Checkbox label={t('dev.checkboxLabel')} checked={ticked} onChange={setTicked} />
         <Checkbox label={t('dev.checkboxLabel')} checked={false} onChange={setTicked} error={t('dev.checkboxError')} />
+
+        <ThemedText variant="title">{t('dev.segments')}</ThemedText>
+        <SegmentedControl options={segments} value={segment} onChange={setSegment} accessibilityLabel={t('dev.segments')} />
+
+        <ThemedText variant="title">{t('dev.choices')}</ThemedText>
+        <ChoiceList
+          options={[
+            { value: 'short', label: t('dev.primary') },
+            { value: 'long', label: t('dev.longLabel'), description: t('dev.checkboxLabel') },
+          ]}
+          value={choice}
+          onChange={setChoice}
+          accessibilityLabel={t('dev.choices')}
+        />
+
+        <ThemedText variant="title">{t('dev.nightSky')}</ThemedText>
+        <NightSky style={styles.sky}>
+          <MascotSlot size="lg" />
+        </NightSky>
+        <View style={styles.row}>
+          <MascotSlot size="sm" />
+          <MascotSlot size="md" />
+        </View>
 
         <ThemedText variant="title">{t('dev.tiles')}</ThemedText>
         <ThemedText variant="caption" color="textMuted">
@@ -155,5 +185,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s3 },
   pair: { flexDirection: 'row', gap: space.s3 },
   half: { flex: 1 },
+  sky: { aspectRatio: 1 },
   sheetArea: { position: 'absolute', start: 0, end: 0, bottom: 0 },
 });

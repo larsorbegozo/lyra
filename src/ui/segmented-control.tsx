@@ -1,0 +1,69 @@
+import { StyleSheet, View } from 'react-native';
+
+import { PressDown } from './press-down';
+import { invisible, space, useTheme } from './theme';
+import { ThemedText } from './themed-text';
+
+interface SegmentedControlProps<Value extends string | number> {
+  options: readonly { value: Value; label: string }[];
+  value: Value;
+  onChange: (value: Value) => void;
+  /** What a screen reader says for the group, for example "Ítems por sesión". */
+  accessibilityLabel: string;
+}
+
+/**
+ * A pill of segments to pick one of a few short choices (design/DESIGN.md §11). Segments that no longer fit side
+ * by side (long labels, the largest font) wrap to another row.
+ */
+export function SegmentedControl<Value extends string | number>({
+  options,
+  value,
+  onChange,
+  accessibilityLabel,
+}: SegmentedControlProps<Value>) {
+  const { colors, radius, size } = useTheme();
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={accessibilityLabel}
+      style={[styles.track, { backgroundColor: colors.surfaceSunken, borderRadius: radius.xl }]}
+    >
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <PressDown
+            key={option.value}
+            onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityLabel={option.label}
+            accessibilityState={{ checked: selected }}
+            style={styles.segment}
+            surfaceStyle={() => [
+              styles.surface,
+              {
+                minHeight: size.touchMin,
+                borderRadius: radius.pill,
+                // The border carries the choice, so it never depends on the fill's color alone.
+                backgroundColor: selected ? colors.primarySoft : invisible(colors.primarySoft),
+                borderColor: selected ? colors.primary : invisible(colors.primary),
+              },
+            ]}
+          >
+            <ThemedText variant="label" color={selected ? 'primaryText' : 'textMuted'} style={styles.label}>
+              {option.label}
+            </ThemedText>
+          </PressDown>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  track: { flexDirection: 'row', flexWrap: 'wrap', padding: space.s1, gap: space.s1 },
+  segment: { flexGrow: 1 },
+  // Fills its row's height, so a segment with a two-line label does not leave its neighbours shorter.
+  surface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s3, borderWidth: 2 },
+  label: { textAlign: 'center' },
+});

@@ -430,7 +430,16 @@ every state with real pack words, in light and dark.
   `primary` with an `onPrimary` check. The whole row is the touch target (at least 48dp). When it must be ticked and is not,
   the outline turns `wrong` and a line in words appears under it. No links inside the sentence (they would be smaller than a
   touch target): a link is its own control next to it.
-- **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
+- **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices. A `surfaceSunken` track with
+  segments at least 48dp tall in `label` type; the chosen one fills `primarySoft` with a 2dp `primary` border. Segments
+  that no longer fit side by side wrap. A radio group for screen readers.
+- **ChoiceList:** a few large choices, one card each (`surface`, 2dp `border`, `radiusLg`, at least 64dp), with a
+  `bodyStrong` label and an optional `caption` line under it. The chosen card fills `primarySoft`, gets a `primary`
+  border and shows a check in room that is always reserved, so choosing never re-wraps the text. Nothing need be chosen
+  at first. A radio group for screen readers.
+- **NightSky:** a decorative sky card (`sky`, `radiusXl`) with 70 stars of three sizes at fixed places, a quarter of them
+  twinkling with the ambient pulse (§9: 100% to 45% every 2.2 s; still with reduce motion, stops below 45 fps). It shows
+  no data, so it is never used where a learner's own stars belong (that is the Constellation). One Skia canvas.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
 - **TabBar:** up to five tabs (§13), duotone icons with labels always visible, active tab filled `primary`. Shown only for
@@ -441,7 +450,8 @@ every state with real pack words, in light and dark.
 - **Toast:** short confirmations at the bottom above the tab bar, 3 s, never for errors that need an action.
 - **Constellation:** the Skia view from §9, in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
   mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
-- **MascotSlot:** fixed-size frame that shows a mascot pose or the placeholder.
+- **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a `star`-gold
+  five-pointed star. Decoration: screen readers skip it. It takes a pose once there is art to choose from.
 
 ## 12. Libraries this design needs
 
