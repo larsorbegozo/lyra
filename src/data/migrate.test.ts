@@ -47,6 +47,34 @@ describe('migrate from a database installed before chapters', () => {
   });
 });
 
+describe('migrate from a database installed before onboarding', () => {
+  const onboardingFlags = (db: SqlDatabase) =>
+    db.getAllAsync(`SELECT key FROM local_settings WHERE key = 'onboarding_completed_at'`, []);
+
+  it('counts a phone that already has answers as done, so it is never sent through onboarding', async () => {
+    const db = createTestDatabase();
+    await migrate(db, MIGRATIONS.slice(0, 9));
+    await db.execAsync(`
+      INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
+      VALUES ('en:es', 'en', 'es', 1, 'Starter', '[]', '2026-01-01T00:00:00.000Z');
+      INSERT INTO words (id, pack_id, term, translations) VALUES ('a', 'en:es', 'a', '["x"]');
+      INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at,
+        local_date, device_id, target_language, learner_language, pack_version)
+      VALUES ('e1', 'a', 'word-match', 'good', 1, 0, 1000, '2026-01-02T00:00:00.000Z', '2026-01-02', 'd', 'en', 'es', 1);
+    `);
+
+    await migrate(db);
+
+    expect(await onboardingFlags(db)).toHaveLength(1);
+  });
+
+  it('leaves a phone with no answers to go through it', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    expect(await onboardingFlags(db)).toHaveLength(0);
+  });
+});
+
 describe('migrate', () => {
   it('builds the schema on a new database and records the version', async () => {
     const db = createTestDatabase();

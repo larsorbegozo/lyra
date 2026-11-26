@@ -1,4 +1,4 @@
-import { Redirect, Stack } from 'expo-router';
+import { Redirect, router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -103,6 +103,9 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
           <Button variant="secondary" label={t('dev.themeDark')} onPress={() => onScheme('dark')} />
         </View>
         <Button variant="ghost" label={t('dev.advance')} onPress={() => setDone((n) => (n + 1) % (SESSION_SIZE + 1))} />
+
+        {/* A phone with progress never sees onboarding on its own, so this is how to look at it. */}
+        <Button variant="secondary" label={t('dev.onboarding')} onPress={() => router.push('/onboarding')} />
 
         <ThemedText variant="title">{t('dev.buttons')}</ThemedText>
         <Button variant="primary" label={t('dev.primary')} onPress={() => undefined} />

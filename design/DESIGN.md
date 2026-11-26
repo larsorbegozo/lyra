@@ -490,6 +490,21 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 
+**Built so far (26 November 2026, as decided with Lars):** steps 1, 3 and 4, then Home; the first session, the account
+offer and what "Sé algo" changes come next.
+
+- The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
+  finished and never sees it.
+- One screen with three steps, each fading in: welcome (`NightSky` with the `MascotSlot` filling the room above "Lyra",
+  one line, `primary` "Empezar" and `ghost` "Ya tengo cuenta"), level (`ChoiceList`, "Empiezo de cero" already chosen)
+  and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
+  `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
+  the content scrolls when it does not fit.
+- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes at the size step with it.
+- Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
+  the second pair, together with filtering sessions, words, sky and stats by it.
+- "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
+
 ### Home (Inicio)
 
 From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),

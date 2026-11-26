@@ -15,6 +15,14 @@ export const SESSION_SIZES = [10, 20, 30] as const;
 export type SessionSize = (typeof SESSION_SIZES)[number];
 export const DEFAULT_SESSION_SIZE: SessionSize = 20;
 
+/** A typical pace, for telling a learner how long a size takes before there is any pace of their own. */
+const SECONDS_PER_ITEM = 15;
+export const estimateSessionMinutes = (size: SessionSize): number => Math.round((size * SECONDS_PER_ITEM) / 60);
+
+/** What the learner says they know when they start (design/DESIGN.md §14, Onboarding). */
+export const START_LEVELS = ['from-zero', 'know-some'] as const;
+export type StartLevel = (typeof START_LEVELS)[number];
+
 /** Due reviews take at most this share of a session, so new words always get room. */
 export const REVIEW_SHARE = 0.6;
 /** A wrong word comes back this many items later (or at the end of a shorter session). */

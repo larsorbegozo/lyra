@@ -1,0 +1,99 @@
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import { BackHandler } from 'react-native';
+
+import { BUNDLED_PACKS } from '@/data/bundled-packs';
+import { installPacks } from '@/data/install-packs';
+import { migrate } from '@/data/migrate';
+import { loadOnboardingDone, loadSessionSize, loadStartLevel, saveStartLevel } from '@/data/settings-repository';
+import type { SqlDatabase } from '@/data/sql-database';
+import { createTestDatabase } from '@/data/test-database';
+import { useDatabase } from '@/features/startup/database-provider';
+import { renderThemed } from '@/ui/render-themed';
+
+import { OnboardingScreen } from './onboarding-screen';
+
+jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+jest.mock('@/features/auth/use-supabase-client', () => ({ useSupabaseClient: () => null }));
+jest.mock('expo-router', () => {
+  const { useEffect } = jest.requireActual<typeof import('react')>('react');
+  return {
+    router: { push: jest.fn(), replace: jest.fn() },
+    Stack: { Screen: () => null },
+    useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+  };
+});
+
+/** The hardware back button: the latest listener, as Android calls it. */
+let pressBack: () => boolean | null | undefined;
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+    pressBack = () => handler({ timeStamp: 0 } as Parameters<typeof handler>[0]);
+    return { remove: jest.fn() };
+  });
+});
+
+async function show(prepare?: (db: SqlDatabase) => Promise<void>): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  await prepare?.(db);
+  jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 0 });
+  await renderThemed(<OnboardingScreen />);
+  return db;
+}
+
+const press = (name: string, role: 'button' | 'radio' = 'button') =>
+  fireEvent.press(screen.getByRole(role, { name }));
+
+describe('OnboardingScreen', () => {
+  it('goes from the welcome to Home, saving each choice', async () => {
+    const db = await show();
+    expect(await screen.findByText('Vocabulario que se queda. Unos minutos al día.')).toBeOnTheScreen();
+    await press('Empezar');
+
+    expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Empiezo de cero' })).toBeChecked();
+    await press('Sé algo', 'radio');
+    await press('Seguir');
+
+    expect(await screen.findByText('Unos 5 minutos.')).toBeOnTheScreen();
+    expect(await loadStartLevel(db)).toBe('know-some');
+    expect(await loadOnboardingDone(db)).toBe(false);
+    await press('10', 'radio');
+    expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
+    await press('Empezar');
+
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/'));
+    expect(await loadSessionSize(db)).toBe(10);
+    expect(await loadOnboardingDone(db)).toBe(true);
+  });
+
+  it('sends a returning learner to Cuenta', async () => {
+    await show();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ya tengo cuenta' }));
+    expect(router.push).toHaveBeenCalledWith('/account');
+  });
+
+  it('resumes after the level when it was already chosen, and goes back one step at a time', async () => {
+    await show((db) => saveStartLevel(db, 'know-some', new Date()));
+    expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+
+    let handled: boolean | null | undefined;
+    await act(async () => {
+      handled = pressBack();
+    });
+    expect(handled).toBe(true);
+    expect(screen.getByRole('radio', { name: 'Sé algo' })).toBeChecked();
+
+    await press('Atrás');
+    expect(screen.getByRole('button', { name: 'Ya tengo cuenta' })).toBeOnTheScreen();
+    // On the first step Android's back is left alone.
+    await act(async () => {
+      handled = pressBack();
+    });
+    expect(handled).toBe(false);
+  });
+});
