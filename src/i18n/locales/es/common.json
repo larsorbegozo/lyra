@@ -11,6 +11,7 @@
     "learning": "Vas a aprender {{language}}.",
     "fromZero": "Empiezo de cero",
     "knowSome": "Sé algo",
+    "knowSomeDetail": "Te preguntamos cada palabra antes de enseñártela.",
     "next": "Seguir",
     "sizeTitle": "¿Cuánto por sesión?",
     "sizeIntro": "Palabras en cada sesión.",

@@ -484,13 +484,13 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 1. Welcome: Lyra (mascot) under a night sky, one line, "Empezar". Sign-in link for returning learners.
 2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
-3. Level: "Empiezo de cero" / "Sé algo" (sets the starting point in the pack).
+3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
 5. First session: 5–8 new words through Aprender, as a guest.
 6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 
-**Built so far (26 November 2026, as decided with Lars):** steps 1 and 3 to 6; what "Sé algo" changes comes next.
+**Built 26 November 2026, as decided with Lars** (steps 1 and 3 to 6):
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
@@ -501,12 +501,18 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   the content scrolls when it does not fit.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
   or, once the size was chosen, back in the first session.
-- **First session:** an ordinary Aprender session of 6 items, as a guest. Closing it (or Android back) returns to the
+- **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
   size step; answers already given are kept. Its results have one button, "Seguir". Onboarding counts as finished as
   soon as those results show.
 - **Account offer:** the Cuenta card ("Guardar mi progreso", with its terms and age checkbox and legal links) with
   `ghost` "Ahora no" at the bottom, which becomes `primary` "Listo" once signed in. Both, and Android back, go Home.
   Nothing before this step needs a connection. A build without Supabase settings skips the offer.
+- **"Sé algo" asks before teaching:** a new word goes straight to Elige el significado, with no GameCard. Answered
+  right, it is saved and scheduled like any new word answered right (Good); the learner never sees its card. Answered
+  wrong, the answer is shown as usual, then its GameCard, and it comes back as a retry. This holds for every session,
+  not only the first, and its first session has 8 words instead of 6. Teaching order, chapters, ratings and stored
+  events are the same for both levels. A right guess among four is possible; the first review corrects it. There is no
+  way to change the level yet (it comes with settings). The description under the choice says what it does.
 - Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
   the second pair, together with filtering sessions, words, sky and stats by it.
 - "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
@@ -538,7 +544,8 @@ when their features exist; until then they are left out, not shown empty.
   Games after Word Match (decided by Lars, 24 November 2026): **Elige el significado** (a word, four meanings) and
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
-- New words are introduced on a GameCard (word, translation, audio, example) before their first game.
+- New words are introduced on a GameCard (word, translation, audio, example) before their first game; for a learner
+  who chose "Sé algo", only after a wrong first answer (§14 Onboarding).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
   game. Only the first attempt is rated.
 - No timer, ever visible during a session. Speed never costs points.

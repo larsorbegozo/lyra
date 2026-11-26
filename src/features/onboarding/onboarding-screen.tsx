@@ -107,7 +107,7 @@ function Steps({ start }: { start: Start }) {
   const saveSize = () => save(() => saveSessionSize(db, size, new Date()), () => setStep('session'));
 
   if (step === 'session') {
-    return <FirstSession client={client} onClose={backToSize} onResults={finishOnboarding} onLeave={leave} />;
+    return <FirstSession level={level} client={client} onClose={backToSize} onResults={finishOnboarding} onLeave={leave} />;
   }
 
   const previous = PREVIOUS[step];

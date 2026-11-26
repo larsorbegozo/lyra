@@ -2,11 +2,13 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { DEFAULT_SESSION_SIZE } from '@/core/session';
+import type { StartLevel } from '@/core/session';
 import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
+import { saveStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { listWords } from '@/data/word-repository';
@@ -32,10 +34,11 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: 
 
 jest.setTimeout(30_000);
 
-async function openWith(install: boolean, guided?: GuidedSession): Promise<SqlDatabase> {
+async function openWith(install: boolean, guided?: GuidedSession, level?: StartLevel): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  if (level !== undefined) await saveStartLevel(db, level, new Date());
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
   await renderThemed(<StudySessionScreen guided={guided} />);
   return db;
@@ -126,6 +129,26 @@ describe('StudySessionScreen', () => {
     expect(screen.queryByRole('button', { name: 'Listo' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(guided.onContinue).toHaveBeenCalled();
+  });
+
+  it('asks before teaching a learner who knows some, and still saves one ordinary event per word', async () => {
+    const db = await openWith(true, undefined, 'know-some');
+    // No intro card: the first thing is the question.
+    expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
+    expect(screen.queryByText('Palabra nueva')).toBeNull();
+    const words = await listWords(db, 1000);
+    const asked = words.find((word) => screen.queryByRole('header', { name: word.term }))!;
+    const wrong = words.find((word) => {
+      const name = word.translations.join(' / ');
+      return word.id !== asked.id && screen.queryByRole('button', { name }) !== null;
+    })!;
+    await fireEvent.press(screen.getByRole('button', { name: wrong.translations.join(' / ') }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Seguir' }));
+
+    // Missed, so now it is taught.
+    expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
+    await waitFor(async () => expect(await listReviewEvents(db)).toHaveLength(1));
+    expect((await listReviewEvents(db))[0]).toMatchObject({ wordId: asked.id, correct: false, rating: 'again' });
   });
 
   it('says there is nothing to study when no words are installed', async () => {

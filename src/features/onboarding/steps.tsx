@@ -54,7 +54,7 @@ export function LevelChoice({ language, value, onChange }: LevelChoiceProps) {
       <ChoiceList
         options={[
           { value: 'from-zero', label: t('onboarding.fromZero') },
-          { value: 'know-some', label: t('onboarding.knowSome') },
+          { value: 'know-some', label: t('onboarding.knowSome'), description: t('onboarding.knowSomeDetail') },
         ]}
         value={value}
         onChange={onChange}

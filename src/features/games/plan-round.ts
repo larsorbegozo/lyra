@@ -3,6 +3,14 @@ import type { StoredWord } from '@/data/word-repository';
 
 import type { Game, GameRound, ItemRole, RoundContext } from './game';
 
+export interface PlanContext extends RoundContext {
+  /**
+   * Ask a new word before teaching it (a learner who knows some): it gets its GameCard only if it is answered wrong.
+   * This changes what is shown, never how an answer is rated or stored.
+   */
+  askFirst?: boolean;
+}
+
 export interface PlannedRound {
   /** New words to introduce on a GameCard before the round (design/DESIGN.md §14), in order. */
   intro: StoredWord[];
@@ -25,7 +33,7 @@ export function pickGame(games: readonly Game[], item: SessionItem, word: Stored
 /**
  * The next round from the head of the session queue. The head item picks the game; the round then takes the following
  * items that would get the same game, as many as the game says fit. New words in it not yet introduced get an intro
- * card first. `others` are pack words outside the session, which games may use as distractors or unrated fillers.
+ * card first, unless they are asked first; a new word missed that way gets its card before the next round. `others` are pack words outside the session, which games may use as distractors or unrated fillers.
  */
 export function planRound(
   games: readonly Game[],
@@ -33,7 +41,7 @@ export function planRound(
   words: ReadonlyMap<string, StoredWord>,
   others: readonly StoredWord[],
   introduced: ReadonlySet<string>,
-  context: RoundContext,
+  context: PlanContext,
 ): PlannedRound {
   const lookup = (wordId: string) => {
     const word = words.get(wordId);
@@ -57,10 +65,12 @@ export function planRound(
   const items = run.slice(0, size);
 
   const inRound = new Set(items.map((item) => item.wordId));
+  // Normally a new word is taught before its first round. Asked first, it is taught only once it is waiting for a
+  // second chance, wherever that is in the queue.
+  const teachable = context.askFirst === true ? session.queue.filter((item) => item.retry) : items.filter((item) => !item.retry);
+  const intro = teachable.filter((item) => item.kind === 'new' && !introduced.has(item.wordId));
   return {
-    intro: items
-      .filter((item) => item.kind === 'new' && !item.retry && !introduced.has(item.wordId))
-      .map((item) => lookup(item.wordId)),
+    intro: intro.map((item) => lookup(item.wordId)),
     round: game.plan(
       items.map((item) => lookup(item.wordId)),
       others.filter((word) => !inRound.has(word.id)),
