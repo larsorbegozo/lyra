@@ -20,6 +20,20 @@ the learner's progress. A clip rendered again after it was marked shows as "Chan
 Kokoro has no random sampling, so rendering a bad clip again with the same text and voice should give the same clip:
 the text, its phonemes or the voice must change (to be confirmed on the first regeneration).
 
+## Open: some examples use another form of the word
+
+Raised by Lars (26 November 2026): the example of a word should use the word exactly as it is taught ("bring", not
+"brought"), because another tense or a plural can confuse the learner. 54 of 391 examples do not:
+
+`other`, `take`, `look`, `want`, `give`, `find`, `child`, `change`, `write`, `try`, `meet`, `seem`, `bring`, `hand`,
+`month`, `pay`, `build`, `believe`, `job`, `buy`, `thank`, `spend`, `train`, `allow`, `sit`, `decide`, `class`,
+`break#snap`, `drive`, `eye`, `game`, `wait`, `eat`, `draw`, `teach`, `save`, `listen`, `foot`, `animal`, `sport`,
+`piece`, `laugh`, `drink`, `plant`, `paint`, `marry`, `mile`, `star`, `fly#insect`, `dog`, `ring#sound`, `dance`,
+`rock`, `smile`
+
+Replacing them means new sentences in `examples.txt` (source and license recorded as always), their translations
+reviewed, and their recordings rendered again. Until then Completa la frase leaves these words out.
+
 ## How ambiguity is handled (decided, no review needed)
 
 - One line per **sense**. `right#correct` and `right#side` are two words, each with its own card and schedule.
