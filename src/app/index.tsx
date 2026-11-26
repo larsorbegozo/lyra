@@ -1,3 +1,3 @@
-import { HomeScreen } from '@/features/home/home-screen';
+import { StartScreen } from '@/features/onboarding/start-screen';
 
-export default HomeScreen;
+export default StartScreen;

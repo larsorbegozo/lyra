@@ -1,0 +1,168 @@
+import { router, Stack, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackHandler } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import { DEFAULT_SESSION_SIZE } from '@/core/session';
+import type { SessionSize, StartLevel } from '@/core/session';
+import {
+  loadSessionSize,
+  loadStartLevel,
+  saveOnboardingDone,
+  saveSessionSize,
+  saveStartLevel,
+} from '@/data/settings-repository';
+import { listTargetLanguages } from '@/data/word-repository';
+import { useAuthSession } from '@/features/auth/use-auth-session';
+import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { useDatabase } from '@/features/startup/database-provider';
+import { Button } from '@/ui/button';
+import { ThemedText } from '@/ui/themed-text';
+
+import { StepFrame } from './step-frame';
+import { LevelChoice, SizeChoice, Welcome } from './steps';
+
+type Step = 'welcome' | 'level' | 'size';
+const PREVIOUS: Record<Step, Step | null> = { welcome: null, level: 'welcome', size: 'level' };
+
+/** What was chosen before (the app may have been closed halfway), and what there is to learn. */
+interface Start {
+  step: Step;
+  level: StartLevel;
+  size: SessionSize;
+  /** The only language there is to learn, or null when there is none or more than one. */
+  language: string | null;
+}
+
+const FRESH: Start = { step: 'welcome', level: 'from-zero', size: DEFAULT_SESSION_SIZE, language: null };
+
+/** Calls `onSignIn` when someone signs in while this is mounted (not when they already were). */
+function SignInWatcher({ client, onSignIn }: { client: SupabaseClient; onSignIn: () => void }) {
+  const { status } = useAuthSession(client.auth);
+  const wasSignedOut = useRef(false);
+  useEffect(() => {
+    if (status === 'signedOut') wasSignedOut.current = true;
+    if (status === 'signedIn' && wasSignedOut.current) onSignIn();
+  }, [status, onSignIn]);
+  return null;
+}
+
+function Steps({ start }: { start: Start }) {
+  const { t } = useTranslation();
+  const { db } = useDatabase();
+  const client = useSupabaseClient();
+  const [step, setStep] = useState(start.step);
+  const [level, setLevel] = useState(start.level);
+  const [size, setSize] = useState(start.size);
+  const [failed, setFailed] = useState(false);
+  const signedIn = useRef(false);
+
+  // A returning learner signs in on Cuenta, which opens over this screen: they are done, and leave once they are back.
+  const onSignIn = useCallback(() => {
+    signedIn.current = true;
+    saveOnboardingDone(db, new Date()).catch((error: unknown) =>
+      console.error('The end of onboarding could not be saved.', error),
+    );
+  }, [db]);
+  useFocusEffect(
+    useCallback(() => {
+      if (signedIn.current) router.replace('/');
+    }, []),
+  );
+
+  // Android back goes one step back; on the first step it does what it always does.
+  useFocusEffect(
+    useCallback(() => {
+      const back = BackHandler.addEventListener('hardwareBackPress', () => {
+        const previous = PREVIOUS[step];
+        if (previous !== null) setStep(previous);
+        return previous !== null;
+      });
+      return () => back.remove();
+    }, [step]),
+  );
+
+  const save = (write: () => Promise<void>, then: () => void) => {
+    setFailed(false);
+    write().then(then, (error: unknown) => {
+      console.error('An onboarding choice could not be saved.', error);
+      setFailed(true);
+    });
+  };
+  const saveLevel = () => save(() => saveStartLevel(db, level, new Date()), () => setStep('size'));
+  const finish = () =>
+    save(
+      async () => {
+        await saveSessionSize(db, size, new Date());
+        await saveOnboardingDone(db, new Date());
+      },
+      () => router.replace('/'),
+    );
+
+  const previous = PREVIOUS[step];
+  const actions = {
+    welcome: (
+      <>
+        <Button variant="primary" label={t('onboarding.start')} onPress={() => setStep('level')} />
+        <Button variant="ghost" label={t('onboarding.haveAccount')} onPress={() => router.push('/account')} />
+      </>
+    ),
+    level: <Button variant="primary" label={t('onboarding.next')} onPress={saveLevel} />,
+    size: <Button variant="primary" label={t('onboarding.finish')} onPress={finish} />,
+  }[step];
+
+  return (
+    <>
+      {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
+      <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
+        {step === 'welcome' && <Welcome />}
+        {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
+        {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
+        {failed && (
+          <ThemedText variant="body" color="wrong" accessibilityLiveRegion="polite">
+            {t('onboarding.saveFailed')}
+          </ThemedText>
+        )}
+      </StepFrame>
+    </>
+  );
+}
+
+/**
+ * Onboarding, guest first (design/DESIGN.md §14): welcome, level and session size, all offline. Each choice is saved as
+ * its step is passed, so closing the app halfway resumes with them.
+ */
+export function OnboardingScreen() {
+  const { db } = useDatabase();
+  const [start, setStart] = useState<Start | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([loadStartLevel(db), loadSessionSize(db), listTargetLanguages(db)]).then(
+      ([level, size, languages]) => {
+        if (!active) return;
+        setStart({
+          step: level === null ? 'welcome' : 'size',
+          level: level ?? FRESH.level,
+          size,
+          language: languages.length === 1 ? languages[0] : null,
+        });
+      },
+      (error: unknown) => {
+        console.error('The earlier onboarding choices could not be read.', error);
+        if (active) setStart(FRESH);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [db]);
+
+  return (
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      {start !== null && <Steps start={start} />}
+    </>
+  );
+}

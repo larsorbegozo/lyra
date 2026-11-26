@@ -46,6 +46,15 @@ function parseTranslations(raw: string, wordId: string): readonly string[] {
   return value;
 }
 
+/** The language each installed pack teaches (BCP 47), without repeats. */
+export async function listTargetLanguages(db: SqlDatabase): Promise<string[]> {
+  const rows = await db.getAllAsync<{ target_language: string }>(
+    'SELECT DISTINCT target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY target_language',
+    [],
+  );
+  return rows.map((row) => row.target_language);
+}
+
 /** How many words the learner can study (words dropped from a newer pack version are not counted). */
 export async function countWords(db: SqlDatabase): Promise<number> {
   const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM words WHERE deleted_at IS NULL', []);

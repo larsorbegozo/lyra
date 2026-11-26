@@ -184,4 +184,13 @@ export const MIGRATIONS: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 10,
+    sql: `
+      -- Onboarding is for people who have not started: a phone that already holds answers counts as done.
+      INSERT OR IGNORE INTO local_settings (key, value, updated_at)
+      SELECT 'onboarding_completed_at', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+      WHERE EXISTS (SELECT 1 FROM review_events);
+    `,
+  },
 ];

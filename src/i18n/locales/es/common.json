@@ -1,4 +1,24 @@
 {
+  "languages": {
+    "en": "inglés"
+  },
+  "onboarding": {
+    "tagline": "Vocabulario que se queda. Unos minutos al día.",
+    "start": "Empezar",
+    "haveAccount": "Ya tengo cuenta",
+    "back": "Atrás",
+    "levelTitle": "¿Desde dónde empiezas?",
+    "learning": "Vas a aprender {{language}}.",
+    "fromZero": "Empiezo de cero",
+    "knowSome": "Sé algo",
+    "next": "Seguir",
+    "sizeTitle": "¿Cuánto por sesión?",
+    "sizeIntro": "Palabras en cada sesión.",
+    "minutes_one": "Alrededor de {{count}} minuto.",
+    "minutes_other": "Unos {{count}} minutos.",
+    "finish": "Empezar",
+    "saveFailed": "No se pudo guardar. Inténtalo otra vez."
+  },
   "app": {
     "tagline": "Aprende vocabulario jugando"
   },
@@ -66,6 +86,7 @@
     "checkboxLabel": "Una casilla con una frase bastante larga para ver cómo se parte en varias líneas",
     "checkboxError": "Así se ve cuando falta marcarla.",
     "disabled": "Desactivado",
+    "onboarding": "Ver onboarding",
     "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas",
     "segments": "Segmentos",
     "choices": "Opciones",
