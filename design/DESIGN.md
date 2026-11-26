@@ -268,11 +268,12 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 - 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it, with one exception: a new
   word's recording plays once by itself when its GameCard introduces it (changed by Lars in writing, 24 November 2026).
   It plays at the phone's media volume (Android gives no silent-mode signal without native code) and gets an off switch
-  in settings when settings exist. Example sentences, reviews and games never play audio by themselves.
+  in settings when settings exist. Example sentences, reviews and games never play audio by themselves, except as a
+  game's section in §14 says (Escribe la palabra's feedback; Escucha y elige, whose question is the recording).
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
-  event above to its haptic; the settings switch comes with the settings screen.
+  event above to its haptic; its switch is in Ajustes (§14).
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -406,6 +407,8 @@ every state with real pack words, in light and dark.
   icon, "Incorrecto", "Era **jacket**: chaqueta.", audio, "Seguir". Never covers the answer the learner gave.
 - **AudioButton:** an IconButton with the speaker icon and the label "Escuchar"; plays word or example audio; the on
   state shows while it plays.
+- **SwitchRow:** a setting that is on or off: its name (`body`) with one `caption` line in `textMuted` under it, and a
+  switch at the end (`primary` when on). The whole row (56dp min) toggles it, and a screen reader reads it as one switch.
 - **StateBadge:** learning state icon + label (§5), colors from the state: Nueva `textMuted`, Aprendiendo `primary`,
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
@@ -548,6 +551,7 @@ when their features exist; until then they are left out, not shown empty.
   Games after Word Match (decided by Lars, 24 November 2026): **Elige el significado** (a word, four meanings) and
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
+  Escribe la palabra and Escucha y elige joined later (26 November 2026).
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game; for a learner
   who chose "Sé algo", only after a wrong first answer (§14 Onboarding).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -622,7 +626,7 @@ autocorrect, suggestions and auto-capitalization off. A production game: exercis
 keyboard's done key answers; the screen gives up room to the keyboard instead of hiding behind it.
 
 - **Used for:** reviews of words that have left the learning phase (the card is in `review`). Never new words or retries.
-  It comes first in the registry.
+  Only Escucha y elige comes before it in the registry.
 - **Checking** ignores case, extra spaces and apostrophe style, with the pack's target language for case rules.
   - Exact: correct.
   - **"Casi"** (one more try): one typo (a letter added, missing, changed or two swapped) in a word of 5 characters or
@@ -638,6 +642,39 @@ keyboard's done key answers; the screen gives up room to the keyboard instead of
   hearing it closes the loop from spelling to sound).
 - What the learner types is never stored.
 - The layout must hold with the keyboard open on the A22 5G at the largest font size.
+
+### Escucha y elige (fifth game; decided by Lars, 26 November 2026)
+
+One word per round, heard and not shown: a large `AudioButton` in the middle and four `AnswerTile`s with translations,
+one right and three from other pack words. Neither the term nor its hint is on screen before the answer. The recording
+plays once when the round starts and again on each tap of the button, as often as the learner likes; replaying is not a
+hint. Answering works like Elige el significado (the first tap is the answer); the `FeedbackSheet` then shows the word,
+its translation and audio. A recognition game: exercise type `listen-choose`, so it never earns Easy.
+
+- **Used for:** listening is harder than reading, so it only reviews words the learner has shown they can write: the
+  card is in `review` and the word's last stored answer is a correct Escribe la palabra with no hint. It comes first in
+  the registry. Never new words or retries. A word with no recording is never used.
+  - So a well-known word alternates: written, then heard, then written again. A wrong answer here is rated like any
+    other, and the word has to be written correctly again before it is heard again.
+- **Distractors:** the same rules as Elige el significado, plus the meaning of a word that sounds like the one played is
+  never an option ("here" never sits next to the translation of "hear"). Which words sound alike is data in the word
+  pack, so it holds for any language pair.
+- **"Ahora no puedo escuchar"** (`ghost`, always there): rates nothing, shows this word through Escribe la palabra
+  instead, and leaves listening out for the rest of the session.
+- **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
+  palabra.
+
+### Ajustes (settings)
+
+Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `ScreenHeader` ("Ajustes"), one card of
+`SwitchRow`s, all on until changed, and the `ghost` "Créditos" button under it:
+
+- **Juegos de escucha:** whether sessions use games that need to hear a recording.
+- **Vibración:** the haptics of §7.
+- **Audio de palabras nuevas:** whether a new word's recording plays by itself on its GameCard (§7).
+
+These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
+feature exists; nothing is shown before it does.
 
 ### Constelación (the sky, built 25 November 2026)
 
@@ -708,7 +745,7 @@ attribution, read from the same records as `content/LICENSES.md` (word lists, tr
 sentence is used, audio, icons, fonts, mascot).
 
 **Built 26 November 2026,** ahead of settings: reached from a `ghost` "Créditos" button at the bottom of Home, which moves
-into settings when they exist. A `ScreenHeader` ("Créditos"), one line saying what the screen is, one card per installed
+into Ajustes when that screen is built. A `ScreenHeader` ("Créditos"), one line saying what the screen is, one card per installed
 pack ("Palabras en inglés"; one entry per source in the pack's metadata: what it is, the attribution word for word, the
 license, "Ver fuente" and "Ver licencia" in the in-app browser, and a share-alike line when the word list asks for it) and
 a "La app" card (fonts and icons; the mascot joins when its art exists). Attributions are legal text and are not
