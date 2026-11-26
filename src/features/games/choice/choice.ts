@@ -4,6 +4,7 @@
 import type { StoredWord } from '@/data/word-repository';
 import type { AnswerTileState } from '@/ui/answer-tile';
 
+import { meaningKey } from '../meaning-key';
 import { shuffle } from '../shuffle';
 
 /** Tiles on screen: the right option and up to three others. */
@@ -17,8 +18,6 @@ export interface ChoiceOption {
 
 export const translationOf = (word: StoredWord): string => word.translations.join(' / ');
 
-const normalized = (text: string): string => text.trim().toLocaleLowerCase();
-
 /**
  * Other words to offer next to the right one. A distractor never shares a translation with the answer or with another
  * distractor (a synonym would make two options right), and never has the same term (the options would read the same
@@ -29,15 +28,15 @@ export function pickDistractors(
   others: readonly StoredWord[],
   random: () => number = Math.random,
 ): StoredWord[] {
-  const translations = new Set(word.translations.map(normalized));
-  const terms = new Set([normalized(word.term)]);
+  const translations = new Set(word.translations.map(meaningKey));
+  const terms = new Set([meaningKey(word.term)]);
   const picked: StoredWord[] = [];
   for (const other of shuffle(others, random)) {
     if (picked.length === OPTION_COUNT - 1) break;
-    if (other.id === word.id || terms.has(normalized(other.term))) continue;
-    if (other.translations.some((text) => translations.has(normalized(text)))) continue;
-    other.translations.forEach((text) => translations.add(normalized(text)));
-    terms.add(normalized(other.term));
+    if (other.id === word.id || terms.has(meaningKey(other.term))) continue;
+    if (other.translations.some((text) => translations.has(meaningKey(text)))) continue;
+    other.translations.forEach((text) => translations.add(meaningKey(text)));
+    terms.add(meaningKey(other.term));
     picked.push(other);
   }
   return picked;

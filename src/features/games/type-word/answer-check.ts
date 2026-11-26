@@ -3,6 +3,8 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
+import { meaningKey } from '../meaning-key';
+
 export type AnswerVerdict =
   /** The word, give or take case, spacing and apostrophe style. */
   | 'exact'
@@ -46,18 +48,12 @@ function isOneTypoApart(a: string, b: string): boolean {
   return leftRest === 2 && rightRest === 2 && left[start] === right[start + 1] && left[start + 1] === right[start];
 }
 
-/**
- * The terms of other words that also answer the prompt for `word`, which shows its first translation. `others` may
- * include the word itself.
- */
-export function alternativeTerms(word: StoredWord, others: readonly StoredWord[], learnerLanguage: string): string[] {
+/** The terms of the words in `pool` that also answer the prompt for `word`, which shows its first translation. */
+export function alternativeTerms(word: StoredWord, pool: readonly StoredWord[]): string[] {
   const [shown] = word.translations;
   if (shown === undefined) return [];
-  const asked = normalized(shown, learnerLanguage);
-  return others
-    .filter((other) => other.id !== word.id)
-    .filter((other) => other.translations.some((text) => normalized(text, learnerLanguage) === asked))
-    .map((other) => other.term);
+  const asked = meaningKey(shown);
+  return pool.filter((other) => other.translations.some((text) => meaningKey(text) === asked)).map((other) => other.term);
 }
 
 export function checkAnswer(

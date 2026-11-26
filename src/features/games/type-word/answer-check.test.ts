@@ -66,9 +66,10 @@ describe('checkAnswer', () => {
 describe('alternativeTerms', () => {
   const take = word('take', 'take', ['llevar', 'tomar']);
 
-  it('lists the other words that mean what the prompt shows', () => {
-    const others = [take, word('carry', 'carry', ['Llevar']), word('drink', 'drink', ['tomar']), word('go', 'go', ['ir'])];
+  it('lists the words that mean what the prompt shows', () => {
+    const pool = [word('carry', 'carry', ['Llevar']), word('drink', 'drink', ['tomar']), word('go', 'go', ['ir'])];
 
-    expect(alternativeTerms(take, others, 'es')).toEqual(['carry']);
+    // The word's own term may be among them: an exact answer is checked first.
+    expect(alternativeTerms(take, [take, ...pool])).toEqual(['take', 'carry']);
   });
 });
