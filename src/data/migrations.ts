@@ -158,4 +158,18 @@ export const MIGRATIONS: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 8,
+    sql: `
+      -- The terms and privacy notice an account accepted on this phone: which version and when. A row waits here until
+      -- the server has it ('uploaded_at' is then set). It belongs to one account and is only ever sent as that account.
+      CREATE TABLE terms_acceptances (
+        id TEXT PRIMARY KEY NOT NULL,
+        user_id TEXT NOT NULL,
+        terms_version TEXT NOT NULL,
+        accepted_at TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+    `,
+  },
 ];

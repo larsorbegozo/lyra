@@ -6,6 +6,8 @@ import { createScheduler } from '@/core/learning';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
+import { sendTermsToSupabase } from '@/data/supabase-terms';
+import { uploadPendingTerms } from '@/data/terms-acceptance';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -15,7 +17,7 @@ import { createSyncer, setSyncRequest } from './syncer';
 /**
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
  * answers the phone does not have (a new phone, or another one the learner studies on) and rebuilds the cards they change,
- * then it sends the answers the server does not have. It runs right after signing in, whenever the app comes back to the
+ * then it sends the answers the server does not have. Before both, it sends any terms acceptance still waiting. It runs right after signing in, whenever the app comes back to the
  * foreground, and when a study session ends (`requestSync`). Offline or failing is normal: nothing is lost and the next
  * try carries on. Studying never waits for it.
  */
@@ -28,9 +30,12 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     if (userId === null) return;
     const send = sendEventsToSupabase(client);
     const fetchPage = fetchEventsFromSupabase(client);
+    const sendTerms = sendTermsToSupabase(client);
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = createSyncer(async () => {
+      // First what the learner agreed to, so the server has it before any of their answers.
+      await uploadPendingTerms(db, userId, sendTerms, now);
       await restoreEvents(db, await scheduler, userId, fetchPage, now);
       await uploadPendingEvents(db, send, now);
     });
