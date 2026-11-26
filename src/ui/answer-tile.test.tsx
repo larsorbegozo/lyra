@@ -34,17 +34,45 @@ describe('AnswerTile', () => {
     expect(tile).toBeDisabled();
   });
 
-  it('steps down from bodyStrong to body when the text needs more than three lines, and starts over for new text', async () => {
+  /** Reports how a text was laid out, as the platform does after drawing it. */
+  const layOut = (text: string, ...lines: string[]) =>
+    act(() => fireEvent(screen.getByText(text), 'textLayout', { nativeEvent: { lines: lines.map((line) => ({ text: line })) } }));
+  const expectStyle = (text: string, style: keyof typeof textStyles) =>
+    expect(screen.getByText(text)).toHaveStyle({
+      fontFamily: textStyles[style].fontFamily,
+      fontSize: textStyles[style].fontSize,
+    });
+
+  it('steps down when the text needs more than three lines, and starts over for new text', async () => {
     const long = 'una traducción tan larga que necesita más de tres líneas';
     const { rerender } = await renderThemed(<AnswerTile text={long} state="idle" onPress={jest.fn()} />);
-    const text = screen.getByText(long);
-    expect(text).toHaveStyle({ fontFamily: textStyles.bodyStrong.fontFamily });
+    expectStyle(long, 'bodyStrong');
 
-    await act(() => fireEvent(text, 'textLayout', { nativeEvent: { lines: [{}, {}, {}, {}] } }));
-    expect(screen.getByText(long)).toHaveStyle({ fontFamily: textStyles.body.fontFamily });
+    await layOut(long, 'una ', 'traducción ', 'tan ', 'larga');
+    expectStyle(long, 'body');
 
     await rerender(<AnswerTile text="corta" state="idle" onPress={jest.fn()} />);
-    expect(screen.getByText('corta')).toHaveStyle({ fontFamily: textStyles.bodyStrong.fontFamily });
+    expectStyle('corta', 'bodyStrong');
+  });
+
+  it('steps down while a word is split across lines, as far as the smallest style', async () => {
+    await renderThemed(<AnswerTile text="preocupación" state="idle" onPress={jest.fn()} />);
+    for (const style of ['body', 'label', 'label'] as const) {
+      await layOut('preocupación', 'preocupaci', 'ón');
+      expectStyle('preocupación', style);
+    }
+  });
+
+  it.each([
+    ['at a space', ['guardar ', 'ahorrar']],
+    ['at a slash', ['preocuparse /', 'preocupación']],
+    ['between Japanese characters', ['心配する気', '持ち']],
+    ['on one line', ['chaqueta']],
+  ])('keeps its size when the text wraps %s', async (_where, lines) => {
+    const text = lines.join('');
+    await renderThemed(<AnswerTile text={text} state="idle" onPress={jest.fn()} />);
+    await layOut(text, ...lines);
+    expectStyle(text, 'bodyStrong');
   });
 
   it.each(['idle', 'selected', 'correct', 'wrong', 'disabled'] as const)(

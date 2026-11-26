@@ -19,8 +19,20 @@ interface AnswerTileProps {
   onPress: () => void;
 }
 
-/** Lines of `bodyStrong` before the text steps down to `body` (design/DESIGN.md §3). It still wraps after that. */
-const MAX_STRONG_LINES = 3;
+/** The text steps down these styles while it does not fit (design/DESIGN.md §3). It still wraps at the last one. */
+const FIT_STEPS = ['bodyStrong', 'body', 'label'] as const;
+/** More lines than this do not fit. */
+const MAX_LINES = 3;
+/** A line may end or start here without splitting a word. Chinese and Japanese break between any two characters. */
+const BREAKABLE = /[\s/\-()\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+
+/** Whether the layout split a word across two lines, which happens when a word is wider than the tile. */
+const splitsAWord = (lines: readonly { text: string }[]): boolean =>
+  lines.slice(1).some((next, index) => {
+    const end = lines[index].text.slice(-1);
+    const start = next.text.slice(0, 1);
+    return end !== '' && start !== '' && !BREAKABLE.test(end) && !BREAKABLE.test(start);
+  });
 const DIMMED_CONTENT_OPACITY = 0.5;
 
 interface Look {
@@ -72,10 +84,12 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const theme = useTheme();
   const look = lookFor(state, theme, t);
   const disabled = state === 'disabled';
-  // The text that measured longer than MAX_STRONG_LINES; a new text starts in `bodyStrong` again.
-  const [tooLongFor, setTooLongFor] = useState<string | null>(null);
-  // Padding shrinks as the border grows, so the text does not move when the state changes.
-  const padding = { paddingHorizontal: space.s4 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
+  // How far down FIT_STEPS the text had to go; a new text starts at the top again.
+  const [fit, setFit] = useState({ text, step: 0 });
+  const step = fit.text === text ? fit.step : 0;
+  // Padding shrinks as the border grows, so the text does not move when the state changes. The sides are narrow: two
+  // tiles share a row in Word Match, and every dp counts for a long word.
+  const padding = { paddingHorizontal: space.s2 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
   const iconSlot = { width: theme.size.iconSm };
 
   return (
@@ -105,10 +119,12 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
             check or X appears, and stays centered. Without it a long answer wrapped and grew taller on answering. */}
         <View style={iconSlot} />
         <ThemedText
-          variant={tooLongFor === text ? 'body' : 'bodyStrong'}
+          variant={FIT_STEPS[step]}
           style={styles.text}
           onTextLayout={(event) => {
-            if (tooLongFor !== text && event.nativeEvent.lines.length > MAX_STRONG_LINES) setTooLongFor(text);
+            const { lines } = event.nativeEvent;
+            const tooBig = lines.length > MAX_LINES || splitsAWord(lines);
+            if (tooBig && step < FIT_STEPS.length - 1) setFit({ text, step: step + 1 });
           }}
         >
           {text}
@@ -130,7 +146,7 @@ const styles = StyleSheet.create({
   // A tile fills the height its parent gives it, so tiles side by side in a row are always the same height.
   fill: { flexGrow: 1 },
   surface: { flexGrow: 1, justifyContent: 'center' },
-  content: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  content: { flexDirection: 'row', alignItems: 'center', gap: space.s1 },
   dimmed: { opacity: DIMMED_CONTENT_OPACITY },
   text: { flex: 1, textAlign: 'center' },
 });
