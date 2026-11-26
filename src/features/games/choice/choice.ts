@@ -53,7 +53,8 @@ export function planChoiceOptions(
   random: () => number = Math.random,
   alsoRight: readonly StoredWord[] = [],
 ): ChoiceOption[] {
-  const options = [word, ...pickDistractors(word, others, random, alsoRight)].map((w) => ({ wordId: w.id, text: textOf(w) }));
+  const words = [word, ...pickDistractors(word, others, random, alsoRight)];
+  const options = words.map((w) => ({ wordId: w.id, text: textOf(w) }));
   return shuffle(options, random);
 }
 

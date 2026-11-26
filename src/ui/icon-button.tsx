@@ -19,6 +19,8 @@ interface IconButtonProps {
 /** Round icon-only button, 48dp unless `large`. */
 export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false }: IconButtonProps) {
   const { colors, radius, size } = useTheme();
+  const side = large ? size.audioHero : size.touchMin;
+  const filled = large || active;
   return (
     <PressDown
       onPress={onPress}
@@ -28,10 +30,10 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
       surfaceStyle={(pressed) => [
         styles.surface,
         {
-          width: large ? size.audioHero : size.touchMin,
-          height: large ? size.audioHero : size.touchMin,
+          width: side,
+          height: side,
           borderRadius: radius.pill,
-          backgroundColor: active || pressed || large ? colors.primarySoft : invisible(colors.primarySoft),
+          backgroundColor: filled || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
       ]}
     >
