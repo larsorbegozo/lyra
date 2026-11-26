@@ -679,10 +679,16 @@ With no answers yet, only the word counts and an invitation to start a session s
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
 
-**Credits:** a screen reached from settings lists every dataset and recording the app ships with its source, license and
-required attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when
-a CC BY sentence is used, audio, icons, fonts, mascot). It comes with the settings screen; until then the records are kept
-complete so nothing has to be reconstructed.
+**Credits:** a screen that lists every dataset and recording the app ships with its source, license and required
+attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when a CC BY
+sentence is used, audio, icons, fonts, mascot).
+
+**Built 26 November 2026,** ahead of settings: reached from a `ghost` "Créditos" button at the bottom of Home, which moves
+into settings when they exist. A `ScreenHeader` ("Créditos"), one line saying what the screen is, one card per installed
+pack ("Palabras en inglés"; one entry per source in the pack's metadata: what it is, the attribution word for word, the
+license, "Ver fuente" and "Ver licencia" in the in-app browser, and a share-alike line when the word list asks for it) and
+a "La app" card (fonts and icons; the mascot joins when its art exists). Attributions are legal text and are not
+translated. It works offline; only the links need a connection.
 
 ### Cuenta (built 25 November 2026, from Home's "Cuenta" button)
 

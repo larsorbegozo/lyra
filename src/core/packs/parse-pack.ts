@@ -89,6 +89,15 @@ function parseSource(raw: unknown, path: string, c: Checker): PackSource | null 
   return { kind, description, license, url, attribution };
 }
 
+/** The source list of a pack on its own, for what was stored from one. Throws PackFormatError. */
+export function parseSources(input: unknown): PackSource[] {
+  const c = new Checker();
+  const items = c.list(input, 'sources') ?? [];
+  const sources = items.map((s, i) => parseSource(s, `sources[${i}]`, c)).filter((s) => s !== null);
+  if (c.issues.length > 0) throw new PackFormatError(c.issues);
+  return sources;
+}
+
 function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   const o = c.object(raw, path, [
     'id',

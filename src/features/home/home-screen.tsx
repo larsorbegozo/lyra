@@ -85,6 +85,8 @@ export function HomeScreen() {
         </ThemedText>
       )}
 
+      <Button variant="ghost" label={t('home.credits')} onPress={() => router.push('/credits')} />
+
       {__DEV__ && (
         <View style={styles.dev}>
           <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />

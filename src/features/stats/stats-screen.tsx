@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WORD_STATES } from '@/core/learning';
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
+import { Card } from '@/ui/card';
 import { ScreenHeader } from '@/ui/screen-header';
 import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, space, useTheme } from '@/ui/theme';
@@ -14,18 +14,6 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { ActivityCalendar, CALENDAR_WEEKS } from './activity-calendar';
 import { useStats } from './use-stats';
-
-function Card({ title, children }: { title: string; children: ReactNode }) {
-  const { colors, elevation, radius } = useTheme();
-  return (
-    <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
-      <ThemedText variant="heading" accessibilityRole="header">
-        {title}
-      </ThemedText>
-      {children}
-    </View>
-  );
-}
 
 /** One figure: a big number, what it measures, and (when it is not obvious) how it is worked out. */
 function Figure({ value, label, note }: { value: string; label: string; note?: string }) {
@@ -122,7 +110,6 @@ const styles = StyleSheet.create({
   },
   title: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  card: { gap: space.s4, padding: space.s6 },
   stateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 32 },
   figure: { gap: space.s1 },
 });
