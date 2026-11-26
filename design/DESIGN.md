@@ -426,6 +426,10 @@ every state with real pack words, in light and dark.
   it, and the keyboard, pasting, the phone's code suggestion and a screen reader work as in any text field; the boxes are
   hidden from a screen reader, which reads the input ("Código", with its digits). Non-digits are dropped and it never takes
   more digits than it has boxes. The error is written in words under the row, announced politely.
+- **Checkbox:** a 24dp box with a 2dp `textMuted` outline beside its sentence in `body` type; ticked, the box fills
+  `primary` with an `onPrimary` check. The whole row is the touch target (at least 48dp). When it must be ticked and is not,
+  the outline turns `wrong` and a line in words appears under it. No links inside the sentence (they would be smaller than a
+  touch target): a link is its own control next to it.
 - **SegmentedControl:** pill, used for 10 / 20 / 30 session size and similar small choices.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
@@ -644,7 +648,12 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 ("Cuenta") over one `surface` card whose content follows the state:
 
 - **Signed out, address:** "Guardar mi progreso", one line saying a code is coming and there are no passwords, a
-  `TextField` for the email and the one `primary` button "Enviar código".
+  `TextField` for the email, a `Checkbox` ("Tengo 13 años o más y acepto los Términos de uso y la Política de
+  privacidad.", the age from `legal/legal.json`), the two `ghost` buttons "Términos de uso" and "Política de privacidad",
+  and the one `primary` button "Enviar código". No code is asked for until the box is ticked, because asking already
+  stores a new address on the server; tapping the button without it says why under the box. Everyone ticks it, returning
+  learners too, since one code both creates an account and signs in. The links open in the phone's in-app browser. The
+  acceptance is saved once the code works.
 - **Signed out, code:** "Revisa tu correo" and where it was sent, a `CodeField` of 6 boxes (Supabase's Email OTP Length must be 6). The sixth digit sends the code at
   once; a code that is refused is cleared so the next can be typed straight away. "Entrar" stays as the `primary` button, and
   there are two `ghost` buttons: "Reenviar código" and "Usar otro correo".
@@ -654,7 +663,7 @@ Signing in is optional and never needed to study. It uses an emailed code, never
   is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
   waits while offline), "Cerrar sesión" as
   `secondary`, a note that signing out removes nothing studied on this phone (events and cards stay in SQLite), and
-  "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
+  the same two legal `ghost` buttons, and "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an
   error), and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
@@ -662,8 +671,8 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 - **Unavailable:** if the app was built without its Supabase settings, one line says sign-in is not available. Study is
   unaffected.
 
-An address Lyra has not seen creates the account with the same code. The terms and privacy notice a new account must accept
-are not designed yet and come before the closed test (§16).
+An address Lyra has not seen creates the account with the same code. Learners signed in before the checkbox existed are
+not asked (§16).
 
 ### Borrar cuenta (built 25 November 2026, from "Borrar cuenta" in Cuenta while signed in)
 
@@ -717,6 +726,5 @@ fixed for them:
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
   visuals carry the feedback.
-- Terms of use and privacy notice: written as web pages in `legal/` (`docs/ARCHITECTURE.md`, Legal pages). Still to design
-  and build: a new account must accept them when it is created (a checkbox with the minimum age and links to both pages), and
-  Cuenta links to them. They come before the closed test. Minimum age is 13 (`CLAUDE.md`).
+- Asking a signed-in learner to accept: those signed in before the checkbox, and everyone when the terms change. Needed
+  before the server requires an acceptance to upload answers (`docs/ARCHITECTURE.md`, Terms acceptance).

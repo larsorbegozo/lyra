@@ -151,9 +151,10 @@ Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it
 
 **Terms acceptance.** An account's acceptance of the terms and privacy notice is stored in the append-only
 `terms_acceptances` table: the version (the pages' effective date, `TERMS_VERSION` in the app) and when. The phone keeps
-it in a local table of the same name until the server has it, and each sync pass sends it before anything else. Not
-built yet: the checkbox that records it, and then, in a later migration, a `review_events` insert policy that requires
-an acceptance. That policy cannot come before the checkbox, or signed-in phones would stop uploading.
+it in a local table of the same name until the server has it, and each sync pass sends it before anything else. It is
+recorded when a code signs someone in, after they ticked the box on Cuenta. Not built yet: a `review_events` insert
+policy that requires an acceptance (a later migration). Before it, learners already signed in need a way to accept, or
+their phones would stop uploading.
 
 **Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
 `delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
@@ -177,7 +178,7 @@ deletion URL that work without the app) live in `legal/`: HTML fragments in `leg
 `legal/template.html`, and every value that appears in more than one place (the responsible person, the contact address,
 the effective date, the minimum age, the jurisdiction) in `legal/legal.json`. `npm run build:legal` fills the
 `{{placeholders}}` (an unknown one fails the build) and writes static files to `legal/dist` (not committed). They are
-published from a separate **public** repository through GitHub Pages, so the Lyra repository stays private: copy
+published from a separate **public** repository (`lyra-legal`, at the `siteUrl` in `legal/legal.json`) through GitHub Pages, so the Lyra repository stays private: copy
 `legal/dist` there. The pages are in English, as decided by Lars. `legal/site.test.ts` checks that they build, link to each
 other and name the responsible person, the contact address and every company that receives data. Changing what the app
 collects or who receives it means changing these pages in the same pull request.
