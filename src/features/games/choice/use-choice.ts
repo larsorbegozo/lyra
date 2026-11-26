@@ -14,6 +14,8 @@ export interface Choice {
   choose: (optionWordId: string) => void;
   /** A recording of this word's pack as something an AudioButton can play, or null when there is none. */
   clipFor: (path: string | null) => Clip | null;
+  /** Plays a recording on the same player the buttons use. Stable between renders. */
+  play: (source: number) => void;
 }
 
 /**
@@ -33,5 +35,5 @@ export function useChoice(word: StoredWord, onAnswer: OnAnswer): Choice {
   const clipFor = (path: string | null): Clip | null => clips.clipFor(word.packId, path);
   let outcome: Choice['outcome'] = null;
   if (chosen !== null) outcome = chosen === word.id ? 'correct' : 'wrong';
-  return { chosen, outcome, choose, clipFor };
+  return { chosen, outcome, choose, clipFor, play: clips.play };
 }

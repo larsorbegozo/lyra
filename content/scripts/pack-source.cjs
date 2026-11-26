@@ -70,6 +70,29 @@ function readExamples(examplesPath) {
 }
 
 /**
+ * One group per line of terms that sound the same: `term | term`. `#` at the start of a line is a comment. The file is
+ * optional. Returns term -> the other terms of its group.
+ */
+function readSoundalikes(soundalikesPath, terms) {
+  const soundsLike = new Map();
+  if (!existsSync(soundalikesPath)) return soundsLike;
+  readFileSync(soundalikesPath, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (line.trim() === '' || line.startsWith('#')) return;
+      const where = `soundalikes.txt line ${index + 1}`;
+      const group = line.split('|').map((term) => term.trim());
+      if (group.length < 2 || new Set(group).size !== group.length) throw new Error(`${where}: expected "term | term"`);
+      for (const term of group) {
+        if (!terms.has(term)) throw new Error(`${where}: "${term}" is not a term of this pack`);
+        if (soundsLike.has(term)) throw new Error(`${where}: "${term}" is already in a group`);
+        soundsLike.set(term, group.filter((other) => other !== term));
+      }
+    });
+  return soundsLike;
+}
+
+/**
  * The file name part of a word's recordings: its id without the pack prefix, dots turned into underscores
  * (`en-es.fly.move` -> `fly_move`). Must match `slug` in generate-audio.py, which writes the files.
  */
@@ -98,6 +121,7 @@ function buildPack(packDir) {
     if (!ranks.has(term)) throw new Error(`"${term}" is not in ${wordList}, so its license is unknown. Remove it.`);
   }
 
+  const soundsLike = readSoundalikes(join(packDir, 'soundalikes.txt'), new Set(entries.map((entry) => entry.term)));
   const idPrefix = `${header.targetLanguage}-${header.learnerLanguage}`;
   const words = entries
     .map((entry, position) => ({ entry, position }))
@@ -112,6 +136,7 @@ function buildPack(packDir) {
         ...(hint ? { hint } : {}),
         ...example,
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
+        ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),
       };
     });
 

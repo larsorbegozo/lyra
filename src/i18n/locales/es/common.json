@@ -103,6 +103,9 @@
   "chooseMeaning": {
     "prompt": "¿Qué significa?"
   },
+  "listenChoose": {
+    "prompt": "¿Qué significa lo que oyes?"
+  },
   "completeSentence": {
     "prompt": "Completa la frase.",
     "blank": "espacio en blanco"
@@ -179,7 +182,8 @@
     "wordMatch": "Une cada palabra",
     "chooseMeaning": "Elige el significado",
     "completeSentence": "Completa la frase",
-    "typeWord": "Escribe la palabra"
+    "typeWord": "Escribe la palabra",
+    "listenChoose": "Escucha y elige"
   },
   "stats": {
     "title": "Estadísticas",

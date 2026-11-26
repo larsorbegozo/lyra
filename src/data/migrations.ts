@@ -193,4 +193,11 @@ export const MIGRATIONS: readonly Migration[] = [
       WHERE EXISTS (SELECT 1 FROM review_events);
     `,
   },
+  {
+    version: 11,
+    sql: `
+      -- The terms that sound like a word, as a JSON list, or NULL. Filled when a newer pack version is installed.
+      ALTER TABLE words ADD COLUMN sounds_like TEXT;
+    `,
+  },
 ];

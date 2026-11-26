@@ -14,6 +14,8 @@ export interface StoredWord {
   audio: string | null;
   /** Recording of the example sentence, relative to the word's pack, or null. */
   exampleAudio: string | null;
+  /** Terms of the target language that sound the same as this one. Usually none. */
+  soundsLike: readonly string[];
   /** The pack the word belongs to: `<target language>:<learner's language>`. */
   packId: string;
   /** The chapter that teaches the word (a `StoredChapter` id), or null before its pack was installed with chapters. */
@@ -40,14 +42,15 @@ interface WordRow {
   example_translation: string | null;
   audio_uri: string | null;
   example_audio_uri: string | null;
+  sounds_like: string | null;
   pack_id: string;
   chapter_id: string | null;
 }
 
-function parseTranslations(raw: string, wordId: string): readonly string[] {
+function parseTextList(raw: string, wordId: string, what: string): readonly string[] {
   const value: unknown = JSON.parse(raw);
   if (!Array.isArray(value) || !value.every((item): item is string => typeof item === 'string')) {
-    throw new Error(`Word "${wordId}" has translations that are not a list of strings.`);
+    throw new Error(`Word "${wordId}" has ${what} that are not a list of strings.`);
   }
   return value;
 }
@@ -89,18 +92,19 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, pack_id, chapter_id';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
     id: row.id,
     term: row.term,
-    translations: parseTranslations(row.translations, row.id),
+    translations: parseTextList(row.translations, row.id, 'translations'),
     hint: row.hint,
     example: row.example,
     exampleTranslation: row.example_translation,
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
+    soundsLike: row.sounds_like === null ? [] : parseTextList(row.sounds_like, row.id, 'sound-alikes'),
     packId: row.pack_id,
     chapterId: row.chapter_id,
   };

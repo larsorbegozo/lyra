@@ -34,6 +34,19 @@ describe('the game registry', () => {
     expect(gameFor(plain, 'review', true, true)).toBe('choose-meaning');
   });
 
+  it('plays a word only after it was last written correctly without a hint, then asks to write it again', () => {
+    const spoken: StoredWord = { ...plain, audio: 'audio/jacket.word.m4a' };
+    const typed = { exerciseType: 'type-word', correct: true, hintsUsed: 0 };
+    const after = (lastAnswer: typeof typed, word = spoken, graduated = true) =>
+      pickGame(GAMES, testItem(word.id, 'review'), word, { graduated, lastAnswer }).exerciseType;
+    expect(after(typed)).toBe('listen-choose');
+    expect(after({ ...typed, hintsUsed: 1 })).toBe('type-word');
+    expect(after({ ...typed, correct: false })).toBe('type-word');
+    expect(after({ ...typed, exerciseType: 'listen-choose' })).toBe('type-word');
+    expect(after(typed, plain)).toBe('type-word');
+    expect(after(typed, spoken, false)).toBe('word-match');
+  });
+
   it('lets only typing, where the word is produced from memory, earn Easy', () => {
     const production = GAMES.filter((game) => game.recallKind === 'production').map((game) => game.exerciseType);
     expect(production).toEqual(['type-word']);

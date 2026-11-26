@@ -12,11 +12,15 @@ interface IconButtonProps {
   onPress: () => void;
   /** Shows the soft brand fill, for a control that is on (for example audio that is playing). */
   active?: boolean;
+  /** A screen's centerpiece instead of the 48dp control: bigger, and always filled so it reads as the thing to press. */
+  large?: boolean;
 }
 
-/** Round 48dp icon-only button. */
-export function IconButton({ icon, accessibilityLabel, onPress, active = false }: IconButtonProps) {
+/** Round icon-only button, 48dp unless `large`. */
+export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false }: IconButtonProps) {
   const { colors, radius, size } = useTheme();
+  const side = large ? size.audioHero : size.touchMin;
+  const filled = large || active;
   return (
     <PressDown
       onPress={onPress}
@@ -26,14 +30,14 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false }
       surfaceStyle={(pressed) => [
         styles.surface,
         {
-          width: size.touchMin,
-          height: size.touchMin,
+          width: side,
+          height: side,
           borderRadius: radius.pill,
-          backgroundColor: active || pressed ? colors.primarySoft : invisible(colors.primarySoft),
+          backgroundColor: filled || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
       ]}
     >
-      <Icon name={icon} color={active ? colors.primaryText : colors.text} />
+      <Icon name={icon} color={active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} />
     </PressDown>
   );
 }
