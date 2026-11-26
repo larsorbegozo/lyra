@@ -113,14 +113,44 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
   return { dueWordIds: due.map((row) => row.word_id), newWords: fresh.map((row) => ({ wordId: row.id, chapterId: row.chapter_id })) };
 }
 
-/** Which of these words have a card that has left the learning phase (a lapsed card is relearning, so it has not). */
-export async function loadGraduatedWordIds(db: SqlDatabase, wordIds: readonly string[]): Promise<Set<string>> {
-  if (wordIds.length === 0) return new Set();
-  const rows = await db.getAllAsync<{ word_id: string }>(
-    `SELECT word_id FROM cards WHERE phase = 'review' AND word_id IN (${wordIds.map(() => '?').join(', ')})`,
+/** How far the learner is with one word, for choosing the game that shows it. */
+export interface WordProgress {
+  /** The card has left the learning phase (a lapsed card is relearning, so it has not). */
+  graduated: boolean;
+  /** The latest stored answer, or null when there is none. */
+  lastAnswer: Pick<ReviewEvent, 'exerciseType' | 'correct' | 'hintsUsed'> | null;
+}
+
+interface ProgressRow {
+  word_id: string;
+  phase: string;
+  exercise_type: string | null;
+  correct: number | null;
+  hints_used: number | null;
+}
+
+/** The progress of these words. A word never answered has no entry. */
+export async function loadWordProgress(db: SqlDatabase, wordIds: readonly string[]): Promise<Map<string, WordProgress>> {
+  if (wordIds.length === 0) return new Map();
+  const rows = await db.getAllAsync<ProgressRow>(
+    `SELECT c.word_id, c.phase, e.exercise_type, e.correct, e.hints_used FROM cards c
+     LEFT JOIN review_events e ON e.id =
+       (SELECT id FROM review_events WHERE word_id = c.word_id ORDER BY answered_at DESC, id DESC LIMIT 1)
+     WHERE c.word_id IN (${wordIds.map(() => '?').join(', ')})`,
     [...wordIds],
   );
-  return new Set(rows.map((row) => row.word_id));
+  return new Map(
+    rows.map((row) => [
+      row.word_id,
+      {
+        graduated: row.phase === 'review',
+        lastAnswer:
+          row.exercise_type === null
+            ? null
+            : { exerciseType: row.exercise_type, correct: row.correct === 1, hintsUsed: row.hints_used ?? 0 },
+      },
+    ]),
+  );
 }
 
 /** The cached card of a word, or null when it has never been answered. */

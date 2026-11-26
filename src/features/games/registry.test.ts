@@ -11,7 +11,7 @@ describe('the game registry', () => {
   const plain = testWord('jacket');
   const withExample = { ...plain, example: 'She wears a jacket.', exampleTranslation: 'Ella lleva una chaqueta.' };
   const gameFor = (word: StoredWord, kind: 'new' | 'review', retry = false, graduated = false) =>
-    pickGame(GAMES, testItem(word.id, kind, retry), word, graduated).exerciseType;
+    pickGame(GAMES, testItem(word.id, kind, retry), word, { graduated, lastAnswer: null }).exerciseType;
 
   it('shows new words and retries through Elige el significado', () => {
     expect(gameFor(plain, 'new')).toBe('choose-meaning');
