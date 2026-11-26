@@ -172,4 +172,16 @@ export const MIGRATIONS: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 9,
+    sql: `
+      -- The learner's choices for this phone, such as the session size. Local only and never synced; unlike
+      -- device_meta, a row is overwritten when the choice changes. A key with no row means the app's default.
+      CREATE TABLE local_settings (
+        key TEXT PRIMARY KEY NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `,
+  },
 ];

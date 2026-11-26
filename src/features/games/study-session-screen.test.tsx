@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
+import { DEFAULT_SESSION_SIZE } from '@/core/session';
 import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -12,7 +13,6 @@ import { listWords } from '@/data/word-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
-import { DEFAULT_SESSION_SIZE } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
