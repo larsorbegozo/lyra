@@ -10,6 +10,7 @@ import {
   listUnuploadedEvents,
   listWordEvents,
   loadCard,
+  loadGraduatedWordIds,
   loadSessionCandidates,
   loadWordPackInfo,
   markEventsUploaded,
@@ -96,6 +97,17 @@ describe('review repository', () => {
     expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
     const later = new Date(Date.parse(cat.card.dueAt) + 1000);
     expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
+  });
+
+  it('lists the words whose card has left the learning phase', async () => {
+    const db = await seeded();
+    const cat = await answered(db, 'cat', true, now);
+    await saveAnswer(db, cat.event, { ...cat.card, phase: 'review' });
+    const dog = await answered(db, 'dog', true, now);
+    await saveAnswer(db, dog.event, { ...dog.card, phase: 'relearning' });
+
+    expect(await loadGraduatedWordIds(db, ['cat', 'dog'])).toEqual(new Set(['cat']));
+    expect(await loadGraduatedWordIds(db, [])).toEqual(new Set());
   });
 
   it('lists new words in the order the pack teaches them, whatever order they were installed in', async () => {

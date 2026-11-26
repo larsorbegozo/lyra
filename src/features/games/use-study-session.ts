@@ -4,6 +4,7 @@ import { useWindowDimensions } from 'react-native';
 import type { GameResult } from '@/core/learning';
 import { isSessionComplete, startSession } from '@/core/session';
 import type { SessionState } from '@/core/session';
+import { loadGraduatedWordIds } from '@/data/review-repository';
 import { loadStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listWords } from '@/data/word-repository';
@@ -50,6 +51,8 @@ interface Live {
   runner: SessionRunner | null;
   session: SessionState;
   words: Map<string, StoredWord>;
+  /** Session words that had left the learning phase when the session began. */
+  graduated: Set<string>;
   others: StoredWord[];
   introduced: Set<string>;
   /** A learner who said they know some is asked a new word before being taught it. */
@@ -86,6 +89,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     runner: null,
     session: startSession([]),
     words: new Map(),
+    graduated: new Set(),
     others: [],
     introduced: new Set(),
     askFirst: false,
@@ -123,6 +127,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, {
       fontScale,
       askFirst: state.askFirst,
+      graduated: state.graduated,
     });
     plan.intro.forEach((word) => state.introduced.add(word.id));
     state.roundNumber += 1;
@@ -144,13 +149,15 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, pool, level] = await Promise.all([
+    const [words, graduated, pool, level] = await Promise.all([
       getWords(db, ids),
+      loadGraduatedWordIds(db, ids),
       listWords(db, OTHERS_POOL + ids.length),
       loadStartLevel(db),
     ]);
     state.session = next;
     state.words = words;
+    state.graduated = graduated;
     state.others = pool.filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
     state.askFirst = level === 'know-some';
