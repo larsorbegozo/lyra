@@ -10,9 +10,9 @@ import {
   listUnuploadedEvents,
   listWordEvents,
   loadCard,
-  loadGraduatedWordIds,
   loadSessionCandidates,
   loadWordPackInfo,
+  loadWordProgress,
   markEventsUploaded,
   saveAnswer,
 } from './review-repository';
@@ -99,15 +99,26 @@ describe('review repository', () => {
     expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
   });
 
-  it('lists the words whose card has left the learning phase', async () => {
+  it('tells how far each answered word is: whether it left the learning phase, and its latest answer', async () => {
     const db = await seeded();
     const cat = await answered(db, 'cat', true, now);
     await saveAnswer(db, cat.event, { ...cat.card, phase: 'review' });
     const dog = await answered(db, 'dog', true, now);
     await saveAnswer(db, dog.event, { ...dog.card, phase: 'relearning' });
 
-    expect(await loadGraduatedWordIds(db, ['cat', 'dog'])).toEqual(new Set(['cat']));
-    expect(await loadGraduatedWordIds(db, [])).toEqual(new Set());
+    // An older answer saved later (restored from another phone) is not the latest one.
+    const olderAt = new Date('2026-01-31T09:00:00.000Z');
+    const older = { ...cat.event, id: await newId(db, olderAt), correct: false, answeredAt: olderAt.toISOString() };
+    await saveAnswer(db, older, { ...cat.card, phase: 'review' });
+
+    const lastAnswer = { exerciseType: 'word-match', correct: true, hintsUsed: 0 };
+    expect(await loadWordProgress(db, ['cat', 'dog', 'old'])).toEqual(
+      new Map([
+        ['cat', { graduated: true, lastAnswer }],
+        ['dog', { graduated: false, lastAnswer }],
+      ]),
+    );
+    expect(await loadWordProgress(db, [])).toEqual(new Map());
   });
 
   it('lists new words in the order the pack teaches them, whatever order they were installed in', async () => {

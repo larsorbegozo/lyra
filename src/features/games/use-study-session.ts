@@ -4,7 +4,8 @@ import { useWindowDimensions } from 'react-native';
 import type { GameResult } from '@/core/learning';
 import { isSessionComplete, startSession } from '@/core/session';
 import type { SessionState } from '@/core/session';
-import { loadGraduatedWordIds } from '@/data/review-repository';
+import { loadWordProgress } from '@/data/review-repository';
+import type { WordProgress } from '@/data/review-repository';
 import { loadStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
@@ -51,8 +52,8 @@ interface Live {
   runner: SessionRunner | null;
   session: SessionState;
   words: Map<string, StoredWord>;
-  /** Session words that had left the learning phase when the session began. */
-  graduated: Set<string>;
+  /** The progress of the session words when the session began. */
+  wordProgress: Map<string, WordProgress>;
   others: StoredWord[];
   allWords: StoredWord[];
   introduced: Set<string>;
@@ -90,7 +91,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     runner: null,
     session: startSession([]),
     words: new Map(),
-    graduated: new Set(),
+    wordProgress: new Map(),
     others: [],
     allWords: [],
     introduced: new Set(),
@@ -129,7 +130,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, {
       fontScale,
       askFirst: state.askFirst,
-      graduated: state.graduated,
+      progress: state.wordProgress,
       allWords: state.allWords,
     });
     plan.intro.forEach((word) => state.introduced.add(word.id));
@@ -152,15 +153,15 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, graduated, allWords, level] = await Promise.all([
+    const [words, wordProgress, allWords, level] = await Promise.all([
       getWords(db, ids),
-      loadGraduatedWordIds(db, ids),
+      loadWordProgress(db, ids),
       listAllWords(db),
       loadStartLevel(db),
     ]);
     state.session = next;
     state.words = words;
-    state.graduated = graduated;
+    state.wordProgress = wordProgress;
     state.allWords = allWords;
     state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();

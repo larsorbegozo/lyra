@@ -1,11 +1,12 @@
 import type { SessionItem, SessionState } from '@/core/session';
+import type { WordProgress } from '@/data/review-repository';
 import type { StoredWord } from '@/data/word-repository';
 
 import type { Game, GameRound, ItemRole, RoundContext } from './game';
 
 export interface PlanContext extends RoundContext {
-  /** The session words whose card had left the learning phase when the session began. */
-  graduated: ReadonlySet<string>;
+  /** The progress of the session words when the session began. A word never answered has no entry. */
+  progress: ReadonlyMap<string, WordProgress>;
   /**
    * Ask a new word before teaching it (a learner who knows some): it gets its GameCard only if it is answered wrong.
    * This changes what is shown, never how an answer is rated or stored.
@@ -19,15 +20,22 @@ export interface PlannedRound {
   round: GameRound;
 }
 
+const NEVER_ANSWERED: WordProgress = { graduated: false, lastAnswer: null };
+
 const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kind);
 
 /**
  * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The
  * order of `games` is the order of preference.
  */
-export function pickGame(games: readonly Game[], item: SessionItem, word: StoredWord, graduated: boolean): Game {
+export function pickGame(
+  games: readonly Game[],
+  item: SessionItem,
+  word: StoredWord,
+  progress: WordProgress = NEVER_ANSWERED,
+): Game {
   const role = roleOf(item);
-  const game = games.find((candidate) => candidate.roles.includes(role) && candidate.accepts(word, graduated));
+  const game = games.find((candidate) => candidate.roles.includes(role) && candidate.accepts(word, progress));
   if (!game) throw new Error(`No game can show "${word.id}" as a ${role} item.`);
   return game;
 }
@@ -51,7 +59,7 @@ export function planRound(
     if (!word) throw new Error(`Word "${wordId}" was not loaded for this session.`);
     return word;
   };
-  const gameFor = (item: SessionItem) => pickGame(games, item, lookup(item.wordId), context.graduated.has(item.wordId));
+  const gameFor = (item: SessionItem) => pickGame(games, item, lookup(item.wordId), context.progress.get(item.wordId));
   const [head] = session.queue;
   if (head === undefined) throw new Error('The session has nothing left to plan.');
   const game = gameFor(head);

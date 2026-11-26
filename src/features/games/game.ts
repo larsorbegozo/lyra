@@ -6,6 +6,7 @@ import { createElement } from 'react';
 import type { ComponentType, ReactElement } from 'react';
 
 import type { GameResult, RecallKind } from '@/core/learning';
+import type { WordProgress } from '@/data/review-repository';
 import type { StoredWord } from '@/data/word-repository';
 
 /** What a session item asks of a game: a word met for the first time, a due review, or the second chance after a mistake. */
@@ -41,10 +42,9 @@ export interface GameDefinition<Round> {
   roles: readonly ItemRole[];
   /**
    * Whether this game can be used for a word: the data it needs (for example, an example sentence that contains it) and
-   * how far the learner is with it. `graduated` is true once the word's card had left the learning phase when the
-   * session began.
+   * how far the learner was with it when the session began.
    */
-  accepts: (word: StoredWord, graduated: boolean) => boolean;
+  accepts: (word: StoredWord, progress: WordProgress) => boolean;
   /** How many of `candidates` (the next queued words this game accepts, in order, at least one) one round takes. */
   roundSize: (candidates: readonly StoredWord[], context: RoundContext) => number;
   /**

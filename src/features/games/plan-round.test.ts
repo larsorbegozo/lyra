@@ -2,6 +2,7 @@ import { isValidElement } from 'react';
 
 import type { GameResult } from '@/core/learning';
 import { recordAnswer, startSession } from '@/core/session';
+import type { WordProgress } from '@/data/review-repository';
 import type { StoredWord } from '@/data/word-repository';
 
 import { defineGame } from './game';
@@ -20,7 +21,7 @@ const fakeGame = (
   exerciseType: string,
   roles: ItemRole[],
   size: number,
-  accepts: (word: StoredWord, graduated: boolean) => boolean = () => true,
+  accepts: (word: StoredWord, progress: WordProgress) => boolean = () => true,
 ) =>
   defineGame<FakeRound>({
     exerciseType,
@@ -34,7 +35,8 @@ const fakeGame = (
 
 const ids = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
 const words = dictionary(ids.map((id) => testWord(id)));
-const context = { fontScale: 1, graduated: new Set<string>(), allWords: [] };
+const context = { fontScale: 1, progress: new Map<string, WordProgress>(), allWords: [] };
+const graduated: WordProgress = { graduated: true, lastAnswer: null };
 
 /** The props the round hands its board, for checking what a board's answer turns into. */
 function boardProps(round: ReturnType<typeof planRound>['round'], onResult: (result: GameResult) => void) {
@@ -50,24 +52,24 @@ describe('pickGame', () => {
   const games = [easy, choice, fallback];
 
   it('takes the first game, in registry order, used for the item role', () => {
-    expect(pickGame(games, testItem('w1', 'new'), testWord('w1'), false).exerciseType).toBe('choice');
-    expect(pickGame(games, testItem('w1', 'review'), testWord('w1'), false).exerciseType).toBe('choice');
-    expect(pickGame(games, testItem('w1', 'new', true), testWord('w1'), false).exerciseType).toBe('easy');
+    expect(pickGame(games, testItem('w1', 'new'), testWord('w1')).exerciseType).toBe('choice');
+    expect(pickGame(games, testItem('w1', 'review'), testWord('w1')).exerciseType).toBe('choice');
+    expect(pickGame(games, testItem('w1', 'new', true), testWord('w1')).exerciseType).toBe('easy');
   });
 
   it('skips a game that cannot show the word', () => {
-    expect(pickGame(games, testItem('w2', 'review'), testWord('w2'), false).exerciseType).toBe('fallback');
+    expect(pickGame(games, testItem('w2', 'review'), testWord('w2')).exerciseType).toBe('fallback');
   });
 
   it('tells a game whether the word has left the learning phase', () => {
-    const typing = fakeGame('typing', ['review'], 1, (_word, graduated) => graduated);
+    const typing = fakeGame('typing', ['review'], 1, (_word, progress) => progress.graduated);
     const item = testItem('w1', 'review');
-    expect(pickGame([typing, fallback], item, testWord('w1'), true).exerciseType).toBe('typing');
-    expect(pickGame([typing, fallback], item, testWord('w1'), false).exerciseType).toBe('fallback');
+    expect(pickGame([typing, fallback], item, testWord('w1'), graduated).exerciseType).toBe('typing');
+    expect(pickGame([typing, fallback], item, testWord('w1')).exerciseType).toBe('fallback');
   });
 
   it('refuses a word no game can show', () => {
-    expect(() => pickGame([easy], testItem('w1', 'new'), testWord('w1'), false)).toThrow('No game can show "w1"');
+    expect(() => pickGame([easy], testItem('w1', 'new'), testWord('w1'))).toThrow('No game can show "w1"');
   });
 });
 
@@ -111,9 +113,15 @@ describe('planRound', () => {
   });
 
   it('ends a round at a word that has not left the learning phase', () => {
-    const games = [fakeGame('typing', ['review'], 5, (_word, graduated) => graduated), fakeGame('main', ['review'], 5)];
+    const games = [fakeGame('typing', ['review'], 5, (_word, progress) => progress.graduated), fakeGame('main', ['review'], 5)];
     const session = startSession(ids.slice(0, 3).map((id) => testItem(id, 'review')));
-    const plan = planRound(games, session, words, [], new Set(), { ...context, graduated: new Set(['w1', 'w2']) });
+    const plan = planRound(games, session, words, [], new Set(), {
+      ...context,
+      progress: new Map([
+        ['w1', graduated],
+        ['w2', graduated],
+      ]),
+    });
     expect([plan.round.exerciseType, plan.round.wordIds]).toEqual(['typing', ['w1', 'w2']]);
   });
 

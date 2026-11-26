@@ -11,7 +11,7 @@ export const typeWord = defineGame<TypingRound>({
   exerciseType: 'type-word',
   recallKind: 'production',
   roles: ['review'],
-  accepts: (_word, graduated) => graduated,
+  accepts: (_word, { graduated }) => graduated,
   roundSize: () => 1,
   planRound: ([word], _others, { allWords }) => planTypingRound(word, allWords),
   Board: TypeWordBoard,
