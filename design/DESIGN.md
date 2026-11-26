@@ -649,7 +649,8 @@ One word per round, heard and not shown: a large `AudioButton` in the middle and
 one right and three from other pack words. Neither the term nor its hint is on screen before the answer. The recording
 plays once when the round starts and again on each tap of the button, as often as the learner likes; replaying is not a
 hint. Answering works like Elige el significado (the first tap is the answer); the `FeedbackSheet` then shows the word,
-its translation and audio. A recognition game: exercise type `listen-choose`, so it never earns Easy.
+its translation and audio. A recognition game: exercise type `listen-choose`, so it never earns Easy. The button is 96dp
+(`audioHero`), always filled with `primarySoft`.
 
 - **Used for:** listening is harder than reading, so it only reviews words the learner has shown they can write: the
   card is in `review` and the word's last stored answer is a correct Escribe la palabra with no hint. It comes first in
