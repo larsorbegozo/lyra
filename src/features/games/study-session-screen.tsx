@@ -53,7 +53,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
 
   // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays
   // only when the learner taps a speaker.
-  const introCard = phase.kind === 'intro' ? phase.card : null;
+  const introCard = phase.kind === 'intro' && study.newWordAudio ? phase.card : null;
   const { play } = clips;
   useEffect(() => {
     const source = introCard === null ? null : audioSource(introCard.packId, introCard.audio);
@@ -98,7 +98,11 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
 
         {phase.kind === 'play' && (
           <Animated.View key={phase.roundNumber} entering={enter} style={styles.round}>
-            {phase.round.render({ onResult: study.onResult, onComplete: study.onRoundComplete })}
+            {phase.round.render({
+              onResult: study.onResult,
+              onComplete: study.onRoundComplete,
+              onCannotListen: study.onCannotListen,
+            })}
           </Animated.View>
         )}
 

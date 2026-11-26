@@ -112,3 +112,10 @@ export function sessionProgress(state: SessionState): number {
 }
 
 export const isSessionComplete = (state: SessionState): boolean => state.queue.length === 0;
+
+/** Moves a queued word, unanswered, to the end of the session: it cannot be asked the way it would be right now. */
+export function deferItem(state: SessionState, wordId: string): SessionState {
+  const item = state.queue.find((queued) => queued.wordId === wordId);
+  if (!item) throw new Error(`"${wordId}" is not waiting in this session.`);
+  return { ...state, queue: [...state.queue.filter((queued) => queued !== item), item] };
+}

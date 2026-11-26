@@ -52,7 +52,7 @@
     "words": "Palabras",
     "stats": "Estadísticas",
     "account": "Cuenta",
-    "credits": "Créditos"
+    "settings": "Ajustes"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -103,8 +103,21 @@
   "chooseMeaning": {
     "prompt": "¿Qué significa?"
   },
+  "settings": {
+    "title": "Ajustes",
+    "back": "Volver",
+    "failed": "No se pudieron leer o guardar los ajustes.",
+    "listening": "Juegos de escucha",
+    "listeningNote": "Repasos en los que hay que oír la palabra.",
+    "haptics": "Vibración",
+    "hapticsNote": "Al acertar, al fallar y al terminar.",
+    "newWordAudio": "Audio de palabras nuevas",
+    "newWordAudioNote": "Suena solo cuando aparece la palabra.",
+    "credits": "Créditos"
+  },
   "listenChoose": {
-    "prompt": "¿Qué significa lo que oyes?"
+    "prompt": "¿Qué significa lo que oyes?",
+    "cannot": "Ahora no puedo escuchar"
   },
   "completeSentence": {
     "prompt": "Completa la frase.",

@@ -8,13 +8,14 @@ import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { saveStartLevel } from '@/data/settings-repository';
+import { savePreference, saveStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { listWords } from '@/data/word-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
+import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
 import type { GuidedSession } from './study-session-screen';
 
@@ -156,5 +157,44 @@ describe('StudySessionScreen', () => {
     expect(await screen.findByText('Nada que estudiar')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Volver' }));
     expect(router.back).toHaveBeenCalled();
+  });
+});
+
+describe('listening in a session', () => {
+  /** A session whose one review is a word last written correctly, so it is heard. */
+  async function openOnListening(listeningGames = true) {
+    const db = createTestDatabase();
+    await migrate(db);
+    await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+    const past = new Date(Date.now() - 400 * 24 * 60 * 60 * 1000);
+    const runner = await openSessionRunner({ db, now: () => past });
+    const session = await runner.begin(1);
+    await runner.submit(session, {
+      wordId: session.queue[0]!.wordId,
+      exerciseType: 'type-word',
+      recallKind: 'production',
+      correct: true,
+      hintsUsed: 0,
+      responseTimeMs: 900,
+    });
+    if (!listeningGames) await savePreference(db, 'listeningGames', false, new Date());
+    jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
+    await renderThemed(<StudySessionScreen guided={{ size: 2, onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() }} />);
+    return db;
+  }
+
+  it('moves the word to the end, to be written, when the learner cannot listen', async () => {
+    const db = await openOnListening();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ahora no puedo escuchar' }));
+    expect(screen.queryByText('¿Qué significa lo que oyes?')).toBeNull();
+    // The new word is next, and the skipped review is still to come: nothing was rated.
+    expect(screen.getByText('Palabra nueva')).toBeOnTheScreen();
+    expect(await listReviewEvents(db)).toHaveLength(1);
+  });
+
+  it('asks to write the word instead when listening games are off', async () => {
+    await openOnListening(false);
+    expect(await screen.findByText('Escribe la palabra.', { exact: false })).toBeOnTheScreen();
+    expect(screen.queryByText('¿Qué significa lo que oyes?')).toBeNull();
   });
 });

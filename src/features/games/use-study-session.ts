@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 
 import type { GameResult } from '@/core/learning';
-import { isSessionComplete, startSession } from '@/core/session';
+import { deferItem, isSessionComplete, startSession } from '@/core/session';
 import type { SessionState } from '@/core/session';
 import { loadWordProgress } from '@/data/review-repository';
 import type { WordProgress } from '@/data/review-repository';
-import { loadStartLevel } from '@/data/settings-repository';
+import { loadPreferences, loadStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
@@ -43,6 +43,10 @@ export interface StudySession {
   continueIntro: () => void;
   onResult: (result: GameResult) => void;
   onRoundComplete: () => void;
+  /** Leaves listening out for the rest of the session; the round's word comes back at the end, another way. */
+  onCannotListen: () => void;
+  /** Whether a new word's recording plays by itself on its card (Ajustes). */
+  newWordAudio: boolean;
   /** Starts another session (the results screen's "Seguir"). */
   restart: () => void;
 }
@@ -59,6 +63,8 @@ interface Live {
   introduced: Set<string>;
   /** A learner who said they know some is asked a new word before being taught it. */
   askFirst: boolean;
+  /** False once the learner turned listening off, in Ajustes or for this session. */
+  listening: boolean;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
   /** The sky as the session found it, for the results screen to show what the session changed. */
@@ -87,6 +93,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
   const { fontScale } = useWindowDimensions();
   const [phase, setPhase] = useState<StudyPhase>({ kind: 'loading' });
   const [session, setSession] = useState<SessionState>(() => startSession([]));
+  const [newWordAudio, setNewWordAudio] = useState(true);
   const live = useRef<Live>({
     runner: null,
     session: startSession([]),
@@ -96,6 +103,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     allWords: [],
     introduced: new Set(),
     askFirst: false,
+    listening: true,
     firstAnswers: new Map(),
     skyBefore: null,
     saving: Promise.resolve(),
@@ -127,7 +135,8 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       finish().catch(fail);
       return;
     }
-    const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, {
+    const games = state.listening ? GAMES : GAMES.filter((game) => !game.needsListening);
+    const plan = planRound(games, state.session, state.words, state.others, state.introduced, {
       fontScale,
       askFirst: state.askFirst,
       progress: state.wordProgress,
@@ -153,11 +162,12 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, wordProgress, allWords, level] = await Promise.all([
+    const [words, wordProgress, allWords, level, preferences] = await Promise.all([
       getWords(db, ids),
       loadWordProgress(db, ids),
       listAllWords(db),
       loadStartLevel(db),
+      loadPreferences(db),
     ]);
     state.session = next;
     state.words = words;
@@ -166,6 +176,8 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
     state.askFirst = level === 'know-some';
+    state.listening = preferences.listeningGames;
+    setNewWordAudio(preferences.newWordAudio);
     state.skyBefore = await readSky(db);
     setSession(next);
     advance();
@@ -202,6 +214,15 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     onRoundComplete: () => {
       live.current.saving.then(advance, () => undefined);
     },
+    onCannotListen: () => {
+      if (phase.kind !== 'play') return;
+      const state = live.current;
+      state.listening = false;
+      state.session = phase.round.wordIds.reduce(deferItem, state.session);
+      setSession(state.session);
+      advance();
+    },
+    newWordAudio,
     restart: () => {
       setPhase({ kind: 'loading' });
       start().catch(fail);

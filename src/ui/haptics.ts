@@ -7,7 +7,17 @@ export const haptics = {
   sessionComplete: () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
 };
 
-/** Runs a haptic and ignores a device that cannot vibrate: feedback must never break a session. */
+// The learner's switch (Ajustes). Kept here so that no component that gives feedback has to know about settings.
+let enabled = true;
+
+export function setHapticsEnabled(on: boolean): void {
+  enabled = on;
+}
+
+/**
+ * Runs a haptic, unless the learner turned vibration off. A device that cannot vibrate is ignored: feedback must never
+ * break a session.
+ */
 export function play(haptic: () => Promise<void>): void {
-  haptic().catch(() => undefined);
+  if (enabled) haptic().catch(() => undefined);
 }

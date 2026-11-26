@@ -675,7 +675,7 @@ Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `Scree
 - **Vibración:** the haptics of §7.
 - **Audio de palabras nuevas:** whether a new word's recording plays by itself on its GameCard (§7).
 
-These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
+Built 26 November 2026. These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
 feature exists; nothing is shown before it does.
 
 ### Constelación (the sky, built 25 November 2026)
@@ -747,7 +747,7 @@ attribution, read from the same records as `content/LICENSES.md` (word lists, tr
 sentence is used, audio, icons, fonts, mascot).
 
 **Built 26 November 2026,** ahead of settings: reached from a `ghost` "Créditos" button at the bottom of Home, which moves
-into Ajustes when that screen is built. A `ScreenHeader` ("Créditos"), one line saying what the screen is, one card per installed
+into Ajustes (done, 26 November 2026). A `ScreenHeader` ("Créditos"), one line saying what the screen is, one card per installed
 pack ("Palabras en inglés"; one entry per source in the pack's metadata: what it is, the attribution word for word, the
 license, "Ver fuente" and "Ver licencia" in the in-app browser, and a share-alike line when the word list asks for it) and
 a "La app" card (fonts and icons; the mascot joins when its art exists). Attributions are legal text and are not

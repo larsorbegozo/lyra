@@ -40,7 +40,7 @@ const graduated: WordProgress = { graduated: true, lastAnswer: null };
 
 /** The props the round hands its board, for checking what a board's answer turns into. */
 function boardProps(round: ReturnType<typeof planRound>['round'], onResult: (result: GameResult) => void) {
-  const element = round.render({ onResult, onComplete: () => undefined });
+  const element = round.render({ onResult, onComplete: () => undefined, onCannotListen: () => undefined });
   if (!isValidElement<BoardProps<FakeRound>>(element)) throw new Error('A round renders one board element.');
   return element.props;
 }

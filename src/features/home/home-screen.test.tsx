@@ -53,10 +53,10 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/words');
   });
 
-  it('links to the credits', async () => {
+  it('links to the settings', async () => {
     await show(await database(true));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Créditos' }));
-    expect(router.push).toHaveBeenCalledWith('/credits');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ajustes' }));
+    expect(router.push).toHaveBeenCalledWith('/settings');
   });
 
   it('links to the stats', async () => {

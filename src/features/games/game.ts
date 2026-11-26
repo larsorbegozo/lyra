@@ -31,6 +31,8 @@ export interface BoardProps<Round> {
   onAnswer: OnAnswer;
   /** Called once the round is over and its last animation has finished. */
   onComplete: () => void;
+  /** For a board that needs the learner to hear: they cannot right now. Called instead of answering. */
+  onCannotListen: () => void;
 }
 
 export interface GameDefinition<Round> {
@@ -40,6 +42,8 @@ export interface GameDefinition<Round> {
   recallKind: RecallKind;
   /** The kinds of item this game is used for. */
   roles: readonly ItemRole[];
+  /** The game cannot be played without sound, so it is left out when the learner turns listening off. */
+  needsListening?: boolean;
   /**
    * Whether this game can be used for a word: the data it needs (for example, an example sentence that contains it) and
    * how far the learner was with it when the session began.
@@ -60,20 +64,26 @@ export interface GameRound {
   exerciseType: string;
   /** The session words this round rates, in queue order. */
   wordIds: readonly string[];
-  render: (props: { onResult: (result: GameResult) => void; onComplete: () => void }) => ReactElement;
+  render: (
+    props: { onResult: (result: GameResult) => void } & Pick<BoardProps<unknown>, 'onComplete' | 'onCannotListen'>,
+  ) => ReactElement;
 }
 
 /** A registered game, with its round type hidden so games of different shapes share one list. */
-export type Game = Pick<GameDefinition<unknown>, 'exerciseType' | 'recallKind' | 'roles' | 'accepts' | 'roundSize'> & {
+export type Game = Pick<
+  GameDefinition<unknown>,
+  'exerciseType' | 'recallKind' | 'roles' | 'needsListening' | 'accepts' | 'roundSize'
+> & {
   plan: (words: readonly StoredWord[], others: readonly StoredWord[], context: RoundContext) => GameRound;
 };
 
 export function defineGame<Round>(definition: GameDefinition<Round>): Game {
-  const { exerciseType, recallKind, roles, accepts, roundSize, planRound, Board } = definition;
+  const { exerciseType, recallKind, roles, needsListening, accepts, roundSize, planRound, Board } = definition;
   return {
     exerciseType,
     recallKind,
     roles,
+    needsListening,
     accepts,
     roundSize,
     plan(words, others, context) {
@@ -88,8 +98,8 @@ export function defineGame<Round>(definition: GameDefinition<Round>): Game {
       return {
         exerciseType,
         wordIds,
-        render: ({ onResult, onComplete }) =>
-          createElement(Board, { round, onAnswer: onAnswerFor(onResult), onComplete }),
+        render: ({ onResult, onComplete, onCannotListen }) =>
+          createElement(Board, { round, onAnswer: onAnswerFor(onResult), onComplete, onCannotListen }),
       };
     },
   };

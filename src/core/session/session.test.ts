@@ -1,4 +1,4 @@
-import { isSessionComplete, planSession, recordAnswer, RETRY_GAP, sessionProgress, startSession } from './session';
+import { deferItem, isSessionComplete, planSession, recordAnswer, RETRY_GAP, sessionProgress, startSession } from './session';
 import type { SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
@@ -86,5 +86,19 @@ describe('session queue', () => {
   it('counts an empty session as complete', () => {
     expect(isSessionComplete(startSession([]))).toBe(true);
     expect(sessionProgress(startSession([]))).toBe(1);
+  });
+});
+
+describe('deferItem', () => {
+  const items = ['a', 'b', 'c'].map((wordId) => ({ wordId, kind: 'review' as const, retry: false }));
+
+  it('moves the word to the end without counting an answer or rating it', () => {
+    const state = deferItem(startSession(items), 'a');
+    expect(state.queue.map((item) => item.wordId)).toEqual(['b', 'c', 'a']);
+    expect([state.answered, state.rated.size]).toEqual([0, 0]);
+  });
+
+  it('refuses a word that is not queued', () => {
+    expect(() => deferItem(startSession(items), 'z')).toThrow('not waiting');
   });
 });

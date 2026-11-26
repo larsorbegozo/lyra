@@ -34,7 +34,8 @@ describe('DatabaseProvider', () => {
   });
 
   it('renders its children with the database once ready', async () => {
-    prepare.mockResolvedValue({ db: {} as AppDatabase['db'], startupMs: 42 });
+    const db = { getFirstAsync: async () => null } as unknown as AppDatabase['db'];
+    prepare.mockResolvedValue({ db, startupMs: 42 });
     await render(
       <DatabaseProvider>
         <StartupMs />
