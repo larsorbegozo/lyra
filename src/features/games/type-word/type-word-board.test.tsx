@@ -23,7 +23,7 @@ async function open() {
   const onAnswer = jest.fn();
   const onComplete = jest.fn();
   await renderThemed(
-    <TypeWordBoard round={planTypingRound(word, [word])} onAnswer={onAnswer} onComplete={onComplete} />,
+    <TypeWordBoard round={planTypingRound(word, [word])} onAnswer={onAnswer} onComplete={onComplete} onCannotListen={jest.fn()} />,
   );
   const answer = async (text: string) => {
     await fireEvent.changeText(screen.getByLabelText('Tu respuesta'), text);

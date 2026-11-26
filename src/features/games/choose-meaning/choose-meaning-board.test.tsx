@@ -28,6 +28,7 @@ async function open() {
       round={planMeaningRound(word, others, () => 0.3)}
       onAnswer={onAnswer}
       onComplete={onComplete}
+      onCannotListen={jest.fn()}
     />,
   );
   return { onAnswer, onComplete };

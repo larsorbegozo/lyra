@@ -6,6 +6,11 @@ checked by Lars or a native speaker yet. Do not call the pack finished, and do n
 How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Line format:
 `term[#sense] | meaning ; variant | hint`.
 
+## Open: some recordings are mispronounced
+
+Lars heard on the A22 5G (26 November 2026) that some word recordings are pronounced wrong. The words are not listed
+yet: add them here, then regenerate those files with `content/scripts/generate-audio.py`. Listening games depend on it.
+
 ## How ambiguity is handled (decided, no review needed)
 
 - One line per **sense**. `right#correct` and `right#side` are two words, each with its own card and schedule.

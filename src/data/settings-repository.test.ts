@@ -1,5 +1,5 @@
 import { migrate } from './migrate';
-import { loadSessionSize, saveSessionSize } from './settings-repository';
+import { loadPreferences, loadSessionSize, savePreference, saveSessionSize } from './settings-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
 
@@ -29,5 +29,16 @@ describe('session size setting', () => {
       `INSERT INTO local_settings (key, value, updated_at) VALUES ('session_size', '25', '2026-01-01T00:00:00.000Z')`,
     );
     expect(await loadSessionSize(db)).toBe(20);
+  });
+});
+
+describe('preferences', () => {
+  it('are all on until the learner turns one off, and can be turned on again', async () => {
+    const db = await database();
+    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: true, newWordAudio: true });
+    await savePreference(db, 'haptics', false, now);
+    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: false, newWordAudio: true });
+    await savePreference(db, 'haptics', true, now);
+    expect((await loadPreferences(db)).haptics).toBe(true);
   });
 });

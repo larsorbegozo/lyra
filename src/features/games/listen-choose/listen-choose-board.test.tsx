@@ -26,14 +26,16 @@ const others = ['abrigo', 'camisa', 'zapato'].map((text) => testWord(text, text,
 async function open() {
   mockPlay.mockClear();
   const onAnswer = jest.fn();
+  const onCannotListen = jest.fn();
   await renderThemed(
     <ListenChooseBoard
       round={planListeningRound(word, others, [word, ...others], () => 0.3)}
       onAnswer={onAnswer}
       onComplete={jest.fn()}
+      onCannotListen={onCannotListen}
     />,
   );
-  return { onAnswer };
+  return { onAnswer, onCannotListen };
 }
 
 describe('ListenChooseBoard', () => {
@@ -43,6 +45,13 @@ describe('ListenChooseBoard', () => {
     expect(screen.queryByText('jacket')).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Escuchar' }));
     expect(mockPlay).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets the learner say they cannot listen, without answering', async () => {
+    const { onAnswer, onCannotListen } = await open();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ahora no puedo escuchar' }));
+    expect(onCannotListen).toHaveBeenCalledTimes(1);
+    expect(onAnswer).not.toHaveBeenCalled();
   });
 
   it('rates the tapped translation and then shows the word', async () => {

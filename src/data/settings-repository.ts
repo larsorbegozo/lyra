@@ -52,3 +52,30 @@ export const loadOnboardingDone = async (db: SqlDatabase): Promise<boolean> =>
 
 export const saveOnboardingDone = (db: SqlDatabase, now: Date): Promise<void> =>
   write(db, ONBOARDING_KEY, now.toISOString(), now);
+
+/** The switches of the Ajustes screen (design/DESIGN.md §14). Each is on until the learner turns it off. */
+export interface Preferences {
+  listeningGames: boolean;
+  haptics: boolean;
+  newWordAudio: boolean;
+}
+
+const PREFERENCE_KEYS: Record<keyof Preferences, string> = {
+  listeningGames: 'listening_games',
+  haptics: 'haptics',
+  newWordAudio: 'new_word_audio',
+};
+const OFF = 'off';
+
+export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
+  const isOn = async (name: keyof Preferences) => (await read(db, PREFERENCE_KEYS[name])) !== OFF;
+  const [listeningGames, haptics, newWordAudio] = await Promise.all([
+    isOn('listeningGames'),
+    isOn('haptics'),
+    isOn('newWordAudio'),
+  ]);
+  return { listeningGames, haptics, newWordAudio };
+}
+
+export const savePreference = (db: SqlDatabase, name: keyof Preferences, on: boolean, now: Date): Promise<void> =>
+  write(db, PREFERENCE_KEYS[name], on ? 'on' : OFF, now);

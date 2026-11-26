@@ -12,6 +12,7 @@ export const listenChoose = defineGame<ListeningRound>({
   exerciseType: 'listen-choose',
   recallKind: 'recognition',
   roles: ['review'],
+  needsListening: true,
   accepts: (word, { graduated, lastAnswer }) =>
     word.audio !== null &&
     graduated &&
