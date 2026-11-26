@@ -144,13 +144,17 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, pool] = await Promise.all([getWords(db, ids), listWords(db, OTHERS_POOL + ids.length)]);
+    const [words, pool, level] = await Promise.all([
+      getWords(db, ids),
+      listWords(db, OTHERS_POOL + ids.length),
+      loadStartLevel(db),
+    ]);
     state.session = next;
     state.words = words;
     state.others = pool.filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
+    state.askFirst = level === 'know-some';
     state.skyBefore = await readSky(db);
-    state.askFirst = (await loadStartLevel(db)) === 'know-some';
     setSession(next);
     advance();
   }, [db, size, advance]);

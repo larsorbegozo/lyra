@@ -33,7 +33,8 @@ export function pickGame(games: readonly Game[], item: SessionItem, word: Stored
 /**
  * The next round from the head of the session queue. The head item picks the game; the round then takes the following
  * items that would get the same game, as many as the game says fit. New words in it not yet introduced get an intro
- * card first, unless they are asked first; a new word missed that way gets its card before the next round. `others` are pack words outside the session, which games may use as distractors or unrated fillers.
+ * card first, unless they are asked first; a new word missed that way gets its card before the next round. `others`
+ * are pack words outside the session, which games may use as distractors or unrated fillers.
  */
 export function planRound(
   games: readonly Game[],
@@ -67,7 +68,9 @@ export function planRound(
   const inRound = new Set(items.map((item) => item.wordId));
   // Normally a new word is taught before its first round. Asked first, it is taught only once it is waiting for a
   // second chance, wherever that is in the queue.
-  const teachable = context.askFirst === true ? session.queue.filter((item) => item.retry) : items.filter((item) => !item.retry);
+  const teachable = context.askFirst
+    ? session.queue.filter((item) => item.retry)
+    : items.filter((item) => !item.retry);
   const intro = teachable.filter((item) => item.kind === 'new' && !introduced.has(item.wordId));
   return {
     intro: intro.map((item) => lookup(item.wordId)),
