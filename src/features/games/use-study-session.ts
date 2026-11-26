@@ -73,8 +73,9 @@ async function readSky(db: SqlDatabase): Promise<Sky | null> {
 /**
  * Runs an Aprender session (design/DESIGN.md §14): plans rounds from the session queue, introduces new words, saves
  * each first attempt through the session runner and ends on the results. The screen only renders the phase.
+ * `size` is the number of items to plan, instead of the learner's session size.
  */
-export function useStudySession(db: SqlDatabase): StudySession {
+export function useStudySession(db: SqlDatabase, size?: number): StudySession {
   const { fontScale } = useWindowDimensions();
   const [phase, setPhase] = useState<StudyPhase>({ kind: 'loading' });
   const [session, setSession] = useState<SessionState>(() => startSession([]));
@@ -130,7 +131,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
   const start = useCallback(async () => {
     const state = live.current;
     state.runner ??= await openSessionRunner({ db, now: () => new Date() });
-    const next = await state.runner.begin();
+    const next = await state.runner.begin(size);
     if (next.queue.length === 0) {
       setPhase({ kind: 'empty' });
       return;
@@ -144,7 +145,7 @@ export function useStudySession(db: SqlDatabase): StudySession {
     state.skyBefore = await readSky(db);
     setSession(next);
     advance();
-  }, [db, advance]);
+  }, [db, size, advance]);
 
   useEffect(() => {
     start().catch(fail);

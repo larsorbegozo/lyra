@@ -25,11 +25,15 @@ async function write(db: SqlDatabase, key: string, value: string, now: Date): Pr
   );
 }
 
-/** Items in an Aprender session. */
-export async function loadSessionSize(db: SqlDatabase): Promise<SessionSize> {
+/** The session size the learner picked, or null before they picked one. */
+export async function loadChosenSessionSize(db: SqlDatabase): Promise<SessionSize | null> {
   const stored = await read(db, SESSION_SIZE_KEY);
-  return SESSION_SIZES.find((size) => String(size) === stored) ?? DEFAULT_SESSION_SIZE;
+  return SESSION_SIZES.find((size) => String(size) === stored) ?? null;
 }
+
+/** Items in an Aprender session. */
+export const loadSessionSize = async (db: SqlDatabase): Promise<SessionSize> =>
+  (await loadChosenSessionSize(db)) ?? DEFAULT_SESSION_SIZE;
 
 export const saveSessionSize = (db: SqlDatabase, size: SessionSize, now: Date): Promise<void> =>
   write(db, SESSION_SIZE_KEY, String(size), now);

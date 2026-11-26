@@ -217,13 +217,11 @@ export function AccountView({ auth, onAccepted }: { auth: AuthClient; onAccepted
 }
 
 /**
- * Account (design/DESIGN.md §14): "Guardar mi progreso". Signing in is optional, never needed to study, and uses an
- * emailed code instead of a password. Reached from the Cuenta button on Home.
+ * The account card wired to this phone: signing in always goes through the terms checkbox, and the acceptance is saved.
+ * Every place that offers an account renders this, never `AccountView` on its own.
  */
-export function AccountScreen() {
+export function AccountPanel() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const client = useSupabaseClient();
   const { db } = useDatabase();
   // Not awaited by the form: signing in has already happened. The sync pass then sends it ahead of any answers.
@@ -232,6 +230,23 @@ export function AccountScreen() {
       .then(requestSync)
       .catch((error: unknown) => console.warn('The terms acceptance could not be saved.', error));
   };
+  return client === null ? (
+    <ThemedText variant="body" color="textMuted">
+      {t('account.unavailable')}
+    </ThemedText>
+  ) : (
+    <AccountView auth={client.auth} onAccepted={saveAcceptance} />
+  );
+}
+
+/**
+ * Account (design/DESIGN.md §14): "Guardar mi progreso". Signing in is optional, never needed to study, and uses an
+ * emailed code instead of a password. Reached from the Cuenta button on Home.
+ */
+export function AccountScreen() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView
@@ -240,13 +255,7 @@ export function AccountScreen() {
       >
         <ScreenHeader title={t('account.title')} closeLabel={t('account.close')} onClose={() => router.back()} />
         <View style={styles.body}>
-          {client === null ? (
-            <ThemedText variant="body" color="textMuted">
-              {t('account.unavailable')}
-            </ThemedText>
-          ) : (
-            <AccountView auth={client.auth} onAccepted={saveAcceptance} />
-          )}
+          <AccountPanel />
         </View>
       </ScrollView>
     </View>

@@ -14,6 +14,8 @@ export interface SessionItem {
 export const SESSION_SIZES = [10, 20, 30] as const;
 export type SessionSize = (typeof SESSION_SIZES)[number];
 export const DEFAULT_SESSION_SIZE: SessionSize = 20;
+/** Onboarding's first session is short: 5 to 8 new words (design/DESIGN.md §14). */
+export const FIRST_SESSION_SIZE = 6;
 
 /** A typical pace, for telling a learner how long a size takes before there is any pace of their own. */
 const SECONDS_PER_ITEM = 15;

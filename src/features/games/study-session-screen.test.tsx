@@ -14,6 +14,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { StudySessionScreen } from './study-session-screen';
+import type { GuidedSession } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 const mockPlayer = { replace: jest.fn(), play: jest.fn() };
@@ -31,12 +32,12 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: 
 
 jest.setTimeout(30_000);
 
-async function openWith(install: boolean): Promise<SqlDatabase> {
+async function openWith(install: boolean, guided?: GuidedSession): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-  await renderThemed(<StudySessionScreen />);
+  await renderThemed(<StudySessionScreen guided={guided} />);
   return db;
 }
 
@@ -110,6 +111,21 @@ describe('StudySessionScreen', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
     expect(router.back).toHaveBeenCalled();
+  });
+
+  it('plans the size it is given and ends with one button when it is a step of something else', async () => {
+    const guided = { size: 3, onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() };
+    const db = await openWith(true, guided);
+    await screen.findByText('Palabra nueva');
+    await fireEvent.press(screen.getByRole('button', { name: 'Salir de la sesión' }));
+    expect(guided.onClose).toHaveBeenCalled();
+
+    await playThrough(db);
+    expect(await listReviewEvents(db)).toHaveLength(3);
+    expect(guided.onResults).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Listo' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    expect(guided.onContinue).toHaveBeenCalled();
   });
 
   it('says there is nothing to study when no words are installed', async () => {

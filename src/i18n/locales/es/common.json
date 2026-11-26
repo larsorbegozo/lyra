@@ -17,7 +17,9 @@
     "minutes_one": "Alrededor de {{count}} minuto.",
     "minutes_other": "Unos {{count}} minutos.",
     "finish": "Empezar",
-    "saveFailed": "No se pudo guardar. Inténtalo otra vez."
+    "saveFailed": "No se pudo guardar. Inténtalo otra vez.",
+    "notNow": "Ahora no",
+    "done": "Listo"
   },
   "app": {
     "tagline": "Aprende vocabulario jugando"
