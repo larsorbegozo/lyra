@@ -4,7 +4,7 @@ import { BackHandler } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { DEFAULT_SESSION_SIZE, FIRST_SESSION_SIZE } from '@/core/session';
+import { DEFAULT_SESSION_SIZE } from '@/core/session';
 import type { SessionSize, StartLevel } from '@/core/session';
 import {
   loadChosenSessionSize,
@@ -17,24 +17,17 @@ import {
 import { listTargetLanguages } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
-import { StudySessionScreen } from '@/features/games/study-session-screen';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
 
-import { SaveProgress } from './save-progress';
+import { FirstSession } from './first-session';
 import { StepFrame } from './step-frame';
 import { LevelChoice, SizeChoice, Welcome } from './steps';
 
-type Step = 'welcome' | 'level' | 'size' | 'session' | 'offer';
-/** Where Android back and the chevron go. Null on the first step, and on the offer, which can only be left forwards. */
-const PREVIOUS: Record<Step, Step | null> = {
-  welcome: null,
-  level: 'welcome',
-  size: 'level',
-  session: 'size',
-  offer: null,
-};
+type Step = 'welcome' | 'level' | 'size' | 'session';
+/** Where Android back and the chevron go from a choice. Null on the first step; the session handles its own. */
+const PREVIOUS: Record<Step, Step | null> = { welcome: null, level: 'welcome', size: 'level', session: null };
 
 /** Onboarding is behind: Home takes its place. */
 const leave = () => router.replace('/');
@@ -89,18 +82,19 @@ function Steps({ start }: { start: Start }) {
     }, []),
   );
 
-  // Android back goes one step back; on the first step it does what it always does, and on the offer it skips it.
+  // Android back goes one step back; on the first step it does what it always does.
   useFocusEffect(
     useCallback(() => {
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
         const previous = PREVIOUS[step];
         if (previous !== null) setStep(previous);
-        if (step === 'offer') leave();
-        return previous !== null || step === 'offer';
+        return previous !== null;
       });
       return () => back.remove();
     }, [step]),
   );
+
+  const backToSize = useCallback(() => setStep('size'), []);
 
   const save = (write: () => Promise<void>, then: () => void) => {
     setFailed(false);
@@ -113,22 +107,10 @@ function Steps({ start }: { start: Start }) {
   const saveSize = () => save(() => saveSessionSize(db, size, new Date()), () => setStep('session'));
 
   if (step === 'session') {
-    return (
-      <StudySessionScreen
-        guided={{
-          size: FIRST_SESSION_SIZE,
-          onClose: () => setStep('size'),
-          onResults: finishOnboarding,
-          // A build without Supabase has no account to offer.
-          onContinue: client === null ? leave : () => setStep('offer'),
-        }}
-      />
-    );
+    return <FirstSession client={client} onClose={backToSize} onResults={finishOnboarding} onLeave={leave} />;
   }
-  if (step === 'offer' && client !== null) return <SaveProgress client={client} onLeave={leave} />;
 
   const previous = PREVIOUS[step];
-  const shown = step === 'level' || step === 'size' ? step : 'welcome';
   const actions = {
     welcome: (
       <>
@@ -138,7 +120,7 @@ function Steps({ start }: { start: Start }) {
     ),
     level: <Button variant="primary" label={t('onboarding.next')} onPress={saveLevel} />,
     size: <Button variant="primary" label={t('onboarding.finish')} onPress={saveSize} />,
-  }[shown];
+  }[step];
 
   return (
     <>

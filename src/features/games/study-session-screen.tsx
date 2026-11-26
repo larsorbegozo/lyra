@@ -131,15 +131,15 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
           )}
-          {phase.kind === 'results' && guided !== undefined && (
-            <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-          )}
-          {phase.kind === 'results' && guided === undefined && (
-            <>
-              <Button variant="primary" label={t('study.done')} onPress={close} />
-              <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
-            </>
-          )}
+          {phase.kind === 'results' &&
+            (guided !== undefined ? (
+              <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+            ) : (
+              <>
+                <Button variant="primary" label={t('study.done')} onPress={close} />
+                <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+              </>
+            ))}
           {(phase.kind === 'empty' || phase.kind === 'failed') && (
             <Button variant="primary" label={t('study.back')} onPress={close} />
           )}
