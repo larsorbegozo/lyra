@@ -12,6 +12,10 @@ Needs macOS (the built-in `afconvert` writes the .m4a files) and Python 3.10+ wi
 The model dir holds `kokoro-v1.0.fp16.onnx` and `voices-v1.0.bin`, from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 (never committed; they are large).
 Existing clips are kept; pass --force to render everything again (for example after changing the voice).
+
+A clip that Kokoro says badly gets an entry in the pack's `audio-fixes.json`, keyed by file name, with the `text` and/or
+`speed` to render it with instead, for example {"here.word.m4a": {"text": "Here.", "speed": 0.9}}. Every render uses
+these. Pass --fixes to render only the clips listed there again.
 """
 
 import argparse
@@ -29,6 +33,7 @@ SPEED = 1.0
 MODEL_FILE = "kokoro-v1.0.fp16.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 AAC_BITS_PER_SECOND = "48000"
+FIXES_FILE = "audio-fixes.json"
 PACKS_DIR = Path(__file__).resolve().parent.parent / "packs"
 
 
@@ -38,9 +43,23 @@ def slug(word_id: str, pack_prefix: str) -> str:
     return word_id[len(pack_prefix) + 1 :].replace(".", "_")
 
 
-def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path) -> None:
+def read_fixes(pack_dir: Path, clips: set[str]) -> dict[str, dict]:
+    """The pack's per-clip corrections. A typo must not be silently ignored, so unknown clips and keys stop the run."""
+    path = pack_dir / FIXES_FILE
+    if not path.exists():
+        return {}
+    fixes = json.loads(path.read_text(encoding="utf-8"))
+    for file, fix in fixes.items():
+        if file not in clips:
+            raise SystemExit(f"{FIXES_FILE}: the pack has no clip named {file!r}.")
+        if not fix or not set(fix) <= {"text", "speed"}:
+            raise SystemExit(f"{FIXES_FILE}: {file!r} needs `text` and/or `speed`, and nothing else.")
+    return fixes
+
+
+def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path, speed: float = SPEED) -> None:
     name, language = voice
-    samples, rate = kokoro.create(text, voice=name, speed=SPEED, lang=language)
+    samples, rate = kokoro.create(text, voice=name, speed=speed, lang=language)
     wav = destination.with_suffix(".wav")
     soundfile.write(wav, samples, rate)
     try:
@@ -56,7 +75,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("model_dir", type=Path)
     parser.add_argument("pack", help="pack folder name under content/packs, for example en-es")
-    parser.add_argument("--force", action="store_true", help="render clips that already exist again")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--force", action="store_true", help="render clips that already exist again")
+    which.add_argument("--fixes", action="store_true", help=f"render only the clips listed in {FIXES_FILE} again")
     args = parser.parse_args()
 
     pack_dir = PACKS_DIR / args.pack
@@ -77,10 +98,15 @@ def main() -> None:
         if "example" in word:
             jobs.append((word["example"], out / f"{name}.sentence.m4a"))
 
+    fixes = read_fixes(pack_dir, {destination.name for _, destination in jobs})
+    if args.fixes:
+        jobs = [job for job in jobs if job[1].name in fixes]
+
     for done, (text, destination) in enumerate(jobs, start=1):
-        if destination.exists() and not args.force:
+        if destination.exists() and not (args.force or args.fixes):
             continue
-        render(kokoro, text, voice, destination)
+        fix = fixes.get(destination.name, {})
+        render(kokoro, fix.get("text", text), voice, destination, fix.get("speed", SPEED))
         if done % 50 == 0:
             print(f"{done}/{len(jobs)}", flush=True)
     print(f"{len(jobs)} clips in {out}")
