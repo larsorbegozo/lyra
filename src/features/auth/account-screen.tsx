@@ -16,7 +16,7 @@ import { TextField } from '@/ui/text-field';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { CODE_LENGTH, looksLikeEmail, sendCode, signInWithCode, signOut } from './auth-api';
+import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
 import { LegalLinks } from './legal-links';
 import { MINIMUM_AGE, TERMS_VERSION } from './terms';
@@ -77,7 +77,7 @@ function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAcc
     else {
       // A code that did not work is cleared, so the next one can be typed straight away.
       const check = async () => {
-        const result = await signInWithCode(auth, address, digits);
+        const result = await verifyCode(auth, address, digits);
         if (result.failure === null) onAccepted(result.userId);
         else setCode('');
         return result.failure;

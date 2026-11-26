@@ -43,7 +43,7 @@ describe('the calls', () => {
     test.failNext(ERRORS.rateLimited);
     expect(await sendCode(test.auth, 'ana@example.com')).toBe('rate-limited');
     test.failNext(ERRORS.expired);
-    expect(await verifyCode(test.auth, 'ana@example.com', '123456')).toBe('wrong-code');
+    expect(await verifyCode(test.auth, 'ana@example.com', '123456')).toEqual({ failure: 'wrong-code' });
   });
 
   it('signs out of this phone only', async () => {
