@@ -9,7 +9,7 @@ import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
-import { licensePage } from './app-credits';
+import { FONT_CREDITS, licensePage } from './app-credits';
 import { CreditsScreen } from './credits-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -44,8 +44,8 @@ describe('CreditsScreen', () => {
     expect(screen.getByText('Tipografía Figtree')).toBeOnTheScreen();
   });
 
-  it('has a license page for every license the bundled packs name', () => {
-    for (const source of sources) expect(licensePage(source.license)).toBeDefined();
+  it('has a license page for every license the app and its packs name', () => {
+    for (const { license } of [...sources, ...FONT_CREDITS]) expect(licensePage(license)).toBeDefined();
   });
 
   it('opens a source in the in-app browser and closes', async () => {

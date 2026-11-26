@@ -20,7 +20,10 @@ interface CreditEntryProps {
 /** One credited source: what it is, who to credit, its license and links to both. */
 export function CreditEntry({ title, attribution, license, sourceUrl }: CreditEntryProps) {
   const { t } = useTranslation();
-  const licenseUrl = licensePage(license);
+  const links = [
+    { label: t('credits.source'), url: sourceUrl },
+    { label: t('credits.readLicense'), url: licensePage(license) },
+  ];
   return (
     <View style={styles.entry}>
       <ThemedText variant="bodyStrong">{title}</ThemedText>
@@ -29,21 +32,11 @@ export function CreditEntry({ title, attribution, license, sourceUrl }: CreditEn
         {t('credits.license', { license })}
       </ThemedText>
       <View style={styles.links}>
-        {sourceUrl !== undefined && (
-          <Button
-            variant="ghost"
-            label={t('credits.source')}
-            accessibilityHint={title}
-            onPress={() => openWebPage(sourceUrl)}
-          />
-        )}
-        {licenseUrl !== undefined && (
-          <Button
-            variant="ghost"
-            label={t('credits.readLicense')}
-            accessibilityHint={title}
-            onPress={() => openWebPage(licenseUrl)}
-          />
+        {links.map(
+          ({ label, url }) =>
+            url !== undefined && (
+              <Button key={label} variant="ghost" label={label} accessibilityHint={title} onPress={() => openWebPage(url)} />
+            ),
         )}
       </View>
     </View>
