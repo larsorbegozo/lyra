@@ -113,11 +113,12 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'audio',
     'exampleAudio',
     'image',
+    'soundsLike',
   ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
   const term = c.text(o.term, `${path}.term`);
-  const translations = parseTranslations(o.translations, `${path}.translations`, c);
+  const translations = parseTextList(o.translations, `${path}.translations`, c);
   const hint = c.optionalText(o.hint, `${path}.hint`);
   const example = c.optionalText(o.example, `${path}.example`);
   const exampleTranslation = c.optionalText(o.exampleTranslation, `${path}.exampleTranslation`);
@@ -130,8 +131,10 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.exampleAudio`, 'needs an "example" to record');
   }
   const image = c.optionalAsset(o.image, `${path}.image`);
+  const soundsLike =
+    o.soundsLike === undefined ? undefined : (parseTextList(o.soundsLike, `${path}.soundsLike`, c) ?? undefined);
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {
@@ -145,7 +148,7 @@ function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | nul
   return { id, title, wordIds };
 }
 
-function parseTranslations(raw: unknown, path: string, c: Checker): readonly string[] | null {
+function parseTextList(raw: unknown, path: string, c: Checker): readonly string[] | null {
   const items = c.list(raw, path);
   if (!items) return null;
   const texts = items.map((item, i) => c.text(item, `${path}[${i}]`));

@@ -13,6 +13,7 @@ const word = (id: string, chapterId: string | null): StoredWord => ({
   exampleTranslation: null,
   audio: null,
   exampleAudio: null,
+  soundsLike: [],
   packId: 'en:es',
   chapterId,
 });

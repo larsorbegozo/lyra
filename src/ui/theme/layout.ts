@@ -23,6 +23,8 @@ export const size = {
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,
+  /** The button a listening game is built around. */
+  audioHero: 96,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */
   mascotSm: 48,
   mascotMd: 96,

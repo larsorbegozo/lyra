@@ -41,6 +41,11 @@ export interface PackWord {
   exampleAudio?: string;
   /** Path of an image inside the pack, relative to the pack folder. */
   image?: string;
+  /**
+   * Other terms of the target language that sound the same as this one (`here` / `hear`). A learner who only hears the
+   * word cannot tell them apart, so a listening game never offers their meaning as a wrong answer.
+   */
+  soundsLike?: readonly string[];
 }
 
 /**

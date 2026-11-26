@@ -2,7 +2,7 @@
   "formatVersion": 2,
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 4,
+  "version": 5,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -308,7 +308,10 @@
       "example": "Where is my refund?",
       "exampleTranslation": "¿Dónde está mi reembolso?",
       "audio": "audio/where.word.m4a",
-      "exampleAudio": "audio/where.sentence.m4a"
+      "exampleAudio": "audio/where.sentence.m4a",
+      "soundsLike": [
+        "wear"
+      ]
     },
     {
       "id": "en-es.thing",
@@ -364,7 +367,10 @@
       "example": "Even if you're right, what's the difference?",
       "exampleTranslation": "Aunque tú tengas razón, ¿qué más da?",
       "audio": "audio/right_correct.word.m4a",
-      "exampleAudio": "audio/right_correct.sentence.m4a"
+      "exampleAudio": "audio/right_correct.sentence.m4a",
+      "soundsLike": [
+        "write"
+      ]
     },
     {
       "id": "en-es.right.side",
@@ -377,7 +383,10 @@
       "example": "Gas on the right, brake on the left.",
       "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda.",
       "audio": "audio/right_side.word.m4a",
-      "exampleAudio": "audio/right_side.sentence.m4a"
+      "exampleAudio": "audio/right_side.sentence.m4a",
+      "soundsLike": [
+        "write"
+      ]
     },
     {
       "id": "en-es.how",
@@ -447,7 +456,10 @@
       "example": "Yes, I live here.",
       "exampleTranslation": "Sí, yo vivo aquí.",
       "audio": "audio/here.word.m4a",
-      "exampleAudio": "audio/here.sentence.m4a"
+      "exampleAudio": "audio/here.sentence.m4a",
+      "soundsLike": [
+        "hear"
+      ]
     },
     {
       "id": "en-es.many",
@@ -670,7 +682,10 @@
       "example": "I wrote an essay.",
       "exampleTranslation": "Yo escribí un ensayo.",
       "audio": "audio/write.word.m4a",
-      "exampleAudio": "audio/write.sentence.m4a"
+      "exampleAudio": "audio/write.sentence.m4a",
+      "soundsLike": [
+        "right"
+      ]
     },
     {
       "id": "en-es.same",
@@ -1148,7 +1163,10 @@
       "example": "Do you hear birds?",
       "exampleTranslation": "¿Tú oyes pájaros?",
       "audio": "audio/hear.word.m4a",
-      "exampleAudio": "audio/hear.sentence.m4a"
+      "exampleAudio": "audio/hear.sentence.m4a",
+      "soundsLike": [
+        "here"
+      ]
     },
     {
       "id": "en-es.question",
@@ -2531,7 +2549,10 @@
       "example": "I'm waiting for payday.",
       "exampleTranslation": "Yo estoy esperando el día de pago.",
       "audio": "audio/wait.word.m4a",
-      "exampleAudio": "audio/wait.sentence.m4a"
+      "exampleAudio": "audio/wait.sentence.m4a",
+      "soundsLike": [
+        "weight"
+      ]
     },
     {
       "id": "en-es.toward",
@@ -3145,7 +3166,10 @@
       "example": "I don't wear shoes.",
       "exampleTranslation": "Yo no uso zapatos.",
       "audio": "audio/wear.word.m4a",
-      "exampleAudio": "audio/wear.sentence.m4a"
+      "exampleAudio": "audio/wear.sentence.m4a",
+      "soundsLike": [
+        "where"
+      ]
     },
     {
       "id": "en-es.rest",
@@ -4290,7 +4314,10 @@
       "example": "How can I lose weight fast?",
       "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
       "audio": "audio/weight.word.m4a",
-      "exampleAudio": "audio/weight.sentence.m4a"
+      "exampleAudio": "audio/weight.sentence.m4a",
+      "soundsLike": [
+        "wait"
+      ]
     },
     {
       "id": "en-es.magazine",

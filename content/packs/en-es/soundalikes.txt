@@ -1,0 +1,6 @@
+# Words of this pack that sound the same, one group per line: term | term
+# A listening game never offers one's meaning as a wrong answer while the other plays (design/DESIGN.md §14).
+here | hear
+right | write
+wear | where
+wait | weight

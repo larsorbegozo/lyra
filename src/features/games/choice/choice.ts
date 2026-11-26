@@ -21,15 +21,18 @@ export const translationOf = (word: StoredWord): string => word.translations.joi
 /**
  * Other words to offer next to the right one. A distractor never shares a translation with the answer or with another
  * distractor (a synonym would make two options right), and never has the same term (the options would read the same
- * in a game that shows terms). With too few other words, fewer.
+ * in a game that shows terms). With too few other words, fewer. `alsoRight` are words whose meaning would be a fair
+ * answer too (for a game that only plays the word, the ones that sound the same): none of theirs is offered either.
  */
 export function pickDistractors(
   word: StoredWord,
   others: readonly StoredWord[],
   random: () => number = Math.random,
+  alsoRight: readonly StoredWord[] = [],
 ): StoredWord[] {
-  const translations = new Set(word.translations.map(meaningKey));
-  const terms = new Set([meaningKey(word.term)]);
+  const right = [word, ...alsoRight];
+  const translations = new Set(right.flatMap((w) => w.translations).map(meaningKey));
+  const terms = new Set(right.map((w) => meaningKey(w.term)));
   const picked: StoredWord[] = [];
   for (const other of shuffle(others, random)) {
     if (picked.length === OPTION_COUNT - 1) break;
@@ -48,8 +51,9 @@ export function planChoiceOptions(
   others: readonly StoredWord[],
   textOf: (word: StoredWord) => string,
   random: () => number = Math.random,
+  alsoRight: readonly StoredWord[] = [],
 ): ChoiceOption[] {
-  const options = [word, ...pickDistractors(word, others, random)].map((w) => ({ wordId: w.id, text: textOf(w) }));
+  const options = [word, ...pickDistractors(word, others, random, alsoRight)].map((w) => ({ wordId: w.id, text: textOf(w) }));
   return shuffle(options, random);
 }
 
