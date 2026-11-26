@@ -14,8 +14,6 @@ export interface SessionItem {
 export const SESSION_SIZES = [10, 20, 30] as const;
 export type SessionSize = (typeof SESSION_SIZES)[number];
 export const DEFAULT_SESSION_SIZE: SessionSize = 20;
-/** Onboarding's first session is short: 5 to 8 new words (design/DESIGN.md §14). */
-export const FIRST_SESSION_SIZE = 6;
 
 /** A typical pace, for telling a learner how long a size takes before there is any pace of their own. */
 const SECONDS_PER_ITEM = 15;
@@ -24,6 +22,12 @@ export const estimateSessionMinutes = (size: SessionSize): number => Math.round(
 /** What the learner says they know when they start (design/DESIGN.md §14, Onboarding). */
 export const START_LEVELS = ['from-zero', 'know-some'] as const;
 export type StartLevel = (typeof START_LEVELS)[number];
+
+/**
+ * Onboarding's first session is short, 5 to 8 new words (design/DESIGN.md §14): longer for someone who knows some,
+ * whose words are asked before they are taught and so go faster.
+ */
+export const firstSessionSize = (level: StartLevel): number => (level === 'know-some' ? 8 : 6);
 
 /** Due reviews take at most this share of a session, so new words always get room. */
 export const REVIEW_SHARE = 0.6;

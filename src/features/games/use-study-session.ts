@@ -4,6 +4,7 @@ import { useWindowDimensions } from 'react-native';
 import type { GameResult } from '@/core/learning';
 import { isSessionComplete, startSession } from '@/core/session';
 import type { SessionState } from '@/core/session';
+import { loadStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
@@ -51,6 +52,8 @@ interface Live {
   words: Map<string, StoredWord>;
   others: StoredWord[];
   introduced: Set<string>;
+  /** A learner who said they know some is asked a new word before being taught it. */
+  askFirst: boolean;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
   /** The sky as the session found it, for the results screen to show what the session changed. */
@@ -85,6 +88,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     words: new Map(),
     others: [],
     introduced: new Set(),
+    askFirst: false,
     firstAnswers: new Map(),
     skyBefore: null,
     saving: Promise.resolve(),
@@ -116,7 +120,10 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       finish().catch(fail);
       return;
     }
-    const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, { fontScale });
+    const plan = planRound(GAMES, state.session, state.words, state.others, state.introduced, {
+      fontScale,
+      askFirst: state.askFirst,
+    });
     plan.intro.forEach((word) => state.introduced.add(word.id));
     state.roundNumber += 1;
     const [card, ...remaining] = plan.intro;
@@ -137,11 +144,16 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, pool] = await Promise.all([getWords(db, ids), listWords(db, OTHERS_POOL + ids.length)]);
+    const [words, pool, level] = await Promise.all([
+      getWords(db, ids),
+      listWords(db, OTHERS_POOL + ids.length),
+      loadStartLevel(db),
+    ]);
     state.session = next;
     state.words = words;
     state.others = pool.filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
+    state.askFirst = level === 'know-some';
     state.skyBefore = await readSky(db);
     setSession(next);
     advance();

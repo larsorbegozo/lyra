@@ -1,7 +1,7 @@
 import { isValidElement } from 'react';
 
 import type { GameResult } from '@/core/learning';
-import { startSession } from '@/core/session';
+import { recordAnswer, startSession } from '@/core/session';
 import type { StoredWord } from '@/data/word-repository';
 
 import { defineGame } from './game';
@@ -120,5 +120,28 @@ describe('defineGame', () => {
     expect(() => boardProps(plan.round, () => undefined).onAnswer({ ...answer, wordId: 'f1' })).toThrow(
       'does not rate',
     );
+  });
+});
+
+describe('planRound for a learner who knows some', () => {
+  const games = [fakeGame('g', ['new', 'review', 'retry'], 1)];
+  const askFirst = { ...context, askFirst: true };
+  const session = startSession([testItem('w1', 'new'), testItem('w2', 'new')]);
+
+  it('asks a new word without introducing it', () => {
+    const plan = planRound(games, session, words, [], new Set(), askFirst);
+    expect(plan.round.wordIds).toEqual(['w1']);
+    expect(plan.intro).toEqual([]);
+  });
+
+  it('teaches a missed new word before the next round, once', () => {
+    const { state } = recordAnswer(session, 'w1', false);
+    expect(planRound(games, state, words, [], new Set(), askFirst).intro.map((word) => word.id)).toEqual(['w1']);
+    expect(planRound(games, state, words, [], new Set(['w1']), askFirst).intro).toEqual([]);
+  });
+
+  it('shows no card for a review that was missed', () => {
+    const { state } = recordAnswer(startSession([testItem('w1', 'review')]), 'w1', false);
+    expect(planRound(games, state, words, [], new Set(), askFirst).intro).toEqual([]);
   });
 });

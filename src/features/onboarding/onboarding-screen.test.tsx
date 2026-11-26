@@ -96,7 +96,7 @@ describe('OnboardingScreen', () => {
 
     expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Empiezo de cero' })).toBeChecked();
-    await press('Sé algo', 'radio');
+    await press('Sé algo. Te preguntamos cada palabra antes de enseñártela.', 'radio');
     await press('Seguir');
 
     expect(await screen.findByText('Unos 5 minutos.')).toBeOnTheScreen();
@@ -106,7 +106,7 @@ describe('OnboardingScreen', () => {
     expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
     await press('Empezar');
 
-    expect(await screen.findByText('session of 6')).toBeOnTheScreen();
+    expect(await screen.findByText('session of 8')).toBeOnTheScreen();
     expect(await loadSessionSize(db)).toBe(10);
     expect(await loadOnboardingDone(db)).toBe(false);
   });
@@ -180,7 +180,7 @@ describe('OnboardingScreen', () => {
       handled = pressBack();
     });
     expect(handled).toBe(true);
-    expect(screen.getByRole('radio', { name: 'Sé algo' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: /^Sé algo/ })).toBeChecked();
 
     await press('Atrás');
     expect(screen.getByRole('button', { name: 'Ya tengo cuenta' })).toBeOnTheScreen();
