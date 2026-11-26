@@ -1,10 +1,10 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, StyleSheet } from 'react-native';
+import { BackHandler } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { DEFAULT_SESSION_SIZE, estimateSessionMinutes, SESSION_SIZES } from '@/core/session';
+import { DEFAULT_SESSION_SIZE } from '@/core/session';
 import type { SessionSize, StartLevel } from '@/core/session';
 import {
   loadSessionSize,
@@ -17,17 +17,11 @@ import { listTargetLanguages } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { useDatabase } from '@/features/startup/database-provider';
-import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
-import { ChoiceList } from '@/ui/choice-list';
-import { MascotSlot } from '@/ui/mascot-slot';
-import { NightSky } from '@/ui/night-sky';
-import { SegmentedControl } from '@/ui/segmented-control';
-import { size as sizes, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { hasLanguageName } from './language-name';
 import { StepFrame } from './step-frame';
+import { LevelChoice, SizeChoice, Welcome } from './steps';
 
 type Step = 'welcome' | 'level' | 'size';
 const PREVIOUS: Record<Step, Step | null> = { welcome: null, level: 'welcome', size: 'level' };
@@ -40,6 +34,8 @@ interface Start {
   /** The only language there is to learn, or null when there is none or more than one. */
   language: string | null;
 }
+
+const FRESH: Start = { step: 'welcome', level: 'from-zero', size: DEFAULT_SESSION_SIZE, language: null };
 
 /** Calls `onSignIn` when someone signs in while this is mounted (not when they already were). */
 function SignInWatcher({ client, onSignIn }: { client: SupabaseClient; onSignIn: () => void }) {
@@ -69,11 +65,15 @@ function Steps({ start }: { start: Start }) {
       console.error('The end of onboarding could not be saved.', error),
     );
   }, [db]);
+  useFocusEffect(
+    useCallback(() => {
+      if (signedIn.current) router.replace('/');
+    }, []),
+  );
 
   // Android back goes one step back; on the first step it does what it always does.
   useFocusEffect(
     useCallback(() => {
-      if (signedIn.current) router.replace('/');
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
         const previous = PREVIOUS[step];
         if (previous !== null) setStep(previous);
@@ -90,71 +90,7 @@ function Steps({ start }: { start: Start }) {
       setFailed(true);
     });
   };
-
-  const error = failed && (
-    <ThemedText variant="body" color="wrong" accessibilityLiveRegion="polite">
-      {t('onboarding.saveFailed')}
-    </ThemedText>
-  );
-  const back = () => setStep(PREVIOUS[step] ?? step);
-  const watcher = client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />;
-
-  if (step === 'welcome') {
-    return (
-      <StepFrame
-        key={step}
-        actions={
-          <>
-            <Button variant="primary" label={t('onboarding.start')} onPress={() => setStep('level')} />
-            <Button variant="ghost" label={t('onboarding.haveAccount')} onPress={() => router.push('/account')} />
-          </>
-        }
-      >
-        {watcher}
-        <NightSky style={styles.sky}>
-          <MascotSlot size="lg" />
-        </NightSky>
-        <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
-          {APP_NAME}
-        </ThemedText>
-        <ThemedText variant="body" color="textMuted" style={styles.centered}>
-          {t('onboarding.tagline')}
-        </ThemedText>
-      </StepFrame>
-    );
-  }
-
-  if (step === 'level') {
-    const next = () => save(() => saveStartLevel(db, level, new Date()), () => setStep('size'));
-    return (
-      <StepFrame
-        key={step}
-        onBack={back}
-        actions={<Button variant="primary" label={t('onboarding.next')} onPress={next} />}
-      >
-        {watcher}
-        <ThemedText variant="title" accessibilityRole="header">
-          {t('onboarding.levelTitle')}
-        </ThemedText>
-        {start.language !== null && hasLanguageName(start.language) && (
-          <ThemedText variant="body" color="textMuted">
-            {t('onboarding.learning', { language: t(`languages.${start.language}`) })}
-          </ThemedText>
-        )}
-        <ChoiceList
-          options={[
-            { value: 'from-zero', label: t('onboarding.fromZero') },
-            { value: 'know-some', label: t('onboarding.knowSome') },
-          ]}
-          value={level}
-          onChange={setLevel}
-          accessibilityLabel={t('onboarding.levelTitle')}
-        />
-        {error}
-      </StepFrame>
-    );
-  }
-
+  const saveLevel = () => save(() => saveStartLevel(db, level, new Date()), () => setStep('size'));
   const finish = () =>
     save(
       async () => {
@@ -163,26 +99,33 @@ function Steps({ start }: { start: Start }) {
       },
       () => router.replace('/'),
     );
+
+  const previous = PREVIOUS[step];
+  const actions = {
+    welcome: (
+      <>
+        <Button variant="primary" label={t('onboarding.start')} onPress={() => setStep('level')} />
+        <Button variant="ghost" label={t('onboarding.haveAccount')} onPress={() => router.push('/account')} />
+      </>
+    ),
+    level: <Button variant="primary" label={t('onboarding.next')} onPress={saveLevel} />,
+    size: <Button variant="primary" label={t('onboarding.finish')} onPress={finish} />,
+  }[step];
+
   return (
-    <StepFrame key={step} onBack={back} actions={<Button variant="primary" label={t('onboarding.finish')} onPress={finish} />}>
-      {watcher}
-      <ThemedText variant="title" accessibilityRole="header">
-        {t('onboarding.sizeTitle')}
-      </ThemedText>
-      <ThemedText variant="body" color="textMuted">
-        {t('onboarding.sizeIntro')}
-      </ThemedText>
-      <SegmentedControl
-        options={SESSION_SIZES.map((value) => ({ value, label: String(value) }))}
-        value={size}
-        onChange={setSize}
-        accessibilityLabel={t('onboarding.sizeTitle')}
-      />
-      <ThemedText variant="body" accessibilityLiveRegion="polite" style={styles.centered}>
-        {t('onboarding.minutes', { count: estimateSessionMinutes(size) })}
-      </ThemedText>
-      {error}
-    </StepFrame>
+    <>
+      {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
+      <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
+        {step === 'welcome' && <Welcome />}
+        {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
+        {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
+        {failed && (
+          <ThemedText variant="body" color="wrong" accessibilityLiveRegion="polite">
+            {t('onboarding.saveFailed')}
+          </ThemedText>
+        )}
+      </StepFrame>
+    </>
   );
 }
 
@@ -201,14 +144,14 @@ export function OnboardingScreen() {
         if (!active) return;
         setStart({
           step: level === null ? 'welcome' : 'size',
-          level: level ?? 'from-zero',
+          level: level ?? FRESH.level,
           size,
           language: languages.length === 1 ? languages[0] : null,
         });
       },
       (error: unknown) => {
         console.error('The earlier onboarding choices could not be read.', error);
-        if (active) setStart({ step: 'welcome', level: 'from-zero', size: DEFAULT_SESSION_SIZE, language: null });
+        if (active) setStart(FRESH);
       },
     );
     return () => {
@@ -223,9 +166,3 @@ export function OnboardingScreen() {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  // Takes the room the text leaves, and never less than the mascot with some sky around it.
-  sky: { flexGrow: 1, minHeight: sizes.mascotLg + space.s10 },
-  centered: { textAlign: 'center' },
-});
