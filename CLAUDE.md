@@ -129,6 +129,13 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   Supabase URL and anon key may use them, in `.env.local` (gitignored). Never the `service_role` key, a database password or
   a signing key. Never paste them into a chat either.
 
+### Privacy and legal pages
+- What the app collects, stores or sends, and who receives it, is written in `legal/pages/privacy.html`. A change to any of
+  these (a new field on an event, an analytics or crash tool, a new provider, a new permission such as the microphone or
+  location) updates the privacy policy in the same pull request, and `legal/legal.json` holds the contact address, the
+  responsible person and the dates. Never add a tracking, advertising or analytics tool without Lars's approval, which is a
+  dependency decision and a privacy one.
+
 ### Languages
 - Three languages are always separate things: the **target language** (what is taught), the **learner's language** (what
   translations and explanations are written in) and the **interface language** (the app's UI text). Today they are English,

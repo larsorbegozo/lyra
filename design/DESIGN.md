@@ -717,5 +717,6 @@ fixed for them:
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
   visuals carry the feedback.
-- Terms of use and privacy notice: a new account must accept them (and Google Play needs a privacy policy and an in-app way
-  to delete the account). Not written or designed yet; they come before the closed test. Minimum age is 13 (`CLAUDE.md`).
+- Terms of use and privacy notice: written as web pages in `legal/` (`docs/ARCHITECTURE.md`, Legal pages). Still to design
+  and build: a new account must accept them when it is created (a checkbox with the minimum age and links to both pages), and
+  Cuenta links to them. They come before the closed test. Minimum age is 13 (`CLAUDE.md`).
