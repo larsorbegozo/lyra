@@ -15,7 +15,8 @@ const PULSE_LOW = 0.45;
 const PULSE_HALF_MS = 1100;
 
 /**
- * A value that pulses between 1 and `PULSE_LOW` while `active` (for the stars that are due) until the screen is left. It stays still with reduce
+ * A value that pulses between 1 and `PULSE_LOW` while `active` (the stars that are due, or a few twinkling in a night
+ * sky) until the screen is left. It stays still with reduce
  * motion, and stops by itself if the phone cannot keep 45 fps (the stars then hold full strength).
  */
 export function useAmbientPulse(active: boolean) {

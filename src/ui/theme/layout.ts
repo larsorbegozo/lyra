@@ -23,6 +23,10 @@ export const size = {
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,
+  /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */
+  mascotSm: 48,
+  mascotMd: 96,
+  mascotLg: 200,
 } as const;
 
 /** Scale of a pressed element (the press-down). */

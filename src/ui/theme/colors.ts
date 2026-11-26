@@ -165,6 +165,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('textMuted', 'surface'),
   textOn('textMuted', 'surfaceRaised'),
   textOn('textMuted', 'surfaceSunken'),
+  textOn('textMuted', 'primarySoft'),
   // Actions.
   textOn('onPrimary', 'primary'),
   textOn('onPrimary', 'primaryPressed'),

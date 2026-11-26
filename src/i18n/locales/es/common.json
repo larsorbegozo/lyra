@@ -66,7 +66,10 @@
     "checkboxLabel": "Una casilla con una frase bastante larga para ver cómo se parte en varias líneas",
     "checkboxError": "Así se ve cuando falta marcarla.",
     "disabled": "Desactivado",
-    "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas"
+    "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas",
+    "segments": "Segmentos",
+    "choices": "Opciones",
+    "nightSky": "Cielo y mascota"
   },
   "wordMatch": {
     "prompt": "Une cada palabra con su traducción.",

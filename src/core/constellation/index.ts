@@ -5,6 +5,7 @@ export {
   layoutStars,
   nearestStar,
   learningOrder,
+  scatterStars,
   starLevel,
 } from './constellation';
 export type { PlacedStar, Point, StarLevel } from './constellation';

@@ -6,6 +6,7 @@ import {
   layoutStars,
   learningOrder,
   nearestStar,
+  scatterStars,
   starLevel,
 } from './constellation';
 
@@ -134,5 +135,15 @@ describe('nearestStar', () => {
   it('picks nothing when the tap is out of reach of every star', () => {
     expect(nearestStar(stars, { x: 200, y: 200 }, 32)).toBeNull();
     expect(nearestStar([], { x: 0, y: 0 }, 32)).toBeNull();
+  });
+});
+
+describe('scatterStars', () => {
+  it('scatters the same sky for the same seed, inside the card', () => {
+    const sky = scatterStars(40, 'welcome');
+    expect(sky).toHaveLength(40);
+    expect(scatterStars(40, 'welcome')).toEqual(sky);
+    expect(scatterStars(40, 'other')).not.toEqual(sky);
+    expect(sky.every(({ x, y }) => x >= 0 && x < 1 && y >= 0 && y < 1)).toBe(true);
   });
 });

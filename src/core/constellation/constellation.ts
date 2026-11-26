@@ -90,6 +90,15 @@ export function layoutStars(ids: readonly string[]): Point[] {
   return placed;
 }
 
+/**
+ * `count` points scattered over a card, for a decorative night sky that holds no data. The same seed always gives the
+ * same sky.
+ */
+export function scatterStars(count: number, seed: string): Point[] {
+  const random = seeded(hash(seed));
+  return Array.from({ length: count }, () => ({ x: random(), y: random() }));
+}
+
 export type StarLevel = 0 | 1 | 2 | 3;
 
 const BASE_LEVEL: Record<WordState, StarLevel> = { new: 0, learning: 1, familiar: 2, mastered: 3 };
