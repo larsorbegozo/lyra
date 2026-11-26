@@ -6,13 +6,11 @@ import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
 import { loadCard, loadSessionCandidates, loadWordPackInfo, saveAnswer } from '@/data/review-repository';
+import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 
-/** Items in a session until the learner picks 10 / 20 / 30 in settings (design/DESIGN.md §14). */
-export const DEFAULT_SESSION_SIZE = 20;
-
 export interface SessionRunner {
-  /** Plans an Aprender session from what is due and what is new right now. */
+  /** Plans an Aprender session from what is due and what is new right now, of the learner's session size unless given. */
   begin(size?: number): Promise<SessionState>;
   /**
    * Takes a game's result for one word. The first attempt at a word in the session becomes a review event and an
@@ -26,12 +24,9 @@ export interface SessionRunner {
  * The items of the next Aprender session, as `begin()` will plan them. Home uses it to say what the session holds, so
  * the card and the session can never disagree.
  */
-export async function planNextSession(
-  db: SqlDatabase,
-  now: Date,
-  size: number = DEFAULT_SESSION_SIZE,
-): Promise<SessionItem[]> {
-  return planSession(await loadSessionCandidates(db, now, size), size);
+export async function planNextSession(db: SqlDatabase, now: Date, size?: number): Promise<SessionItem[]> {
+  const items = size ?? (await loadSessionSize(db));
+  return planSession(await loadSessionCandidates(db, now, items), items);
 }
 
 interface RunnerOptions {
@@ -44,7 +39,7 @@ interface RunnerOptions {
 export async function openSessionRunner({ db, now }: RunnerOptions): Promise<SessionRunner> {
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   return {
-    async begin(size = DEFAULT_SESSION_SIZE) {
+    async begin(size) {
       return startSession(await planNextSession(db, now(), size));
     },
     async submit(state, result) {

@@ -106,6 +106,14 @@ as versioned files from Supabase Storage.
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
+## Local settings (built 25 November 2026)
+
+The learner's choices for one phone (today the session size) live in the `local_settings` table: one row per key,
+overwritten when the choice changes, read and validated by `src/data/settings-repository.ts`. They are never synced or
+sent anywhere. A missing or nonsensical value means the default, so a preference never blocks studying. There is no
+setting for the language pair yet: with a second pair, sessions, the word list, the sky and stats must start filtering
+by it together.
+
 ## Pack distribution (decided 25 November 2026, built after phase 6, when the second language pair arrives)
 
 The app ships one small starter pack; every other pack is downloaded when the learner chooses that language, so a

@@ -10,6 +10,11 @@ export interface SessionItem {
   retry: boolean;
 }
 
+/** The session sizes a learner can pick, in items (design/DESIGN.md §14). */
+export const SESSION_SIZES = [10, 20, 30] as const;
+export type SessionSize = (typeof SESSION_SIZES)[number];
+export const DEFAULT_SESSION_SIZE: SessionSize = 20;
+
 /** Due reviews take at most this share of a session, so new words always get room. */
 export const REVIEW_SHARE = 0.6;
 /** A wrong word comes back this many items later (or at the end of a shorter session). */

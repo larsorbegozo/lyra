@@ -1,15 +1,16 @@
 import { createScheduler, replayEvents } from '@/core/learning';
 import type { GameResult, Scheduler } from '@/core/learning';
-import { isSessionComplete } from '@/core/session';
+import { DEFAULT_SESSION_SIZE, isSessionComplete } from '@/core/session';
 import type { SessionState } from '@/core/session';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { listCards, listReviewEvents } from '@/data/review-repository';
+import { saveSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 
-import { DEFAULT_SESSION_SIZE, openSessionRunner } from './session-runner';
+import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
 
 let scheduler: Scheduler;
@@ -74,6 +75,13 @@ describe('session runner', () => {
     }
     // The cache is never the source of truth: replaying the stored events gives the same cards.
     expect(replayEvents(scheduler, events)).toEqual(cards);
+  });
+
+  it("plans the learner's session size unless one is asked for", async () => {
+    const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
+    await saveSessionSize(db, 10, new Date('2026-02-01T08:00:00.000Z'));
+    expect((await runner.begin()).queue).toHaveLength(10);
+    expect((await runner.begin(6)).queue).toHaveLength(6);
   });
 
   it('puts the words that are due first in the next session', async () => {
