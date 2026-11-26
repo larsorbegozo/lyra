@@ -50,7 +50,7 @@ export function DeleteAccountView({
 
   async function deleteEverything(email: string, digits: string): Promise<AuthFailure | null> {
     if (!serverDone.current) {
-      const checked = await verifyCode(client.auth, email, digits);
+      const checked = (await verifyCode(client.auth, email, digits)).failure;
       if (checked !== null) {
         setCode('');
         return checked;

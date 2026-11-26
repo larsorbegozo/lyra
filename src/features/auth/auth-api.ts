@@ -74,10 +74,14 @@ export async function deleteAccountOnServer(client: DeleteAccountClient): Promis
   return status >= 500 ? 'server' : 'unknown';
 }
 
+/** The account a code signed in to, or why it did not. */
+export type SignInResult = { failure: null; userId: string } | { failure: AuthFailure };
+
 /** Checks the code. On success the session is stored on the phone and `onAuthStateChange` reports it. */
-export async function verifyCode(auth: AuthClient, email: string, code: string): Promise<AuthFailure | null> {
-  const { error } = await auth.verifyOtp({ email, token: code, type: 'email' });
-  return error ? failed(error, 'verify') : null;
+export async function verifyCode(auth: AuthClient, email: string, code: string): Promise<SignInResult> {
+  const { data, error } = await auth.verifyOtp({ email, token: code, type: 'email' });
+  if (error) return { failure: failed(error, 'verify') };
+  return data.user ? { failure: null, userId: data.user.id } : { failure: 'unknown' };
 }
 
 /** Signs out of this phone only. Nothing the learner studied is removed: events and cards stay in SQLite. */

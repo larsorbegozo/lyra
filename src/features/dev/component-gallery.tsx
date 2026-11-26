@@ -12,6 +12,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
+import { Checkbox } from '@/ui/checkbox';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
 import type { AnswerOutcome } from '@/ui/feedback-sheet';
 import { SessionHeader } from '@/ui/session-header';
@@ -70,6 +71,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
   const words = useSampleWords();
   const { play, isPlaying } = useClipPlayer();
   const [done, setDone] = useState(3);
+  const [ticked, setTicked] = useState(true);
   const [states, setStates] = useState<Record<string, AnswerTileState>>({});
   const [feedback, setFeedback] = useState<AnswerOutcome | null>(null);
 
@@ -102,6 +104,10 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <Button variant="danger" label={t('dev.danger')} onPress={() => undefined} />
         <Button variant="secondary" label={t('dev.disabled')} disabled onPress={() => undefined} />
         <Button variant="secondary" label={t('dev.longLabel')} onPress={() => undefined} />
+
+        <ThemedText variant="title">{t('dev.checkbox')}</ThemedText>
+        <Checkbox label={t('dev.checkboxLabel')} checked={ticked} onChange={setTicked} />
+        <Checkbox label={t('dev.checkboxLabel')} checked={false} onChange={setTicked} error={t('dev.checkboxError')} />
 
         <ThemedText variant="title">{t('dev.tiles')}</ThemedText>
         <ThemedText variant="caption" color="textMuted">

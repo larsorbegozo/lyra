@@ -5,7 +5,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { recordTermsAcceptance } from '@/data/terms-acceptance';
+import { requestSync } from '@/features/sync/syncer';
+import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
+import { Checkbox } from '@/ui/checkbox';
 import { CodeField } from '@/ui/code-field';
 import { ScreenHeader } from '@/ui/screen-header';
 import { TextField } from '@/ui/text-field';
@@ -14,6 +18,8 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
+import { LegalLinks } from './legal-links';
+import { MINIMUM_AGE, TERMS_VERSION } from './terms';
 import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
 import { useAuthSession } from './use-auth-session';
 import { useSupabaseClient } from './use-supabase-client';
@@ -31,12 +37,18 @@ function Card({ children }: { children: ReactNode }) {
   );
 }
 
-/** The signed-out flow: an address, then the code emailed to it. */
-function SignIn({ auth }: { auth: AuthClient }) {
+/** Called once a code signed someone in after they ticked the terms box. */
+type OnTermsAccepted = (userId: string) => void;
+
+/** The signed-out flow: an address and the terms, then the code emailed to the address. */
+function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAccepted }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>({ name: 'email' });
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  // No code is asked for without it, so by the code step it is always ticked.
+  const [accepted, setAccepted] = useState(false);
+  const [termsMissing, setTermsMissing] = useState(false);
   const { failure, setFailure, busy, run } = useAuthRequest();
   const cooldown = useResendCooldown();
 
@@ -52,8 +64,11 @@ function SignIn({ auth }: { auth: AuthClient }) {
 
   const submitEmail = () => {
     const address = email.trim();
-    if (!looksLikeEmail(address)) setFailure('invalid-email');
-    else void send(address);
+    const validAddress = looksLikeEmail(address);
+    if (!validAddress) setFailure('invalid-email');
+    setTermsMissing(!accepted);
+    // Nothing reaches the server before the box is ticked: sending a code already stores a new address there.
+    if (validAddress && accepted) void send(address);
   };
 
   // A successful code needs no `onDone`: the session arrives through `onAuthStateChange` and the screen changes.
@@ -63,8 +78,9 @@ function SignIn({ auth }: { auth: AuthClient }) {
       // A code that did not work is cleared, so the next one can be typed straight away.
       const check = async () => {
         const result = await verifyCode(auth, address, digits);
-        if (result !== null) setCode('');
-        return result;
+        if (result.failure === null) onAccepted(result.userId);
+        else setCode('');
+        return result.failure;
       };
       void run(check, () => undefined);
     }
@@ -102,6 +118,16 @@ function SignIn({ auth }: { auth: AuthClient }) {
           returnKeyType="send"
           onSubmitEditing={submitEmail}
         />
+        <Checkbox
+          label={t('account.acceptTerms', { age: MINIMUM_AGE })}
+          checked={accepted}
+          onChange={(checked) => {
+            setAccepted(checked);
+            setTermsMissing(false);
+          }}
+          error={termsMissing ? t('account.errors.termsMissing') : undefined}
+        />
+        <LegalLinks />
         <Button variant="primary" label={busy ? t('account.sending') : t('account.sendCode')} onPress={submitEmail} />
       </Card>
     );
@@ -170,13 +196,14 @@ function SignedIn({ auth, email }: { auth: AuthClient; email: string }) {
       <ThemedText variant="caption" color="textMuted">
         {t('account.signOutNote')}
       </ThemedText>
+      <LegalLinks />
       <Button variant="ghost" label={t('account.delete')} onPress={() => router.push('/delete-account')} />
     </Card>
   );
 }
 
 /** What the account screen shows for a given Supabase Auth client. Separate from the screen so tests can pass a fake. */
-export function AccountView({ auth }: { auth: AuthClient }) {
+export function AccountView({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAccepted }) {
   const { t } = useTranslation();
   const session = useAuthSession(auth);
   if (session.status === 'loading') {
@@ -186,7 +213,7 @@ export function AccountView({ auth }: { auth: AuthClient }) {
       </ThemedText>
     );
   }
-  return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} />;
+  return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} onAccepted={onAccepted} />;
 }
 
 /**
@@ -198,6 +225,13 @@ export function AccountScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const client = useSupabaseClient();
+  const { db } = useDatabase();
+  // Not awaited by the form: signing in has already happened. The sync pass then sends it ahead of any answers.
+  const saveAcceptance = (userId: string) => {
+    recordTermsAcceptance(db, userId, TERMS_VERSION, new Date())
+      .then(requestSync)
+      .catch((error: unknown) => console.warn('The terms acceptance could not be saved.', error));
+  };
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView
@@ -211,7 +245,7 @@ export function AccountScreen() {
               {t('account.unavailable')}
             </ThemedText>
           ) : (
-            <AccountView auth={client.auth} />
+            <AccountView auth={client.auth} onAccepted={saveAcceptance} />
           )}
         </View>
       </ScrollView>
