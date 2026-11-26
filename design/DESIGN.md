@@ -378,8 +378,11 @@ every state with real pack words, in light and dark.
   example audio playing).
 
 - **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
-  `ghost` (text only). Pill shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary`
-  button per screen. Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
+  `ghost` (text only), `danger` (`surface` with a `wrong` border and `wrong` label, `wrongSoft` when pressed). Pill
+  shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary` button per screen.
+  🔒 `danger` is only for the final tap of an action that cannot be undone (deleting the account), never for a step that
+  only leads to one, and it is outlined, not filled, so it never competes with the screen's `primary`. Its label and
+  outline are checked for contrast on `background` and `surface` in both schemes (`contrastPairs`). Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
   `textDisabled` and say why next to it.
 - **AnswerTile:** `surface`, `radiusLg`, `elevation1`, min height 64dp, `bodyStrong`, wraps to 3 lines. States: idle,
   pressed (drop + 0.97), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
@@ -674,14 +677,14 @@ choice chips line up with the gutter. Plain, serious copy (🔒 §8: no jokes in
    stay). `primary` "Enviar código" (a code to the signed-in address that can never create an account) and `ghost`
    "Cancelar".
 2. **Code:** "Confirma con un código" and the 6-box `CodeField`. Unlike sign-in, the sixth digit does **not** send
-   anything: deleting waits for the `primary` "Borrar cuenta" button ("Borrando…" while it runs). A code that is refused is
+   anything: deleting waits for the `danger` "Borrar cuenta" button ("Borrando…" while it runs). A code that is refused is
    cleared; errors reuse Cuenta's wording (wrong or expired code, no connection, server, too many codes).
 3. **Done:** "Cuenta borrada", one line saying what happened to the server and to this phone, and `primary` "Listo".
 
 Order of events: the code is checked, the server deletes the account (the server also insists on a code from the last
 5 minutes), then this phone is cleaned in one transaction, then it signs out. If only the phone cleanup fails, the same
-button finishes the phone without asking for another code. The buttons use the existing variants; a red destructive
-button is not designed yet (§16).
+button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
+action, and "Cancelar" stays `ghost`.
 
 ### Later (designed here before they are built)
 
@@ -714,7 +717,5 @@ fixed for them:
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
   visuals carry the feedback.
-- A destructive button variant (the `wrong` color) for "Borrar cuenta"; until then it is a `primary` button, and the
-  warning text carries the weight.
 - Terms of use and privacy notice: a new account must accept them (and Google Play needs a privacy policy and an in-app way
   to delete the account). Not written or designed yet; they come before the closed test. Minimum age is 13 (`CLAUDE.md`).

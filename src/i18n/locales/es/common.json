@@ -61,6 +61,7 @@
     "primary": "Principal",
     "secondary": "Secundario",
     "ghost": "Discreto",
+    "danger": "Peligro",
     "disabled": "Desactivado",
     "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas"
   },

@@ -173,7 +173,7 @@ export function DeleteAccountView({
         autoFocus
       />
       <Button
-        variant="primary"
+        variant="danger"
         label={busy ? t('deleteAccount.deleting') : t('deleteAccount.confirm')}
         onPress={confirm}
       />

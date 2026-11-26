@@ -4,7 +4,7 @@ import { Button } from './button';
 import type { ButtonVariant } from './button';
 import { renderThemed, schemes } from './render-themed';
 
-const variants: readonly ButtonVariant[] = ['primary', 'secondary', 'ghost'];
+const variants: readonly ButtonVariant[] = ['primary', 'secondary', 'ghost', 'danger'];
 
 describe('Button', () => {
   it.each(schemes.flatMap((scheme) => variants.map((variant) => [scheme, variant] as const)))(

@@ -99,6 +99,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <Button variant="primary" label={t('dev.primary')} onPress={() => undefined} />
         <Button variant="secondary" label={t('dev.secondary')} icon="speaker" onPress={() => undefined} />
         <Button variant="ghost" label={t('dev.ghost')} onPress={() => undefined} />
+        <Button variant="danger" label={t('dev.danger')} onPress={() => undefined} />
         <Button variant="secondary" label={t('dev.disabled')} disabled onPress={() => undefined} />
         <Button variant="secondary" label={t('dev.longLabel')} onPress={() => undefined} />
 
