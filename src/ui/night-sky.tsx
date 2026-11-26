@@ -9,10 +9,11 @@ import { scatterStars } from '@/core/constellation';
 import { useTheme } from './theme';
 import { useAmbientPulse } from './use-ambient-pulse';
 
-// Within the 150 a star field may draw (design/DESIGN.md §6).
-const STARS = scatterStars(70, 'night-sky');
-/** Every nth star twinkles; the rest hold still. */
-const TWINKLE_EVERY = 4;
+// 70 stars, within the 150 a star field may draw (design/DESIGN.md §6), in three sizes (0.8 to 2dp) for some depth.
+const STARS = scatterStars(70, 'night-sky').map((point, index) => ({ ...point, r: 0.8 + (index % 3) * 0.6 }));
+// A quarter of them twinkle; the rest hold still.
+const TWINKLING = STARS.filter((_, index) => index % 4 === 0);
+const STILL = STARS.filter((_, index) => index % 4 !== 0);
 
 interface NightSkyProps {
   /** Drawn over the stars, centered. */
@@ -30,20 +31,17 @@ export function NightSky({ children, style }: NightSkyProps) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const twinkle = useAmbientPulse(true);
 
-  const draw = (twinkling: boolean) =>
-    STARS.map((star, index) =>
-      (index % TWINKLE_EVERY === 0) !== twinkling ? null : (
-        <Circle
-          key={index}
-          cx={star.x * size.width}
-          cy={star.y * size.height}
-          // Three sizes, 0.8 to 2dp, so the sky has some depth.
-          r={0.8 + (index % 3) * 0.6}
-          color={colors.starlight}
-          opacity={twinkling ? 0.9 : 0.5}
-        />
-      ),
-    );
+  const draw = (stars: typeof STARS, opacity: number) =>
+    stars.map((star, index) => (
+      <Circle
+        key={index}
+        cx={star.x * size.width}
+        cy={star.y * size.height}
+        r={star.r}
+        color={colors.starlight}
+        opacity={opacity}
+      />
+    ));
 
   return (
     <View
@@ -51,8 +49,8 @@ export function NightSky({ children, style }: NightSkyProps) {
       style={[styles.sky, { backgroundColor: colors.sky, borderRadius: radius.xl }, style]}
     >
       <Canvas style={styles.canvas} pointerEvents="none">
-        {draw(false)}
-        <Group opacity={twinkle}>{draw(true)}</Group>
+        {draw(STILL, 0.5)}
+        <Group opacity={twinkle}>{draw(TWINKLING, 0.9)}</Group>
       </Canvas>
       {children}
     </View>
