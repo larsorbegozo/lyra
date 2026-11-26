@@ -164,6 +164,18 @@ also every review event and card; words, packs and the device id stay). Erasing 
 events, at the learner's own request: the append-only trigger is dropped and recreated inside the same transaction, and
 a test proves deleting is blocked again afterwards.
 
+## Legal pages (written 25 November 2026)
+
+The privacy policy, terms of use and the web page for deleting an account (Google Play asks for both a policy URL and a
+deletion URL that work without the app) live in `legal/`: HTML fragments in `legal/pages`, the shared page in
+`legal/template.html`, and every value that appears in more than one place (the responsible person, the contact address,
+the effective date, the minimum age, the jurisdiction) in `legal/legal.json`. `npm run build:legal` fills the
+`{{placeholders}}` (an unknown one fails the build) and writes static files to `legal/dist` (not committed). They are
+published from a separate **public** repository through GitHub Pages, so the Lyra repository stays private: copy
+`legal/dist` there. The pages are in English, as decided by Lars. `legal/site.test.ts` checks that they build, link to each
+other and name the responsible person, the contact address and every company that receives data. Changing what the app
+collects or who receives it means changing these pages in the same pull request.
+
 ## Web
 
 Later, the same Expo code runs on web as the logged-in app, online-first (expo-sqlite on web is still alpha and needs
