@@ -1,3 +1,5 @@
+import es from '../src/i18n/locales/es/common.json';
+
 import { fill, readLegalFolder, renderSite } from './site-source.cjs';
 
 // Runs from the repository root (npm test). The legal pages are published for Google Play, so they must build cleanly,
@@ -44,10 +46,15 @@ describe('legal pages', () => {
     }
   });
 
-  it('tells a learner how to delete the account in the app, with the app\'s own words', () => {
-    const html = site['delete-account.html'] ?? '';
-    expect(html).toContain('Borrar cuenta');
-    expect(html).toContain('Cuenta');
+  it('names the buttons of the in-app deletion flow with the words the app shows', () => {
+    const steps = [es.account.title, es.account.delete, es.deleteAccount.sendCode, es.deleteAccount.confirm];
+    for (const file of ['privacy.html', 'delete-account.html']) {
+      const html = site[file] ?? '';
+      expect(html).toContain(es.account.title);
+      expect(html).toContain(es.account.delete);
+    }
+    const page = site['delete-account.html'] ?? '';
+    for (const step of steps) expect(page).toContain(step);
   });
 });
 
