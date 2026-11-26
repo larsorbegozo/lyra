@@ -1,5 +1,6 @@
 import { newId } from './new-id';
 import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
 
 /** One time an account accepted the terms and privacy notice on this phone. */
 export interface TermsAcceptance {
@@ -14,12 +15,16 @@ export type SendTerms = (acceptances: readonly TermsAcceptance[]) => Promise<voi
 
 /** Remembers that this account accepted this version, to be sent to the server by the next sync. */
 export async function recordTermsAcceptance(db: SqlDatabase, userId: string, termsVersion: string, now: Date): Promise<void> {
-  await db.runAsync('INSERT INTO terms_acceptances (id, user_id, terms_version, accepted_at) VALUES (?, ?, ?, ?)', [
-    await newId(db, now),
-    userId,
-    termsVersion,
-    now.toISOString(),
-  ]);
+  const id = await newId(db, now);
+  // Under the write lock, or a transaction running meanwhile (a restore right after signing in) could roll it back.
+  await withWriteTransaction(db, async () => {
+    await db.runAsync('INSERT INTO terms_acceptances (id, user_id, terms_version, accepted_at) VALUES (?, ?, ?, ?)', [
+      id,
+      userId,
+      termsVersion,
+      now.toISOString(),
+    ]);
+  });
 }
 
 /**
@@ -35,8 +40,8 @@ export async function uploadPendingTerms(db: SqlDatabase, userId: string, send: 
   );
   if (pending.length === 0) return;
   await send(pending.map((row) => ({ id: row.id, userId, termsVersion: row.terms_version, acceptedAt: row.accepted_at })));
-  const uploadedAt = now().toISOString();
-  for (const { id } of pending) {
-    await db.runAsync('UPDATE terms_acceptances SET uploaded_at = ? WHERE id = ?', [uploadedAt, id]);
-  }
+  await db.runAsync(
+    `UPDATE terms_acceptances SET uploaded_at = ? WHERE id IN (${pending.map(() => '?').join(', ')})`,
+    [now().toISOString(), ...pending.map((row) => row.id)],
+  );
 }
