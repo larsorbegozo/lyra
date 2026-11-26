@@ -7,7 +7,7 @@ import type { SessionState } from '@/core/session';
 import { loadGraduatedWordIds } from '@/data/review-repository';
 import { loadStartLevel } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
-import { getWords, listWords } from '@/data/word-repository';
+import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadSky } from '@/features/constellation/load-sky';
 import type { Sky } from '@/features/constellation/sky';
@@ -54,6 +54,7 @@ interface Live {
   /** Session words that had left the learning phase when the session began. */
   graduated: Set<string>;
   others: StoredWord[];
+  allWords: StoredWord[];
   introduced: Set<string>;
   /** A learner who said they know some is asked a new word before being taught it. */
   askFirst: boolean;
@@ -91,6 +92,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     words: new Map(),
     graduated: new Set(),
     others: [],
+    allWords: [],
     introduced: new Set(),
     askFirst: false,
     firstAnswers: new Map(),
@@ -128,6 +130,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       fontScale,
       askFirst: state.askFirst,
       graduated: state.graduated,
+      allWords: state.allWords,
     });
     plan.intro.forEach((word) => state.introduced.add(word.id));
     state.roundNumber += 1;
@@ -149,16 +152,17 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, graduated, pool, level] = await Promise.all([
+    const [words, graduated, allWords, level] = await Promise.all([
       getWords(db, ids),
       loadGraduatedWordIds(db, ids),
-      listWords(db, OTHERS_POOL + ids.length),
+      listAllWords(db),
       loadStartLevel(db),
     ]);
     state.session = next;
     state.words = words;
     state.graduated = graduated;
-    state.others = pool.filter((word) => !words.has(word.id));
+    state.allWords = allWords;
+    state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
     state.askFirst = level === 'know-some';
     state.skyBefore = await readSky(db);

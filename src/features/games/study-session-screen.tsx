@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useEffect } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -61,12 +61,16 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
   }, [introCard, play]);
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    // The keyboard of a typing game takes room from the screen instead of covering it (Android is edge-to-edge).
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {phase.kind === 'loading' && (
           <ThemedText variant="body" color="textMuted" style={styles.centerText}>
             {t('study.loading')}
@@ -145,7 +149,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
           )}
         </View>
       )}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

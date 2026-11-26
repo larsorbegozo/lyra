@@ -20,6 +20,9 @@ export interface StoredWord {
   chapterId: string | null;
 }
 
+/** The language a pack teaches (BCP 47), from its id. */
+export const targetLanguageOf = (packId: string): string => packId.split(':')[0] ?? packId;
+
 /** A group of words a pack teaches together. */
 export interface StoredChapter {
   /** `<pack id>/<the pack's own chapter id>`, unique across packs. */

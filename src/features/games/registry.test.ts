@@ -10,8 +10,8 @@ jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn(), useAudioPlayerStatus
 describe('the game registry', () => {
   const plain = testWord('jacket');
   const withExample = { ...plain, example: 'She wears a jacket.', exampleTranslation: 'Ella lleva una chaqueta.' };
-  const gameFor = (word: StoredWord, kind: 'new' | 'review', retry = false) =>
-    pickGame(GAMES, testItem(word.id, kind, retry), word, false).exerciseType;
+  const gameFor = (word: StoredWord, kind: 'new' | 'review', retry = false, graduated = false) =>
+    pickGame(GAMES, testItem(word.id, kind, retry), word, graduated).exerciseType;
 
   it('shows new words and retries through Elige el significado', () => {
     expect(gameFor(plain, 'new')).toBe('choose-meaning');
@@ -29,7 +29,13 @@ describe('the game registry', () => {
     expect(new Set(types).size).toBe(types.length);
   });
 
-  it('keeps recognition games from ever earning Easy', () => {
-    expect(GAMES.every((game) => game.recallKind === 'recognition')).toBe(true);
+  it('has a graduated word typed on review, never on a retry', () => {
+    expect(gameFor(withExample, 'review', false, true)).toBe('type-word');
+    expect(gameFor(plain, 'review', true, true)).toBe('choose-meaning');
+  });
+
+  it('lets only typing, where the word is produced from memory, earn Easy', () => {
+    const production = GAMES.filter((game) => game.recallKind === 'production').map((game) => game.exerciseType);
+    expect(production).toEqual(['type-word']);
   });
 });

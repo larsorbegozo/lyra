@@ -17,10 +17,11 @@ export type AnswerVerdict =
 /** Shorter words get no typo allowance: one letter apart is too often a different word. */
 const MIN_LENGTH_FOR_TYPO = 5;
 
+/** Composed letters and one apostrophe style: keyboards differ in both. */
+export const sameSpelling = (text: string): string => text.normalize('NFC').replace(/[‘’ʼ]/g, "'");
+
 const normalized = (text: string, language: string): string =>
-  text
-    .normalize('NFC')
-    .replace(/[‘’ʼ]/g, "'")
+  sameSpelling(text)
     .trim()
     .replace(/\s+/g, ' ')
     .toLocaleLowerCase(language);

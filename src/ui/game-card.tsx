@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AudioButton } from './audio-button';
-import { space, useTheme, wordHeroMinSize } from './theme';
+import { HeroWord } from './hero-word';
+import { space, useTheme } from './theme';
 import type { CategoryColorKey } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -27,13 +27,10 @@ interface GameCardProps {
   accent: 'primary' | CategoryColorKey;
 }
 
-/** How much smaller the word gets per step when it does not fit on one line (design/DESIGN.md §3). */
-const SHRINK_STEP = 4;
 const ACCENT_HEIGHT = 4;
 
 /**
- * The word being studied (design/DESIGN.md §11). The word starts at `wordHero` and shrinks step by step to 28sp when
- * it does not fit on one line, then wraps; it never truncates. Mount it with `key={wordId}` so each word starts big.
+ * The word being studied (design/DESIGN.md §11), as a `HeroWord`. Mount it with `key={wordId}` so each word starts big.
  */
 export function GameCard({
   term,
@@ -47,9 +44,6 @@ export function GameCard({
 }: GameCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const hero = theme.text.wordHero;
-  const [fontSize, setFontSize] = useState(hero.fontSize ?? wordHeroMinSize);
-  const lineRatio = (hero.lineHeight ?? fontSize) / (hero.fontSize ?? fontSize);
 
   return (
     // The shadow lives on the outer view; the inner one clips the accent to the rounded corners (iOS drops shadows
@@ -72,18 +66,9 @@ export function GameCard({
         />
         <View style={styles.body}>
           <View style={styles.row}>
-            <ThemedText
-              variant="wordHero"
-              accessibilityRole="header"
-              style={[styles.flex, { fontSize, lineHeight: Math.round(fontSize * lineRatio) }]}
-              onTextLayout={(event) => {
-                if (event.nativeEvent.lines.length > 1 && fontSize > wordHeroMinSize) {
-                  setFontSize(Math.max(wordHeroMinSize, fontSize - SHRINK_STEP));
-                }
-              }}
-            >
+            <HeroWord accessibilityRole="header" style={styles.flex}>
               {term}
-            </ThemedText>
+            </HeroWord>
             {termAudio !== null && (
               <AudioButton
                 onPlay={termAudio.onPlay}
