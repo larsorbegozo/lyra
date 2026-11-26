@@ -51,7 +51,8 @@
     "startedIn": "Lista en {{ms}} ms",
     "words": "Palabras",
     "stats": "Estadísticas",
-    "account": "Cuenta"
+    "account": "Cuenta",
+    "credits": "Créditos"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -269,5 +270,28 @@
     "doneKeep": "Borramos tu cuenta y tus respuestas del servidor. Tu avance sigue en este teléfono.",
     "doneErase": "Borramos tu cuenta y tus respuestas del servidor, y este teléfono quedó como nuevo.",
     "done": "Listo"
+  },
+  "credits": {
+    "title": "Créditos",
+    "back": "Volver",
+    "intro": "Lyra está hecha con trabajo de otras personas. Aquí está cada fuente, con su licencia.",
+    "loading": "Reuniendo los créditos…",
+    "failed": "No se pudieron cargar los créditos de tus palabras. Cierra la app y ábrela de nuevo.",
+    "pack": "Palabras en {{language}}",
+    "otherPack": "Paquete de palabras ({{code}})",
+    "kind": {
+      "word-list": "Lista de palabras",
+      "translation": "Traducciones",
+      "example": "Frases de ejemplo",
+      "audio": "Audio",
+      "image": "Imágenes"
+    },
+    "license": "Licencia: {{license}}",
+    "source": "Ver fuente",
+    "readLicense": "Ver licencia",
+    "shareAlike": "El paquete adapta esta lista de palabras y se comparte bajo {{license}}.",
+    "app": "La app",
+    "font": "Tipografía {{name}}",
+    "icons": "Los iconos se dibujaron para Lyra."
   }
 }

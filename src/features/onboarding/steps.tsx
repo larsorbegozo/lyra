@@ -11,7 +11,7 @@ import { SegmentedControl } from '@/ui/segmented-control';
 import { size, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { hasLanguageName } from './language-name';
+import { hasLanguageName } from '@/i18n/language-name';
 
 // What each onboarding step shows. The screen owns the choices and the buttons.
 

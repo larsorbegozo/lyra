@@ -1,3 +1,6 @@
+import { parseSources } from '@/core/packs';
+import type { PackSource } from '@/core/packs';
+
 import type { SqlDatabase } from './sql-database';
 
 export interface StoredWord {
@@ -53,6 +56,27 @@ export async function listTargetLanguages(db: SqlDatabase): Promise<string[]> {
     [],
   );
   return rows.map((row) => row.target_language);
+}
+
+export interface PackCredits {
+  packId: string;
+  /** BCP 47 code of the language the pack teaches. */
+  targetLanguage: string;
+  /** Where the pack's content came from, as its metadata records it. */
+  sources: readonly PackSource[];
+}
+
+/** The sources of every installed pack, for the credits screen. */
+export async function listPackCredits(db: SqlDatabase): Promise<PackCredits[]> {
+  const rows = await db.getAllAsync<{ id: string; target_language: string; sources: string }>(
+    'SELECT id, target_language, sources FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
+    [],
+  );
+  return rows.map((row) => ({
+    packId: row.id,
+    targetLanguage: row.target_language,
+    sources: parseSources(JSON.parse(row.sources)),
+  }));
 }
 
 /** How many words the learner can study (words dropped from a newer pack version are not counted). */

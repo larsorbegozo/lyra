@@ -1,4 +1,4 @@
-import { fallbackLanguage, resources } from '@/i18n/resources';
+import { fallbackLanguage, resources } from './resources';
 
 const names = resources[fallbackLanguage].common.languages;
 
