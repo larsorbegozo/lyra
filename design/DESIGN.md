@@ -490,8 +490,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 
-**Built so far (26 November 2026, as decided with Lars):** steps 1, 3 and 4, then Home; the first session, the account
-offer and what "Sé algo" changes come next.
+**Built so far (26 November 2026, as decided with Lars):** steps 1 and 3 to 6; what "Sé algo" changes comes next.
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
@@ -500,7 +499,14 @@ offer and what "Sé algo" changes come next.
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
-- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes at the size step with it.
+- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
+  or, once the size was chosen, back in the first session.
+- **First session:** an ordinary Aprender session of 6 items, as a guest. Closing it (or Android back) returns to the
+  size step; answers already given are kept. Its results have one button, "Seguir". Onboarding counts as finished as
+  soon as those results show.
+- **Account offer:** the Cuenta card ("Guardar mi progreso", with its terms and age checkbox and legal links) with
+  `ghost` "Ahora no" at the bottom, which becomes `primary` "Listo" once signed in. Both, and Android back, go Home.
+  Nothing before this step needs a connection. A build without Supabase settings skips the offer.
 - Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
   the second pair, together with filtering sessions, words, sky and stats by it.
 - "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.

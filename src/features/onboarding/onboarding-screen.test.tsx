@@ -5,7 +5,13 @@ import { BackHandler } from 'react-native';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { loadOnboardingDone, loadSessionSize, loadStartLevel, saveStartLevel } from '@/data/settings-repository';
+import {
+  loadOnboardingDone,
+  loadSessionSize,
+  loadStartLevel,
+  saveSessionSize,
+  saveStartLevel,
+} from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -15,6 +21,26 @@ import { OnboardingScreen } from './onboarding-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('@/features/auth/use-supabase-client', () => ({ useSupabaseClient: () => mockClient }));
+// The session and the account card have their own tests; here only what onboarding asks of them matters.
+jest.mock('@/features/games/study-session-screen', () => {
+  const { Pressable, Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    StudySessionScreen: ({ guided }: { guided: import('@/features/games/study-session-screen').GuidedSession }) => (
+      <>
+        <Text>{`session of ${guided.size}`}</Text>
+        {(['onClose', 'onResults', 'onContinue'] as const).map((name) => (
+          <Pressable key={name} accessibilityRole="button" accessibilityLabel={name} onPress={guided[name]}>
+            <Text>{name}</Text>
+          </Pressable>
+        ))}
+      </>
+    ),
+  };
+});
+jest.mock('@/features/auth/account-screen', () => {
+  const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { AccountPanel: () => <Text>{'account card'}</Text> };
+});
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
@@ -63,7 +89,7 @@ const press = (name: string, role: 'button' | 'radio' = 'button') =>
   fireEvent.press(screen.getByRole(role, { name }));
 
 describe('OnboardingScreen', () => {
-  it('goes from the welcome to Home, saving each choice', async () => {
+  it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
     expect(await screen.findByText('Vocabulario que se queda. Unos minutos al día.')).toBeOnTheScreen();
     await press('Empezar');
@@ -80,9 +106,49 @@ describe('OnboardingScreen', () => {
     expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
     await press('Empezar');
 
-    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/'));
+    expect(await screen.findByText('session of 6')).toBeOnTheScreen();
     expect(await loadSessionSize(db)).toBe(10);
-    expect(await loadOnboardingDone(db)).toBe(true);
+    expect(await loadOnboardingDone(db)).toBe(false);
+  });
+
+  /** Resumes at the first session, as after closing the app during it. */
+  const startedSession = async (db: SqlDatabase) => {
+    await saveStartLevel(db, 'from-zero', new Date());
+    await saveSessionSize(db, 20, new Date());
+  };
+
+  it('goes back to the first session when the app was closed during it, and from it to the size', async () => {
+    await show(startedSession);
+    await fireEvent.press(await screen.findByRole('button', { name: 'onClose' }));
+    expect(screen.getByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+  });
+
+  it('is done as soon as the results show, and goes home when there is no account to offer', async () => {
+    const db = await show(startedSession);
+    await fireEvent.press(await screen.findByRole('button', { name: 'onResults' }));
+    await waitFor(async () => expect(await loadOnboardingDone(db)).toBe(true));
+    await press('onContinue');
+    expect(router.replace).toHaveBeenCalledWith('/');
+  });
+
+  it('offers an account after the results, which can be skipped by the button or by back', async () => {
+    mockClient = fakeClient;
+    await show(startedSession);
+    await fireEvent.press(await screen.findByRole('button', { name: 'onContinue' }));
+    await act(async () => emit(null));
+    expect(screen.getByText('account card')).toBeOnTheScreen();
+
+    await press('Ahora no');
+    expect(router.replace).toHaveBeenCalledWith('/');
+    let handled: boolean | null | undefined;
+    await act(async () => {
+      handled = pressBack();
+    });
+    expect(handled).toBe(true);
+    expect(router.replace).toHaveBeenCalledTimes(2);
+
+    await act(async () => emit({ user: { id: 'u1', email: 'someone@example.com' } }));
+    expect(screen.getByRole('button', { name: 'Listo' })).toBeOnTheScreen();
   });
 
   it('sends a returning learner to Cuenta', async () => {

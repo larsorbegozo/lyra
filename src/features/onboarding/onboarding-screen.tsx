@@ -4,10 +4,11 @@ import { BackHandler } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { DEFAULT_SESSION_SIZE } from '@/core/session';
+import { DEFAULT_SESSION_SIZE, FIRST_SESSION_SIZE } from '@/core/session';
 import type { SessionSize, StartLevel } from '@/core/session';
 import {
-  loadSessionSize,
+  loadChosenSessionSize,
+  loadOnboardingDone,
   loadStartLevel,
   saveOnboardingDone,
   saveSessionSize,
@@ -16,15 +17,27 @@ import {
 import { listTargetLanguages } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { StudySessionScreen } from '@/features/games/study-session-screen';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
 
+import { SaveProgress } from './save-progress';
 import { StepFrame } from './step-frame';
 import { LevelChoice, SizeChoice, Welcome } from './steps';
 
-type Step = 'welcome' | 'level' | 'size';
-const PREVIOUS: Record<Step, Step | null> = { welcome: null, level: 'welcome', size: 'level' };
+type Step = 'welcome' | 'level' | 'size' | 'session' | 'offer';
+/** Where Android back and the chevron go. Null on the first step, and on the offer, which can only be left forwards. */
+const PREVIOUS: Record<Step, Step | null> = {
+  welcome: null,
+  level: 'welcome',
+  size: 'level',
+  session: 'size',
+  offer: null,
+};
+
+/** Onboarding is behind: Home takes its place. */
+const leave = () => router.replace('/');
 
 /** What was chosen before (the app may have been closed halfway), and what there is to learn. */
 interface Start {
@@ -58,26 +71,32 @@ function Steps({ start }: { start: Start }) {
   const [failed, setFailed] = useState(false);
   const signedIn = useRef(false);
 
-  // A returning learner signs in on Cuenta, which opens over this screen: they are done, and leave once they are back.
-  const onSignIn = useCallback(() => {
-    signedIn.current = true;
+  // Also called as the first session's results show: closing the app there must not start onboarding over.
+  const finishOnboarding = useCallback(() => {
     saveOnboardingDone(db, new Date()).catch((error: unknown) =>
       console.error('The end of onboarding could not be saved.', error),
     );
   }, [db]);
+
+  // A returning learner signs in on Cuenta, which opens over this screen: they are done, and leave once they are back.
+  const onSignIn = useCallback(() => {
+    signedIn.current = true;
+    finishOnboarding();
+  }, [finishOnboarding]);
   useFocusEffect(
     useCallback(() => {
-      if (signedIn.current) router.replace('/');
+      if (signedIn.current) leave();
     }, []),
   );
 
-  // Android back goes one step back; on the first step it does what it always does.
+  // Android back goes one step back; on the first step it does what it always does, and on the offer it skips it.
   useFocusEffect(
     useCallback(() => {
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
         const previous = PREVIOUS[step];
         if (previous !== null) setStep(previous);
-        return previous !== null;
+        if (step === 'offer') leave();
+        return previous !== null || step === 'offer';
       });
       return () => back.remove();
     }, [step]),
@@ -91,16 +110,25 @@ function Steps({ start }: { start: Start }) {
     });
   };
   const saveLevel = () => save(() => saveStartLevel(db, level, new Date()), () => setStep('size'));
-  const finish = () =>
-    save(
-      async () => {
-        await saveSessionSize(db, size, new Date());
-        await saveOnboardingDone(db, new Date());
-      },
-      () => router.replace('/'),
+  const saveSize = () => save(() => saveSessionSize(db, size, new Date()), () => setStep('session'));
+
+  if (step === 'session') {
+    return (
+      <StudySessionScreen
+        guided={{
+          size: FIRST_SESSION_SIZE,
+          onClose: () => setStep('size'),
+          onResults: finishOnboarding,
+          // A build without Supabase has no account to offer.
+          onContinue: client === null ? leave : () => setStep('offer'),
+        }}
+      />
     );
+  }
+  if (step === 'offer' && client !== null) return <SaveProgress client={client} onLeave={leave} />;
 
   const previous = PREVIOUS[step];
+  const shown = step === 'level' || step === 'size' ? step : 'welcome';
   const actions = {
     welcome: (
       <>
@@ -109,12 +137,12 @@ function Steps({ start }: { start: Start }) {
       </>
     ),
     level: <Button variant="primary" label={t('onboarding.next')} onPress={saveLevel} />,
-    size: <Button variant="primary" label={t('onboarding.finish')} onPress={finish} />,
-  }[step];
+    size: <Button variant="primary" label={t('onboarding.finish')} onPress={saveSize} />,
+  }[shown];
 
   return (
     <>
-      {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
+      {client !== null && step === 'welcome' && <SignInWatcher client={client} onSignIn={onSignIn} />}
       <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
         {step === 'welcome' && <Welcome />}
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
@@ -129,9 +157,16 @@ function Steps({ start }: { start: Start }) {
   );
 }
 
+/** Where to start: someone who closed the app during the first session goes back to it. */
+function resumeAt(done: boolean, level: StartLevel | null, size: SessionSize | null): Step {
+  if (level === null) return 'welcome';
+  return !done && size !== null ? 'session' : 'size';
+}
+
 /**
- * Onboarding, guest first (design/DESIGN.md §14): welcome, level and session size, all offline. Each choice is saved as
- * its step is passed, so closing the app halfway resumes with them.
+ * Onboarding, guest first (design/DESIGN.md §14): welcome, level, session size, a first session and the offer of an
+ * account, offline up to that offer. Each choice is saved as its step is passed, so closing the app halfway resumes
+ * with them.
  */
 export function OnboardingScreen() {
   const { db } = useDatabase();
@@ -139,13 +174,13 @@ export function OnboardingScreen() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([loadStartLevel(db), loadSessionSize(db), listTargetLanguages(db)]).then(
-      ([level, size, languages]) => {
+    Promise.all([loadOnboardingDone(db), loadStartLevel(db), loadChosenSessionSize(db), listTargetLanguages(db)]).then(
+      ([done, level, size, languages]) => {
         if (!active) return;
         setStart({
-          step: level === null ? 'welcome' : 'size',
+          step: resumeAt(done, level, size),
           level: level ?? FRESH.level,
-          size,
+          size: size ?? FRESH.size,
           language: languages.length === 1 ? languages[0] : null,
         });
       },

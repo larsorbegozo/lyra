@@ -20,21 +20,36 @@ import { useStudySession } from './use-study-session';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 
+/** A session that is a step of something else, such as onboarding's first one. */
+export interface GuidedSession {
+  /** Items to plan, instead of the learner's session size. */
+  size: number;
+  onClose: () => void;
+  /** Called when the results appear. Must be stable. */
+  onResults: () => void;
+  /** The results' one button, instead of "Listo" and another session. */
+  onContinue: () => void;
+}
+
 /**
  * An Aprender session (design/DESIGN.md §14). `useStudySession` runs it; this screen renders each phase. Every answer
  * is saved as it is given, so closing never loses one and needs no confirmation.
  */
-export function StudySessionScreen() {
+export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const clips = useWordClips();
-  const study = useStudySession(db);
+  const study = useStudySession(db, guided?.size);
   const { phase } = study;
+  const onResults = guided?.onResults;
+  useEffect(() => {
+    if (phase.kind === 'results') onResults?.();
+  }, [phase.kind, onResults]);
 
   const clip = (word: StoredWord, path: string | null) => clips.clipFor(word.packId, path);
-  const close = () => router.back();
+  const close = guided?.onClose ?? (() => router.back());
 
   // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays
   // only when the learner taps a speaker.
@@ -116,7 +131,10 @@ export function StudySessionScreen() {
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
           )}
-          {phase.kind === 'results' && (
+          {phase.kind === 'results' && guided !== undefined && (
+            <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+          )}
+          {phase.kind === 'results' && guided === undefined && (
             <>
               <Button variant="primary" label={t('study.done')} onPress={close} />
               <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
