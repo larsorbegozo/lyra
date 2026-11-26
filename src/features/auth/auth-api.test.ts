@@ -1,4 +1,12 @@
-import { classifyAuthError, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
+import {
+  classifyAuthError,
+  deleteAccountOnServer,
+  looksLikeEmail,
+  sendCode,
+  sendDeletionCode,
+  signOut,
+  verifyCode,
+} from './auth-api';
 import { createTestAuth, ERRORS } from './test-auth';
 
 describe('classifyAuthError', () => {
@@ -43,6 +51,32 @@ describe('the calls', () => {
     const spy = jest.spyOn(auth, 'signOut');
     expect(await signOut(auth)).toBeNull();
     expect(spy).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});
+
+describe('deleting an account', () => {
+  it('asks for a confirmation code without creating an account', async () => {
+    const test = createTestAuth('ana@example.com');
+    expect(await sendDeletionCode(test.auth, 'ana@example.com')).toBeNull();
+    expect(test.mayCreate).toEqual([false]);
+  });
+
+  it('succeeds when the server deletes the account', async () => {
+    const test = createTestAuth('ana@example.com');
+    expect(await deleteAccountOnServer(test.client)).toBeNull();
+    expect(test.deletions()).toBe(1);
+  });
+
+  it.each([
+    ['a sign-in that is too old', { code: '42501', message: 'sign in again' }, 403, 'wrong-code'],
+    ['no answer at all', { code: '', message: 'Failed to fetch' }, 0, 'network'],
+    ['the server failing', { code: 'XX000', message: 'boom' }, 503, 'server'],
+    ['anything else', { code: '28000', message: 'not signed in' }, 400, 'unknown'],
+  ] as const)('words %s for the learner', async (_name, error, status, failure) => {
+    const test = createTestAuth('ana@example.com');
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    test.failNextDeletion(error, status);
+    expect(await deleteAccountOnServer(test.client)).toBe(failure);
   });
 });
 

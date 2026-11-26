@@ -14,22 +14,10 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
+import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
 import { useAuthSession } from './use-auth-session';
 import { useSupabaseClient } from './use-supabase-client';
 import { useResendCooldown } from './use-resend-cooldown';
-
-/** What the screen can tell the learner: a failure from Supabase, or a code that is not complete yet. */
-type Failure = AuthFailure | 'short-code';
-
-const FAILURE_KEYS = {
-  'short-code': 'account.errors.shortCode',
-  'invalid-email': 'account.errors.invalidEmail',
-  'wrong-code': 'account.errors.wrongCode',
-  'rate-limited': 'account.errors.rateLimited',
-  network: 'account.errors.network',
-  server: 'account.errors.server',
-  unknown: 'account.errors.unknown',
-} as const satisfies Record<Failure, string>;
 
 /** Where the learner is in signing in: typing an address, or typing the code sent to it. */
 type Step = { name: 'email' } | { name: 'code'; email: string };
@@ -49,20 +37,8 @@ function SignIn({ auth }: { auth: AuthClient }) {
   const [step, setStep] = useState<Step>({ name: 'email' });
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [failure, setFailure] = useState<Failure | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { failure, setFailure, busy, run } = useAuthRequest();
   const cooldown = useResendCooldown();
-
-  /** Runs one request: ignores a second tap while it is out, and keeps the failure to show under the field. */
-  async function run(request: () => Promise<AuthFailure | null>, onDone: () => void) {
-    if (busy) return;
-    setBusy(true);
-    setFailure(null);
-    const result = await request();
-    setBusy(false);
-    if (result === null) onDone();
-    else setFailure(result);
-  }
 
   const send = (address: string) =>
     run(
@@ -194,6 +170,7 @@ function SignedIn({ auth, email }: { auth: AuthClient; email: string }) {
       <ThemedText variant="caption" color="textMuted">
         {t('account.signOutNote')}
       </ThemedText>
+      <Button variant="ghost" label={t('account.delete')} onPress={() => router.push('/delete-account')} />
     </Card>
   );
 }

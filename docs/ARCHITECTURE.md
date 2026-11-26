@@ -154,8 +154,15 @@ Supabase/Postgres and PowerSync (UUIDv7 ids, soft deletes, plain tables), but it
 deletes the learner's `auth.users` row and the cascade removes their `review_events`. An Edge Function is not needed. The
 function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
 for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
-leave the server; the app still has no delete policy or privilege on `review_events`. Whether the phone keeps the studied
-progress as a guest or erases it too is decided in the app (design/DESIGN.md, Cuenta).
+leave the server; the app still has no delete policy or privilege on `review_events`.
+
+**On the phone (built 25 November 2026).** The screen (design/DESIGN.md, Borrar cuenta) checks a fresh emailed code, calls
+the function, then cleans the phone in one transaction and signs out. The learner chooses what happens to what they
+studied: *keep* (`forgetAccountSync`: the `event_uploads` and `download_cursors` rows go, so the kept events upload to
+the next account instead of counting as already on a server that no longer has them) or *erase* (`erasePhoneProgress`:
+also every review event and card; words, packs and the device id stay). Erasing is the one place the app deletes review
+events, at the learner's own request: the append-only trigger is dropped and recreated inside the same transaction, and
+a test proves deleting is blocked again afterwards.
 
 ## Web
 

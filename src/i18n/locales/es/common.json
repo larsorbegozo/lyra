@@ -61,6 +61,7 @@
     "primary": "Principal",
     "secondary": "Secundario",
     "ghost": "Discreto",
+    "danger": "Peligro",
     "disabled": "Desactivado",
     "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas"
   },
@@ -199,6 +200,7 @@
     "syncSoon": "Tus respuestas se guardan en tu cuenta cuando hay conexión, y las recuperas al iniciar sesión en otro teléfono.",
     "signOut": "Cerrar sesión",
     "signOutNote": "Cerrar sesión no borra nada de lo que has estudiado en este teléfono.",
+    "delete": "Borrar cuenta",
     "errors": {
       "invalidEmail": "Revisa el correo: no parece una dirección válida.",
       "shortCode": "Escribe los {{length}} dígitos del código.",
@@ -208,5 +210,30 @@
       "server": "No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "deleteAccount": {
+    "title": "Borrar mi cuenta",
+    "close": "Cerrar",
+    "loading": "Un momento…",
+    "signedOut": "Inicia sesión para borrar tu cuenta.",
+    "warning": "Se borrarán tu cuenta y todas tus respuestas guardadas en el servidor. No se puede deshacer.",
+    "phoneQuestion": "¿Y lo que estudiaste en este teléfono?",
+    "phoneChoice": "Qué hacer con lo estudiado en este teléfono",
+    "keep": "Conservarlo",
+    "keepNote": "Seguirás estudiando como invitado, con tus palabras y repasos tal como están. Si creas otra cuenta, se guardará en ella.",
+    "erase": "Borrarlo",
+    "eraseNote": "Este teléfono empieza de cero: se borran tus respuestas y tu avance en las palabras. No se puede deshacer.",
+    "sendCode": "Enviar código",
+    "sending": "Enviando…",
+    "codeTitle": "Confirma con un código",
+    "codeIntro": "Enviamos un código de {{length}} dígitos a {{email}}. Escríbelo y pulsa Borrar cuenta.",
+    "codeLabel": "Código",
+    "confirm": "Borrar cuenta",
+    "deleting": "Borrando…",
+    "cancel": "Cancelar",
+    "doneTitle": "Cuenta borrada",
+    "doneKeep": "Borramos tu cuenta y tus respuestas del servidor. Tu avance sigue en este teléfono.",
+    "doneErase": "Borramos tu cuenta y tus respuestas del servidor, y este teléfono quedó como nuevo.",
+    "done": "Listo"
   }
 }

@@ -378,8 +378,11 @@ every state with real pack words, in light and dark.
   example audio playing).
 
 - **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
-  `ghost` (text only). Pill shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary`
-  button per screen. Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
+  `ghost` (text only), `danger` (`surface` with a `wrong` border and `wrong` label, `wrongSoft` when pressed). Pill
+  shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary` button per screen.
+  🔒 `danger` is only for the final tap of an action that cannot be undone (deleting the account), never for a step that
+  only leads to one, and it is outlined, not filled, so it never competes with the screen's `primary`. Its label and
+  outline are checked for contrast on `background` and `surface` in both schemes (`contrastPairs`). Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
   `textDisabled` and say why next to it.
 - **AnswerTile:** `surface`, `radiusLg`, `elevation1`, min height 64dp, `bodyStrong`, wraps to 3 lines. States: idle,
   pressed (drop + 0.97), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
@@ -650,7 +653,8 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 - **Signed in:** "Sesión iniciada", the address, a line saying the answers are saved to the account when there
   is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
   waits while offline), "Cerrar sesión" as
-  `secondary`, and a note that signing out removes nothing studied on this phone (events and cards stay in SQLite).
+  `secondary`, a note that signing out removes nothing studied on this phone (events and cards stay in SQLite), and
+  "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an
   error), and anything else. A request in flight turns the button's label into "Enviando…" or "Comprobando…" and a
@@ -660,6 +664,27 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 
 An address Lyra has not seen creates the account with the same code. The terms and privacy notice a new account must accept
 are not designed yet and come before the closed test (§16).
+
+### Borrar cuenta (built 25 November 2026, from "Borrar cuenta" in Cuenta while signed in)
+
+A screen that opens over Cuenta (`ScreenHeader` "Borrar mi cuenta"), on the plain background, not in a card, so the
+choice chips line up with the gutter. Plain, serious copy (🔒 §8: no jokes in account and deletion text). Three steps:
+
+1. **Choose:** one line saying the account and every answer saved on the server will be deleted and that it cannot be
+   undone; "¿Y lo que estudiaste en este teléfono?" with two chips, *Conservarlo* (default) and *Borrarlo*, and a line
+   under them for the selected one. Keeping leaves the phone a guest with its words and reviews as they are, ready to
+   save into another account; erasing deletes this phone's answers and card progress (words, packs and the device id
+   stay). `primary` "Enviar código" (a code to the signed-in address that can never create an account) and `ghost`
+   "Cancelar".
+2. **Code:** "Confirma con un código" and the 6-box `CodeField`. Unlike sign-in, the sixth digit does **not** send
+   anything: deleting waits for the `danger` "Borrar cuenta" button ("Borrando…" while it runs). A code that is refused is
+   cleared; errors reuse Cuenta's wording (wrong or expired code, no connection, server, too many codes).
+3. **Done:** "Cuenta borrada", one line saying what happened to the server and to this phone, and `primary` "Listo".
+
+Order of events: the code is checked, the server deletes the account (the server also insists on a code from the last
+5 minutes), then this phone is cleaned in one transaction, then it signs out. If only the phone cleanup fails, the same
+button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
+action, and "Cancelar" stays `ghost`.
 
 ### Later (designed here before they are built)
 

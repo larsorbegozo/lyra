@@ -185,6 +185,10 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Answer feedback: text and icons on their soft background, and icons and borders on cards.
   textOn('correct', 'correctSoft'),
   textOn('wrong', 'wrongSoft'),
+  // The `danger` button: its label on the card and the screen, and its outline against them.
+  textOn('wrong', 'background'),
+  textOn('wrong', 'surface'),
+  textOn('wrong', 'background', 'nonText'),
   textOn('hint', 'hintSoft'),
   textOn('correct', 'surface', 'nonText'),
   textOn('wrong', 'surface', 'nonText'),

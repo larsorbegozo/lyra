@@ -7,7 +7,7 @@ import { invisible, space, useTheme } from './theme';
 import type { Palette, Theme } from './theme';
 import { ThemedText } from './themed-text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 interface ButtonProps {
   label: string;
@@ -34,6 +34,7 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): 
   const looks: Record<ButtonVariant, Look> = {
     primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary' },
     secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text' },
+    danger: { background: (pressed) => (pressed ? colors.wrongSoft : colors.surface), border: colors.wrong, label: 'wrong' },
     ghost: { background: (pressed) => (pressed ? colors.primarySoft : invisible(colors.primarySoft)), border: 'transparent', label: 'primaryText' },
   };
   return looks[variant];

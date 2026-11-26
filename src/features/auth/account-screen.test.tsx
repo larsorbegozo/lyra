@@ -5,7 +5,7 @@ import { renderThemed } from '@/ui/render-themed';
 import { AccountView } from './account-screen';
 import { createTestAuth, ERRORS } from './test-auth';
 
-jest.mock('expo-router', () => ({ router: { back: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() } }));
 
 async function type(label: string, text: string) {
   await fireEvent.changeText(screen.getByLabelText(label), text);
