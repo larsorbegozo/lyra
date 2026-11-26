@@ -5,6 +5,7 @@ const NAME_KEYS: ReadonlyMap<string, ParseKeys> = new Map<string, ParseKeys>([
   ['word-match', 'exercise.wordMatch'],
   ['choose-meaning', 'exercise.chooseMeaning'],
   ['complete-sentence', 'exercise.completeSentence'],
+  ['type-word', 'exercise.typeWord'],
 ]);
 
 /** The translation key of a game's name, or null for an exercise type this version does not know (an old or newer game). */

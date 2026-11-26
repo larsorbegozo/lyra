@@ -107,6 +107,17 @@
     "prompt": "Completa la frase.",
     "blank": "espacio en blanco"
   },
+  "typeWord": {
+    "prompt": "Escribe la palabra.",
+    "field": "Tu respuesta",
+    "check": "Comprobar",
+    "listen": "Escuchar",
+    "listenHint": "Cuenta como pista",
+    "dontKnow": "No lo sé",
+    "almost": "Casi. Revisa cómo se escribe e inténtalo otra vez.",
+    "otherWord": "Correcto, pero buscamos otra palabra.",
+    "youTyped": "Escribiste: {{answer}}"
+  },
   "study": {
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
@@ -167,7 +178,8 @@
   "exercise": {
     "wordMatch": "Une cada palabra",
     "chooseMeaning": "Elige el significado",
-    "completeSentence": "Completa la frase"
+    "completeSentence": "Completa la frase",
+    "typeWord": "Escribe la palabra"
   },
   "stats": {
     "title": "Estadísticas",

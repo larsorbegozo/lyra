@@ -1,9 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-
 import type { StoredWord } from '@/data/word-repository';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
-import { screenGutter, space } from '@/ui/theme';
 
+import { SheetDock } from '../sheet-dock';
 import { translationOf } from './choice';
 import type { Choice } from './use-choice';
 
@@ -17,7 +15,7 @@ interface ChoiceFeedbackProps {
 export function ChoiceFeedback({ word, choice, onContinue }: ChoiceFeedbackProps) {
   if (choice.outcome === null) return null;
   return (
-    <View style={styles.sheet}>
+    <SheetDock>
       <FeedbackSheet
         outcome={choice.outcome}
         term={word.term}
@@ -25,11 +23,6 @@ export function ChoiceFeedback({ word, choice, onContinue }: ChoiceFeedbackProps
         audio={choice.clipFor(word.audio)}
         onContinue={onContinue}
       />
-    </View>
+    </SheetDock>
   );
 }
-
-const styles = StyleSheet.create({
-  // The sheet runs to the screen's edges, past the padding the screen puts around a game.
-  sheet: { marginHorizontal: -screenGutter, marginBottom: -space.s6, marginTop: 'auto' },
-});

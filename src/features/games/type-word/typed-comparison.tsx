@@ -1,0 +1,55 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { HeroWord } from '@/ui/hero-word';
+import { space, useTheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
+
+import { markMisses } from './mark-misses';
+import type { TypingRound, TypingState } from './round';
+
+/**
+ * What the learner sees once the answer is in: the word with the letters they missed underlined (never color alone),
+ * what they typed, and the example sentence.
+ */
+export function TypedComparison({ round, state }: { round: TypingRound; state: TypingState }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const { word, targetLanguage } = round;
+  const segments =
+    state.miss === null ? [{ text: word.term, missed: false }] : markMisses(word.term, state.miss, targetLanguage);
+
+  return (
+    <View style={styles.comparison}>
+      <HeroWord accessibilityLabel={word.term}>
+        {segments.map((segment, index) => (
+          // Plain nested text, so it takes the size the whole word shrinks to.
+          <Text key={index} style={segment.missed ? [styles.missed, { color: colors.wrong }] : undefined}>
+            {segment.text}
+          </Text>
+        ))}
+      </HeroWord>
+      {state.miss !== null && (
+        <ThemedText variant="body" color="textMuted">
+          {t('typeWord.youTyped', { answer: state.miss })}
+        </ThemedText>
+      )}
+      {word.example !== null && (
+        <View style={styles.example}>
+          <ThemedText variant="body">{word.example}</ThemedText>
+          {word.exampleTranslation !== null && (
+            <ThemedText variant="body" color="textMuted">
+              {word.exampleTranslation}
+            </ThemedText>
+          )}
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  comparison: { gap: space.s2 },
+  missed: { textDecorationLine: 'underline' },
+  example: { gap: space.s1, marginTop: space.s3 },
+});

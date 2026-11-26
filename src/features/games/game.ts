@@ -15,6 +15,8 @@ export type ItemRole = 'new' | 'review' | 'retry';
 export interface RoundContext {
   /** The system font scale: larger text, fewer things on screen. */
   fontScale: number;
+  /** Every word the learner can study, for games that must know which other answers exist. Never rated. */
+  allWords: readonly StoredWord[];
 }
 
 /** A board's answer for one rated word. The game's identity is added by `defineGame`, so it can never be misstated. */

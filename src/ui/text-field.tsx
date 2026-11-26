@@ -7,7 +7,15 @@ import { ThemedText } from './themed-text';
 interface TextFieldProps
   extends Pick<
     TextInputProps,
-    'autoComplete' | 'autoFocus' | 'inputMode' | 'maxLength' | 'onSubmitEditing' | 'returnKeyType' | 'textContentType'
+    | 'autoComplete'
+    | 'autoFocus'
+    | 'importantForAutofill'
+    | 'inputMode'
+    | 'maxLength'
+    | 'onSubmitEditing'
+    | 'returnKeyType'
+    | 'submitBehavior'
+    | 'textContentType'
   > {
   /** Shown above the box, and what a screen reader calls the field. */
   label: string;
@@ -36,10 +44,13 @@ export function TextField({ label, value, onChangeText, error, ...input }: TextF
         accessibilityLabel={label}
         autoCapitalize="none"
         autoCorrect={false}
+        spellCheck={false}
         style={[
           text.body,
           styles.box,
           {
+            // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
+            lineHeight: undefined,
             minHeight: size.touchMin,
             borderRadius: radius.lg,
             backgroundColor: colors.surface,
@@ -59,5 +70,5 @@ export function TextField({ label, value, onChangeText, error, ...input }: TextF
 
 const styles = StyleSheet.create({
   field: { gap: space.s1 },
-  box: { borderWidth: 1, paddingHorizontal: space.s4 },
+  box: { borderWidth: 1, paddingHorizontal: space.s4, paddingVertical: space.s3 },
 });

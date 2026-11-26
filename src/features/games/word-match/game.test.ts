@@ -10,16 +10,16 @@ const others = [testWord('f1'), testWord('f2'), testWord('f3')];
 
 describe('Word Match rounds', () => {
   it('takes five pairs, four with long text, three at the largest font sizes', () => {
-    expect(wordMatchRoundSize(words, { fontScale: 1 })).toBe(5);
-    expect(wordMatchRoundSize(words, { fontScale: 1.3 })).toBe(4);
-    expect(wordMatchRoundSize(words, { fontScale: 2 })).toBe(3);
+    expect(wordMatchRoundSize(words, { fontScale: 1, allWords: [] })).toBe(5);
+    expect(wordMatchRoundSize(words, { fontScale: 1.3, allWords: [] })).toBe(4);
+    expect(wordMatchRoundSize(words, { fontScale: 2, allWords: [] })).toBe(3);
     const long = [testWord('w1', 'w1', ['una traducción larguísima, de verdad']), ...words.slice(1)];
-    expect(wordMatchRoundSize(long, { fontScale: 1 })).toBe(4);
+    expect(wordMatchRoundSize(long, { fontScale: 1, allWords: [] })).toBe(4);
   });
 
   it('only looks at the words that could fit when judging text length', () => {
     const longSixth = [...words.slice(0, 5), testWord('w6', 'w6', ['una traducción larguísima, de verdad'])];
-    expect(wordMatchRoundSize(longSixth, { fontScale: 1 })).toBe(5);
+    expect(wordMatchRoundSize(longSixth, { fontScale: 1, allWords: [] })).toBe(5);
   });
 
   it('adds unrated filler pairs from the other words when fewer than three words are left', () => {
@@ -39,7 +39,7 @@ describe('Word Match rounds', () => {
 
   it('plans a session round of five words through the registry contract, rating only session words', () => {
     const session = startSession(ids.map((id) => testItem(id)));
-    const { round } = planRound([wordMatch], session, dictionary(words), others, new Set(), { fontScale: 1, graduated: new Set() });
+    const { round } = planRound([wordMatch], session, dictionary(words), others, new Set(), { fontScale: 1, graduated: new Set(), allWords: [] });
     expect(round.exerciseType).toBe('word-match');
     expect(round.wordIds).toEqual(['w1', 'w2', 'w3', 'w4', 'w5']);
   });
