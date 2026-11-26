@@ -615,6 +615,28 @@ to the sentence. The sentence never plays before the answer, since it would say 
   so a distractor that is a synonym of the answer is excluded: the translation shown would fit it too.
 - **Whole word** means not touching a letter or digit of any script, so it holds for any language pair.
 
+### Escribe la palabra (fourth game, planned; decided by Lars, 26 November 2026)
+
+One word per round: the first translation with the word's hint under it, and a text field for the system keyboard, with
+autocorrect, suggestions and auto-capitalization off. A production game: exercise type `type-word`.
+
+- **Used for:** reviews of words that have left the learning phase (the card is in `review`). Never new words or retries.
+  It comes first in the registry. This needs the game contract to see the word's card.
+- **Checking** ignores case, extra spaces and apostrophe style, with the pack's target language for case rules.
+  - Exact: correct.
+  - **"Casi"** (one more try): one typo (a letter added, missing, changed or two swapped) in a word of 5 characters or
+    more, or marks over Latin, Greek or Cyrillic letters that are missing or wrong, at any length. Right on the second
+    try counts as correct with one hint (Hard); anything else is wrong (Again).
+  - **Another pack word with the shown meaning:** "Correcto, pero buscamos otra palabra". The learner tries again with no
+    penalty.
+  - Anything else is wrong.
+- **Hint:** "Escuchar" plays the word's recording and counts as a hint (Hard at most). No recording, no button.
+- **"No lo sé"** is always there and counts as wrong.
+- **Feedback:** the correct word with the learner's differences marked (never by color alone), its recording, and the
+  example sentence when the pack has one.
+- What the learner types is never stored.
+- The layout must hold with the keyboard open on the A22 5G at the largest font size.
+
 ### Constelación (the sky, built 25 November 2026)
 
 Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
