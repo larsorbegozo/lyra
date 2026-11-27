@@ -1,5 +1,6 @@
 import { WORD_STATES } from '../learning';
 import type { WordState } from '../learning';
+import { starLevel } from './constellation';
 import type { StarLook } from './constellation';
 
 // The results screen of design/DESIGN.md §9: the stars a session brightened light one by one, and the lines it added are
@@ -27,11 +28,13 @@ export const lineKey = ([from, to]: Line): string => `${from}>${to}`;
 
 const rank = (state: WordState): number => WORD_STATES.indexOf(state);
 
-const NEVER_STUDIED: StarLook = { state: 'new', level: 0 };
+const NEVER_STUDIED: StarLook = { state: 'new', due: false };
+
+const levelOf = ({ state, due }: StarLook) => starLevel(state, due);
 
 /** Brighter, or a later state at the same brightness (a word that moved up but is already due). */
 const brighter = (now: StarLook, was: StarLook): boolean =>
-  now.level > was.level || (now.level === was.level && rank(now.state) > rank(was.state));
+  levelOf(now) > levelOf(was) || (levelOf(now) === levelOf(was) && rank(now.state) > rank(was.state));
 
 /**
  * The stars of one chapter that the session brightened, in the order the learner first answered their words. A star
@@ -39,8 +42,8 @@ const brighter = (now: StarLook, was: StarLook): boolean =>
  * the session found it (undefined when it had no sky yet, so every star started as a Nueva word's).
  */
 export function revealSteps(before: ChapterSky | undefined, after: ChapterSky, answered: readonly string[]): RevealStep[] {
-  const was = new Map((before?.stars ?? []).map(({ id, state, level }) => [id, { state, level }]));
-  const now = new Map(after.stars.map(({ id, state, level }) => [id, { state, level }]));
+  const was = new Map((before?.stars ?? []).map(({ id, state, due }) => [id, { state, due }]));
+  const now = new Map(after.stars.map(({ id, state, due }) => [id, { state, due }]));
   const hadLines = new Set((before?.lines ?? []).map(lineKey));
   const addedLineTo = new Map(after.lines.filter((line) => !hadLines.has(lineKey(line))).map((line) => [line[1], line]));
   return answered.flatMap((id): RevealStep[] => {

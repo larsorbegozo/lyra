@@ -1,22 +1,24 @@
 import { revealSteps, sessionGains, sessionReveal } from './reveal';
-import type { WordState } from '../learning';
-import type { StarLevel } from './constellation';
+import { starLevel } from './constellation';
+import type { StarLevel, StarLook } from './constellation';
 import type { ChapterSky } from './reveal';
 
 /** The state whose star, with no review due, has this level. */
-const STATE_AT: Record<StarLevel, WordState> = { 0: 'new', 1: 'learning', 2: 'familiar', 3: 'mastered' };
+const STATE_AT = { 0: 'new', 1: 'learning', 2: 'familiar', 3: 'mastered' } as const satisfies Record<StarLevel, string>;
 
 /** A chapter's sky from each star's level, with no review due. */
 const sky = (levels: Record<string, StarLevel>, lines: [string, string][] = []): ChapterSky => ({
-  stars: Object.entries(levels).map(([id, level]) => ({ id, state: STATE_AT[level], level })),
+  stars: Object.entries(levels).map(([id, level]) => ({ id, state: STATE_AT[level], due: false })),
   lines,
 });
+
+const levelOf = ({ state, due }: StarLook) => starLevel(state, due);
 
 describe('revealSteps', () => {
   it('lists the stars the session brightened, in the order the words were first answered', () => {
     const before = sky({ a: 0, b: 1, c: 2, d: 0 });
     const after = sky({ a: 1, b: 2, c: 3, d: 0 });
-    expect(revealSteps(before, after, ['c', 'a', 'b']).map(({ id, from, to }) => [id, from.level, to.level])).toEqual([
+    expect(revealSteps(before, after, ['c', 'a', 'b']).map(({ id, from, to }) => [id, levelOf(from), levelOf(to)])).toEqual([
       ['c', 2, 3],
       ['a', 0, 1],
       ['b', 1, 2],
@@ -46,21 +48,21 @@ describe('revealSteps', () => {
 
   it('starts every star at level 0 when the chapter had no sky before', () => {
     expect(revealSteps(undefined, sky({ a: 1 }), ['a'])).toEqual([
-      { id: 'a', from: { state: 'new', level: 0 }, to: { state: 'learning', level: 1 }, line: null },
+      { id: 'a', from: { state: 'new', due: false }, to: { state: 'learning', due: false }, line: null },
     ]);
   });
 
   it('reveals a star whose word moved up a state at the same brightness, so its new color fades in', () => {
     // A word that became Familiar but is already due again draws at Aprendiendo's size, in Familiar's color.
     const before = sky({ a: 1 });
-    const after: ChapterSky = { stars: [{ id: 'a', state: 'familiar', level: 1 }], lines: [] };
+    const after: ChapterSky = { stars: [{ id: 'a', state: 'familiar', due: true }], lines: [] };
     expect(revealSteps(before, after, ['a'])).toEqual([
-      { id: 'a', from: { state: 'learning', level: 1 }, to: { state: 'familiar', level: 1 }, line: null },
+      { id: 'a', from: { state: 'learning', due: false }, to: { state: 'familiar', due: true }, line: null },
     ]);
   });
 
   it('does not reveal a star that kept its brightness and its state', () => {
-    const before: ChapterSky = { stars: [{ id: 'a', state: 'familiar', level: 1 }], lines: [] };
+    const before: ChapterSky = { stars: [{ id: 'a', state: 'familiar', due: true }], lines: [] };
     expect(revealSteps(before, before, ['a'])).toEqual([]);
   });
 });

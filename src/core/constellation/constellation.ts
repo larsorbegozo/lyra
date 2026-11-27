@@ -115,12 +115,13 @@ export function starLevel(state: WordState, due: boolean): StarLevel {
 }
 
 /**
- * How a star is drawn: its word's state gives its color, which it keeps while a review is due, and its level its size and
- * brightness (DESIGN §9).
+ * What a star is drawn from: its word's state gives its color, which it keeps while a review is due, and `starLevel` of
+ * both gives its size and brightness (DESIGN §9).
  */
 export interface StarLook {
   state: WordState;
-  level: StarLevel;
+  /** A review is waiting: one step dimmer, and the star pulses. */
+  due: boolean;
 }
 
 /** The words in the order each was first answered, oldest first. Words never answered are absent. */

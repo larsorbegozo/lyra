@@ -18,8 +18,6 @@ export interface SkyStar extends StarLook {
   x: number;
   /** 0 to 1 down the card. */
   y: number;
-  /** A review is waiting: the star pulses gently (its level is already one step dimmer). */
-  due: boolean;
 }
 
 interface ConstellationProps {

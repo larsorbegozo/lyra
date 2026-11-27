@@ -21,8 +21,8 @@ const word = (id: string): StoredWord => ({
   chapterId: 'c',
 });
 
-const NEW: StarLook = { state: 'new', level: 0 };
-const LEARNING: StarLook = { state: 'learning', level: 1 };
+const NEW: StarLook = { state: 'new', due: false };
+const LEARNING: StarLook = { state: 'learning', due: false };
 
 const summary = (gains: { newWords: number; movedUp: number }, steps = 1): SessionSummary => ({
   ...gains,
@@ -34,8 +34,8 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
         { word: word('b'), state: 'new', due: false },
       ],
       stars: [
-        { id: 'a', x: 0.3, y: 0.5, state: 'learning', level: 1, due: false },
-        { id: 'b', x: 0.6, y: 0.5, state: 'new', level: 0, due: false },
+        { id: 'a', x: 0.3, y: 0.5, state: 'learning', due: false },
+        { id: 'b', x: 0.6, y: 0.5, state: 'new', due: false },
       ],
       lines: [],
     },

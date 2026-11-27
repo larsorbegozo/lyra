@@ -1,5 +1,6 @@
 import { BlurMask, Circle, Group } from '@shopify/react-native-skia';
 
+import { starLevel } from '@/core/constellation';
 import type { StarLook } from '@/core/constellation';
 import type { WordState } from '@/core/learning';
 
@@ -36,9 +37,10 @@ interface StarMarkProps {
 
 /**
  * One star of a constellation (design/DESIGN.md §9): its color from the word's state, its size and brightness from its
- * level. Only for use inside a Skia `Canvas`.
+ * level (the state, one step dimmer while a review is due). Only for use inside a Skia `Canvas`.
  */
-export function StarMark({ x, y, look: { state, level }, colors }: StarMarkProps) {
+export function StarMark({ x, y, look: { state, due }, colors }: StarMarkProps) {
+  const level = starLevel(state, due);
   const color = colors.state[state];
   return (
     <Group>
