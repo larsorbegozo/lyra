@@ -139,8 +139,9 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
   broken only where the language allows). Answer tiles wrap to 3 lines; while the text needs more, or a word is wider
   than the tile and would be split, it steps down from `bodyStrong` to `body` and then `label`. A tile's side padding is
   `space.s2` and the gap to its icon slots `space.s1`, so two tiles in a row still hold a long word (changed 26 November
-  2026: with the wider padding "preocupación" split at normal text size). At very large system fonts a long word in a
-  two-column tile can still be wider than `label` allows.
+  2026: with the wider padding "preocupación" split at normal text size). A word still wider than the tile at
+  `label` makes that tile alone follow the system font size less: up to 1.6, then 1.35, then 1.15, stopping at the first
+  that keeps the word whole (decided by Lars, 26 November 2026); every other text follows it fully.
 - **Numbers** use tabular figures where they count or change (timers, scores, stats).
 - **Other scripts:** Bricolage and Figtree cover Latin and extended Latin. When a pack's target or learner's language uses
   another script, that text uses the system font for the script (font chosen from the language data, never from a

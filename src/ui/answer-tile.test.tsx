@@ -1,10 +1,13 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import * as ReactNative from 'react-native';
 
 import { AnswerTile } from './answer-tile';
 import { renderThemed, schemes } from './render-themed';
-import { size, textStyles } from './theme';
+import { size, textStyles, tileFontScaleCaps } from './theme';
 
 describe('AnswerTile', () => {
+  afterEach(() => jest.restoreAllMocks());
+
   it.each(schemes)('announces its text and reacts to taps when idle (%s)', async (scheme) => {
     const onPress = jest.fn();
     await renderThemed(<AnswerTile text="chaqueta" state="idle" onPress={onPress} />, scheme);
@@ -56,10 +59,19 @@ describe('AnswerTile', () => {
   });
 
   it('steps down while a word is split across lines, as far as the smallest style', async () => {
+    // The largest system font size, so every cap is a step.
+    jest.spyOn(ReactNative, 'useWindowDimensions').mockReturnValue({ width: 384, height: 854, scale: 3, fontScale: 2 });
     await renderThemed(<AnswerTile text="preocupación" state="idle" onPress={jest.fn()} />);
-    for (const style of ['body', 'label', 'label'] as const) {
+    for (const style of ['body', 'label'] as const) {
       await layOut('preocupación', 'preocupaci', 'ón');
       expectStyle('preocupación', style);
+      expect(screen.getByText('preocupación').props.maxFontSizeMultiplier).toBeUndefined();
+    }
+    // Still split at the smallest style: the tile follows the system font size less, one cap at a time, then stays.
+    for (const cap of [...tileFontScaleCaps, 1.15]) {
+      await layOut('preocupación', 'preocupaci', 'ón');
+      expectStyle('preocupación', 'label');
+      expect(screen.getByText('preocupación').props.maxFontSizeMultiplier).toBe(cap);
     }
   });
 
