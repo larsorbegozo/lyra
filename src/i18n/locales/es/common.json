@@ -11,7 +11,7 @@
     "learning": "Vas a aprender {{language}}.",
     "fromZero": "Empiezo de cero",
     "knowSome": "Sé algo",
-    "knowSomeDetail": "Te preguntamos cada palabra antes de enseñártela.",
+    "knowSomeDetail": "Haces una prueba corta para empezar en tu nivel.",
     "next": "Seguir",
     "sizeTitle": "¿Cuánto por sesión?",
     "sizeIntro": "Palabras en cada sesión.",
@@ -196,7 +196,23 @@
     "chooseMeaning": "Elige el significado",
     "completeSentence": "Completa la frase",
     "typeWord": "Escribe la palabra",
-    "listenChoose": "Escucha y elige"
+    "listenChoose": "Escucha y elige",
+    "placementTest": "Prueba de nivel"
+  },
+  "placement": {
+    "title": "Prueba de nivel",
+    "intro": "Unas 20 palabras, unos 2 minutos.",
+    "tip": "Si no la sabes, toca «No lo sé». Adivinar solo te pone donde no toca.",
+    "start": "Empezar",
+    "fromZero": "Mejor empiezo de cero",
+    "dontKnow": "No lo sé",
+    "loading": "Preparando la prueba…",
+    "failed": "No se pudo hacer la prueba. Puedes empezar de cero.",
+    "startsAt": "Empiezas en {{chapter}}",
+    "fromStart": "Empezamos por el principio. Así no se te escapa nada.",
+    "wordsBefore_one": "La palabra de antes la comprobaremos en tus sesiones.",
+    "wordsBefore_other": "Las {{count}} palabras de antes las comprobaremos poco a poco en tus sesiones.",
+    "continue": "Seguir"
   },
   "stats": {
     "title": "Estadísticas",

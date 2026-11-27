@@ -117,7 +117,7 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
 export interface WordProgress {
   /** The card has left the learning phase (a lapsed card is relearning, so it has not). */
   graduated: boolean;
-  /** The latest stored answer, or null when there is none. */
+  /** The latest study answer, or null when there is none. A placement answer taught nothing, so it is not one. */
   lastAnswer: Pick<ReviewEvent, 'exerciseType' | 'correct' | 'hintsUsed'> | null;
 }
 
@@ -135,7 +135,8 @@ export async function loadWordProgress(db: SqlDatabase, wordIds: readonly string
   const rows = await db.getAllAsync<ProgressRow>(
     `SELECT c.word_id, c.phase, e.exercise_type, e.correct, e.hints_used FROM cards c
      LEFT JOIN review_events e ON e.id =
-       (SELECT id FROM review_events WHERE word_id = c.word_id ORDER BY answered_at DESC, id DESC LIMIT 1)
+       (SELECT id FROM review_events WHERE word_id = c.word_id AND rating IS NOT NULL
+        ORDER BY answered_at DESC, id DESC LIMIT 1)
      WHERE c.word_id IN (${wordIds.map(() => '?').join(', ')})`,
     [...wordIds],
   );

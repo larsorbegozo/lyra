@@ -239,4 +239,25 @@ export const MIGRATIONS: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
     `,
   },
+  {
+    version: 13,
+    sql: `
+      -- Where teaching starts in a pack, each time it was decided: by the placement test, by choosing a chapter or by
+      -- starting from zero (docs/ARCHITECTURE.md, Placement test). A decision, not a statistic, so it cannot be derived
+      -- from events. A row is added and never changed except 'uploaded_at' (set once the server has it); the latest row
+      -- of a pack wins. No foreign keys: a restored row may be about a pack this phone does not have installed.
+      CREATE TABLE placements (
+        id TEXT PRIMARY KEY NOT NULL,
+        pack_id TEXT NOT NULL,
+        pack_version INTEGER NOT NULL,
+        start_chapter_id TEXT NOT NULL,
+        source TEXT NOT NULL CHECK (source IN ('test', 'manual', 'from-zero')),
+        decided_at TEXT NOT NULL,
+        local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        device_id TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+      CREATE INDEX placements_pack_decided ON placements (pack_id, decided_at);
+    `,
+  },
 ];

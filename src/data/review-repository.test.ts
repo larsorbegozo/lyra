@@ -105,6 +105,21 @@ describe('review repository', () => {
     expect(await listReviewEvents(db)).toEqual([]);
   });
 
+  it('does not count a placement answer as the latest answer of a word', async () => {
+    const db = await seeded();
+    const first = await answered(db, 'cat', true, now);
+    await saveAnswer(db, first.event, first.card);
+    const later = new Date('2026-02-02T09:00:00.000Z');
+    await savePlacementAnswer(
+      db,
+      placementAnswer(
+        { wordId: 'cat', exerciseType: 'placement-test', recallKind: 'recognition', correct: false, hintsUsed: 0, responseTimeMs: 800 },
+        { eventId: await newId(db, later), at: later, localDate: '2026-02-02', deviceId: 'd', ...(await loadWordPackInfo(db, 'cat')) },
+      ),
+    );
+    expect((await loadWordProgress(db, ['cat'])).get('cat')?.lastAnswer?.exerciseType).toBe('word-match');
+  });
+
   it('refuses an event and a card for different words', async () => {
     const db = await seeded();
     const { event, card } = await answered(db, 'cat', true, now);

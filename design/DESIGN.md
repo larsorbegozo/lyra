@@ -585,6 +585,11 @@ they know without the app pretending they know everything below their level.
 5. Leaving the test (back or close) before it ends returns to the level step with nothing placed. Answers already given
    stay stored (they are append-only) but place nothing.
 
+**Built so far (27 November 2026):** steps 2, 3 and 5, and a simpler step 4: the title "Empiezas en {chapter}",
+"Capítulo n de N", that chapter's own constellation (one canvas) and the line about the words before. The row of every
+chapter and "Empezar antes" are not built yet (the latter comes with the chapter picker). The progress bar counts
+against the 24 words the test can ask at most, so it usually ends before it is full.
+
 **In sessions** (after placement). Each item is one of three kinds: a due **review**, a **new** word from the placed
 chapter onwards (taught on its GameCard first, as for "Empiezo de cero"), or a **check** of a word below it.
 

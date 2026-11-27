@@ -37,6 +37,21 @@ jest.mock('@/features/games/study-session-screen', () => {
     ),
   };
 });
+jest.mock('@/features/placement/placement-screen', () => {
+  const { Pressable, Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    PlacementScreen: (props: { onPlaced: () => void; onContinue: () => void; onFromZero: () => void }) => (
+      <>
+        <Text>{'placement test'}</Text>
+        {(['onPlaced', 'onContinue', 'onFromZero'] as const).map((name) => (
+          <Pressable key={name} accessibilityRole="button" accessibilityLabel={name} onPress={props[name]}>
+            <Text>{name}</Text>
+          </Pressable>
+        ))}
+      </>
+    ),
+  };
+});
 jest.mock('@/features/auth/account-screen', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
   return { AccountPanel: () => <Text>{'account card'}</Text> };
@@ -96,11 +111,16 @@ describe('OnboardingScreen', () => {
 
     expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Empiezo de cero' })).toBeChecked();
-    await press('Sé algo. Te preguntamos cada palabra antes de enseñártela.', 'radio');
+    await press('Sé algo. Haces una prueba corta para empezar en tu nivel.', 'radio');
     await press('Seguir');
 
+    expect(screen.getByText('placement test')).toBeOnTheScreen();
+    expect(await loadStartLevel(db)).toBeNull();
+    await press('onPlaced');
+    await waitFor(async () => expect(await loadStartLevel(db)).toBe('know-some'));
+    await press('onContinue');
+
     expect(await screen.findByText('Unos 5 minutos.')).toBeOnTheScreen();
-    expect(await loadStartLevel(db)).toBe('know-some');
     expect(await loadOnboardingDone(db)).toBe(false);
     await press('10', 'radio');
     expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
@@ -149,6 +169,16 @@ describe('OnboardingScreen', () => {
 
     await act(async () => emit({ user: { id: 'u1', email: 'someone@example.com' } }));
     expect(screen.getByRole('button', { name: 'Listo' })).toBeOnTheScreen();
+  });
+
+  it('lets someone who knows some start from zero from the test', async () => {
+    const db = await show();
+    await press('Empezar');
+    await press('Sé algo. Haces una prueba corta para empezar en tu nivel.', 'radio');
+    await press('Seguir');
+    await press('onFromZero');
+    expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+    expect(await loadStartLevel(db)).toBe('from-zero');
   });
 
   it('sends a returning learner to Cuenta', async () => {

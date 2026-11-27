@@ -109,9 +109,10 @@ as versioned files from Supabase Storage.
 
 ## Placement test (decided by Lars 27 November 2026, being built)
 
-> **Decided by Lars; being built in milestones.** Built so far: unrated answers in the engine and storage, and the test
-> itself (`src/core/placement`). Still to build: `placements`, the test screen, checks in sessions, the sky labels and
-> Ajustes. When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
+> **Decided by Lars; being built in milestones.** Built so far: unrated answers in the engine and storage, the test
+> itself (`src/core/placement`), `placements` with its sync, and the test screen in onboarding (`src/features/placement`).
+> Still to build: checks in sessions, the sky labels, Ajustes and the chapter picker. Until checks are built, sessions
+> ignore the placement and "Sé algo" still asks before teaching, so none of this ships before then. When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
 > Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
 > (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
@@ -180,8 +181,10 @@ The cost is about 20 words asked twice (once in the test, once later as a check 
 is stored as an append-only `placements` row: id (UUIDv7), pack id, pack version, start chapter id, source (`test`,
 `manual`, `from-zero`), `decided_at`, local date, device id. The latest row per pack wins. It syncs like
 `terms_acceptances` (a server table with RLS, insert-only, in the same migration), so a restored phone keeps its start
-point. This is new synced data, so `legal/pages/privacy.html` changes in the same pull request. `start_level` in
-`local_settings` goes away.
+point. This is new synced data, so `legal/pages/privacy.html` changes with it. Each sync pass sends and reads
+placements after the answers, so trouble with them never holds answers back. `start_level` in `local_settings` goes away
+when checks replace ask-first. Both Supabase migrations must be applied before a build with the test is used signed in:
+without them the server refuses unrated events, and the upload stops at the first one.
 
 **Checks: words below the start point, inside FSRS.** A word with no card, in a chapter below the start chapter, is a
 **pending check** (derived: placement + cards + chapters; nothing else is stored).

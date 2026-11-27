@@ -5,7 +5,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createScheduler } from '@/core/learning';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
+import { restorePlacements, uploadPendingPlacements } from '@/data/placement-sync';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
+import { fetchPlacementsFromSupabase, sendPlacementsToSupabase } from '@/data/supabase-placements';
 import { sendTermsToSupabase } from '@/data/supabase-terms';
 import { uploadPendingTerms } from '@/data/terms-acceptance';
 import { useAuthSession } from '@/features/auth/use-auth-session';
@@ -17,7 +19,8 @@ import { createSyncer, setSyncRequest } from './syncer';
 /**
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
  * answers the phone does not have (a new phone, or another one the learner studies on) and rebuilds the cards they change,
- * then it sends the answers the server does not have. Before both, it sends any terms acceptance still waiting. It runs right after signing in, whenever the app comes back to the
+ * then it sends the answers the server does not have. Before both, it sends any terms acceptance still waiting, and after
+ * both it sends and reads the placements (where teaching starts). It runs right after signing in, whenever the app comes back to the
  * foreground, and when a study session ends (`requestSync`). Offline or failing is normal: nothing is lost and the next
  * try carries on. Studying never waits for it.
  */
@@ -31,6 +34,8 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const send = sendEventsToSupabase(client);
     const fetchPage = fetchEventsFromSupabase(client);
     const sendTerms = sendTermsToSupabase(client);
+    const sendPlacements = sendPlacementsToSupabase(client);
+    const fetchPlacements = fetchPlacementsFromSupabase(client);
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = createSyncer(async () => {
@@ -38,6 +43,9 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await uploadPendingTerms(db, userId, sendTerms, now);
       await restoreEvents(db, await scheduler, userId, fetchPage, now);
       await uploadPendingEvents(db, send, now);
+      // Last, so that trouble with placements never holds the answers back.
+      await uploadPendingPlacements(db, sendPlacements, now);
+      await restorePlacements(db, fetchPlacements, now);
     });
     setSyncRequest(request);
     request();

@@ -2,6 +2,7 @@ import { replayEvents } from '@/core/learning';
 import type { Rating, ReviewEvent, Scheduler } from '@/core/learning';
 
 import { insertEvent, listEventsOfWord, markEventsUploaded, saveCard } from './review-repository';
+import { serverRow } from './server-row';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -25,60 +26,38 @@ export interface RestoreResult {
 }
 
 const RATINGS: readonly Rating[] = ['again', 'hard', 'good', 'easy'];
-const LOCAL_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-function fieldOf(row: unknown): (key: string) => unknown {
-  if (typeof row !== 'object' || row === null) throw new Error('The server sent an event that is not an object.');
-  return (key) => (row as Record<string, unknown>)[key];
-}
-
-function text(value: unknown, key: string): string {
-  if (typeof value !== 'string' || value === '') throw new Error(`Event field "${key}" is not text.`);
-  return value;
-}
-
-function whole(value: unknown, key: string, min: number): number {
-  if (typeof value !== 'number' || !Number.isInteger(value) || value < min) {
-    throw new Error(`Event field "${key}" is not a whole number of at least ${min}.`);
-  }
-  return value;
-}
 
 /** Where an event sits in the server's order. Without it the restore cannot go on, so failing here is on purpose. */
 function positionOf(row: unknown): DownloadCursor {
-  const field = fieldOf(row);
-  return { receivedAt: text(field('received_at'), 'received_at'), eventId: text(field('id'), 'id') };
+  const event = serverRow(row, 'an event');
+  return { receivedAt: event.text('received_at'), eventId: event.text('id') };
 }
 
 /**
  * Checks an event from the server before it is trusted (it crosses a boundary). Throws when anything is off, so one bad
  * row can be left out instead of failing the whole restore. Postgres writes a timestamp as `…+00:00`; it is stored the way
- * this phone writes its own (`toISOString`), so a restored event sorts and replays exactly like the original.
+ * this phone writes its own, so a restored event sorts and replays exactly like the original.
  */
 export function parseServerEvent(row: unknown): ReviewEvent {
-  const field = fieldOf(row);
+  const { field, text, whole, timestamp, localDate } = serverRow(row, 'an event');
   // A null rating is an answer that schedules nothing (a placement answer); anything else must be a known rating.
   const rating = field('rating') === null ? null : RATINGS.find((candidate) => candidate === field('rating'));
   if (rating === undefined) throw new Error('Event field "rating" is not a known rating.');
   if (typeof field('correct') !== 'boolean') throw new Error('Event field "correct" is not true or false.');
-  const answeredAt = new Date(text(field('answered_at'), 'answered_at'));
-  if (Number.isNaN(answeredAt.getTime())) throw new Error('Event field "answered_at" is not a date.');
-  const localDate = text(field('local_date'), 'local_date');
-  if (!LOCAL_DATE.test(localDate)) throw new Error('Event field "local_date" is not YYYY-MM-DD.');
   return {
-    id: text(field('id'), 'id'),
-    wordId: text(field('word_id'), 'word_id'),
-    exerciseType: text(field('exercise_type'), 'exercise_type'),
+    id: text('id'),
+    wordId: text('word_id'),
+    exerciseType: text('exercise_type'),
     rating,
     correct: field('correct') === true,
-    hintsUsed: whole(field('hints_used'), 'hints_used', 0),
-    responseTimeMs: whole(field('response_time_ms'), 'response_time_ms', 0),
-    answeredAt: answeredAt.toISOString(),
-    localDate,
-    deviceId: text(field('device_id'), 'device_id'),
-    targetLanguage: text(field('target_language'), 'target_language'),
-    learnerLanguage: text(field('learner_language'), 'learner_language'),
-    packVersion: whole(field('pack_version'), 'pack_version', 1),
+    hintsUsed: whole('hints_used', 0),
+    responseTimeMs: whole('response_time_ms', 0),
+    answeredAt: timestamp('answered_at'),
+    localDate: localDate('local_date'),
+    deviceId: text('device_id'),
+    targetLanguage: text('target_language'),
+    learnerLanguage: text('learner_language'),
+    packVersion: whole('pack_version', 1),
   };
 }
 
