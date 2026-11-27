@@ -4,21 +4,20 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
 import { lineKey, nearestStar, SKY_ASPECT } from '@/core/constellation';
-import type { StarLevel } from '@/core/constellation';
+import type { StarLook } from '@/core/constellation';
 
 import { RevealedLines, RevealedStars } from './constellation-reveal';
 import type { Reveal } from './constellation-reveal';
-import { StarMark } from './star-mark';
+import { StarMark, starColorsOf } from './star-mark';
 import { useTheme } from './theme';
 import { useAmbientPulse } from './use-ambient-pulse';
 
-export interface SkyStar {
+export interface SkyStar extends StarLook {
   id: string;
   /** 0 to 1 across the card. */
   x: number;
   /** 0 to 1 down the card. */
   y: number;
-  level: StarLevel;
   /** A review is waiting: the star pulses gently (its level is already one step dimmer). */
   due: boolean;
 }
@@ -77,8 +76,8 @@ export function Constellation({
   const revealedStars = new Set(reveal?.steps.map((step) => step.id));
   const revealedLines = new Set(reveal?.steps.flatMap((step) => (step.line === null ? [] : [lineKey(step.line)])));
   const linePath = pathOf(lines.filter((line) => !revealedLines.has(lineKey(line))));
-  const starColors = { star: colors.star, starlight: colors.starlight };
-  const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} level={star.level} colors={starColors} />;
+  const starColors = starColorsOf(colors);
+  const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} look={star} colors={starColors} />;
   const fixedStars = stars.filter((star) => !revealedStars.has(star.id));
 
   const onPress = (x: number, y: number) => {
@@ -100,7 +99,7 @@ export function Constellation({
     >
       <Canvas style={styles.canvas} pointerEvents="none">
         {linePath !== '' && (
-          <Path path={linePath} color={colors.starlight} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
+          <Path path={linePath} color={starColors.line} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
         {reveal !== undefined && (
           <RevealedLines reveal={reveal} points={points} colors={starColors} width={LINE_WIDTH} opacity={LINE_OPACITY} />

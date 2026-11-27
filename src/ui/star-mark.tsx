@@ -1,25 +1,45 @@
 import { BlurMask, Circle, Group } from '@shopify/react-native-skia';
 
-import type { StarLevel } from '@/core/constellation';
+import type { StarLook } from '@/core/constellation';
+import type { WordState } from '@/core/learning';
 
-// Body radius, glow blur and halo per level: dim outline, soft glow, bright white, bright gold with a halo.
+import type { Palette } from './theme';
+
+// Body radius, glow blur and halo per level: dim outline, soft glow, bright, bright with a halo.
 const BODY = [3, 3.4, 4.4, 5.2] as const;
 const GLOW = [0, 4, 5, 7] as const;
 const HALO_RADIUS = 10;
+
+/** A Skia canvas does not see the theme context, so the colors are passed in: one per state, and the lines'. */
+export interface StarColors {
+  state: Record<WordState, string>;
+  line: string;
+}
+
+export const starColorsOf = (colors: Palette): StarColors => ({
+  state: {
+    new: colors.starNew,
+    learning: colors.starLearning,
+    familiar: colors.starFamiliar,
+    mastered: colors.star,
+  },
+  line: colors.starlight,
+});
 
 interface StarMarkProps {
   /** Position on the canvas, in dp. */
   x: number;
   y: number;
-  level: StarLevel;
-  /** Passed in because a Skia canvas does not see the theme context: the gold of level 3 and the white of the rest. */
-  colors: { star: string; starlight: string };
+  look: StarLook;
+  colors: StarColors;
 }
 
-/** One star of a constellation, drawn for its level (design/DESIGN.md §9). Only for use inside a Skia `Canvas`. */
-export function StarMark({ x, y, level, colors }: StarMarkProps) {
-  const gold = level === 3;
-  const color = gold ? colors.star : colors.starlight;
+/**
+ * One star of a constellation (design/DESIGN.md §9): its color from the word's state, its size and brightness from its
+ * level. Only for use inside a Skia `Canvas`.
+ */
+export function StarMark({ x, y, look: { state, level }, colors }: StarMarkProps) {
+  const color = colors.state[state];
   return (
     <Group>
       {GLOW[level] > 0 && (
@@ -27,7 +47,9 @@ export function StarMark({ x, y, level, colors }: StarMarkProps) {
           <BlurMask blur={GLOW[level]} style="normal" />
         </Circle>
       )}
-      {gold && <Circle cx={x} cy={y} r={HALO_RADIUS} color={color} style="stroke" strokeWidth={1.5} opacity={0.45} />}
+      {level === 3 && (
+        <Circle cx={x} cy={y} r={HALO_RADIUS} color={color} style="stroke" strokeWidth={1.5} opacity={0.45} />
+      )}
       {level === 0 ? (
         <Circle cx={x} cy={y} r={BODY[0]} color={color} style="stroke" strokeWidth={1} opacity={0.5} />
       ) : (

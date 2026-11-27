@@ -17,7 +17,7 @@ interface StateBadgeProps {
 const looks = {
   new: { icon: 'star', color: 'textMuted' },
   learning: { icon: 'starHalf', color: 'primaryText' },
-  familiar: { icon: 'starFilled', color: 'text' },
+  familiar: { icon: 'starFilled', color: 'familiarText' },
   mastered: { icon: 'starMastered', color: 'starText' },
 } as const satisfies Record<WordState, { icon: IconName; color: keyof Palette }>;
 

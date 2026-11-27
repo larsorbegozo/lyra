@@ -25,7 +25,7 @@ function skyOf(chapters: [string, WordState, 0 | 1 | 2 | 3][][], current = 0, li
     chapters: chapters.map((chapter, index) => ({
       title: `Chapter ${index + 1}`,
       entries: chapter.map(([id, state]) => ({ word: word(id), state, due: false })),
-      stars: chapter.map(([id, , level], i) => ({ id, x: i / 10, y: 0.5, level, due: false })),
+      stars: chapter.map(([id, state, level], i) => ({ id, x: i / 10, y: 0.5, state, level, due: false })),
       lines: lines[index] ?? [],
     })),
   };
@@ -44,7 +44,7 @@ describe('summarizeSession', () => {
     expect(summary.newWords).toBe(1);
     expect(summary.movedUp).toBe(1);
     expect(summary.sky?.chapter.title).toBe('Chapter 1');
-    expect(summary.sky?.steps.map((step) => [step.id, step.from, step.to])).toEqual([
+    expect(summary.sky?.steps.map((step) => [step.id, step.from.level, step.to.level])).toEqual([
       ['b', 0, 1],
       ['a', 1, 2],
     ]);

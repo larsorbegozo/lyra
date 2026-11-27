@@ -32,6 +32,14 @@ export interface Palette {
   sky: string;
   /** Stars and the lines between them, drawn on `sky`. */
   starlight: string;
+  /** A Nueva word's star (an outline), drawn on `sky`. */
+  starNew: string;
+  /** An Aprendiendo word's star, drawn on `sky`. */
+  starLearning: string;
+  /** A Familiar word's star, drawn on `sky` (a Dominada word's is `star`). */
+  starFamiliar: string;
+  /** Text and icons that must read as "Familiar", matching its star. */
+  familiarText: string;
 }
 
 export const lightPalette: Palette = {
@@ -59,6 +67,10 @@ export const lightPalette: Palette = {
   scrim: 'rgba(23, 21, 43, 0.48)',
   sky: '#1C1A3A',
   starlight: '#F5F3FF',
+  starNew: '#8E8AB8',
+  starLearning: '#B7A9FF',
+  starFamiliar: '#8FD8FF',
+  familiarText: '#1A6E9A',
 };
 
 export const darkPalette: Palette = {
@@ -86,6 +98,10 @@ export const darkPalette: Palette = {
   scrim: 'rgba(0, 0, 0, 0.6)',
   sky: '#0A0918',
   starlight: '#EDEBFF',
+  starNew: '#8E8AB8',
+  starLearning: '#B7A9FF',
+  starFamiliar: '#8FD8FF',
+  familiarText: '#8FD8FF',
 };
 
 /** The fixed list of category color keys. A pack stores one of these keys, never a hex value. */
@@ -178,9 +194,15 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('primary', 'surfaceRaised', 'nonText'),
   textOn('primary', 'surfaceSunken', 'nonText'),
   textOn('primary', 'primarySoft', 'nonText'),
-  // Learning state ("Dominada" label) and the gold star on the night sky.
+  // Learning state: the "Familiar" and "Dominada" labels, and each state's star on the night sky.
   textOn('starText', 'background'),
   textOn('starText', 'surface'),
+  textOn('familiarText', 'background'),
+  textOn('familiarText', 'surface'),
+  textOn('familiarText', 'surfaceRaised'),
+  textOn('starNew', 'sky', 'nonText'),
+  textOn('starLearning', 'sky', 'nonText'),
+  textOn('starFamiliar', 'sky', 'nonText'),
   textOn('star', 'sky', 'nonText'),
   textOn('starlight', 'sky', 'nonText'),
   // Answer feedback: text and icons on their soft background, and icons and borders on cards.

@@ -69,8 +69,12 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hint` | `#9E5A00` | `#FFB547` | Hint used: icon, text |
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
-| `sky` | `#1C1A3A` | `#0A0918` | Constellation backgrounds (the sky is always night, also in light mode) |
-| `starlight` | `#F5F3FF` | `#EDEBFF` | Stars and the lines between them, drawn on `sky` |
+| `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
+| `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
+| `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
+| `starLearning` | `#B7A9FF` | `#B7A9FF` | Star of an Aprendiendo word, drawn on `sky` |
+| `starFamiliar` | `#8FD8FF` | `#8FD8FF` | Star of a Familiar word, drawn on `sky` (Dominada uses `star`) |
+| `familiarText` | `#1A6E9A` | `#8FD8FF` | Text and icons that must read as "Familiar" (the `StateBadge`) |
 
 🔒 **Contrast:** body text and icons at least 4.5:1 against their background, large text (24sp+, or 19sp bold) and non-text
 UI at least 3:1, in both themes. `src/ui/theme` has a test (`contrast.test.ts`) that checks every text/background pair it declares in `contrastPairs`;
@@ -103,6 +107,24 @@ A pack never stores a hex value. Each key has a vivid fill (cards, constellation
 
 Category color tints a pack's card, its constellation and the game background accent during a session of that pack. It
 never replaces `primary` on buttons and never carries meaning on its own (the pack name is always shown).
+
+### Night screens (decided with Lars, 27 November 2026)
+
+The screens where the learner's sky is the point are **night screens**: Home, Constelación and the session results. On them
+the whole screen is the sky, in light mode too, instead of a sky card on paper:
+
+- The screen renders with the **dark palette whatever the theme** (a theme scope around the screen), on `sky` instead of
+  `background`, with light status bar content. Cards, rows and buttons on it are the dark palette's, opaque, so every
+  contrast pair is the dark one the contrast test already checks.
+- A **star field** covers the screen behind the content: up to 80 `starlight` points of three sizes at 15–50% opacity, at
+  places seeded per screen so they never move between visits. It stays put while the content scrolls. In this first version
+  it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6).
+- The **constellation has no card**: no fill, no corners, no border. It is drawn straight onto the screen's sky, with a soft
+  glow behind it in its pack's category color (fill at 12%, fading to nothing at the edges), so it reads as the brightest
+  part of the sky rather than a box. Its tap area and aspect ratio stay as they are (§9).
+- Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
+  usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
+- Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
 
 ### Dark mode
 
@@ -308,17 +330,21 @@ The brand idea, and an honest map of what you know.
 
   | State | Star |
   | --- | --- |
-  | Nueva (never studied) | Dim outline point |
-  | Aprendiendo | Small soft glow |
-  | Familiar | Bright white star |
+  | Nueva (never studied) | Dim grey outline point |
+  | Aprendiendo | Small soft lilac glow |
+  | Familiar | Bright celeste star |
   | Dominada | Bright `star` gold star with a halo |
-  | Due or overdue (any learned state) | Drops one brightness step and pulses gently until reviewed |
+  | Due or overdue (any learned state) | Keeps its state's color, drops one brightness step and pulses gently until reviewed |
+
+  Each state has its own color (decided with Lars, 27 November 2026), and size and shape change with it too, so the state
+  never rests on color alone (§15). The `StateBadge` uses the same colors, so a color means the same state everywhere.
 
   The thresholds (stability in days per label) are defined once in `src/core/learning` and used by every screen.
 - **Lines** connect a chapter's stars in the order they were first learned, drawn as you learn them.
 - **Positions are deterministic**, computed from word ids with a seeded layout, so the same constellation looks the same on
   every device and after reinstall.
-- The sky background is always night (`sky` token), in light mode too; it sits inside a card with `radiusXl`.
+- The sky is always night (`sky` token), in light mode too. On the night screens the constellation is drawn on the screen's
+  own sky with no card (§2, Night screens).
 - Tapping a star opens that word's detail.
 - 🔒 A star never shows a brighter state than the data supports, and it dims when the word is forgotten.
 
@@ -334,9 +360,11 @@ The brand idea, and an honest map of what you know.
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
   along the sky like a constellation instead of crossing it. Words are taught in their chapter's order, so neighbours in the
   chapter are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
-- **Stars:** level 0 a dim outline (r 3, 50%); level 1 a soft glow (white, 75%, blurred halo); level 2 bright white with a
-  glow; level 3 `star` gold with a glow and a ring (r 10). Level is the state's step minus one while a review is due; the
-  due stars pulse together between 100% and 45% every 2.2 s (still with reduce motion). Colors: `starlight` and `star`.
+- **Stars:** the color comes from the word's state and the size and brightness from its level. Nueva a dim outline
+  (`starNew`, r 3, 50%); Aprendiendo a soft glow (`starLearning`, 75%, blurred halo); Familiar bright with a glow
+  (`starFamiliar`); Dominada `star` gold with a glow and a ring (r 10). Level is the state's step minus one while a review is
+  due: a due star keeps its state's color and takes the size and brightness of the level below; the due stars pulse together
+  between 100% and 45% every 2.2 s (still with reduce motion). Lines are `starlight`.
 - **Taps:** tapping within 32dp of a star opens its word (a finger is wider than a star). The stars cannot be focused by a
   screen reader, so the chapter's words are listed under the constellation, and the card says how many stars are lit.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
@@ -410,8 +438,8 @@ every state with real pack words, in light and dark.
   state shows while it plays.
 - **SwitchRow:** a setting that is on or off: its name (`body`) with one `caption` line in `textMuted` under it, and a
   switch at the end (`primary` when on). The whole row (56dp min) toggles it, and a screen reader reads it as one switch.
-- **StateBadge:** learning state icon + label (§5), colors from the state: Nueva `textMuted`, Aprendiendo `primary`,
-  Familiar `text`, Dominada `starText`.
+- **StateBadge:** learning state icon + label (§5), colors from the state, matching its star: Nueva `textMuted`,
+  Aprendiendo `primaryText`, Familiar `familiarText`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.
 - **ScreenHeader:** the top of a screen that opens over another (Palabras, a word, Estadísticas): the title in `display` (it
@@ -446,6 +474,8 @@ every state with real pack words, in light and dark.
   `bodyStrong` label and an optional `caption` line under it. The chosen card fills `primarySoft`, gets a `primary`
   border and shows a check in room that is always reserved, so choosing never re-wraps the text. Nothing need be chosen
   at first. A radio group for screen readers.
+- **StarField:** the night screens' background (§2, Night screens): one still Skia canvas filling the screen behind its
+  content, seeded per screen. Decoration: screen readers skip it.
 - **NightSky:** a decorative sky card (`sky`, `radiusXl`) with 70 stars of three sizes at fixed places, a quarter of them
   twinkling with the ambient pulse (§9: 100% to 45% every 2.2 s; still with reduce motion, stops below 45 fps). It shows
   no data, so it is never used where a learner's own stars belong (that is the Constellation). One Skia canvas.
@@ -457,7 +487,8 @@ every state with real pack words, in light and dark.
   destructive confirmations.
 - **EmptyState:** mascot pose, one line of copy (humor allowed), one action.
 - **Toast:** short confirmations at the bottom above the tab bar, 3 s, never for errors that need an action.
-- **Constellation:** the Skia view from §9, in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
+- **Constellation:** the Skia view from §9, with no background of its own (it draws on whatever sky it sits on, with its
+  category glow), in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
   mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
 - **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a `star`-gold
   five-pointed star. Decoration: screen readers skip it. It takes a pose once there is art to choose from.
@@ -531,6 +562,8 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), daily goal progress. Nothing else above the fold.
+
+**Night (27 November 2026):** Home is a night screen (§2): the constellation floats on the screen's star field with no card.
 
 **Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
 live, "Capítulo 3 de 20" under it; pressing it opens the sky), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
@@ -682,14 +715,14 @@ feature exists; nothing is shown before it does.
 
 ### Constelación (the sky, built 25 November 2026)
 
-Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
+A night screen (§2). Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
 the chapter's constellation (live, tappable) and the chapter's words as the same rows as the word list (§14 Learn).
 It opens on the chapter you are working on. The whole sky of all packs and a pack view with its chapters join it when more
 than one pack exists.
 
 ### Session results
 
-The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
+A night screen (§2). The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
 static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
 Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Otra sesión" if more is available).
 
@@ -835,6 +868,9 @@ fixed for them:
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
+- Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
+  hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
+  pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
 - Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
   simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
