@@ -209,9 +209,45 @@ without them the server refuses unrated events, and the upload stops at the firs
 the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
 back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
+## Streak and daily goal (decided by Lars, 27 November 2026; to build before the closed test)
+
+Brought forward from phase 8 because the closed test is judged on day-7 retention. What it looks like is in
+`design/DESIGN.md` §14 (Home, "Racha y meta diaria"); this is where its data comes from.
+
+**The streak counts days with a finished session, so finishing is recorded.** Review events have no session id and
+cannot say whether a session reached its end (leaving halfway keeps its answers), so the end of a session is stored in
+its own append-only table, `study_sessions`, written when the results appear:
+
+- id (UUIDv7 from the device), `started_at` and `completed_at` (UTC), `local_date` (the device's calendar date at
+  `completed_at`: a session finished at 00:03 counts for the new day), the number of first-try answers it stored, device
+  id, and the target and learner's language of the pack it studied. Only a session that stored at least one answer is
+  recorded. "Otra sesión" is a session like any other; the placement test writes no row.
+- **Never updated or deleted by the app**, like `review_events` (an append-only trigger), with the same one exception:
+  `erasePhoneProgress` erases it too, inside the same transaction. Account deletion cascades it away on the server.
+- **Syncs like `placements`:** a server table with RLS in the same migration (a learner inserts and reads only their own
+  rows; no update or delete policy), uploaded with `ON CONFLICT (id) DO NOTHING` and downloaded after the answers in each
+  sync pass, so trouble with it never holds answers back, and a restored phone keeps its streak. This is new synced data,
+  so `legal/pages/privacy.html` changes in the same pull request.
+- **Derived, never stored:** the current and best streak come from the set of `local_date`s in `study_sessions` through
+  the existing pure `streaks(activeDates, today)` in `src/core/stats`. Home's `StreakChip`, the session results and
+  Estadísticas all read it, so they never disagree. No streak number is cached; if one ever is, it is rebuilt from the
+  rows.
+- **Older history:** sessions finished before the table exists left no row, so a phone's streak starts with its first
+  session after the change. Lars wipes the test database before the closed test, so no tester sees this.
+- The streak belongs to the learner, not to a language pair: sessions of every pair count toward the same days.
+- It also gives the closed test real session counts: `analytics.sessions(gap)` (Analytics, below) guesses sessions
+  from pauses between answers and can later read finished sessions from this table instead.
+
+**The daily goal is a count of today's study answers.** The goal (10, 20, 30 or 50; 20 by default) is a local setting
+(`daily_goal`, Local settings below), not synced. Today's progress is the number of `review_events` with a rating (study
+answers, so placement answers do not count) whose `local_date` is today, whichever device gave them: a pure function in
+`src/core/stats` over events, like every other stat. Nothing about the goal is stored per day, so changing the goal
+changes how today reads and nothing else; the goal never affects the streak.
+
 ## Local settings (built 25 November 2026)
 
-The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches) live in the `local_settings` table: one row per key,
+The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches, the
+daily goal) live in the `local_settings` table: one row per key,
 overwritten when the choice changes, read and validated by `src/data/settings-repository.ts`. They are never synced or
 sent anywhere. A missing or nonsensical value means the default, so a preference never blocks studying. There is no
 setting for the language pair yet: with a second pair, sessions, the word list, the sky and stats must start filtering
@@ -323,7 +359,8 @@ Each phase finishes (its "done when" checked on the phone) before the next start
 
 **Status:** phases 1–6 are done. Lars checked phase 5 on the A22 5G, and phase 6 (sign-in with an emailed code, upload,
 restore on a second device, study in airplane mode) on the A22 5G and the iOS Simulator, on 25 November 2026. Before phase 7
-the app needs account deletion and the terms and privacy notice (Google Play requires both).
+the app needs account deletion and the terms and privacy notice (Google Play requires both). The streak and the daily
+goal move from phase 8 to before the closed test (Lars, 27 November 2026; Streak and daily goal above).
 
 | # | Phase | Scope | Done when |
 | --- | --- | --- | --- |
@@ -333,8 +370,8 @@ the app needs account deletion and the terms and privacy notice (Google Play req
 | 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game (Word Match), saving review events | A 20-item session saves events and schedules next reviews, with touch at 60 fps on the A22 5G |
 | 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
 | 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
-| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above) | Day-7 retention and session counts say whether to continue |
-| 8 | After validation | XP, streaks, goals; then Quests, gems and the store; leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
+| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above), the streak and daily goal | Day-7 retention and session counts say whether to continue |
+| 8 | After validation | XP, more goals; then Quests, gems and the store; leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
 
 ## Not now
 

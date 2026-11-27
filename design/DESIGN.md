@@ -227,6 +227,11 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   - Aprendiendo: a filled point
   - Familiar: a four-pointed star
   - Dominada: a four-pointed star with four short points between its own
+- **Flame (the streak, 27 November 2026):** a rounded teardrop flame with a smaller inner flame, drawn for Lyra in
+  `src/ui/icon.tsx` like the other simple icons until the duotone set exists. **Lit** (today counted): filled `star`,
+  the inner flame in `starText`. **Unlit** (today not counted yet, or the streak is 0): a 2dp `textMuted` outline with no
+  fill. Lit and unlit differ in shape (fill or outline) as well as color, and the count or a label always sits next to it.
+  Never `wrong` or red, never a "dying" or cracked flame (🔒 principle 7).
 
 ## 6. Motion
 
@@ -325,6 +330,16 @@ Examples (es):
 - Wrong answer: "Era **jacket**: chaqueta." (no joke)
 - Results, high accuracy: "18 de 20. Ya casi das miedo."
 - Streak lost: "Racha a cero. Tu mejor marca, 23 días, sigue ahí."
+- Streak lines on the session results (drafts for the native-speaker review, §16); each is the one line under the
+  `WeekStrip`:
+  - First day ever: "Día 1. Todo empieza en algún sitio."
+  - Starting again after a loss: "Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí."
+  - Any other day: "Racha: 4 días"
+  - 7 days: "7 días seguidos. Esto ya es un hábito."
+  - 30 days: "30 días seguidos. Tu memoria te lo agradece."
+  - 100 days: "100 días. Esto ya es un estilo de vida."
+  - 365 days: "Un año entero. Sin palabras (bueno, con muchas)."
+- Goal: "Meta de hoy: 14 de 20", "Meta de hoy cumplida". No nagging when it is not met: nothing is said.
 
 ## 9. The constellation system
 
@@ -492,6 +507,19 @@ every state with real pack words, in light and dark.
   no data, so it is never used where a learner's own stars belong (that is the Constellation). One Skia canvas.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
+  **StreakChip (specified 27 November 2026):** a pill (`surface` with a 1dp `border`, at least 48dp tall) holding the
+  flame (§5; lit or unlit) and the count in `label` with tabular numbers, in `starText` when lit and `textMuted` when
+  unlit. Pressing it opens Estadísticas. A screen reader reads "Racha de 4 días, hoy cuenta" or "Racha de 4 días, hoy
+  todavía no", then the button role. At the largest font it grows taller, never cuts the number.
+- **WeekStrip (27 November 2026):** the current week, Monday to Sunday, as seven columns of a 24dp mark over the
+  weekday's initial (`caption`, `textMuted`, from `Intl.DateTimeFormat` in the interface language, so it is never written
+  by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
+  today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
+  The columns share the row equally and fit 320dp at the largest font (the initials shrink to one letter in any
+  language). Decoration for screen readers, which read the sentence of the block it belongs to.
+- **GoalProgress (27 November 2026):** today's daily goal: a `ProgressBar` (fill `primary`, full width) with one
+  `caption` line over it ("Meta de hoy: 14 de 20"). Reached, the bar is full and the line becomes "Meta de hoy
+  cumplida" in `starText` with a 16dp check in `star` before it (decorative). A screen reader reads the line only.
 - **TabBar:** up to five tabs (§13), duotone icons with labels always visible, active tab filled `primary`. Shown only for
   destinations that exist.
 - **Sheet and Dialog:** sheets from the bottom with `radiusXl` top corners, `springSoft`, `scrim` behind; dialogs only for
@@ -673,6 +701,24 @@ primary "Empezar"), and the pack size as a caption. The counts are planned exact
 session and refresh whenever Home comes back into view. The constellation, streak, gems, daily goal and Repaso join it
 when their features exist; until then they are left out, not shown empty.
 
+**Racha y meta diaria (decided by Lars, 27 November 2026; brought forward from phase 8 for the closed test):**
+
+- **Racha:** a day counts when the learner **finishes at least one session** that day: an Aprender session or "Otra
+  sesión" whose last item was answered and whose results appeared (`docs/ARCHITECTURE.md`, Streak and daily goal). Leaving
+  a session halfway keeps its answers but does not count the day; the placement test does not count. The streak is the
+  run of counted days up to today, and it stays alive through today until today ends without a finished session. No
+  freeze, no grace day, no repair.
+- **Meta diaria:** how many study answers the learner wants to give each day, chosen in Ajustes (10, 20, 30 or 50; 20
+  until changed). Every first-try answer of a session counts toward it, finished session or not; placement answers do not.
+  The goal and the streak are independent: one short session keeps the streak, the goal asks for more if the learner
+  wants it.
+- **On Home:** the `StreakChip` sits at the end of the brand row, across from "Lyra", and opens Estadísticas. It appears
+  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card's summary,
+  a `GoalProgress` shows today's answers against the goal ("Meta de hoy: 14 de 20"); once reached it reads "Meta de hoy
+  cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
+- **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
+  mentioned on the results of the next finished session, and then kindly (§8).
+
 ### Session (Aprender and Repaso)
 
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
@@ -813,6 +859,12 @@ Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `Scree
 Built 26 November 2026. These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
 feature exists; nothing is shown before it does.
 
+**Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
+line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
+change applies at once, today included: today's answers are compared with the new goal, so lowering it can complete
+today and raising it can reopen it. Like the switches, it is a choice for this phone only (`local_settings`): a restored
+phone starts at 20 again. Each segment reads as "20 respuestas al día" to a screen reader.
+
 ### Constelación (the sky, built 25 November 2026)
 
 A night screen (§2). Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
@@ -845,6 +897,22 @@ not zero ("5 palabras nuevas" in `primaryText`, "1 palabra subió de estado" in 
 the chapter's title as a caption; then "Listo" and "Otra sesión". The streak (a flame, the week's days) joins it when
 streaks exist.
 
+**Streak and goal on the results (decided by Lars, 27 November 2026; rules in Home, "Racha y meta diaria"):** between the
+chapter's caption and the buttons, one streak block, centered:
+
+- A `WeekStrip` (§11) of the current week, with today counted, since reaching the results is what counts the day.
+- One line under it, in `body` `textMuted` with the count in `starText`: "Racha: 4 días". On a day the streak grows past a
+  milestone, or starts again after a loss, the line says so instead (copy in §8): never more than one line.
+- If this session is the one that reached today's goal, a pill joins the gains above: "Meta de hoy cumplida" in
+  `starText`, with the check icon. A later session the same day does not repeat it.
+- **Milestones (7, 30, 100 and 365 days):** the streak count pops in (`springPop`; shown at once with reduce motion) and
+  the line names the milestone. The haptic stays the one "session complete" haptic (§7): a milestone never adds a second.
+  Lyra celebrates here when her art exists (§10); until then the line and the flame carry the moment, and no
+  placeholder is added for it.
+- A second session on a day already counted shows the same strip and "Racha: N días", with no animation.
+- The block is part of the results' one centered block and is read by a screen reader as one sentence ("Racha de 4 días.
+  Esta semana: lunes, martes, miércoles y jueves").
+
 ### Learn
 
 The sky (all packs and chapters, by category color), a pack view with its chapters, the word list (virtualized, filter by
@@ -874,8 +942,10 @@ the days until the chance of recalling the word falls to 90%.
 - **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
   these are first tries) and *Recuerdo* (retention: of the answers to a word already seen before, how many were right; a
   first meeting is left out because it cannot be remembered). A figure with nothing to divide shows "—", never 0 %.
-- **Constancia:** the current streak (days in a row with an answer up to today; it stays alive through today until today
-  ends without one) and the best streak, by the learner's local date. Neutral, no flame and no loss copy (🔒 principle 7).
+- **Constancia:** the current streak and the best streak, by the learner's local date, with the same rule as Home's
+  `StreakChip` (Home, "Racha y meta diaria": a day counts when a session was finished; changed from "a day with an
+  answer" by Lars, 27 November 2026, so the two screens never disagree). Neutral, no flame and no loss copy (🔒
+  principle 7). The Actividad calendar still counts every answer: it shows effort, not the streak.
 - **Actividad:** a calendar of the last 12 weeks, one square per local day, a column per week (Monday at the top), in four
   strengths of `primary` (none, 1–9, 10–19, 20 or more answers). A screen reader hears one sentence, not 84 squares.
 
