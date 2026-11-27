@@ -4,19 +4,8 @@ import { starLevel } from '@/core/constellation';
 import type { StarLevel, StarLook } from '@/core/constellation';
 import type { WordState } from '@/core/learning';
 
+import { pointedStar, UP } from './pointed-star';
 import type { Palette } from './theme';
-
-/** A star polygon centered on 0,0, its first point at `firstAngle`; `inner` is the radius of the notches between points. */
-function pointedStar(points: number, outer: number, inner: number, firstAngle: number): string {
-  const corners = Array.from({ length: points * 2 }, (_, i) => {
-    const angle = firstAngle + (i * Math.PI) / points;
-    const radius = i % 2 === 0 ? outer : inner;
-    return `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`;
-  });
-  return `M${corners.join(' L')} Z`;
-}
-
-const UP = -Math.PI / 2;
 
 /** What a star of one level is drawn as, in dp around its center. */
 interface LevelLook {
@@ -34,7 +23,7 @@ const LOOKS: Record<StarLevel, LevelLook> = {
   1: { glow: { radius: 5, blur: 4 }, body: { kind: 'circle', radius: 3.4, opacity: 0.85, outline: false } },
   2: {
     glow: { radius: 6, blur: 5 },
-    body: { kind: 'points', layers: [{ path: pointedStar(4, 7.5, 2.4, UP), opacity: 1 }], coreRadius: 2.2 },
+    body: { kind: 'points', layers: [{ path: pointedStar(4, 7.5, 2.4), opacity: 1 }], coreRadius: 2.2 },
   },
   3: {
     glow: { radius: 8, blur: 7 },
@@ -42,7 +31,7 @@ const LOOKS: Record<StarLevel, LevelLook> = {
       kind: 'points',
       layers: [
         { path: pointedStar(4, 5.5, 1.6, UP + Math.PI / 4), opacity: 0.8 },
-        { path: pointedStar(4, 10, 2.6, UP), opacity: 1 },
+        { path: pointedStar(4, 10, 2.6), opacity: 1 },
       ],
       coreRadius: 2.6,
     },

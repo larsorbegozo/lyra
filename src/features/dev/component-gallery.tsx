@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { WORD_STATES } from '@/core/learning';
 import { audioSource } from '@/data/audio-source';
 import { countWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
@@ -22,6 +23,7 @@ import { MascotSlot } from '@/ui/mascot-slot';
 import { NightSky } from '@/ui/night-sky';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SessionHeader } from '@/ui/session-header';
+import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -162,6 +164,11 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         </ThemedText>
         <View style={[styles.stars, { backgroundColor: colors.sky, borderRadius: radius.xl }]}>
           <Constellation stars={sampleStars} lines={sampleLines} aspectRatio={2.2} accessibilityLabel={t('dev.starsHint')} />
+        </View>
+        <View style={styles.row}>
+          {WORD_STATES.map((state) => (
+            <StateBadge key={state} state={state} />
+          ))}
         </View>
 
         <ThemedText variant="title">{t('dev.tiles')}</ThemedText>

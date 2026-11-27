@@ -221,11 +221,12 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
-- Learning state icons (used everywhere a state is shown, always next to the label, never alone):
-  - Nueva: star outline
-  - Aprendiendo: half-filled star
-  - Familiar: filled star
-  - Dominada: filled `star` gold star with a ring
+- Learning state icons (used everywhere a state is shown, always next to the label, never alone), the same shapes as the
+  state's star in the sky (§9; decided with Lars, 27 November 2026), filled in the state's text color:
+  - Nueva: a small circle outline
+  - Aprendiendo: a filled point
+  - Familiar: a four-pointed star
+  - Dominada: a four-pointed star with four short points between its own
 
 ## 6. Motion
 
@@ -448,7 +449,7 @@ every state with real pack words, in light and dark.
   state shows while it plays.
 - **SwitchRow:** a setting that is on or off: its name (`body`) with one `caption` line in `textMuted` under it, and a
   switch at the end (`primary` when on). The whole row (56dp min) toggles it, and a screen reader reads it as one switch.
-- **StateBadge:** learning state icon + label (§5), colors from the state, matching its star: Nueva `textMuted`,
+- **StateBadge:** learning state icon + label (§5), shape and color from the state, matching its star: Nueva `textMuted`,
   Aprendiendo `primaryText`, Familiar `familiarText`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.

@@ -1,5 +1,6 @@
 import { Canvas, Group, Path } from '@shopify/react-native-skia';
 
+import { pointedStar, UP } from './pointed-star';
 import { size as sizes } from './theme';
 
 interface IconShape {
@@ -10,10 +11,6 @@ interface IconShape {
   /** 2dp rounded strokes in the icon color. */
   strokes: readonly string[];
 }
-
-const STAR = 'M12 4.5 L14.2 9.3 L19.4 9.9 L15.5 13.4 L16.6 18.6 L12 16 L7.4 18.6 L8.5 13.4 L4.6 9.9 L9.8 9.3 Z';
-const STAR_LEFT_HALF = 'M12 4.5 L9.8 9.3 L4.6 9.9 L8.5 13.4 L7.4 18.6 L12 16 Z';
-const RING = 'M12 1.5 A10.5 10.5 0 1 1 11.99 1.5';
 
 // Drawn for Lyra on a 24dp grid (design/DESIGN.md §5); license: made for Lyra, see assets/icons/LICENSE.md.
 const shapes = {
@@ -29,11 +26,16 @@ const shapes = {
       'M18.5 6.5 A8 8 0 0 1 18.5 17.5',
     ],
   },
-  // The four learning states (design/DESIGN.md §5): outline, half filled, filled, and filled with a ring.
-  star: { strokes: [STAR] },
-  starHalf: { fill: STAR_LEFT_HALF, solid: true, strokes: [STAR] },
-  starFilled: { fill: STAR, solid: true, strokes: [STAR] },
-  starMastered: { fill: STAR, solid: true, strokes: [STAR, RING] },
+  // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
+  // four-pointed star, and a four-pointed star with four short points between its own.
+  stateNew: { strokes: ['M12 7.5 A4.5 4.5 0 1 1 11.99 7.5'] },
+  stateLearning: { fill: 'M12 7 A5 5 0 1 1 11.99 7 Z', solid: true, strokes: [] },
+  stateFamiliar: { fill: pointedStar(4, 10, 3, UP, 12), solid: true, strokes: [] },
+  stateMastered: {
+    fill: `${pointedStar(4, 11, 3, UP, 12)} ${pointedStar(4, 6.5, 2.2, UP + Math.PI / 4, 12)}`,
+    solid: true,
+    strokes: [],
+  },
 } satisfies Record<string, IconShape>;
 
 export type IconName = keyof typeof shapes;
