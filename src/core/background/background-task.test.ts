@@ -1,4 +1,4 @@
-import { createSyncer, requestSync, setSyncRequest } from './syncer';
+import { coalesce, createRequestSlot } from './background-task';
 
 function deferred() {
   let resolve!: () => void;
@@ -8,10 +8,10 @@ function deferred() {
 
 const settle = () => new Promise<void>((done) => setImmediate(() => done()));
 
-describe('createSyncer', () => {
+describe('coalesce', () => {
   it('runs one pass per request while idle', async () => {
     const pass = jest.fn(async () => undefined);
-    const request = createSyncer(pass);
+    const request = coalesce(pass, 'failed');
     request();
     await settle();
     request();
@@ -23,7 +23,7 @@ describe('createSyncer', () => {
     const gates = [deferred(), deferred()];
     let started = 0;
     const pass = jest.fn(() => gates[started++].promise);
-    const request = createSyncer(pass);
+    const request = coalesce(pass, 'failed');
 
     request();
     await settle();
@@ -43,7 +43,7 @@ describe('createSyncer', () => {
   it('logs a pass that fails and can run again afterwards', async () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const pass = jest.fn().mockRejectedValueOnce(new Error('boom')).mockResolvedValue(undefined);
-    const request = createSyncer(pass);
+    const request = coalesce(pass, 'failed');
     request();
     await settle();
     request();
@@ -54,14 +54,13 @@ describe('createSyncer', () => {
   });
 });
 
-describe('requestSync', () => {
-  afterEach(() => setSyncRequest(null));
-
-  it('does nothing while nobody is signed in, and calls the registered request once someone is', () => {
-    expect(() => requestSync()).not.toThrow();
+describe('createRequestSlot', () => {
+  it('does nothing until a request is registered, and calls it once one is', () => {
+    const slot = createRequestSlot();
+    expect(() => slot.request()).not.toThrow();
     const request = jest.fn();
-    setSyncRequest(request);
-    requestSync();
+    slot.set(request);
+    slot.request();
     expect(request).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { coalesce } from '@/core/background/background-task';
 import { createScheduler } from '@/core/learning';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
@@ -14,9 +15,10 @@ import { sendTermsToSupabase } from '@/data/supabase-terms';
 import { uploadPendingTerms } from '@/data/terms-acceptance';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { requestReminders } from '@/features/reminders/request-reminders';
 import { useDatabase } from '@/features/startup/database-provider';
 
-import { createSyncer, setSyncRequest } from './syncer';
+import { setSyncRequest } from './syncer';
 
 /**
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
@@ -42,7 +44,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const fetchSessions = fetchStudySessionsFromSupabase(client);
     const now = () => new Date();
     const scheduler = createScheduler();
-    const request = createSyncer(async () => {
+    const request = coalesce(async () => {
       // First what the learner agreed to, so the server has it before any of their answers.
       await uploadPendingTerms(db, userId, sendTerms, now);
       await restoreEvents(db, await scheduler, userId, fetchPage, now);
@@ -52,7 +54,9 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await restorePlacements(db, fetchPlacements, now);
       await uploadPendingStudySessions(db, sendSessions, now);
       await restoreStudySessions(db, userId, fetchSessions, now);
-    });
+      // What was restored can change what there is to remind about.
+      requestReminders();
+    }, 'The answers could not be uploaded yet; they will be tried again.');
     setSyncRequest(request);
     request();
     const subscription = AppState.addEventListener('change', (state) => {

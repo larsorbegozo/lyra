@@ -9,6 +9,12 @@ export function formatWeekday(language: string, date: Date, width: 'narrow' | 'l
   return new Intl.DateTimeFormat(language, { weekday: width }).format(date);
 }
 
+/** A time of day, given as minutes after midnight, as the language writes it (12 or 24 hours). */
+export function formatTime(language: string, minutes: number): string {
+  const date = new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60);
+  return new Intl.DateTimeFormat(language, { hour: 'numeric', minute: '2-digit' }).format(date);
+}
+
 /** A short day for the learner's language, for example "12 dic" in Spanish. */
 export function formatDay(language: string, date: Date): string {
   return new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short' }).format(date);

@@ -14,10 +14,12 @@ interface IconButtonProps {
   active?: boolean;
   /** A screen's centerpiece instead of the 48dp control: bigger, and always filled so it reads as the thing to press. */
   large?: boolean;
+  /** At a limit: faded, and pressing does nothing. */
+  disabled?: boolean;
 }
 
 /** Round icon-only button, 48dp unless `large`. */
-export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false }: IconButtonProps) {
+export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false, disabled = false }: IconButtonProps) {
   const { colors, radius, size } = useTheme();
   const side = large ? size.audioHero : size.touchMin;
   const filled = large || active;
@@ -26,7 +28,8 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected: active }}
+      accessibilityState={{ selected: active, disabled }}
+      disabled={disabled}
       surfaceStyle={(pressed) => [
         styles.surface,
         {
@@ -37,7 +40,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
         },
       ]}
     >
-      <Icon name={icon} color={active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} />
     </PressDown>
   );
 }

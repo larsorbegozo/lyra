@@ -28,6 +28,7 @@ import { SegmentedControl } from '@/ui/segmented-control';
 import { SessionHeader } from '@/ui/session-header';
 import { StateBadge } from '@/ui/state-badge';
 import { StreakChip } from '@/ui/streak-chip';
+import { TimeStepper } from '@/ui/time-stepper';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -163,6 +164,16 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <GoalProgress progress={0.7} label={t('home.goal', { done: 14, goal: 20 })} />
         <GoalProgress progress={1} label={t('home.goalReached')} />
         <StreakBlock day={sampleDay} />
+        {/* At its latest, so both the enabled and the disabled arrow are in view. */}
+        <TimeStepper
+          label="23:00"
+          onEarlier={() => undefined}
+          onLater={() => undefined}
+          atEarliest={false}
+          atLatest
+          earlierLabel={t('reminder.earlier')}
+          laterLabel={t('reminder.later')}
+        />
 
         <ThemedText variant="title">{t('dev.segments')}</ThemedText>
         <SegmentedControl options={segments} value={segment} onChange={setSegment} accessibilityLabel={t('dev.segments')} />

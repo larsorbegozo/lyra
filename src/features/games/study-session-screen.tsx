@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
 import { useWordClips } from '@/features/audio/use-word-clips';
+import { ReminderOffer } from '@/features/reminders/reminder-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
@@ -87,6 +88,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
               total={phase.total}
               summary={phase.summary}
               day={phase.day}
+              offer={phase.day !== null && <ReminderOffer db={db} />}
               actions={
                 guided !== undefined ? (
                   <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />

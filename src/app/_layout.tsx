@@ -5,6 +5,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import '@/i18n';
+import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
@@ -69,6 +70,7 @@ export default function RootLayout() {
     <ThemeProvider>
       <DatabaseProvider>
         <SyncRunner />
+        <ReminderRunner />
         <ThemedStack />
       </DatabaseProvider>
     </ThemeProvider>

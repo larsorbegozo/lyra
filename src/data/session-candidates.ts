@@ -59,6 +59,18 @@ async function loadUnanswered(db: SqlDatabase): Promise<SplitWords> {
 export const loadCheckWordIds = async (db: SqlDatabase): Promise<Set<string>> =>
   new Set((await loadUnanswered(db)).checkWordIds);
 
+/** What waits for the learner over the coming days: when each studied word is due, and whether words are left to meet. */
+export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string[]; hasNewWords: boolean }> {
+  const [due, { checkWordIds, newWords }] = await Promise.all([
+    db.getAllAsync<{ due_at: string }>(
+      'SELECT c.due_at FROM cards c JOIN words w ON w.id = c.word_id WHERE w.deleted_at IS NULL',
+      [],
+    ),
+    loadUnanswered(db),
+  ]);
+  return { dueAts: due.map((row) => row.due_at), hasNewWords: checkWordIds.length + newWords.length > 0 };
+}
+
 /**
  * What a session can draw from: words due by `now` (most overdue first), words never studied to teach (in pack order) and
  * to check (before the pack's start point), at most `limit` of each. Words dropped from their pack are left out.

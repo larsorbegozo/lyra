@@ -10,3 +10,15 @@ jest.mock('@shopify/react-native-skia', () => {
   const Passthrough = ({ children }: { children?: unknown }) => children ?? null;
   return { Canvas: View, Group: Passthrough, Path: () => null, Circle: () => null, BlurMask: () => null };
 });
+
+// Notifications are native. By default nothing is permitted, so nothing is scheduled; a suite that tests reminders sets
+// what these resolve to.
+jest.mock('expo-notifications', () => ({
+  getPermissionsAsync: jest.fn(async () => ({ granted: false })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: false })),
+  setNotificationChannelAsync: jest.fn(async () => null),
+  scheduleNotificationAsync: jest.fn(async () => 'id'),
+  cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined),
+  AndroidImportance: { DEFAULT: 5 },
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+}));

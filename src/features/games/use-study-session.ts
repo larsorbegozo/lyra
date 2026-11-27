@@ -12,6 +12,7 @@ import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadSky } from '@/features/constellation/load-sky';
 import type { Sky } from '@/features/constellation/sky';
+import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { haptics, play as playHaptic } from '@/ui/haptics';
 
@@ -138,6 +139,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     playHaptic(haptics.sessionComplete);
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
+    requestReminders();
   }, [db]);
 
   const advance = useCallback(() => {

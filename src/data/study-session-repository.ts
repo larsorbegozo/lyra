@@ -57,6 +57,18 @@ export async function listStudyDates(db: SqlDatabase, without: string | null = n
   return new Set(rows.map((row) => row.local_date));
 }
 
+/** When the most recent sessions finished (UTC) and the local date of each, newest first. */
+export async function listRecentSessionEnds(
+  db: SqlDatabase,
+  limit: number,
+): Promise<{ localDate: string; completedAt: string }[]> {
+  const rows = await db.getAllAsync<{ local_date: string; completed_at: string }>(
+    'SELECT local_date, completed_at FROM study_sessions ORDER BY completed_at DESC LIMIT ?',
+    [limit],
+  );
+  return rows.map((row) => ({ localDate: row.local_date, completedAt: row.completed_at }));
+}
+
 /** The oldest sessions the server has not received, at most `limit`. */
 export async function listUnuploadedStudySessions(db: SqlDatabase, limit: number): Promise<FinishedSession[]> {
   const rows = await db.getAllAsync<StudySessionRow>(
