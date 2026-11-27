@@ -1,5 +1,6 @@
 import { serverRow } from './server-row';
 import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
 
 // How far this phone has read each of an account's server tables (`download_cursors`), so a restore only asks for what is
 // new. Rows are read in the order they reached the server (`received_at`, then `id`): the server's clock, so a row another
@@ -34,8 +35,7 @@ async function loadCursor(db: SqlDatabase, userId: string, stream: DownloadStrea
   return row ? { receivedAt: row.received_at, rowId: row.row_id } : null;
 }
 
-/** Moves the cursor. Callers do it in the same transaction that stores the page. */
-export async function saveCursor(
+async function saveCursor(
   db: SqlDatabase,
   userId: string,
   stream: DownloadStream,
@@ -49,8 +49,8 @@ export async function saveCursor(
 }
 
 /**
- * Reads every page after the stored cursor. `store` gets each page with the position of its last row, and must save that
- * position (`saveCursor`) together with the rows, so a crash never skips any.
+ * Reads every page after the stored cursor. `store` saves one page's rows; it runs in one transaction with moving the
+ * cursor, so a page is either fully in or read again, and a crash never skips any.
  */
 export async function readAfterCursor(
   db: SqlDatabase,
@@ -58,14 +58,18 @@ export async function readAfterCursor(
   stream: DownloadStream,
   fetchPage: FetchPage,
   pageSize: number,
-  store: (rows: unknown[], cursor: DownloadCursor) => Promise<void>,
+  store: (rows: unknown[]) => Promise<void>,
 ): Promise<void> {
   let cursor = await loadCursor(db, userId, stream);
   for (;;) {
     const rows = await fetchPage(cursor, pageSize);
     if (rows.length === 0) return;
-    cursor = positionOf(rows[rows.length - 1]);
-    await store(rows, cursor);
+    const last = positionOf(rows[rows.length - 1]);
+    await withWriteTransaction(db, async () => {
+      await store(rows);
+      await saveCursor(db, userId, stream, last);
+    });
+    cursor = last;
     if (rows.length < pageSize) return;
   }
 }

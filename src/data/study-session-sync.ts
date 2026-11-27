@@ -1,34 +1,28 @@
 import type { FinishedSession } from '@/core/session';
 
-import { DOWNLOAD_PAGE_SIZE, readAfterCursor, saveCursor } from './download-cursor';
+import { DOWNLOAD_PAGE_SIZE, readAfterCursor } from './download-cursor';
 import type { FetchPage } from './download-cursor';
-import { UPLOAD_BATCH_SIZE } from './event-upload';
+import { UPLOAD_BATCH_SIZE, uploadInBatches } from './event-upload';
 import { serverRow } from './server-row';
 import type { SqlDatabase } from './sql-database';
 import { insertStudySession, listUnuploadedStudySessions, markStudySessionsUploaded } from './study-session-repository';
-import { withWriteTransaction } from './write-transaction';
 
 /** Hands finished sessions to the server and resolves once the server has them. Rejects when it could not. */
 export type SendStudySessions = (sessions: readonly FinishedSession[]) => Promise<void>;
 
-/**
- * Sends the finished sessions the server has not received, oldest first, in batches. Sending one twice is harmless (the
- * server ignores an id it already has), so a crash before marking them only means they go up again.
- */
-export async function uploadPendingStudySessions(
+/** Sends the finished sessions the server has not received (`uploadInBatches`). */
+export function uploadPendingStudySessions(
   db: SqlDatabase,
   send: SendStudySessions,
   now: () => Date,
   batchSize: number = UPLOAD_BATCH_SIZE,
-): Promise<void> {
-  for (;;) {
-    const batch = await listUnuploadedStudySessions(db, batchSize);
-    if (batch.length === 0) return;
-    await send(batch);
-    await withWriteTransaction(db, () =>
-      markStudySessionsUploaded(db, batch.map((session) => session.id), now().toISOString()),
-    );
-  }
+): Promise<number> {
+  return uploadInBatches(
+    (limit) => listUnuploadedStudySessions(db, limit),
+    send,
+    (ids) => markStudySessionsUploaded(db, ids, now().toISOString()),
+    batchSize,
+  );
 }
 
 /** Checks a finished session from the server before it is trusted. Throws when anything is off. */
@@ -57,7 +51,7 @@ export async function restoreStudySessions(
   now: () => Date,
   pageSize: number = DOWNLOAD_PAGE_SIZE,
 ): Promise<void> {
-  await readAfterCursor(db, userId, 'study_sessions', fetchPage, pageSize, async (rows, cursor) => {
+  await readAfterCursor(db, userId, 'study_sessions', fetchPage, pageSize, async (rows) => {
     const sessions = rows.flatMap((row) => {
       try {
         return [parseServerStudySession(row)];
@@ -66,10 +60,7 @@ export async function restoreStudySessions(
         return [];
       }
     });
-    await withWriteTransaction(db, async () => {
-      for (const session of sessions) await insertStudySession(db, session);
-      await markStudySessionsUploaded(db, sessions.map((session) => session.id), now().toISOString());
-      await saveCursor(db, userId, 'study_sessions', cursor);
-    });
+    for (const session of sessions) await insertStudySession(db, session);
+    await markStudySessionsUploaded(db, sessions.map((session) => session.id), now().toISOString());
   });
 }

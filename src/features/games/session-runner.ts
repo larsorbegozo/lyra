@@ -21,8 +21,8 @@ export interface SessionRunner {
    */
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
   /**
-   * Records that the session reached its end, which is what counts the day for the streak. A session with an item left, or
-   * that stored no answer, records nothing.
+   * Records that the session begun last reached its end, which is what counts the day for the streak. Nothing is recorded
+   * for a session with an item left or that stored no answer, and a session is recorded only once.
    */
   finish(state: SessionState): Promise<void>;
 }
@@ -45,20 +45,24 @@ interface RunnerOptions {
 /** Loads what every answer needs once (the scheduler and this device's id) and returns the runner. */
 export async function openSessionRunner({ db, now }: RunnerOptions): Promise<SessionRunner> {
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
-  let startedAt = now();
+  /** When the session still to be recorded began; null once it is. */
+  let startedAt: Date | null = null;
   return {
     async begin(size) {
-      startedAt = now();
-      return startSession(await planNextSession(db, startedAt, size));
+      const at = now();
+      startedAt = at;
+      return startSession(await planNextSession(db, at, size));
     },
     async finish(state) {
       const [wordId] = state.rated;
-      if (!isSessionComplete(state) || wordId === undefined) return;
+      const began = startedAt;
+      if (began === null || !isSessionComplete(state) || wordId === undefined) return;
+      startedAt = null;
       const at = now();
       const [pack, id] = await Promise.all([loadWordPackInfo(db, wordId), newId(db, at)]);
       await saveStudySession(db, {
         id,
-        startedAt: startedAt.toISOString(),
+        startedAt: began.toISOString(),
         completedAt: at.toISOString(),
         localDate: localDateOf(at),
         answers: state.rated.size,

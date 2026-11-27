@@ -305,7 +305,7 @@ their phones would stop uploading.
 
 **Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
 `delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
-deletes the learner's `auth.users` row and the cascade removes their `review_events` and `terms_acceptances`. An Edge Function is not needed. The
+deletes the learner's `auth.users` row and the cascade removes their rows (`review_events`, `terms_acceptances`, `placements`, `study_sessions`). An Edge Function is not needed. The
 function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
 for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
 leave the server; the app still has no delete policy or privilege on `review_events`.
@@ -314,7 +314,7 @@ leave the server; the app still has no delete policy or privilege on `review_eve
 the function, then cleans the phone in one transaction and signs out. The learner chooses what happens to what they
 studied: *keep* (`forgetAccountSync`: the `event_uploads` and `download_cursors` rows go, so the kept events upload to
 the next account instead of counting as already on a server that no longer has them) or *erase* (`erasePhoneProgress`:
-also every review event and card; words, packs and the device id stay). Erasing is the one place the app deletes review
+also every review event, card, finished session and placement; words, packs and the device id stay). Erasing is the one place the app deletes review
 events, at the learner's own request: the append-only trigger is dropped and recreated inside the same transaction, and
 a test proves deleting is blocked again afterwards.
 

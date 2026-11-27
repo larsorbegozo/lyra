@@ -130,7 +130,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary });
     playHaptic(haptics.sessionComplete);
     // The signed-in learner's answers and session go up. Nothing here waits for it.
-    void state.saving.then(requestSync);
+    requestSync();
   }, [db]);
 
   const advance = useCallback(() => {

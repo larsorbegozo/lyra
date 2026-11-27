@@ -144,6 +144,8 @@ describe('session runner', () => {
     state = await runner.submit(state, result(state.queue[0].wordId, true));
     await runner.finish(state);
 
+    await runner.finish(state);
+
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([
       expect.objectContaining({
         startedAt,
