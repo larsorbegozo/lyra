@@ -145,7 +145,7 @@
     "movedUp_one": "{{count}} palabra avanzó de estado.",
     "movedUp_other": "{{count}} palabras avanzaron de estado.",
     "done": "Listo",
-    "more": "Seguir",
+    "more": "Otra sesión",
     "emptyTitle": "Nada que estudiar",
     "empty": "No hay repasos pendientes ni palabras nuevas. Tu memoria está presumiendo.",
     "failedTitle": "No se pudo guardar",
