@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AudioButton } from './audio-button';
-import { HeroWord } from './hero-word';
+import { FitText } from './fit-text';
 import { space, useTheme } from './theme';
 import type { CategoryColorKey } from './theme';
 import { ThemedText } from './themed-text';
@@ -30,7 +30,7 @@ interface GameCardProps {
 const ACCENT_HEIGHT = 4;
 
 /**
- * The word being studied (design/DESIGN.md §11), as a `HeroWord`. Mount it with `key={wordId}` so each word starts big.
+ * The word being studied (design/DESIGN.md §11), as a `FitText`. Mount it with `key={wordId}` so each word starts big.
  */
 export function GameCard({
   term,
@@ -66,9 +66,9 @@ export function GameCard({
         />
         <View style={styles.body}>
           <View style={styles.row}>
-            <HeroWord accessibilityRole="header" style={styles.flex}>
+            <FitText variant="wordHero" accessibilityRole="header" style={styles.flex}>
               {term}
-            </HeroWord>
+            </FitText>
             {termAudio !== null && (
               <AudioButton
                 onPlay={termAudio.onPlay}

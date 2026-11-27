@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { HeroWord } from '@/ui/hero-word';
+import { FitText } from '@/ui/fit-text';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -21,14 +21,14 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
 
   return (
     <View style={styles.comparison}>
-      <HeroWord accessibilityLabel={word.term}>
+      <FitText variant="wordHero" accessibilityLabel={word.term}>
         {segments.map((segment, index) => (
           // Plain nested text, so it takes the size the whole word shrinks to.
           <Text key={index} style={segment.missed ? [styles.missed, { color: colors.wrong }] : undefined}>
             {segment.text}
           </Text>
         ))}
-      </HeroWord>
+      </FitText>
       {state.miss !== null && (
         <ThemedText variant="body" color="textMuted">
           {t('typeWord.youTyped', { answer: state.miss })}

@@ -12,7 +12,7 @@ describe('FitText', () => {
   it('shrinks while it takes more than one line, and stops at the smallest size', async () => {
     await render(
       <ThemeProvider scheme="light">
-        <FitText testID="fit" variant="display" minSize={20} />
+        <FitText testID="fit" variant="display" />
       </ThemeProvider>,
     );
     expect(sizeOf()).toBe(34);
