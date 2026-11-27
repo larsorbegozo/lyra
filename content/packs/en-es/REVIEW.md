@@ -20,19 +20,11 @@ the learner's progress. A clip rendered again after it was marked shows as "Chan
 Kokoro has no random sampling, so rendering a bad clip again with the same text and voice should give the same clip:
 the text, its phonemes or the voice must change (to be confirmed on the first regeneration).
 
-## Open: some examples use another form of the word
+## Examples use the word as it is taught (rule from Lars, 26 November 2026)
 
-Raised by Lars (26 November 2026): the example of a word should use the word exactly as it is taught ("bring", not
-"brought"), because another tense or a plural can confuse the learner. 54 of 391 examples do not:
-
-`other`, `take`, `look`, `want`, `give`, `find`, `child`, `change`, `write`, `try`, `meet`, `seem`, `bring`, `hand`,
-`month`, `pay`, `build`, `believe`, `job`, `buy`, `thank`, `spend`, `train`, `allow`, `sit`, `decide`, `class`,
-`break#snap`, `drive`, `eye`, `game`, `wait`, `eat`, `draw`, `teach`, `save`, `listen`, `foot`, `animal`, `sport`,
-`piece`, `laugh`, `drink`, `plant`, `paint`, `marry`, `mile`, `star`, `fly#insect`, `dog`, `ring#sound`, `dance`,
-`rock`, `smile`
-
-Replacing them means new sentences in `examples.txt` (source and license recorded as always), their translations
-reviewed, and their recordings rendered again. Until then Completa la frase leaves these words out.
+An example uses the word exactly as it is taught ("bring", not "brought"): another tense or a plural can confuse the
+learner. The 54 examples that did not were replaced (36 from Tatoeba CC0, 18 written for Lyra) and approved by Lars, and
+`content/packs.test.ts` now checks the rule.
 
 ## How ambiguity is handled (decided, no review needed)
 
@@ -77,8 +69,8 @@ carry a hint.
 
 ## Also open
 
-- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 385 English sentences are copied unchanged from Tatoeba's CC0
-      export; six were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 367 English sentences are copied unchanged from Tatoeba's CC0
+      export; 24 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
