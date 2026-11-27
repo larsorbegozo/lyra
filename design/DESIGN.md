@@ -512,11 +512,10 @@ every state with real pack words, in light and dark.
   unlit. Pressing it opens Estadísticas. A screen reader reads "Racha de 4 días, hoy cuenta" or "Racha de 4 días, hoy
   todavía no", then the button role. At the largest font it grows taller, never cuts the number.
 - **WeekStrip (27 November 2026):** the current week, Monday to Sunday, as seven columns of a 24dp mark over the
-  weekday's initial (`caption`, `textMuted`, from `Intl.DateTimeFormat` in the interface language, so it is never written
-  by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
+  weekday's initial (`caption`, `textMuted`, `Intl.DateTimeFormat` with `weekday: 'narrow'` in the interface language, so
+  it is never written by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
   today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
-  The columns share the row equally and fit 320dp at the largest font (the initials shrink to one letter in any
-  language). Decoration for screen readers, which read the sentence of the block it belongs to.
+  The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
 - **GoalProgress (27 November 2026):** today's daily goal: a `ProgressBar` (fill `primary`, full width) with one
   `caption` line over it ("Meta de hoy: 14 de 20"). Reached, the bar is full and the line becomes "Meta de hoy
   cumplida" in `starText` with a 16dp check in `star` before it (decorative). A screen reader reads the line only.
