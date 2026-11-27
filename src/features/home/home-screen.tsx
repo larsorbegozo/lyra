@@ -19,6 +19,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
 import { useToday } from './use-today';
+import type { Today } from './use-today';
 
 /** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
 function summarize(next: Loaded<NextSession>, t: TFunction): string {
@@ -32,6 +33,10 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
   if (parts.length === 0) return t('home.nothingDue');
   return parts.reduce((first, second) => t('home.both', { first, second }));
 }
+
+/** Today's goal in words. */
+const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
+  answered >= goal ? t('home.goalReached') : t('home.goal', { done: answered, goal });
 
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, and the Aprender
@@ -100,14 +105,7 @@ function HomeContent() {
           {summary}
         </ThemedText>
         {today.status === 'ready' && (
-          <GoalProgress
-            progress={today.data.answered / today.data.goal}
-            label={
-              today.data.answered >= today.data.goal
-                ? t('home.goalReached')
-                : t('home.goal', { done: today.data.answered, goal: today.data.goal })
-            }
-          />
+          <GoalProgress progress={today.data.answered / today.data.goal} label={goalLabel(today.data, t)} />
         )}
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>

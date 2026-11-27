@@ -51,7 +51,7 @@ export function SettingsScreen() {
     );
   }, [db]);
 
-  const saved = (saving: Promise<void>) => {
+  const reportSaving = (saving: Promise<void>) => {
     saving.catch((error: unknown) => {
       console.error('The setting could not be saved.', error);
       setFailed(true);
@@ -60,13 +60,13 @@ export function SettingsScreen() {
 
   const changeGoal = (next: DailyGoal) => {
     setGoal(next);
-    saved(saveDailyGoal(db, next, new Date()));
+    reportSaving(saveDailyGoal(db, next, new Date()));
   };
 
   const change = (name: keyof Preferences, on: boolean) => {
     setPreferences((current) => current && { ...current, [name]: on });
     if (name === 'haptics') setHapticsEnabled(on);
-    saved(savePreference(db, name, on, new Date()));
+    reportSaving(savePreference(db, name, on, new Date()));
   };
 
   return (
