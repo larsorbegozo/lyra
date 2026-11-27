@@ -31,7 +31,7 @@ jest.mock('expo-haptics', () => ({
   ImpactFeedbackStyle: { Light: 'light', Medium: 'medium' },
   NotificationFeedbackType: { Success: 'success' },
 }));
-jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: () => null } }));
+jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: () => null }, useIsFocused: () => true }));
 
 jest.setTimeout(30_000);
 

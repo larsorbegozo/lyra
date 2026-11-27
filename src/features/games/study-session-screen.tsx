@@ -12,6 +12,7 @@ import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
+import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -68,11 +69,14 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
     if (source !== null) play(source);
   }, [introCard, play]);
 
-  return (
+  // The results are a night screen (design/DESIGN.md §2): the sky fades in where the paper of the games was.
+  const night = phase.kind === 'results';
+
+  const screen = (
     // The keyboard of a typing game takes room from the screen instead of covering it (Android is edge-to-edge).
     <KeyboardAvoidingView
       behavior="padding"
-      style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}
+      style={[styles.screen, { paddingTop: insets.top }, !night && { backgroundColor: colors.background }]}
     >
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
@@ -164,6 +168,13 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         </View>
       )}
     </KeyboardAvoidingView>
+  );
+  return night ? (
+    <NightScreen seed="results" fadeIn>
+      {screen}
+    </NightScreen>
+  ) : (
+    screen
   );
 }
 

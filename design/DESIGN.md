@@ -126,8 +126,9 @@ the whole screen is the sky, in light mode too, instead of a sky card on paper:
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
-- **Built 27 November 2026:** Home and Constelación. The session results are a phase of the study screen, which is paper in
-  light mode, so turning them to night needs its own transition (the sky fading in behind the results); that comes next.
+- **Built 27 November 2026:** Home, Constelación and the session results. The results are a phase of the study screen,
+  which is paper in light mode, so when they appear the night sky fades in over it (`duration.base`, an opacity fade that
+  reduce motion keeps) as the results fade in.
 
 ### Dark mode
 
