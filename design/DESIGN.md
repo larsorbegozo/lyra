@@ -335,9 +335,9 @@ The brand idea, and an honest map of what you know.
   | State | Star |
   | --- | --- |
   | Nueva (never studied) | Dim grey outline point |
-  | Aprendiendo | Small soft lilac glow |
-  | Familiar | Bright celeste star |
-  | Dominada | Bright `star` gold star with a halo |
+  | Aprendiendo | Small soft lilac point with a glow |
+  | Familiar | Bright celeste four-pointed star |
+  | Dominada | Bright `star` gold star: four long points and four short ones between them, with a glow |
   | Due or overdue (any learned state) | Keeps its state's color, drops one brightness step and pulses gently until reviewed |
 
   Each state has its own color (decided with Lars, 27 November 2026), and size and shape change with it too, so the state
@@ -366,11 +366,13 @@ The brand idea, and an honest map of what you know.
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
   along the sky like a constellation instead of crossing it. Words are taught in their chapter's order, so neighbours in the
   chapter are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
-- **Stars:** the color comes from the word's state and the size and brightness from its level. Nueva a dim outline
-  (`starNew`, r 3, 50%); Aprendiendo a soft glow (`starLearning`, 75%, blurred halo); Familiar bright with a glow
-  (`starFamiliar`); Dominada `star` gold with a glow and a ring (r 10). Level is the state's step minus one while a review is
-  due: a due star keeps its state's color and takes the size and brightness of the level below; the due stars pulse together
-  between 100% and 45% every 2.2 s (still with reduce motion). Lines are `starlight`.
+- **Stars:** the color comes from the word's state and the shape, size and brightness from its level; the shape grows
+  with the state (decided with Lars, 27 November 2026). Nueva a dim outline (`starNew`, r 3, 50%); Aprendiendo a soft
+  point (`starLearning`, r 3.4, 85%, blurred glow); Familiar a four-pointed star (`starFamiliar`, points 7.5, glow);
+  Dominada a `star` gold star with four long points (10) and four short ones (5.5) between them, and a glow. Familiar and
+  Dominada have a small `starlight` core. Level is the state's step minus one while a review is due: a due star keeps its
+  state's color and takes the shape, size and brightness of the level below; the due stars pulse together between 100%
+  and 45% every 2.2 s (still with reduce motion). Lines are `starlight`.
 - **Taps:** tapping within 32dp of a star opens its word (a finger is wider than a star). The stars cannot be focused by a
   screen reader, so the chapter's words are listed under the constellation, and the card says how many stars are lit.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time

@@ -96,7 +96,9 @@
     "longLabel": "Una etiqueta bastante larga para ver cómo se parte en dos líneas",
     "segments": "Segmentos",
     "choices": "Opciones",
-    "nightSky": "Cielo y mascota"
+    "nightSky": "Cielo y mascota",
+    "stars": "Estrellas",
+    "starsHint": "Nueva, Aprendiendo, Familiar, Dominada, y Familiar y Dominada con un repaso pendiente."
   },
   "wordMatch": {
     "prompt": "Une cada palabra con su traducción.",
