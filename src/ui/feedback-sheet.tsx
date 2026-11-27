@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AudioButton } from './audio-button';
 import { Button } from './button';
-import { haptics, play } from './haptics';
+import { giveFeedback } from './feedback';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { duration, ease, exitDurationShare, screenGutter, space, spring, useTheme } from './theme';
@@ -33,6 +33,8 @@ interface FeedbackSheetProps {
   /** The word's recording, or null when the pack has none (then no audio button). */
   audio: { onPlay: () => void; playing: boolean } | null;
   onContinue: () => void;
+  /** The game plays the word's recording as the sheet appears, so the answer's sound stays out of its way. */
+  playsWord?: boolean;
 }
 
 const looks = {
@@ -61,17 +63,17 @@ const fadeOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).
  * Mount and unmount the sheet itself inside a container that stays mounted: Reanimated plays the exit animation only
  * when this view is the one removed.
  */
-export function FeedbackSheet({ outcome, term, translation, audio, onContinue }: FeedbackSheetProps) {
+export function FeedbackSheet({ outcome, term, translation, audio, onContinue, playsWord = false }: FeedbackSheetProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const look = looks[outcome];
 
-  // Light tap for a correct answer, a firmer one for a wrong answer (design/DESIGN.md §7).
+  // A light tap and a rising chime for a correct answer, firmer and lower for a wrong one (design/DESIGN.md §7).
   useEffect(() => {
-    play(haptics[outcome]);
-  }, [outcome]);
+    giveFeedback(outcome, { sound: !playsWord });
+  }, [outcome, playsWord]);
 
   return (
     <Animated.View

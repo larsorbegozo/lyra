@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { prepareAppDatabase } from '@/data/database';
 import type { AppDatabase } from '@/data/database';
 import { loadPreferences } from '@/data/settings-repository';
-import { setHapticsEnabled } from '@/ui/haptics';
+import { prepareFeedback, setFeedbackEnabled } from '@/ui/feedback';
 
 type StartupState = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; app: AppDatabase };
 
@@ -30,9 +30,10 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       const app = await prepareAppDatabase();
       // A switch that cannot be read stays on: a preference never stops the app from starting.
       await loadPreferences(app.db).then(
-        ({ haptics }) => setHapticsEnabled(haptics),
-        (error: unknown) => console.error('The vibration setting could not be read.', error),
+        ({ haptics, sounds }) => setFeedbackEnabled({ haptics, sounds }),
+        (error: unknown) => console.error('The vibration and sound settings could not be read.', error),
       );
+      prepareFeedback();
       return app;
     };
     prepare().then(

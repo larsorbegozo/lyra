@@ -82,6 +82,7 @@ export function CreditsScreen() {
             />
           ))}
           <ThemedText variant="body">{t('credits.icons')}</ThemedText>
+          <ThemedText variant="body">{t('credits.sounds')}</ThemedText>
         </Card>
       </ScrollView>
     </View>

@@ -35,10 +35,10 @@ describe('SettingsScreen', () => {
   it('shows every switch on and saves the one turned off', async () => {
     const db = await open();
     const listening = await screen.findByRole('switch', { name: /Juegos de escucha/ });
-    expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(3);
+    expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(4);
     await fireEvent.press(listening);
     await waitFor(async () => expect((await loadPreferences(db)).listeningGames).toBe(false));
-    expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(2);
+    expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(3);
   });
 
   it('starts with a daily goal of 20 and saves the one chosen', async () => {

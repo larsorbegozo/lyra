@@ -128,7 +128,9 @@
     "goal": "Meta diaria",
     "goalNote": "Respuestas al día",
     "goalOption_one": "{{count}} respuesta al día",
-    "goalOption_other": "{{count}} respuestas al día"
+    "goalOption_other": "{{count}} respuestas al día",
+    "sounds": "Sonidos",
+    "soundsNote": "Al acertar, al fallar y al terminar."
   },
   "listenChoose": {
     "prompt": "¿Qué significa lo que oyes?",
@@ -386,7 +388,8 @@
     "shareAlike": "El paquete adapta esta lista de palabras y se comparte bajo {{license}}.",
     "app": "La app",
     "font": "Tipografía {{name}}",
-    "icons": "Los iconos se dibujaron para Lyra."
+    "icons": "Los iconos se dibujaron para Lyra.",
+    "sounds": "Sonidos de la interfaz: creados para Lyra."
   },
   "reminder": {
     "channel": "Recordatorio diario",

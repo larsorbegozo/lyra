@@ -14,7 +14,7 @@ import { loadSky } from '@/features/constellation/load-sky';
 import type { Sky } from '@/features/constellation/sky';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
-import { haptics, play as playHaptic } from '@/ui/haptics';
+import { giveFeedback } from '@/ui/feedback';
 
 import { loadDayResult } from './day-result';
 import type { DayResult } from './day-result';
@@ -136,7 +136,8 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
         ? null
         : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
     setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary, day });
-    playHaptic(haptics.sessionComplete);
+    // A streak milestone has its own, brighter phrase; either way there is one haptic.
+    giveFeedback(day?.streak.kind === 'milestone' ? 'milestone' : 'sessionComplete');
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();

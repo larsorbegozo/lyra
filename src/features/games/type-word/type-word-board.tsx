@@ -99,6 +99,7 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
           <TypedComparison round={round} state={state} />
           <SheetDock>
             <FeedbackSheet
+              playsWord={audio !== null}
               outcome={state.outcome}
               term={word.term}
               translation={translationOf(word)}

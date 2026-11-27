@@ -22,3 +22,11 @@ jest.mock('expo-notifications', () => ({
   AndroidImportance: { DEFAULT: 5 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
 }));
+
+// expo-audio is native and loads on import, so any suite that reaches a screen with sounds needs this. A suite that tests
+// playback mocks it itself.
+jest.mock('expo-audio', () => ({
+  createAudioPlayer: jest.fn(() => ({ seekTo: jest.fn(async () => undefined), play: jest.fn() })),
+  useAudioPlayer: jest.fn(() => ({ replace: jest.fn(), play: jest.fn() })),
+  useAudioPlayerStatus: jest.fn(() => ({ playing: false })),
+}));
