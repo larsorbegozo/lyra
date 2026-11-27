@@ -31,7 +31,7 @@ describe('giveFeedback', () => {
   });
 
   it('leaves out what the learner turned off', async () => {
-    setFeedbackEnabled({ haptics: false });
+    setFeedbackEnabled({ haptics: false, sounds: true });
     giveFeedback('wrong');
     await settle();
     expect(Haptics.impactAsync).not.toHaveBeenCalled();

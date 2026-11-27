@@ -19,13 +19,13 @@ const moments = {
   milestone: { sound: milestone, haptic: success },
 };
 
-export type FeedbackMoment = keyof typeof moments;
+type FeedbackMoment = keyof typeof moments;
 
 // The learner's switches (Ajustes). Kept here so that no component that gives feedback has to know about settings.
-const enabled = { haptics: true, sounds: true };
+let enabled = { haptics: true, sounds: true };
 
-export function setFeedbackEnabled(change: Partial<typeof enabled>): void {
-  Object.assign(enabled, change);
+export function setFeedbackEnabled({ haptics, sounds }: typeof enabled): void {
+  enabled = { haptics, sounds };
 }
 
 const players = new Map<FeedbackMoment, AudioPlayer>();

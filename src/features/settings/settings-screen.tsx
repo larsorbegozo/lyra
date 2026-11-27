@@ -66,8 +66,10 @@ export function SettingsScreen() {
   };
 
   const change = (name: keyof Preferences, on: boolean) => {
-    setPreferences((current) => current && { ...current, [name]: on });
-    if (name === 'haptics' || name === 'sounds') setFeedbackEnabled({ [name]: on });
+    if (preferences === null) return;
+    const next = { ...preferences, [name]: on };
+    setPreferences(next);
+    setFeedbackEnabled(next);
     reportSaving(savePreference(db, name, on, new Date()));
   };
 
