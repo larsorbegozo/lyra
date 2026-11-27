@@ -244,6 +244,40 @@ answers, so placement answers do not count) whose `local_date` is today, whichev
 `src/core/stats` over events, like every other stat. Nothing about the goal is stored per day, so changing the goal
 changes how today reads and nothing else; the goal never affects the streak.
 
+## Daily reminder (decided by Lars, 27 November 2026; to build before the closed test)
+
+**Local notifications only** (`expo-notifications`, approved by Lars): the phone schedules them itself, from data it
+already has. No push, no token, no server job, and nothing new leaves the phone. A learner without an account gets it
+too, and it works offline. Push comes with the features that start on the server (leagues, Community), if they need it.
+What it says and where it is offered and set is in `design/DESIGN.md` §14 and §8.
+
+**The plan is pure** (`src/core/reminder`), from what it is given:
+
+- **The time.** A time the learner chose, or the automatic one: the median local time of day of the first finished session
+  of each of the last 14 days that have one (one per day, so a long evening counts once), counted from 04:00 so that a
+  session after midnight sorts late, rounded to 15 minutes and kept between 08:00 and 22:00. With fewer than 3 such days:
+  20:00.
+- **The days.** The next 7 days at that time, never one whose time has passed, and not today once a session was finished
+  today. Seven and then silence: someone who has stopped opening the app is not chased.
+- **The message** of each day (§8 order): a streak still alive on that day, else the reviews due by that time, else new
+  words, else no reminder that day. A notification's text is fixed when it is scheduled, so the reviews are those the cards already make due by then,
+  and the streak line appears only on the day the run can still be kept.
+
+**Scheduling** (`src/features/reminders`) cancels every scheduled reminder and schedules the plan again, so it is always
+safe to repeat: when the app comes to the foreground, when a session ends, and when the setting, the time or the studied
+data changes (a restore, an erase). It is the only path that cancels too: turned off, or without the permission, the plan
+is empty. Each is a `DATE` trigger on an
+Android channel `reminders` (named "Recordatorio diario"), which is created before asking for the permission: Android 13
+shows the prompt only once a channel exists. Delivery is inexact on purpose: exact alarms need a permission Android 14
+denies by default and Google Play keeps for alarm and calendar apps. Tapping a reminder opens the app. Not on web.
+
+**Settings** (`local_settings`, never synced): `reminder_enabled`, `reminder_time` (`auto` or `HH:MM`) and
+`reminder_offer_seen_at`. No new table: the learned time comes from `study_sessions`.
+
+**Native and legal.** The library adds `RECEIVE_BOOT_COMPLETED` so scheduled reminders survive a restart. Its config
+plugin sets the Android notification icon (a white 96×96 PNG), which needs a new build: Expo Go shows its own. The privacy
+policy gains the notification permission and says reminders are made on the phone, in the pull request that adds the code.
+
 ## Local settings (built 25 November 2026)
 
 The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches, the
@@ -370,7 +404,7 @@ goal move from phase 8 to before the closed test (Lars, 27 November 2026; Streak
 | 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game (Word Match), saving review events | A 20-item session saves events and schedules next reviews, with touch at 60 fps on the A22 5G |
 | 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
 | 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
-| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above), the streak and daily goal | Day-7 retention and session counts say whether to continue |
+| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above), the streak, daily goal and daily reminder | Day-7 retention and session counts say whether to continue |
 | 8 | After validation | XP, more goals; then Quests, gems and the store; leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
 
 ## Not now

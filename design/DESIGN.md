@@ -340,6 +340,12 @@ Examples (es):
   - 100 days: "100 días. Esto ya es un estilo de vida."
   - 365 days: "Un año entero. Sin palabras (bueno, con muchas)."
 - Goal: "Meta de hoy: 14 de 20", "Meta de hoy cumplida". No nagging when it is not met: nothing is said.
+- Daily reminder (drafts for the native-speaker review), title "Lyra", one body, chosen in this order:
+  - A streak that is still alive on that day: "Tu racha de 4 días sigue viva. Una sesión la mantiene."
+  - Reviews waiting by then: "8 repasos te esperan. Son unos minutos."
+  - Otherwise, while there are words never studied: "Hay palabras nuevas esperándote."
+  - With none of these there is no reminder that day: it never announces something that is not there.
+  - 🔒 Never a threat ("perderás tu racha"), never about a streak already lost, never guilt (principle 7).
 
 ## 9. The constellation system
 
@@ -516,6 +522,10 @@ every state with real pack words, in light and dark.
   it is never written by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
   today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
   The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
+- **TimeStepper (27 November 2026):** a time of day picked in steps of 15 minutes: a `chevronLeft` and a `chevronRight`
+  `IconButton` (labeled "Antes" and "Después") around the time in `title` with tabular numbers, formatted by `Intl` in the
+  interface language (so 12 or 24 hours follows it). It stops at 06:00 and 23:00; a button at its limit is disabled. A
+  screen reader hears the new time after each press.
 - **GoalProgress (27 November 2026):** today's daily goal: a `ProgressBar` (fill `primary`, full width) with one
   `caption` line over it ("Meta de hoy: 14 de 20"). Reached, the bar is full and the line becomes "Meta de hoy
   cumplida" in `starText` with a 16dp check (`size.iconXs`) in `star` before it (decorative). A screen reader reads the line only.
@@ -864,6 +874,18 @@ change applies at once, today included: today's answers are compared with the ne
 today and raising it can reopen it. Like the switches, it is a choice for this phone only (`local_settings`): a restored
 phone starts at 20 again. Each segment reads as "20 respuestas al día" to a screen reader.
 
+**Recordatorio diario (decided by Lars, 27 November 2026):** a card under "Meta diaria", titled "Recordatorio":
+
+- A `SwitchRow` "Recordatorio diario" ("Un aviso al día, si aún no has estudiado."). It is **off** until the learner
+  accepts it, since it needs the system's permission. Turning it on asks for that permission.
+- While on, "Hora" with a `SegmentedControl` of "Automática" and "Elegir". Automática says the time it works out under
+  it in `caption` ("Suena hacia las 19:45, cuando sueles estudiar"; "Suena hacia las 20:00" before there is enough to
+  learn from). Elegir shows a `TimeStepper` (§11).
+- **Permission refused:** the switch goes back to off and a line says "Las notificaciones están desactivadas para
+  Lyra." with a `ghost` "Abrir ajustes del teléfono". Nothing is asked again by itself. The same shows if the permission
+  is taken away later in the phone's settings: the switch never reads on while nothing can sound.
+- These are choices for this phone only.
+
 ### Constelación (the sky, built 25 November 2026)
 
 A night screen (§2). Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
@@ -911,6 +933,13 @@ chapter's caption and the buttons, one streak block, centered:
 - A second session on a day already counted shows the same strip and "Racha: N días", with no animation.
 - The block is part of the results' one centered block and is read by a screen reader as one sentence ("Racha de 4 días.
   Esta semana: lunes, martes, miércoles, jueves").
+
+**The reminder offer (decided by Lars, 27 November 2026):** on the results of the first finished session after the
+reminder exists (onboarding's first session included), a card under the streak block: "¿Te recuerdo cada día?" in
+`bodyStrong`, one `caption` line ("Un aviso a la hora en que sueles estudiar. Puedes cambiarlo en Ajustes."), a
+`secondary` "Sí, recuérdame" and a `ghost` "Ahora no". "Listo" stays the screen's one primary button. Yes asks the
+system's permission and turns the reminder on if it is granted. Either answer, or leaving the results, ends the offer
+for good: it is shown once, never again, and not at all to someone who already turned the reminder on in Ajustes.
 
 ### Learn
 
