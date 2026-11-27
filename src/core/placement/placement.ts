@@ -13,7 +13,7 @@ export interface PlacementChapter {
 }
 
 /** One answer of the test. "No lo sé" is a wrong answer. */
-export interface PlacementAnswer {
+export interface PlacementProbe {
   wordId: string;
   correct: boolean;
   /** How many meanings were shown to pick from; 1 / optionCount is the chance of guessing right. */
@@ -65,7 +65,7 @@ function chapterIndexOfWords(chapters: readonly PlacementChapter[]): Map<string,
  */
 export function placementPosterior(
   chapters: readonly PlacementChapter[],
-  answers: readonly PlacementAnswer[],
+  answers: readonly PlacementProbe[],
 ): number[] {
   const chapterOf = chapterIndexOfWords(chapters);
   let posterior = Array.from({ length: chapters.length + 1 }, () => 1 / (chapters.length + 1));
@@ -105,23 +105,22 @@ function confident(posterior: readonly number[]): boolean {
 /** The word of a chapter not asked yet nearest its middle (the earlier one on a tie), or null when all were asked. */
 function middleUnasked(chapter: PlacementChapter, asked: ReadonlySet<string>): string | null {
   const middle = (chapter.wordIds.length - 1) / 2;
-  let best: string | null = null;
-  let bestDistance = Infinity;
-  chapter.wordIds.forEach((wordId, i) => {
-    const distance = Math.abs(i - middle);
-    if (!asked.has(wordId) && distance < bestDistance) {
-      best = wordId;
-      bestDistance = distance;
-    }
-  });
-  return best;
+  const unasked = chapter.wordIds
+    .map((wordId, i) => ({ wordId, distance: Math.abs(i - middle) }))
+    .filter(({ wordId }) => !asked.has(wordId));
+  // A stable sort keeps the earlier word first among equally near ones.
+  return unasked.sort((a, b) => a.distance - b.distance)[0]?.wordId ?? null;
 }
 
 /**
  * The word to ask from the chapter at the posterior's median, or from the nearest chapter that still has a word not
  * asked. Null when every word was asked.
  */
-function nextWord(chapters: readonly PlacementChapter[], posterior: readonly number[], asked: ReadonlySet<string>) {
+function nextWord(
+  chapters: readonly PlacementChapter[],
+  posterior: readonly number[],
+  asked: ReadonlySet<string>,
+): string | null {
   const target = Math.min(quantile(posterior, 0.5), chapters.length - 1);
   for (let distance = 0; distance < chapters.length; distance += 1) {
     for (const i of [target - distance, target + distance]) {
@@ -135,11 +134,11 @@ function nextWord(chapters: readonly PlacementChapter[], posterior: readonly num
 
 /**
  * The next step of the test from the answers so far: the word to ask, or the chapter teaching starts at. The same
- * answers always give the same step, so a test can be replayed from its stored answers.
+ * answers always give the same step, so a test can be replayed from its answers.
  */
 export function placementStep(
   chapters: readonly PlacementChapter[],
-  answers: readonly PlacementAnswer[],
+  answers: readonly PlacementProbe[],
 ): PlacementStep {
   if (chapters.length === 0) throw new Error('A placement test needs a pack with at least one chapter.');
   const posterior = placementPosterior(chapters, answers);

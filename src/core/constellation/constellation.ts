@@ -1,3 +1,4 @@
+import { isRated } from '../learning';
 import type { ReviewEvent, WordState } from '../learning';
 
 // The constellation of design/DESIGN.md §9 as plain data: which words share a sky, where their stars sit, how bright
@@ -130,8 +131,7 @@ export interface StarLook {
  */
 export function learningOrder(events: readonly ReviewEvent[]): string[] {
   const first = new Map<string, ReviewEvent>();
-  for (const event of events) {
-    if (event.rating === null) continue;
+  for (const event of events.filter(isRated)) {
     const seen = first.get(event.wordId);
     if (seen === undefined || event.answeredAt.localeCompare(seen.answeredAt) < 0) first.set(event.wordId, event);
   }

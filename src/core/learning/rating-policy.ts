@@ -1,4 +1,4 @@
-import type { AnswerPurpose, GameResult, Rating } from './types';
+import type { AnswerPurpose, GameResult, Rating, ReviewEvent } from './types';
 
 /**
  * The only place a game result becomes a rating. Initial policy, to be tuned with real data, never per game:
@@ -11,7 +11,6 @@ import type { AnswerPurpose, GameResult, Rating } from './types';
  */
 export function rateResult(result: GameResult, purpose: 'study'): Rating;
 export function rateResult(result: GameResult, purpose: 'placement'): null;
-export function rateResult(result: GameResult, purpose: AnswerPurpose): Rating | null;
 export function rateResult(result: GameResult, purpose: AnswerPurpose): Rating | null {
   if (purpose === 'placement') return null;
   if (!result.correct) return 'again';
@@ -19,3 +18,9 @@ export function rateResult(result: GameResult, purpose: AnswerPurpose): Rating |
   if (result.recallKind === 'production') return 'easy';
   return 'good';
 }
+
+/**
+ * Whether an event schedules its word. Replay, the sky's learning order and memory stats read only these; an unrated
+ * event (a placement answer) is history and activity, nothing more.
+ */
+export const isRated = (event: ReviewEvent): event is ReviewEvent & { rating: Rating } => event.rating !== null;

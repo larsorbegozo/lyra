@@ -1,5 +1,5 @@
 import { PLACEMENT_MAX_ITEMS, PLACEMENT_MIN_ITEMS, placementPosterior, placementStep } from './placement';
-import type { PlacementAnswer, PlacementChapter, PlacementStep } from './placement';
+import type { PlacementProbe, PlacementChapter, PlacementStep } from './placement';
 
 /** A pack of `count` chapters of 20 words each, ids `c<chapter>w<word>`. */
 const pack = (count: number, size = 20): PlacementChapter[] =>
@@ -30,7 +30,7 @@ interface Learner {
 
 /** Takes the test as `learner` would: knowing words well below their level, few above it, and a slope in between. */
 function takeTest(chapters: readonly PlacementChapter[], learner: Learner, next: () => number) {
-  const answers: PlacementAnswer[] = [];
+  const answers: PlacementProbe[] = [];
   for (;;) {
     const step: PlacementStep = placementStep(chapters, answers);
     if (step.done) return { startChapter: step.startChapter, items: answers.length };
@@ -69,7 +69,7 @@ describe('placementStep', () => {
   });
 
   it('gives the same step for the same answers, so a test can be replayed from its events', () => {
-    const answers: PlacementAnswer[] = [
+    const answers: PlacementProbe[] = [
       { wordId: 'c10w9', correct: true, optionCount: 4 },
       { wordId: 'c15w9', correct: false, optionCount: 4 },
     ];
@@ -78,7 +78,7 @@ describe('placementStep', () => {
 
   it('never asks the same word twice and moves to a neighbour once a chapter is used up', () => {
     const chapters = pack(3, 2);
-    const answers: PlacementAnswer[] = [];
+    const answers: PlacementProbe[] = [];
     for (let i = 0; i < 6; i += 1) {
       const step = placementStep(chapters, answers);
       if (step.done) break;
@@ -99,7 +99,7 @@ describe('placementStep', () => {
   it('places someone who knows nothing at the first chapter and someone who knows everything at the last', () => {
     const chapters = pack(21);
     const all = (correct: boolean) => {
-      const answers: PlacementAnswer[] = [];
+      const answers: PlacementProbe[] = [];
       for (;;) {
         const step = placementStep(chapters, answers);
         if (step.done) return step.startChapter;

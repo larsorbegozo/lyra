@@ -1,4 +1,5 @@
 import type { Scheduler } from './scheduler';
+import { isRated } from './rating-policy';
 import type { CardState, ReviewEvent } from './types';
 
 /** Events apply oldest first. Ties on time fall back to the id (UUIDv7, creation order), so every device agrees. */
@@ -20,8 +21,7 @@ export function replayEvents(
   from: ReadonlyMap<string, CardState> = new Map(),
 ): Map<string, CardState> {
   const cards = new Map(from);
-  for (const event of [...events].sort(compareEvents)) {
-    if (event.rating === null) continue;
+  for (const event of events.filter(isRated).sort(compareEvents)) {
     const at = new Date(event.answeredAt);
     const card = cards.get(event.wordId) ?? scheduler.newCard(event.wordId, at);
     cards.set(event.wordId, scheduler.review(card, event.rating, at));

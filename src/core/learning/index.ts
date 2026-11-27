@@ -1,6 +1,6 @@
 export { answer, placementAnswer } from './answer';
 export type { Answer, AnswerContext } from './answer';
-export { rateResult } from './rating-policy';
+export { isRated, rateResult } from './rating-policy';
 export { replayEvents } from './replay';
 export { createScheduler } from './scheduler';
 export type { Scheduler } from './scheduler';

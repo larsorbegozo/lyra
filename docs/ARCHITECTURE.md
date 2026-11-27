@@ -132,7 +132,8 @@ teaching still starts at chapter 1, so a learner who knows 300 words meets them 
   numbers).
 - **Next item:** a word from the chapter at the posterior median (never the "all known" end), the unasked word nearest
   the middle of that chapter. Given the same answers, the test asks the same words, so it is unit-testable with simulated
-  learners and the placement can be recomputed from stored events.
+  learners. The result is stored as a `placements` row (below), not recomputed from events, which do not record how many
+  tiles were shown.
 - **Stop:** after at least 12 items once 80% of the posterior lies within 3 neighbouring chapters, and after 24 at most.
   Simulated learners (`placement.test.ts`) take 15–19 items, about 1.5–2 minutes at 5–6 s each, on the 21-chapter
   en-es pack and on a 100-chapter one alike. Learners who answer honestly are placed within about a chapter and almost

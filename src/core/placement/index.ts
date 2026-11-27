@@ -7,4 +7,4 @@ export {
   placementPosterior,
   placementStep,
 } from './placement';
-export type { PlacementAnswer, PlacementChapter, PlacementStep } from './placement';
+export type { PlacementProbe, PlacementChapter, PlacementStep } from './placement';
