@@ -1,4 +1,5 @@
 import { failedChecks, splitByPlacement } from '@/core/placement';
+import type { SplitWords } from '@/core/placement';
 import type { SessionCandidates } from '@/core/session';
 
 import type { SqlDatabase } from './sql-database';
@@ -27,19 +28,10 @@ interface UnansweredRow {
   before_start: number;
 }
 
-/**
- * What a session can draw from: words due by `now` (most overdue first), words never studied to teach (in pack order) and
- * to check (before the pack's start point, see `splitByPlacement`), at most `limit` of each. Words dropped from their
- * pack are left out.
- */
-export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
-  const [due, unanswered, failed] = await Promise.all([
-    db.getAllAsync<{ word_id: string }>(
-      `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
-       WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
-      [now.toISOString(), limit],
-    ),
-    // Every unanswered word, not the first few: which ones are checks depends on the whole list. A pack is small.
+/** Every word never answered, split into those to check and those to teach (`splitByPlacement`), in order. */
+async function loadUnanswered(db: SqlDatabase): Promise<SplitWords> {
+  const [unanswered, failed] = await Promise.all([
+    // All of them, not the first few: which ones are checks depends on the whole list. A pack is small.
     db.getAllAsync<UnansweredRow>(
       `SELECT w.id, w.chapter_id, c.position, COALESCE(c.position < start.position, 0) AS before_start
        FROM words w
@@ -52,7 +44,7 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
     ),
     listFailedChapterIds(db),
   ]);
-  const { checkWordIds, newWords } = splitByPlacement(
+  return splitByPlacement(
     unanswered.map((row) => ({
       wordId: row.id,
       chapterId: row.chapter_id,
@@ -61,6 +53,25 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
     })),
     failed,
   );
+}
+
+/** The words still to be checked, for screens that name them apart. */
+export const loadCheckWordIds = async (db: SqlDatabase): Promise<Set<string>> =>
+  new Set((await loadUnanswered(db)).checkWordIds);
+
+/**
+ * What a session can draw from: words due by `now` (most overdue first), words never studied to teach (in pack order) and
+ * to check (before the pack's start point), at most `limit` of each. Words dropped from their pack are left out.
+ */
+export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
+  const [due, { checkWordIds, newWords }] = await Promise.all([
+    db.getAllAsync<{ word_id: string }>(
+      `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
+       WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
+      [now.toISOString(), limit],
+    ),
+    loadUnanswered(db),
+  ]);
   return {
     dueWordIds: due.map((row) => row.word_id),
     newWords: newWords.slice(0, limit),

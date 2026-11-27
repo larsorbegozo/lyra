@@ -108,12 +108,10 @@ as versioned files from Supabase Storage.
   test answer, which schedules nothing), correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
-## Placement test (decided by Lars 27 November 2026, being built)
+## Placement test (decided by Lars and built 27 November 2026)
 
-> **Decided by Lars; being built in milestones.** Built so far: unrated answers in the engine and storage, the test
-> itself (`src/core/placement`), `placements` with its sync, the test screen in onboarding (`src/features/placement`) and
-> checks in sessions. Still to build: the sky labels, the current chapter on a placed learner's sky, Ajustes (with the
-> chapter picker and the one-time offer to retake the test). When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
+> What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel"). The two Supabase
+> migrations must be applied before a build with the test is used signed in. Not yet tried on the A22 5G.
 > Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
 > (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
@@ -206,11 +204,10 @@ without them the server refuses unrated events, and the upload stops at the firs
 - **Self-correction** is derived too: a chapter whose `quick-check` events show fewer than 60% right once 8 or more were
   answered stops offering checks; its remaining words become new words. Same events, same answer on every device.
 
-**What it changes, when built** (each with tests): `src/core/learning` (`GameResult.purpose`, nullable `Rating` on
-events, `rateResult`, `replayEvents`, `answer`), new `src/core/placement`, `src/core/session` (check items),
-`src/features/games` (registry entry, `planRound`, runner), `src/features/onboarding` and Ajustes, `src/data` (two
-migrations, `placements` repository, event parsing), Supabase migrations, the privacy policy. Rough order: core +
-tests → data → test screen → sessions → sky labels → Ajustes.
+**On screen.** The test, the chapter picker, the Nivel screen (`/level`) and Home's one-time offer live in
+`src/features/placement`. The sky's current chapter (`loadSky`) ignores quick checks and anything first answered before
+the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
+back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
 ## Local settings (built 25 November 2026)
 

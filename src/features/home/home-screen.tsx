@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
+import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
@@ -73,6 +74,8 @@ export function HomeScreen() {
         </ThemedText>
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
+
+      <PlacementOffer />
 
       <View style={styles.links}>
         <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />

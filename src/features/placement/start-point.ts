@@ -20,7 +20,7 @@ export interface PlacementPack {
   chapters: (PlacementChapter & Pick<StoredChapter, 'title'>)[];
 }
 
-export async function loadPlacementPack(db: SqlDatabase): Promise<PlacementPack> {
+async function findPlacementPack(db: SqlDatabase): Promise<PlacementPack | null> {
   const [allWords, allChapters] = await Promise.all([listAllWords(db), listChapters(db)]);
   const packId = allWords[0]?.packId;
   const words = allWords.filter((word) => word.packId === packId);
@@ -28,8 +28,13 @@ export async function loadPlacementPack(db: SqlDatabase): Promise<PlacementPack>
     const wordIds = words.filter((word) => word.chapterId === id).map((word) => word.id);
     return wordIds.length === 0 ? [] : [{ id, title, wordIds }];
   });
-  if (packId === undefined || chapters.length === 0) throw new Error('There is no pack with chapters to place into.');
-  return { packId, words, chapters };
+  return packId === undefined || chapters.length === 0 ? null : { packId, words, chapters };
+}
+
+export async function loadPlacementPack(db: SqlDatabase): Promise<PlacementPack> {
+  const pack = await findPlacementPack(db);
+  if (pack === null) throw new Error('There is no pack with chapters to place into.');
+  return pack;
 }
 
 /** Records that teaching in this pack now starts at `startChapterId`. */
@@ -55,6 +60,24 @@ export async function recordPlacement(
     localDate: localDateOf(now),
     deviceId,
   });
+}
+
+export interface StartPoint {
+  chapterId: string;
+  /** The start chapter's place in the teaching order, from 0. */
+  index: number;
+  chapters: number;
+  title: string;
+}
+
+/** Where teaching starts now: the latest placement's chapter, or the first one. Null with no pack to place into. */
+export async function loadStartPoint(db: SqlDatabase): Promise<StartPoint | null> {
+  const pack = await findPlacementPack(db);
+  if (pack === null) return null;
+  const placement = await loadPlacement(db, pack.packId);
+  const index = Math.max(0, pack.chapters.findIndex((chapter) => chapter.id === placement?.startChapterId));
+  const { id: chapterId, title } = pack.chapters[index];
+  return { chapterId, index, chapters: pack.chapters.length, title };
 }
 
 /**

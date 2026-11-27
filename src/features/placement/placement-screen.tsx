@@ -15,6 +15,7 @@ import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { ChapterPicker } from './chapter-picker';
 import { usePlacementTest } from './use-placement-test';
 import type { PlacementResult, PlacementState } from './use-placement-test';
 
@@ -126,9 +127,19 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
 
 function Result({ result, onContinue }: { result: PlacementResult; onContinue: () => void }) {
   const { t } = useTranslation();
+  const [choosing, setChoosing] = useState(false);
   const atStart = result.startChapter === 0;
+  // Someone who disagrees with a higher place picks the chapter themselves, and goes on from there.
+  if (choosing) return <ChapterPicker onBack={() => setChoosing(false)} onChosen={onContinue} />;
   return (
-    <StepFrame actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
+    <StepFrame
+      actions={
+        <>
+          <Button variant="primary" label={t('placement.continue')} onPress={onContinue} />
+          {!atStart && <Button variant="ghost" label={t('placement.startEarlier')} onPress={() => setChoosing(true)} />}
+        </>
+      }
+    >
       <ThemedText variant="title" accessibilityRole="header">
         {t('placement.startsAt', { chapter: result.title })}
       </ThemedText>

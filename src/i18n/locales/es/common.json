@@ -158,7 +158,8 @@
     "new": "Nueva",
     "learning": "Aprendiendo",
     "familiar": "Familiar",
-    "mastered": "Dominada"
+    "mastered": "Dominada",
+    "toCheck": "Por comprobar"
   },
   "words": {
     "title": "Palabras",
@@ -215,7 +216,24 @@
     "fromStart": "Empezamos por el principio. Así no se te escapa nada.",
     "wordsBefore_one": "La palabra de antes la comprobaremos en tus sesiones.",
     "wordsBefore_other": "Las {{count}} palabras de antes las comprobaremos poco a poco en tus sesiones.",
-    "continue": "Seguir"
+    "continue": "Seguir",
+    "startEarlier": "Empezar antes"
+  },
+  "level": {
+    "title": "Nivel",
+    "back": "Volver",
+    "current": "Capítulo {{current}} de {{total}} · {{title}}",
+    "retake": "Repetir la prueba",
+    "choose": "Elegir capítulo",
+    "fromZero": "Empezar desde el principio",
+    "note": "Lo que ya has estudiado no cambia.",
+    "failed": "No se pudo leer o guardar tu nivel.",
+    "chapterLit_one": "Capítulo {{current}} · {{count}} de {{total}} encendida",
+    "chapterLit_other": "Capítulo {{current}} · {{count}} de {{total}} encendidas",
+    "offerTitle": "Nueva: prueba de nivel",
+    "offer": "Dos minutos para empezar donde te toca.",
+    "offerStart": "Hacer la prueba",
+    "offerLater": "Ahora no"
   },
   "stats": {
     "title": "Estadísticas",
