@@ -260,4 +260,41 @@ export const MIGRATIONS: readonly Migration[] = [
       CREATE INDEX placements_pack_decided ON placements (pack_id, decided_at);
     `,
   },
+  {
+    version: 14,
+    sql: `
+      -- Each study session the learner finished: what the streak counts (docs/ARCHITECTURE.md, Streak and daily goal).
+      -- A row is added and never changed except 'uploaded_at' (set once the server has it), and never deleted.
+      CREATE TABLE study_sessions (
+        id TEXT PRIMARY KEY NOT NULL,
+        started_at TEXT NOT NULL,
+        completed_at TEXT NOT NULL,
+        local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        answers INTEGER NOT NULL CHECK (answers >= 1),
+        device_id TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+      CREATE INDEX study_sessions_local_date ON study_sessions (local_date);
+      CREATE TRIGGER study_sessions_no_update BEFORE UPDATE OF id, started_at, completed_at, local_date, answers,
+        device_id, target_language, learner_language ON study_sessions
+      BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
+      CREATE TRIGGER study_sessions_no_delete BEFORE DELETE ON study_sessions
+      BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
+
+      -- A restore now reads more than one server table, so each keeps its own cursor ('stream' is the table's name).
+      CREATE TABLE download_cursors_v14 (
+        user_id TEXT NOT NULL,
+        stream TEXT NOT NULL,
+        received_at TEXT NOT NULL,
+        row_id TEXT NOT NULL,
+        PRIMARY KEY (user_id, stream)
+      );
+      INSERT INTO download_cursors_v14 (user_id, stream, received_at, row_id)
+        SELECT user_id, 'review_events', received_at, event_id FROM download_cursors;
+      DROP TABLE download_cursors;
+      ALTER TABLE download_cursors_v14 RENAME TO download_cursors;
+    `,
+  },
 ];

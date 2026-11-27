@@ -2,7 +2,7 @@ import { answer, createScheduler, replayEvents } from '@/core/learning';
 import type { ReviewEvent, Scheduler } from '@/core/learning';
 
 import { restoreEvents, parseServerEvent } from './event-download';
-import type { DownloadCursor, FetchEventPage } from './event-download';
+import type { DownloadCursor, FetchPage } from './download-cursor';
 import { getDeviceId } from './device';
 import { migrate } from './migrate';
 import { newId } from './new-id';
@@ -57,11 +57,11 @@ type ServerRow = { id: string; received_at: string } & Record<string, unknown>;
 
 function fakeServer(rows: ServerRow[]) {
   const asked: (DownloadCursor | null)[] = [];
-  const fetchPage: FetchEventPage = async (after, limit) => {
+  const fetchPage: FetchPage = async (after, limit) => {
     asked.push(after);
     return [...rows]
       .sort((a, b) => (a.received_at === b.received_at ? a.id.localeCompare(b.id) : a.received_at.localeCompare(b.received_at)))
-      .filter((row) => !after || row.received_at > after.receivedAt || (row.received_at === after.receivedAt && row.id > after.eventId))
+      .filter((row) => !after || row.received_at > after.receivedAt || (row.received_at === after.receivedAt && row.id > after.rowId))
       .slice(0, limit);
   };
   return { fetchPage, asked, rows };
@@ -123,9 +123,9 @@ describe('restoreEvents', () => {
     server.rows.push(serverRow(second, '2026-02-21T10:00:00.000000+00:00'));
     expect(await restoreEvents(db, scheduler, USER, server.fetchPage, clock)).toEqual({ added: 1, skipped: 0 });
     // It asked only for what comes after the first event, not for everything again.
-    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-20T10:00:00.000000+00:00', eventId: first.id });
+    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-20T10:00:00.000000+00:00', rowId: first.id });
     expect(await restoreEvents(db, scheduler, USER, server.fetchPage, clock)).toEqual({ added: 0, skipped: 0 });
-    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-21T10:00:00.000000+00:00', eventId: second.id });
+    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-21T10:00:00.000000+00:00', rowId: second.id });
     expect(await listCards(db)).toEqual(replayEvents(scheduler, [first, second]));
   });
 
@@ -217,7 +217,7 @@ describe('restoreEvents', () => {
     // Each account starts from the beginning, and neither is held back by the other's cursor.
     expect(server.asked).toEqual([null, null]);
     await restoreEvents(db, scheduler, 'user-1', server.fetchPage, clock);
-    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-20T10:00:00.000000+00:00', eventId: event.id });
+    expect(server.asked.at(-1)).toEqual({ receivedAt: '2026-02-20T10:00:00.000000+00:00', rowId: event.id });
   });
 
   it('saves nothing of a page when its cards cannot be rebuilt', async () => {

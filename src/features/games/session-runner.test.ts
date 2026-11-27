@@ -8,6 +8,7 @@ import { migrate } from '@/data/migrate';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { saveSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
+import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 import { createTestDatabase } from '@/data/test-database';
 
 import { loadPlacementPack, recordPlacement } from '@/features/placement/start-point';
@@ -129,5 +130,37 @@ describe('session runner', () => {
     // What was checked is no longer offered as a check.
     const answered = new Set(events.map((event) => event.wordId));
     expect((await runner.begin(8)).queue.filter((item) => item.kind === 'check' && answered.has(item.wordId))).toEqual([]);
+  });
+
+  it('records a finished session once its last item is answered, dated by when it ended', async () => {
+    const { runner, db, clock } = await setUp(new Date(2026, 1, 1, 23, 58).toISOString());
+    let state = await runner.begin(2);
+    const startedAt = clock.at.toISOString();
+    state = await runner.submit(state, result(state.queue[0].wordId, true));
+    await runner.finish(state);
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([]);
+
+    clock.at = new Date(2026, 1, 2, 0, 3);
+    state = await runner.submit(state, result(state.queue[0].wordId, true));
+    await runner.finish(state);
+
+    await runner.finish(state);
+
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([
+      expect.objectContaining({
+        startedAt,
+        completedAt: clock.at.toISOString(),
+        localDate: '2026-02-02',
+        answers: 2,
+        targetLanguage: 'en',
+        learnerLanguage: 'es',
+      }),
+    ]);
+  });
+
+  it('records nothing for a session with no answers', async () => {
+    const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
+    await runner.finish(await runner.begin(0));
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([]);
   });
 });

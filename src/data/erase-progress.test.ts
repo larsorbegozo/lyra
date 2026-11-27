@@ -16,7 +16,12 @@ async function studiedDatabase(): Promise<SqlDatabase> {
     INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory)
       VALUES ('cat', 'review', '2026-01-05T10:00:00.000Z', '2026-01-02T10:00:00.000Z', 1, 0, '{}');
     INSERT INTO event_uploads (event_id, uploaded_at) VALUES ('e1', '2026-01-02T11:00:00.000Z');
-    INSERT INTO download_cursors (user_id, received_at, event_id) VALUES ('u1', '2026-01-02T11:00:00.000Z', 'e1');
+    INSERT INTO download_cursors (user_id, stream, received_at, row_id)
+      VALUES ('u1', 'review_events', '2026-01-02T11:00:00.000Z', 'e1');
+    INSERT INTO study_sessions (id, started_at, completed_at, local_date, answers, device_id, target_language,
+        learner_language, uploaded_at)
+      VALUES ('s1', '2026-01-02T10:00:00.000Z', '2026-01-02T10:05:00.000Z', '2026-01-02', 1, 'device-a', 'en', 'es',
+        '2026-01-02T11:00:00.000Z');
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
     INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id, uploaded_at)
       VALUES ('pl1', 'p', 1, 'p/c1', 'test', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
@@ -39,6 +44,7 @@ describe('forgetAccountSync', () => {
     expect(await count(db, 'cards')).toBe(1);
     // The placement stays and waits to go up to the next account.
     expect(await db.getAllAsync('SELECT uploaded_at FROM placements', [])).toEqual([{ uploaded_at: null }]);
+    expect(await db.getAllAsync('SELECT uploaded_at FROM study_sessions', [])).toEqual([{ uploaded_at: null }]);
   });
 });
 
@@ -46,7 +52,7 @@ describe('erasePhoneProgress', () => {
   it('erases events, cards and sync marks, and keeps words, packs and the device id', async () => {
     const db = await studiedDatabase();
     await erasePhoneProgress(db);
-    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors', 'placements']) {
+    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors', 'placements', 'study_sessions']) {
       expect(await count(db, table)).toBe(0);
     }
     expect(await count(db, 'words')).toBe(1);
@@ -64,6 +70,15 @@ describe('erasePhoneProgress', () => {
     `);
     await expect(db.runAsync("DELETE FROM review_events WHERE id = 'e2'", [])).rejects.toThrow(/append-only/);
     await expect(db.runAsync("UPDATE review_events SET rating = 'easy' WHERE id = 'e2'", [])).rejects.toThrow(
+      /append-only/,
+    );
+    await db.execAsync(`
+      INSERT INTO study_sessions (id, started_at, completed_at, local_date, answers, device_id, target_language,
+          learner_language)
+        VALUES ('s2', '2026-01-03T10:00:00.000Z', '2026-01-03T10:05:00.000Z', '2026-01-03', 1, 'device-a', 'en', 'es');
+    `);
+    await expect(db.runAsync("DELETE FROM study_sessions WHERE id = 's2'", [])).rejects.toThrow(/append-only/);
+    await expect(db.runAsync("UPDATE study_sessions SET local_date = '2026-01-01' WHERE id = 's2'", [])).rejects.toThrow(
       /append-only/,
     );
   });

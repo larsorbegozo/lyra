@@ -132,7 +132,7 @@ describe('migrate', () => {
     const db = createTestDatabase();
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
-    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'placements', 'review_events', 'terms_acceptances', 'word_packs', 'words']);
+    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'placements', 'review_events', 'study_sessions', 'terms_acceptances', 'word_packs', 'words']);
   });
 
   it('is safe to run again on every app start', async () => {
@@ -167,5 +167,21 @@ describe('migrate', () => {
     const db = createTestDatabase();
     await migrate(db);
     await expect(migrate(db, [])).rejects.toThrow(/newer than this app/);
+  });
+});
+
+describe('migrate from a database with a download cursor from before study sessions', () => {
+  it('keeps how far the events were read', async () => {
+    const db = createTestDatabase();
+    await migrate(db, MIGRATIONS.slice(0, 13));
+    await db.execAsync(
+      `INSERT INTO download_cursors (user_id, received_at, event_id) VALUES ('u1', '2026-01-02T11:00:00.000Z', 'e1')`,
+    );
+
+    await migrate(db);
+
+    expect(await db.getAllAsync('SELECT * FROM download_cursors', [])).toEqual([
+      { user_id: 'u1', stream: 'review_events', received_at: '2026-01-02T11:00:00.000Z', row_id: 'e1' },
+    ]);
   });
 });

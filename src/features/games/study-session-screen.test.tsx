@@ -11,6 +11,7 @@ import { savePreference } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { listChapters, listWords } from '@/data/word-repository';
+import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 import { loadPlacementPack, recordPlacement } from '@/features/placement/start-point';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
@@ -116,6 +117,10 @@ describe('StudySessionScreen', () => {
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
+    // The finished session is recorded, which is what counts the day.
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([
+      expect.objectContaining({ answers: DEFAULT_SESSION_SIZE }),
+    ]);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
     expect(router.back).toHaveBeenCalled();

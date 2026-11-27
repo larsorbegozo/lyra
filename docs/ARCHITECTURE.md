@@ -209,7 +209,7 @@ without them the server refuses unrated events, and the upload stops at the firs
 the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
 back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
-## Streak and daily goal (decided by Lars, 27 November 2026; to build before the closed test)
+## Streak and daily goal (decided by Lars, 27 November 2026; `study_sessions` and its sync built, screens to come)
 
 Brought forward from phase 8 because the closed test is judged on day-7 retention. What it looks like is in
 `design/DESIGN.md` §14 (Home, "Racha y meta diaria"); this is where its data comes from.
@@ -286,8 +286,8 @@ Uploading runs while a learner is signed in: after signing in, when the app retu
 ends; offline or failing just leaves the events waiting.
 
 **Restore (built 25 November 2026).** Before uploading, the same pass reads the account's events it does not have yet:
-pages of 500 ordered by the server's own `received_at` (then `id`), after a per-account cursor kept in the local
-`download_cursors` table. The server's clock is used, not the answer's time, so an event another phone uploaded late is
+pages of 500 ordered by the server's own `received_at` (then `id`), after a cursor per account and server table kept in
+the local `download_cursors` table (finished sessions are restored the same way). The server's clock is used, not the answer's time, so an event another phone uploaded late is
 still read. Each page is stored in one transaction with the cards it changes and the cursor: events are checked
 (`parseServerEvent`), inserted if new, marked as uploaded, and each affected word's card is rebuilt by replaying all of that
 word's answers, the phone's own included. Two limits: an event for a word whose pack is not installed on the phone is
@@ -305,7 +305,7 @@ their phones would stop uploading.
 
 **Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
 `delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
-deletes the learner's `auth.users` row and the cascade removes their `review_events` and `terms_acceptances`. An Edge Function is not needed. The
+deletes the learner's `auth.users` row and the cascade removes their rows (`review_events`, `terms_acceptances`, `placements`, `study_sessions`). An Edge Function is not needed. The
 function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
 for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
 leave the server; the app still has no delete policy or privilege on `review_events`.
@@ -314,7 +314,7 @@ leave the server; the app still has no delete policy or privilege on `review_eve
 the function, then cleans the phone in one transaction and signs out. The learner chooses what happens to what they
 studied: *keep* (`forgetAccountSync`: the `event_uploads` and `download_cursors` rows go, so the kept events upload to
 the next account instead of counting as already on a server that no longer has them) or *erase* (`erasePhoneProgress`:
-also every review event and card; words, packs and the device id stay). Erasing is the one place the app deletes review
+also every review event, card, finished session and placement; words, packs and the device id stay). Erasing is the one place the app deletes review
 events, at the learner's own request: the append-only trigger is dropped and recreated inside the same transaction, and
 a test proves deleting is blocked again afterwards.
 

@@ -1,0 +1,69 @@
+import type { FinishedSession } from '@/core/session';
+
+import type { SqlDatabase } from './sql-database';
+import { withWriteTransaction } from './write-transaction';
+
+// The sessions the learner finished (`study_sessions`). Rows are only added; `uploaded_at` is set once the server has one.
+
+interface StudySessionRow {
+  id: string;
+  started_at: string;
+  completed_at: string;
+  local_date: string;
+  answers: number;
+  device_id: string;
+  target_language: string;
+  learner_language: string;
+}
+
+const COLUMNS = 'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language';
+
+const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
+  id: row.id,
+  startedAt: row.started_at,
+  completedAt: row.completed_at,
+  localDate: row.local_date,
+  answers: row.answers,
+  deviceId: row.device_id,
+  targetLanguage: row.target_language,
+  learnerLanguage: row.learner_language,
+});
+
+/** Adds a session. An id already stored is left as it is, so reading the same one from the server twice is harmless. */
+export async function insertStudySession(db: SqlDatabase, session: FinishedSession): Promise<void> {
+  await db.runAsync(`INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`, [
+    session.id,
+    session.startedAt,
+    session.completedAt,
+    session.localDate,
+    session.answers,
+    session.deviceId,
+    session.targetLanguage,
+    session.learnerLanguage,
+  ]);
+}
+
+export function saveStudySession(db: SqlDatabase, session: FinishedSession): Promise<void> {
+  return withWriteTransaction(db, () => insertStudySession(db, session));
+}
+
+/** The oldest sessions the server has not received, at most `limit`. */
+export async function listUnuploadedStudySessions(db: SqlDatabase, limit: number): Promise<FinishedSession[]> {
+  const rows = await db.getAllAsync<StudySessionRow>(
+    `SELECT ${COLUMNS} FROM study_sessions WHERE uploaded_at IS NULL ORDER BY completed_at, id LIMIT ?`,
+    [limit],
+  );
+  return rows.map(sessionFromRow);
+}
+
+export async function markStudySessionsUploaded(
+  db: SqlDatabase,
+  ids: readonly string[],
+  uploadedAt: string,
+): Promise<void> {
+  if (ids.length === 0) return;
+  await db.runAsync(
+    `UPDATE study_sessions SET uploaded_at = ? WHERE uploaded_at IS NULL AND id IN (${ids.map(() => '?').join(', ')})`,
+    [uploadedAt, ...ids],
+  );
+}

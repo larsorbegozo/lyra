@@ -114,6 +114,13 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
 
   const finish = useCallback(async () => {
     const state = live.current;
+    // Recorded before the results appear, so what they say about today includes this session. Every answer is already
+    // saved by now; if this write fails the results still show.
+    try {
+      await state.runner?.finish(state.session);
+    } catch (error) {
+      console.error('The finished session could not be recorded.', error);
+    }
     const answers = [...state.firstAnswers.values()];
     const skyAfter = state.skyBefore === null ? null : await readSky(db);
     const summary =
@@ -122,8 +129,8 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
         : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
     setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary });
     playHaptic(haptics.sessionComplete);
-    // Once the last answer is saved, the signed-in learner's answers go up. Nothing here waits for it.
-    void state.saving.then(requestSync);
+    // The signed-in learner's answers and session go up. Nothing here waits for it.
+    requestSync();
   }, [db]);
 
   const advance = useCallback(() => {

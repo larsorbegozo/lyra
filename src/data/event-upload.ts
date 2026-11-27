@@ -10,27 +10,38 @@ export const UPLOAD_BATCH_SIZE = 200;
 export type SendEvents = (events: readonly ReviewEvent[]) => Promise<void>;
 
 /**
- * Sends every event the server has not received, oldest first, in batches, and records each batch once it is sent.
- * Returns how many were sent. If a request fails, the batches before it stay recorded, the rest stay waiting, and the
- * error is thrown: the next call picks up from there. A crash between sending and recording only means those events
- * go up again, which is harmless because the server ignores an event id it already has.
+ * Sends everything `listPending` returns, oldest first, in batches, and records each batch once it is sent. Returns how
+ * many were sent. If a request fails, the batches before it stay recorded, the rest stay waiting, and the error is
+ * thrown: the next call picks up from there. A crash between sending and recording only means those rows go up again,
+ * which is harmless because the server ignores an id it already has.
  */
-export async function uploadPendingEvents(
+export async function uploadInBatches<T extends { id: string }>(
+  listPending: (limit: number) => Promise<T[]>,
+  send: (batch: readonly T[]) => Promise<void>,
+  markUploaded: (ids: readonly string[]) => Promise<void>,
+  batchSize: number,
+): Promise<number> {
+  let sent = 0;
+  for (;;) {
+    const batch = await listPending(batchSize);
+    if (batch.length === 0) return sent;
+    await send(batch);
+    await markUploaded(batch.map((row) => row.id));
+    sent += batch.length;
+  }
+}
+
+/** Sends every event the server has not received (`uploadInBatches`). */
+export function uploadPendingEvents(
   db: SqlDatabase,
   send: SendEvents,
   now: () => Date,
   batchSize: number = UPLOAD_BATCH_SIZE,
 ): Promise<number> {
-  let sent = 0;
-  for (;;) {
-    const batch = await listUnuploadedEvents(db, batchSize);
-    if (batch.length === 0) return sent;
-    await send(batch);
-    await markEventsUploaded(
-      db,
-      batch.map((event) => event.id),
-      now().toISOString(),
-    );
-    sent += batch.length;
-  }
+  return uploadInBatches(
+    (limit) => listUnuploadedEvents(db, limit),
+    send,
+    (ids) => markEventsUploaded(db, ids, now().toISOString()),
+    batchSize,
+  );
 }

@@ -1,6 +1,6 @@
 import { answer, createScheduler } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
-import { planSession, recordAnswer, startSession } from '@/core/session';
+import { isSessionComplete, planSession, recordAnswer, startSession } from '@/core/session';
 import type { SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
@@ -9,6 +9,7 @@ import { loadCard, loadWordPackInfo, saveAnswer } from '@/data/review-repository
 import { loadSessionCandidates } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
+import { saveStudySession } from '@/data/study-session-repository';
 
 export interface SessionRunner {
   /** Plans an Aprender session from what is due and what is new right now, of the learner's session size unless given. */
@@ -19,6 +20,11 @@ export interface SessionRunner {
    * A retry after a mistake is practice only: it moves the session forward but stores nothing.
    */
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
+  /**
+   * Records that the session begun last reached its end, which is what counts the day for the streak. Nothing is recorded
+   * for a session with an item left or that stored no answer, and a session is recorded only once.
+   */
+  finish(state: SessionState): Promise<void>;
 }
 
 /**
@@ -39,9 +45,31 @@ interface RunnerOptions {
 /** Loads what every answer needs once (the scheduler and this device's id) and returns the runner. */
 export async function openSessionRunner({ db, now }: RunnerOptions): Promise<SessionRunner> {
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
+  /** When the session still to be recorded began; null once it is. */
+  let startedAt: Date | null = null;
   return {
     async begin(size) {
-      return startSession(await planNextSession(db, now(), size));
+      const at = now();
+      startedAt = at;
+      return startSession(await planNextSession(db, at, size));
+    },
+    async finish(state) {
+      const [wordId] = state.rated;
+      const began = startedAt;
+      if (began === null || !isSessionComplete(state) || wordId === undefined) return;
+      startedAt = null;
+      const at = now();
+      const [pack, id] = await Promise.all([loadWordPackInfo(db, wordId), newId(db, at)]);
+      await saveStudySession(db, {
+        id,
+        startedAt: began.toISOString(),
+        completedAt: at.toISOString(),
+        localDate: localDateOf(at),
+        answers: state.rated.size,
+        deviceId,
+        targetLanguage: pack.targetLanguage,
+        learnerLanguage: pack.learnerLanguage,
+      });
     },
     async submit(state, result) {
       const at = now();
