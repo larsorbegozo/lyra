@@ -221,6 +221,14 @@ export async function listReviewEvents(db: SqlDatabase): Promise<ReviewEvent[]> 
   return rows.map(eventFromRow);
 }
 
+/** Every answer given on one local calendar date. */
+export async function listEventsOfDate(db: SqlDatabase, localDate: string): Promise<ReviewEvent[]> {
+  const rows = await db.getAllAsync<EventRow>(`SELECT ${EVENT_COLUMNS} FROM review_events WHERE local_date = ?`, [
+    localDate,
+  ]);
+  return rows.map(eventFromRow);
+}
+
 /** Every cached card, keyed by word id. */
 export async function listCards(db: SqlDatabase): Promise<Map<string, CardState>> {
   const rows = await db.getAllAsync<CardRow>(

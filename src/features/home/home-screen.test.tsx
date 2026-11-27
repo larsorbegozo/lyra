@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
+import { saveDailyGoal } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { openSessionRunner } from '@/features/games/session-runner';
@@ -90,5 +91,46 @@ describe('HomeScreen', () => {
     await show(await database(false));
     expect(await screen.findByText('Nada pendiente por ahora.')).toBeOnTheScreen();
     expect(screen.queryByText(/en tu paquete/)).toBeNull();
+  });
+
+  /** Answers `count` words today in a session of `size`, finishing it when all were answered. */
+  async function studyToday(db: SqlDatabase, size: number, count: number) {
+    const runner = await openSessionRunner({ db, now: () => new Date() });
+    let session = await runner.begin(size);
+    for (const item of session.queue.slice(0, count)) {
+      session = await runner.submit(session, {
+        wordId: item.wordId,
+        exerciseType: 'word-match',
+        recallKind: 'recognition',
+        correct: true,
+        hintsUsed: 0,
+        responseTimeMs: 1000,
+      });
+    }
+    await runner.finish(session);
+  }
+
+  it('shows the daily goal and no streak before a session was finished', async () => {
+    const db = await database(true);
+    await studyToday(db, 3, 2);
+    await show(db);
+    expect(await screen.findByText('Meta de hoy: 2 de 20')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /Racha/ })).toBeNull();
+  });
+
+  it('shows the streak once a session is finished, and opens the stats from it', async () => {
+    const db = await database(true);
+    await studyToday(db, 3, 3);
+    await show(db);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Racha de 1 día, hoy cuenta' }));
+    expect(router.push).toHaveBeenCalledWith('/stats');
+  });
+
+  it('says the goal is met', async () => {
+    const db = await database(true);
+    await saveDailyGoal(db, 10, new Date());
+    await studyToday(db, 10, 10);
+    await show(db);
+    expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
   });
 });

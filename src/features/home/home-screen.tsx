@@ -10,12 +10,16 @@ import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
+import { GoalProgress } from '@/ui/goal-progress';
 import { NightScreen } from '@/ui/night-screen';
+import { StreakChip } from '@/ui/streak-chip';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
+import { useToday } from './use-today';
+import type { Today } from './use-today';
 
 /** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
 function summarize(next: Loaded<NextSession>, t: TFunction): string {
@@ -30,9 +34,14 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
   return parts.reduce((first, second) => t('home.both', { first, second }));
 }
 
+/** Today's goal in words. */
+const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
+  answered >= goal ? t('home.goalReached') : t('home.goal', { done: answered, goal });
+
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, and the Aprender
- * card as the one primary action. Streak, gems and daily goal join it when their features exist (no empty placeholders).
+ * card as the one primary action, with the streak beside the brand and the daily goal in the card. Gems join it when
+ * they exist (no empty placeholders).
  */
 export function HomeScreen() {
   return (
@@ -44,12 +53,14 @@ export function HomeScreen() {
 
 /** Home's content, inside the night screen so it reads the night palette. */
 function HomeContent() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { db, startupMs } = useDatabase();
   const next = useNextSession(db);
   const summary = summarize(next, t);
+  const today = useToday(db);
+  const streak = today.status === 'ready' ? today.data.streak : null;
 
   return (
     <ScrollView
@@ -60,9 +71,21 @@ function HomeContent() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <View style={styles.brand}>
-        <ThemedText variant="display" accessibilityRole="header">
-          {APP_NAME}
-        </ThemedText>
+        <View style={styles.brandRow}>
+          <ThemedText variant="display" accessibilityRole="header">
+            {APP_NAME}
+          </ThemedText>
+          {streak !== null && (
+            <StreakChip
+              count={new Intl.NumberFormat(i18n.language).format(streak.days)}
+              lit={streak.countsToday}
+              accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', {
+                count: streak.days,
+              })}
+              onPress={() => router.push('/stats')}
+            />
+          )}
+        </View>
         <ThemedText variant="body" color="textMuted">
           {t('app.tagline')}
         </ThemedText>
@@ -81,6 +104,9 @@ function HomeContent() {
         <ThemedText variant="body" color="textMuted">
           {summary}
         </ThemedText>
+        {today.status === 'ready' && (
+          <GoalProgress progress={today.data.answered / today.data.goal} label={goalLabel(today.data, t)} />
+        )}
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
 
@@ -115,6 +141,7 @@ function HomeContent() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
   brand: { gap: space.s1 },
+  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   card: { gap: space.s3, padding: space.s6 },
   links: { gap: space.s3 },
   dev: { alignItems: 'center', gap: space.s1 },

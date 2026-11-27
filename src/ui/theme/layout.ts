@@ -20,6 +20,7 @@ export const size = {
   listRowMin: 56,
   tabBarHeight: 64,
   progressBarHeight: 8,
+  iconXs: 16,
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,

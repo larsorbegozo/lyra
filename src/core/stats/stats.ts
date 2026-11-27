@@ -55,13 +55,22 @@ export function activityByDate(events: readonly ReviewEvent[]): Map<string, numb
   return counts;
 }
 
+/** The daily goals a learner can pick, in study answers (design/DESIGN.md §14, "Racha y meta diaria"). */
+export const DAILY_GOALS = [10, 20, 30, 50] as const;
+export type DailyGoal = (typeof DAILY_GOALS)[number];
+export const DEFAULT_DAILY_GOAL: DailyGoal = 20;
+
+/** Study answers given on `date`: what the daily goal counts. A placement answer has no rating and does not count. */
+export const studyAnswersOn = (events: readonly ReviewEvent[], date: string): number =>
+  events.filter((event) => isRated(event) && event.localDate === date).length;
+
 export interface Streaks {
   /** Days in a row up to today. A streak that reached yesterday is still alive today, until today ends without an answer. */
   current: number;
   best: number;
 }
 
-/** Runs of consecutive days with at least one answer. `today` is the learner's local date. */
+/** Runs of consecutive active days: for the streak, days with a finished session. `today` is the learner's local date. */
 export function streaks(activeDates: ReadonlySet<string>, today: string): Streaks {
   let best = 0;
   for (const date of activeDates) {

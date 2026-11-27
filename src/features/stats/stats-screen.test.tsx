@@ -24,7 +24,7 @@ jest.mock('expo-router', () => {
 
 const packSize = BUNDLED_PACKS[0]!.words.length;
 
-async function database(answers: boolean[]): Promise<SqlDatabase> {
+async function database(answers: boolean[], finish = true): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
@@ -39,6 +39,20 @@ async function database(answers: boolean[]): Promise<SqlDatabase> {
       hintsUsed: 0,
       responseTimeMs: 800,
     });
+  }
+  if (finish) {
+    // A wrong answer comes back once; answering the retries is what ends the session.
+    for (const item of state.queue) {
+      state = await runner.submit(state, {
+        wordId: item.wordId,
+        exerciseType: 'choose-meaning',
+        recallKind: 'recognition',
+        correct: true,
+        hintsUsed: 0,
+        responseTimeMs: 800,
+      });
+    }
+    await runner.finish(state);
   }
   return db;
 }
@@ -68,6 +82,12 @@ describe('StatsScreen', () => {
       screen.getByRole('image', { name: 'Actividad de las últimas 12 semanas: 1 día con respuestas' }),
     ).toBeOnTheScreen();
     expect(screen.getByText('Aprendiendo')).toBeOnTheScreen();
+  });
+
+  it('counts no streak day for answers of a session that was not finished', async () => {
+    await show(await database([true, true], false));
+    expect(await screen.findByText('Racha actual')).toBeOnTheScreen();
+    expect(screen.getAllByText('0 días')).toHaveLength(2);
   });
 
   it('closes back to Home', async () => {

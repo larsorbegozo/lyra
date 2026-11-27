@@ -4,7 +4,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { loadPreferences, savePreference } from '@/data/settings-repository';
+import { DAILY_GOALS } from '@/core/stats';
+import type { DailyGoal } from '@/core/stats';
+import { loadDailyGoal, loadPreferences, saveDailyGoal, savePreference } from '@/data/settings-repository';
 import type { Preferences } from '@/data/settings-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { loadStartPoint } from '@/features/placement/start-point';
@@ -12,6 +14,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { setHapticsEnabled } from '@/ui/haptics';
 import { ScreenHeader } from '@/ui/screen-header';
+import { SegmentedControl } from '@/ui/segmented-control';
 import { SwitchRow } from '@/ui/switch-row';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -22,7 +25,7 @@ const ROWS = [
   { name: 'newWordAudio', title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
 ] as const;
 
-/** Ajustes (design/DESIGN.md §14): the switches for this phone, the learner's level and the way to the credits. */
+/** Ajustes (design/DESIGN.md §14): the daily goal, the switches for this phone, the learner's level and the way to the credits. */
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { colors, elevation, radius } = useTheme();
@@ -30,24 +33,40 @@ export function SettingsScreen() {
   const { db } = useDatabase();
   const [preferences, setPreferences] = useState<Preferences | null>(null);
   const [failed, setFailed] = useState(false);
+  const [goal, setGoal] = useState<DailyGoal | null>(null);
   const load = useCallback(() => loadStartPoint(db), [db]);
   const startPoint = useFocusLoad(load, 'The start point');
   const point = startPoint.status === 'ready' ? startPoint.data : null;
 
   useEffect(() => {
-    loadPreferences(db).then(setPreferences, (error: unknown) => {
-      console.error('The settings could not be read.', error);
+    Promise.all([loadPreferences(db), loadDailyGoal(db)]).then(
+      ([loadedPreferences, loadedGoal]) => {
+        setPreferences(loadedPreferences);
+        setGoal(loadedGoal);
+      },
+      (error: unknown) => {
+        console.error('The settings could not be read.', error);
+        setFailed(true);
+      },
+    );
+  }, [db]);
+
+  const reportSaving = (saving: Promise<void>) => {
+    saving.catch((error: unknown) => {
+      console.error('The setting could not be saved.', error);
       setFailed(true);
     });
-  }, [db]);
+  };
+
+  const changeGoal = (next: DailyGoal) => {
+    setGoal(next);
+    reportSaving(saveDailyGoal(db, next, new Date()));
+  };
 
   const change = (name: keyof Preferences, on: boolean) => {
     setPreferences((current) => current && { ...current, [name]: on });
     if (name === 'haptics') setHapticsEnabled(on);
-    savePreference(db, name, on, new Date()).catch((error: unknown) => {
-      console.error('The setting could not be saved.', error);
-      setFailed(true);
-    });
+    reportSaving(savePreference(db, name, on, new Date()));
   };
 
   return (
@@ -56,6 +75,24 @@ export function SettingsScreen() {
       <ScreenHeader title={t('settings.title')} closeLabel={t('settings.back')} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
+        {goal !== null && (
+          <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
+            <ThemedText variant="title">{t('settings.goal')}</ThemedText>
+            <ThemedText variant="caption" color="textMuted">
+              {t('settings.goalNote')}
+            </ThemedText>
+            <SegmentedControl
+              options={DAILY_GOALS.map((value) => ({
+                value,
+                label: String(value),
+                accessibilityLabel: t('settings.goalOption', { count: value }),
+              }))}
+              value={goal}
+              onChange={changeGoal}
+              accessibilityLabel={t('settings.goal')}
+            />
+          </View>
+        )}
         {preferences !== null && (
           <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
             {ROWS.map(({ name, title, note }) => (

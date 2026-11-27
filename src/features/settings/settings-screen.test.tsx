@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { loadPreferences } from '@/data/settings-repository';
+import { loadDailyGoal, loadPreferences } from '@/data/settings-repository';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
@@ -39,6 +39,14 @@ describe('SettingsScreen', () => {
     await fireEvent.press(listening);
     await waitFor(async () => expect((await loadPreferences(db)).listeningGames).toBe(false));
     expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(2);
+  });
+
+  it('starts with a daily goal of 20 and saves the one chosen', async () => {
+    const db = await open();
+    expect(await screen.findByRole('radio', { name: '20 respuestas al día', checked: true })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('radio', { name: '50 respuestas al día' }));
+    await waitFor(async () => expect(await loadDailyGoal(db)).toBe(50));
+    expect(screen.getByRole('radio', { name: '50 respuestas al día', checked: true })).toBeOnTheScreen();
   });
 
   it("shows where teaching starts and opens Nivel", async () => {
