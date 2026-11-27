@@ -518,7 +518,7 @@ every state with real pack words, in light and dark.
   The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
 - **GoalProgress (27 November 2026):** today's daily goal: a `ProgressBar` (fill `primary`, full width) with one
   `caption` line over it ("Meta de hoy: 14 de 20"). Reached, the bar is full and the line becomes "Meta de hoy
-  cumplida" in `starText` with a 16dp check in `star` before it (decorative). A screen reader reads the line only.
+  cumplida" in `starText` with a 16dp check (`size.iconXs`) in `star` before it (decorative). A screen reader reads the line only.
 - **TabBar:** up to five tabs (§13), duotone icons with labels always visible, active tab filled `primary`. Shown only for
   destinations that exist.
 - **Sheet and Dialog:** sheets from the bottom with `radiusXl` top corners, `springSoft`, `scrim` behind; dialogs only for

@@ -47,6 +47,12 @@ export function saveStudySession(db: SqlDatabase, session: FinishedSession): Pro
   return withWriteTransaction(db, () => insertStudySession(db, session));
 }
 
+/** Every local date with a finished session: the days the streak counts. */
+export async function listStudyDates(db: SqlDatabase): Promise<Set<string>> {
+  const rows = await db.getAllAsync<{ local_date: string }>('SELECT DISTINCT local_date FROM study_sessions', []);
+  return new Set(rows.map((row) => row.local_date));
+}
+
 /** The oldest sessions the server has not received, at most `limit`. */
 export async function listUnuploadedStudySessions(db: SqlDatabase, limit: number): Promise<FinishedSession[]> {
   const rows = await db.getAllAsync<StudySessionRow>(

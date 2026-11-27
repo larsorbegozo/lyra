@@ -1,5 +1,7 @@
 import { DEFAULT_SESSION_SIZE, SESSION_SIZES, START_LEVELS } from '@/core/session';
 import type { SessionSize, StartLevel } from '@/core/session';
+import { DAILY_GOALS, DEFAULT_DAILY_GOAL } from '@/core/stats';
+import type { DailyGoal } from '@/core/stats';
 
 import type { SqlDatabase } from './sql-database';
 
@@ -8,6 +10,7 @@ import type { SqlDatabase } from './sql-database';
 // study session.
 
 const SESSION_SIZE_KEY = 'session_size';
+const DAILY_GOAL_KEY = 'daily_goal';
 const START_LEVEL_KEY = 'start_level';
 const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
@@ -38,6 +41,15 @@ export const loadSessionSize = async (db: SqlDatabase): Promise<SessionSize> =>
 
 export const saveSessionSize = (db: SqlDatabase, size: SessionSize, now: Date): Promise<void> =>
   write(db, SESSION_SIZE_KEY, String(size), now);
+
+/** Study answers the learner wants to give each day. */
+export async function loadDailyGoal(db: SqlDatabase): Promise<DailyGoal> {
+  const stored = await read(db, DAILY_GOAL_KEY);
+  return DAILY_GOALS.find((goal) => String(goal) === stored) ?? DEFAULT_DAILY_GOAL;
+}
+
+export const saveDailyGoal = (db: SqlDatabase, goal: DailyGoal, now: Date): Promise<void> =>
+  write(db, DAILY_GOAL_KEY, String(goal), now);
 
 /** What the learner said they know, or null before they were asked. */
 export async function loadStartLevel(db: SqlDatabase): Promise<StartLevel | null> {

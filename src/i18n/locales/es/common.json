@@ -54,7 +54,13 @@
     "words": "Palabras",
     "stats": "Estadísticas",
     "account": "Cuenta",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "streakCounted_one": "Racha de {{count}} día, hoy cuenta",
+    "streakCounted_other": "Racha de {{count}} días, hoy cuenta",
+    "streakPending_one": "Racha de {{count}} día, hoy todavía no",
+    "streakPending_other": "Racha de {{count}} días, hoy todavía no",
+    "goal": "Meta de hoy: {{done}} de {{goal}}",
+    "goalReached": "Meta de hoy cumplida"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -98,7 +104,8 @@
     "choices": "Opciones",
     "nightSky": "Cielo y mascota",
     "stars": "Estrellas",
-    "starsHint": "Nueva, Aprendiendo, Familiar, Dominada, y Familiar y Dominada con un repaso pendiente."
+    "starsHint": "Nueva, Aprendiendo, Familiar, Dominada, y Familiar y Dominada con un repaso pendiente.",
+    "streak": "Racha y meta"
   },
   "wordMatch": {
     "prompt": "Une cada palabra con su traducción.",
@@ -117,7 +124,11 @@
     "hapticsNote": "Al acertar, al fallar y al terminar.",
     "newWordAudio": "Audio de palabras nuevas",
     "newWordAudioNote": "Suena solo cuando aparece la palabra.",
-    "credits": "Créditos"
+    "credits": "Créditos",
+    "goal": "Meta diaria",
+    "goalNote": "Respuestas al día",
+    "goalOption_one": "{{count}} respuesta al día",
+    "goalOption_other": "{{count}} respuestas al día"
   },
   "listenChoose": {
     "prompt": "¿Qué significa lo que oyes?",

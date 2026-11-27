@@ -18,12 +18,14 @@ import { ChoiceList } from '@/ui/choice-list';
 import { Constellation } from '@/ui/constellation';
 import type { SkyStar } from '@/ui/constellation';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
+import { GoalProgress } from '@/ui/goal-progress';
 import type { AnswerOutcome } from '@/ui/feedback-sheet';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { NightSky } from '@/ui/night-sky';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SessionHeader } from '@/ui/session-header';
 import { StateBadge } from '@/ui/state-badge';
+import { StreakChip } from '@/ui/streak-chip';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -134,6 +136,21 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <ThemedText variant="title">{t('dev.checkbox')}</ThemedText>
         <Checkbox label={t('dev.checkboxLabel')} checked={ticked} onChange={setTicked} />
         <Checkbox label={t('dev.checkboxLabel')} checked={false} onChange={setTicked} error={t('dev.checkboxError')} />
+
+        <ThemedText variant="title">{t('dev.streak')}</ThemedText>
+        <View style={styles.row}>
+          {[true, false].map((lit) => (
+            <StreakChip
+              key={String(lit)}
+              count="4"
+              lit={lit}
+              accessibilityLabel={t(lit ? 'home.streakCounted' : 'home.streakPending', { count: 4 })}
+              onPress={() => undefined}
+            />
+          ))}
+        </View>
+        <GoalProgress progress={0.7} label={t('home.goal', { done: 14, goal: 20 })} />
+        <GoalProgress progress={1} label={t('home.goalReached')} />
 
         <ThemedText variant="title">{t('dev.segments')}</ThemedText>
         <SegmentedControl options={segments} value={segment} onChange={setSegment} accessibilityLabel={t('dev.segments')} />

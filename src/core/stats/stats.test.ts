@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent } from '../learning';
-import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streaks } from './stats';
+import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streaks, studyAnswersOn } from './stats';
 
 let counter = 0;
 const event = (
@@ -38,6 +38,18 @@ const placement = (wordId: string, correct: boolean, answeredAt: string): Review
   ...event(wordId, correct, answeredAt),
   exerciseType: 'placement-test',
   rating: null,
+});
+
+describe('studyAnswersOn', () => {
+  it("counts one date's study answers, leaving placement answers out", () => {
+    const events = [
+      event('a', true, '2026-01-01T10:00:00Z'),
+      event('b', false, '2026-01-01T10:01:00Z'),
+      placement('c', true, '2026-01-01T10:02:00Z'),
+      event('d', true, '2026-01-02T10:00:00Z'),
+    ];
+    expect(studyAnswersOn(events, '2026-01-01')).toBe(2);
+  });
 });
 
 describe('placement answers', () => {

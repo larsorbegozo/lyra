@@ -5,7 +5,8 @@ import { invisible, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface SegmentedControlProps<Value extends string | number> {
-  options: readonly { value: Value; label: string }[];
+  /** `accessibilityLabel` says more than a short label does, for example "20 respuestas al día". */
+  options: readonly { value: Value; label: string; accessibilityLabel?: string }[];
   value: Value;
   onChange: (value: Value) => void;
   /** What a screen reader says for the group, for example "Ítems por sesión". */
@@ -36,7 +37,7 @@ export function SegmentedControl<Value extends string | number>({
             key={option.value}
             onPress={() => onChange(option.value)}
             accessibilityRole="radio"
-            accessibilityLabel={option.label}
+            accessibilityLabel={option.accessibilityLabel ?? option.label}
             accessibilityState={{ checked: selected }}
             style={styles.segment}
             surfaceStyle={() => [
