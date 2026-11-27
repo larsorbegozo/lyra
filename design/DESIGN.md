@@ -547,19 +547,16 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 - **Account offer:** the Cuenta card ("Guardar mi progreso", with its terms and age checkbox and legal links) with
   `ghost` "Ahora no" at the bottom, which becomes `primary` "Listo" once signed in. Both, and Android back, go Home.
   Nothing before this step needs a connection. A build without Supabase settings skips the offer.
-- **"Sé algo" asks before teaching:** a new word goes straight to Elige el significado, with no GameCard. Answered
-  right, it is saved and scheduled like any new word answered right (Good); the learner never sees its card. Answered
-  wrong, the answer is shown as usual, then its GameCard, and it comes back as a retry. This holds for every session,
-  not only the first, and its first session has 8 words instead of 6. Teaching order, chapters, ratings and stored
-  events are the same for both levels. A right guess among four is possible; the first review corrects it. There is no
-  way to change the level yet (it comes with settings). The description under the choice says what it does.
+- **"Sé algo" takes the placement test** (Prueba de nivel, below; it replaced asking every new word before teaching it,
+  27 November 2026), and its first session has 8 words instead of 6. A right guess among four is possible; the first
+  review corrects it.
 - Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
   the second pair, together with filtering sessions, words, sky and stats by it.
 - "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
 
-### Prueba de nivel (decided 27 November 2026, not built)
+### Prueba de nivel (decided 27 November 2026, being built)
 
-> **Decided by Lars, not built yet.** When built, it replaces "Sé algo asks before teaching" above. The engine and data
+> **Decided by Lars; being built in milestones.** It replaces asking every new word before teaching it. The engine and data
 > side is in `docs/ARCHITECTURE.md` ("Placement test"). Lars's decisions are at the end of this section.
 
 **The idea.** "Sé algo" starts a short test. The result picks the chapter where teaching starts. The words before that
@@ -590,7 +587,7 @@ they know without the app pretending they know everything below their level.
 chapter and "Empezar antes" are not built yet (the latter comes with the chapter picker). The progress bar counts
 against the 24 words the test can ask at most, so it usually ends before it is full.
 
-**In sessions** (after placement). Each item is one of three kinds: a due **review**, a **new** word from the placed
+**In sessions** (after placement; built 27 November 2026, with Home counting "por comprobar" apart). Each item is one of three kinds: a due **review**, a **new** word from the placed
 chapter onwards (taught on its GameCard first, as for "Empiezo de cero"), or a **check** of a word below it.
 
 - A check is Elige el significado with no GameCard before it, exactly as "Sé algo" asks first today. Right: the usual
@@ -673,8 +670,8 @@ when their features exist; until then they are left out, not shown empty.
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
   Escribe la palabra and Escucha y elige joined later (26 November 2026).
-- New words are introduced on a GameCard (word, translation, audio, example) before their first game; for a learner
-  who chose "Sé algo", only after a wrong first answer (§14 Onboarding).
+- New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
+  word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
   game. Only the first attempt is rated.
 - No timer, ever visible during a session. Speed never costs points.

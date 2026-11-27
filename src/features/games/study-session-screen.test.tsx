@@ -2,16 +2,16 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { DEFAULT_SESSION_SIZE } from '@/core/session';
-import type { StartLevel } from '@/core/session';
 import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { savePreference, saveStartLevel } from '@/data/settings-repository';
+import { savePreference } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
-import { listWords } from '@/data/word-repository';
+import { listChapters, listWords } from '@/data/word-repository';
+import { loadPlacementPack, recordPlacement } from '@/features/placement/start-point';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -35,11 +35,15 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: 
 
 jest.setTimeout(30_000);
 
-async function openWith(install: boolean, guided?: GuidedSession, level?: StartLevel): Promise<SqlDatabase> {
+/** `startsAt` places the learner at that chapter (its index in the teaching order). */
+async function openWith(install: boolean, guided?: GuidedSession, startsAt?: number): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
-  if (level !== undefined) await saveStartLevel(db, level, new Date());
+  if (startsAt !== undefined) {
+    const pack = await loadPlacementPack(db);
+    await recordPlacement(db, pack, pack.chapters[startsAt]!.id, 'test', new Date());
+  }
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
   await renderThemed(<StudySessionScreen guided={guided} />);
   return db;
@@ -132,13 +136,15 @@ describe('StudySessionScreen', () => {
     expect(guided.onContinue).toHaveBeenCalled();
   });
 
-  it('asks before teaching a learner who knows some, and still saves one ordinary event per word', async () => {
-    const db = await openWith(true, undefined, 'know-some');
+  it('asks a placed learner the words before the start with no card, and teaches one that is missed', async () => {
+    const db = await openWith(true, undefined, 3);
     // No intro card: the first thing is the question.
     expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
     expect(screen.queryByText('Palabra nueva')).toBeNull();
     const words = await listWords(db, 1000);
     const asked = words.find((word) => screen.queryByRole('header', { name: word.term }))!;
+    // The first check comes from the chapter just before the start.
+    expect(asked.chapterId).toBe((await listChapters(db))[2]!.id);
     const wrong = words.find((word) => {
       const name = word.translations.join(' / ');
       return word.id !== asked.id && screen.queryByRole('button', { name }) !== null;
@@ -149,7 +155,12 @@ describe('StudySessionScreen', () => {
     // Missed, so now it is taught.
     expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
     await waitFor(async () => expect(await listReviewEvents(db)).toHaveLength(1));
-    expect((await listReviewEvents(db))[0]).toMatchObject({ wordId: asked.id, correct: false, rating: 'again' });
+    expect((await listReviewEvents(db))[0]).toMatchObject({
+      wordId: asked.id,
+      exerciseType: 'quick-check',
+      correct: false,
+      rating: 'again',
+    });
   });
 
   it('says there is nothing to study when no words are installed', async () => {

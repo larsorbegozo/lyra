@@ -150,25 +150,30 @@ describe('defineGame', () => {
   });
 });
 
-describe('planRound for a learner who knows some', () => {
-  const games = [fakeGame('g', ['new', 'review', 'retry'], 1)];
-  const askFirst = { ...context, askFirst: true };
-  const session = startSession([testItem('w1', 'new'), testItem('w2', 'new')]);
+describe('planRound with checks', () => {
+  const games = [fakeGame('g', ['new', 'check', 'retry'], 1)];
+  const session = startSession([testItem('w1', 'check'), testItem('w2', 'check')]);
 
-  it('asks a new word without introducing it', () => {
-    const plan = planRound(games, session, words, [], new Set(), askFirst);
+  it('asks a check without introducing its word', () => {
+    const plan = planRound(games, session, words, [], new Set(), context);
     expect(plan.round.wordIds).toEqual(['w1']);
     expect(plan.intro).toEqual([]);
   });
 
-  it('teaches a missed new word before the next round, once', () => {
+  it('teaches a missed check before the next round, once', () => {
     const { state } = recordAnswer(session, 'w1', false);
-    expect(planRound(games, state, words, [], new Set(), askFirst).intro.map((word) => word.id)).toEqual(['w1']);
-    expect(planRound(games, state, words, [], new Set(['w1']), askFirst).intro).toEqual([]);
+    expect(planRound(games, state, words, [], new Set(), context).intro.map((word) => word.id)).toEqual(['w1']);
+    expect(planRound(games, state, words, [], new Set(['w1']), context).intro).toEqual([]);
+  });
+
+  it('still introduces the new words of a round, after any missed check', () => {
+    const mixed = startSession([testItem('w1', 'check'), testItem('w2', 'new'), testItem('w3', 'new')]);
+    const { state } = recordAnswer(mixed, 'w1', false);
+    expect(planRound(games, state, words, [], new Set(), context).intro.map((word) => word.id)).toEqual(['w1', 'w2']);
   });
 
   it('shows no card for a review that was missed', () => {
     const { state } = recordAnswer(startSession([testItem('w1', 'review')]), 'w1', false);
-    expect(planRound(games, state, words, [], new Set(), askFirst).intro).toEqual([]);
+    expect(planRound([fakeGame('g', ['review', 'retry'], 1)], state, words, [], new Set(), context).intro).toEqual([]);
   });
 });

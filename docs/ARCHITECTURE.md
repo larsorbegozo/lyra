@@ -47,8 +47,9 @@ as versioned files from Supabase Storage.
 
 ## Sessions
 
-- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then new words
-  from one chapter, in teaching order; reviews fill the space when that chapter runs out of new words. A wrong first try brings the word back once, three items
+- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then checks of
+  words before the learner's start point (Placement test, below) and new words from one chapter, in teaching order;
+  reviews fill the space when both run out. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
 - **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt
   saves the event and the card in one transaction (`saveAnswer`) before the session moves on. Retries store nothing.
@@ -110,14 +111,14 @@ as versioned files from Supabase Storage.
 ## Placement test (decided by Lars 27 November 2026, being built)
 
 > **Decided by Lars; being built in milestones.** Built so far: unrated answers in the engine and storage, the test
-> itself (`src/core/placement`), `placements` with its sync, and the test screen in onboarding (`src/features/placement`).
-> Still to build: checks in sessions, the sky labels, Ajustes and the chapter picker. Until checks are built, sessions
-> ignore the placement and "Sé algo" still asks before teaching, so none of this ships before then. When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
+> itself (`src/core/placement`), `placements` with its sync, the test screen in onboarding (`src/features/placement`) and
+> checks in sessions. Still to build: the sky labels, the current chapter on a placed learner's sky, Ajustes (with the
+> chapter picker and the one-time offer to retake the test). When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
 > Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
 > (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
 
-**Problem.** Today "Sé algo" only sets `askFirst` in `plan-round.ts`: new words are asked before they are taught, but
+**Problem it solves.** "Sé algo" first only asked new words before teaching them:
 teaching still starts at chapter 1, so a learner who knows 300 words meets them all, 8 a session.
 
 **The test** (pure, `src/core/placement`, new; no React, no I/O):
@@ -182,26 +183,26 @@ is stored as an append-only `placements` row: id (UUIDv7), pack id, pack version
 `manual`, `from-zero`), `decided_at`, local date, device id. The latest row per pack wins. It syncs like
 `terms_acceptances` (a server table with RLS, insert-only, in the same migration), so a restored phone keeps its start
 point. This is new synced data, so `legal/pages/privacy.html` changes with it. Each sync pass sends and reads
-placements after the answers, so trouble with them never holds answers back. `start_level` in `local_settings` goes away
-when checks replace ask-first. Both Supabase migrations must be applied before a build with the test is used signed in:
+placements after the answers, so trouble with them never holds answers back. `start_level` in `local_settings` only records what
+onboarding asked (to resume it and size its first session); sessions no longer read it. Both Supabase migrations must be applied before a build with the test is used signed in:
 without them the server refuses unrated events, and the upload stops at the first one.
 
 **Checks: words below the start point, inside FSRS.** A word with no card, in a chapter below the start chapter, is a
 **pending check** (derived: placement + cards + chapters; nothing else is stored).
 
-- `SessionItemKind` gains `'check'` and `ItemRole` gains `'check'`. `planSession` takes due reviews (≤ 60%), then checks
-  (≤ half of what is left), then new words from the first chapter at or above the start that still has a word never
-  answered. Checks come from the highest pending chapter below the start, downwards.
-- A check is served by a registry entry that reuses the Elige el significado board with its own exercise type
-  (`quick-check`, recognition). `askFirst` disappears: "ask before teaching" becomes a property of the item, not of the
-  learner. Its intro rule in `planRound` stays the same: a missed check gets its GameCard and comes back as a retry.
+- `SessionItemKind` and `ItemRole` have `'check'`. `loadSessionCandidates` splits the words never answered with
+  `splitByPlacement` (`src/core/placement`): checks, from the chapter just before the start downwards, and words to
+  teach, in teaching order. `planSession` takes due reviews (≤ 60%), then checks (≤ half of what is left, more only when
+  the chapter runs out of new words) and new words from one chapter.
+- A check is served by the `quick-check` game, which reuses the Elige el significado board with its own exercise type
+  (recognition) and takes its wrong meanings from the whole pack. "Ask before teaching" is a property of the item, not of
+  the learner: in `planRound`, a missed check gets its GameCard and comes back as a retry.
 - **In FSRS a check is an ordinary first review**, with no special case:
   - right → the policy says Good (recognition is capped at Good) → a new card reviewed Good: stability ≈ 3.9 days, due
     in ≈ 4.8 days, Aprendiendo. The review at day 5 is the real confirmation; right again, stability ≈ 11 → Familiar.
   - wrong → Again → the card enters FSRS's learning steps (due again within the day, then day 1, 3, ≈ 9). The word is
     taught on its GameCard at once; its in-session retry is not rated (only first attempts are).
-  This is what "Sé algo" does today for every new word, so the scheduling is already proven; what changes is only
-  which words are asked first and where teaching starts.
+  This is how "Sé algo" first worked for every new word (asked before taught), so the scheduling is nothing new.
 - **Self-correction** is derived too: a chapter whose `quick-check` events show fewer than 60% right once 8 or more were
   answered stops offering checks; its remaining words become new words. Same events, same answer on every device.
 

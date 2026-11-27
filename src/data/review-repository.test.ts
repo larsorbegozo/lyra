@@ -10,13 +10,13 @@ import {
   listUnuploadedEvents,
   listWordEvents,
   loadCard,
-  loadSessionCandidates,
   loadWordPackInfo,
   loadWordProgress,
   markEventsUploaded,
   saveAnswer,
   savePlacementAnswer,
 } from './review-repository';
+import { loadSessionCandidates } from './session-candidates';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
 
@@ -85,6 +85,57 @@ describe('review repository', () => {
     expect(await listReviewEvents(db)).toHaveLength(1);
   });
 
+  describe('with a placement', () => {
+    /** Three chapters of two words; teaching starts at the third. */
+    async function placed(): Promise<SqlDatabase> {
+      const db = await seeded();
+      await db.execAsync(`
+        INSERT INTO chapters (id, pack_id, title, position) VALUES ('en:es/c2', 'en:es', 'Two', 1), ('en:es/c3', 'en:es', 'Three', 2);
+        UPDATE words SET chapter_id = 'en:es/c2', position = 10 WHERE id = 'dog';
+        INSERT INTO words (id, pack_id, term, translations, chapter_id, position)
+          VALUES ('sun', 'en:es', 'sun', '["x"]', 'en:es/c3', 20);
+        INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id)
+          VALUES ('p1', 'en:es', 3, 'en:es/c3', 'test', '2026-01-10T10:00:00.000Z', '2026-01-10', 'd');
+      `);
+      return db;
+    }
+
+    it('checks the words before the start chapter, nearest first, and teaches from it on', async () => {
+      const candidates = await loadSessionCandidates(await placed(), now, 10);
+      expect(candidates.checkWordIds).toEqual(['dog', 'cat']);
+      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['sun']);
+    });
+
+    it('follows the latest placement', async () => {
+      const db = await placed();
+      await db.execAsync(`INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id)
+        VALUES ('p2', 'en:es', 3, 'en:es/c1', 'from-zero', '2026-01-11T10:00:00.000Z', '2026-01-11', 'd')`);
+      const candidates = await loadSessionCandidates(db, now, 10);
+      expect(candidates.checkWordIds).toEqual([]);
+      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['cat', 'dog', 'sun']);
+    });
+
+    it('teaches what is left of a chapter once its checks fail', async () => {
+      const db = await placed();
+      await db.execAsync(`INSERT INTO words (id, pack_id, term, translations, chapter_id, position)
+        VALUES ('left', 'en:es', 'left', '["x"]', 'en:es/c2', 11)`);
+      // Eight checks of the second chapter, four right: below 60%.
+      for (let i = 0; i < 8; i += 1) {
+        await db.execAsync(`
+          INSERT INTO words (id, pack_id, term, translations, chapter_id, position, deleted_at)
+            VALUES ('k${i}', 'en:es', 'k${i}', '["x"]', 'en:es/c2', ${12 + i}, '2026-01-12T00:00:00.000Z');
+          INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at,
+              local_date, device_id, target_language, learner_language, pack_version)
+            VALUES ('q${i}', 'k${i}', 'quick-check', '${i < 4 ? 'good' : 'again'}', ${i < 4 ? 1 : 0}, 0, 1,
+              '2026-01-12T00:00:0${i}.000Z', '2026-01-12', 'd', 'en', 'es', 3);
+        `);
+      }
+      const candidates = await loadSessionCandidates(db, now, 10);
+      expect(candidates.checkWordIds).toEqual(['cat']);
+      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['dog', 'left', 'sun']);
+    });
+  });
+
   it('saves a placement answer with no rating and no card, and the word stays new', async () => {
     const db = await seeded();
     const pack = await loadWordPackInfo(db, 'cat');
@@ -130,9 +181,9 @@ describe('review repository', () => {
     const db = await seeded();
     const cat = await answered(db, 'cat', true, now);
     await saveAnswer(db, cat.event, cat.card);
-    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
+    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }], checkWordIds: [] });
     const later = new Date(Date.parse(cat.card.dueAt) + 1000);
-    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }] });
+    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }], checkWordIds: [] });
   });
 
   it('tells how far each answered word is: whether it left the learning phase, and its latest answer', async () => {

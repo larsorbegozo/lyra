@@ -21,10 +21,11 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
   if (next.status === 'failed') return t('home.countFailed');
   const parts = [
     next.data.newWords > 0 ? t('home.newWords', { count: next.data.newWords }) : null,
+    next.data.checks > 0 ? t('home.checks', { count: next.data.checks }) : null,
     next.data.reviews > 0 ? t('home.reviews', { count: next.data.reviews }) : null,
   ].filter((part): part is string => part !== null);
   if (parts.length === 0) return t('home.nothingDue');
-  return parts.length === 2 ? t('home.both', { first: parts[0], second: parts[1] }) : parts[0];
+  return parts.reduce((first, second) => t('home.both', { first, second }));
 }
 
 /**

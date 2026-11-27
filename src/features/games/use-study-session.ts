@@ -6,7 +6,7 @@ import { deferItem, isSessionComplete, startSession } from '@/core/session';
 import type { SessionState } from '@/core/session';
 import { loadWordProgress } from '@/data/review-repository';
 import type { WordProgress } from '@/data/review-repository';
-import { loadPreferences, loadStartLevel } from '@/data/settings-repository';
+import { loadPreferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
@@ -61,8 +61,6 @@ interface Live {
   others: StoredWord[];
   allWords: StoredWord[];
   introduced: Set<string>;
-  /** A learner who said they know some is asked a new word before being taught it. */
-  askFirst: boolean;
   /** False once the learner turned listening off, in Ajustes or for this session. */
   listening: boolean;
   /** The first answer to each word, for the results screen. */
@@ -102,7 +100,6 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     others: [],
     allWords: [],
     introduced: new Set(),
-    askFirst: false,
     listening: true,
     firstAnswers: new Map(),
     skyBefore: null,
@@ -138,7 +135,6 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     const games = state.listening ? GAMES : GAMES.filter((game) => !game.needsListening);
     const plan = planRound(games, state.session, state.words, state.others, state.introduced, {
       fontScale,
-      askFirst: state.askFirst,
       progress: state.wordProgress,
       allWords: state.allWords,
     });
@@ -162,11 +158,10 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, wordProgress, allWords, level, preferences] = await Promise.all([
+    const [words, wordProgress, allWords, preferences] = await Promise.all([
       getWords(db, ids),
       loadWordProgress(db, ids),
       listAllWords(db),
-      loadStartLevel(db),
       loadPreferences(db),
     ]);
     state.session = next;
@@ -175,7 +170,6 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     state.allWords = allWords;
     state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
-    state.askFirst = level === 'know-some';
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
     state.skyBefore = await readSky(db);

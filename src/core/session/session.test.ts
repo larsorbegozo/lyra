@@ -1,11 +1,15 @@
-import { deferItem, isSessionComplete, planSession, recordAnswer, RETRY_GAP, sessionProgress, startSession } from './session';
-import type { SessionItem } from './session';
+import { deferItem, isSessionComplete, planSession as plan, recordAnswer, RETRY_GAP, sessionProgress, startSession } from './session';
+import type { SessionCandidates, SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
 const words = (items: readonly SessionItem[]) => items.map((item) => item.wordId);
 /** `n` new words, numbered from 1, all taught by one chapter. */
 const fresh = (prefix: string, n: number, chapterId: string | null = 'c1') =>
   ids(prefix, n).map((wordId) => ({ wordId, chapterId }));
+
+/** A learner with no placement has nothing to check, unless a test says so. */
+const planSession = (candidates: Omit<SessionCandidates, 'checkWordIds'> & { checkWordIds?: string[] }, size: number) =>
+  plan({ checkWordIds: [], ...candidates }, size);
 
 describe('planSession', () => {
   it('puts due reviews first, capped at 60% of the session, then new words', () => {
@@ -45,6 +49,39 @@ describe('planSession', () => {
   it('is shorter when there is not enough to study, and empty when there is nothing', () => {
     expect(planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 1) }, 20)).toHaveLength(3);
     expect(planSession({ dueWordIds: [], newWords: [] }, 20)).toEqual([]);
+  });
+});
+
+describe('planSession with checks', () => {
+  const kinds = (items: readonly SessionItem[], kind: SessionItem['kind']) =>
+    words(items.filter((item) => item.kind === kind));
+
+  it('gives checks half of what reviews leave free, and new words the rest', () => {
+    const items = planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 30), checkWordIds: ids('check', 30) }, 10);
+    expect(words(items)).toEqual([...ids('due', 2), ...ids('check', 4), ...ids('new', 4)]);
+  });
+
+  it('splits a first session of 8 in half', () => {
+    const items = planSession({ dueWordIds: [], newWords: fresh('new', 20), checkWordIds: ids('check', 100) }, 8);
+    expect(kinds(items, 'check')).toHaveLength(4);
+    expect(kinds(items, 'new')).toHaveLength(4);
+  });
+
+  it('keeps the review share, checks taking at most half of the rest', () => {
+    const items = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 30), checkWordIds: ids('check', 30) }, 20);
+    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([12, 4, 4]);
+  });
+
+  it('lets checks fill the gap when the chapter runs out of new words, before more reviews', () => {
+    const items = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 1), checkWordIds: ids('check', 30) }, 20);
+    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([12, 7, 1]);
+  });
+
+  it('gives new words the room checks do not need, and reviews what neither fills', () => {
+    const few = planSession({ dueWordIds: [], newWords: fresh('new', 30), checkWordIds: ids('check', 2) }, 10);
+    expect([kinds(few, 'check').length, kinds(few, 'new').length]).toEqual([2, 8]);
+    const empty = planSession({ dueWordIds: ids('due', 30), newWords: [], checkWordIds: ids('check', 1) }, 10);
+    expect([kinds(empty, 'review').length, kinds(empty, 'check').length]).toEqual([9, 1]);
   });
 });
 

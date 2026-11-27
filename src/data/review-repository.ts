@@ -1,5 +1,4 @@
 import type { CardPhase, CardState, Rating, ReviewEvent, SchedulerMemory } from '@/core/learning';
-import type { SessionCandidates } from '@/core/session';
 
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
@@ -90,27 +89,6 @@ function eventFromRow(row: EventRow): ReviewEvent {
     learnerLanguage: row.learner_language,
     packVersion: row.pack_version,
   };
-}
-
-/**
- * What a session can draw from: words due by `now` (most overdue first) and words never studied (in pack order),
- * at most `limit` of each. Words dropped from their pack are left out.
- */
-export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
-  const [due, fresh] = await Promise.all([
-    db.getAllAsync<{ word_id: string }>(
-      `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
-       WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
-      [now.toISOString(), limit],
-    ),
-    db.getAllAsync<{ id: string; chapter_id: string | null }>(
-      `SELECT w.id, w.chapter_id FROM words w
-       WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.word_id = w.id)
-       ORDER BY w.pack_id, w.position LIMIT ?`,
-      [limit],
-    ),
-  ]);
-  return { dueWordIds: due.map((row) => row.word_id), newWords: fresh.map((row) => ({ wordId: row.id, chapterId: row.chapter_id })) };
 }
 
 /** How far the learner is with one word, for choosing the game that shows it. */

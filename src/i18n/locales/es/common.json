@@ -42,6 +42,8 @@
     "countFailed": "No se pudo ver qué te toca. Igual puedes empezar.",
     "newWords_one": "{{count}} nueva",
     "newWords_other": "{{count}} nuevas",
+    "checks_one": "{{count}} por comprobar",
+    "checks_other": "{{count}} por comprobar",
     "reviews_one": "{{count}} repaso",
     "reviews_other": "{{count}} repasos",
     "both": "{{first}} · {{second}}",
@@ -197,7 +199,8 @@
     "completeSentence": "Completa la frase",
     "typeWord": "Escribe la palabra",
     "listenChoose": "Escucha y elige",
-    "placementTest": "Prueba de nivel"
+    "placementTest": "Prueba de nivel",
+    "quickCheck": "Comprobación"
   },
   "placement": {
     "title": "Prueba de nivel",
