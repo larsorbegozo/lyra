@@ -5,6 +5,7 @@ import type { Pack } from '@/core/packs';
 import { importPack } from '@/data/import-pack';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
+import { splitExample } from '@/features/games/complete-sentence/round';
 
 import { buildPack, bundledAudioModule, examplesTable, packFolders } from './scripts/pack-source.cjs';
 
@@ -95,6 +96,11 @@ describe('en-es pack', () => {
       expect(word.example).toMatch(/[.?!]$/);
       expect(word.exampleTranslation).toMatch(/[.?!]$/);
     }
+  });
+
+  it('uses each word in its example exactly as it is taught, not another tense or a plural', () => {
+    const missing = pack.words.filter((word) => splitExample(word.example ?? '', word.term) === null);
+    expect(missing.map((word) => word.id)).toEqual([]);
   });
 
   it('has a recording of every term and every example sentence', () => {

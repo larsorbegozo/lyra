@@ -1,0 +1,4694 @@
+{
+  "above.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "816a3f6ea9692dc97ea6a7b3889b756b90709400",
+    "markedAt": "2026-11-27T00:55:32.750Z"
+  },
+  "above.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4af33b43641198f1449e01ad20d9919476e185bc",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "across.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ab75df5e3faecb825d35c6594bae0a40e9204008",
+    "markedAt": "2026-11-27T00:34:37.271Z"
+  },
+  "across.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "87abbf954e041f4632de043765a45287e9db3147",
+    "markedAt": "2026-11-27T01:05:13.028Z"
+  },
+  "add.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a71773e487e62f250a2e14f650914942d53956f2",
+    "markedAt": "2026-11-27T00:35:12.590Z"
+  },
+  "add.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6b0bfd4f692bf6c53bed9cfd978379c71259512f",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "after.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9cdc63dac1f0acc755b0d9901b628658c34ae8c1",
+    "markedAt": "2026-11-27T00:54:10.442Z"
+  },
+  "after.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "aa12b9ef03246ea1dab19610effe301b63dd9381",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "afternoon.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4d54cb44dec5eff957ea2b67a64665219006c865",
+    "markedAt": "2026-11-27T00:39:10.839Z"
+  },
+  "afternoon.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f920c9609427642449bf92034945fbbb3822260d",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "again.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b6c4f0c58a1d063761c2c157aff68e5996e83b7b",
+    "markedAt": "2026-11-26T22:02:21.391Z"
+  },
+  "again.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d102fa4cc5db5a6a5a5a6ec6f2c4ae300457d17c",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "against.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ef1d9abe1b1d1c5d4fe90fa375cf21973e6a6c60",
+    "markedAt": "2026-11-27T00:30:43.497Z"
+  },
+  "against.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9d90499ab00df79cb09295dd68e6b20cc48cb9b8",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "age.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6246bccd780cf5af4dd7cc660263f1265c9d5cf1",
+    "markedAt": "2026-11-27T00:32:25.884Z"
+  },
+  "age.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1d0bf644fd64e3aaae3896e2667e5964b1b902c3",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "ago.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "867afe5108df6306d836d4b2e2c702dd6be5309d",
+    "markedAt": "2026-11-27T00:34:23.534Z"
+  },
+  "ago.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7edb32cc39cbc2d16a7dba0d42b3cafe36c92716",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "agree.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "187fce29f98b9c97330d5fa88dde3c60c70af909",
+    "markedAt": "2026-11-27T00:35:21.508Z"
+  },
+  "agree.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "78965a556515402ad1558d4e9d44db9184e05dc3",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "air.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "de930a482a3df4b28431c64baed6070a22d34bc2",
+    "markedAt": "2026-11-27T00:55:44.826Z"
+  },
+  "air.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ca58328514baa6d1a9dc802fef8c8e36e3609654",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "allow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5a64c840f591b54b5f5d1760500dacc9a4d92914",
+    "markedAt": "2026-11-27T00:33:07.035Z"
+  },
+  "allow.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e26e718975d693f541b35ab5dc7f8706b5b85ef6",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "almost.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "67947c7b2c38103d0fe35b062c5ccde965732ca3",
+    "markedAt": "2026-11-27T00:55:05.602Z"
+  },
+  "almost.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "27d6f0fbbc2c7bfbade78aff962fcfafaab938ef",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "already.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9769fcd88f10e768573f0d0a22b7041eb6d2c8f1",
+    "markedAt": "2026-11-27T00:55:04.107Z"
+  },
+  "already.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c4fdfa3489140a7b3c10eff1667b672809377575",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "also.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b02c1af21227837ba079967843270489aedabadd",
+    "markedAt": "2026-11-26T21:49:43.899Z"
+  },
+  "also.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2e1d268df38d7be7c207287a2dc34b0c53c806dc",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "always.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ac42370bc6412100d75000f45e4ca8fb2432f95a",
+    "markedAt": "2026-11-26T22:02:44.797Z"
+  },
+  "always.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a0c8e814918601114d7697150120676c245638d2",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "animal.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f1a0f832410ecda667969c4ab96a818305070172",
+    "markedAt": "2026-11-27T00:37:22.672Z"
+  },
+  "animal.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a3737abd3b8c07256621a400369fc2478771cd6c",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "another.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "82f41dedc70cda2bc9b482d1465be2018d85a7f2",
+    "markedAt": "2026-11-26T21:58:32.170Z"
+  },
+  "another.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9de6e03ab459e8ad4a7882d9667db8dc5c1e9fe3",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "answer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fe7911e24c7dd0b78ba706be7a3602881f3c6a12",
+    "markedAt": "2026-11-27T00:55:18.810Z"
+  },
+  "answer.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ad2765836d1ee1b52be85ed47305675927a80912",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "arm.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8e7fbc6d57c235e4be9934f49d7af0d8a919339f",
+    "markedAt": "2026-11-27T00:37:42.208Z"
+  },
+  "arm.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "35bbcdadfa450423976b1cbc458b80d41d423e65",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "around.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a8e42172a4106dd43e5f3dd514515f7684ccf403",
+    "markedAt": "2026-11-27T00:54:33.954Z"
+  },
+  "around.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "26bda276c37e9bd4d5302e7dd280a355e575243d",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "art.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3b58a13b7921ce529c732e91ff1ce1ea5facd087",
+    "markedAt": "2026-11-27T00:55:50.892Z"
+  },
+  "art.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "064bbc3f11d50b0fce4e2d9b0daddb35241a8845",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "ask.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fb497a664c2cdd35e799a92c5b6a343c9f1bdc07",
+    "markedAt": "2026-11-26T21:58:08.480Z"
+  },
+  "ask.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c3c4df7f980e7ed67caa2671f86f59f7848933bd",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "baby.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a25fe7ee8e6e4cc9a63c28cb0c03553952459c79",
+    "markedAt": "2026-11-27T00:38:55.977Z"
+  },
+  "baby.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c1585d64c5dedb47fd39926c4ef519e2459802f4",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "back_body.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "76be21f583c1a4c0709ab93b62df911272e1eb5f",
+    "markedAt": "2026-11-26T21:51:56.896Z"
+  },
+  "back_body.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c06d7b17f5a7410312068d5aec52deaac7c86c14",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "back_return.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7defd76df7a47211f20077d874f62a381cbbf4ad",
+    "markedAt": "2026-11-27T00:54:15.418Z"
+  },
+  "back_return.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c06d7b17f5a7410312068d5aec52deaac7c86c14",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "bad.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fc8334e6f838736f1e656f7740e4de7ca11409d8",
+    "markedAt": "2026-11-27T00:54:56.276Z"
+  },
+  "bad.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fa37eb89844d8021dffbfba432758b9e302a53eb",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "bank.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e9d78d107c051ade5aef96ce037219e7ed1c9287",
+    "markedAt": "2026-11-27T00:37:47.953Z"
+  },
+  "bank.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7b1d4d6de2670505416398806c86e8693a8423ec",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "beautiful.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "680ccf338b6f03069dd391f4b4c1eb75c834eaa0",
+    "markedAt": "2026-11-27T00:55:55.386Z"
+  },
+  "beautiful.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "58672d0321fa6b96f5247d44531bf43bb481b068",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "because.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4643ef8e5667d84460fb1558367eaf49ae4486c2",
+    "markedAt": "2026-11-26T21:49:05.695Z"
+  },
+  "because.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "433aa93eac04b0384385e878aca5fb723cf31c17",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "bed.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "18e9f278f2c1267db43074e0847aac5137afc048",
+    "markedAt": "2026-11-27T00:38:13.177Z"
+  },
+  "bed.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "cc8d609dcda896176f895468d15f2d41f088acec",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "before.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2394b41f4e9e0d223b90fd62d5f2585434d706d2",
+    "markedAt": "2026-11-26T21:53:19.586Z"
+  },
+  "before.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c8a1d5dfee5d11d9947f31a82cb83c0f4b6f8a5e",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "behind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4e3b2d9f1f2b1ea59e886b3194f977c4f407a476",
+    "markedAt": "2026-11-27T00:36:25.114Z"
+  },
+  "behind.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "65537f39cdcdbedf3bf9e673bb3377cee6d9f0aa",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "believe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c38a03514b8ac37c9a89d07c44b516a049189439",
+    "markedAt": "2026-11-27T00:30:46.130Z"
+  },
+  "believe.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a5e89d6e820a5b446bbc5c7c2717dd0065688893",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "below.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3c319f3e8b604cdbef8134c911e68198cea65667",
+    "markedAt": "2026-11-27T00:38:23.563Z"
+  },
+  "below.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4eb61b4145a7f14aa4e351b66fcca4688762c90a",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "between.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c5bd8cf032138d7632330e4ffc503994e1e37ede",
+    "markedAt": "2026-11-26T21:53:59.521Z"
+  },
+  "between.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c23be37a58c374317b238ca6ce702ad53e77a686",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "beyond.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "cef43d81eebf53957df436c37dad0c68af372e3c",
+    "markedAt": "2026-11-27T00:38:38.226Z"
+  },
+  "beyond.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "168fa57f0829e85c1893f54bd4dde862eee00301",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "big.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a448c81a5e502efcf3f6e4c548e0111864bb8926",
+    "markedAt": "2026-11-26T22:02:48.220Z"
+  },
+  "big.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "763fc6d43dd0f0d54c607ee625e9393d8bb9e3ff",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "black.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0a7802699a869c5db3a14de9e53a5ec98a49d656",
+    "markedAt": "2026-11-27T00:35:07.727Z"
+  },
+  "black.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a1ce3e5afa979aea44c5d6c1ad61d9f8f3d4d8b1",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "blue.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2268bba1040c2ec16b2d9ff0475a66a0f01f8c26",
+    "markedAt": "2026-11-27T00:38:53.533Z"
+  },
+  "blue.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "19f3c2ce8d903f73bc48dfb0bec8cc0816e77518",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "body.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6c5fd30ad4b0b12b53e0b85d03dc0fc7a57cb4e8",
+    "markedAt": "2026-11-27T00:55:27.848Z"
+  },
+  "body.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "33143fcb5fad6c4cb36f5aaad611dcbf17267480",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "book.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ad5af2caa6be00a70341bc0a1ee92eedeeefb857",
+    "markedAt": "2026-11-26T22:02:07.157Z"
+  },
+  "book.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "195b349ec2dcb065098ad3b5e319e722589b3216",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "both.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0ac567c4999913d51d69ec001f74a1fd660b0fa9",
+    "markedAt": "2026-11-26T21:54:38.679Z"
+  },
+  "both.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1b77a6c294bec6d96c552321bee85fa47d4c64e1",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "box.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ad56b07d68da38a4334e65a219d9e9f357d525d0",
+    "markedAt": "2026-11-27T00:38:54.418Z"
+  },
+  "box.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "11b3e689ced55993b5743c96aa1e813148e0d431",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "boy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c477e3291cf2d3642513607817451db1b9d8461a",
+    "markedAt": "2026-11-27T00:36:43.121Z"
+  },
+  "boy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5a240706c833feee7a42de3753bdb373b4302fd3",
+    "markedAt": "2026-11-27T01:05:17.359Z"
+  },
+  "break_pause.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b94e3cab2e307d2a382a587f0a3503a761056bb5",
+    "markedAt": "2026-11-27T00:34:14.373Z"
+  },
+  "break_pause.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2d180b24bb00f2039cff0259900e59f06ebd4abb",
+    "markedAt": "2026-11-27T00:48:59.098Z"
+  },
+  "break_snap.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "68b8053a8434280453270237d8b9e56af479a4ca",
+    "markedAt": "2026-11-27T00:34:11.464Z"
+  },
+  "break_snap.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2d180b24bb00f2039cff0259900e59f06ebd4abb",
+    "markedAt": "2026-11-27T00:48:58.380Z"
+  },
+  "bring.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "84bf62d8e9cfb4c5a5aad2d6f33138b932458423",
+    "markedAt": "2026-11-27T00:30:03.153Z"
+  },
+  "bring.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ad2896fc9f0beb3a9c212e9c26c9e8dc0a27b2b2",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "brother.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b0b539410e57eaa2abfce1bbefd474d56cb78f01",
+    "markedAt": "2026-11-27T00:38:36.542Z"
+  },
+  "brother.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e1a70bfe1045086bda3988ca8152ffe284e03139",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "build.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "daf9b9f738dd766de9f0f26acce0ab5870d558b3",
+    "markedAt": "2026-11-27T00:30:34.480Z"
+  },
+  "build.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0ea330e2ce29afb394e928ca6710e13ecda3507e",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "bus.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b244eeafa0e9a47a756c92da13376845d0970b07",
+    "markedAt": "2026-11-27T00:38:34.834Z"
+  },
+  "bus.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "602f749465c1c359386213292744a469b9c691a1",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "buy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f530eedb28f3ef87a4034cc5e8e7f6ba2d56e06f",
+    "markedAt": "2026-11-27T00:31:06.886Z"
+  },
+  "buy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "79a36e85f4e574ea8eb4090b080f3db6f159d9da",
+    "markedAt": "2026-11-27T01:18:57.457Z"
+  },
+  "call.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "bc3e9ca7cc8950387c5d1857a77297e543d84539",
+    "markedAt": "2026-11-26T21:53:16.180Z"
+  },
+  "call.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e1b6a16fbf00cd94ec8f55366b35bb4be8a29baf",
+    "markedAt": "2026-11-27T00:48:48.068Z"
+  },
+  "car.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a242714065b186810d8767b90b5738dd4e90cb48",
+    "markedAt": "2026-11-27T00:31:55.594Z"
+  },
+  "car.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0e3d4ca40753bcf944fe51df7cf1d616e886f570",
+    "markedAt": "2026-11-27T01:19:01.481Z"
+  },
+  "card.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "aa4e26a9ca011c27e33767dfe186431ac8ef11e2",
+    "markedAt": "2026-11-27T00:38:28.688Z"
+  },
+  "card.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6e5fc68414374aec72b1cea6f3b500f044a1af86",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "center.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f3e29de1f968c7072312ce06c45e869b0b7bb947",
+    "markedAt": "2026-11-27T00:55:11.046Z"
+  },
+  "center.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b3ab2df6dfaa65d97a9533a1336ba953a513c296",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "change.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e8afa42a9a1239406e8f9eb65cc3dc92f6e6f13d",
+    "markedAt": "2026-11-27T00:29:56.080Z"
+  },
+  "change.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "147fb1d05cc7ad86c76ee6e862261f776ff39e0d",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "cheap.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d04f105b2dfd23116a36d0a75e6f3aef4bcc8c42",
+    "markedAt": "2026-11-27T00:39:27.115Z"
+  },
+  "cheap.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d0beb16d37c479b56952a6ea75d21f8ffeddce48",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "child.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b5370a857d0c235cee8ed405c96129a2cf57bb40",
+    "markedAt": "2026-11-27T00:29:54.359Z"
+  },
+  "child.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f96f84a07b6792db054a3e4878db3de10aba1ac0",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "church.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "dd7fea6fe84a51ef1acaee4217faf83a17bccfd4",
+    "markedAt": "2026-11-27T00:38:19.603Z"
+  },
+  "church.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "513fa8e43440eab35f4768aab9dc6d3cefaed017",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "city.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "af91e8a92391670c28cc9dab550701a7688d46d8",
+    "markedAt": "2026-11-27T00:32:10.552Z"
+  },
+  "city.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "44b91ef8ff7f86d28f3ede60323cd822c0b8aae4",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "class.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7e0b4a1f4fc7ecca3fffcca4aaafb8f832cb580c",
+    "markedAt": "2026-11-27T00:33:56.660Z"
+  },
+  "class.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "dc5b347ceb7fd4b2ec8198376ee0f71c28996356",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "clean.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b65934987b801ec5c4ebc553ac3e396db60a473e",
+    "markedAt": "2026-11-27T00:56:06.482Z"
+  },
+  "clean.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "dd25b163708e58191d4dbcd4f76fe6c8187b3de4",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "clear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1c8ab68bec03c8d68e5cf32776e0eef342f0d06b",
+    "markedAt": "2026-11-27T00:34:15.899Z"
+  },
+  "clear.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0a0718a3e6568c23c73bdc0db173dffee2b7aa40",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "clock.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "98ac2c12f6e23ad5974e58b121e0ca164a12602e",
+    "markedAt": "2026-11-27T00:39:04.936Z"
+  },
+  "clock.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d6566a3017c306e1d03027227a1f73cd4f481b77",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "clothes.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ff17b8c738b189af59346a57bf904fcbc7269b48",
+    "markedAt": "2026-11-27T00:39:11.725Z"
+  },
+  "clothes.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "922849a0b5c295cb0ebf2705b2874117dc51bb27",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "cold.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "bcd7b977925f87afd9ff390c26354be430564cc7",
+    "markedAt": "2026-11-27T00:38:55.213Z"
+  },
+  "cold.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "30d5acd338f814636315aa0b7aa1aeaaefe9e4c6",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "color.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4c3bdb203f82f09c467b12178a8cdee7a3a9de61",
+    "markedAt": "2026-11-27T00:55:24.420Z"
+  },
+  "color.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2a2e6862cb81bc1ff8221b88c4b5ccc9195faa4c",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "come.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "539db50b6d845fa79688e46e956ce11c7940f80a",
+    "markedAt": "2026-11-26T21:49:32.006Z"
+  },
+  "come.word.m4a": {
+    "status": "ok",
+    "note": "Final \"e\" is weird pronounced",
+    "sound": "8599d97e5ea2b9d5880c4876e862f79afe5bf09c",
+    "markedAt": "2026-11-27T00:48:46.921Z"
+  },
+  "company.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7231df45f173fa800b2be106cc15697e20e0e533",
+    "markedAt": "2026-11-27T00:54:19.361Z"
+  },
+  "company.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "85cd9b225e3cee4471b7aeeaaf20987ce1426d46",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "computer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3dff13763e615531b9b0b2035d0a148304ca5d1f",
+    "markedAt": "2026-11-27T00:35:33.132Z"
+  },
+  "computer.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "aa50de0ff240a0777dc59bd538522119aa72f1f2",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "corner.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2860079879de7a2e116cb0665d621b49b80514d1",
+    "markedAt": "2026-11-27T00:56:20.490Z"
+  },
+  "corner.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5d62ae381b3ef60bc5af0f00d1a7f0164bffdc80",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "country.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3aa8c7499b00c89d5a3d604e490cfc02cd976bc2",
+    "markedAt": "2026-11-26T21:58:36.446Z"
+  },
+  "country.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "70da2a76c106a0bdb808fec466122ec4bd65a34a",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "cut.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d784962b5393a15159f2189303de07b61a5f13a2",
+    "markedAt": "2026-11-27T00:35:57.917Z"
+  },
+  "cut.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f855d4ea4ba4542577441fb1cf331ef20241abc4",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "dance.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "95a6c113d6d4c8cd59938595b6902081a922ca04",
+    "markedAt": "2026-11-27T00:39:12.560Z"
+  },
+  "dance.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "91fd67cf2e7b124b244c0a7eb1924571300d6dc0",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "dangerous.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "52a78fe30f241e05b2907aa10974389fdbcb5cc1",
+    "markedAt": "2026-11-27T00:39:30.951Z"
+  },
+  "dangerous.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "064dd15a7865b74599a76dc7bb2338d74be2e29f",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "dark.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "569ec55949b681fd03b26cb847260f9aff51dcc1",
+    "markedAt": "2026-11-27T00:39:02.702Z"
+  },
+  "dark.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4ee4f0899fd99f7d8d1108984d9f0370ca9fba48",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "date_calendar.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "88ac2e8848699d55b12021d94b34a839f32743d7",
+    "markedAt": "2026-11-27T00:36:18.749Z"
+  },
+  "date_calendar.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e4ad1775df2a6666440599d6448c1a6feefc4fa4",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "date_meeting.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b41609c99e1d21ba636db70c4c0a7e328a123e4f",
+    "markedAt": "2026-11-27T00:36:20.913Z"
+  },
+  "date_meeting.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e4ad1775df2a6666440599d6448c1a6feefc4fa4",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "day.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "343e3344b9be822c3f947efe515e6f5ed79907ff",
+    "markedAt": "2026-11-26T21:51:02.047Z"
+  },
+  "day.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3776443e53863fd86927b9598a11399758be7119",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "dead.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "61629b3bd007a67a90368f6cf7a3584b2239a83c",
+    "markedAt": "2026-11-27T00:56:11.751Z"
+  },
+  "dead.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fda927209b9d14f4b65ae26c123a46f2af0c39d9",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "death.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ba1b5a5dd91e9a98f390376fa6aa5be640df788b",
+    "markedAt": "2026-11-27T00:55:37.581Z"
+  },
+  "death.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b39035e0a193201680b0be34c517261fd94ee423",
+    "markedAt": "2026-11-27T01:05:16.812Z"
+  },
+  "decide.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f33a6ac351c54d5e27b54b7089ba5aa546d94145",
+    "markedAt": "2026-11-27T00:33:54.056Z"
+  },
+  "decide.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9497804676cb070c40b68f36b8234e5eceda7fd6",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "deep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "86875cc1c3185cdbba78315d769755d5caeeab3b",
+    "markedAt": "2026-11-27T00:38:47.300Z"
+  },
+  "deep.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1cea1630a8e42fed489ac5c68ae4ab7f2428acd0",
+    "markedAt": "2026-11-27T01:05:18.924Z"
+  },
+  "die.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e2c7439d9c2b1a7c1d643ee8621f2bd82b0f0d3d",
+    "markedAt": "2026-11-27T00:35:56.421Z"
+  },
+  "die.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "56044bc0caa9bb1f896f15a745a4e6dfb95791b1",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "different.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "506d75ffc8b851d3f4ac89a6de435578982a4093",
+    "markedAt": "2026-11-26T22:00:07.427Z"
+  },
+  "different.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "38861f2c6dae5cd04fec0a1bc639e7c79fcc5a00",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "doctor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "395c51f61021eaee4b44844160bcb58d81975d9b",
+    "markedAt": "2026-11-27T00:38:24.589Z"
+  },
+  "doctor.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a2157e2b0aa1a88a39bea46151c8a98630af3b61",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "dog.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "52f120518327e87bfc38dfb0e0c9c3cce6ca0c04",
+    "markedAt": "2026-11-27T00:39:00.305Z"
+  },
+  "dog.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8c0287ad7d2fdb06cf209df75b9543e51c86a1d4",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "door.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f160e77c5a2b35e3fb247eed85f91c5945c446e8",
+    "markedAt": "2026-11-27T00:36:23.004Z"
+  },
+  "door.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "946816fea5a7dc44c1047a9c3247f5dc44dd9abc",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "draw.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4f7fece93347e5d3b81bdc1faa6410fa5796ad2a",
+    "markedAt": "2026-11-27T00:36:15.533Z"
+  },
+  "draw.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ecb9fcaf47ef75009db8e682e10632887f661a12",
+    "markedAt": "2026-11-27T01:05:15.434Z"
+  },
+  "dream.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "92c0d96fb0297a535c03ae576896f52fe0a57774",
+    "markedAt": "2026-11-27T00:39:15.152Z"
+  },
+  "dream.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ae512d2ce012f2d59348f311466b786d6aff0ef1",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "drink.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e12e4106952d2e0e88769359501dc476328e780a",
+    "markedAt": "2026-11-27T00:38:00.937Z"
+  },
+  "drink.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3b8fea5c7f827401ff2007183270d9ce677d7640",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "drive.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a3fdfa75887d27b7ef48ee3437e087affa40202d",
+    "markedAt": "2026-11-27T00:34:42.577Z"
+  },
+  "drive.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3f810ba86929d03449907a88fa698dfe02db8757",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "during.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "89643b7d436a93a287f1b32e2746b5fcdc04dddb",
+    "markedAt": "2026-11-26T22:02:41.202Z"
+  },
+  "during.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a9d068e6d3e10975f73b80a3eb5968c18cbbfc9b",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "each.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9bc1343f33139eb7d50642e49f48a1f2f3c66102",
+    "markedAt": "2026-11-26T21:58:47.450Z"
+  },
+  "each.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3d5292d16490276a105718fad38b59b12c30d484",
+    "markedAt": "2026-11-27T00:48:50.503Z"
+  },
+  "early.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "71990d0225ff15c45f261e096326396a47cdaad5",
+    "markedAt": "2026-11-26T22:03:24.538Z"
+  },
+  "early.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e04c19a0e388a256e7266242a85b323256c109d9",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "easily.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c09c6c254406bfb6980890a66482dc977f20c7f5",
+    "markedAt": "2026-11-27T00:39:16.023Z"
+  },
+  "easily.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "64bd79dddc3a3ac27c56b7353983971a34441fdd",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "easy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "252cbc9ef9e53f63ef947c67bad1ba05f745f5ff",
+    "markedAt": "2026-11-27T00:35:03.865Z"
+  },
+  "easy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "89c87a35e5b273e0601b7c80446b480aea166ae0",
+    "markedAt": "2026-11-27T00:49:01.224Z"
+  },
+  "eat.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "827773dc94ec3b47ef370a87e2a1cadd07efc1df",
+    "markedAt": "2026-11-27T00:36:11.741Z"
+  },
+  "eat.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "709297c2349f0a0b8e83d3d03f326d00a80d30b8",
+    "markedAt": "2026-11-27T01:05:14.850Z"
+  },
+  "edge.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8f58d765b2d74e2a0610d086399119be01f2ec3c",
+    "markedAt": "2026-11-27T00:39:27.997Z"
+  },
+  "edge.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b51f5695321379d4608790e0e74dff56d65a0366",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "end.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b0c028b30a8879e0826667e93f368a10aba50c12",
+    "markedAt": "2026-11-26T22:00:14.131Z"
+  },
+  "end.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d6004181bc80ac0207f653aa0fd2c71669d1fc80",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "enjoy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "79b6e8ca2641a9d84f81909529a7f245144b4893",
+    "markedAt": "2026-11-27T00:36:34.238Z"
+  },
+  "enjoy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1255027106fdc1f00f9656c78505f03a7dc69224",
+    "markedAt": "2026-11-27T01:05:16.241Z"
+  },
+  "enough.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "33a476f418cd55fc026d41bc82d8144c74963f88",
+    "markedAt": "2026-11-27T00:32:06.616Z"
+  },
+  "enough.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1c6bede7305005235e4f243581adfb352feecf0a",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "even.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fac14a1257a6b50decd41aeecfdb25dfcab91c6d",
+    "markedAt": "2026-11-26T21:52:08.805Z"
+  },
+  "even.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0df7476ec158ece828f70be48d671cd813a7be2d",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "evening.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "baf9bd5cd8b2db760132c0e41f40b6721aec68ac",
+    "markedAt": "2026-11-27T00:38:10.889Z"
+  },
+  "evening.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "623129a48aac2746593221897ebd1b986adc7e06",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "everyone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "afbc6017d14370cc5911a68cbfef7971af5f4e75",
+    "markedAt": "2026-11-27T00:55:51.964Z"
+  },
+  "everyone.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "95391aeda8e6554d93328788435e254944186598",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "everything.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ed6651562546a9820f031b3f8af07e2bba9fd605",
+    "markedAt": "2026-11-27T00:35:26.969Z"
+  },
+  "everything.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a338015de874a5f167e0784cd3b96ab1f7d9e4eb",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "expensive.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8dad694725197a1c4cb42b2bbce1478454c839c9",
+    "markedAt": "2026-11-27T00:39:26.095Z"
+  },
+  "expensive.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e55228ca4297ef209f4d8358ba6bf168fa8491e0",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "eye.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "46754f03a6532dacfd185a1318f0cca3450d3eb6",
+    "markedAt": "2026-11-27T00:34:45.448Z"
+  },
+  "eye.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "80321b0b1986bbcc43126d3df7fca260abc75f65",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "fall.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "291b6e7f8db0feafa0d417de2a49ee89fe8f3207",
+    "markedAt": "2026-11-27T00:33:01.171Z"
+  },
+  "fall.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7ca1752893c6a5ffda8cab8b6cb5111df196aa5e",
+    "markedAt": "2026-11-27T00:48:57.034Z"
+  },
+  "family.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d3c3a8fa757c725b5fd4a54731bab8d8c32057ef",
+    "markedAt": "2026-11-26T22:02:10.844Z"
+  },
+  "family.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ddcac5322f7ac9bf2160677c747a525da806b053",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "far.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "779098163699e2c49471985acaf7dca705da041b",
+    "markedAt": "2026-11-27T00:54:50.240Z"
+  },
+  "far.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "598424a4081a6f2cadbb5c88d255c4539685d03b",
+    "markedAt": "2026-11-27T01:18:58.977Z"
+  },
+  "fast.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "78f1fbe19e1897a8cfb066bdedc3f76c9bc9d8c1",
+    "markedAt": "2026-11-27T00:37:49.622Z"
+  },
+  "fast.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d3287ae6c4299545ffbd7f6759b531ab4f582068",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "father.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a24463a13fd0c0d34f8951619163ba77fb3b277a",
+    "markedAt": "2026-11-27T00:35:52.896Z"
+  },
+  "father.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d5ebbe0aa867ff30dee53d81600e3676b782b633",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "fear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "035a6fe9c40aa651b597d33e7a1ad7781df6dd87",
+    "markedAt": "2026-11-27T00:55:56.702Z"
+  },
+  "fear.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a9f5748b176e74b9f4059d226070695db821400e",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "feel.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e0abc21d24ff71d399f70814c4199608ac52bc48",
+    "markedAt": "2026-11-26T21:54:02.465Z"
+  },
+  "feel.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "93cf06512fdc2c5975dd179d0493aa21f93cc21f",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "few.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0880f82fe5c5e680f0c56b2a659292031d9915f9",
+    "markedAt": "2026-11-27T00:54:40.407Z"
+  },
+  "few.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3ab6457510706705976fc412b7cc60c1b0dffd0c",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "film.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "22c8e8d0f943919bb50e7c57721c3808bb461cb0",
+    "markedAt": "2026-11-27T00:35:35.066Z"
+  },
+  "film.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5d2b92910d601eaabadcacced3ac94d1e1c54665",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "finally.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "33d7ead5ae7493d7977bb38b81ef359ec9290098",
+    "markedAt": "2026-11-27T00:36:28.664Z"
+  },
+  "finally.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "06ef405b03903c52876f47ef696a274b31828f5e",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "find.sentence.m4a": {
+    "status": "ok",
+    "note": "\"all\" is bad pronounced",
+    "sound": "ba6c01a56dd58a38189f9d4e75855d7b6a969e8a",
+    "markedAt": "2026-11-27T00:29:52.481Z"
+  },
+  "find.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "25efcf53b6fdc0c26d9669b718cceae36a27c1ce",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "fire.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f530c0ff754c55ecf36b4a46b96d74c4869b42f3",
+    "markedAt": "2026-11-27T00:37:33.471Z"
+  },
+  "fire.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1fcf53fd5ce5937ec4f67750c97e46a37b863669",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "first.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "715eee18311d83eda5a16793aae840d9c7189895",
+    "markedAt": "2026-11-26T21:50:26.885Z"
+  },
+  "first.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d45111ac5319dedd65a9d168b2b9afeb74f1fb88",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "fish.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "714f93f1dfdb1366c48ba6d0a73b4c5b8ecc1a61",
+    "markedAt": "2026-11-27T00:38:39.837Z"
+  },
+  "fish.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "829bdde4c473e61373bb66725ffa6fad278d5d6d",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "floor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8f8ba29a409ba48de4575488d24f230f1e1de5e4",
+    "markedAt": "2026-11-27T00:38:21.483Z"
+  },
+  "floor.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5bd18f815535fd7cee236485c5ecbc85b7c0959a",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "fly_insect.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b9ef63d65633cbfd0dc29dc1d9bf0d8f3317483d",
+    "markedAt": "2026-11-27T00:38:58.670Z"
+  },
+  "fly_insect.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1d684bcf834760867e1342d07b7914bc20e898fd",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "fly_move.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6e1576fbb0fbabfc1f434aea4170ebe961f4a21d",
+    "markedAt": "2026-11-27T00:38:57.565Z"
+  },
+  "fly_move.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1d684bcf834760867e1342d07b7914bc20e898fd",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "food.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0578d3d0c0eaf8336ec875976c9276eab6c9aab3",
+    "markedAt": "2026-11-27T00:55:22.099Z"
+  },
+  "food.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b3a81fb303c3e2c65e84839a040567c6cb0e3f2d",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "foot.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "93b31c1bc0a60eabaa947decfd2ef027415a5b9b",
+    "markedAt": "2026-11-27T00:37:17.947Z"
+  },
+  "foot.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b33adcd532080d8723d467001079d59784b6d104",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "free.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ee67e06c185696767b5b25201f7c3a3f7373b79a",
+    "markedAt": "2026-11-27T00:34:49.988Z"
+  },
+  "free.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "feda1b939297b55d13555be3371945c159ff23c6",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "friend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4ccbab95858846fe9f32b8cd55bc7ada6d0d768a",
+    "markedAt": "2026-11-27T00:54:42.978Z"
+  },
+  "friend.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ec7b6b5516c87c6f490a93bf45dd9d9341cd69fb",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "full.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a4497baa8d3dc3209c7799233823922ce7cafeb0",
+    "markedAt": "2026-11-27T00:55:28.959Z"
+  },
+  "full.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "dcd53b70991309d142c782d6fc76d5b36ae14a41",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "future.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "136b2b7a5d848fe171b276fa89ab4a31d417330d",
+    "markedAt": "2026-11-27T00:55:23.195Z"
+  },
+  "future.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4a4dc9e47582a888f2467bc4a40f149042e6e1f3",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "game.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1e2595c8fd8e5b503736cb509b23ae71235451c7",
+    "markedAt": "2026-11-27T00:34:48.606Z"
+  },
+  "game.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b7b9785b942fd273580d64e67d883b417b734e2e",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "garden.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1c2bb4da1321b5b23ec28824753d5e25b3809b23",
+    "markedAt": "2026-11-27T00:39:16.971Z"
+  },
+  "garden.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2f5628ed7e0b514935d2698332fd48061ac7c249",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "girl.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "02f6d281dd56121927a9fefa33c040a4958e8e51",
+    "markedAt": "2026-11-27T00:36:03.272Z"
+  },
+  "girl.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "16f7cd5b91f2eb7d334b94d308a12f0add09c101",
+    "markedAt": "2026-11-27T01:05:14.279Z"
+  },
+  "give.sentence.m4a": {
+    "status": "ok",
+    "note": "\"Space\" is bad pronounced",
+    "sound": "52f4d99e0c4384de6c89e5aa6d16d0fbf387e7a4",
+    "markedAt": "2026-11-27T00:54:09.032Z"
+  },
+  "give.word.m4a": {
+    "status": "ok",
+    "note": "Weird pronunciation",
+    "sound": "faab74fca3e110cc5c1f075214314ce47619a574",
+    "markedAt": "2026-11-27T01:05:02.168Z"
+  },
+  "good.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9000c3dcbbcf85a4d04f75c49e24cea351e19cc8",
+    "markedAt": "2026-11-26T21:48:49.996Z"
+  },
+  "good.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ddbddad0b55381ddf86b3f236836426d6b8eb87d",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "green.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4747de27d4f09e9c24e17d57cabbbea61eea41c5",
+    "markedAt": "2026-11-27T00:39:06.531Z"
+  },
+  "green.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ede6d6aba2e9ce8ee9f9e6d2d6ad0d9c10a6335b",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "grow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a0052f72bae5079a5ae5fe5c0052a50d7ff8977e",
+    "markedAt": "2026-11-27T00:55:12.259Z"
+  },
+  "grow.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "97adf7e310800ece4ded6ef4429af49825264ac6",
+    "markedAt": "2026-11-27T01:05:11.767Z"
+  },
+  "guy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5655207cde7a4c4302a06cf945c54cfbbcce1840",
+    "markedAt": "2026-11-27T00:38:14.409Z"
+  },
+  "guy.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c1c0a4d942acedc349c768b5122b58d46c273a68",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "hair.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "aedd67f716e74f8f8b5dea80583b5e5a43da174f",
+    "markedAt": "2026-11-27T00:39:01.087Z"
+  },
+  "hair.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d49f9d1b72c1d9bd9e27d81d14912054189c656d",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "half.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "45ead86ffd1bf8500aeeb8af9ef922479c42f5b2",
+    "markedAt": "2026-11-27T00:55:21.050Z"
+  },
+  "half.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8fc5d1ee1129227bd03bbe9e2c29fd4d9ac96ea9",
+    "markedAt": "2026-11-27T00:48:57.700Z"
+  },
+  "hand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b856e35f425c57d928019cc663806bacb04066cd",
+    "markedAt": "2026-11-27T00:30:04.790Z"
+  },
+  "hand.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "48755f445c77e13425bf2190105db2f59a451dbc",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "happy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3599ed76804be886ec256ef1e50241180e919765",
+    "markedAt": "2026-11-27T00:36:46.380Z"
+  },
+  "happy.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d9bb35b7cd70a49e9afbfbaccd4f47d58efbfe9e",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "hard.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f8c2b5c1814c058dc23f69fe763cf5e0520a2ae1",
+    "markedAt": "2026-11-27T00:32:42.882Z"
+  },
+  "hard.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4370565a0de5be8295f749d1a4725fb3dbde8429",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "head.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "45b5a983914d7b2b457cc79270743487b0900491",
+    "markedAt": "2026-11-27T00:31:53.667Z"
+  },
+  "head.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e217a445cc6463016b77bfcbbfb8e6b2e63f08e2",
+    "markedAt": "2026-11-27T01:05:09.957Z"
+  },
+  "hear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0239680dba0b67867aaef2ddc5321f2a33c2c859",
+    "markedAt": "2026-11-26T22:02:33.884Z"
+  },
+  "hear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ece6b360f637966f0916fbb189c892b389fe49d5",
+    "markedAt": "2026-11-27T01:05:07.337Z"
+  },
+  "heart.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e3216171e3c33c6036585c38d062a94d80618094",
+    "markedAt": "2026-11-27T00:55:49.678Z"
+  },
+  "heart.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0abe3a0bb17a9d663d9ccfb8d67109bb7e78831d",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "heavy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e632e3067bd79df327703b4f5378efebafb948d7",
+    "markedAt": "2026-11-27T00:39:24.998Z"
+  },
+  "heavy.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5806dbbe81491cfd2ca03b66288408e5a1925110",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "help.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "99877f8e1b16a5424188fbcdff73980ef317937e",
+    "markedAt": "2026-11-26T21:58:05.025Z"
+  },
+  "help.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ef0f1a118a81df99948aa02fdeb448d3a0cc16fc",
+    "markedAt": "2026-11-27T00:48:48.928Z"
+  },
+  "here.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "cb8e80f5b8167295b1c284d787904dac4ecfef6a",
+    "markedAt": "2026-11-26T21:52:53.557Z"
+  },
+  "here.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ece6b360f637966f0916fbb189c892b389fe49d5",
+    "markedAt": "2026-11-27T01:05:05.233Z"
+  },
+  "high.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5d8726587b4a2fa9d547118dca7c0884ad4aa1b9",
+    "markedAt": "2026-11-27T00:54:29.941Z"
+  },
+  "high.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "542cf96d89fb6071c65a3b668bc743a9b82f578c",
+    "markedAt": "2026-11-27T00:48:51.935Z"
+  },
+  "history.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "943c1fa438e215f0a79fcc35da4545644ceeabeb",
+    "markedAt": "2026-11-27T00:55:26.774Z"
+  },
+  "history.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7d867276c54f506af2a1a97f1974ae974aec08e2",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "hold.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "eac2442b24610085f0d703d57fda3f8e829610df",
+    "markedAt": "2026-11-27T00:30:41.011Z"
+  },
+  "hold.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7fda431af336e99ff070f5e106ada027db307a8e",
+    "markedAt": "2026-11-27T00:48:54.174Z"
+  },
+  "home.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2639afaf80f71aa5d51d8b7c52e2814d426af4fb",
+    "markedAt": "2026-11-26T22:00:54.642Z"
+  },
+  "home.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7d78ff0510573f40b4e43ead35ab9e79c88606c5",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "hope.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "229d6748a54e8f61a63e081cbf7eb77de949dc89",
+    "markedAt": "2026-11-27T00:31:35.814Z"
+  },
+  "hope.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e3592408449c897a3682f100e8d3f96eef93fd7f",
+    "markedAt": "2026-11-27T00:48:55.563Z"
+  },
+  "hot.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "af8461168aad13358abcee13b5fd5cf34e69ae21",
+    "markedAt": "2026-11-27T00:38:59.546Z"
+  },
+  "hot.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2d617c83ba7f9146ed8a73fd98ef1cc3b94c9708",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "hour.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b1014692fc9c0aedf17eeaf19d5aaac9881e8ac5",
+    "markedAt": "2026-11-27T00:31:33.307Z"
+  },
+  "hour.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1ac5d974a21133640d86dcaf03390ef6aa70ef1f",
+    "markedAt": "2026-11-27T01:05:08.682Z"
+  },
+  "house.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "28b65592dccb0b0e0500e20ca4f5ce753c2758a2",
+    "markedAt": "2026-11-26T22:01:57.012Z"
+  },
+  "house.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a477bf101cde2c150503779214ed7f8fcaeb803a",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "how.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5da6652bd3de286a3c39a5e01a6c8ca95e9683af",
+    "markedAt": "2026-11-26T21:51:53.327Z"
+  },
+  "how.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c043ce2e7d92b9e7b1dc8c9d726a7000cbcf6f01",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "however.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "eaf6d9d885b83038114fb2adfc0865915e2916ea",
+    "markedAt": "2026-11-27T00:30:14.491Z"
+  },
+  "however.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8357bd0ada545eb969d0070452028390ce0c170d",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "husband.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4946865d89c89446d4cb443bb81979d46f7725eb",
+    "markedAt": "2026-11-27T00:38:34.069Z"
+  },
+  "husband.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "51df081a3f346a6cf0f4ccdb93b2259b11cdc792",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "important.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8af625b8f5ec758ee55c4df602177661442b376f",
+    "markedAt": "2026-11-27T00:54:38.008Z"
+  },
+  "important.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "13f9f42ab0c3c08d7962ced2aec7761d414f3ea3",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "inside.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3649fd0acb130f5bbd9b816a836ee54bc7734cab",
+    "markedAt": "2026-11-27T00:38:05.310Z"
+  },
+  "inside.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3c5a229065a006778e81441f9e4e7443b8c81036",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "instead.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "62b20b13d1be8bc9062311e14953d841275d6ddb",
+    "markedAt": "2026-11-27T00:55:47.323Z"
+  },
+  "instead.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5346e93404ba9156825eab45a5176a4b1ed8760c",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "job.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2cd2cc32e279e3706046108f1ace78300438e1ba",
+    "markedAt": "2026-11-27T00:30:59.578Z"
+  },
+  "job.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "24b25ba75dd444aa49f9c273020b85824e6e8329",
+    "markedAt": "2026-11-27T01:05:08.051Z"
+  },
+  "join.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e951cc286dd8938a94073fe51c644cb758230378",
+    "markedAt": "2026-11-27T00:55:35.137Z"
+  },
+  "join.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ba65cb410915888d2c99069b124cb14eac49bbb9",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "keep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b4add608425af790fa6c57737b90184cb651d8d3",
+    "markedAt": "2026-11-26T22:02:29.891Z"
+  },
+  "keep.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "85d71bab3a37f58601f960811b50c7b18b493272",
+    "markedAt": "2026-11-27T01:05:06.617Z"
+  },
+  "kind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0277c1b39581ec0963b43f97debbae51a318db8d",
+    "markedAt": "2026-11-27T00:54:36.577Z"
+  },
+  "kind.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "466c00da94a90dc6ea95902c071bf6f72111246c",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "last.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2c438c795e9297628754646679e2ed8f9afd7f87",
+    "markedAt": "2026-11-26T21:53:00.516Z"
+  },
+  "last.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "840e22b60702235008ded66a5176029f53c91fd0",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "laugh.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b2d16da292a24e46d910747a50f4bb2a9d6abeb8",
+    "markedAt": "2026-11-27T00:37:40.234Z"
+  },
+  "laugh.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "cc946a96b5544dd2ec2e393127abc158d16b8d22",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "law.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a9b41738f30e430eee464ad1306d01a31c714565",
+    "markedAt": "2026-11-27T00:35:25.003Z"
+  },
+  "law.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "924083e0880a95de1505e7b2ffaa9b589d7ba323",
+    "markedAt": "2026-11-27T00:49:01.864Z"
+  },
+  "learn.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "900850ad0548e237b4eee0fc3c0bc4a72f63ac6d",
+    "markedAt": "2026-11-27T00:31:59.704Z"
+  },
+  "learn.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2cf333cabd22046e77ef42c22449a5fbce25acbc",
+    "markedAt": "2026-11-27T01:05:10.592Z"
+  },
+  "leave.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f2eabf653af0c11d9c81f94672deecac6b712190",
+    "markedAt": "2026-11-26T21:54:32.017Z"
+  },
+  "leave.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5690a36d249ad6b9bf8cf3498d992d5703983766",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "less.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6509b1e247f47c5f312044812d3ed4921a6543f0",
+    "markedAt": "2026-11-27T00:54:52.863Z"
+  },
+  "less.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "41398f17c9fd6f9209777fd432c4799b9c7ae1d0",
+    "markedAt": "2026-11-27T01:18:59.875Z"
+  },
+  "let.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e8b8e62916937f0fe6b83e7d22731084737d7d6c",
+    "markedAt": "2026-11-27T00:54:35.011Z"
+  },
+  "let.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4c91e3a92a8c51f1a2e01c963225f795f6713c4f",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "letter.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "54077a88b952d93a8225be05466371ec66ae99dc",
+    "markedAt": "2026-11-27T00:33:50.282Z"
+  },
+  "letter.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "593a9ff8411b42c2244eab2f89ec82dedcd3a8dc",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "level.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6c6b5a679e32af3662d6dcb5fc5aa678fdb90735",
+    "markedAt": "2026-11-27T00:54:53.932Z"
+  },
+  "level.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "65d7117f413538121e2619df78e2f7448a63e873",
+    "markedAt": "2026-11-27T01:05:11.205Z"
+  },
+  "life.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "83e9d83f40b1b673cd79be4414869f3f95840740",
+    "markedAt": "2026-11-26T21:53:31.514Z"
+  },
+  "life.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d4d84189cb1083b80b7cdb8bf925cfa94313ef91",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "light_lamp.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1a2e44a8360603ba41cc179f8db63f52da2f62d3",
+    "markedAt": "2026-11-27T00:55:15.483Z"
+  },
+  "light_lamp.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1cadce19751983e63726d3add4bbc317fbcc0140",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "light_weight.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4045cd9ca68d0799815b04437771a3bdf30d02e6",
+    "markedAt": "2026-11-27T00:55:16.815Z"
+  },
+  "light_weight.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1cadce19751983e63726d3add4bbc317fbcc0140",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "line.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5aa40e243fecb0cec87b5b444d7fd0ad72b0e5f6",
+    "markedAt": "2026-11-27T00:54:58.692Z"
+  },
+  "line.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fad0227be489b2ce711569cfeff5c83ca3d3e5ac",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "listen.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "11eb1fe65d32354b80c0e0300e4f352db65e1364",
+    "markedAt": "2026-11-27T00:37:13.760Z"
+  },
+  "listen.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b7eb603865d25d6425d1601170893e1396957a36",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "little.sentence.m4a": {
+    "status": "ok",
+    "note": "\"faith\" is badly pronounced",
+    "sound": "fafb4ff5463a4dde1c99502df0d9a18bf1404495",
+    "markedAt": "2026-11-27T00:54:23.190Z"
+  },
+  "little.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8ffc7e76c3165dfae153a7c836b60b05469d1701",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "live.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6252a139ae92db393f68323161c4c05bedab17d3",
+    "markedAt": "2026-11-26T22:00:21.718Z"
+  },
+  "live.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "78238b902f0c29ba7d90aa46da2697bbdfce32fb",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "long.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d0cfb48d4912ea979be0936b5d3b8b4861906493",
+    "markedAt": "2026-11-26T21:53:55.413Z"
+  },
+  "long.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d017254fca5f4cae0f204f7acbe345f017d0b9ea",
+    "markedAt": "2026-11-27T01:05:05.995Z"
+  },
+  "look.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d76f9e73425e44881cfbe0223a2f1703cb4138df",
+    "markedAt": "2026-11-27T00:54:07.292Z"
+  },
+  "look.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "64273d5d61234653de66f7699f7a015046bc8f70",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "loud.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0016d5163e4a12c3ecb01964dc03cd14eeb06428",
+    "markedAt": "2026-11-27T00:39:32.761Z"
+  },
+  "loud.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bd5ec40c7d078c62e886535000845787eca725ee",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "love.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "83811999ca655f1beea8388159e7999130e8403b",
+    "markedAt": "2026-11-27T00:54:48.244Z"
+  },
+  "love.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0bb75c40b9ab1a33f1f0c9140e4a62d6c553a7b7",
+    "markedAt": "2026-11-27T01:18:55.798Z"
+  },
+  "magazine.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4bd95e0f9899243917c181005a309281df59b4c5",
+    "markedAt": "2026-11-27T00:56:12.924Z"
+  },
+  "magazine.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e1c77580a70f7db2958e38f54eea780583dff5b1",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "man.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c27711a53021eb4833437092f8206d9c962080ab",
+    "markedAt": "2026-11-27T00:54:20.738Z"
+  },
+  "man.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c6265b2a8a59c578eca1dd770c509b1dd533ed8e",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "many.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d0aea179e2c267e73c6b3a4d97cd106460b0532c",
+    "markedAt": "2026-11-26T21:52:57.068Z"
+  },
+  "many.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "218aa0d1f8c504c43aae603cffe03804413f9877",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "marry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a023250e83062cd6259615c4e2d4badfa71f5a75",
+    "markedAt": "2026-11-27T00:38:27.128Z"
+  },
+  "marry.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a99465c26b8f6c9923ff75cc7d7986ca9855cfc1",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "maybe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "662f68805fb289a2b8120d5ec6553f13e2805f77",
+    "markedAt": "2026-11-27T00:36:05.800Z"
+  },
+  "maybe.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3946040a2e38f3080e8be4656fc6fd27144fd78f",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "mean.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "42d10b7ca8ca5c1ef8fcd2441081a1a0d6714354",
+    "markedAt": "2026-11-27T00:54:16.640Z"
+  },
+  "mean.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d3c66a88f97460f222c10f6b2d05b5745addbfe0",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "meet.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f51ce1dce20f5ad8b09f03257b9fc86837c04329",
+    "markedAt": "2026-11-27T00:30:00.313Z"
+  },
+  "meet.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0a391eddff78d1e720c58f431506f761f62cc8cc",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "member.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1b52fc3a334b1255e8db7d36a1aafc55d19f6ee7",
+    "markedAt": "2026-11-27T00:54:55.026Z"
+  },
+  "member.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "91e698df1dff93edbfcb62e1216b1b33fbeb9951",
+    "markedAt": "2026-11-27T01:19:01.986Z"
+  },
+  "middle.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b37cc22dc0c9191c9541d2f0a4436faeaf5db2c3",
+    "markedAt": "2026-11-27T00:56:05.381Z"
+  },
+  "middle.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4e99004c9cbc9cf0007115b4a528198e015e006d",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "mile.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f9ada25293abcba4b8e770d140816c63906f511b",
+    "markedAt": "2026-11-27T00:38:27.951Z"
+  },
+  "mile.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "130e13d11c4822795db9a54f80fa342023f31cd3",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "mind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b8cd51d36adaa224710ef8a7b70811c6a23bbc5f",
+    "markedAt": "2026-11-27T00:55:14.431Z"
+  },
+  "mind.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "da1716e751f5cd778f4a07fc039e5960101a2154",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "minute.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8c2666fc473078e8fa008bc118baa81ba2cfc5c3",
+    "markedAt": "2026-11-27T00:34:04.715Z"
+  },
+  "minute.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c57af51449744b81ac3675b51c1bc3911929c72f",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "money.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7b25529e977663eedd562031c31363d8004dca9b",
+    "markedAt": "2026-11-27T00:30:10.984Z"
+  },
+  "money.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8a5bf09e93c0e5e0359858a9194232cca53ede19",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "month.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "12726aefe794a9f4161f5cacb8a736aa6c8a1dbc",
+    "markedAt": "2026-11-27T00:30:22.568Z"
+  },
+  "month.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "159d429301e3301ea2d1dd24320c42c699bcab8b",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "more.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1a8b608b4a404a97dfa5b89bbc914f6f2a882cfe",
+    "markedAt": "2026-11-26T21:48:17.961Z"
+  },
+  "more.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "de9321c18794cd0be4709ca90f9ec6ea1e8c69d6",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "morning.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "22b7dca2258ef629b268590d0b324557c2eb111f",
+    "markedAt": "2026-11-27T00:35:37.660Z"
+  },
+  "morning.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "faf31fac3a26939354fab04ed50f62ac6f2a3838",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "most.sentence.m4a": {
+    "status": "ok",
+    "note": "\"most\" is badly pronounced",
+    "sound": "fddf6bde38be2c0a224cc5b9c6880cd541fb7ebf",
+    "markedAt": "2026-11-27T00:54:12.862Z"
+  },
+  "most.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fc2240177bd40af7ea36192a918f02188f8aab25",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "mother.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "669bf6be3806bb70d10f2faa7d9d3c6b0b656afa",
+    "markedAt": "2026-11-27T00:33:22.913Z"
+  },
+  "mother.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d220ecee053807d9aa5bb07c987f4651532cfdd2",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "move.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c512508217f70713c6ae68ea30ac5b2450b50fb7",
+    "markedAt": "2026-11-27T00:30:08.424Z"
+  },
+  "move.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9e607055c75f1319212ff75af955385497010654",
+    "markedAt": "2026-11-27T00:48:53.474Z"
+  },
+  "much.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6ee3e3a9e68e20be05dc8655aee931f75184f723",
+    "markedAt": "2026-11-26T21:51:37.613Z"
+  },
+  "much.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b0ba1bff66aa19b778b29fcc8461aee3d96719f5",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "music.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "babda24111bc01559349fca1d8b698e85ac23fec",
+    "markedAt": "2026-11-27T00:34:47.143Z"
+  },
+  "music.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b7b248ceb334c3a6ccea3467d785f1ff61914bee",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "near.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "43ed5461c0069ea5043080a78ad3fe59d92337e4",
+    "markedAt": "2026-11-27T00:35:31.253Z"
+  },
+  "near.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "279f57c05bdca3b6b684656f63898121ee28c90e",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "need.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d75122f6810724f29718e03f4a0845406e001cc6",
+    "markedAt": "2026-11-26T21:51:34.190Z"
+  },
+  "need.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2c4c4452d509842e2a0bc63f54f8bc09cb74a8fe",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "never.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "94c62bf8eb15b8196ebfe2ca7dc256a74d9c1458",
+    "markedAt": "2026-11-26T22:01:53.436Z"
+  },
+  "never.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b490184436df79438bf2418bf424b64717e0c2e7",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "new.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6c3ac9fdadd1ca92d95ca9a90bbb1f296c251af4",
+    "markedAt": "2026-11-26T21:50:30.892Z"
+  },
+  "new.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c3541a33c0ffa0b5f778ace15a21e8a36bd44e73",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "news.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "19e46ba6558d58ae463bb729fb2ab4d21c91fb62",
+    "markedAt": "2026-11-27T00:55:45.971Z"
+  },
+  "news.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bd97ea014c93f0d8e3547e1ad4d1102b1ebcfc49",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "newspaper.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a7caab707150fd63be4392265bdea3fcf3e81bb6",
+    "markedAt": "2026-11-27T00:39:03.683Z"
+  },
+  "newspaper.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "aca35f5fb3675227a9f0e498ce48f249637e7055",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "next.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3b3b403920b893668d5b9dfbe1e6ec3e63964c39",
+    "markedAt": "2026-11-26T22:00:10.704Z"
+  },
+  "next.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2dd08d40eaaad96b3d68b055c4e61b777f04c05c",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "nice.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6e62a9cb986c2b7ff3b5526153ffbd10663cd3dd",
+    "markedAt": "2026-11-27T00:55:39.077Z"
+  },
+  "nice.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9c013cafcafeeaa801ca8dfb6bf151db3d870af3",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "night.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "20ab4ce1fca3c94e2a0eb54aac7f2e78d42f48b6",
+    "markedAt": "2026-11-27T00:54:57.679Z"
+  },
+  "night.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f6d280ca6e4fd0e0cc10852dc7c78664a68b0e73",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "nothing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c274e25935b2d0830265dc9a0eacf1206dfe8063",
+    "markedAt": "2026-11-27T00:33:21.053Z"
+  },
+  "nothing.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0137f64465a6b82e0fb602cd0ce376962efcb6de",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "number.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "08f767e6135f72ec8db82927b3033fcd96395349",
+    "markedAt": "2026-11-26T21:54:35.201Z"
+  },
+  "number.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "beb57210edff52fb35f93d3c0c330164d47619e9",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "office.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5919ab2bdc82ee313d7a78152d7cb057abe4861b",
+    "markedAt": "2026-11-27T00:33:29.371Z"
+  },
+  "office.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0f5f2f6091ca5a3a4fa4ac452fa502955e05594d",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "often.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "237820a55ed744c95db73b4d5ee8a69a7f6ba9ff",
+    "markedAt": "2026-11-27T00:32:30.551Z"
+  },
+  "often.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1b79dba238f5e71e0ed5bc1e1ed8616172fe6497",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "old.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "928b2ed3ec65cd24e6505a4c107d2296fb28c841",
+    "markedAt": "2026-11-27T00:54:27.199Z"
+  },
+  "old.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f7607d91ed8d82ab1617ed3fcc83fda3bd536b99",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "only.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ae3f3529dade27ea80eed0be262d6f8286757cc9",
+    "markedAt": "2026-11-26T21:49:47.163Z"
+  },
+  "only.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ee889fa6a1bb0c95290a09556e3cfcd4c80eea97",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "open.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2500487f2bf477278ebdb2e3a3279fb519361831",
+    "markedAt": "2026-11-27T00:30:27.222Z"
+  },
+  "open.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c2d4e3c34b6721eb11667c1da97ffc99ff1c4717",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "other.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d41fad5404eb193e4a1de89e73bc43c621098ff6",
+    "markedAt": "2026-11-27T00:29:24.698Z"
+  },
+  "other.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c850a8e8004aa27cd0a23c90df7daa23e222d27e",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "outside.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4436b833b7ba01d84d9c2c35c15c6b1c30952975",
+    "markedAt": "2026-11-27T00:36:23.982Z"
+  },
+  "outside.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3aa0615ff61ee3f283795d1cfaef140289f24cfc",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "own.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "236442eb43e417ef30af682f6dcfba4c9ae7351d",
+    "markedAt": "2026-11-27T00:54:22.073Z"
+  },
+  "own.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bfa54d7c1b3dfeaa71ddbb90e6c5df7e669f9223",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "paint.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4acec0d86feaefbb46ba4343a229a075655ba2ef",
+    "markedAt": "2026-11-27T00:38:09.659Z"
+  },
+  "paint.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1b8e2279cb854ffbc9f1f0ec7c780e218e05328d",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "paper.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b226cf941315e33de8417cfee15dd0012fd83365",
+    "markedAt": "2026-11-27T00:35:29.204Z"
+  },
+  "paper.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "61222c88beb505e35307f2484716261b875f6669",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "park.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9aa368fc237f597a8a6bc8daa3f414e7fbd7dc79",
+    "markedAt": "2026-11-27T00:38:03.070Z"
+  },
+  "park.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fbefdea39ca98302488d642dc18bdabdad541c0e",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "party.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5afd50ef19c65d6fd6129fc00f3c80f010d43871",
+    "markedAt": "2026-11-27T00:32:45.400Z"
+  },
+  "party.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "26cabc0d6f2561c0c8178000375eddf038a391f7",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "pass.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8eb71f1791c4c126582cea13ab49bd87d10ed0ac",
+    "markedAt": "2026-11-27T00:55:31.279Z"
+  },
+  "pass.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3a4c105e2eed38613f83f03e6a5303c3a1ff35df",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "pay.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b96376d8469e0473c95bb8432ed3aa11227f565f",
+    "markedAt": "2026-11-27T00:30:31.654Z"
+  },
+  "pay.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "19387ac55d7cdc8b6563869740fa439166588055",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "people.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9250da071f5530ffdc4cda081e80c01fc9d4042d",
+    "markedAt": "2026-11-26T21:48:54.490Z"
+  },
+  "people.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6206409d00131c9e15ae49d5882093209fecc7a3",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "perhaps.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "15be62af2f13e5af72718eaaabbce24595534816",
+    "markedAt": "2026-11-27T00:55:30.213Z"
+  },
+  "perhaps.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f4e31a5df31280f3afa0ab9e9a1564080cff6733",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "phone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6076a79cd1de67bb5ac69abeef832d93232d2104",
+    "markedAt": "2026-11-27T00:55:36.328Z"
+  },
+  "phone.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "78c51a81beef09a7843e710a28ffc18ab6401d1b",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "pick.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "623c0f1f160626616a7c464abf3cc4ab73c0b765",
+    "markedAt": "2026-11-27T00:37:19.816Z"
+  },
+  "pick.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e3a66964b61a1eacb021ad0a916691ba36cbc738",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "picture.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "38c52c2bcfcb13ff2778baf86beccc8a82fc95b6",
+    "markedAt": "2026-11-27T00:36:41.286Z"
+  },
+  "picture.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "dcc77297c65744c6a11598df6b16fad31ff9ce73",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "piece.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8898da0e868784457059b5d4fc92b1942dff6236",
+    "markedAt": "2026-11-27T00:37:31.633Z"
+  },
+  "piece.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c81e1bf61dc6e3f56e9dcdb7ec436f6ed5c0c808",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "place.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "663963ac405885207d639888b62d3da8132511ae",
+    "markedAt": "2026-11-26T21:53:49.697Z"
+  },
+  "place.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7c0a516b62afc15807a4ca925923f3233e47c596",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "plan.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5ab1918145c9d58341504e931808f6150c2a27ac",
+    "markedAt": "2026-11-27T00:54:49.257Z"
+  },
+  "plan.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "811c6c9321fef4fdfce665e4cd1b2dda4cb86438",
+    "markedAt": "2026-11-27T01:18:56.393Z"
+  },
+  "plant.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "30c7eee989b5764fb37e467af90c04f9b23f5f00",
+    "markedAt": "2026-11-27T00:38:07.947Z"
+  },
+  "plant.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "acb0542718bc971495120b92d369a4720d6f25f8",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "play_game.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "29f730511380755ffa9910a50eda3aeffba0675b",
+    "markedAt": "2026-11-26T22:00:44.554Z"
+  },
+  "play_game.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4d8618be754fe81765d57ab7aeed2054380235d8",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "play_instrument.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1853ad9de6a2ec933b523e5247420a66c6815973",
+    "markedAt": "2026-11-26T22:00:48.274Z"
+  },
+  "play_instrument.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4d8618be754fe81765d57ab7aeed2054380235d8",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "poor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "502d9fb1b4bf2e02c8bd15d76933d567b20937ef",
+    "markedAt": "2026-11-27T00:37:38.005Z"
+  },
+  "poor.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "91ff0f27cd1b446a1a9d55ac1bc1b98676a51f25",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "possible.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ebee4b2039fdc2547b1ec4d889ed105bfdb2fb22",
+    "markedAt": "2026-11-27T00:55:01.823Z"
+  },
+  "possible.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e91726bec6ad2362ed5eb0aa5710fee765643fde",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "price.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3c24ab876e2ecb8bd53c7c5260b29320f692c56e",
+    "markedAt": "2026-11-27T00:55:02.834Z"
+  },
+  "price.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "cac92556eec78d3ac043ad430ba5811e294b876c",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "problem.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2efa38f0f09aead984a29505a611609642ac1fae",
+    "markedAt": "2026-11-26T21:54:12.729Z"
+  },
+  "problem.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ba40da8d65187912ee1194c966f5df7911381ba6",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "put.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0b7f66bfa24374bba1c2b82789f5dbd4b2bd22dc",
+    "markedAt": "2026-11-26T21:58:28.648Z"
+  },
+  "put.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9e6b9115571eb234e828f70dccb2cae8a452e7fd",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "question.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "840fd2daf8a025aa4fcf5cb48d6a629cea927a7d",
+    "markedAt": "2026-11-26T22:02:37.468Z"
+  },
+  "question.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7ba4cef2c7f348a3ac54cd8940d850975889715a",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "quickly.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d018270f1ef8487381960ea9f0c5b1483ebf780d",
+    "markedAt": "2026-11-27T00:38:29.536Z"
+  },
+  "quickly.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "021ae3242aa24a3a2454c0bfb2e97996ab7a40df",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "quiet.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ba663d7cbff8ff68d1ecf8d48270fe342d057524",
+    "markedAt": "2026-11-27T00:56:21.510Z"
+  },
+  "quiet.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "cb633ea1a118966edd18b72638edf9a423ebb6d5",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "quite.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e8b74dd24308ca8f6dc93258cbf307f6f6025ed5",
+    "markedAt": "2026-11-27T00:54:59.490Z"
+  },
+  "quite.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "429ad14ef82c3b83aa50d03f8bdccda8934f6d1e",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "reach.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1d01622e247cb8a1a12aa79abd29b8001ac6fd0f",
+    "markedAt": "2026-11-27T00:55:25.586Z"
+  },
+  "reach.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a2a030d1baf212396d90e44caee34f80bad92b90",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "read.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d33879349c105250cd72954e76465301a2411317",
+    "markedAt": "2026-11-27T00:54:41.701Z"
+  },
+  "read.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "489ebba09a8145d2b34f02a529c3294580639171",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "ready.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d64ce237b069651bfb5a7ad6014edabec979e3f8",
+    "markedAt": "2026-11-27T00:55:54.238Z"
+  },
+  "ready.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4237c1aaf8e97f9c20c7f358dfc0cc6465eee22c",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "real.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e176a52eb1656bfdf89fe524b136591a795da506",
+    "markedAt": "2026-11-27T00:55:17.842Z"
+  },
+  "real.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5229fe1c63cd1118218bb35f7b5628e5ec4af287",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "really.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "50a8e107f0b7d3491e39680a01408539f39c3d6f",
+    "markedAt": "2026-11-26T21:53:11.949Z"
+  },
+  "really.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6db07e0ab620291312ea861db631230d7648f7f5",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "reason.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "27a868496e7340e33523c488e982e69ed499344a",
+    "markedAt": "2026-11-27T00:31:47.158Z"
+  },
+  "reason.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "875a8569567ac8203b1bebdfbe014e39d60e40d3",
+    "markedAt": "2026-11-27T01:19:00.639Z"
+  },
+  "red.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "00adc0f016bd58af14c6fa5a1f9067d102edefc3",
+    "markedAt": "2026-11-27T00:38:33.222Z"
+  },
+  "red.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8730fdd3eeb5ef04b0cf83dc61ce6e7ba6d3f531",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "remember.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e467a77bcd64133da316b81d10bdb71e50d313c2",
+    "markedAt": "2026-11-27T00:33:41.810Z"
+  },
+  "remember.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "acf2a902058e951ac013442ce200a4bfffa60b68",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "rest.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b30c6e57fc4eab35b4981ec5abce591b92603271",
+    "markedAt": "2026-11-27T00:55:42.827Z"
+  },
+  "rest.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "57a065930975ea124bbfbcbe53d992288539cf61",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "restaurant.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f191040ded05e094578d3fdd02db3410af22b7de",
+    "markedAt": "2026-11-27T00:39:01.902Z"
+  },
+  "restaurant.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0f44a09dc95421bd9e31a7e6e6a65ef210436c2c",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "rich.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b3ad1a8dcedcaf984575e400283619b95501e26b",
+    "markedAt": "2026-11-27T00:56:17.960Z"
+  },
+  "rich.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f1d6593afe797892751efdb5c4588dacd7ba45af",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "right_correct.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fd8e12a8420af971a8ce6a0cb960f1ed6e030435",
+    "markedAt": "2026-11-27T00:54:14.107Z"
+  },
+  "right_correct.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2b92deeedc1dde64202ba477e7daa3b6a6b9e99c",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "right_side.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4045620ba7796ecf615fc5740ce9d0390ac0e0ad",
+    "markedAt": "2026-11-26T21:51:49.926Z"
+  },
+  "right_side.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2b92deeedc1dde64202ba477e7daa3b6a6b9e99c",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "ring_jewelry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3bff549bae23bfa1d0da196fb570c33ffcf14211",
+    "markedAt": "2026-11-27T00:56:10.627Z"
+  },
+  "ring_jewelry.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "15c6b169dd59a164d4eaffb888106cb59dcd7542",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "ring_sound.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5b178775478fa9540c9b1f41eff4e90b0834b83f",
+    "markedAt": "2026-11-27T00:39:09.218Z"
+  },
+  "ring_sound.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "15c6b169dd59a164d4eaffb888106cb59dcd7542",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "road.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "cb0ac329273ea532945f44c39ff5400fa2d7d7e6",
+    "markedAt": "2026-11-27T00:36:48.349Z"
+  },
+  "road.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "616364cdcf24905bec9e3946d607a718380c7a34",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "rock.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ab5906db54188882a8f47fede08c1b7a77272cf4",
+    "markedAt": "2026-11-27T00:39:14.228Z"
+  },
+  "rock.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5fbef3152640271eede1007f9e4a92344533f0a1",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "room.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fb8963389305761618125f583e874b378fd15427",
+    "markedAt": "2026-11-27T00:31:42.199Z"
+  },
+  "room.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b60f01223cb229d0b9b2aae9bb19080b810d4dba",
+    "markedAt": "2026-11-27T01:05:09.286Z"
+  },
+  "run.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "df702239d7a801d122a333c669167b95501590d4",
+    "markedAt": "2026-11-26T22:03:04.502Z"
+  },
+  "run.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "a80bc53b83a1175fb71a403a257b6f0dde3c2560",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "safe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8464f8eed406658273044e5458b78601ba54d92d",
+    "markedAt": "2026-11-27T00:56:19.144Z"
+  },
+  "safe.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e8d432c660479f6446e13d8da2d2b8c5a63c2071",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "same.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "99fa339b7669fb16a52300a104a588bd92379727",
+    "markedAt": "2026-11-26T21:54:25.429Z"
+  },
+  "same.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c3cc6f3806d9a0e9adbd9441d7ba131812c4b6c6",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "save.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5c960f87c7a81b42b483a6cea4bbf43dbe176c9b",
+    "markedAt": "2026-11-27T00:37:11.250Z"
+  },
+  "save.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "df82ae1efa04625e923c37483c6589555ed84598",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "school.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b4093ea64018c5241e0eb8d30aa5bedb929242b2",
+    "markedAt": "2026-11-27T00:54:28.530Z"
+  },
+  "school.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b5ba1eef4a6d48438e08a06baa0bffb5b6fc33b1",
+    "markedAt": "2026-11-27T00:48:51.232Z"
+  },
+  "sea.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f0e31c3efe17d4bd50dfb9e4a12725093543d385",
+    "markedAt": "2026-11-27T00:56:16.455Z"
+  },
+  "sea.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "13684af51feae5ea608c758adb4858d35934e9cc",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "season.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "90c8e0a6ed4ec793d487d6db15cbc318cc9e51e2",
+    "markedAt": "2026-11-27T00:38:20.470Z"
+  },
+  "season.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7985d529bd2f7b8e2041db3f7d78ea07280282f7",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "seat.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ba493234e82c9f46e71b60a4b58cae905f91f375",
+    "markedAt": "2026-11-27T00:56:07.520Z"
+  },
+  "seat.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "df05fb5b4edc30cd27f76cd969742a3932ae348f",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "second.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e99bef0b717c6a35215c14b559c25e532325dfee",
+    "markedAt": "2026-11-27T00:30:48.318Z"
+  },
+  "second.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c65a1a0ba8e82d0c560de37ef9fe55fb10c6bb1a",
+    "markedAt": "2026-11-27T01:18:54.985Z"
+  },
+  "seem.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "119334074799bc7a57169d15617e278f7c45efd8",
+    "markedAt": "2026-11-27T00:30:01.994Z"
+  },
+  "seem.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bfb2b2ddacb4683278153e72318552b3972d8d6d",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "sell.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0c251b398934cbd46b8b5731f8227db30edcf4dd",
+    "markedAt": "2026-11-27T00:35:18.508Z"
+  },
+  "sell.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "015e559eaf0fa0e89860882f111c07588fdd2584",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "send.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "59f826cee68c7e798ae05edbde7bb341512fbbc7",
+    "markedAt": "2026-11-27T00:55:09.383Z"
+  },
+  "send.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d4f248288f14a19638c34a50d25b09835eb0940a",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "several.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f45f717703e33c18d3c493f3c80e8be3bab24a4c",
+    "markedAt": "2026-11-27T00:33:35.610Z"
+  },
+  "several.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2514ebb0e1192801ced68f24b62374204dcb1164",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "shape.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "cd97aea8e83821e44546caa4d4f91f135ea2a107",
+    "markedAt": "2026-11-27T00:56:14.190Z"
+  },
+  "shape.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fcdee697c9cfee30cafd450fe5a07473ac0ca053",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "shop.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a14f10ca2f8c89c16d66b293d7acdca8e619587a",
+    "markedAt": "2026-11-27T00:35:43.254Z"
+  },
+  "shop.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "44abe1f7965678cb457eeeff1a0a5228b2120d77",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "short.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "bec758a0f50c23a6693f06edd453277d96c7168a",
+    "markedAt": "2026-11-27T00:35:20.189Z"
+  },
+  "short.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1a272c61fe0ac0f12ad38148976ba178abcb1cf0",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "show.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f1bc26dfcf75802bfcb510fb05c645e1f47f24d8",
+    "markedAt": "2026-11-26T21:53:27.967Z"
+  },
+  "show.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "244af6485c4be6453989d1d4e12e90ebc0daf79b",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "sick.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "267bec4231c19bd7b937e4a822094a457a4e617f",
+    "markedAt": "2026-11-27T00:56:22.589Z"
+  },
+  "sick.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "91f9be7c642deab91988f39d7f03ad8b14da1b6e",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "side.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "51ae5ec0cae08f00321084fea819ea5570d8dfee",
+    "markedAt": "2026-11-27T00:32:18.728Z"
+  },
+  "side.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4584d57732c55df8da50323f01198dcac2dc16e3",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "since.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b94f4f9e20d45127c06910593a695074df0970b0",
+    "markedAt": "2026-11-26T22:03:00.816Z"
+  },
+  "since.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "232f682c754d691c826b47bebde8b79019d2276a",
+    "markedAt": "2026-11-27T00:48:52.701Z"
+  },
+  "sing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "66f04c405ed6134b412bcf7e90d4093c290bd0ee",
+    "markedAt": "2026-11-27T00:56:09.582Z"
+  },
+  "sing.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "32c499411f6d82e4a5b8cdee94082239ecceb84b",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "sister.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a43281d730f4cdda8f3f571037637d2577d78643",
+    "markedAt": "2026-11-27T00:39:13.398Z"
+  },
+  "sister.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "465614e17f8c1d6d07e7ec6806a0f050fad63f7a",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "sit.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4f6f2fbc6138fcf18d2950cb7f106eea918905cf",
+    "markedAt": "2026-11-27T00:33:48.416Z"
+  },
+  "sit.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "00d0fd432e283c95a3e30cc941966d46c4686f39",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "sleep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2b7335477863b9b680f2d3586025a45c42a7b145",
+    "markedAt": "2026-11-27T00:38:39.059Z"
+  },
+  "sleep.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f211de4dc9584c4aa62daab1c39c4726d56872c1",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "small.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4c9fd570e36448e8c9b455ec4fb6e45476bad110",
+    "markedAt": "2026-11-26T22:02:52.092Z"
+  },
+  "small.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d31505c1baca5d6724b3ae79a25f05387573f918",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "smile.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1e523d134160b8e2f88319527fb822acebcc5308",
+    "markedAt": "2026-11-27T00:39:21.494Z"
+  },
+  "smile.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "707fe234e7d5b6b9428492c4d00a28f1527196e6",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "someone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2560affd86945f56018eb88bfc3112af045c6192",
+    "markedAt": "2026-11-27T00:35:45.213Z"
+  },
+  "someone.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "13e92b2f71493aabbf0a792cf109db3f74193fe2",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "sometimes.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f438841363ec8036f86bee10c83a044abb84dd98",
+    "markedAt": "2026-11-27T00:35:50.928Z"
+  },
+  "sometimes.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0632cff1ebf99eff3340a707da7241a173b3b911",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "son.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ffe1cbe544308c8e95b99645ba7481c0bf2e5a0c",
+    "markedAt": "2026-11-27T00:38:12.131Z"
+  },
+  "son.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "728cec47c630d53a555629cca31c29e36788173e",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "song.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0dcf5cc227e41a61e27c215d2341e7ac571c586d",
+    "markedAt": "2026-11-27T00:39:07.362Z"
+  },
+  "song.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "91ff6a6b0e4a9388e28b5e33dd35e347695d8aa9",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "soon.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "72aebc0d76c3eddffdddfbd25ba68af833f8b945",
+    "markedAt": "2026-11-27T00:33:08.852Z"
+  },
+  "soon.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "df66b5b8d5eda4bff6e7744284fab68e85add61d",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "sorry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "89fc05c31d7ce8eff0da07fd68cae8129442d457",
+    "markedAt": "2026-11-27T00:38:25.483Z"
+  },
+  "sorry.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d75bbaaffce7995681958ea6ceaf3913cec93e43",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "space.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5ccea3b577b1c125fdddef16cdc9f5358bd4a01b",
+    "markedAt": "2026-11-27T00:37:06.874Z"
+  },
+  "space.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c92822011416bf125b56c6a32b14217ea77789ae",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "speak.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "36e8dc796a3252d8c00bdfd04bb9389ce793417d",
+    "markedAt": "2026-11-27T00:55:00.570Z"
+  },
+  "speak.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7bbca2c80172c5c1d419a656ed4a13d70b091149",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "special.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "208df70bb24a01f280e50ad1ed59a4ac20292daf",
+    "markedAt": "2026-11-27T00:55:33.960Z"
+  },
+  "special.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2af56e758505fbeb3fec2bb767234684d56308d5",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "spend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "582c7083175fabd94ab42163a388dc015f99bd36",
+    "markedAt": "2026-11-27T00:31:49.245Z"
+  },
+  "spend.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1fc6de69953e531aa9c870e4885a9ddc490dd0ed",
+    "markedAt": "2026-11-27T01:19:00.978Z"
+  },
+  "sport.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2b193b555e727537260c9476a6b2ea9a6115a811",
+    "markedAt": "2026-11-27T00:37:29.633Z"
+  },
+  "sport.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8ac43ca78be995382aeea555ed46a94b4b56350a",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "stand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a0e3e0f9aa86e9bfdda65aef6bc6bd9f6deeea2a",
+    "markedAt": "2026-11-27T00:55:06.814Z"
+  },
+  "stand.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "440e610db8a78da148c6f3c61b10890e20f243d0",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "star.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a6ddb2f75a9d2987f6b8f320c2e113a5b1341b7b",
+    "markedAt": "2026-11-27T00:38:49.329Z"
+  },
+  "star.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "133369213907b8d114903bc2005fe238da2b9a4c",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "start.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "060fc9af551895ce4dc82b64dec3031e916b3af7",
+    "markedAt": "2026-11-26T21:58:20.672Z"
+  },
+  "start.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "92a5f90404fea4928557dd3acb0b8c1450dfc2ce",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "stay.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2354b49534685f6d55ae746c54139df780b80aea",
+    "markedAt": "2026-11-27T00:33:31.559Z"
+  },
+  "stay.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "afbee5273d491311365d9269ac8761873bfbabf4",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "still.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b93083bf5443fc8079b072656f7c9880a9f9d43b",
+    "markedAt": "2026-11-26T21:54:08.904Z"
+  },
+  "still.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fb7319a781c909a08825e8839d6ff9ef2079e5b6",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "stop.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fc9b82b9e102b40ede232add10a46d2d8095a2a5",
+    "markedAt": "2026-11-27T00:33:33.574Z"
+  },
+  "stop.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6f6a26a0b65730b783d6b31f7ceb9ee8148d6049",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "story.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f77a4e301d10ca8138c6fbdd6af721f76fe83b24",
+    "markedAt": "2026-11-27T00:32:49.973Z"
+  },
+  "story.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0f20027f353122a7558497fa8027d58b81673bc6",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "street.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a89ede29184b4c923aa4cb3291ae952c9a65a0f6",
+    "markedAt": "2026-11-27T00:37:24.729Z"
+  },
+  "street.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b0119774b11157f1f8aeddd3388df367d745f93b",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "strong.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9371f9bc98124fdbd327b6c27eab334d91e367a7",
+    "markedAt": "2026-11-27T00:35:59.162Z"
+  },
+  "strong.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c13fd411725932d8ec264fb36bdf81409085d318",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "suddenly.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "3ec89304aee5dea70adc008578f34a82b1b90d25",
+    "markedAt": "2026-11-27T00:39:22.419Z"
+  },
+  "suddenly.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c7ae5695696fbde3aab9eebba5c15ea6411f7ed8",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "summer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "139a21f5f87473bc0a43e8586344ccd7763a993a",
+    "markedAt": "2026-11-27T00:37:58.741Z"
+  },
+  "summer.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "57fbd055ae157e59b0face701a5b5680ecca284d",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "support.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9c8e52ce95642d77a813f87a4d282d93c53d7093",
+    "markedAt": "2026-11-27T00:32:14.688Z"
+  },
+  "support.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "67dd1b02dcd073d5494eee8dafc2854ed450b13d",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "sure.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5d15b56947b24c3107e3e7c460ed5f8ffa055e29",
+    "markedAt": "2026-11-27T00:32:23.348Z"
+  },
+  "sure.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b7a60eadb7516e9e0307b6234c901f8843aa6bef",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "table.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "27b23cf5d4baf29ee086019a66c8cab64e2e4787",
+    "markedAt": "2026-11-27T00:35:54.677Z"
+  },
+  "table.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c92b8b49b2f42454fb2280a1021e7fcf42769130",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "take.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "dc048d7f5a514642dd141eddf9e54c51848a3bac",
+    "markedAt": "2026-11-27T00:29:30.086Z"
+  },
+  "take.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "d960fb20f9615e13a4f3ee557d1b8586c3037cf9",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "talk.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e55558bca49ac946437ddd5b98e812e3058a4084",
+    "markedAt": "2026-11-26T21:58:24.946Z"
+  },
+  "talk.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f09cc4241d90187bada128b19178ed45a60bf735",
+    "markedAt": "2026-11-27T00:48:49.780Z"
+  },
+  "teach.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d56ccbfbba93c0d7aa6cd328a171c047dd48abb0",
+    "markedAt": "2026-11-27T00:55:43.738Z"
+  },
+  "teach.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "14a35028f02f0ed83e5cb3dc2101df47679d9f72",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "teacher.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b78911bc93fe84ec090a5ee94fd6da67c14156e7",
+    "markedAt": "2026-11-27T00:36:27.073Z"
+  },
+  "teacher.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "5c8aace431d83cbc39beccdcfdefe03d1eb557b4",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "team.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "df04efc0ee768b4a1b01b5b890946fbc38611ba3",
+    "markedAt": "2026-11-27T00:35:01.299Z"
+  },
+  "team.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3e5b6cd79fb6d732d685706b105e6207b285301b",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "television.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "894f68660a0061c6cb9426dd27588c20eb48fa0b",
+    "markedAt": "2026-11-27T00:55:58.235Z"
+  },
+  "television.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "eaa8f3456e0a0e02bbf827c63bd4ae90104f4623",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "tell.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d5477f9fbc7d14bf0ffdce07780811105f7c352e",
+    "markedAt": "2026-11-27T00:54:17.799Z"
+  },
+  "tell.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0748bba88d22a8b86635362d05d38b2276a8f180",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "thank.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "17043a566b85b5ee2e123598226fcf1da086949b",
+    "markedAt": "2026-11-27T00:31:14.459Z"
+  },
+  "thank.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f8e91bc8c541bbef25fb46c569a928ab7b385bdd",
+    "markedAt": "2026-11-27T01:18:58.517Z"
+  },
+  "therefore.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "844b21645a360c639893f2155567ae470065aa25",
+    "markedAt": "2026-11-27T00:55:41.832Z"
+  },
+  "therefore.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "cda694aa045d819e79f5b064ee5dc162019713f4",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "thing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a026ecb9abd60d54ba86b36415daa9914673ebdb",
+    "markedAt": "2026-11-26T21:51:19.377Z"
+  },
+  "thing.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fd09fbc6a2d893ff8d139f9a97fe776e2b21f09e",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "though.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d5eda317741dd3850de60da9f1336e9ebe4d7f6b",
+    "markedAt": "2026-11-27T00:54:46.735Z"
+  },
+  "though.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4379047bd83df286d460c979e4fe564b0c170fe4",
+    "markedAt": "2026-11-27T00:48:54.816Z"
+  },
+  "throw.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d725f10f505557f3545f858314d51b37d428ef85",
+    "markedAt": "2026-11-27T00:56:08.498Z"
+  },
+  "throw.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e2c519f304a77ede9edbdb75fc77281ad907cfce",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "today.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "560b8ebc60474ab8d40643595b1b31b11d344203",
+    "markedAt": "2026-11-27T00:54:51.695Z"
+  },
+  "today.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6460f7b168e6a471e8ed4856c3bfe52119c353b1",
+    "markedAt": "2026-11-27T01:18:59.425Z"
+  },
+  "together.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "1d619f9c2124bc5f16c26ca1831190c3475bb6a7",
+    "markedAt": "2026-11-27T00:32:38.769Z"
+  },
+  "together.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "1652dd23efbca7da6e699c7df1b732c90a4b899a",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "tomorrow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8910a500d612e51313a627d99f08a5bbc687269e",
+    "markedAt": "2026-11-27T00:38:16.687Z"
+  },
+  "tomorrow.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "645c34ac0962a03456f8cc97ba63d5c8d1df84b4",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "too.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "600c7bd6b5e372e8c0ef8536f1763d8779bf616d",
+    "markedAt": "2026-11-26T21:54:05.814Z"
+  },
+  "too.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2420e3d82b4fa75fb26c8e647e5f38f62eb9e262",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "top.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "95595ab7a76bdb675d1fb4e2dabe914ac65d7051",
+    "markedAt": "2026-11-27T00:34:26.764Z"
+  },
+  "top.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a0966f6f7b105d666c7f17381fdca4d7ee19eab0",
+    "markedAt": "2026-11-27T01:05:12.377Z"
+  },
+  "touch.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b5ba484b4c1cdff0c9c9790cad92130054c29aa9",
+    "markedAt": "2026-11-27T00:56:04.209Z"
+  },
+  "touch.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "54ec8977c0859bfb69ccfd13aee31951ce88f02a",
+    "markedAt": "2026-11-27T01:05:18.400Z"
+  },
+  "toward.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6bad0c5a2fad6d4f2a07473a47204f1b071d9623",
+    "markedAt": "2026-11-27T00:34:59.169Z"
+  },
+  "toward.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9a1fbfc5687c889501d7b151517cb98031c687b8",
+    "markedAt": "2026-11-27T00:49:00.456Z"
+  },
+  "town.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "62c48f2ee751d215efed76d56627b94d677b2072",
+    "markedAt": "2026-11-27T00:55:19.957Z"
+  },
+  "town.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6bd0a6c94614941fa1d6923cfe29f1a1ec3d24e4",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "train.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "85fdb0d24d519ed491afad27d1bb12a38e58b378",
+    "markedAt": "2026-11-27T00:32:33.879Z"
+  },
+  "train.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "49cc1c261601125695a94af6a2467dcdefcb061e",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "travel.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e1bff28fe53fab111d20e03357979b0cec09e2e3",
+    "markedAt": "2026-11-27T00:36:30.816Z"
+  },
+  "travel.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "590f1af332e50744a7b44ca0d5d3b0c045924a01",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "tree.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8fadbb9e5027d37224ad51bc29839faabda87d1a",
+    "markedAt": "2026-11-27T00:55:53.178Z"
+  },
+  "tree.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f60fb8f3cd7f74fefe1e3b9ceecbbb7e34d34e77",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "trip.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "376ab0aa303af8e96d8fdc2766a0556e6be4a9a0",
+    "markedAt": "2026-11-27T00:38:37.393Z"
+  },
+  "trip.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "c09d7993367f0f117a1d93dcb238a8f0d5edc395",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "try.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "94af6b46c7a20bff9735b427f7b9ac087d6b373f",
+    "markedAt": "2026-11-27T00:29:58.657Z"
+  },
+  "try.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0c59efaaf0ad2ffa1d1a6fcf4d4d58e91f77cf47",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "turn.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "a2812382218691ab79591e83af45c30b63490428",
+    "markedAt": "2026-11-27T00:54:39.097Z"
+  },
+  "turn.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7a3d10b7cdf8683c3ad5d165e49b04b39ca5bc17",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "type.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "046bff4a4ac4f6a9d7330c614ee0d7215777ff64",
+    "markedAt": "2026-11-27T00:34:43.999Z"
+  },
+  "type.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "690f439caaeeff5ccb9b90740336538e148119d8",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "under.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "7d4e51ac9048e8d0258bc30e1898c16afccb521f",
+    "markedAt": "2026-11-27T00:43:25.685Z"
+  },
+  "under.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "ecbea34b551268112a7daee97f55020594f2aefd",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "understand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "97b12ea06c9f638b863dc8f1a19b6d1b65badbe2",
+    "markedAt": "2026-11-27T00:31:09.413Z"
+  },
+  "understand.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f470a42570ff89eab180bda7b72a1673ebad962e",
+    "markedAt": "2026-11-27T01:18:57.966Z"
+  },
+  "until.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "50d42f0d1f98844c8b37cb851a2bd416dae62c12",
+    "markedAt": "2026-11-27T00:31:44.853Z"
+  },
+  "until.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6f77e254be1b0c720f8ddaf025ba196b2b699b92",
+    "markedAt": "2026-11-27T01:19:00.268Z"
+  },
+  "use.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "dcb291faf8db6ff9414bd2322570e9811f029447",
+    "markedAt": "2026-11-27T00:54:06.263Z"
+  },
+  "use.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "219c922b89a1252ca8e0a9d05da89605b751c41e",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "usually.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "04e8067be84bcb3624951cdb4c4c7af70c5c58dc",
+    "markedAt": "2026-11-27T00:55:48.552Z"
+  },
+  "usually.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "202294a8897db16e798cca33a0b0992d8e1a96e7",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "very.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "356768b8d0de1f6e9c9c41245aae5d2c43042bad",
+    "markedAt": "2026-11-26T21:49:08.872Z"
+  },
+  "very.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "10c5c4dd865fe993a496b91a12c118067fe3891f",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "village.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d5eaad6263390519b3679708739455af8e0290d2",
+    "markedAt": "2026-11-27T00:57:48.853Z"
+  },
+  "village.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0fc10129ed21f6ed7c99dcbcc3c8a89393f4ff59",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "visit.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "41e91fc65a5b9adcaa8cd9b188095563be300945",
+    "markedAt": "2026-11-27T00:33:12.887Z"
+  },
+  "visit.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "6e8756433fe372965d68046af960b169cbb172f8",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "wait.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d0d588dc4b5423c81fd6c85592d4b2722c9fd770",
+    "markedAt": "2026-11-27T00:34:55.447Z"
+  },
+  "wait.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "58ee92bed8de4ef33ccf229ebb716bcaa9f48c33",
+    "markedAt": "2026-11-27T01:19:40.996Z"
+  },
+  "walk.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "019fb0d7a39ae7e7a93654de46676f09bca7f920",
+    "markedAt": "2026-11-27T00:55:13.324Z"
+  },
+  "walk.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "7365f644a5a876cca797d01e5376845b74d6e435",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "want.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5d77a3a2288d9a562c453ce73be289ad2807755b",
+    "markedAt": "2026-11-27T00:29:38.315Z"
+  },
+  "want.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "3c89ac26f3decdc691706d88f95f37638790126d",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "war.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5b1e6463b8e63e3d4ff87dea1b66ff3ba7cdfdc9",
+    "markedAt": "2026-11-27T00:35:41.094Z"
+  },
+  "war.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5e2012cab3dd65fffabaa342ebb8d984bea225d8",
+    "markedAt": "2026-11-27T01:05:13.659Z"
+  },
+  "watch.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "f94297cb50cfa63e1ab7e33d867e8ca141d6bac5",
+    "markedAt": "2026-11-27T00:33:10.730Z"
+  },
+  "watch.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "8283e9cb37f1c562cf1a58a43a660f60029015e0",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "water.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "42c78aabd846ae629baa41254b192181f190759b",
+    "markedAt": "2026-11-27T00:33:03.178Z"
+  },
+  "water.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "173fa06671c3652bcc66b3c30aa6206b215b9ec5",
+    "markedAt": "2026-11-27T01:19:40.995Z"
+  },
+  "way.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "5891bfe4e8a89f035b17aee2ea73e0f79bb55d04",
+    "markedAt": "2026-11-26T21:50:34.339Z"
+  },
+  "way.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "63f0cee1068831ae829e3f5e76cdd84ea837f16d",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "wear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "065a9dbe9b4cf5f78e1ca60baa484db3b838f198",
+    "markedAt": "2026-11-27T00:36:58.400Z"
+  },
+  "wear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "fe04956bb4febd761d927acd04919ac3501477ac",
+    "markedAt": "2026-11-27T01:05:17.895Z"
+  },
+  "week.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "0ff7c0ed22a6f8d7fa417f6b2ff4d768038726e3",
+    "markedAt": "2026-11-26T22:00:41.160Z"
+  },
+  "week.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "dd109ead9d0322decc85ed0abc9fcc8166e9ced3",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "weekend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "faaaca03d78785965766e83b1e4eb89ce5a41a9e",
+    "markedAt": "2026-11-27T00:39:05.795Z"
+  },
+  "weekend.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "67d5ae44288fb470fcd8b1ae0e0d9c55aeb3c0b7",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "weight.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6110ad57e9bfa944c0e6f7f42cc0afc1f377ef50",
+    "markedAt": "2026-11-27T00:39:17.943Z"
+  },
+  "weight.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "58ee92bed8de4ef33ccf229ebb716bcaa9f48c33",
+    "markedAt": "2026-11-27T01:19:40.999Z"
+  },
+  "when.sentence.m4a": {
+    "status": "ok",
+    "note": "\"is\" is missing \"s\" sound",
+    "sound": "aaa0fe4e00e93697086b365d1afbad99d9ca0b4b",
+    "markedAt": "2026-11-27T00:54:05.027Z"
+  },
+  "when.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "268477dafcde70625e20d11c6770b09312af8ccc",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "where.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9705a5a497d06629404b55677e29697bf5c1d370",
+    "markedAt": "2026-11-27T00:54:11.400Z"
+  },
+  "where.word.m4a": {
+    "status": "ok",
+    "note": "Bad pronounced",
+    "sound": "3e121e9b5d84582c5738bdbecaef6463736f8323",
+    "markedAt": "2026-11-27T01:05:04.375Z"
+  },
+  "while.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "d70229dbd504ad3a40539bd5cb1e04c60becbb23",
+    "markedAt": "2026-11-26T22:00:31.813Z"
+  },
+  "while.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "e4c2fa061013ae6cac141e2ee5c669ff7fbc021d",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "white.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "76cd3eabcdb4d0b292481af113364ec7a8b1c151",
+    "markedAt": "2026-11-27T00:36:17.324Z"
+  },
+  "white.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "9254ee4ae69253531cd6c77ed982cd7ade693274",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "whole.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "169ec85e3f405047f898471bdc95baeb66e884dc",
+    "markedAt": "2026-11-27T00:57:47.126Z"
+  },
+  "whole.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c7b35b1ace22ded3e26ba1f8d5f0f04a49623393",
+    "markedAt": "2026-11-27T00:48:56.286Z"
+  },
+  "why.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "9bc8cc8af85e3266768e10f6f8cfbb4c841ff3f0",
+    "markedAt": "2026-11-27T00:54:31.069Z"
+  },
+  "why.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "b6ae7e0f076e353bb1ec9e522393887df3568405",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "wide.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "eee8c950f001ab6fa5c3d723f2af69ef1e0e60a7",
+    "markedAt": "2026-11-27T00:38:22.481Z"
+  },
+  "wide.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "07b8facbaa9b2ebea0f1f624d01a426a5f9498ca",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "wife.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "bd457c0bc50805d725244719780ba52da703afed",
+    "markedAt": "2026-11-27T00:37:27.318Z"
+  },
+  "wife.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "433c4af5947d844ed612681971ab2d78184ec1c4",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "window.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "801072d2979a1d6089792d17c1b3759f538a43de",
+    "markedAt": "2026-11-27T00:38:17.578Z"
+  },
+  "window.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "f066d37b19161ace15d397df05526988c341e92e",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "wish.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b3a4147a67d512c279ad86b417bc65352fb8a16d",
+    "markedAt": "2026-11-27T00:55:40.212Z"
+  },
+  "wish.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "22f4aacc93459fe7489975a3f1ce0eb42cae2f3e",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "without.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6071325d5717280c477514637bca032e8d701624",
+    "markedAt": "2026-11-27T00:54:44.609Z"
+  },
+  "without.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "88d007a38699d0a04c0b89f71ef274a9e3ac9313",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "woman.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "c7fe65d98082e8ddecfcf2abba97d2f492c5543e",
+    "markedAt": "2026-11-27T00:54:32.509Z"
+  },
+  "woman.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4580e898f2dad179d7ebdab7b4f6f088e7561d11",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "word.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4ca26eabfc8e1149504004278572eafcd20550f0",
+    "markedAt": "2026-11-27T00:54:45.658Z"
+  },
+  "word.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "4407f55e0c07c583ae1e1a0c3371a38a1ab0e97b",
+    "markedAt": "2026-11-27T01:19:40.994Z"
+  },
+  "work.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "6a5fa324d08b2bc00c9da70698adc42f97f0232e",
+    "markedAt": "2026-11-26T21:49:35.621Z"
+  },
+  "work.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "fcbedc00dd93ba90df3e668a72e375e47d335017",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "world.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "628e5bb03baaf2f8c7fa6c6c44036409e911e558",
+    "markedAt": "2026-11-26T22:00:34.903Z"
+  },
+  "world.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "482cc834fa3e87496baaa6c7ce6ff058315460fa",
+    "markedAt": "2026-11-27T01:19:40.993Z"
+  },
+  "worry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "b5a7df78e6766535b41c2d5ee8f625bc424206e7",
+    "markedAt": "2026-11-27T00:37:56.339Z"
+  },
+  "worry.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bc416cd7a0d953b4a157e2bdfd35fcab3724f465",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "write.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "4d4cab526044275365e0d75b193efd0abe527018",
+    "markedAt": "2026-11-27T00:29:57.214Z"
+  },
+  "write.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "2b92deeedc1dde64202ba477e7daa3b6a6b9e99c",
+    "markedAt": "2026-11-27T01:19:40.992Z"
+  },
+  "wrong.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ddfaa577440ee93023752858ef3b70a8e72c3f36",
+    "markedAt": "2026-11-27T00:37:15.752Z"
+  },
+  "wrong.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "bbe084f3a53a2633ce762c61080c1edc4d09555c",
+    "markedAt": "2026-11-27T01:19:40.997Z"
+  },
+  "year.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "ad679c9c1628b4f971f88afeb7a246ffe14de608",
+    "markedAt": "2026-11-26T21:48:58.063Z"
+  },
+  "year.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "0dbd41af212dc9e3918296b5feb86f242fa17b30",
+    "markedAt": "2026-11-27T01:19:40.991Z"
+  },
+  "yesterday.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "8ba372a897138d7e810bf00e28c6990a5d72932b",
+    "markedAt": "2026-11-27T00:38:15.712Z"
+  },
+  "yesterday.word.m4a": {
+    "status": "ok",
+    "note": "Approved by Lars in chat after listening (all good)",
+    "sound": "696326e704134cc0cba2331dbce17bbf4d9f5eb3",
+    "markedAt": "2026-11-27T01:19:40.998Z"
+  },
+  "young.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "e6c813e01dc80d90ad3951f6ff949d017f91ba73",
+    "markedAt": "2026-11-27T00:31:04.006Z"
+  },
+  "young.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sound": "2caab8a30e0f08f90776097c2a886b556b0c2dc9",
+    "markedAt": "2026-11-27T01:18:56.946Z"
+  }
+}
