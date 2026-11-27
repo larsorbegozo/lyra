@@ -147,7 +147,7 @@
         background: var(--bad);
         color: var(--card);
       }
-      input[type="text"] {
+      input[type='text'] {
         font: inherit;
         width: 100%;
         min-height: 48px;
@@ -254,19 +254,9 @@
           <button class="ok" id="markOk">Good</button>
           <button class="bad" id="markBad">Bad</button>
         </div>
-        <input
-          type="text"
-          id="note"
-          placeholder="What is wrong? (optional)"
-          maxlength="300"
-        />
-        <label class="toggle"
-          ><input type="checkbox" id="autoplay" checked /> Play each clip when
-          it opens</label
-        >
-        <div class="keys muted">
-          Keys: Space play · G good · B bad · ← → move · N note
-        </div>
+        <input type="text" id="note" placeholder="What is wrong? (optional)" maxlength="300" />
+        <label class="toggle"><input type="checkbox" id="autoplay" checked /> Play each clip when it opens</label>
+        <div class="keys muted">Keys: Space play · G good · B bad · ← → move · N note</div>
       </section>
       <p class="muted" id="empty" hidden>Nothing in this list.</p>
 
@@ -276,16 +266,16 @@
     <audio id="audio" preload="auto"></audio>
     <script>
       const FILTERS = [
-        ["todo", "To review"],
-        ["bad", "Bad"],
-        ["changed", "Changed"],
-        ["ok", "Good"],
-        ["all", "All"],
+        ['todo', 'To review'],
+        ['bad', 'Bad'],
+        ['changed', 'Changed'],
+        ['ok', 'Good'],
+        ['all', 'All'],
       ];
       const $ = (id) => document.getElementById(id);
       let clips = [];
       let marks = {};
-      let filter = "todo";
+      let filter = 'todo';
       let currentFile = null;
       let saving = false;
 
@@ -302,59 +292,52 @@
         } catch {}
       }
 
-      // A mark made on other bytes than the clip has now means the clip was rendered again since.
+      // A mark made on another sound than the clip has now means the clip changed since.
       function state(clip) {
         const mark = marks[clip.file];
-        if (mark === undefined) return "todo";
-        if (mark.sha1 !== clip.sha1) return "changed";
+        if (mark === undefined) return 'todo';
+        if (mark.sound !== clip.sound) return 'changed';
         return mark.status;
       }
+      // "To review" holds both what was never marked and what changed since it was.
+      function inList(clip, key) {
+        if (key === 'all') return true;
+        const current = state(clip);
+        return current === key || (key === 'todo' && current === 'changed');
+      }
       function visible() {
-        if (filter === "all") return clips;
-        if (filter === "todo")
-          return clips.filter((clip) =>
-            ["todo", "changed"].includes(state(clip)),
-          );
-        return clips.filter((clip) => state(clip) === filter);
+        return clips.filter((clip) => inList(clip, filter));
       }
 
       async function load() {
-        const response = await fetch("/data");
+        const response = await fetch('/data');
         const data = await response.json();
         clips = data.clips;
         marks = data.marks;
-        $("title").textContent = `Audio review · ${data.pack}`;
-        filter = stored("filter", "todo");
+        $('title').textContent = `Audio review · ${data.pack}`;
+        filter = stored('filter', 'todo');
         const list = visible();
-        const remembered = stored("current", null);
-        currentFile = list.some((clip) => clip.file === remembered)
-          ? remembered
-          : (list[0]?.file ?? null);
+        const remembered = stored('current', null);
+        currentFile = list.some((clip) => clip.file === remembered) ? remembered : (list[0]?.file ?? null);
         render(false);
       }
 
       function render(play) {
         const counts = { todo: 0, ok: 0, bad: 0, changed: 0 };
         for (const clip of clips) counts[state(clip)] += 1;
-        $("counts").textContent =
+        $('counts').textContent =
           `${counts.ok} good · ${counts.bad} bad · ${counts.changed} changed · ${counts.todo} left`;
-        $("progress").style.width =
-          `${(100 * (counts.ok + counts.bad)) / Math.max(1, clips.length)}%`;
+        $('progress').style.width = `${(100 * (counts.ok + counts.bad)) / Math.max(1, clips.length)}%`;
 
-        $("filters").replaceChildren(
+        $('filters').replaceChildren(
           ...FILTERS.map(([key, label]) => {
-            const button = document.createElement("button");
-            const count =
-              key === "all"
-                ? clips.length
-                : key === "todo"
-                  ? counts.todo + counts.changed
-                  : counts[key];
+            const button = document.createElement('button');
+            const count = clips.filter((clip) => inList(clip, key)).length;
             button.textContent = `${label} (${count})`;
-            button.className = key === filter ? "on" : "";
+            button.className = key === filter ? 'on' : '';
             button.onclick = () => {
               filter = key;
-              store("filter", key);
+              store('filter', key);
               currentFile = visible()[0]?.file ?? null;
               render(false);
             };
@@ -363,25 +346,19 @@
         );
 
         const list = visible();
-        $("list").replaceChildren(
+        $('list').replaceChildren(
           ...list.map((clip) => {
-            const item = document.createElement("li");
-            item.className = clip.file === currentFile ? "current" : "";
-            const dot = document.createElement("span");
+            const item = document.createElement('li');
+            item.className = clip.file === currentFile ? 'current' : '';
+            const dot = document.createElement('span');
             dot.className = `dot ${state(clip)}`;
-            const text = document.createElement("span");
-            text.className = "t";
-            text.textContent =
-              clip.kind === "word" ? clip.term : `   ${clip.text}`;
-            const kind = document.createElement("span");
-            kind.className = "muted";
-            const sense = clip.wordId.split(".").slice(2).join(".");
-            kind.textContent =
-              clip.kind === "word"
-                ? sense === ""
-                  ? ""
-                  : `#${sense}`
-                : "sentence";
+            const text = document.createElement('span');
+            text.className = 't';
+            text.textContent = clip.kind === 'word' ? clip.term : `   ${clip.text}`;
+            const kind = document.createElement('span');
+            kind.className = 'muted';
+            const sense = clip.wordId.split('.').slice(2).join('.');
+            kind.textContent = clip.kind === 'word' ? (sense === '' ? '' : `#${sense}`) : 'sentence';
             item.append(dot, text, kind);
             item.onclick = () => open(clip.file, true);
             return item;
@@ -389,55 +366,41 @@
         );
 
         const clip = clips.find((candidate) => candidate.file === currentFile);
-        $("player").hidden = clip === undefined;
-        $("empty").hidden = clip !== undefined;
+        $('player').hidden = clip === undefined;
+        $('empty').hidden = clip !== undefined;
         if (clip === undefined) return;
-        store("current", clip.file);
+        store('current', clip.file);
         const mark = marks[clip.file];
-        $("kind").textContent =
-          clip.kind === "word"
-            ? `Word · ${clip.wordId}`
-            : `Example sentence · ${clip.term}`;
-        $("text").textContent = clip.text;
-        $("text").className = `text ${clip.kind}`;
-        $("meta").textContent =
-          clip.kind === "word"
-            ? clip.translations.join(" ; ")
-            : (clip.translation ?? "");
+        $('kind').textContent = clip.kind === 'word' ? `Word · ${clip.wordId}` : `Example sentence · ${clip.term}`;
+        $('text').textContent = clip.text;
+        $('text').className = `text ${clip.kind}`;
+        $('meta').textContent = clip.kind === 'word' ? clip.translations.join(' ; ') : (clip.translation ?? '');
         const warnings = [];
-        if (state(clip) === "changed")
-          warnings.push(
-            `Rendered again since you marked it ${mark.status === "ok" ? "good" : "bad"}.`,
-          );
-        if (clip.sameAudioAs.length > 0)
-          warnings.push(`Same audio as: ${clip.sameAudioAs.join(", ")}.`);
-        $("warn").textContent = warnings.join(" ");
-        const current = state(clip) === "changed" ? undefined : mark?.status;
-        $("markOk").className = `ok ${current === "ok" ? "on" : ""}`;
-        $("markBad").className = `bad ${current === "bad" ? "on" : ""}`;
-        if (document.activeElement !== $("note"))
-          $("note").value = mark?.note ?? "";
-        document.documentElement.style.setProperty(
-          "--sticky",
-          `${$("player").offsetHeight + 8}px`,
-        );
-        if (play)
-          for (const item of $("list").children)
-            if (item.className === "current")
-              item.scrollIntoView({ block: "nearest" });
-        if (play) playCurrent();
+        if (state(clip) === 'changed')
+          warnings.push(`Changed since you marked it ${mark.status === 'ok' ? 'good' : 'bad'}.`);
+        if (clip.sameAudioAs.length > 0) warnings.push(`Same audio as: ${clip.sameAudioAs.join(', ')}.`);
+        $('warn').textContent = warnings.join(' ');
+        const current = state(clip) === 'changed' ? undefined : mark?.status;
+        $('markOk').className = `ok ${current === 'ok' ? 'on' : ''}`;
+        $('markBad').className = `bad ${current === 'bad' ? 'on' : ''}`;
+        if (document.activeElement !== $('note')) $('note').value = mark?.note ?? '';
+        document.documentElement.style.setProperty('--sticky', `${$('player').offsetHeight + 8}px`);
+        if (play) {
+          $('list').querySelector('li.current')?.scrollIntoView({ block: 'nearest' });
+          playCurrent();
+        }
       }
 
       function playCurrent() {
         if (currentFile === null) return;
-        const audio = $("audio");
-        audio.src = `/audio/${encodeURIComponent(currentFile)}?v=${clips.find((clip) => clip.file === currentFile)?.sha1}`;
+        const audio = $('audio');
+        audio.src = `/audio/${encodeURIComponent(currentFile)}?v=${clips.find((clip) => clip.file === currentFile)?.sound}`;
         audio.play().catch(() => {});
       }
 
       function open(file, play) {
         currentFile = file;
-        render(play && $("autoplay").checked);
+        render(play && $('autoplay').checked);
       }
 
       function move(step) {
@@ -454,15 +417,15 @@
         const file = currentFile;
         const index = visible().findIndex((clip) => clip.file === file);
         try {
-          const response = await fetch("/marks", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ file, status, note: $("note").value }),
+          const response = await fetch('/marks', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ file, status, note: $('note').value }),
           });
           if (!response.ok) throw new Error(String(response.status));
           marks = (await response.json()).marks;
         } catch {
-          alert("Could not save the mark. Is review-audio.mjs still running?");
+          alert('Could not save the mark. Is review-audio.mjs still running?');
           return;
         } finally {
           saving = false;
@@ -470,38 +433,30 @@
         // In "To review" the marked clip leaves the list, so the next one is at the same index.
         const after = visible();
         const stays = after.some((clip) => clip.file === file);
-        const nextClip = stays
-          ? after[index + 1]
-          : after[Math.min(index, after.length - 1)];
-        $("note").value = "";
+        const nextClip = stays ? after[index + 1] : after[Math.min(index, after.length - 1)];
+        $('note').value = '';
         if (nextClip === undefined) render(false);
         else open(nextClip.file, true);
       }
 
-      $("play").onclick = playCurrent;
-      $("prev").onclick = () => move(-1);
-      $("next").onclick = () => move(1);
-      $("markOk").onclick = () => mark("ok");
-      $("markBad").onclick = () => mark("bad");
-      $("autoplay").checked = stored("autoplay", "true") === "true";
-      $("autoplay").onchange = () =>
-        store("autoplay", String($("autoplay").checked));
-      $("note").onkeydown = (event) => {
-        if (event.key === "Enter") mark("bad");
-        if (event.key === "Escape") $("note").blur();
+      $('play').onclick = playCurrent;
+      $('prev').onclick = () => move(-1);
+      $('next').onclick = () => move(1);
+      $('markOk').onclick = () => mark('ok');
+      $('markBad').onclick = () => mark('bad');
+      $('autoplay').checked = stored('autoplay', 'true') === 'true';
+      $('autoplay').onchange = () => store('autoplay', String($('autoplay').checked));
+      $('note').onkeydown = (event) => {
+        if (event.key === 'Enter') mark('bad');
+        if (event.key === 'Escape') $('note').blur();
       };
       document.onkeydown = (event) => {
-        if (
-          event.target instanceof HTMLInputElement ||
-          event.metaKey ||
-          event.ctrlKey
-        )
-          return;
+        if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey) return;
         const actions = {
-          " ": playCurrent,
-          g: () => mark("ok"),
-          b: () => mark("bad"),
-          n: () => $("note").focus(),
+          ' ': playCurrent,
+          g: () => mark('ok'),
+          b: () => mark('bad'),
+          n: () => $('note').focus(),
           ArrowLeft: () => move(-1),
           ArrowRight: () => move(1),
         };

@@ -20,11 +20,9 @@ instead. Every render uses these. The keys:
 - `keepLastPart`: say `text` and keep only what follows its longest pause. Kokoro says some words much better inside a
   phrase: {"high.word.m4a": {"text": "Say this word. High.", "keepLastPart": true}}. The phrase is in the target language.
 - `phonemes`: the exact sounds to say, instead of `text`, for a word the converter reads wrongly (for example "lives" in
-  "we live" read as the plural of "life"). The script prints nothing about it, so take the starting point from
-  `Kokoro.tokenizer.phonemize` and correct it by hand.
+  "my family lives" read as the plural of "life"). Start from `Kokoro.tokenizer.phonemize` and correct it by hand.
 
-Pass --fixes to render every clip listed there again, or --only with file names to render just those. Rendering a clip
-again changes its file even when it sounds the same, so the review page asks to hear it again.
+After changing a fix, pass --only with the clips' file names to render them again.
 """
 
 import argparse
@@ -78,7 +76,7 @@ def read_fixes(pack_dir: Path, clips: set[str]) -> dict[str, dict]:
     return fixes
 
 
-def last_part(samples: numpy.ndarray, rate: int) -> numpy.ndarray:
+def last_part(samples: numpy.ndarray, rate: int, clip: str) -> numpy.ndarray:
     """What follows the longest pause of a recording, faded at both ends."""
     frame = rate // 100
     levels = numpy.array(
@@ -88,7 +86,7 @@ def last_part(samples: numpy.ndarray, rate: int) -> numpy.ndarray:
     gaps = numpy.diff(loud)
     longest = int(numpy.argmax(gaps))
     if gaps[longest] * frame < MIN_PAUSE_SECONDS * rate:
-        raise SystemExit("`keepLastPart`: the phrase has no pause to cut at. Try another phrase.")
+        raise SystemExit(f"{clip}: the phrase has no pause to cut at. Try another phrase.")
     margin = int(CUT_MARGIN_SECONDS * rate)
     part = samples[max(0, loud[longest + 1] * frame - margin) : (loud[-1] + 1) * frame + margin].copy()
     fade = int(CUT_FADE_SECONDS * rate)
@@ -101,14 +99,13 @@ def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path,
     name, language = voice
     text = fix.get("text", text)
     speed = fix.get("speed", SPEED)
-    if fix.get("keepLastPart"):
-        samples, rate = kokoro.create(
-            text, voice=name, speed=speed, lang=language, sentence_pause=PHRASE_SENTENCE_PAUSE
-        )
-        samples = last_part(samples, rate)
-    else:
-        said = fix.get("phonemes", text)
-        samples, rate = kokoro.create(said, voice=name, speed=speed, lang=language, is_phonemes="phonemes" in fix)
+    keep_last_part = fix.get("keepLastPart", False)
+    pause = {"sentence_pause": PHRASE_SENTENCE_PAUSE} if keep_last_part else {}
+    samples, rate = kokoro.create(
+        fix.get("phonemes", text), voice=name, speed=speed, lang=language, is_phonemes="phonemes" in fix, **pause
+    )
+    if keep_last_part:
+        samples = last_part(samples, rate, destination.name)
     wav = destination.with_suffix(".wav")
     soundfile.write(wav, samples, rate)
     try:
@@ -126,7 +123,6 @@ def main() -> None:
     parser.add_argument("pack", help="pack folder name under content/packs, for example en-es")
     which = parser.add_mutually_exclusive_group()
     which.add_argument("--force", action="store_true", help="render clips that already exist again")
-    which.add_argument("--fixes", action="store_true", help=f"render only the clips listed in {FIXES_FILE} again")
     which.add_argument("--only", nargs="+", metavar="FILE", help="render only these clips again, by file name")
     args = parser.parse_args()
 
@@ -150,14 +146,13 @@ def main() -> None:
 
     clips = {destination.name for _, destination in jobs}
     fixes = read_fixes(pack_dir, clips)
-    chosen = set(args.only or (fixes if args.fixes else ()))
-    if unknown := chosen - clips:
-        raise SystemExit(f"The pack has no clip named {', '.join(sorted(unknown))}.")
-    if args.only or args.fixes:
-        jobs = [job for job in jobs if job[1].name in chosen]
+    if args.only:
+        if unknown := set(args.only) - clips:
+            raise SystemExit(f"The pack has no clip named {', '.join(sorted(unknown))}.")
+        jobs = [job for job in jobs if job[1].name in args.only]
 
     for done, (text, destination) in enumerate(jobs, start=1):
-        if destination.exists() and not (args.force or args.fixes or args.only):
+        if destination.exists() and not (args.force or args.only):
             continue
         render(kokoro, text, voice, destination, fixes.get(destination.name, {}))
         if done % 50 == 0:

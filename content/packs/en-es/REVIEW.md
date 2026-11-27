@@ -20,8 +20,8 @@ is in `audio-fixes.json`:
 
 How to review new or changed clips: run `npm run review:audio -- en-es` and open http://localhost:4321 (add `--lan` to
 open it on a phone over the same Wi-Fi). It saves each Good / Bad mark with an optional note, and never touches the app
-or the learner's progress. A clip rendered again after it was marked shows as "Changed" until it is heard again; Kokoro
-gives the same sound for the same input, so only a changed fix changes what you hear.
+or the learner's progress. A clip that sounds different from when it was marked shows as "Changed" until it is heard again.
+Kokoro gives the same sound for the same input, so only a changed text, fix, voice or model changes what you hear.
 
 ## Examples use the word as it is taught (rule from Lars, 26 November 2026)
 

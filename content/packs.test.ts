@@ -5,9 +5,9 @@ import type { Pack } from '@/core/packs';
 import { importPack } from '@/data/import-pack';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
+import { splitExample } from '@/features/games/complete-sentence/round';
 
 import { buildPack, bundledAudioModule, examplesTable, packFolders } from './scripts/pack-source.cjs';
-import { splitExample } from '../src/features/games/complete-sentence/round';
 
 // Runs from the repository root (npm test). Every pack in content/packs must be valid and must match its sources.
 const PACKS_DIR = 'content/packs';
