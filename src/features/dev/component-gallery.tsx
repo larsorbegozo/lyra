@@ -14,6 +14,8 @@ import type { AnswerTileState } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
 import { ChoiceList } from '@/ui/choice-list';
+import { Constellation } from '@/ui/constellation';
+import type { SkyStar } from '@/ui/constellation';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
 import type { AnswerOutcome } from '@/ui/feedback-sheet';
 import { MascotSlot } from '@/ui/mascot-slot';
@@ -26,6 +28,18 @@ import { ThemedText } from '@/ui/themed-text';
 
 const tileStates: readonly AnswerTileState[] = ['idle', 'selected', 'correct', 'wrong', 'disabled'];
 const SESSION_SIZE = 20;
+/** One star of each look a word can have (design/DESIGN.md §9), left to right, so all of them can be seen on the phone. */
+const sampleStars: readonly SkyStar[] = (
+  [
+    ['new', false],
+    ['learning', false],
+    ['familiar', false],
+    ['mastered', false],
+    ['familiar', true],
+    ['mastered', true],
+  ] as const
+).map(([state, due], i) => ({ id: `${state}-${String(due)}`, state, due, x: (i + 0.5) / 6, y: i % 2 === 0 ? 0.42 : 0.58 }));
+const sampleLines = sampleStars.slice(1).map((star, i) => [sampleStars[i].id, star.id] as const);
 const segments = [10, 20, 30].map((value) => ({ value, label: String(value) }));
 
 const longest = (words: readonly StoredWord[], text: (word: StoredWord) => string) =>
@@ -71,7 +85,7 @@ export function ComponentGallery() {
 
 function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, radius } = useTheme();
   const insets = useSafeAreaInsets();
   const words = useSampleWords();
   const { play, isPlaying } = useClipPlayer();
@@ -142,6 +156,14 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
           <MascotSlot size="md" />
         </View>
 
+        <ThemedText variant="title">{t('dev.stars')}</ThemedText>
+        <ThemedText variant="caption" color="textMuted">
+          {t('dev.starsHint')}
+        </ThemedText>
+        <View style={[styles.stars, { backgroundColor: colors.sky, borderRadius: radius.xl }]}>
+          <Constellation stars={sampleStars} lines={sampleLines} aspectRatio={2.2} accessibilityLabel={t('dev.starsHint')} />
+        </View>
+
         <ThemedText variant="title">{t('dev.tiles')}</ThemedText>
         <ThemedText variant="caption" color="textMuted">
           {t('dev.tilesHint')}
@@ -189,5 +211,6 @@ const styles = StyleSheet.create({
   pair: { flexDirection: 'row', gap: space.s3 },
   half: { flex: 1 },
   sky: { aspectRatio: 1 },
+  stars: { overflow: 'hidden' },
   sheetArea: { position: 'absolute', start: 0, end: 0, bottom: 0 },
 });

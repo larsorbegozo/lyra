@@ -107,8 +107,8 @@ const BASE_LEVEL: Record<WordState, StarLevel> = { new: 0, learning: 1, familiar
 const STEP_DOWN: Record<StarLevel, StarLevel> = { 0: 0, 1: 0, 2: 1, 3: 2 };
 
 /**
- * How bright a star is, from 0 (a dim outline) to 3 (bright gold with a halo): the word's state, one step dimmer while a
- * review is waiting. A word never studied has nothing to dim. 🔒 Never brighter than the data supports (DESIGN §9).
+ * How bright a star is, from 0 (a dim outline) to 3 (a bright gold star with eight points): the word's state, one step
+ * dimmer while a review is waiting. A word never studied has nothing to dim. 🔒 Never brighter than the data supports (DESIGN §9).
  */
 export function starLevel(state: WordState, due: boolean): StarLevel {
   const base = BASE_LEVEL[state];
