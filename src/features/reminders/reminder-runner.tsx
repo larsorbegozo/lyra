@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
+import { coalesce } from '@/core/background/background-task';
 import { useDatabase } from '@/features/startup/database-provider';
-import { createSyncer } from '@/features/sync/syncer';
 
 import { setReminderRequest } from './request-reminders';
 import { scheduleReminders } from './schedule-reminders';
@@ -17,7 +17,7 @@ export function ReminderRunner() {
   const { db } = useDatabase();
 
   useEffect(() => {
-    const request = createSyncer(
+    const request = coalesce(
       () => scheduleReminders(db, t, new Date()),
       'The reminders could not be scheduled; they will be tried again.',
     );

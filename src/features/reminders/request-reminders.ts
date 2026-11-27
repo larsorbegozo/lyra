@@ -1,14 +1,9 @@
-let current: (() => void) | null = null;
+import { createRequestSlot } from '@/core/background/background-task';
+
+const slot = createRequestSlot();
 
 /** Set by the reminder runner while it is mounted. */
-export function setReminderRequest(request: (() => void) | null): void {
-  current = request;
-}
+export const setReminderRequest = slot.set;
 
-/**
- * Asks for the reminders to be scheduled again, after something they depend on changed. Safe to call from anywhere, as
- * often as needed.
- */
-export function requestReminders(): void {
-  current?.();
-}
+/** Asks for the reminders to be scheduled again, after something they depend on changed. */
+export const requestReminders = slot.request;

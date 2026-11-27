@@ -16,23 +16,31 @@ interface TimeStepperProps {
 }
 
 /** A time of day moved in steps (design/DESIGN.md §11, TimeStepper). A screen reader hears the new time. */
-export function TimeStepper(props: TimeStepperProps) {
+export function TimeStepper({
+  label,
+  onEarlier,
+  onLater,
+  atEarliest,
+  atLatest,
+  earlierLabel,
+  laterLabel,
+}: TimeStepperProps) {
   return (
     <View style={styles.row}>
       <IconButton
         icon="chevronLeft"
-        accessibilityLabel={props.earlierLabel}
-        onPress={props.onEarlier}
-        disabled={props.atEarliest}
+        accessibilityLabel={earlierLabel}
+        onPress={onEarlier}
+        disabled={atEarliest}
       />
       <ThemedText variant="title" accessibilityLiveRegion="polite" style={[styles.time, tabularNumbers]}>
-        {props.label}
+        {label}
       </ThemedText>
       <IconButton
         icon="chevronRight"
-        accessibilityLabel={props.laterLabel}
-        onPress={props.onLater}
-        disabled={props.atLatest}
+        accessibilityLabel={laterLabel}
+        onPress={onLater}
+        disabled={atLatest}
       />
     </View>
   );
