@@ -52,19 +52,32 @@ describe('scheduleReminders', () => {
     });
   });
 
-  it('still schedules where the Android channel cannot be made', async () => {
+  /** Schedules as an Android phone would, and gives the channel the reminders were put on. */
+  async function androidChannel() {
     const os = Platform.OS;
     Platform.OS = 'android';
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-    jest.mocked(Notifications.setNotificationChannelAsync).mockRejectedValue(new Error('NullPointerException'));
-    const db = await database();
-    permission(true);
-    await saveReminderEnabled(db, true, noon);
-    await scheduleReminders(db, t, noon);
+    try {
+      const db = await database();
+      permission(true);
+      await saveReminderEnabled(db, true, noon);
+      await scheduleReminders(db, t, noon);
+    } finally {
+      Platform.OS = os;
+    }
     expect(scheduled()).toHaveLength(7);
-    expect(scheduled()[0]!.trigger).toMatchObject({ channelId: undefined });
+    return (scheduled()[0]!.trigger as { channelId?: string }).channelId;
+  }
+
+  it("uses Lyra's own Android channel", async () => {
+    expect(await androidChannel()).toBe('reminders');
+  });
+
+  it('still schedules where the Android channel cannot be made', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    jest.mocked(Notifications.setNotificationChannelAsync).mockRejectedValueOnce(new Error('NullPointerException'));
+    expect(await androidChannel()).toBeUndefined();
+    expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
-    Platform.OS = os;
   });
 
   it('only cancels when the reminder is off or the permission is gone', async () => {
