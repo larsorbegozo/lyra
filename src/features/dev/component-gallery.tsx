@@ -9,6 +9,8 @@ import { audioSource } from '@/data/audio-source';
 import { countWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { useClipPlayer } from '@/features/audio/use-clip-player';
+import type { DayResult } from '@/features/games/day-result';
+import { StreakBlock } from '@/features/games/streak-block';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
@@ -44,6 +46,15 @@ const sampleStars: readonly SkyStar[] = (
   ] as const
 ).map(([state, due], i) => ({ id: `${state}-${String(due)}`, state, due, x: (i + 0.5) / 6, y: i % 2 === 0 ? 0.42 : 0.58 }));
 const sampleLines = sampleStars.slice(1).map((star, i) => [sampleStars[i].id, star.id] as const);
+/** A week with each kind of day, for the results' streak block. */
+const sampleDay: DayResult = {
+  streak: { kind: 'ongoing', days: 4 },
+  goalReached: false,
+  week: (['counted', 'missed', 'counted', 'counted', 'pending', 'future', 'future'] as const).map((status, i) => ({
+    date: `2026-01-${String(5 + i).padStart(2, '0')}`,
+    status,
+  })),
+};
 const segments = [10, 20, 30].map((value) => ({ value, label: String(value) }));
 
 const longest = (words: readonly StoredWord[], text: (word: StoredWord) => string) =>
@@ -151,6 +162,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         </View>
         <GoalProgress progress={0.7} label={t('home.goal', { done: 14, goal: 20 })} />
         <GoalProgress progress={1} label={t('home.goalReached')} />
+        <StreakBlock day={sampleDay} />
 
         <ThemedText variant="title">{t('dev.segments')}</ThemedText>
         <SegmentedControl options={segments} value={segment} onChange={setSegment} accessibilityLabel={t('dev.segments')} />

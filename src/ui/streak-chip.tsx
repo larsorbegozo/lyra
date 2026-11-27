@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { Flame } from './icon';
 import { PressDown } from './press-down';
-import { space, spring, tabularNumbers, useTheme } from './theme';
+import { space, tabularNumbers, useTheme } from './theme';
 import { ThemedText } from './themed-text';
+import { usePop } from './use-pop';
 
 interface StreakChipProps {
   /** The count, already formatted for the interface language. */
@@ -17,28 +18,20 @@ interface StreakChipProps {
   onPress: () => void;
 }
 
-/** Size the chip springs back from when its count changes. */
-const POP_FROM = 0.92;
-
 /** The streak: a flame and the days in a row (design/DESIGN.md §11, StreakChip). */
 export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakChipProps) {
   const { colors, radius, size } = useTheme();
-  const reduceMotion = useReducedMotion();
-  const scale = useSharedValue(1);
+  const { style, pop } = usePop();
   const shownCount = useRef(count);
 
   // Pops when the count changes while on screen (coming back from a session), never on first appearance.
   useEffect(() => {
-    if (shownCount.current !== count && !reduceMotion) {
-      scale.value = POP_FROM;
-      scale.value = withSpring(1, spring.pop);
-    }
+    if (shownCount.current !== count) pop();
     shownCount.current = count;
-  }, [count, reduceMotion, scale]);
+  }, [count, pop]);
 
-  const motion = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
-    <Animated.View style={motion}>
+    <Animated.View style={style}>
       <PressDown
         onPress={onPress}
         accessibilityRole="button"

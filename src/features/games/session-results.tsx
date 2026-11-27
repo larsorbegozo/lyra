@@ -4,18 +4,23 @@ import { useTranslation } from 'react-i18next';
 
 import { skyLabel } from '@/features/constellation/sky-label';
 import { Constellation } from '@/ui/constellation';
+import { Icon } from '@/ui/icon';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
 
+import type { DayResult } from './day-result';
 import type { SessionSummary } from './session-summary';
+import { StreakBlock } from './streak-block';
 
 interface SessionResultsProps {
   correct: number;
   total: number;
-  /** Null when the sky could not be read: the results then show only the answers. */
+  /** Null when the sky could not be read: the results then show no constellation or gains from it. */
   summary: SessionSummary | null;
+  /** Null when the session was not recorded: the results then say nothing about the streak or the goal. */
+  day: DayResult | null;
   /** The buttons, right under the results so the whole block sits together in the middle of the screen. */
   actions: ReactNode;
 }
@@ -23,13 +28,22 @@ interface SessionResultsProps {
 /**
  * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the chapter's constellation, its stars
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
- * session gained, and the buttons.
+ * session gained, the week's streak, and the buttons.
  */
-export function SessionResults({ correct, total, summary, actions }: SessionResultsProps) {
+export function SessionResults({ correct, total, summary, day, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const chapter = summary?.sky?.chapter;
   const number = new Intl.NumberFormat(i18n.language);
+  const pills = [
+    summary !== null && summary.newWords > 0 && (
+      <Pill key="new" label={t('study.newWords', { count: summary.newWords })} color="primaryText" />
+    ),
+    summary !== null && summary.movedUp > 0 && (
+      <Pill key="up" label={t('study.movedUp', { count: summary.movedUp })} color="familiarText" />
+    ),
+    day?.goalReached === true && <Pill key="goal" label={t('study.goalReached')} color="starText" checked />,
+  ].filter(Boolean);
 
   return (
     <View style={styles.block}>
@@ -58,28 +72,25 @@ export function SessionResults({ correct, total, summary, actions }: SessionResu
           {t('study.scoreLabel')}
         </ThemedText>
       </View>
-      {summary !== null && (summary.newWords > 0 || summary.movedUp > 0) && (
-        <View style={styles.pills}>
-          {summary.newWords > 0 && <Pill label={t('study.newWords', { count: summary.newWords })} color="primaryText" />}
-          {summary.movedUp > 0 && <Pill label={t('study.movedUp', { count: summary.movedUp })} color="familiarText" />}
-        </View>
-      )}
+      {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
       {chapter !== undefined && (
         <ThemedText variant="caption" color="textMuted" style={styles.centered}>
           {chapter.title}
         </ThemedText>
       )}
+      {day !== null && <StreakBlock day={day} />}
       <View style={styles.actions}>{actions}</View>
     </View>
   );
 }
 
 /** One thing the session gained, in the color of the state it is about (Aprendiendo for new words, Familiar for the rest). */
-function Pill({ label, color }: { label: string; color: keyof Palette }) {
-  const { colors } = useTheme();
+function Pill({ label, color, checked = false }: { label: string; color: keyof Palette; checked?: boolean }) {
+  const { colors, size } = useTheme();
   return (
     <View style={[styles.pill, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <ThemedText variant="label" color={color} style={styles.centered}>
+      {checked && <Icon name="check" color={colors.star} size={size.iconXs} />}
+      <ThemedText variant="label" color={color} style={[styles.centered, styles.pillLabel]}>
         {label}
       </ThemedText>
     </View>
@@ -92,7 +103,11 @@ const styles = StyleSheet.create({
   hero: { marginVertical: space.s4 },
   score: { alignItems: 'center' },
   pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s2 },
+  pillLabel: { flexShrink: 1 },
   pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.s1,
     borderWidth: 1,
     borderRadius: radius.pill,
     paddingHorizontal: space.s4,

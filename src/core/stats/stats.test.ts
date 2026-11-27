@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent } from '../learning';
-import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streaks, studyAnswersOn } from './stats';
+import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streakMoment, streaks, studyAnswersOn, weekOf } from './stats';
 
 let counter = 0;
 const event = (
@@ -38,6 +38,41 @@ const placement = (wordId: string, correct: boolean, answeredAt: string): Review
   ...event(wordId, correct, answeredAt),
   exerciseType: 'placement-test',
   rating: null,
+});
+
+describe('streakMoment', () => {
+  const dates = (...list: string[]) => new Set(list);
+
+  it('tells the first day ever from day 1 after a lost streak', () => {
+    expect(streakMoment(dates(), '2026-01-10')).toEqual({ kind: 'first', days: 1 });
+    expect(streakMoment(dates('2026-01-01', '2026-01-02', '2026-01-03'), '2026-01-10')).toEqual({
+      kind: 'again',
+      days: 1,
+      best: 3,
+    });
+  });
+
+  it('names a milestone only for the session that reaches it', () => {
+    const six = dates('2026-01-01', '2026-01-02', '2026-01-03', '2026-01-04', '2026-01-05', '2026-01-06');
+    expect(streakMoment(six, '2026-01-07')).toEqual({ kind: 'milestone', days: 7 });
+    expect(streakMoment(new Set([...six, '2026-01-07']), '2026-01-07')).toEqual({ kind: 'ongoing', days: 7 });
+    expect(streakMoment(six, '2026-01-06')).toEqual({ kind: 'ongoing', days: 6 });
+  });
+});
+
+describe('weekOf', () => {
+  it('runs Monday to Sunday and marks counted, missed, pending and future days', () => {
+    // 2026-01-07 is a Wednesday.
+    expect(weekOf(new Set(['2026-01-05']), '2026-01-07').map((day) => day.status)).toEqual([
+      'counted',
+      'missed',
+      'pending',
+      'future',
+      'future',
+      'future',
+      'future',
+    ]);
+  });
 });
 
 describe('studyAnswersOn', () => {
