@@ -15,7 +15,7 @@ export async function hasNotificationPermission(): Promise<boolean> {
 
 /**
  * Asks the system for the permission and resolves to whether it is granted. The Android channel is made first: Android 13
- * shows the prompt only once one exists.
+ * shows the prompt only once one exists. Asking goes ahead even if the channel could not be made.
  */
 export async function requestNotificationPermission(channelName: string): Promise<boolean> {
   if (!remindersSupported) return false;
@@ -23,9 +23,19 @@ export async function requestNotificationPermission(channelName: string): Promis
   return (await Notifications.requestPermissionsAsync()).granted;
 }
 
-async function ensureChannel(name: string): Promise<void> {
-  if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(CHANNEL, { name, importance: AndroidImportance.DEFAULT });
+/**
+ * Makes the Android channel and resolves to its id, or to undefined where there is none to use. Expo Go on Android
+ * rejects creating one (expo/expo#53907): the reminder then goes to the library's own channel instead of being lost.
+ */
+async function ensureChannel(name: string): Promise<string | undefined> {
+  if (Platform.OS !== 'android') return undefined;
+  try {
+    await Notifications.setNotificationChannelAsync(CHANNEL, { name, importance: AndroidImportance.DEFAULT });
+    return CHANNEL;
+  } catch (error) {
+    console.warn('The notification channel could not be made; the default one is used.', error);
+    return undefined;
+  }
 }
 
 export interface PlannedNotification {
@@ -42,11 +52,11 @@ export async function replaceScheduledNotifications(
   if (!remindersSupported) return;
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (planned.length === 0) return;
-  await ensureChannel(channelName);
+  const channelId = await ensureChannel(channelName);
   for (const { at, title, body } of planned) {
     await Notifications.scheduleNotificationAsync({
       content: { title, body },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: CHANNEL },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId },
     });
   }
 }

@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
@@ -47,8 +48,36 @@ describe('scheduleReminders', () => {
     expect(scheduled()).toHaveLength(7);
     expect(scheduled()[0]).toMatchObject({
       content: { title: 'Lyra', body: 'Hay palabras nuevas esperándote.' },
-      trigger: { date: new Date(2026, 0, 7, 19, 30), channelId: 'reminders' },
+      trigger: { date: new Date(2026, 0, 7, 19, 30) },
     });
+  });
+
+  /** Schedules as an Android phone would, and gives the channel the reminders were put on. */
+  async function androidChannel() {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    try {
+      const db = await database();
+      permission(true);
+      await saveReminderEnabled(db, true, noon);
+      await scheduleReminders(db, t, noon);
+    } finally {
+      Platform.OS = os;
+    }
+    expect(scheduled()).toHaveLength(7);
+    return (scheduled()[0]!.trigger as { channelId?: string }).channelId;
+  }
+
+  it("uses Lyra's own Android channel", async () => {
+    expect(await androidChannel()).toBe('reminders');
+  });
+
+  it('still schedules where the Android channel cannot be made', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    jest.mocked(Notifications.setNotificationChannelAsync).mockRejectedValueOnce(new Error('NullPointerException'));
+    expect(await androidChannel()).toBeUndefined();
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 
   it('only cancels when the reminder is off or the permission is gone', async () => {
