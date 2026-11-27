@@ -17,17 +17,25 @@ import {
 import { listTargetLanguages } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { PlacementScreen } from '@/features/placement/placement-screen';
+import { startFromZero } from '@/features/placement/start-point';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
 
 import { FirstSession } from './first-session';
-import { StepFrame } from './step-frame';
+import { StepFrame } from '@/ui/step-frame';
 import { LevelChoice, SizeChoice, Welcome } from './steps';
 
-type Step = 'welcome' | 'level' | 'size' | 'session';
+type Step = 'welcome' | 'level' | 'placement' | 'size' | 'session';
 /** Where Android back and the chevron go from a choice. Null on the first step; the session handles its own. */
-const PREVIOUS: Record<Step, Step | null> = { welcome: null, level: 'welcome', size: 'level', session: null };
+const PREVIOUS: Record<Step, Step | null> = {
+  welcome: null,
+  level: 'welcome',
+  placement: 'level',
+  size: 'level',
+  session: null,
+};
 
 /** Onboarding is behind: Home takes its place. */
 const leave = () => router.replace('/');
@@ -103,8 +111,35 @@ function Steps({ start }: { start: Start }) {
       setFailed(true);
     });
   };
-  const saveLevel = () => save(() => saveStartLevel(db, level, new Date()), () => setStep('size'));
+  const saveFromZero = () => {
+    setLevel('from-zero');
+    save(
+      async () => {
+        await startFromZero(db, new Date());
+        await saveStartLevel(db, 'from-zero', new Date());
+      },
+      () => setStep('size'),
+    );
+  };
+  // Someone who knows some takes the test before their level counts as chosen.
+  const chooseLevel = () => (level === 'know-some' ? setStep('placement') : saveFromZero());
+  const savePlaced = () =>
+    save(
+      () => saveStartLevel(db, 'know-some', new Date()),
+      () => undefined,
+    );
   const saveSize = () => save(() => saveSessionSize(db, size, new Date()), () => setStep('session'));
+
+  if (step === 'placement') {
+    return (
+      <PlacementScreen
+        onBack={() => setStep('level')}
+        onFromZero={saveFromZero}
+        onPlaced={savePlaced}
+        onContinue={() => setStep('size')}
+      />
+    );
+  }
 
   if (step === 'session') {
     return (
@@ -120,7 +155,7 @@ function Steps({ start }: { start: Start }) {
         <Button variant="ghost" label={t('onboarding.haveAccount')} onPress={() => router.push('/account')} />
       </>
     ),
-    level: <Button variant="primary" label={t('onboarding.next')} onPress={saveLevel} />,
+    level: <Button variant="primary" label={t('onboarding.next')} onPress={chooseLevel} />,
     size: <Button variant="primary" label={t('onboarding.finish')} onPress={saveSize} />,
   }[step];
 

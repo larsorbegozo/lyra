@@ -75,12 +75,64 @@ describe('migrate from a database installed before onboarding', () => {
   });
 });
 
+describe('migrate to review events that may have no rating', () => {
+  async function phoneWithAnUploadedEvent(): Promise<SqlDatabase> {
+    const db = createTestDatabase();
+    await migrate(db, MIGRATIONS.slice(0, 11));
+    await db.execAsync(`
+      INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
+      VALUES ('en:es', 'en', 'es', 1, 'Starter', '[]', '2026-01-01T00:00:00.000Z');
+      INSERT INTO words (id, pack_id, term, translations) VALUES ('a', 'en:es', 'a', '["x"]');
+      INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at,
+        local_date, device_id, target_language, learner_language, pack_version)
+      VALUES ('e1', 'a', 'word-match', 'good', 1, 0, 900, '2026-01-02T10:00:00.000Z', '2026-01-02', 'd', 'en', 'es', 1);
+      INSERT INTO event_uploads (event_id, uploaded_at) VALUES ('e1', '2026-01-02T11:00:00.000Z');
+    `);
+    await migrate(db);
+    return db;
+  }
+
+  it('keeps every event and its upload mark unchanged', async () => {
+    const db = await phoneWithAnUploadedEvent();
+    expect(await db.getAllAsync('SELECT id, word_id, rating, correct, local_date FROM review_events', [])).toEqual([
+      { id: 'e1', word_id: 'a', rating: 'good', correct: 1, local_date: '2026-01-02' },
+    ]);
+    expect(await db.getAllAsync('SELECT event_id FROM event_uploads', [])).toEqual([{ event_id: 'e1' }]);
+  });
+
+  it('still refuses to update or delete an event, and still links uploads and words to real rows', async () => {
+    const db = await phoneWithAnUploadedEvent();
+    await expect(db.runAsync("UPDATE review_events SET rating = NULL WHERE id = 'e1'", [])).rejects.toThrow(/append-only/);
+    await expect(db.runAsync("DELETE FROM review_events WHERE id = 'e1'", [])).rejects.toThrow(/append-only/);
+    await expect(
+      db.runAsync("INSERT INTO event_uploads (event_id, uploaded_at) VALUES ('missing', '2026-01-03T00:00:00Z')", []),
+    ).rejects.toThrow();
+    await expect(
+      db.runAsync(
+        `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+           answered_at, local_date, device_id, target_language, learner_language, pack_version)
+         VALUES ('e2', 'nope', 'x', NULL, 0, 0, 1, '2026-01-03T00:00:00.000Z', '2026-01-03', 'd', 'en', 'es', 1)`,
+        [],
+      ),
+    ).rejects.toThrow();
+  });
+
+  it('keeps the indexes', async () => {
+    const db = await phoneWithAnUploadedEvent();
+    const rows = await db.getAllAsync<{ name: string }>(
+      "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'review_events' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+      [],
+    );
+    expect(rows.map((row) => row.name)).toEqual(['review_events_local_date', 'review_events_word_answered']);
+  });
+});
+
 describe('migrate', () => {
   it('builds the schema on a new database and records the version', async () => {
     const db = createTestDatabase();
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
-    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'review_events', 'terms_acceptances', 'word_packs', 'words']);
+    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'placements', 'review_events', 'terms_acceptances', 'word_packs', 'words']);
   });
 
   it('is safe to run again on every app start', async () => {

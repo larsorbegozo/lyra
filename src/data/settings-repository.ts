@@ -9,6 +9,7 @@ import type { SqlDatabase } from './sql-database';
 
 const SESSION_SIZE_KEY = 'session_size';
 const START_LEVEL_KEY = 'start_level';
+const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
 const ONBOARDING_KEY = 'onboarding_completed_at';
 
@@ -52,6 +53,13 @@ export const loadOnboardingDone = async (db: SqlDatabase): Promise<boolean> =>
 
 export const saveOnboardingDone = (db: SqlDatabase, now: Date): Promise<void> =>
   write(db, ONBOARDING_KEY, now.toISOString(), now);
+
+/** Whether Home's one-time offer of the placement test was already answered. */
+export const loadPlacementOfferSeen = async (db: SqlDatabase): Promise<boolean> =>
+  (await read(db, PLACEMENT_OFFER_KEY)) !== undefined;
+
+export const savePlacementOfferSeen = (db: SqlDatabase, now: Date): Promise<void> =>
+  write(db, PLACEMENT_OFFER_KEY, now.toISOString(), now);
 
 /** The switches of the Ajustes screen (design/DESIGN.md §14). Each is on until the learner turns it off. */
 export interface Preferences {

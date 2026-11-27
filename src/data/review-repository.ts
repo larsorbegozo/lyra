@@ -1,5 +1,4 @@
 import type { CardPhase, CardState, Rating, ReviewEvent, SchedulerMemory } from '@/core/learning';
-import type { SessionCandidates } from '@/core/session';
 
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
@@ -18,7 +17,7 @@ interface EventRow {
   id: string;
   word_id: string;
   exercise_type: string;
-  rating: string;
+  rating: string | null;
   correct: number;
   hints_used: number;
   response_time_ms: number;
@@ -79,7 +78,7 @@ function eventFromRow(row: EventRow): ReviewEvent {
     id: row.id,
     wordId: row.word_id,
     exerciseType: row.exercise_type,
-    rating: oneOf(RATINGS, row.rating, 'rating'),
+    rating: row.rating === null ? null : oneOf(RATINGS, row.rating, 'rating'),
     correct: row.correct === 1,
     hintsUsed: row.hints_used,
     responseTimeMs: row.response_time_ms,
@@ -92,32 +91,11 @@ function eventFromRow(row: EventRow): ReviewEvent {
   };
 }
 
-/**
- * What a session can draw from: words due by `now` (most overdue first) and words never studied (in pack order),
- * at most `limit` of each. Words dropped from their pack are left out.
- */
-export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
-  const [due, fresh] = await Promise.all([
-    db.getAllAsync<{ word_id: string }>(
-      `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
-       WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
-      [now.toISOString(), limit],
-    ),
-    db.getAllAsync<{ id: string; chapter_id: string | null }>(
-      `SELECT w.id, w.chapter_id FROM words w
-       WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.word_id = w.id)
-       ORDER BY w.pack_id, w.position LIMIT ?`,
-      [limit],
-    ),
-  ]);
-  return { dueWordIds: due.map((row) => row.word_id), newWords: fresh.map((row) => ({ wordId: row.id, chapterId: row.chapter_id })) };
-}
-
 /** How far the learner is with one word, for choosing the game that shows it. */
 export interface WordProgress {
   /** The card has left the learning phase (a lapsed card is relearning, so it has not). */
   graduated: boolean;
-  /** The latest stored answer, or null when there is none. */
+  /** The latest study answer, or null when there is none. A placement answer taught nothing, so it is not one. */
   lastAnswer: Pick<ReviewEvent, 'exerciseType' | 'correct' | 'hintsUsed'> | null;
 }
 
@@ -135,7 +113,8 @@ export async function loadWordProgress(db: SqlDatabase, wordIds: readonly string
   const rows = await db.getAllAsync<ProgressRow>(
     `SELECT c.word_id, c.phase, e.exercise_type, e.correct, e.hints_used FROM cards c
      LEFT JOIN review_events e ON e.id =
-       (SELECT id FROM review_events WHERE word_id = c.word_id ORDER BY answered_at DESC, id DESC LIMIT 1)
+       (SELECT id FROM review_events WHERE word_id = c.word_id AND rating IS NOT NULL
+        ORDER BY answered_at DESC, id DESC LIMIT 1)
      WHERE c.word_id IN (${wordIds.map(() => '?').join(', ')})`,
     [...wordIds],
   );
@@ -189,6 +168,15 @@ export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: Card
     await insertEvent(db, event);
     await saveCard(db, card);
   });
+}
+
+/**
+ * Appends a placement test answer: an event with no rating, which changes no card, so there is no card to save with it.
+ * A rated event is refused here, so a card can never fall behind its events.
+ */
+export async function savePlacementAnswer(db: SqlDatabase, event: ReviewEvent): Promise<void> {
+  if (event.rating !== null) throw new Error('Only an answer with no rating is saved without its card.');
+  await withWriteTransaction(db, () => insertEvent(db, event));
 }
 
 /** Appends one review event. Callers wrap it in a transaction together with the card it changes. */

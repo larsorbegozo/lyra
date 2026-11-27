@@ -77,6 +77,19 @@ describe('buildSky', () => {
     expect(buildSky(entries([]), ['w1', 'w41'], chapters).current).toBe(2);
   });
 
+  it('works from the start chapter of a placed learner until something is taught there', () => {
+    const working = { taught: [], startChapterId: 'c1' };
+    expect(buildSky(entries([]), [], chapters, working).current).toBe(1);
+    // A check lights and joins its star, but does not move where the learner is.
+    expect(buildSky(entries([]), ['w3'], chapters, working).current).toBe(1);
+    expect(buildSky(entries([]), ['w3', 'w41'], chapters, { ...working, taught: ['w41'] }).current).toBe(2);
+  });
+
+  it('marks the words still to be checked, only while they have no card', () => {
+    const checked = buildEntries(words, new Map([['w1', card('w1', 10, later)]]), now, new Set(['w0', 'w1']));
+    expect(checked.slice(0, 3).map((entry) => entry.toCheck)).toEqual([true, false, false]);
+  });
+
   it('has no chapters without words', () => {
     expect(buildSky([], [], chapters)).toEqual({ chapters: [], current: 0 });
   });

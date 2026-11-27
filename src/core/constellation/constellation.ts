@@ -1,3 +1,4 @@
+import { isRated } from '../learning';
 import type { ReviewEvent, WordState } from '../learning';
 
 // The constellation of design/DESIGN.md §9 as plain data: which words share a sky, where their stars sit, how bright
@@ -124,10 +125,13 @@ export interface StarLook {
   due: boolean;
 }
 
-/** The words in the order each was first answered, oldest first. Words never answered are absent. */
+/**
+ * The words in the order each was first answered, oldest first. Words never answered are absent. Answers with no rating
+ * (the placement test) are left out: they measure, they do not teach, and they never light a star.
+ */
 export function learningOrder(events: readonly ReviewEvent[]): string[] {
   const first = new Map<string, ReviewEvent>();
-  for (const event of events) {
+  for (const event of events.filter(isRated)) {
     const seen = first.get(event.wordId);
     if (seen === undefined || event.answeredAt.localeCompare(seen.answeredAt) < 0) first.set(event.wordId, event);
   }
@@ -141,12 +145,19 @@ export function constellationLines(learned: readonly string[]): [string, string]
   return learned.slice(1).map((wordId, index): [string, string] => [learned[index] ?? wordId, wordId]);
 }
 
-/** The chapter the learner is working on: the one holding the word learned most recently, or the first one. */
-export function currentChapter(chapters: readonly (readonly string[])[], learned: readonly string[]): number {
+/**
+ * The chapter the learner is working on: the one holding the word learned most recently, or `start` (where teaching
+ * begins) while none has been.
+ */
+export function currentChapter(
+  chapters: readonly (readonly string[])[],
+  learned: readonly string[],
+  start = 0,
+): number {
   const latest = learned.at(-1);
-  if (latest === undefined) return 0;
+  if (latest === undefined) return start;
   const index = chapters.findIndex((chapter) => chapter.includes(latest));
-  return index === -1 ? 0 : index;
+  return index === -1 ? start : index;
 }
 
 export interface PlacedStar extends Point {

@@ -28,10 +28,11 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
   ...gains,
   sky: {
     chapter: {
+      id: 'c',
       title: 'Casa y comida 1',
       entries: [
-        { word: word('a'), state: 'learning', due: false },
-        { word: word('b'), state: 'new', due: false },
+        { word: word('a'), state: 'learning', due: false, toCheck: false },
+        { word: word('b'), state: 'new', due: false, toCheck: false },
       ],
       stars: [
         { id: 'a', x: 0.3, y: 0.5, state: 'learning', due: false },

@@ -9,6 +9,8 @@ import { planNextSession } from '@/features/games/session-runner';
 export interface NextSession {
   /** New words the next Aprender session would introduce. */
   newWords: number;
+  /** Words before the start point it would check. */
+  checks: number;
   /** Due reviews it would include. */
   reviews: number;
   /** Words installed, to show the size of the pack. */
@@ -24,6 +26,7 @@ export function useNextSession(db: SqlDatabase): Loaded<NextSession> {
     const [plan, totalWords] = await Promise.all([planNextSession(db, new Date()), countWords(db)]);
     return {
       newWords: plan.filter((item) => item.kind === 'new').length,
+      checks: plan.filter((item) => item.kind === 'check').length,
       reviews: plan.filter((item) => item.kind === 'review').length,
       totalWords,
     };

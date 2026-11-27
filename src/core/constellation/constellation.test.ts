@@ -96,6 +96,17 @@ describe('learningOrder', () => {
   it('is empty without events', () => {
     expect(learningOrder([])).toEqual([]);
   });
+
+  it('ignores placement answers: a word only measured by the test is not learned', () => {
+    const probe = (id: string, wordId: string, at: string): ReviewEvent => ({ ...event(id, wordId, at), rating: null });
+    const events = [
+      probe('1', 'b', '2026-01-01T09:00:00Z'),
+      probe('2', 'c', '2026-01-01T09:01:00Z'),
+      event('3', 'a', '2026-01-02T10:00:00Z'),
+      event('4', 'b', '2026-01-03T10:00:00Z'),
+    ];
+    expect(learningOrder(events)).toEqual(['a', 'b']);
+  });
 });
 
 describe('constellationLines', () => {

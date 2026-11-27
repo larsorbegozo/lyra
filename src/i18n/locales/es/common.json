@@ -11,7 +11,7 @@
     "learning": "Vas a aprender {{language}}.",
     "fromZero": "Empiezo de cero",
     "knowSome": "Sé algo",
-    "knowSomeDetail": "Te preguntamos cada palabra antes de enseñártela.",
+    "knowSomeDetail": "Haces una prueba corta para empezar en tu nivel.",
     "next": "Seguir",
     "sizeTitle": "¿Cuánto por sesión?",
     "sizeIntro": "Palabras en cada sesión.",
@@ -42,6 +42,8 @@
     "countFailed": "No se pudo ver qué te toca. Igual puedes empezar.",
     "newWords_one": "{{count}} nueva",
     "newWords_other": "{{count}} nuevas",
+    "checks_one": "{{count}} por comprobar",
+    "checks_other": "{{count}} por comprobar",
     "reviews_one": "{{count}} repaso",
     "reviews_other": "{{count}} repasos",
     "both": "{{first}} · {{second}}",
@@ -158,7 +160,8 @@
     "new": "Nueva",
     "learning": "Aprendiendo",
     "familiar": "Familiar",
-    "mastered": "Dominada"
+    "mastered": "Dominada",
+    "toCheck": "Por comprobar"
   },
   "words": {
     "title": "Palabras",
@@ -198,7 +201,41 @@
     "chooseMeaning": "Elige el significado",
     "completeSentence": "Completa la frase",
     "typeWord": "Escribe la palabra",
-    "listenChoose": "Escucha y elige"
+    "listenChoose": "Escucha y elige",
+    "placementTest": "Prueba de nivel",
+    "quickCheck": "Comprobación"
+  },
+  "placement": {
+    "title": "Prueba de nivel",
+    "intro": "Unas 20 palabras, unos 2 minutos.",
+    "tip": "Si no la sabes, toca «No lo sé». Adivinar solo te pone donde no toca.",
+    "start": "Empezar",
+    "fromZero": "Mejor empiezo de cero",
+    "dontKnow": "No lo sé",
+    "loading": "Preparando la prueba…",
+    "failed": "No se pudo hacer la prueba. Puedes empezar de cero.",
+    "startsAt": "Empiezas en {{chapter}}",
+    "fromStart": "Empezamos por el principio. Así no se te escapa nada.",
+    "wordsBefore_one": "La palabra de antes la comprobaremos en tus sesiones.",
+    "wordsBefore_other": "Las {{count}} palabras de antes las comprobaremos poco a poco en tus sesiones.",
+    "continue": "Seguir",
+    "startEarlier": "Empezar antes"
+  },
+  "level": {
+    "title": "Nivel",
+    "back": "Volver",
+    "current": "Capítulo {{current}} de {{total}} · {{title}}",
+    "retake": "Repetir la prueba",
+    "choose": "Elegir capítulo",
+    "fromZero": "Empezar desde el principio",
+    "note": "Lo que ya has estudiado no cambia.",
+    "failed": "No se pudo leer o guardar tu nivel.",
+    "chapterLit_one": "Capítulo {{current}} · {{count}} de {{total}} encendida",
+    "chapterLit_other": "Capítulo {{current}} · {{count}} de {{total}} encendidas",
+    "offerTitle": "Nueva: prueba de nivel",
+    "offer": "Dos minutos para empezar donde te toca.",
+    "offerStart": "Hacer la prueba",
+    "offerLater": "Ahora no"
   },
   "stats": {
     "title": "Estadísticas",

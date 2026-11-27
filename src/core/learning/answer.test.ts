@@ -1,4 +1,4 @@
-import { answer } from './answer';
+import { answer, placementAnswer } from './answer';
 import type { AnswerContext } from './answer';
 import { replayEvents } from './replay';
 import { createScheduler } from './scheduler';
@@ -73,5 +73,18 @@ describe('answer', () => {
       card = next.card;
     });
     expect(card).toEqual(replayEvents(scheduler, events).get('cat'));
+  });
+
+  it('records a placement answer with no rating, and replay gives the word no card', () => {
+    const event = placementAnswer(result(true, { exerciseType: 'placement-test' }), context(1, '2026-01-01T10:00:00.000Z'));
+    expect(event).toMatchObject({ id: 'event-1', wordId: 'cat', exerciseType: 'placement-test', rating: null, correct: true });
+    expect(replayEvents(scheduler, [event]).has('cat')).toBe(false);
+  });
+
+  it('leaves the cached card equal to a replay when placement answers are mixed in', () => {
+    const first = answer(scheduler, null, result(true), context(1, '2026-01-01T10:00:00.000Z'));
+    const probe = placementAnswer(result(false), context(2, '2026-01-02T10:00:00.000Z'));
+    const second = answer(scheduler, first.card, result(true), context(3, '2026-01-06T10:00:00.000Z'));
+    expect(second.card).toEqual(replayEvents(scheduler, [first.event, probe, second.event]).get('cat'));
   });
 });

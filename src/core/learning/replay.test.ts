@@ -10,14 +10,14 @@ beforeAll(async () => {
 });
 
 let counter = 0;
-function event(wordId: string, rating: Rating, answeredAt: string, id?: string): ReviewEvent {
+function event(wordId: string, rating: Rating | null, answeredAt: string, id?: string): ReviewEvent {
   counter += 1;
   return {
     id: id ?? `0190-${String(counter).padStart(6, '0')}`,
     wordId,
     exerciseType: 'any-game',
     rating,
-    correct: rating !== 'again',
+    correct: rating !== 'again' && rating !== null,
     hintsUsed: rating === 'hard' ? 1 : 0,
     responseTimeMs: 1000,
     answeredAt,
@@ -80,5 +80,26 @@ describe('replayEvents', () => {
     const odd = { ...event('fox', 'again', '2026-03-01T10:00:00.000Z'), correct: true };
     const fox = replayEvents(scheduler, [odd]).get('fox');
     expect(fox?.phase).not.toBe('review');
+  });
+
+  it('skips answers with no rating: they create and change no card', () => {
+    const placement = [
+      event('cat', null, '2026-01-02T08:00:00.000Z'),
+      event('owl', null, '2026-01-02T08:01:00.000Z'),
+      event('dog', null, '2026-01-04T08:00:00.000Z'),
+    ];
+    const mixed = replayEvents(scheduler, [...history, ...placement]);
+    expect(mixed).toEqual(replayEvents(scheduler, history));
+    expect(mixed.has('owl')).toBe(false);
+  });
+
+  it('stays deterministic with unrated answers mixed in, on another device and in any order', async () => {
+    const mixed = [
+      ...history,
+      event('cat', null, '2026-01-03T09:00:00.000Z'),
+      event('emu', null, '2026-01-01T09:00:00.000Z'),
+    ];
+    const other = await createScheduler();
+    expect(replayEvents(other, [...mixed].reverse())).toEqual(replayEvents(scheduler, mixed));
   });
 });

@@ -67,14 +67,18 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   deleted by the app. The one exception is the learner deleting their account and choosing to erase this phone too
   (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), streaks, XP, accuracy and every stat are derived from events. If a derived value
   is cached for speed, it can always be rebuilt from events and is never the source of truth.
+- A **placement test** answer is a review event like any other but with **no rating**: it schedules nothing, replay skips
+  it, and it never lights a star or counts in accuracy. Where teaching starts is stored in the append-only `placements`
+  table (`docs/ARCHITECTURE.md`, Placement test).
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.
 - Games are registered in `src/features/games/registry.ts`, in order of preference; each declares its exercise type, recall kind, the
-  items it serves (new, review, retry) and the words it can show. A board reports answers without its exercise type or
+  items it serves (new, review, check, retry) and the words it can show. A board reports answers without its exercise type or
   recall kind; the registry adds them. Games so far: Word Match, Elige el significado and Completa la frase
   (recognition; decided by Lars, 24 November 2026), Escribe la palabra (production; 26 November 2026),
-  and Escucha y elige (recognition by ear; 26 November 2026).
+  and Escucha y elige (recognition by ear; 26 November 2026). The quick check of a placed learner is Elige el significado
+  under its own exercise type (`quick-check`; 27 November 2026).
 - Scheduler fuzz is off or seeded, so replaying the same events on any device produces identical card state.
   A test proves it (replay determinism) and must stay green.
 - Any change to the rating policy or the scheduler wrapper comes with a unit test for the new behavior.
