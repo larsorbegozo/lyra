@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FitText } from './fit-text';
 import { IconButton } from './icon-button';
-import { screenGutter, space } from './theme';
+import { screenGutter, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface ScreenHeaderProps {
@@ -16,13 +17,15 @@ interface ScreenHeaderProps {
 
 /** The top of a screen that opens over another: its title and a close button (design/DESIGN.md §11). */
 export function ScreenHeader({ title, subtitle, closeLabel, onClose }: ScreenHeaderProps) {
+  const { text } = useTheme();
   return (
     <View style={styles.header}>
       <View style={styles.title}>
         {title !== undefined && (
-          <ThemedText variant="display" accessibilityRole="header">
+          // Shrinks at large system fonts, so a one-word title is never split.
+          <FitText key={title} variant="display" minSize={text.heading.fontSize ?? 0} accessibilityRole="header">
             {title}
-          </ThemedText>
+          </FitText>
         )}
         {subtitle !== undefined && (
           <ThemedText variant="caption" color="textMuted">

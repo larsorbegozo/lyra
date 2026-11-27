@@ -413,7 +413,8 @@ every state with real pack words, in light and dark.
   Familiar `text`, Dominada `starText`.
 - **Card / ListRow / grouped list:** `surface`, `radiusXl` for cards; rows 56dp min with `radiusMd` grouping, chevron for
   navigation. Long lists are virtualized.
-- **ScreenHeader:** the top of a screen that opens over another (Palabras, a word, Estadísticas): the title in `display` with
+- **ScreenHeader:** the top of a screen that opens over another (Palabras, a word, Estadísticas): the title in `display` (it
+  shrinks, down to the `heading` size, before it would break; then it wraps) with
   an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
   chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
@@ -715,7 +716,7 @@ review is waiting. Searching matches the term and every translation, ignoring ca
 installed, and no word matching (with "Quitar filtros"). A row opens the word's detail: the `GameCard` (word,
 translation, hint, example, both recordings), the `StateBadge` with when the word is next due ("Toca repasarla ahora" or
 "Próximo repaso: 12 dic", "Aún no la has estudiado" for a new word), and the history of its latest 30 answers (date, the
-game's name, and "Acierto" or "Fallo" with a check or an X). A game this version does not know shows its stored id.
+game's name, and "Acierto" or "Fallo" with a check or an X). A game this version does not know shows its stored id. From a system font scale of 1.3 the badge sits under the words instead of beside them, so no word is split.
 
 **Word states (🔒 defined once, `src/core/learning/word-state.ts`):** Nueva (never answered); Aprendiendo (a card still in
 its learning steps or being relearned, or reviewed with a stability under 7 days); Familiar (stability from 7 days);

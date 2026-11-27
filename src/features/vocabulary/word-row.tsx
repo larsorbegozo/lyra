@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PressDown } from '@/ui/press-down';
@@ -9,11 +9,18 @@ import { ThemedText } from '@/ui/themed-text';
 
 import type { WordEntry } from './word-entries';
 
-/** One word in the list: the term and its meaning on the left, its state on the right. Opens the word's detail. */
+/** From this system font scale on, the state goes under the words instead of beside them. */
+const STACKED_FONT_SCALE = 1.3;
+
+/**
+ * One word in the list: the term and its meaning on the left, its state on the right. Opens the word's detail. At large
+ * system fonts the state moves under them, so no word is split to make room for it.
+ */
 export function WordRow({ entry }: { entry: WordEntry }) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   const { word, state, due } = entry;
+  const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
   const translation = word.translations.join(' / ');
 
   return (
@@ -23,16 +30,17 @@ export function WordRow({ entry }: { entry: WordEntry }) {
       accessibilityLabel={t('words.rowLabel', { term: word.term, translation, state: t(`wordState.${state}`) })}
       surfaceStyle={() => [
         styles.row,
+        stacked && styles.stacked,
         { minHeight: size.listRowMin, borderRadius: radius.md, backgroundColor: colors.surface },
       ]}
     >
-      <View style={styles.words}>
+      <View style={!stacked && styles.words}>
         <ThemedText variant="bodyStrong">{word.term}</ThemedText>
         <ThemedText variant="body" color="textMuted">
           {translation}
         </ThemedText>
       </View>
-      <View style={styles.status}>
+      <View style={!stacked && styles.status}>
         <StateBadge state={state} />
         {due && (
           <ThemedText variant="caption" color="primaryText">
@@ -52,6 +60,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,
   },
+  stacked: { flexDirection: 'column', alignItems: 'stretch', gap: space.s1 },
   words: { flex: 1 },
   status: { alignItems: 'flex-end', flexShrink: 0 },
 });

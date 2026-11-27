@@ -27,6 +27,8 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
         text.body,
         styles.field,
         {
+          // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
+          lineHeight: undefined,
           minHeight: size.touchMin,
           borderRadius: radius.lg,
           backgroundColor: colors.surface,
@@ -38,4 +40,6 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
   );
 }
 
-const styles = StyleSheet.create({ field: { borderWidth: 1, paddingHorizontal: space.s4 } });
+const styles = StyleSheet.create({
+  field: { borderWidth: 1, paddingHorizontal: space.s4, paddingVertical: space.s3 },
+});

@@ -1,8 +1,9 @@
 import { router, Stack } from 'expo-router';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { audioSource } from '@/data/audio-source';
@@ -16,6 +17,7 @@ import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { SessionResults } from './session-results';
+import { RevealSheetContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -51,6 +53,15 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
   const clip = (word: StoredWord, path: string | null) => clips.clipFor(word.packId, path);
   const close = guided?.onClose ?? (() => router.back());
 
+  const scroll = useRef<ScrollViewInstance>(null);
+  const reduceMotion = useReducedMotion();
+  const revealSheet = useCallback(() => scroll.current?.scrollToEnd({ animated: !reduceMotion }), [reduceMotion]);
+  // Each exercise starts at the top, even when the one before it ended scrolled down to its feedback.
+  const step = phase.kind === 'play' ? phase.roundNumber : phase.kind === 'intro' ? phase.card.id : phase.kind;
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [step]);
+
   // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays
   // only when the learner taps a speaker.
   const introCard = phase.kind === 'intro' && study.newWordAudio ? phase.card : null;
@@ -70,7 +81,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {phase.kind === 'loading' && (
           <ThemedText variant="body" color="textMuted" style={styles.centerText}>
             {t('study.loading')}
@@ -98,11 +109,13 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
 
         {phase.kind === 'play' && (
           <Animated.View key={phase.roundNumber} entering={enter} style={styles.round}>
-            {phase.round.render({
-              onResult: study.onResult,
-              onComplete: study.onRoundComplete,
-              onCannotListen: study.onCannotListen,
-            })}
+            <RevealSheetContext value={revealSheet}>
+              {phase.round.render({
+                onResult: study.onResult,
+                onComplete: study.onRoundComplete,
+                onCannotListen: study.onCannotListen,
+              })}
+            </RevealSheetContext>
           </Animated.View>
         )}
 
