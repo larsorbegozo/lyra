@@ -13,9 +13,18 @@ The model dir holds `kokoro-v1.0.fp16.onnx` and `voices-v1.0.bin`, from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 (never committed; they are large).
 Existing clips are kept; pass --force to render everything again (for example after changing the voice).
 
-A clip that Kokoro says badly gets an entry in the pack's `audio-fixes.json`, keyed by file name, with the `text` and/or
-`speed` to render it with instead, for example {"here.word.m4a": {"text": "Here.", "speed": 0.9}}. Every render uses
-these. Pass --fixes to render only the clips listed there again.
+A clip that Kokoro says badly gets an entry in the pack's `audio-fixes.json`, keyed by file name, saying how to render it
+instead. Every render uses these. The keys:
+
+- `text` and `speed`: what to say and how fast, for example {"here.word.m4a": {"text": "Here.", "speed": 0.9}}.
+- `keepLastPart`: say `text` and keep only what follows its longest pause. Kokoro says some words much better inside a
+  phrase: {"high.word.m4a": {"text": "Say this word. High.", "keepLastPart": true}}. The phrase is in the target language.
+- `phonemes`: the exact sounds to say, instead of `text`, for a word the converter reads wrongly (for example "lives" in
+  "we live" read as the plural of "life"). The script prints nothing about it, so take the starting point from
+  `Kokoro.tokenizer.phonemize` and correct it by hand.
+
+Pass --fixes to render every clip listed there again, or --only with file names to render just those. Rendering a clip
+again changes its file even when it sounds the same, so the review page asks to hear it again.
 """
 
 import argparse
@@ -23,6 +32,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import numpy
 import soundfile
 from kokoro_onnx import Kokoro
 
@@ -33,6 +43,13 @@ SPEED = 1.0
 MODEL_FILE = "kokoro-v1.0.fp16.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 AAC_BITS_PER_SECOND = "48000"
+# For `keepLastPart`: the pause asked of Kokoro between sentences, what counts as silence (a share of the loudest 10 ms),
+# the shortest silence taken for a pause and not part of a word, and the margin and fade left around the cut.
+PHRASE_SENTENCE_PAUSE = 0.6
+SILENCE_LEVEL = 0.02
+MIN_PAUSE_SECONDS = 0.1
+CUT_MARGIN_SECONDS = 0.05
+CUT_FADE_SECONDS = 0.008
 FIXES_FILE = "audio-fixes.json"
 PACKS_DIR = Path(__file__).resolve().parent.parent / "packs"
 
@@ -52,14 +69,46 @@ def read_fixes(pack_dir: Path, clips: set[str]) -> dict[str, dict]:
     for file, fix in fixes.items():
         if file not in clips:
             raise SystemExit(f"{FIXES_FILE}: the pack has no clip named {file!r}.")
-        if not fix or not set(fix) <= {"text", "speed"}:
-            raise SystemExit(f"{FIXES_FILE}: {file!r} needs `text` and/or `speed`, and nothing else.")
+        if not fix or not set(fix) <= {"text", "phonemes", "speed", "keepLastPart"}:
+            raise SystemExit(f"{FIXES_FILE}: {file!r} takes `text`, `phonemes`, `speed` and `keepLastPart` only.")
+        if "phonemes" in fix and ("text" in fix or fix.get("keepLastPart")):
+            raise SystemExit(f"{FIXES_FILE}: {file!r} has `phonemes`, so it takes only `speed` besides.")
+        if fix.get("keepLastPart") and "text" not in fix:
+            raise SystemExit(f"{FIXES_FILE}: {file!r} needs the phrase to say in `text`.")
     return fixes
 
 
-def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path, speed: float = SPEED) -> None:
+def last_part(samples: numpy.ndarray, rate: int) -> numpy.ndarray:
+    """What follows the longest pause of a recording, faded at both ends."""
+    frame = rate // 100
+    levels = numpy.array(
+        [numpy.sqrt(numpy.mean(samples[i : i + frame] ** 2)) for i in range(0, len(samples) - frame, frame)]
+    )
+    loud = numpy.flatnonzero(levels > SILENCE_LEVEL * levels.max())
+    gaps = numpy.diff(loud)
+    longest = int(numpy.argmax(gaps))
+    if gaps[longest] * frame < MIN_PAUSE_SECONDS * rate:
+        raise SystemExit("`keepLastPart`: the phrase has no pause to cut at. Try another phrase.")
+    margin = int(CUT_MARGIN_SECONDS * rate)
+    part = samples[max(0, loud[longest + 1] * frame - margin) : (loud[-1] + 1) * frame + margin].copy()
+    fade = int(CUT_FADE_SECONDS * rate)
+    part[:fade] *= numpy.linspace(0, 1, fade)
+    part[-fade:] *= numpy.linspace(1, 0, fade)
+    return part
+
+
+def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path, fix: dict) -> None:
     name, language = voice
-    samples, rate = kokoro.create(text, voice=name, speed=speed, lang=language)
+    text = fix.get("text", text)
+    speed = fix.get("speed", SPEED)
+    if fix.get("keepLastPart"):
+        samples, rate = kokoro.create(
+            text, voice=name, speed=speed, lang=language, sentence_pause=PHRASE_SENTENCE_PAUSE
+        )
+        samples = last_part(samples, rate)
+    else:
+        said = fix.get("phonemes", text)
+        samples, rate = kokoro.create(said, voice=name, speed=speed, lang=language, is_phonemes="phonemes" in fix)
     wav = destination.with_suffix(".wav")
     soundfile.write(wav, samples, rate)
     try:
@@ -78,6 +127,7 @@ def main() -> None:
     which = parser.add_mutually_exclusive_group()
     which.add_argument("--force", action="store_true", help="render clips that already exist again")
     which.add_argument("--fixes", action="store_true", help=f"render only the clips listed in {FIXES_FILE} again")
+    which.add_argument("--only", nargs="+", metavar="FILE", help="render only these clips again, by file name")
     args = parser.parse_args()
 
     pack_dir = PACKS_DIR / args.pack
@@ -98,15 +148,18 @@ def main() -> None:
         if "example" in word:
             jobs.append((word["example"], out / f"{name}.sentence.m4a"))
 
-    fixes = read_fixes(pack_dir, {destination.name for _, destination in jobs})
-    if args.fixes:
-        jobs = [job for job in jobs if job[1].name in fixes]
+    clips = {destination.name for _, destination in jobs}
+    fixes = read_fixes(pack_dir, clips)
+    chosen = set(args.only or (fixes if args.fixes else ()))
+    if unknown := chosen - clips:
+        raise SystemExit(f"The pack has no clip named {', '.join(sorted(unknown))}.")
+    if args.only or args.fixes:
+        jobs = [job for job in jobs if job[1].name in chosen]
 
     for done, (text, destination) in enumerate(jobs, start=1):
-        if destination.exists() and not (args.force or args.fixes):
+        if destination.exists() and not (args.force or args.fixes or args.only):
             continue
-        fix = fixes.get(destination.name, {})
-        render(kokoro, fix.get("text", text), voice, destination, fix.get("speed", SPEED))
+        render(kokoro, text, voice, destination, fixes.get(destination.name, {}))
         if done % 50 == 0:
             print(f"{done}/{len(jobs)}", flush=True)
     print(f"{len(jobs)} clips in {out}")

@@ -6,25 +6,33 @@ checked by Lars or a native speaker yet. Do not call the pack finished, and do n
 How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Line format:
 `term[#sense] | meaning ; variant | hint`.
 
-## Open: some recordings are mispronounced
+## Recordings: every clip heard and approved (Lars, 26 November 2026)
 
-Lars heard on the A22 5G (26 November 2026) that some word recordings are pronounced wrong. Listening games depend on
-it. Known so far: `here`. Note that `here` and `hear` (also `where` / `wear`, `wait` / `weight`, `right` / `write`) are
-homophones and Kokoro renders each pair as the very same sound, so a fix to one is a fix to both.
+Some recordings were mispronounced, which makes a listening game unfair. Lars heard all 782 clips and marked each one
+(`audio-review.json`); the bad ones were rendered differently until every clip passed. How each of those 49 is rendered
+is in `audio-fixes.json`:
 
-How to review: run `npm run review:audio -- en-es` and open http://localhost:4321 (add `--lan` to open it on the phone
-over the same Wi-Fi). It plays every word and example sentence, one at a time, and saves each Good / Bad mark with an
-optional note to `audio-review.json` here, so a review can stop and continue another day. It never touches the app or
-the learner's progress. A clip rendered again after it was marked shows as "Changed" until it is heard again.
+- A single word said alone often comes out wrong. First try the word with a period at speed 0.9 (fixed about half).
+  What fixed the rest: say "Say this word. Word." and keep only the word (`keepLastPart`).
+- A word the converter reads wrongly ("lives" as the plural of "life", past "read" as the present) needs its sounds
+  written by hand (`phonemes`). No other change helps.
+- Homophones (`here` / `hear`, `where` / `wear`) are the very same sound.
 
-Kokoro has no random sampling, so rendering a bad clip again with the same text and voice should give the same clip:
-the text, its phonemes or the voice must change (to be confirmed on the first regeneration).
+How to review new or changed clips: run `npm run review:audio -- en-es` and open http://localhost:4321 (add `--lan` to
+open it on a phone over the same Wi-Fi). It saves each Good / Bad mark with an optional note, and never touches the app
+or the learner's progress. A clip rendered again after it was marked shows as "Changed" until it is heard again; Kokoro
+gives the same sound for the same input, so only a changed fix changes what you hear.
 
 ## Examples use the word as it is taught (rule from Lars, 26 November 2026)
 
 An example uses the word exactly as it is taught ("bring", not "brought"): another tense or a plural can confuse the
 learner. The 54 examples that did not were replaced (36 from Tatoeba CC0, 18 written for Lyra) and approved by Lars, and
 `content/packs.test.ts` now checks the rule.
+
+## Examples are easy enough for a beginner (rule from Lars, 26 November 2026)
+
+An example is read by someone who does not know English yet: short, common words, no idioms, rare names or gloomy
+oddities. 107 sentences were replaced with easier ones and approved by Lars.
 
 ## How ambiguity is handled (decided, no review needed)
 
@@ -69,14 +77,14 @@ carry a hint.
 
 ## Also open
 
-- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 367 English sentences are copied unchanged from Tatoeba's CC0
-      export; 24 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 277 English sentences are copied unchanged from Tatoeba's CC0
+      export; 114 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
 - [x] Audio: every term and example sentence has a clip in `audio/`, spoken by Kokoro (voice `af_heart`, US English,
       Apache-2.0), see the `audio` source in `pack.meta.json`. Listen for mispronounced words, odd stress in sentences
-      and the two senses of a repeated word (`fly#move`, `right#...`); say which to regenerate. Marked done by Lars on 24 November 2026.
+      and the two senses of a repeated word (`fly#move`, `right#...`); say which to regenerate. Every clip heard again and approved on 26 November 2026 (see "Recordings" above).
 - [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
 - [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
       every game accepts every answer in `translations`.

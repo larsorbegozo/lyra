@@ -1,0 +1,4694 @@
+{
+  "above.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c041dc2f84e5f40afcfe95be8674c225c5421854",
+    "markedAt": "2026-11-27T00:55:32.750Z"
+  },
+  "above.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "819a584684500cc3109a5dfb8b5dabaadfe9e08a",
+    "markedAt": "2026-11-27T00:35:46.687Z"
+  },
+  "across.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a7823bef33b531ec116386b468d3bcd63226a2cf",
+    "markedAt": "2026-11-27T00:34:37.271Z"
+  },
+  "across.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2269d93171fdf710f9806c0e22dea81773002341",
+    "markedAt": "2026-11-27T00:43:51.469Z"
+  },
+  "add.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7aec253396b97edc5eaa58e7821e3f64becbf9be",
+    "markedAt": "2026-11-27T00:35:12.590Z"
+  },
+  "add.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "82138b27dc8340b3910824eec23f038e54ac6ec0",
+    "markedAt": "2026-11-27T00:35:11.443Z"
+  },
+  "after.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fe17f74339607685c481e910140d7e012abf988e",
+    "markedAt": "2026-11-27T00:54:10.442Z"
+  },
+  "after.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "deb81d03c3b3a669b7000f5c78cd58ee7efaa9ef",
+    "markedAt": "2026-11-26T21:50:56.502Z"
+  },
+  "afternoon.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e7adc68f39856f5e758fc9500415805fb6f43680",
+    "markedAt": "2026-11-27T00:39:10.839Z"
+  },
+  "afternoon.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c5818d2c65ad1dea0106966675911ce14cd08ce8",
+    "markedAt": "2026-11-27T00:39:10.672Z"
+  },
+  "again.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "057ffb70c0b4d071e6747cd50440cacc8aa414ba",
+    "markedAt": "2026-11-26T22:02:21.391Z"
+  },
+  "again.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "336d12ec03e6de72af933ee3556eeb8d50097478",
+    "markedAt": "2026-11-26T22:02:19.264Z"
+  },
+  "against.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "28f333dcc3f580af519006226608a49ac35eb342",
+    "markedAt": "2026-11-27T00:30:43.497Z"
+  },
+  "against.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9aa3f7323778dd4cde5449b8425581f9ff781be8",
+    "markedAt": "2026-11-27T00:30:42.035Z"
+  },
+  "age.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "98dbf0265d60c4bf79d57d7abb1d21af129da54d",
+    "markedAt": "2026-11-27T00:32:25.884Z"
+  },
+  "age.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "745a1717012ffd1324fd73bdbcf18db1547c2277",
+    "markedAt": "2026-11-27T00:32:24.052Z"
+  },
+  "ago.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0dbccdaaead6e7c843fec389d353ef471c20dde0",
+    "markedAt": "2026-11-27T00:34:23.534Z"
+  },
+  "ago.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "851db8a123de6a18d5734931cdb662aa268bdcc0",
+    "markedAt": "2026-11-27T00:34:21.882Z"
+  },
+  "agree.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c8e06bddf05c5b8d22ba4564c8e8b1efea8bee49",
+    "markedAt": "2026-11-27T00:35:21.508Z"
+  },
+  "agree.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d59506e1ba004dc9a93332f7ac860a66e4d8670e",
+    "markedAt": "2026-11-27T00:35:20.873Z"
+  },
+  "air.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ba10c0911cc127f5c681e47d2f063a1c1bc979dd",
+    "markedAt": "2026-11-27T00:55:44.826Z"
+  },
+  "air.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "594e6c28329b909e0bbf126e13cd5f6300565dd8",
+    "markedAt": "2026-11-27T00:37:02.340Z"
+  },
+  "allow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d9b2e8f0d2edac5422da6766b01bd80dede5560a",
+    "markedAt": "2026-11-27T00:33:07.035Z"
+  },
+  "allow.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c29ed49cc8e5fbad9d9d523f3d8ce11f52aaba5c",
+    "markedAt": "2026-11-27T00:33:05.531Z"
+  },
+  "almost.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5314df8387542f113f001c5c9f5625b0c6109c49",
+    "markedAt": "2026-11-27T00:55:05.602Z"
+  },
+  "almost.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3c1c2670334bcbf7926612e9f186fda6b3bcd981",
+    "markedAt": "2026-11-27T00:32:50.639Z"
+  },
+  "already.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "188bec4b910c366f9ef523d98cfe3b35a6bf6972",
+    "markedAt": "2026-11-27T00:55:04.107Z"
+  },
+  "already.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1172082088220fb768acb1aca0a488136da0d177",
+    "markedAt": "2026-11-27T00:32:46.481Z"
+  },
+  "also.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "19f7633f68000976f56402515038fe41a9f2d629",
+    "markedAt": "2026-11-26T21:49:43.899Z"
+  },
+  "also.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1f835c11d58a0341a36c13151364811671580560",
+    "markedAt": "2026-11-26T21:49:41.880Z"
+  },
+  "always.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "adff9eee4ffc6d9e2ebd11bf6225ee671da35742",
+    "markedAt": "2026-11-26T22:02:44.797Z"
+  },
+  "always.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7896711d511dd778c85f52314dbe23c6986708c2",
+    "markedAt": "2026-11-26T22:02:42.691Z"
+  },
+  "animal.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "45ea8e5d5ee2c8e77e78476448ae8e8be06e45af",
+    "markedAt": "2026-11-27T00:37:22.672Z"
+  },
+  "animal.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "33946b70b4afa3ab0fbf5769d2f1357c792ab6d5",
+    "markedAt": "2026-11-27T00:37:20.460Z"
+  },
+  "another.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "44721fe8d159158edce7feb87dac849be03b8842",
+    "markedAt": "2026-11-26T21:58:32.170Z"
+  },
+  "another.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d810640586079a7e86ce7abe24d0300759f6857a",
+    "markedAt": "2026-11-26T21:58:30.078Z"
+  },
+  "answer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0d2d3fe4e2b68524267638f4f3af030f2eff9fb1",
+    "markedAt": "2026-11-27T00:55:18.810Z"
+  },
+  "answer.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f3ed1317080e30c9e99db2752b060a617324742f",
+    "markedAt": "2026-11-27T00:33:44.644Z"
+  },
+  "arm.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "99314d0928f53085ea48bef9a32c3d6537e4beae",
+    "markedAt": "2026-11-27T00:37:42.208Z"
+  },
+  "arm.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ad0fb2788c172f9ebc9d12559a7bc8bd15d7d479",
+    "markedAt": "2026-11-27T00:37:40.978Z"
+  },
+  "around.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "74248b14aa693d68f6dfc4a0c15af614bd415ff1",
+    "markedAt": "2026-11-27T00:54:33.954Z"
+  },
+  "around.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "feb204d7588a2e12d80d64cdb53643333deced25",
+    "markedAt": "2026-11-26T22:02:01.832Z"
+  },
+  "art.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3b5c0248b7e6aebadd5f27370c6949004a7e949f",
+    "markedAt": "2026-11-27T00:55:50.892Z"
+  },
+  "art.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9a2fc101832386d4667396b7626caf449a492f82",
+    "markedAt": "2026-11-27T00:37:50.213Z"
+  },
+  "ask.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eff18d41fbc5b755d1a0a79b42f68bd55bf76ca8",
+    "markedAt": "2026-11-26T21:58:08.480Z"
+  },
+  "ask.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "757383467ed94a7823dceecab65fcb7389a20e2f",
+    "markedAt": "2026-11-26T21:58:06.550Z"
+  },
+  "baby.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10c2887cd32483d725969b181c467c9484bd9b91",
+    "markedAt": "2026-11-27T00:38:55.977Z"
+  },
+  "baby.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c298afc20229bb5bc5e76d9697e43c251b4d55d6",
+    "markedAt": "2026-11-27T00:38:55.803Z"
+  },
+  "back_body.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "16c759cf760e4298828648ff14c8bec3c40a2db9",
+    "markedAt": "2026-11-26T21:51:56.896Z"
+  },
+  "back_body.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3e21d07b2330003e1859c96e46c2355849fdc99d",
+    "markedAt": "2026-11-26T21:51:54.758Z"
+  },
+  "back_return.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "12e4991c5d91f90c1f4e302f24ce2346d018aabe",
+    "markedAt": "2026-11-27T00:54:15.418Z"
+  },
+  "back_return.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3d12b53aa4fcafbbd8c7a610b5dbdbe7ef6063c2",
+    "markedAt": "2026-11-26T21:51:58.318Z"
+  },
+  "bad.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4ce14d978f81d93c378518152720845a47da3c26",
+    "markedAt": "2026-11-27T00:54:56.276Z"
+  },
+  "bad.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6e1bf0ae7fcec58b70d91f43f8f9ee905ce2272b",
+    "markedAt": "2026-11-27T00:32:07.397Z"
+  },
+  "bank.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8d465dcee92d0f9691eeec35a0688b108346ba8a",
+    "markedAt": "2026-11-27T00:37:47.953Z"
+  },
+  "bank.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "71a5ff7e9a0ee2de9f1e243788e20160c6c55dd7",
+    "markedAt": "2026-11-27T00:37:45.097Z"
+  },
+  "beautiful.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "32fdd90d13e035fdb0d5ff895c8be0e16c90b1b2",
+    "markedAt": "2026-11-27T00:55:55.386Z"
+  },
+  "beautiful.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b2cd9abbc47fe688ad8543e943001a231c7dfb2e",
+    "markedAt": "2026-11-27T00:38:30.287Z"
+  },
+  "because.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "376c59346d6d80993c0f9969b8c966b462508144",
+    "markedAt": "2026-11-26T21:49:05.695Z"
+  },
+  "because.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9f1d0616a96c75642258e151dfd2a1e17f7976a8",
+    "markedAt": "2026-11-26T21:49:02.852Z"
+  },
+  "bed.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b65d1914351dc1d6ca2935699d2c111ccdb166a2",
+    "markedAt": "2026-11-27T00:38:13.177Z"
+  },
+  "bed.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "643cefd9ed42af67b4a7043f51a1db2fe93ce751",
+    "markedAt": "2026-11-27T00:38:12.801Z"
+  },
+  "before.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "29fa8ae9b331fe9e8b2b826ea40c5d2d308eede3",
+    "markedAt": "2026-11-26T21:53:19.586Z"
+  },
+  "before.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ef345ecbbd2d36ffaaec3393ea8ee068dafec2a1",
+    "markedAt": "2026-11-26T21:53:17.693Z"
+  },
+  "behind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b0bd4984d2ccf9aa3937e75c8e0990c953a9fee7",
+    "markedAt": "2026-11-27T00:36:25.114Z"
+  },
+  "behind.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9c305d50763440811c58c3a6932840ac6de8fa5a",
+    "markedAt": "2026-11-27T00:36:24.937Z"
+  },
+  "believe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c1eda385a6329b4f4c98e944d37d3452a0b6ee66",
+    "markedAt": "2026-11-27T00:30:46.130Z"
+  },
+  "believe.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "11101d5b8cc9247d3b7e22542fdb46fd9e98fa87",
+    "markedAt": "2026-11-27T00:30:44.374Z"
+  },
+  "below.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "be8ec2f6f2784ec8d8fb79c3be7916270961346a",
+    "markedAt": "2026-11-27T00:38:23.563Z"
+  },
+  "below.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "87b772ed2c019c8bc1e581e26b59591d1fb13790",
+    "markedAt": "2026-11-27T00:38:23.396Z"
+  },
+  "between.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f15c7dc0ef48490ad9d178e17740ef90d96114a6",
+    "markedAt": "2026-11-26T21:53:59.521Z"
+  },
+  "between.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "20c56c6501acd8d115324632262b90642c1e9387",
+    "markedAt": "2026-11-26T21:53:57.355Z"
+  },
+  "beyond.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "22b8dcb550f2be6a666458f2764554bff4c92a6f",
+    "markedAt": "2026-11-27T00:38:38.226Z"
+  },
+  "beyond.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "decb90a85365ee133aee412714ae3b143084dfb1",
+    "markedAt": "2026-11-27T00:38:38.057Z"
+  },
+  "big.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e0a7c51107e42acab208cf5c9d96bfeee46a52e4",
+    "markedAt": "2026-11-26T22:02:48.220Z"
+  },
+  "big.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c3cb4ebceb95c685e542f20f15a16991f39e00c",
+    "markedAt": "2026-11-26T22:02:46.259Z"
+  },
+  "black.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d2386e6e4d57bbd8360cbed7f5c22811100d04e2",
+    "markedAt": "2026-11-27T00:35:07.727Z"
+  },
+  "black.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4d1dda0ab4fe81c47153b2556fa0cb1c5d40f3bd",
+    "markedAt": "2026-11-27T00:35:06.812Z"
+  },
+  "blue.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bdd07835f802e79a84d94aafd6cf024b727bc296",
+    "markedAt": "2026-11-27T00:38:53.533Z"
+  },
+  "blue.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5056cb4d3bdc26d67ba8d8341620166efc138ad9",
+    "markedAt": "2026-11-27T00:38:53.285Z"
+  },
+  "body.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "218fd07c276f153e0379c27e2c229762a314f0d1",
+    "markedAt": "2026-11-27T00:55:27.848Z"
+  },
+  "body.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ae9cb218ff2a204660c645908c62f1eec1423549",
+    "markedAt": "2026-11-27T00:34:50.790Z"
+  },
+  "book.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "317871c0912a167a554c3c2180a29f501c17c3be",
+    "markedAt": "2026-11-26T22:02:07.157Z"
+  },
+  "book.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b16e393803a3790c0233f70d7694d03e9398235e",
+    "markedAt": "2026-11-26T22:02:05.377Z"
+  },
+  "both.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a6aca4a7316b6de4cd6431b40bcf26498ab5e284",
+    "markedAt": "2026-11-26T21:54:38.679Z"
+  },
+  "both.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "544b0d931e74c37a12f5a145a52719a405475d26",
+    "markedAt": "2026-11-26T21:54:36.563Z"
+  },
+  "box.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "996b20037f023c41bdebeed2a1b6486eca53e6c1",
+    "markedAt": "2026-11-27T00:38:54.418Z"
+  },
+  "box.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "baf6c8f080c365aafdb075e6757cca9fc329ab0a",
+    "markedAt": "2026-11-27T00:38:54.215Z"
+  },
+  "boy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6b78f54cd5a43be831d298d6877529a204e6f16d",
+    "markedAt": "2026-11-27T00:36:43.121Z"
+  },
+  "boy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d3e4a08087086bd4b0edba90ee5f24ee2e82abb6",
+    "markedAt": "2026-11-27T00:44:03.620Z"
+  },
+  "break_pause.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "08128163c8c0a36edb759e8e85f937d208b3f6c5",
+    "markedAt": "2026-11-27T00:34:14.373Z"
+  },
+  "break_pause.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e91eedebed947e5543448c348732ef9f1ddc71c0",
+    "markedAt": "2026-11-27T00:48:59.098Z"
+  },
+  "break_snap.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "99a5f0b529a1aa8686e5da816466d3a9347bb126",
+    "markedAt": "2026-11-27T00:34:11.464Z"
+  },
+  "break_snap.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e91eedebed947e5543448c348732ef9f1ddc71c0",
+    "markedAt": "2026-11-27T00:48:58.380Z"
+  },
+  "bring.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f2d159c3d76c68318b9bd336f0cc4ea2415ef5a4",
+    "markedAt": "2026-11-27T00:30:03.153Z"
+  },
+  "bring.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b7fe1550afa539f5e9f230f6613125a7baf9b854",
+    "markedAt": "2026-11-26T22:03:19.344Z"
+  },
+  "brother.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f537f6c48a1ec1b41ba5411fd281bb000ba885c5",
+    "markedAt": "2026-11-27T00:38:36.542Z"
+  },
+  "brother.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b09ea48fe103751f29f96cb20cf28f30d18847a5",
+    "markedAt": "2026-11-27T00:38:36.374Z"
+  },
+  "build.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5abc6c5511bccd83bfb1d676601c7d02cabfbeb6",
+    "markedAt": "2026-11-27T00:30:34.480Z"
+  },
+  "build.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d8f2c5b296b909198a70085cbc89fc7f67d50b50",
+    "markedAt": "2026-11-27T00:30:32.429Z"
+  },
+  "bus.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3f16bbfa7d06ec2056228a91f5073a798089965d",
+    "markedAt": "2026-11-27T00:38:34.834Z"
+  },
+  "bus.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "534e5b912d5c89473efd7afebbb8354bda7f10c0",
+    "markedAt": "2026-11-27T00:38:34.655Z"
+  },
+  "buy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9b69a9a70fe53a4640d4452074533492b85fd0ff",
+    "markedAt": "2026-11-27T00:31:06.886Z"
+  },
+  "buy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4882f6c0a3de909f0640138cf05df729713a472d",
+    "markedAt": "2026-11-27T00:31:05.360Z"
+  },
+  "call.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a00aa5115559218998363c3e986ad01d4cb074ab",
+    "markedAt": "2026-11-26T21:53:16.180Z"
+  },
+  "call.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6ac19d265c1cdcbc9fd95046f9ecef87ffe45692",
+    "markedAt": "2026-11-27T00:48:48.068Z"
+  },
+  "car.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "46ad1242d662b2a56cec3f9fc46f95b199f150af",
+    "markedAt": "2026-11-27T00:31:55.594Z"
+  },
+  "car.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "06efe7b98e300e3ceccd6ae3c92f3963e0b3df7a",
+    "markedAt": "2026-11-27T00:31:54.417Z"
+  },
+  "card.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "32e32e0385eb0e28a5fe5ce21944ad32b1da68a8",
+    "markedAt": "2026-11-27T00:38:28.688Z"
+  },
+  "card.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "629c279bd2ab430e3bf817b209f8357ab2f6fba0",
+    "markedAt": "2026-11-27T00:38:28.519Z"
+  },
+  "center.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7e77c3d937923cb6b57aae5c5b9afc786e4b89c7",
+    "markedAt": "2026-11-27T00:55:11.046Z"
+  },
+  "center.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "26ff35bc73e0271154dc44b81b0880ef0da28f8b",
+    "markedAt": "2026-11-27T00:33:13.563Z"
+  },
+  "change.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "249ab38a6aaa6662b84994145c921dbacf169f5e",
+    "markedAt": "2026-11-27T00:29:56.080Z"
+  },
+  "change.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b0d020dbc237296261d1d018e232f3aa758f8e0a",
+    "markedAt": "2026-11-26T21:53:42.078Z"
+  },
+  "cheap.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fe13fcbf1cc9359b6706b05f7e845d52bfd77f7e",
+    "markedAt": "2026-11-27T00:39:27.115Z"
+  },
+  "cheap.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "47668bd14d60f44517b2970e07ddbc6c19538725",
+    "markedAt": "2026-11-27T00:39:26.955Z"
+  },
+  "child.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6001dba040b4181a3e9f2e086d7dbe585a213581",
+    "markedAt": "2026-11-27T00:29:54.359Z"
+  },
+  "child.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c64d0fc525f31823be9484a16914c6550e0d7482",
+    "markedAt": "2026-11-26T21:53:02.776Z"
+  },
+  "church.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "790bda204f9c9640a26d3233e41e3ca24a10d5bf",
+    "markedAt": "2026-11-27T00:38:19.603Z"
+  },
+  "church.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4ca6d0f72fc0d581d5be485b014a3f1c5c8f583e",
+    "markedAt": "2026-11-27T00:38:19.388Z"
+  },
+  "city.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a37425f9f94fa5b02b163dd23f4bd07a2486bc56",
+    "markedAt": "2026-11-27T00:32:10.552Z"
+  },
+  "city.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "104be820e1333b2ebe6fcb8a6198d7d7b2905c62",
+    "markedAt": "2026-11-27T00:32:09.219Z"
+  },
+  "class.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d14d586d259cf0a2b45784bc4fbe8da33c6bc2d1",
+    "markedAt": "2026-11-27T00:33:56.660Z"
+  },
+  "class.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c8c1a267aa4522c80de895208b1ecae8294174d3",
+    "markedAt": "2026-11-27T00:33:54.863Z"
+  },
+  "clean.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2d4f45c201a78f632ae11d78ca26c7a033c176c9",
+    "markedAt": "2026-11-27T00:56:06.482Z"
+  },
+  "clean.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b703e1be6d5a093c415e935dac2b74c6cc870a33",
+    "markedAt": "2026-11-27T00:38:48.173Z"
+  },
+  "clear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eff43c471bbda1a6fd23dd3d890bf36915fb85fe",
+    "markedAt": "2026-11-27T00:34:15.899Z"
+  },
+  "clear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e41b4d7464e1a8c194ccefcb592f41febf63b881",
+    "markedAt": "2026-11-27T00:34:15.169Z"
+  },
+  "clock.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0cb78fe9bf5df25013be6ebf68a26a22af486d55",
+    "markedAt": "2026-11-27T00:39:04.936Z"
+  },
+  "clock.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7f0e0804a31c082cd88ca4624e82758c978f6c13",
+    "markedAt": "2026-11-27T00:39:04.756Z"
+  },
+  "clothes.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "277c92f200b207829c1bf30f8853c2e2119efe6a",
+    "markedAt": "2026-11-27T00:39:11.725Z"
+  },
+  "clothes.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "594cc30bdbd884c3b22f8b11acaedfbd2b8a28e3",
+    "markedAt": "2026-11-27T00:39:11.565Z"
+  },
+  "cold.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8dc744050f052670ccf9b0483a3daf5a63df8c60",
+    "markedAt": "2026-11-27T00:38:55.213Z"
+  },
+  "cold.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1657daaaa15960c3bde2d0844c237ce7205684ef",
+    "markedAt": "2026-11-27T00:38:55.028Z"
+  },
+  "color.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0e04b8abbcb17aec7b2180b69f7a97387c75cab5",
+    "markedAt": "2026-11-27T00:55:24.420Z"
+  },
+  "color.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c97c32d97302459685d45b443b54dcebaa943550",
+    "markedAt": "2026-11-27T00:34:27.548Z"
+  },
+  "come.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cc30d072c60b8c90c3cdd40d17c8028c3053f121",
+    "markedAt": "2026-11-26T21:49:32.006Z"
+  },
+  "come.word.m4a": {
+    "status": "ok",
+    "note": "Final \"e\" is weird pronounced",
+    "sha1": "0e96df4b532083b8a67c4204c8267a5464468bdb",
+    "markedAt": "2026-11-27T00:48:46.921Z"
+  },
+  "company.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "51e9087d8d9f6fa4c11d6977c55cafbd695d88b6",
+    "markedAt": "2026-11-27T00:54:19.361Z"
+  },
+  "company.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d2a5c4ee4355bb443adb473273ce9416ef60da45",
+    "markedAt": "2026-11-26T21:53:21.263Z"
+  },
+  "computer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ab85208354590ce22922ef05ecb6cf3e3c3698ba",
+    "markedAt": "2026-11-27T00:35:33.132Z"
+  },
+  "computer.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "39f02f888ff79f5510c2f0c0c1d3cb5c8ae44f03",
+    "markedAt": "2026-11-27T00:35:32.001Z"
+  },
+  "corner.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c3b998f0c6097ab77b66fc58c128f1471ca7e0cf",
+    "markedAt": "2026-11-27T00:56:20.490Z"
+  },
+  "corner.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "000d3842455d802ec0af1bf4653502ddf15ee7cd",
+    "markedAt": "2026-11-27T00:39:28.754Z"
+  },
+  "country.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f9abf7128f52879a7347a99edca31caf6bebcf69",
+    "markedAt": "2026-11-26T21:58:36.446Z"
+  },
+  "country.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "51aa0f54c24ed7d50335461eec7229d0cf4c0daf",
+    "markedAt": "2026-11-26T21:58:33.884Z"
+  },
+  "cut.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "484b08c345c05da99dacfe96c4d5160620dec257",
+    "markedAt": "2026-11-27T00:35:57.917Z"
+  },
+  "cut.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0880a1f42051afc5acaeff13772a3f48984fb06c",
+    "markedAt": "2026-11-27T00:35:57.236Z"
+  },
+  "dance.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "68d86285d5dc2b093545a17468dd08f4b73728a9",
+    "markedAt": "2026-11-27T00:39:12.560Z"
+  },
+  "dance.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e1f9ef1e43e2e3e9ebe2f6a4d89bd5e6ac538f2f",
+    "markedAt": "2026-11-27T00:39:12.401Z"
+  },
+  "dangerous.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7ec9cb515ba3a79db0d544c33dcf69e86377f09d",
+    "markedAt": "2026-11-27T00:39:30.951Z"
+  },
+  "dangerous.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a17b035f124e6f4260904114a50fa3b4a3592952",
+    "markedAt": "2026-11-27T00:39:30.780Z"
+  },
+  "dark.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c37f92cae6d14df5929555c037e9b733ef057f35",
+    "markedAt": "2026-11-27T00:39:02.702Z"
+  },
+  "dark.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "870f1f6fd49809fb8a290cfe429d21bf35f98389",
+    "markedAt": "2026-11-27T00:39:02.549Z"
+  },
+  "date_calendar.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3686b9aa4579477be2570007d48cde1e33cbddc1",
+    "markedAt": "2026-11-27T00:36:18.749Z"
+  },
+  "date_calendar.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fc95a52d613985829fa663c3b6a3d7f8d0c9ee61",
+    "markedAt": "2026-11-27T00:36:18.177Z"
+  },
+  "date_meeting.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "34631e376939d2abafe6d226143a148a9c235449",
+    "markedAt": "2026-11-27T00:36:20.913Z"
+  },
+  "date_meeting.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fc95a52d613985829fa663c3b6a3d7f8d0c9ee61",
+    "markedAt": "2026-11-27T00:36:20.157Z"
+  },
+  "day.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "64c4cd16c4fe71a420aa98bf9169179b48f13690",
+    "markedAt": "2026-11-26T21:51:02.047Z"
+  },
+  "day.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3deba50e05ab593699f7c2f832bc6a256fd057f6",
+    "markedAt": "2026-11-26T21:51:00.372Z"
+  },
+  "dead.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9ba5f5034af25415fc794bc2ca71120d367a01f4",
+    "markedAt": "2026-11-27T00:56:11.751Z"
+  },
+  "dead.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "343ef0ff4a79ddef837f1fe38b3597032ea55468",
+    "markedAt": "2026-11-27T00:39:09.884Z"
+  },
+  "death.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "573543609c1c0b5a0daff5d1da63f08819a3b72c",
+    "markedAt": "2026-11-27T00:55:37.581Z"
+  },
+  "death.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d0660084e23719049d0f66e4ae50c70e4c7155b8",
+    "markedAt": "2026-11-27T00:44:02.802Z"
+  },
+  "decide.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "90d7815e3b237412311363879a3ec74a2235fffd",
+    "markedAt": "2026-11-27T00:33:54.056Z"
+  },
+  "decide.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "85b4cb8b45b5135b9c8c8c9c01a9f4205c83c455",
+    "markedAt": "2026-11-27T00:33:52.506Z"
+  },
+  "deep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ae706cd3511195bc873d0c6c8a8194514707b0dd",
+    "markedAt": "2026-11-27T00:38:47.300Z"
+  },
+  "deep.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "45e50d57adbedbde452c341e21adfc6de0077a3f",
+    "markedAt": "2026-11-27T00:44:06.361Z"
+  },
+  "die.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5467d14661ddd26566a7f8f6c8e3f7106ce194d4",
+    "markedAt": "2026-11-27T00:35:56.421Z"
+  },
+  "die.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4154bab556424cb3bb1d0460f3188454c930b66d",
+    "markedAt": "2026-11-27T00:35:55.381Z"
+  },
+  "different.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "90b4559dac073dc00ba7be6b350d39c159ad2516",
+    "markedAt": "2026-11-26T22:00:07.427Z"
+  },
+  "different.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9d350fb8ad6b882ff161cfeddd829c618828d240",
+    "markedAt": "2026-11-26T21:59:27.272Z"
+  },
+  "doctor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "569099954c419dbd5c71c9c04f646aa13d0ef4ef",
+    "markedAt": "2026-11-27T00:38:24.589Z"
+  },
+  "doctor.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fc1abe4ddc101b0ad0daf2d4ea5148ce5fb8b771",
+    "markedAt": "2026-11-27T00:38:24.418Z"
+  },
+  "dog.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eab4ead0c09044bd8923e5b8844b233dbde61188",
+    "markedAt": "2026-11-27T00:39:00.305Z"
+  },
+  "dog.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8db96bb4ef47c0ba848f95351f0795317b78088c",
+    "markedAt": "2026-11-27T00:39:00.149Z"
+  },
+  "door.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "652c53d4d3bb41c8629d0588c742bf52dd9a85bb",
+    "markedAt": "2026-11-27T00:36:23.004Z"
+  },
+  "door.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c9ee2e884929d5a5fae534c0176c47a258ed4b1",
+    "markedAt": "2026-11-27T00:36:22.567Z"
+  },
+  "draw.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "87816aeb0ebb46ab0621af52c85d73550bff3598",
+    "markedAt": "2026-11-27T00:36:15.533Z"
+  },
+  "draw.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1ad2704976da39092d71f24201b370567b53cb1a",
+    "markedAt": "2026-11-27T00:44:00.437Z"
+  },
+  "dream.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "57b59fdf1fd0b190f2a1643baecedc811e7020b5",
+    "markedAt": "2026-11-27T00:39:15.152Z"
+  },
+  "dream.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5fce6b5bd5e2cf1920e509657f7f3d5e2ead83e8",
+    "markedAt": "2026-11-27T00:39:14.981Z"
+  },
+  "drink.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eb511e0b5105b16e371b438190975ac601007c9e",
+    "markedAt": "2026-11-27T00:38:00.937Z"
+  },
+  "drink.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "90e81ac590d1c322d2efebf47682ca7dfe3622b8",
+    "markedAt": "2026-11-27T00:37:59.546Z"
+  },
+  "drive.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b343bd66b62664affebe3fefdd4eb7ff434cd1a7",
+    "markedAt": "2026-11-27T00:34:42.577Z"
+  },
+  "drive.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cc76be3da37f1bf7bb88f32d9b87886e2eca085f",
+    "markedAt": "2026-11-27T00:34:41.046Z"
+  },
+  "during.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f931ed0cac19f678492cdad5405d5e67d7b2047c",
+    "markedAt": "2026-11-26T22:02:41.202Z"
+  },
+  "during.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6cf2f9afba9053dbc0a0774323d1999f5143cc64",
+    "markedAt": "2026-11-26T22:02:39.063Z"
+  },
+  "each.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bc4bc0c8470633396ad135a7587aec66b344eedd",
+    "markedAt": "2026-11-26T21:58:47.450Z"
+  },
+  "each.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e5e32a354910f746dec95732b88e47631f1fa40f",
+    "markedAt": "2026-11-27T00:48:50.503Z"
+  },
+  "early.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1124f9af37fcdb5732be0f7fb669616de9b0349d",
+    "markedAt": "2026-11-26T22:03:24.538Z"
+  },
+  "early.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "da10698711d1993e42b4fdea0f4033e41f21ad52",
+    "markedAt": "2026-11-26T22:03:22.525Z"
+  },
+  "easily.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "21a3bf5bcada126d497b15c77cf3b25d7e8b1287",
+    "markedAt": "2026-11-27T00:39:16.023Z"
+  },
+  "easily.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3e21d96cebf127bc529570e816c88b0f62834868",
+    "markedAt": "2026-11-27T00:39:15.883Z"
+  },
+  "easy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "303db83464b5fe230862d1c81d50030a35e508eb",
+    "markedAt": "2026-11-27T00:35:03.865Z"
+  },
+  "easy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d842bc2393b8204a524a57d61b127126cfc2ddaf",
+    "markedAt": "2026-11-27T00:49:01.224Z"
+  },
+  "eat.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "00d5483808871e9b815419099afb7ca0be00bc39",
+    "markedAt": "2026-11-27T00:36:11.741Z"
+  },
+  "eat.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cb0d90c6edc80e2d4b667056f1c9a807c2b54dda",
+    "markedAt": "2026-11-27T00:43:59.481Z"
+  },
+  "edge.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eca932ba12078170732d2dd82d13de0cd931c495",
+    "markedAt": "2026-11-27T00:39:27.997Z"
+  },
+  "edge.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "493623bf3e0609d7b92ebe57fdb1ae0a3e0addad",
+    "markedAt": "2026-11-27T00:39:27.826Z"
+  },
+  "end.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f7ec8b4b488426b82749f5d42af9c6175de2be00",
+    "markedAt": "2026-11-26T22:00:14.131Z"
+  },
+  "end.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8264c01c1e2cb3c133f0d6fe32fb421f47022496",
+    "markedAt": "2026-11-26T22:00:12.204Z"
+  },
+  "enjoy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "58b4d9411419c59c7129488397aba9c08ba91533",
+    "markedAt": "2026-11-27T00:36:34.238Z"
+  },
+  "enjoy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dc83198a446734e8d67339a98194df4cc0d531c8",
+    "markedAt": "2026-11-27T00:44:01.445Z"
+  },
+  "enough.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "28ee06de741390380600a0e485750f797e3c994e",
+    "markedAt": "2026-11-27T00:32:06.616Z"
+  },
+  "enough.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d8f1715cfb533f6f54f1a6f6c6687e2a6d569430",
+    "markedAt": "2026-11-27T00:32:05.496Z"
+  },
+  "even.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ec6bcbfa6d5cddc963c3adc5834cef2f0c810beb",
+    "markedAt": "2026-11-26T21:52:08.805Z"
+  },
+  "even.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "28e6894ab25f7b0b3e67f3cc81e472b909367238",
+    "markedAt": "2026-11-26T21:52:05.711Z"
+  },
+  "evening.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "49630c1022224ff78b92e2ec47a96e098c173e3d",
+    "markedAt": "2026-11-27T00:38:10.889Z"
+  },
+  "evening.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ffec13975d24ac9876af0264d1374ab2d149585f",
+    "markedAt": "2026-11-27T00:38:10.285Z"
+  },
+  "everyone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1a83afd6090731a10a31eac2b74f9b15a768aa74",
+    "markedAt": "2026-11-27T00:55:51.964Z"
+  },
+  "everyone.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "841d26167103ff547b97c1bd8c717b8d18a99519",
+    "markedAt": "2026-11-27T00:37:52.769Z"
+  },
+  "everything.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "18208d6dacbafdd1cb08d183699bff980a065979",
+    "markedAt": "2026-11-27T00:35:26.969Z"
+  },
+  "everything.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8207ca697c114c4776ba824136a8a9ff6c22d3bf",
+    "markedAt": "2026-11-27T00:35:25.731Z"
+  },
+  "expensive.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a6b9f6408b6c89871a4d5196e7d37df4854528a9",
+    "markedAt": "2026-11-27T00:39:26.095Z"
+  },
+  "expensive.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d946c962290963a9b2c521b7c1f744fdca1134a4",
+    "markedAt": "2026-11-27T00:39:25.932Z"
+  },
+  "eye.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "23a0101bab8570f7d6b02a968a265a151154b1eb",
+    "markedAt": "2026-11-27T00:34:45.448Z"
+  },
+  "eye.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8b3c6c04ce191f38e31019a742f35fe59080fa78",
+    "markedAt": "2026-11-27T00:34:44.754Z"
+  },
+  "fall.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "924d4de38a15f1314c4f7f085802c8e083247b9c",
+    "markedAt": "2026-11-27T00:33:01.171Z"
+  },
+  "fall.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "46091d925f723a46df850b0b61a7dfe69eefd8b5",
+    "markedAt": "2026-11-27T00:48:57.034Z"
+  },
+  "family.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "12a14e55eb02fa44ecc1ffe8c4ebd5640f97e5a6",
+    "markedAt": "2026-11-26T22:02:10.844Z"
+  },
+  "family.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9dd64bd9358c7927962d852617c6652faa75ec3f",
+    "markedAt": "2026-11-26T22:02:08.516Z"
+  },
+  "far.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "51ac2465eacbb1d3a1e31199ba91cb8712b50d8c",
+    "markedAt": "2026-11-27T00:54:50.240Z"
+  },
+  "far.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "874d7c69e7674b8e0764307199389462ed6f40db",
+    "markedAt": "2026-11-27T00:31:21.333Z"
+  },
+  "fast.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e4c0e36f9c13715904b31989be2e963a691739d6",
+    "markedAt": "2026-11-27T00:37:49.622Z"
+  },
+  "fast.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8f89a7cff93222152ce81f5de89b4231df12f87a",
+    "markedAt": "2026-11-27T00:37:48.748Z"
+  },
+  "father.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f279e052d1546fbb9c6c34a92cef06fecaa82f13",
+    "markedAt": "2026-11-27T00:35:52.896Z"
+  },
+  "father.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "36a903f0afb07ca93fea9725f02ce2ad545a7317",
+    "markedAt": "2026-11-27T00:35:51.739Z"
+  },
+  "fear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ff48c4e273f6affffcd77480fbbc608a1009ab81",
+    "markedAt": "2026-11-27T00:55:56.702Z"
+  },
+  "fear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5abfd65429a1c1cefea532006cd9975eb9f26f9e",
+    "markedAt": "2026-11-27T00:38:31.171Z"
+  },
+  "feel.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9db9c955d9c76784e55b44e06b4c679221452b86",
+    "markedAt": "2026-11-26T21:54:02.465Z"
+  },
+  "feel.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "556abc69c84e8a654b942c811731ee26471e37aa",
+    "markedAt": "2026-11-26T21:54:00.811Z"
+  },
+  "few.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4b1eee77ee7d3a6165e3a454607bf5af09b29116",
+    "markedAt": "2026-11-27T00:54:40.407Z"
+  },
+  "few.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "05b0ffbc272e28e759ca940732ffa2a6efe5665e",
+    "markedAt": "2026-11-26T22:03:15.868Z"
+  },
+  "film.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "48d0e30b20d222384d3de93ca426f3d1619100e4",
+    "markedAt": "2026-11-27T00:35:35.066Z"
+  },
+  "film.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8e6dde11c5a0c60354b8a2af872e6adaebfb86ae",
+    "markedAt": "2026-11-27T00:35:33.831Z"
+  },
+  "finally.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6ae261650e6d3350d0e208ae68d9471766458c81",
+    "markedAt": "2026-11-27T00:36:28.664Z"
+  },
+  "finally.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "555193a2d7bd1d0713c8316d71e5d2873dbc1820",
+    "markedAt": "2026-11-27T00:36:27.862Z"
+  },
+  "find.sentence.m4a": {
+    "status": "ok",
+    "note": "\"all\" is bad pronounced",
+    "sha1": "bbe53e42cd9ce198e22390a46ad99125c01293a1",
+    "markedAt": "2026-11-27T00:29:52.481Z"
+  },
+  "find.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a6e50001c552467b7d2ef258085c00acf1d8bab1",
+    "markedAt": "2026-11-26T21:50:35.846Z"
+  },
+  "fire.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3929f0b8f1dbc185f40d6f61c66b461a13001484",
+    "markedAt": "2026-11-27T00:37:33.471Z"
+  },
+  "fire.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "94dbad41798d38e37babe59e9c244b71ccc26a73",
+    "markedAt": "2026-11-27T00:37:32.279Z"
+  },
+  "first.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "09c339b342c16c6cf75e2b3ce30119c49b5bb0ce",
+    "markedAt": "2026-11-26T21:50:26.885Z"
+  },
+  "first.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b9eff98b78d888e779a9821b0db3463a51060118",
+    "markedAt": "2026-11-26T21:50:24.705Z"
+  },
+  "fish.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c858435526d6b5c7b09ecb5d526cafcc09cec90e",
+    "markedAt": "2026-11-27T00:38:39.837Z"
+  },
+  "fish.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c6c5d192d27ef698ed0e6e2af5256e919e86ba01",
+    "markedAt": "2026-11-27T00:38:39.658Z"
+  },
+  "floor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e92b864b56805a84fa75dbb712a352f53d9eeba7",
+    "markedAt": "2026-11-27T00:38:21.483Z"
+  },
+  "floor.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0e888b676a1f812e2c03f6838f9725bc9b1b3489",
+    "markedAt": "2026-11-27T00:38:21.286Z"
+  },
+  "fly_insect.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9e7700a35a8b9cbc17edb5c438f061e5d445072b",
+    "markedAt": "2026-11-27T00:38:58.670Z"
+  },
+  "fly_insect.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "003905e36a7d79dbacc44b14ecf1f59e60db07eb",
+    "markedAt": "2026-11-27T00:38:58.503Z"
+  },
+  "fly_move.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8604f2089768bc7f9226b2e1ff91d1f290b71113",
+    "markedAt": "2026-11-27T00:38:57.565Z"
+  },
+  "fly_move.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0a2359aba39763bbb251e33a32a6da791cce0293",
+    "markedAt": "2026-11-27T00:38:57.385Z"
+  },
+  "food.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "168536c07fa54d408e9331624b2f75ccde8f4d9c",
+    "markedAt": "2026-11-27T00:55:22.099Z"
+  },
+  "food.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ddbf8355fcc7bfce9c175fbf90a5a57e22f1e384",
+    "markedAt": "2026-11-27T00:34:05.736Z"
+  },
+  "foot.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8084747da5d75d8f8c542fea0b9560f88b192732",
+    "markedAt": "2026-11-27T00:37:17.947Z"
+  },
+  "foot.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2e86657e61b5cdf814fd2b4bb19d6a8814f8fdc9",
+    "markedAt": "2026-11-27T00:37:16.590Z"
+  },
+  "free.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e0580580cf479c94396382d79691881374bf573a",
+    "markedAt": "2026-11-27T00:34:49.988Z"
+  },
+  "free.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "83b49acf82859deb42db257fdd2577a17a96b9c8",
+    "markedAt": "2026-11-27T00:34:49.310Z"
+  },
+  "friend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a0e93cad719322a99f3d2f6bf9ead60469b51df8",
+    "markedAt": "2026-11-27T00:54:42.978Z"
+  },
+  "friend.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "da49d559f3c3bfb5e20c058e531870ac8668ab9a",
+    "markedAt": "2026-11-27T00:30:18.501Z"
+  },
+  "full.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8da9e2a76895fe782f36f129feb803d2c005b171",
+    "markedAt": "2026-11-27T00:55:28.959Z"
+  },
+  "full.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e0f9db31eb0e575e68eb4799e47f69813ef2bb6c",
+    "markedAt": "2026-11-27T00:35:04.615Z"
+  },
+  "future.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2d52f8cc73778d5cbf4cd030ef7a133708e15fbf",
+    "markedAt": "2026-11-27T00:55:23.195Z"
+  },
+  "future.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "016119955036e09ff435a4d43e616093011cda37",
+    "markedAt": "2026-11-27T00:34:16.517Z"
+  },
+  "game.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "747b7398fb9448b955b25d76608c6b78347ee7c3",
+    "markedAt": "2026-11-27T00:34:48.606Z"
+  },
+  "game.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "67c96c9ec1ef17a3cdda48a56f1a62a71d37358c",
+    "markedAt": "2026-11-27T00:34:47.813Z"
+  },
+  "garden.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "43c32d87b282a4b713c245c0c9c6391ee4b3020a",
+    "markedAt": "2026-11-27T00:39:16.971Z"
+  },
+  "garden.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b68356693de984075ecd9d5b81586d4c15ff81de",
+    "markedAt": "2026-11-27T00:39:16.810Z"
+  },
+  "girl.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c8c404591403557f9705e94964a7dc66ff9b975",
+    "markedAt": "2026-11-27T00:36:03.272Z"
+  },
+  "girl.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fa698e6b671acc387917427973c2862938ef09ad",
+    "markedAt": "2026-11-27T00:43:56.788Z"
+  },
+  "give.sentence.m4a": {
+    "status": "ok",
+    "note": "\"Space\" is bad pronounced",
+    "sha1": "de2bff0a06f84b32ec4874d0caa7fe66a2882053",
+    "markedAt": "2026-11-27T00:54:09.032Z"
+  },
+  "give.word.m4a": {
+    "status": "ok",
+    "note": "Weird pronunciation",
+    "sha1": "ac6a7b1cdb457f9dca7353087c13904088ca92b1",
+    "markedAt": "2026-11-27T00:42:49.709Z"
+  },
+  "good.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6684774884596415af8aadd8ad53c6f901c29444",
+    "markedAt": "2026-11-26T21:48:49.996Z"
+  },
+  "good.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "30a7c12df324802e10b612bf55017f96d4864fc4",
+    "markedAt": "2026-11-26T21:48:48.112Z"
+  },
+  "green.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7cdbbd692f59ac82c039a46cc1b945aa6f9a79ff",
+    "markedAt": "2026-11-27T00:39:06.531Z"
+  },
+  "green.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3111eb832c769ec8c5b52c8e246fcb97c6170766",
+    "markedAt": "2026-11-27T00:39:06.364Z"
+  },
+  "grow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ee2c3d078e18b1a0fe39d36e164d090af6aa768c",
+    "markedAt": "2026-11-27T00:55:12.259Z"
+  },
+  "grow.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b2977b612f8114d72e6f72aac91c68faf8002b31",
+    "markedAt": "2026-11-27T00:43:44.564Z"
+  },
+  "guy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a6cbffa840dd79063260fe1d2f2814e5b041e5af",
+    "markedAt": "2026-11-27T00:38:14.409Z"
+  },
+  "guy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "743ad626bdf52bd07d8a1858619228e2f2574c7a",
+    "markedAt": "2026-11-27T00:38:13.976Z"
+  },
+  "hair.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "78d2a3719720f8ac2fcdbe49ff4dc445806ba1a9",
+    "markedAt": "2026-11-27T00:39:01.087Z"
+  },
+  "hair.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "444c2194cc0713befee98e213421ddcade8726d4",
+    "markedAt": "2026-11-27T00:39:00.919Z"
+  },
+  "half.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "becee5754b11e7e2a199669a941d2d62ebe1007a",
+    "markedAt": "2026-11-27T00:55:21.050Z"
+  },
+  "half.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a40a44d5d9433b7271bef01a47540d2d49fd44cd",
+    "markedAt": "2026-11-27T00:48:57.700Z"
+  },
+  "hand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "71fcd561f43e12242d712f05ff3a0454f2b2f40e",
+    "markedAt": "2026-11-27T00:30:04.790Z"
+  },
+  "hand.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3e3cd46e3893d97147d6c58c63c884671b382acb",
+    "markedAt": "2026-11-26T22:03:26.108Z"
+  },
+  "happy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ed9f49434fcf66684d829c98e9cb739f13f0cdeb",
+    "markedAt": "2026-11-27T00:36:46.380Z"
+  },
+  "happy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "401ca4af9c3902bb13ace5f04007b9475bbd7941",
+    "markedAt": "2026-11-27T00:36:44.752Z"
+  },
+  "hard.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8bc69f8a01d4474661d42669e967b9b7a5a57c29",
+    "markedAt": "2026-11-27T00:32:42.882Z"
+  },
+  "hard.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "63a435a0cbf63b9add2066c4810346503297d857",
+    "markedAt": "2026-11-27T00:32:41.638Z"
+  },
+  "head.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6e8bf81eb53ecd47d973246d99d34ec8b1354475",
+    "markedAt": "2026-11-27T00:31:53.667Z"
+  },
+  "head.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0c482b684d442e9ec805350c2d9993fb19ac3fdb",
+    "markedAt": "2026-11-27T00:43:38.825Z"
+  },
+  "hear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6dfe5486f0b3f2721faa2c6f7179dafed981eb06",
+    "markedAt": "2026-11-26T22:02:33.884Z"
+  },
+  "hear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dde82cbc7d51936b4b2797ac9cf02ba1b258239d",
+    "markedAt": "2026-11-27T00:43:20.106Z"
+  },
+  "heart.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0004e2e63e23240cb198873f6a5dbf66d9818a3a",
+    "markedAt": "2026-11-27T00:55:49.678Z"
+  },
+  "heart.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "687e40b0f1eae07bb0b9b69eb91665c80b36afe5",
+    "markedAt": "2026-11-27T00:37:43.015Z"
+  },
+  "heavy.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "46851d56a84dfbbd72a5584c3e49c828a2aab5a0",
+    "markedAt": "2026-11-27T00:39:24.998Z"
+  },
+  "heavy.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0eec6b2a9ef05cee03bc4eb2d47891cb53e698b0",
+    "markedAt": "2026-11-27T00:39:24.857Z"
+  },
+  "help.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b9623c2c7c4aad891668f0e4dc3048e25b13f618",
+    "markedAt": "2026-11-26T21:58:05.025Z"
+  },
+  "help.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c107293c3428f1476e453af97dfb63ef4d79b8e",
+    "markedAt": "2026-11-27T00:48:48.928Z"
+  },
+  "here.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "24a37fa2076d381662e1f52da9ed4d766100caa0",
+    "markedAt": "2026-11-26T21:52:53.557Z"
+  },
+  "here.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "072bbd8ff379cc0f008a6375b64a26df89bdbd9b",
+    "markedAt": "2026-11-27T00:43:02.219Z"
+  },
+  "high.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aac0bf2c3fb950f234036f137323c5c3d52eca0b",
+    "markedAt": "2026-11-27T00:54:29.941Z"
+  },
+  "high.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0ceb71ccb5a82507532e470e7d6bf76f08e5ee0a",
+    "markedAt": "2026-11-27T00:48:51.935Z"
+  },
+  "history.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bf5770008a30d65160ff0aa38448f7ca537587ff",
+    "markedAt": "2026-11-27T00:55:26.774Z"
+  },
+  "history.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "531289eaf40dcedd919eba644ee668dc52cad036",
+    "markedAt": "2026-11-27T00:34:38.153Z"
+  },
+  "hold.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7c3b60516fda888cbf471d7c4542ed1c616db049",
+    "markedAt": "2026-11-27T00:30:41.011Z"
+  },
+  "hold.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bb4d589114e2402858875956e9a18d30b3c14477",
+    "markedAt": "2026-11-27T00:48:54.174Z"
+  },
+  "home.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b4a724707cd7e4444437c4ee674dc2b9258ae8b6",
+    "markedAt": "2026-11-26T22:00:54.642Z"
+  },
+  "home.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "be5e11d20a8c38b80a8eac21689e0680b58c8fa7",
+    "markedAt": "2026-11-26T22:00:49.565Z"
+  },
+  "hope.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "077a583c82fe3e7bae2d2fb123bacab891d07ee0",
+    "markedAt": "2026-11-27T00:31:35.814Z"
+  },
+  "hope.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9aaa724f3de9565d082afff4b7618524baffc30c",
+    "markedAt": "2026-11-27T00:48:55.563Z"
+  },
+  "hot.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d5cac239036ee09ae68c88445104e0677416481d",
+    "markedAt": "2026-11-27T00:38:59.546Z"
+  },
+  "hot.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "24caaf7e40fee6805db5ec66d9bcb0ce1ff22afb",
+    "markedAt": "2026-11-27T00:38:59.385Z"
+  },
+  "hour.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ce35b62436d05231c33c5576c286f1e2bbc924ec",
+    "markedAt": "2026-11-27T00:31:33.307Z"
+  },
+  "hour.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "15d3e56703678f16374fa06df97ef0504bb52837",
+    "markedAt": "2026-11-27T00:43:35.058Z"
+  },
+  "house.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "437451e483959c2e8e3e010f2683171f6d97f044",
+    "markedAt": "2026-11-26T22:01:57.012Z"
+  },
+  "house.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3b6c050e27acb8bf268f9660607f5af4825d2c14",
+    "markedAt": "2026-11-26T22:01:54.971Z"
+  },
+  "how.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fa61f88027a84286ccfdb2efde014f45446caf12",
+    "markedAt": "2026-11-26T21:51:53.327Z"
+  },
+  "how.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e87caa17980e877d488a953d8b477c70e0435eeb",
+    "markedAt": "2026-11-26T21:51:51.452Z"
+  },
+  "however.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b73841dd4047024ccd4cf0838057dc2162175139",
+    "markedAt": "2026-11-27T00:30:14.491Z"
+  },
+  "however.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b0af27c5be1f143265b495745dbacad3f19f2c47",
+    "markedAt": "2026-11-27T00:30:11.882Z"
+  },
+  "husband.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ce5371c0888fe4a57618ac9c83cf46180ed3d996",
+    "markedAt": "2026-11-27T00:38:34.069Z"
+  },
+  "husband.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "498939e55899887339a54635a8d97fe550296393",
+    "markedAt": "2026-11-27T00:38:33.901Z"
+  },
+  "important.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cd4ce089678a55804ff58052a009f0165774c1b5",
+    "markedAt": "2026-11-27T00:54:38.008Z"
+  },
+  "important.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0e2278b6dcb606b3525392c6098df1695ca58bf3",
+    "markedAt": "2026-11-26T22:02:53.853Z"
+  },
+  "inside.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fde0e0fe3426e7985fecd7e404edf407d846e22d",
+    "markedAt": "2026-11-27T00:38:05.310Z"
+  },
+  "inside.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "410b76330b3570fb55a113fc849a1258ad670327",
+    "markedAt": "2026-11-27T00:38:03.902Z"
+  },
+  "instead.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ceb07f7e83212571ba45a907c7ac9dce42fb8920",
+    "markedAt": "2026-11-27T00:55:47.323Z"
+  },
+  "instead.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f917446fa57aefacde10853a2707545ce85dcd95",
+    "markedAt": "2026-11-27T00:37:07.595Z"
+  },
+  "job.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a5e2b2d72ddaeab7b311273d553e30ca44031604",
+    "markedAt": "2026-11-27T00:30:59.578Z"
+  },
+  "job.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4d471933127335e5abf3f54349090ed9c0f9ef89",
+    "markedAt": "2026-11-27T00:43:34.089Z"
+  },
+  "join.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dddb45110bd8db817218d42377df7e7b2c5cec81",
+    "markedAt": "2026-11-27T00:55:35.137Z"
+  },
+  "join.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7c3787c90e36f3acbfb495e60b2ea9071de0faf9",
+    "markedAt": "2026-11-27T00:36:06.770Z"
+  },
+  "keep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "377e0c136384568d13695104c777b56c79ed2022",
+    "markedAt": "2026-11-26T22:02:29.891Z"
+  },
+  "keep.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dc9ac81e19bda6060edab2fcf1378f505538f384",
+    "markedAt": "2026-11-27T00:43:18.232Z"
+  },
+  "kind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "62432085fb30107f1f082c935cfde5960b449ca5",
+    "markedAt": "2026-11-27T00:54:36.577Z"
+  },
+  "kind.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "490a5c7159c091ea46c25dc38289a7b178309789",
+    "markedAt": "2026-11-26T22:02:23.095Z"
+  },
+  "last.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "505f70b15b0ae4a9777a20893f6775ea838680d5",
+    "markedAt": "2026-11-26T21:53:00.516Z"
+  },
+  "last.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c79f4deb6550c0d25912c58ebe07de4d2a7c00ca",
+    "markedAt": "2026-11-26T21:52:58.496Z"
+  },
+  "laugh.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2699c68066d56c383c204efcbb8bd092060eb340",
+    "markedAt": "2026-11-27T00:37:40.234Z"
+  },
+  "laugh.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2b4c8021047dd946052515ec36dd8ac42497a745",
+    "markedAt": "2026-11-27T00:37:38.658Z"
+  },
+  "law.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c87154a5d015527843c5c9e63b48ff016eecc48c",
+    "markedAt": "2026-11-27T00:35:25.003Z"
+  },
+  "law.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d88d21ace3039f205c4bd371e5c5d2f60abe2849",
+    "markedAt": "2026-11-27T00:49:01.864Z"
+  },
+  "learn.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d2a81feea4c84f28ea0f56df8e6252883782e93c",
+    "markedAt": "2026-11-27T00:31:59.704Z"
+  },
+  "learn.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "78da27f3528b6c7918fe10fc6c74c509d94285f0",
+    "markedAt": "2026-11-27T00:43:40.435Z"
+  },
+  "leave.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c3893e8145e38ea3a55b4ce2b4ea3de962855c16",
+    "markedAt": "2026-11-26T21:54:32.017Z"
+  },
+  "leave.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d44121df33eeb51ec93bfc27a71263b12f6de5da",
+    "markedAt": "2026-11-26T21:54:29.856Z"
+  },
+  "less.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "edec01ee781528f0571785cdcb2359f39d0e51ba",
+    "markedAt": "2026-11-27T00:54:52.863Z"
+  },
+  "less.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b30b39ed284c9e55cc65b7aade9a79efb687498b",
+    "markedAt": "2026-11-27T00:31:36.604Z"
+  },
+  "let.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f0eaca74a23541986a7d2a388b929f58859e5f5f",
+    "markedAt": "2026-11-27T00:54:35.011Z"
+  },
+  "let.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ddf8d1a9f046988e276ed3c67c9d308a400e42d6",
+    "markedAt": "2026-11-26T22:02:15.866Z"
+  },
+  "letter.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "410631901b10c9d3cd889210872daea01b668a0e",
+    "markedAt": "2026-11-27T00:33:50.282Z"
+  },
+  "letter.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a72b83d14b56208bfc27df098f8f89464a9bfefe",
+    "markedAt": "2026-11-27T00:33:49.039Z"
+  },
+  "level.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0670c3dcc5efc98d034859cae38bcf508be4818a",
+    "markedAt": "2026-11-27T00:54:53.932Z"
+  },
+  "level.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e9a6049d3e60fe8d8d41a0d7e17d0a8e259cac12",
+    "markedAt": "2026-11-27T00:43:41.546Z"
+  },
+  "life.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2b35ac786c1a0fee7063cef8f6a88daa0d483276",
+    "markedAt": "2026-11-26T21:53:31.514Z"
+  },
+  "life.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d2c254e836b94a4b4cbadcfb0517866edec12ca9",
+    "markedAt": "2026-11-26T21:53:29.592Z"
+  },
+  "light_lamp.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e7957d0573cc77597604c3ed4a1a9ea9e117e905",
+    "markedAt": "2026-11-27T00:55:15.483Z"
+  },
+  "light_lamp.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7c9f7a0d8cf86fb7deef11924231c300d76fc9cd",
+    "markedAt": "2026-11-27T00:33:36.333Z"
+  },
+  "light_weight.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "89b3c8a3c43a6e233c283acff4834556b6a46b33",
+    "markedAt": "2026-11-27T00:55:16.815Z"
+  },
+  "light_weight.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7c9f7a0d8cf86fb7deef11924231c300d76fc9cd",
+    "markedAt": "2026-11-27T00:33:38.237Z"
+  },
+  "line.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0ddceb9953c62ac508e5fd58c6bee9232a9b1a3e",
+    "markedAt": "2026-11-27T00:54:58.692Z"
+  },
+  "line.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "031688a522874b23f1921ee4a5eb0c39f28eadfc",
+    "markedAt": "2026-11-27T00:32:15.545Z"
+  },
+  "listen.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eba9597492c47632c5b3f7a7519508b00a24d3d0",
+    "markedAt": "2026-11-27T00:37:13.760Z"
+  },
+  "listen.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d9fb6efb12696321cd8e6008b10b2b6923ae8084",
+    "markedAt": "2026-11-27T00:37:12.009Z"
+  },
+  "little.sentence.m4a": {
+    "status": "ok",
+    "note": "\"faith\" is badly pronounced",
+    "sha1": "50ed08c4ac555fc45393f91bd934178784d0da1e",
+    "markedAt": "2026-11-27T00:54:23.190Z"
+  },
+  "little.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f6d756e24ef6818ab5d64b149b9c035e17f78daa",
+    "markedAt": "2026-11-26T21:54:44.532Z"
+  },
+  "live.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7962d0fe4bc3b225da134ad67902db4819fa8c13",
+    "markedAt": "2026-11-26T22:00:21.718Z"
+  },
+  "live.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9a2f34d0cc38ab1f487a4cef47d31cd26643afa1",
+    "markedAt": "2026-11-26T22:00:19.742Z"
+  },
+  "long.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "615884ba388b7f5336e6bbf24f6ecd952425c08f",
+    "markedAt": "2026-11-26T21:53:55.413Z"
+  },
+  "long.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b7f35387ea43fe2ddfdd978c3f9329db765e9b96",
+    "markedAt": "2026-11-27T00:43:06.748Z"
+  },
+  "look.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3080b8b4153e03c2c1cdb61d89a5ff67952cccba",
+    "markedAt": "2026-11-27T00:54:07.292Z"
+  },
+  "look.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7e269f4831360523481dfa3ed92a233d41b84f27",
+    "markedAt": "2026-11-26T21:49:48.520Z"
+  },
+  "loud.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "961edd160ae2076f8ddab462e21a74f60c7bd220",
+    "markedAt": "2026-11-27T00:39:32.761Z"
+  },
+  "loud.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "35471f49669f4d3645b66b6fcf5ba8ecc3d36099",
+    "markedAt": "2026-11-27T00:39:32.589Z"
+  },
+  "love.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "570438c6d4aef0b4e016e2b7257b4e759704b67c",
+    "markedAt": "2026-11-27T00:54:48.244Z"
+  },
+  "love.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5102999242c4993736c265c31619ea7c74f3b8ff",
+    "markedAt": "2026-11-27T00:30:55.537Z"
+  },
+  "magazine.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6a2bc1c081240b8d8082e8495156f121f4b07bf0",
+    "markedAt": "2026-11-27T00:56:12.924Z"
+  },
+  "magazine.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "36d2cc569dc13a1d3065bd358963035e3de32626",
+    "markedAt": "2026-11-27T00:39:18.777Z"
+  },
+  "man.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c595f9c181e73d2973ef89e97173611ffe8dd10f",
+    "markedAt": "2026-11-27T00:54:20.738Z"
+  },
+  "man.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ecfd6f7076e63e8f99a4bfaa33e2d3a6d9163e3a",
+    "markedAt": "2026-11-26T21:53:33.096Z"
+  },
+  "many.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7f844c0b19d0b2018a92f037dca21dac4929b0b3",
+    "markedAt": "2026-11-26T21:52:57.068Z"
+  },
+  "many.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "257e25458fbd42aa0938b282fa6b8995f27e7acf",
+    "markedAt": "2026-11-26T21:52:55.073Z"
+  },
+  "marry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "08e7f77ed4fcff68cbf004801650021249e0c824",
+    "markedAt": "2026-11-27T00:38:27.128Z"
+  },
+  "marry.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f96cf6b1dee292fb2bcd744e5f9ee474737e4669",
+    "markedAt": "2026-11-27T00:38:26.950Z"
+  },
+  "maybe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "07642e03253261e2f097c452385f9cd7d67f6d62",
+    "markedAt": "2026-11-27T00:36:05.800Z"
+  },
+  "maybe.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e8997f9c371249f8a1eb9734875c2ff1552ec930",
+    "markedAt": "2026-11-27T00:36:04.405Z"
+  },
+  "mean.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aa587801da5352a5c178a2e0947b193290d9fca6",
+    "markedAt": "2026-11-27T00:54:16.640Z"
+  },
+  "mean.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f9e8e52c284af1678115e60fb2f0841c69ed4b9e",
+    "markedAt": "2026-11-26T21:52:02.299Z"
+  },
+  "meet.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ebe1b24916f1d83df05e2e379ce259784ab8b5d6",
+    "markedAt": "2026-11-27T00:30:00.313Z"
+  },
+  "meet.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dc9bd171ec7622e6d09ce1a661ff5934d1fb1f60",
+    "markedAt": "2026-11-26T21:58:14.438Z"
+  },
+  "member.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d615fe77877d7e51c813bf1449c7635f3424a6e6",
+    "markedAt": "2026-11-27T00:54:55.026Z"
+  },
+  "member.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f52985f37a54879dd47a745f7f5ad6e973e35f91",
+    "markedAt": "2026-11-27T00:32:03.441Z"
+  },
+  "middle.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6b2ead1055bc042bb1474721f48613cf510dbefc",
+    "markedAt": "2026-11-27T00:56:05.381Z"
+  },
+  "middle.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "81444908f87415e3a380b4c21e3e2504434c8f0a",
+    "markedAt": "2026-11-27T00:38:43.854Z"
+  },
+  "mile.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "53547c09f46168e6f4cf140697a5b85572d2360d",
+    "markedAt": "2026-11-27T00:38:27.951Z"
+  },
+  "mile.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "73c06e14ad4695c6c0080ec64b373fe1dbb611fc",
+    "markedAt": "2026-11-27T00:38:27.790Z"
+  },
+  "mind.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6886f58c2d3970bd3b88b5bf5a02fcd34596470a",
+    "markedAt": "2026-11-27T00:55:14.431Z"
+  },
+  "mind.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c43950b03158cb7efdffc91709e3386e0b531560",
+    "markedAt": "2026-11-27T00:33:25.738Z"
+  },
+  "minute.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d6d8cc2c4913e2eb0855c179f36611e3c49efdc9",
+    "markedAt": "2026-11-27T00:34:04.715Z"
+  },
+  "minute.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fbeb0f09cf0c9e7ffa5c9a6b9c9e232c40502d54",
+    "markedAt": "2026-11-27T00:34:03.228Z"
+  },
+  "money.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "877cc94e8ef422c1fa1088c3dc7e09c94520e583",
+    "markedAt": "2026-11-27T00:30:10.984Z"
+  },
+  "money.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c1e9849704060fe7605192365f81b8da3d9faeb3",
+    "markedAt": "2026-11-27T00:30:09.421Z"
+  },
+  "month.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1d3ba51bcb04c785c9a57471a27abcf9d4d63cef",
+    "markedAt": "2026-11-27T00:30:22.568Z"
+  },
+  "month.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "735b786c786a352a6f3dac6c6aee187b2970355f",
+    "markedAt": "2026-11-27T00:30:20.813Z"
+  },
+  "more.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5bc790a309f8a854d98e87aa1843f51a4f081d27",
+    "markedAt": "2026-11-26T21:48:17.961Z"
+  },
+  "more.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a73801f87e901d18d369d836044c653ac37ca79c",
+    "markedAt": "2026-11-26T21:42:44.045Z"
+  },
+  "morning.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "87cf6d71c0e0e85d5a51993f8458a5d76cce8a74",
+    "markedAt": "2026-11-27T00:35:37.660Z"
+  },
+  "morning.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c36d46945d210df91054ee463f124f2d4ed014d",
+    "markedAt": "2026-11-27T00:35:36.360Z"
+  },
+  "most.sentence.m4a": {
+    "status": "ok",
+    "note": "\"most\" is badly pronounced",
+    "sha1": "64a685585ebd6691973e7f7d945beff9c725e7ad",
+    "markedAt": "2026-11-27T00:54:12.862Z"
+  },
+  "most.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3b250e32720501f7eab557ce4ee64e40d8001e4c",
+    "markedAt": "2026-11-26T21:51:20.916Z"
+  },
+  "mother.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6f62e45e2bbb249e3ea1cc24a236e8ef45227522",
+    "markedAt": "2026-11-27T00:33:22.913Z"
+  },
+  "mother.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "72f21c5efa0475000dc82d879ecac3f712a33148",
+    "markedAt": "2026-11-27T00:33:21.735Z"
+  },
+  "move.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1ac0bd8fb94eaae5efef524d5ec1e75091895b4b",
+    "markedAt": "2026-11-27T00:30:08.424Z"
+  },
+  "move.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "510ba54680bb81104e95e1158a4c2e3c2ce9bb43",
+    "markedAt": "2026-11-27T00:48:53.474Z"
+  },
+  "much.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2898018f0f80ceff9bbdc02ed10725968503e81f",
+    "markedAt": "2026-11-26T21:51:37.613Z"
+  },
+  "much.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f77a853f4a6177de1cbef5d0a5e2a7318ec7f383",
+    "markedAt": "2026-11-26T21:51:35.501Z"
+  },
+  "music.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "553d82a893e747851f29f8c39ec50229b320d991",
+    "markedAt": "2026-11-27T00:34:47.143Z"
+  },
+  "music.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fa8604894c16337284dc7d335c9c2023970fa113",
+    "markedAt": "2026-11-27T00:34:46.103Z"
+  },
+  "near.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f0a5212670e3ab697368cbc03bf25ace647f249c",
+    "markedAt": "2026-11-27T00:35:31.253Z"
+  },
+  "near.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4e6c149c330ecf45670365941d09ea253def7478",
+    "markedAt": "2026-11-27T00:35:29.924Z"
+  },
+  "need.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "325c0326538c9fb224633022a8fa602553889f82",
+    "markedAt": "2026-11-26T21:51:34.190Z"
+  },
+  "need.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ef636c386dfa8087304facde488f0a75efbb5b81",
+    "markedAt": "2026-11-26T21:51:32.431Z"
+  },
+  "never.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f6cc0033e4c74e8707c717720a3f392f227e5c98",
+    "markedAt": "2026-11-26T22:01:53.436Z"
+  },
+  "never.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d3f486d721160886dc5d9c73a97e19c7cab95df6",
+    "markedAt": "2026-11-26T22:01:51.287Z"
+  },
+  "new.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9c6c8da48485636f2f2bff6cc4ab75f3ca6e3c2c",
+    "markedAt": "2026-11-26T21:50:30.892Z"
+  },
+  "new.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "df02299ba8dd38f5bfa9bb4c3ab58c173504056c",
+    "markedAt": "2026-11-26T21:50:28.691Z"
+  },
+  "news.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8498e28dffdbe5e68509059186501a411e820895",
+    "markedAt": "2026-11-27T00:55:45.971Z"
+  },
+  "news.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c1e235c9d6186346d67d626f3108f4c6e7b5ce9e",
+    "markedAt": "2026-11-27T00:37:04.632Z"
+  },
+  "newspaper.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ea42d786110ff97cd425aa6aac22306a155ef0f9",
+    "markedAt": "2026-11-27T00:39:03.683Z"
+  },
+  "newspaper.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "37f272c7d447733976a8a64d04524150255d6a51",
+    "markedAt": "2026-11-27T00:39:03.512Z"
+  },
+  "next.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a0a569c8625c3d351e978942b1d1f1aa38662f5b",
+    "markedAt": "2026-11-26T22:00:10.704Z"
+  },
+  "next.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fdd638fa98878bb80d0cd14b68b0b3022043f82f",
+    "markedAt": "2026-11-26T22:00:08.904Z"
+  },
+  "nice.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0db36b155b093fcf3b73a01dcb89e1adefc62c3d",
+    "markedAt": "2026-11-27T00:55:39.077Z"
+  },
+  "nice.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "990e3cf9464c14041544f8d390fe1fc864eaa9b2",
+    "markedAt": "2026-11-27T00:36:37.584Z"
+  },
+  "night.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "143059ffed856f1f958529539a57eb70ea711fad",
+    "markedAt": "2026-11-27T00:54:57.679Z"
+  },
+  "night.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "69e859546219e1b85b1970cd8465eac7c78bf533",
+    "markedAt": "2026-11-27T00:32:11.305Z"
+  },
+  "nothing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c9af4c66bd5fc2a90d30341d4db8543dc56b42ea",
+    "markedAt": "2026-11-27T00:33:21.053Z"
+  },
+  "nothing.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10968b9c834a0411bdee174e6b9d3d4af5163247",
+    "markedAt": "2026-11-27T00:33:19.811Z"
+  },
+  "number.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "449c8de5dc1dbdb43bad0acc21eb5ac9ccd8b261",
+    "markedAt": "2026-11-26T21:54:35.201Z"
+  },
+  "number.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "78d60af5f55ebc24ba3a089bcbdd33ad561890d5",
+    "markedAt": "2026-11-26T21:54:33.302Z"
+  },
+  "office.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0593dfc21b2a03bd5c59ffeb0c90eb15c9060b55",
+    "markedAt": "2026-11-27T00:33:29.371Z"
+  },
+  "office.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0e3b3311e793ebf474c08431ae94392ccdbf0011",
+    "markedAt": "2026-11-27T00:33:27.612Z"
+  },
+  "often.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "09e616361cbc19d27e5824f0340f4f746d28cdad",
+    "markedAt": "2026-11-27T00:32:30.551Z"
+  },
+  "often.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c007a8358293ed407879489d2c61c4fa8bce0b86",
+    "markedAt": "2026-11-27T00:32:29.153Z"
+  },
+  "old.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7b6248a82a63203291e2a149c277d2c8b5823cd5",
+    "markedAt": "2026-11-27T00:54:27.199Z"
+  },
+  "old.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7a9e66996c09aff23940ea916bc1dbd60b12f381",
+    "markedAt": "2026-11-26T21:58:38.047Z"
+  },
+  "only.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1fd08eb907edf11f57cf6bf901f4fda3abdc585d",
+    "markedAt": "2026-11-26T21:49:47.163Z"
+  },
+  "only.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5f6d858dcfa233c6951d989f48f27b946db7d369",
+    "markedAt": "2026-11-26T21:49:45.382Z"
+  },
+  "open.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10f3b5f29d1ff1ccb69adc69b97d7007c8ac01cd",
+    "markedAt": "2026-11-27T00:30:27.222Z"
+  },
+  "open.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "981ac85cba5fd2dae301ef18b06b16bc7606cb65",
+    "markedAt": "2026-11-27T00:30:25.928Z"
+  },
+  "other.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a551d660e8e51df439ae5746c8a148b888b7db0e",
+    "markedAt": "2026-11-27T00:29:24.698Z"
+  },
+  "other.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7e41290be1fba14a1b97fdeebbf591ab4cf26f9d",
+    "markedAt": "2026-11-26T21:48:44.453Z"
+  },
+  "outside.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1b67fef8da9489f4695f8364b13877230ec0eec4",
+    "markedAt": "2026-11-27T00:36:23.982Z"
+  },
+  "outside.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0f1d57b55ff16eb6713820c65b2c8250ec2a9288",
+    "markedAt": "2026-11-27T00:36:23.791Z"
+  },
+  "own.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7539a8075fb7cbc4cb8366a67aabd4de55567f14",
+    "markedAt": "2026-11-27T00:54:22.073Z"
+  },
+  "own.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d7e6d682fb809d971332495c6cba8b15d44def47",
+    "markedAt": "2026-11-26T21:54:40.348Z"
+  },
+  "paint.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5192c7fd2ad3482ef3d36d2d1decf2d84f7b5911",
+    "markedAt": "2026-11-27T00:38:09.659Z"
+  },
+  "paint.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "53f80b5e441e0065e26f823c116cee3e95fed5c4",
+    "markedAt": "2026-11-27T00:38:08.581Z"
+  },
+  "paper.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e13ff648b86466ddd3b7f113f0c3dddd22186c88",
+    "markedAt": "2026-11-27T00:35:29.204Z"
+  },
+  "paper.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8c211eea12d609216209de7c5b4425e3cdad6a12",
+    "markedAt": "2026-11-27T00:35:27.677Z"
+  },
+  "park.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eacc537a23191cdaf3286c73ed0a3c8c50fe8018",
+    "markedAt": "2026-11-27T00:38:03.070Z"
+  },
+  "park.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cbdd05eb9380f8149a81bb521e64119bb2111968",
+    "markedAt": "2026-11-27T00:38:01.654Z"
+  },
+  "party.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7904ee7d81a79cd53c8dc0b26972ae8ad1241f19",
+    "markedAt": "2026-11-27T00:32:45.400Z"
+  },
+  "party.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0dab9a3bdde662d2bdeb2ee0bbbf9b5275e7004a",
+    "markedAt": "2026-11-27T00:32:43.758Z"
+  },
+  "pass.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f0a560bfc9e239b91f31f3b4c4974b9079df2b09",
+    "markedAt": "2026-11-27T00:55:31.279Z"
+  },
+  "pass.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "245e5e3c47d6c26d362808d00a2fe91b25a75637",
+    "markedAt": "2026-11-27T00:35:13.452Z"
+  },
+  "pay.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aba15a8b66086cfdeb7a764cb9e707690985a886",
+    "markedAt": "2026-11-27T00:30:31.654Z"
+  },
+  "pay.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7807c617959f20ebdca4c80f553dc072d1816f82",
+    "markedAt": "2026-11-27T00:30:30.247Z"
+  },
+  "people.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0d4c2de3a3476637194cba827ee8e9b2f502999f",
+    "markedAt": "2026-11-26T21:48:54.490Z"
+  },
+  "people.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6650c89738f5dfcc71a686821375f4c919c6705c",
+    "markedAt": "2026-11-26T21:48:51.395Z"
+  },
+  "perhaps.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0a8455414941d33a4c9f041b420d4c5adf0fdb35",
+    "markedAt": "2026-11-27T00:55:30.213Z"
+  },
+  "perhaps.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f8514268f207c0d810a138eb0b2bf32c35c55da1",
+    "markedAt": "2026-11-27T00:35:08.691Z"
+  },
+  "phone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7885877baed9a59bd5b945623802e3f41d40641a",
+    "markedAt": "2026-11-27T00:55:36.328Z"
+  },
+  "phone.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "973b6dacb1ef021d779aef2d0d0a7003d8d31806",
+    "markedAt": "2026-11-27T00:36:12.381Z"
+  },
+  "pick.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "04c10990b7721ff007499020e1cb03bb770e9239",
+    "markedAt": "2026-11-27T00:37:19.816Z"
+  },
+  "pick.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "60c0de200b0fa5a5c214399ed74fa9bd25771402",
+    "markedAt": "2026-11-27T00:37:19.089Z"
+  },
+  "picture.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2fefe2ee5f61b75b96433b65fe3125832a0115de",
+    "markedAt": "2026-11-27T00:36:41.286Z"
+  },
+  "picture.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fe4052b2a5709cd28d773bfd0af233bbd7034447",
+    "markedAt": "2026-11-27T00:36:39.947Z"
+  },
+  "piece.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b535a23de9c247f3497a8d3c8540557b463e7d68",
+    "markedAt": "2026-11-27T00:37:31.633Z"
+  },
+  "piece.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cbfb122a5eae69e0dc164ad35a69f5ee9004a1c8",
+    "markedAt": "2026-11-27T00:37:30.350Z"
+  },
+  "place.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "09841bf907d7a8c983cfbe19d85fb04622f19cc2",
+    "markedAt": "2026-11-26T21:53:49.697Z"
+  },
+  "place.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0feff7cad72080b483a7ad1c1db82ade6ddeb8e9",
+    "markedAt": "2026-11-26T21:53:47.704Z"
+  },
+  "plan.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "abfac8b56377ea632a29d446fc378714f609b93f",
+    "markedAt": "2026-11-27T00:54:49.257Z"
+  },
+  "plan.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b3253fcd135cb7f763afb8e2def73a20d2e835a8",
+    "markedAt": "2026-11-27T00:31:00.434Z"
+  },
+  "plant.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6b2a73d2804895904a2a76333eb1a93963664457",
+    "markedAt": "2026-11-27T00:38:07.947Z"
+  },
+  "plant.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b699c61a5567049a4ac2a38a782c2018f3ebe785",
+    "markedAt": "2026-11-27T00:38:07.068Z"
+  },
+  "play_game.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a912c1d9aa2028adb1cd9e6d26c63bb71b1acc35",
+    "markedAt": "2026-11-26T22:00:44.554Z"
+  },
+  "play_game.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eca3e169308eacaa03702959bf11535f7b6f14ac",
+    "markedAt": "2026-11-26T22:00:42.743Z"
+  },
+  "play_instrument.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b7c9d599c71532f49094b0d843e7af820d6b5fa3",
+    "markedAt": "2026-11-26T22:00:48.274Z"
+  },
+  "play_instrument.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8d8dfdb499a66e02552992d62a45a403fb0d322d",
+    "markedAt": "2026-11-26T22:00:45.937Z"
+  },
+  "poor.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "392fcb0df5bac2efc5d3c1656a2e3a0dea8cca48",
+    "markedAt": "2026-11-27T00:37:38.005Z"
+  },
+  "poor.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bcf70bbd8a3b8feac5cf4991acd272b720e37f7c",
+    "markedAt": "2026-11-27T00:37:36.344Z"
+  },
+  "possible.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4c4b2e7ebd122c01c959ce603f79c229bf4f6f25",
+    "markedAt": "2026-11-27T00:55:01.823Z"
+  },
+  "possible.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2500aee5d94b7538fb94cc5cf9aee0264bfd513d",
+    "markedAt": "2026-11-27T00:32:35.433Z"
+  },
+  "price.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cda5d965745b7049d635d687e4622f827c3b4cae",
+    "markedAt": "2026-11-27T00:55:02.834Z"
+  },
+  "price.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "03651abcde088661b9c2d758dec28316fc1c3df6",
+    "markedAt": "2026-11-27T00:32:39.499Z"
+  },
+  "problem.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f5beb7cfd398d81ed7cea7e9c379c3693ecd684b",
+    "markedAt": "2026-11-26T21:54:12.729Z"
+  },
+  "problem.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c87d78c38a9e2344bf2e7049b0af845fbf406d69",
+    "markedAt": "2026-11-26T21:54:10.856Z"
+  },
+  "put.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10a2d3b027c24d13727f4923c0009e547c3a9d4f",
+    "markedAt": "2026-11-26T21:58:28.648Z"
+  },
+  "put.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "76b757f2a58cd9c5bb3058864c2d40da6a3665cf",
+    "markedAt": "2026-11-26T21:58:26.768Z"
+  },
+  "question.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "40678ad76d80cd4ba5d0d79f85a9403dadedd74a",
+    "markedAt": "2026-11-26T22:02:37.468Z"
+  },
+  "question.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eb8a6fd55c371d4b992d183b0b7d683df31f0c1f",
+    "markedAt": "2026-11-26T22:02:35.522Z"
+  },
+  "quickly.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f841c2632f6f35ab74f60bcd46c974ae5511d26f",
+    "markedAt": "2026-11-27T00:38:29.536Z"
+  },
+  "quickly.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c873e79028909aca0977af35e662fee80949d911",
+    "markedAt": "2026-11-27T00:38:29.352Z"
+  },
+  "quiet.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f3b9bd7fad85880914b79fef134f5fca00c27b77",
+    "markedAt": "2026-11-27T00:56:21.510Z"
+  },
+  "quiet.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "996b138564272a82d41f712eaa3fbe3f5d0da24c",
+    "markedAt": "2026-11-27T00:39:29.720Z"
+  },
+  "quite.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f07c8f6879417a309bce8ac86f0621a7daa275b5",
+    "markedAt": "2026-11-27T00:54:59.490Z"
+  },
+  "quite.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5ca039e6b38452180e5c32e7408569efb2200099",
+    "markedAt": "2026-11-27T00:32:19.419Z"
+  },
+  "reach.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "81093aef55dd5f337f9b922f08e4191c32bbfa28",
+    "markedAt": "2026-11-27T00:55:25.586Z"
+  },
+  "reach.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0d39907f2249126ff2fc7b0640f7bd02dccb73aa",
+    "markedAt": "2026-11-27T00:34:31.720Z"
+  },
+  "read.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6e375cdc490dc07a204edd79fd6ffbe62dcc5896",
+    "markedAt": "2026-11-27T00:54:41.701Z"
+  },
+  "read.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "909c7e32f93312bb87948d7c18117c9a82a6d198",
+    "markedAt": "2026-11-27T00:30:15.738Z"
+  },
+  "ready.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "220c6098a912e29ffef8db4f93976428e511eb55",
+    "markedAt": "2026-11-27T00:55:54.238Z"
+  },
+  "ready.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "620b0722e9399ea264e54eaa8973e1987e704d26",
+    "markedAt": "2026-11-27T00:38:26.098Z"
+  },
+  "real.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "446d0bd0930d215b9dcc209e7550d899da09ee32",
+    "markedAt": "2026-11-27T00:55:17.842Z"
+  },
+  "real.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cf72e3a61c6b9cff80eebea6f7bde341ae42f6a5",
+    "markedAt": "2026-11-27T00:33:42.634Z"
+  },
+  "really.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6ed39f3e8da4f2a2060af362e2e72bd772965e87",
+    "markedAt": "2026-11-26T21:53:11.949Z"
+  },
+  "really.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9659cc4d677d894d36eedea59409e5ed4a98118a",
+    "markedAt": "2026-11-26T21:53:10.206Z"
+  },
+  "reason.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0cdb9606d9498b71cb69a09162397d6174f68281",
+    "markedAt": "2026-11-27T00:31:47.158Z"
+  },
+  "reason.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b88ff7df6897fd3047b2758160264527cb314645",
+    "markedAt": "2026-11-27T00:31:45.644Z"
+  },
+  "red.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "199fbd8c083a9f98a2efc118ff9c90f542e32c99",
+    "markedAt": "2026-11-27T00:38:33.222Z"
+  },
+  "red.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4bb6868c1b2ee09d76ee6fa127e206f69fbc4406",
+    "markedAt": "2026-11-27T00:38:33.063Z"
+  },
+  "remember.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5bc610c96c61a3c778855dcc38db5ae91a49a2f4",
+    "markedAt": "2026-11-27T00:33:41.810Z"
+  },
+  "remember.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4edaa956d4ed8f91d4623a4598f34a12bdc4c31b",
+    "markedAt": "2026-11-27T00:33:40.223Z"
+  },
+  "rest.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d6612455ebdd3928bc04b2b63d7b25f2a2e2df7d",
+    "markedAt": "2026-11-27T00:55:42.827Z"
+  },
+  "rest.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c9032508acb71db2851b08f98ce35cfb53cb9fce",
+    "markedAt": "2026-11-27T00:36:59.187Z"
+  },
+  "restaurant.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4b00a4515f60faf469be0f20b7452998e9b2d7a1",
+    "markedAt": "2026-11-27T00:39:01.902Z"
+  },
+  "restaurant.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cf88002cbf92f8d6d357fbd12a4f96cdef0e47b1",
+    "markedAt": "2026-11-27T00:39:01.733Z"
+  },
+  "rich.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a745b6de4512c758cf65dd8a59ec311522f62b96",
+    "markedAt": "2026-11-27T00:56:17.960Z"
+  },
+  "rich.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ddfe2fc575b0d95d2f3c7fa312d20a0eb135ec1f",
+    "markedAt": "2026-11-27T00:39:23.072Z"
+  },
+  "right_correct.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "30a87bb90e182b2d9bb662b729d8813a4fe0418b",
+    "markedAt": "2026-11-27T00:54:14.107Z"
+  },
+  "right_correct.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3ce183c2aa6542362e388939212f192f0f7b8ca7",
+    "markedAt": "2026-11-26T21:51:41.336Z"
+  },
+  "right_side.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e7d38d56b248995d446665e929c1c6d631054960",
+    "markedAt": "2026-11-26T21:51:49.926Z"
+  },
+  "right_side.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3ce183c2aa6542362e388939212f192f0f7b8ca7",
+    "markedAt": "2026-11-26T21:51:47.470Z"
+  },
+  "ring_jewelry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "56853bce5b2bc5b5a9dd20fff884244fddb9363a",
+    "markedAt": "2026-11-27T00:56:10.627Z"
+  },
+  "ring_jewelry.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "29ca8ae03819b2ae9212669ccdeb640987f9d136",
+    "markedAt": "2026-11-27T00:39:08.079Z"
+  },
+  "ring_sound.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ed67460ef06fdaa45bafbfac78088fb615f480b0",
+    "markedAt": "2026-11-27T00:39:09.218Z"
+  },
+  "ring_sound.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ebaf3901002211a77639a98edea2d8b8632d9f19",
+    "markedAt": "2026-11-27T00:39:09.051Z"
+  },
+  "road.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "74a3e265a655ecfb2be3e1dd51be6fc0b01abce2",
+    "markedAt": "2026-11-27T00:36:48.349Z"
+  },
+  "road.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a5d64f7c4bfe47fb38da4b7a4e4c07ecb1229c0c",
+    "markedAt": "2026-11-27T00:36:47.178Z"
+  },
+  "rock.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "48cae18059e23d98cfd32cf53875ae47b5693ef0",
+    "markedAt": "2026-11-27T00:39:14.228Z"
+  },
+  "rock.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "20a252dcfa3f04f83cf4701402f3b3998eb9620b",
+    "markedAt": "2026-11-27T00:39:14.052Z"
+  },
+  "room.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "14a3b01d43301aaa3c0073c3a553555a6a710d93",
+    "markedAt": "2026-11-27T00:31:42.199Z"
+  },
+  "room.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8fea131445074ba6acc472b8e14d1c9fc708190c",
+    "markedAt": "2026-11-27T00:43:37.738Z"
+  },
+  "run.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2d872fdfb22f21b8b40545ece315674e3fe8a38a",
+    "markedAt": "2026-11-26T22:03:04.502Z"
+  },
+  "run.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b2f1321706cf9c6df158f0cdc4a48e78605d0c3f",
+    "markedAt": "2026-11-26T22:03:02.351Z"
+  },
+  "safe.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ec39ac2453beb1e18ebfc6367d8394f93df98c50",
+    "markedAt": "2026-11-27T00:56:19.144Z"
+  },
+  "safe.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6826e4c0ddc4ee2a66279c5431c30b56b51b534c",
+    "markedAt": "2026-11-27T00:39:24.001Z"
+  },
+  "same.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e1e1327bbb5afc4521b3528ea756b8f71a689c77",
+    "markedAt": "2026-11-26T21:54:25.429Z"
+  },
+  "same.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ff2019440133d007d909d482b5d3b709591cfc76",
+    "markedAt": "2026-11-26T21:54:23.773Z"
+  },
+  "save.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cb64d7d4f9d265a236cda3bd9cf55d1268199583",
+    "markedAt": "2026-11-27T00:37:11.250Z"
+  },
+  "save.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9930934df922cafc1db10384ea37d11ffdaa59b8",
+    "markedAt": "2026-11-27T00:37:10.127Z"
+  },
+  "school.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aedcebeff51c40a12bf76ed06a832c2100e35485",
+    "markedAt": "2026-11-27T00:54:28.530Z"
+  },
+  "school.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5cc95bb32d9a8a2120c4bb2e4217ad02196e8e60",
+    "markedAt": "2026-11-27T00:48:51.232Z"
+  },
+  "sea.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "88f3eea3e4b9458754d59d420b28ad1674aa4df8",
+    "markedAt": "2026-11-27T00:56:16.455Z"
+  },
+  "sea.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eb9aa28b4c9dbe0e3d06fee0acdd1e6238ebb5ce",
+    "markedAt": "2026-11-27T00:39:20.514Z"
+  },
+  "season.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "08408f8ea386bbca270267393df935cc2d070ea4",
+    "markedAt": "2026-11-27T00:38:20.470Z"
+  },
+  "season.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7f64f7d7d9388aa4a5a71cb2bf8a80da3aa21d67",
+    "markedAt": "2026-11-27T00:38:20.294Z"
+  },
+  "seat.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3c02a85203f52a16eca0c9e38234aec95c68ec66",
+    "markedAt": "2026-11-27T00:56:07.520Z"
+  },
+  "seat.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aeee77772b9dfe69750d214b64699b7e459eb624",
+    "markedAt": "2026-11-27T00:38:50.148Z"
+  },
+  "second.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "20aa80a0bf77db003b94dfef10f3dccca678dfe5",
+    "markedAt": "2026-11-27T00:30:48.318Z"
+  },
+  "second.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f1595af11f9f69fefac5f9644514942fd8c92a4d",
+    "markedAt": "2026-11-27T00:30:46.870Z"
+  },
+  "seem.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "437cb81e08f163a30773d6705e3c38fbefb38c0c",
+    "markedAt": "2026-11-27T00:30:01.994Z"
+  },
+  "seem.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8533130ee5faa8f2d29c5796a00ce9712f28437a",
+    "markedAt": "2026-11-26T22:02:12.175Z"
+  },
+  "sell.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "011f474b0779ab34e66040a44f4bd72afd597df0",
+    "markedAt": "2026-11-27T00:35:18.508Z"
+  },
+  "sell.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0e16725dd7ecf7d0fcfb02a244b6c1e94601891b",
+    "markedAt": "2026-11-27T00:35:17.417Z"
+  },
+  "send.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7f39fcad171a3bcc0ca91559ee4291299bfefc96",
+    "markedAt": "2026-11-27T00:55:09.383Z"
+  },
+  "send.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "918f5c9d71a1a043656b96bb16cbcd6e5ec1e7c2",
+    "markedAt": "2026-11-27T00:33:03.788Z"
+  },
+  "several.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d4591e0aaa324fa724d569dc4a29303dc664ef27",
+    "markedAt": "2026-11-27T00:33:35.610Z"
+  },
+  "several.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e1a0361a5666335e6996781107207ac5184071cd",
+    "markedAt": "2026-11-27T00:33:34.268Z"
+  },
+  "shape.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f7ed49ecf76c6aeca73e6ac51fffa9118ca210ef",
+    "markedAt": "2026-11-27T00:56:14.190Z"
+  },
+  "shape.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e51b59f24e22de08255659a81d50dff32d0190de",
+    "markedAt": "2026-11-27T00:39:19.621Z"
+  },
+  "shop.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "21cc981792dcc872bc2e9c91c18aac08b12e6c84",
+    "markedAt": "2026-11-27T00:35:43.254Z"
+  },
+  "shop.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e397f74bf31917ecf30ebe2ad4cf4221d07c2ae0",
+    "markedAt": "2026-11-27T00:35:41.918Z"
+  },
+  "short.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "219898077233e81edcd2ac6b13a4415fac2f3671",
+    "markedAt": "2026-11-27T00:35:20.189Z"
+  },
+  "short.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "69af50917588c925ecbc2c507df558fa6357008a",
+    "markedAt": "2026-11-27T00:35:19.382Z"
+  },
+  "show.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e88b6d3096a0aef80525c65b9e992f6e9dca1f1a",
+    "markedAt": "2026-11-26T21:53:27.967Z"
+  },
+  "show.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4f9503b71edc2bcbf2a5ee9e9560fdde17249caa",
+    "markedAt": "2026-11-26T21:53:25.909Z"
+  },
+  "sick.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7b1d1b0eba07ff5ba32b6a1a0c92ae3fb0881c51",
+    "markedAt": "2026-11-27T00:56:22.589Z"
+  },
+  "sick.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a7dc360da5c0a2b71f973772bf27c04a0eaacd5c",
+    "markedAt": "2026-11-27T00:39:31.744Z"
+  },
+  "side.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "abdf7683610c687717c5218922530823b56bc365",
+    "markedAt": "2026-11-27T00:32:18.728Z"
+  },
+  "side.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "65091769c4bfad54e3a3c3a749509b92f0cfac1d",
+    "markedAt": "2026-11-27T00:32:17.647Z"
+  },
+  "since.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "36e46e56c1405fba4e70d04c4636a61266876fe5",
+    "markedAt": "2026-11-26T22:03:00.816Z"
+  },
+  "since.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c02ebfb0b5ce17adc07116c9f7a903fbf2a5f1a5",
+    "markedAt": "2026-11-27T00:48:52.701Z"
+  },
+  "sing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "25f77904747195b4d9faedd123a7715bf574a345",
+    "markedAt": "2026-11-27T00:56:09.582Z"
+  },
+  "sing.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "82f7937371308a02b9d4f06ba4a2adf9ac11b3a7",
+    "markedAt": "2026-11-27T00:38:56.610Z"
+  },
+  "sister.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7991ed07b47f3bccc7bf273090d0c0e754a75be5",
+    "markedAt": "2026-11-27T00:39:13.398Z"
+  },
+  "sister.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8f1b20989a71b7b2c8511a31fda9eac720d4f9ec",
+    "markedAt": "2026-11-27T00:39:13.226Z"
+  },
+  "sit.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b2c69537411dba44c68ffd0e7af908c005c595fc",
+    "markedAt": "2026-11-27T00:33:48.416Z"
+  },
+  "sit.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c1809a83aaf8bf8763e46b997aa5187bfb44a690",
+    "markedAt": "2026-11-27T00:33:47.265Z"
+  },
+  "sleep.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f597717b46148cd57e29e128ea87e1696b534b5f",
+    "markedAt": "2026-11-27T00:38:39.059Z"
+  },
+  "sleep.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "24745b8ceffe603fb9337cf3941644f6208c7819",
+    "markedAt": "2026-11-27T00:38:38.879Z"
+  },
+  "small.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ee4d51caa8a1ce6b9fa67d16e203ddbe46039fd1",
+    "markedAt": "2026-11-26T22:02:52.092Z"
+  },
+  "small.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c62c4129edc42e06670131124cca92908e5e8ecf",
+    "markedAt": "2026-11-26T22:02:49.961Z"
+  },
+  "smile.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "46665c58a99ae40e1275fc1f5b298316860db2fc",
+    "markedAt": "2026-11-27T00:39:21.494Z"
+  },
+  "smile.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9fa250f0feded98c191ab5e967de8612efbeea96",
+    "markedAt": "2026-11-27T00:39:21.325Z"
+  },
+  "someone.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e553d5d56ff83b4068e39bbe49712a81bed31529",
+    "markedAt": "2026-11-27T00:35:45.213Z"
+  },
+  "someone.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "060377f50f65c7f0c504d911658bd92897c59200",
+    "markedAt": "2026-11-27T00:35:44.203Z"
+  },
+  "sometimes.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f2a59e92b98dbc81b17bfe726cd77dec0a6fc552",
+    "markedAt": "2026-11-27T00:35:50.928Z"
+  },
+  "sometimes.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "95410259412fcc73c0283eebe1a2518f6deb4c1f",
+    "markedAt": "2026-11-27T00:35:49.640Z"
+  },
+  "son.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "da3277b824baa19d86dd62ef98dbd77155d23525",
+    "markedAt": "2026-11-27T00:38:12.131Z"
+  },
+  "son.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bea6b08efea4d3578b0ed22e7faaa7c793513127",
+    "markedAt": "2026-11-27T00:38:11.519Z"
+  },
+  "song.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "24212a1d3e2885ff576906c4147656462a2e9fc3",
+    "markedAt": "2026-11-27T00:39:07.362Z"
+  },
+  "song.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10dcedc4e1958d600609a638b0e35ebbcca616de",
+    "markedAt": "2026-11-27T00:39:07.179Z"
+  },
+  "soon.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cad16876ceea0b0fa6c2fa1ee37bc1b76342d3ca",
+    "markedAt": "2026-11-27T00:33:08.852Z"
+  },
+  "soon.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "742046cde89d3d0fdd3bcc2d11964f695e98d198",
+    "markedAt": "2026-11-27T00:33:07.747Z"
+  },
+  "sorry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d3e78e7db621a652f0753e5477146cd4034cbd49",
+    "markedAt": "2026-11-27T00:38:25.483Z"
+  },
+  "sorry.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f3b82d8b02b082db2179ada881037cf02e2883e0",
+    "markedAt": "2026-11-27T00:38:25.301Z"
+  },
+  "space.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b4c5d438a8467816256fe1033bba882343654db8",
+    "markedAt": "2026-11-27T00:37:06.874Z"
+  },
+  "space.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3a439571f5ffeaa7ebf3dc558291046665f8d763",
+    "markedAt": "2026-11-27T00:37:05.812Z"
+  },
+  "speak.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1390eb01aeff23df1a190f6b5d0128ca732047fd",
+    "markedAt": "2026-11-27T00:55:00.570Z"
+  },
+  "speak.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ef05a09d85ef2e6a37c0898ff2a033ca2aa189d8",
+    "markedAt": "2026-11-27T00:32:26.594Z"
+  },
+  "special.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "024272c4d1b2f162bd1469483f25bbfeb50704f5",
+    "markedAt": "2026-11-27T00:55:33.960Z"
+  },
+  "special.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4f479e35cecc24ddb024ff41378e733b34d05bad",
+    "markedAt": "2026-11-27T00:35:48.239Z"
+  },
+  "spend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3303c7e9f2fe5ce100e7dbdf4ecf092f9aa3029d",
+    "markedAt": "2026-11-27T00:31:49.245Z"
+  },
+  "spend.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6e620b7d0374a70fbe1e1efeaf8e035032a713fa",
+    "markedAt": "2026-11-27T00:31:47.861Z"
+  },
+  "sport.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2872ec44c0b3238c65c6bc7b63d17b4e22a0b34b",
+    "markedAt": "2026-11-27T00:37:29.633Z"
+  },
+  "sport.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "087de30737382b15457201841134b3d3c2d50d71",
+    "markedAt": "2026-11-27T00:37:28.094Z"
+  },
+  "stand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5f30fdcb26ed3f71f1af0c701851d04d0bf41fec",
+    "markedAt": "2026-11-27T00:55:06.814Z"
+  },
+  "stand.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6f03b9887d56ad3b506a402a53d9ba1ad09f8401",
+    "markedAt": "2026-11-27T00:32:52.763Z"
+  },
+  "star.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6e4a5a4e70ce55a51ba706e87a1d99a1b8735d6a",
+    "markedAt": "2026-11-27T00:38:49.329Z"
+  },
+  "star.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "af5aa0b31d7c918064fb40744d274f17cf654d6b",
+    "markedAt": "2026-11-27T00:38:49.158Z"
+  },
+  "start.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8a282772e099ba55200539f38073f2be6136a532",
+    "markedAt": "2026-11-26T21:58:20.672Z"
+  },
+  "start.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "94493dfa6e6e84da8c5631ce5fcb73fae09dfb3a",
+    "markedAt": "2026-11-26T21:58:18.290Z"
+  },
+  "stay.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e32686e0176f2702adf5660e86a0f7c78c4922f4",
+    "markedAt": "2026-11-27T00:33:31.559Z"
+  },
+  "stay.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "25e51fff34bbf1eedb102879a8fef780f101986b",
+    "markedAt": "2026-11-27T00:33:30.110Z"
+  },
+  "still.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fbf690e1b938504bc589d1e7f005c4e7903b5f80",
+    "markedAt": "2026-11-26T21:54:08.904Z"
+  },
+  "still.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "10f392af2ef6ad959dfdc58f345c163fa5bb2aa4",
+    "markedAt": "2026-11-26T21:54:07.333Z"
+  },
+  "stop.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f73af23e83b8f169fc825caed39980e810fc4905",
+    "markedAt": "2026-11-27T00:33:33.574Z"
+  },
+  "stop.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ac10815d4ec9fc68371656d0031794ff4358712d",
+    "markedAt": "2026-11-27T00:33:32.342Z"
+  },
+  "story.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "76a4606c8da9583eea60779802f29c9d209f9085",
+    "markedAt": "2026-11-27T00:32:49.973Z"
+  },
+  "story.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b99f2ad2d3e170e0642860281ef6febc8fd39d28",
+    "markedAt": "2026-11-27T00:32:48.597Z"
+  },
+  "street.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "58f7f4fc69f300efa917fe358e978700dc8924e4",
+    "markedAt": "2026-11-27T00:37:24.729Z"
+  },
+  "street.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4bbbde20eab3d6e4dd224cebb4b4dd9363b83261",
+    "markedAt": "2026-11-27T00:37:23.396Z"
+  },
+  "strong.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "374e13f6d1ba31f04825ac852190952aae065472",
+    "markedAt": "2026-11-27T00:35:59.162Z"
+  },
+  "strong.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a6fc30266c48f6d2319d8e5c9cb70defc2104281",
+    "markedAt": "2026-11-27T00:35:58.584Z"
+  },
+  "suddenly.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9de408a75af68729f34b27fb58170b3e1a7fe1a7",
+    "markedAt": "2026-11-27T00:39:22.419Z"
+  },
+  "suddenly.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "64be75ce938e81c8d671be905c5c863e3d812e6a",
+    "markedAt": "2026-11-27T00:39:22.263Z"
+  },
+  "summer.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e7b939c9c68b68d986decd03c64d101bac45f85c",
+    "markedAt": "2026-11-27T00:37:58.741Z"
+  },
+  "summer.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f376ed17453fdd4e48faff5885ef7610e2ce2b16",
+    "markedAt": "2026-11-27T00:37:57.126Z"
+  },
+  "support.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b765f6e7ba67732ade892cb0222057d332ddfecb",
+    "markedAt": "2026-11-27T00:32:14.688Z"
+  },
+  "support.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e39b698102ade51b537aa3546c7a1f71ca1f645d",
+    "markedAt": "2026-11-27T00:32:13.461Z"
+  },
+  "sure.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b0ae946ff072641abfef582a1ba66d7500b0ed25",
+    "markedAt": "2026-11-27T00:32:23.348Z"
+  },
+  "sure.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "975eab7b0da42cc3899843c1721cacb06a774b26",
+    "markedAt": "2026-11-27T00:32:22.194Z"
+  },
+  "table.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d7b3c570f737cefd9d4d57e09a88089c9d0e0198",
+    "markedAt": "2026-11-27T00:35:54.677Z"
+  },
+  "table.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8d411a88c07d37d221b990a6778d115bbc528ae2",
+    "markedAt": "2026-11-27T00:35:53.594Z"
+  },
+  "take.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "25ab3af1a8ce6ee2c5b52b5a76c88c242139daa5",
+    "markedAt": "2026-11-27T00:29:30.086Z"
+  },
+  "take.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "96b2ed95fcfc41b734c299def9137e420f8c4c60",
+    "markedAt": "2026-11-26T21:48:59.643Z"
+  },
+  "talk.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b39f2e9c1aaf833bcc0ed9fb61764661e7068f5f",
+    "markedAt": "2026-11-26T21:58:24.946Z"
+  },
+  "talk.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9ed300c4417008b490f5f7d0ddff03e256a2452a",
+    "markedAt": "2026-11-27T00:48:49.780Z"
+  },
+  "teach.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0d0fada0f3685a22ae8a8b47768f46bcac623426",
+    "markedAt": "2026-11-27T00:55:43.738Z"
+  },
+  "teach.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b6ed38cab9c2f310a80f43371170f5c7f5c603bc",
+    "markedAt": "2026-11-27T00:37:00.533Z"
+  },
+  "teacher.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a75c474a82debd6784ccedc7cc6992f423606c8a",
+    "markedAt": "2026-11-27T00:36:27.073Z"
+  },
+  "teacher.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c90eca1000455c4312ec5036819b2959c269c8d7",
+    "markedAt": "2026-11-27T00:36:25.986Z"
+  },
+  "team.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4424fe00c771fa31bc973a844b8b1a653ea427c8",
+    "markedAt": "2026-11-27T00:35:01.299Z"
+  },
+  "team.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e5a302ba2b734a1e9c98c7a63a4b55fb8dc6ec69",
+    "markedAt": "2026-11-27T00:34:59.980Z"
+  },
+  "television.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c051472bd5e5b98e971614e7467ce1d11beaac47",
+    "markedAt": "2026-11-27T00:55:58.235Z"
+  },
+  "television.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f8cc4917afdc33fac9d286f795ce0e1638c666ab",
+    "markedAt": "2026-11-27T00:38:32.031Z"
+  },
+  "tell.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1077b2d74c09fc441dc5aab20a4196fa5de8a08e",
+    "markedAt": "2026-11-27T00:54:17.799Z"
+  },
+  "tell.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "646d333bfaa22ab5d88b5b9ccc6526037290563d",
+    "markedAt": "2026-11-26T21:53:06.697Z"
+  },
+  "thank.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "87b23c38b81e2f73a71f658851917f19696ee921",
+    "markedAt": "2026-11-27T00:31:14.459Z"
+  },
+  "thank.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b5d19cb14ae385a076754bcd879974b67fc5037e",
+    "markedAt": "2026-11-27T00:31:10.351Z"
+  },
+  "therefore.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bc8b1eff70f4f7727f2dd5099c069dd3196a4c8c",
+    "markedAt": "2026-11-27T00:55:41.832Z"
+  },
+  "therefore.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f6d28c47dbcd30ede79755e4f02b88b688fbf17b",
+    "markedAt": "2026-11-27T00:36:51.255Z"
+  },
+  "thing.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e873d85a37ec45bfed55e44f3e65f949f4ad90b6",
+    "markedAt": "2026-11-26T21:51:19.377Z"
+  },
+  "thing.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3cf16fc3ae19d395ad536a4f6b95119731c453b4",
+    "markedAt": "2026-11-26T21:51:17.634Z"
+  },
+  "though.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "91075cd5a5e84aef56021073495e510424e484b1",
+    "markedAt": "2026-11-27T00:54:46.735Z"
+  },
+  "though.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d210eecd4a0f4e8f2043c43ba99951dacd7bbe32",
+    "markedAt": "2026-11-27T00:48:54.816Z"
+  },
+  "throw.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0ad618ed66db4b3f6a85f0382eca6fdcc70f9c0f",
+    "markedAt": "2026-11-27T00:56:08.498Z"
+  },
+  "throw.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e2cf54e92612a94070cd6b6bb97cb67ef9d0cb86",
+    "markedAt": "2026-11-27T00:38:52.418Z"
+  },
+  "today.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "aeacdecca7814fa71e0c6e76cf9e94ae608fe071",
+    "markedAt": "2026-11-27T00:54:51.695Z"
+  },
+  "today.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "073f39a360b9b1a7d27baf136d1a942012ebba8c",
+    "markedAt": "2026-11-27T00:31:26.363Z"
+  },
+  "together.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "908a00423babd67e86f5f043d28f2b7c201d13b6",
+    "markedAt": "2026-11-27T00:32:38.769Z"
+  },
+  "together.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c47678395f56493566fa93b6b0e8f413bde498ec",
+    "markedAt": "2026-11-27T00:32:37.589Z"
+  },
+  "tomorrow.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "343c9f00a3ec911c8080f67cf26a0238a2f95b4e",
+    "markedAt": "2026-11-27T00:38:16.687Z"
+  },
+  "tomorrow.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5ed598bb06ae35891da217070a6889482c8fb6e4",
+    "markedAt": "2026-11-27T00:38:16.433Z"
+  },
+  "too.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a7bd1023ef614070445394ee9ff7fe71c77ec7da",
+    "markedAt": "2026-11-26T21:54:05.814Z"
+  },
+  "too.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3f056066e37805b1acc0eefa4f63a06779ec3f2f",
+    "markedAt": "2026-11-26T21:54:03.841Z"
+  },
+  "top.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1d704244e332a88e14e9998a0ad3cf65db646893",
+    "markedAt": "2026-11-27T00:34:26.764Z"
+  },
+  "top.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a03d8934cbbfef214e492e54ce83840034abc210",
+    "markedAt": "2026-11-27T00:43:49.366Z"
+  },
+  "touch.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a63bdbdc0a6b78ed7a85d0c60563026c1c9ae47b",
+    "markedAt": "2026-11-27T00:56:04.209Z"
+  },
+  "touch.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7fcd58a72c751f8bdb9dc4d3417059eba96ef439",
+    "markedAt": "2026-11-27T00:44:05.248Z"
+  },
+  "toward.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8b11aee34d0b40deef553e74f4bcc8715b513d71",
+    "markedAt": "2026-11-27T00:34:59.169Z"
+  },
+  "toward.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f0304221ff79b6880b53d2f7a8c4cdff9bc5204f",
+    "markedAt": "2026-11-27T00:49:00.456Z"
+  },
+  "town.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f626a7f16527a1f595f65a69eebc8fb5b7557c7f",
+    "markedAt": "2026-11-27T00:55:19.957Z"
+  },
+  "town.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b2c8f1f25934217f682264304af6b13107dd6f37",
+    "markedAt": "2026-11-27T00:33:57.230Z"
+  },
+  "train.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "536a88a12e715653b2a3f43d1bc3e688577f4a8c",
+    "markedAt": "2026-11-27T00:32:33.879Z"
+  },
+  "train.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "16745e64221f760f5d1226711e02dae88646dec1",
+    "markedAt": "2026-11-27T00:32:31.751Z"
+  },
+  "travel.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "abfee910afbe429c04a34b8990711dbe100ec17d",
+    "markedAt": "2026-11-27T00:36:30.816Z"
+  },
+  "travel.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "526dbaee1dfd3a3b78dae4f3a9ab51b04c276654",
+    "markedAt": "2026-11-27T00:36:29.450Z"
+  },
+  "tree.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "44f72df089548a5cc16641a21386089c4e26b12d",
+    "markedAt": "2026-11-27T00:55:53.178Z"
+  },
+  "tree.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6954661d7aa997e6cd51471ea4390c63415b9837",
+    "markedAt": "2026-11-27T00:38:18.288Z"
+  },
+  "trip.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e640dd1edceea78405d43ea5d58875ce223f7316",
+    "markedAt": "2026-11-27T00:38:37.393Z"
+  },
+  "trip.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8a155c20c4e126e4377802e86583111ab286d7bd",
+    "markedAt": "2026-11-27T00:38:37.207Z"
+  },
+  "try.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "041cc561db36f137a61dd915ebf9137586c32687",
+    "markedAt": "2026-11-27T00:29:58.657Z"
+  },
+  "try.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0919802cc23d0cac19f952c3ab798e07d372114b",
+    "markedAt": "2026-11-26T21:54:26.531Z"
+  },
+  "turn.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4b946903aab7439635c69c2c7597234903ead3bb",
+    "markedAt": "2026-11-27T00:54:39.097Z"
+  },
+  "turn.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "75dcb5bbd83c4d574f89381b3504a109e1f6c7f9",
+    "markedAt": "2026-11-26T22:03:11.875Z"
+  },
+  "type.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1e27d3b9c7fce0a8169ba5c0e37ae58236008b94",
+    "markedAt": "2026-11-27T00:34:43.999Z"
+  },
+  "type.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1d47ce5ba65cae7603e60ee3161a53416197bc7d",
+    "markedAt": "2026-11-27T00:34:43.245Z"
+  },
+  "under.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e29fe52edadbb1beb6aaa9f8faaebd45de963808",
+    "markedAt": "2026-11-27T00:43:25.685Z"
+  },
+  "under.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "53fbdfa4842b1b7fa0a77c203b33ffffffd5316d",
+    "markedAt": "2026-11-26T22:03:05.883Z"
+  },
+  "understand.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "00b433e00d461a1e9e8332cbd9d8e44744a50af1",
+    "markedAt": "2026-11-27T00:31:09.413Z"
+  },
+  "understand.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4b017f5468eeb2c24fd99026fc76a57ea77cf310",
+    "markedAt": "2026-11-27T00:31:07.947Z"
+  },
+  "until.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a5f105a40f9e791ef94059e03bea5e7549a622ae",
+    "markedAt": "2026-11-27T00:31:44.853Z"
+  },
+  "until.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c4b0557f35611cf00c30a9942bb6fe98dda9e63f",
+    "markedAt": "2026-11-27T00:31:43.041Z"
+  },
+  "use.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5d34bf96a42e126fe5d672d14fcb3fca0c276bc3",
+    "markedAt": "2026-11-27T00:54:06.263Z"
+  },
+  "use.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1b18c2ce6ae714cdf26a7c97381c0ecfe1187aa7",
+    "markedAt": "2026-11-26T21:49:37.152Z"
+  },
+  "usually.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "13d238e3a61c7ef716a7f79e6fc13e9c2e7fbd83",
+    "markedAt": "2026-11-27T00:55:48.552Z"
+  },
+  "usually.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3caff29387cfa087eb256638cf6bad08d2ce36c8",
+    "markedAt": "2026-11-27T00:37:08.679Z"
+  },
+  "very.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "301df8895a23c7183be6e7f3621d3b4dfe3de0b1",
+    "markedAt": "2026-11-26T21:49:08.872Z"
+  },
+  "very.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "02bb1bac4cdb9f1f6576572b7f0350def4bea6cc",
+    "markedAt": "2026-11-26T21:49:07.121Z"
+  },
+  "village.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e225d77f03caff2cb5092432e05e5b8879a8e2f8",
+    "markedAt": "2026-11-27T00:57:48.853Z"
+  },
+  "village.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "4705726009e7bd824efeac9c9c5a24a304985695",
+    "markedAt": "2026-11-27T00:38:35.505Z"
+  },
+  "visit.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2379bc7eec5a82844ca5d79cacacac009edf1590",
+    "markedAt": "2026-11-27T00:33:12.887Z"
+  },
+  "visit.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "dc0aa3cb1b8eb6530b51d652f1101583d3eee3d5",
+    "markedAt": "2026-11-27T00:33:11.400Z"
+  },
+  "wait.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "fb20aa176be481af26051a798185ca0061431fe2",
+    "markedAt": "2026-11-27T00:34:55.447Z"
+  },
+  "wait.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "907b995a4a43da5ce0977eab2b5aef03dff1e7ca",
+    "markedAt": "2026-11-27T00:34:54.043Z"
+  },
+  "walk.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "05c67e81792ad63cb4d6760016cdf34c66ac4966",
+    "markedAt": "2026-11-27T00:55:13.324Z"
+  },
+  "walk.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ca0a654631c7565697042ef3e003738d701a0805",
+    "markedAt": "2026-11-27T00:33:23.921Z"
+  },
+  "want.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0293be144a1ed4b966b6592b65171573aa13f939",
+    "markedAt": "2026-11-27T00:29:38.315Z"
+  },
+  "want.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c3c34e050da50f622218fca3efbb84a3d6eaf1fd",
+    "markedAt": "2026-11-26T21:49:52.684Z"
+  },
+  "war.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "406bee498d575a3a80a4122a99870c9e85db49c7",
+    "markedAt": "2026-11-27T00:35:41.094Z"
+  },
+  "war.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "40eebd744fd59dc8805e78d7411bf61c7dd28185",
+    "markedAt": "2026-11-27T00:43:55.830Z"
+  },
+  "watch.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f6237846b68901814535f521d1db0e64c52005a4",
+    "markedAt": "2026-11-27T00:33:10.730Z"
+  },
+  "watch.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3f9bd6733c8aab388a20a2a3278ac8f001e49d4d",
+    "markedAt": "2026-11-27T00:33:09.531Z"
+  },
+  "water.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "0f279514a2f81fcd2da2ca63570096b5ce272174",
+    "markedAt": "2026-11-27T00:33:03.178Z"
+  },
+  "water.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "85f03ca5f1f6bf6a594f758fa6f73130a5a96a8d",
+    "markedAt": "2026-11-27T00:33:01.867Z"
+  },
+  "way.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6649420d74e2ccfb35b00fa8ea67403c95677fe4",
+    "markedAt": "2026-11-26T21:50:34.339Z"
+  },
+  "way.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "e10794cc81480de8160da5964d653e8cda07e304",
+    "markedAt": "2026-11-26T21:50:32.344Z"
+  },
+  "wear.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2056ca7586a77dd008a8d0bc320355f7ba8f6e30",
+    "markedAt": "2026-11-27T00:36:58.400Z"
+  },
+  "wear.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f6632677c5baa164d3a58c8c0f93c4800e7f6beb",
+    "markedAt": "2026-11-27T00:44:04.495Z"
+  },
+  "week.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "3ca166026436dbb7acf3493241c115c9d3a2c541",
+    "markedAt": "2026-11-26T22:00:41.160Z"
+  },
+  "week.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "bf0f1033dcd7312e5ef6703206192dda6ff53a31",
+    "markedAt": "2026-11-26T22:00:38.964Z"
+  },
+  "weekend.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "75b264f9fe2e15b64ec8562949738000e80cbbae",
+    "markedAt": "2026-11-27T00:39:05.795Z"
+  },
+  "weekend.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "f985aca940187c83f978184c2bc28543fbd0443b",
+    "markedAt": "2026-11-27T00:39:05.639Z"
+  },
+  "weight.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6b65c542ed85f270c4cb1c23d8aa79dfe1c2ee39",
+    "markedAt": "2026-11-27T00:39:17.943Z"
+  },
+  "weight.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "c314f4d46c1939a545f1720fa1b0196aea5aa356",
+    "markedAt": "2026-11-27T00:39:17.785Z"
+  },
+  "when.sentence.m4a": {
+    "status": "ok",
+    "note": "\"is\" is missing \"s\" sound",
+    "sha1": "544343cb7f22103b3c1d010c3676320d7bfa3d29",
+    "markedAt": "2026-11-27T00:54:05.027Z"
+  },
+  "when.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b8a4ad5c5b74ae1c312d36d1b30d4d1fd673f346",
+    "markedAt": "2026-11-26T21:48:19.594Z"
+  },
+  "where.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1e469949c13523ef85d5ae102422be04eeee362c",
+    "markedAt": "2026-11-27T00:54:11.400Z"
+  },
+  "where.word.m4a": {
+    "status": "ok",
+    "note": "Bad pronounced",
+    "sha1": "ca05a766f3f335199414489bd002158b523941fb",
+    "markedAt": "2026-11-27T00:42:57.742Z"
+  },
+  "while.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "634460ca2a58a226704c0836be2a53d91610c96b",
+    "markedAt": "2026-11-26T22:00:31.813Z"
+  },
+  "while.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "cd32bd7143b703e94da0765a462a057ca6077065",
+    "markedAt": "2026-11-26T22:00:29.504Z"
+  },
+  "white.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6214b3a10762483358ddc85e23cbbcc777b288ca",
+    "markedAt": "2026-11-27T00:36:17.324Z"
+  },
+  "white.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6cd098b8ab8167d2ae5917834e8ef8c644739a8b",
+    "markedAt": "2026-11-27T00:36:16.536Z"
+  },
+  "whole.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ebff39eeb81ecc4af7fe4eb86b7774db052d87b5",
+    "markedAt": "2026-11-27T00:57:47.126Z"
+  },
+  "whole.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1e937f6b425f172a008379dff223bf626bf85eec",
+    "markedAt": "2026-11-27T00:48:56.286Z"
+  },
+  "why.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eac881b912e3eefb175d48a38c0d5a6cfe925cb3",
+    "markedAt": "2026-11-27T00:54:31.069Z"
+  },
+  "why.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "8d33c2ae7e136baca8961dd5f14cfb28e4c66d7f",
+    "markedAt": "2026-11-26T22:00:25.710Z"
+  },
+  "wide.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b3a455911f1b5c6d6bedc2da6c59d536c86307ba",
+    "markedAt": "2026-11-27T00:38:22.481Z"
+  },
+  "wide.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5e57132655c83668634e484b4b716b7bad90f24f",
+    "markedAt": "2026-11-27T00:38:22.299Z"
+  },
+  "wife.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "794d44c6e3185c08a2e78921ce9d74fbbe56b520",
+    "markedAt": "2026-11-27T00:37:27.318Z"
+  },
+  "wife.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "53b0f3e0055a20e43b9b9fb97c633e95739defb7",
+    "markedAt": "2026-11-27T00:37:25.842Z"
+  },
+  "window.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "9d9d96636da77cf3457e5c546f9b0f5dbbb43b1c",
+    "markedAt": "2026-11-27T00:38:17.578Z"
+  },
+  "window.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "33f5d58ee2e20388e2b157cf1e5ed0eefb3fb5fc",
+    "markedAt": "2026-11-27T00:38:17.396Z"
+  },
+  "wish.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7f685dc2cb9c355c1126c56a6b12a19b25e0578c",
+    "markedAt": "2026-11-27T00:55:40.212Z"
+  },
+  "wish.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "a02d7416f75bde66a76aabdf09cea9eeb18c893c",
+    "markedAt": "2026-11-27T00:36:49.929Z"
+  },
+  "without.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d58866e7e0bcad9e90b65e5704d11c92e5c6dd6b",
+    "markedAt": "2026-11-27T00:54:44.609Z"
+  },
+  "without.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "67a9597021ce27fedb723eb810c51a1a7fc9bc0d",
+    "markedAt": "2026-11-27T00:30:23.499Z"
+  },
+  "woman.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "01ca0219265522f22cb183d8609c1711edc66a71",
+    "markedAt": "2026-11-27T00:54:32.509Z"
+  },
+  "woman.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "7fd49444452174a8d2f1f041a9bba48013c617c2",
+    "markedAt": "2026-11-26T22:01:58.452Z"
+  },
+  "word.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1954a99193011fbd1d192b9f64336025be4915a7",
+    "markedAt": "2026-11-27T00:54:45.658Z"
+  },
+  "word.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "6d6484d63b1c230c5345aef147af759c317ec2a6",
+    "markedAt": "2026-11-27T00:30:28.048Z"
+  },
+  "work.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "672269bab8dc12885a5d0a15d2c166c8a157dff4",
+    "markedAt": "2026-11-26T21:49:35.621Z"
+  },
+  "work.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "5e9e7bf8a8c275d975c170aa3a346f08f9ab78aa",
+    "markedAt": "2026-11-26T21:49:33.586Z"
+  },
+  "world.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "770588d50e782c8a1a71e621b3fc4c35f8858709",
+    "markedAt": "2026-11-26T22:00:34.903Z"
+  },
+  "world.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "266e10fcc60b6063803cdaf921f1e8bcd5800d57",
+    "markedAt": "2026-11-26T22:00:33.270Z"
+  },
+  "worry.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b396926e936fa36eeea31714e972890793effc6d",
+    "markedAt": "2026-11-27T00:37:56.339Z"
+  },
+  "worry.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "2e2dc60f26f876d320486b60db0926c12acd8634",
+    "markedAt": "2026-11-27T00:37:55.157Z"
+  },
+  "write.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d4de0f9c129b13108469061b3ef2b3588630daa1",
+    "markedAt": "2026-11-27T00:29:57.214Z"
+  },
+  "write.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ccd59af7d8368649f59518f2d950588b7c88f10f",
+    "markedAt": "2026-11-26T21:54:20.262Z"
+  },
+  "wrong.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "afb7df5c5aa5a0d3a2415557d0106afdaee29a06",
+    "markedAt": "2026-11-27T00:37:15.752Z"
+  },
+  "wrong.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b55958e2673024c854b26038431d89c881d12496",
+    "markedAt": "2026-11-27T00:37:14.577Z"
+  },
+  "year.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "eea08a74d5dafc9a9ae097337a6963da5e5e7c2b",
+    "markedAt": "2026-11-26T21:48:58.063Z"
+  },
+  "year.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "b98da44f4461099e5ae6510e4e50215a170ba41e",
+    "markedAt": "2026-11-26T21:48:55.919Z"
+  },
+  "yesterday.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "1d1bce49b5e3160dc420e74e20e9483d6671865d",
+    "markedAt": "2026-11-27T00:38:15.712Z"
+  },
+  "yesterday.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "979e7093131c6fc7a23fcac305969cb0bc51729a",
+    "markedAt": "2026-11-27T00:38:15.271Z"
+  },
+  "young.sentence.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "ffb15a418a3f84e48622c7ef7fac6fe7c2863cd1",
+    "markedAt": "2026-11-27T00:31:04.006Z"
+  },
+  "young.word.m4a": {
+    "status": "ok",
+    "note": "",
+    "sha1": "d1db81c716b76bb0bd5d90ce5a0e7183085c8b84",
+    "markedAt": "2026-11-27T00:31:02.571Z"
+  }
+}
