@@ -65,8 +65,11 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 ### Learning and data
 - **Review events are append-only.** Every answer is stored as an immutable `review_events` row and is never updated or
   deleted by the app. The one exception is the learner deleting their account and choosing to erase this phone too
-  (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), streaks, XP, accuracy and every stat are derived from events. If a derived value
+  (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), XP, accuracy, the daily goal and every stat are derived from events. If a derived value
   is cached for speed, it can always be rebuilt from events and is never the source of truth.
+- The **streak** counts days with a finished session. Events cannot say a session finished, so each one is recorded in
+  the append-only `study_sessions` table (same rules and same one exception as `review_events`), and the streak is
+  derived from those rows, never stored (`docs/ARCHITECTURE.md`, Streak and daily goal; decided by Lars, 27 November 2026).
 - A **placement test** answer is a review event like any other but with **no rating**: it schedules nothing, replay skips
   it, and it never lights a star or counts in accuracy. Where teaching starts is stored in the append-only `placements`
   table (`docs/ARCHITECTURE.md`, Placement test).
