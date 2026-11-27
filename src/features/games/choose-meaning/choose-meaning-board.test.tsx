@@ -6,10 +6,13 @@ import { testWord } from '../test-words';
 import { ChooseMeaningBoard } from './choose-meaning-board';
 import { planMeaningRound } from './round';
 
+const mockPlay = jest.fn();
 jest.mock('expo-audio', () => ({
-  useAudioPlayer: () => ({ replace: jest.fn(), play: jest.fn() }),
+  useAudioPlayer: () => mockPlayer,
   useAudioPlayerStatus: () => ({ playing: false }),
 }));
+const mockPlayer = { replace: jest.fn(), play: () => mockPlay() };
+jest.mock('@/data/audio-source', () => ({ audioSource: (_pack: string, path: string | null) => (path ? 1 : null) }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(() => Promise.resolve()),
   notificationAsync: jest.fn(() => Promise.resolve()),
@@ -17,18 +20,20 @@ jest.mock('expo-haptics', () => ({
   NotificationFeedbackType: { Success: 'success' },
 }));
 
-const word = testWord('jacket', 'jacket', ['chaqueta']);
+const word = { ...testWord('jacket', 'jacket', ['chaqueta']), audio: 'audio/jacket.word.m4a' };
 const others = ['abrigo', 'camisa', 'zapato'].map((text) => testWord(text, text, [text]));
 
-async function open() {
+async function open({ playsWordOnStart = false, autoplayAudio = true } = {}) {
+  mockPlay.mockClear();
   const onAnswer = jest.fn();
   const onComplete = jest.fn();
   await renderThemed(
     <ChooseMeaningBoard
-      round={planMeaningRound(word, others, () => 0.3)}
+      round={{ ...planMeaningRound(word, others, () => 0.3), playsWordOnStart }}
       onAnswer={onAnswer}
       onComplete={onComplete}
       onCannotListen={jest.fn()}
+      autoplayAudio={autoplayAudio}
     />,
   );
   return { onAnswer, onComplete };
@@ -65,5 +70,14 @@ describe('ChooseMeaningBoard', () => {
     expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'chaqueta, correcta' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays the word by itself only when the round asks for it and the learner allows it', async () => {
+    await open();
+    expect(mockPlay).not.toHaveBeenCalled();
+    await open({ playsWordOnStart: true });
+    expect(mockPlay).toHaveBeenCalledTimes(1);
+    await open({ playsWordOnStart: true, autoplayAudio: false });
+    expect(mockPlay).not.toHaveBeenCalled();
   });
 });

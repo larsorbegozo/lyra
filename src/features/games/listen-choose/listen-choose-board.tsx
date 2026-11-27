@@ -1,8 +1,6 @@
-import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { audioSource } from '@/data/audio-source';
 import { AudioButton } from '@/ui/audio-button';
 import { Button } from '@/ui/button';
 import { space } from '@/ui/theme';
@@ -21,14 +19,9 @@ import type { ListeningRound } from './round';
 export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen }: BoardProps<ListeningRound>) {
   const { t } = useTranslation();
   const { word } = round;
-  const choice = useChoice(word, onAnswer);
+  // The recording is the question, so it always plays as the round starts (design/DESIGN.md §14).
+  const choice = useChoice(word, onAnswer, true);
   const audio = choice.clipFor(word.audio);
-  const source = audioSource(word.packId, word.audio);
-  const { play } = choice;
-
-  useEffect(() => {
-    if (source !== null) play(source);
-  }, [source, play]);
 
   return (
     <View style={styles.board}>
