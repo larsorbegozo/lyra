@@ -37,7 +37,7 @@ as versioned files from Supabase Storage.
 - **Game result** (same shape for every game): word id, exercise type, correct, hints used, response time.
 - **Rating policy** (initial; tune with data, never per game): wrong → Again; correct with a hint → Hard; correct → Good;
   only unaided recall (for example typing a word heard in audio) can earn Easy. Recognition exercises such as matching are
-  capped at Good.
+  capped at Good. A placement test answer gets no rating at all (Placement test, below).
 - **Scheduler wrapper**: the only place that imports ts-fsrs. Fuzz off or seeded, so replays are deterministic. Keeping
   the raw events means schedules can be recomputed with any future algorithm.
 - **Replay**: rebuilds every card's state from its ordered events. Used on a new device and to verify sync.
@@ -103,13 +103,15 @@ as versioned files from Supabase Storage.
   can live in Postgres and sync later. This replaces ordering new words by `rowid`: a word's place comes from its chapter
   and position, which also fixes devices that already hold an older pack version.
 - **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).
-- **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
+- **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating (null for a placement
+  test answer, which schedules nothing), correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
-## Placement test (decided by Lars 27 November 2026, not built)
+## Placement test (decided by Lars 27 November 2026, being built)
 
-> **Decided by Lars, not built yet.** When it is built, the sections above and `CLAUDE.md` (Learning and data) are
-> updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
+> **Decided by Lars; being built in milestones.** Built so far: unrated answers in the engine and storage, and the test
+> itself (`src/core/placement`). Still to build: `placements`, the test screen, checks in sessions, the sky labels and
+> Ajustes. When it is all built, the sections above and `CLAUDE.md` (Learning and data) are updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
 > Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
 > (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
@@ -123,15 +125,19 @@ teaching still starts at chapter 1, so a learner who knows 300 words meets them 
   pack, plus "No lo sé"). Distractors follow that game's rules. Only pack data is used, so it works offline and for any
   pair: the order it searches is the pack's teaching order, which is already per learner's language (cognates included).
 - **Model:** the unknown is `c`, the first chapter (in teaching order) the learner does not know; `c` goes from 0 to the
-  number of chapters (all known). For a word in chapter `k`, P(right | c) = g + (1 − g) · p, with p = 0.9 when k < c and
-  0.1 otherwise, and g = 1 / the number of tiles shown (the guess rate). "No lo sé" is a wrong answer. The prior over `c`
-  is uniform. After each answer the posterior over `c` is updated (Bayes, a few dozen numbers).
+  number of chapters (all known). For a word in chapter `k`, P(right | c) = g + (1 − g) · p, where g = 1 / the number of
+  tiles shown (the guess rate) and p, the chance of knowing the word, slopes from 0.95 well below `c` to 0.05 well
+  above it (a logistic curve, 0.8 per chapter): nobody knows every word up to a line and none after it. "No lo sé" is a
+  wrong answer. The prior over `c` is uniform. After each answer the posterior over `c` is updated (Bayes, a few dozen
+  numbers).
 - **Next item:** a word from the chapter at the posterior median (never the "all known" end), the unasked word nearest
   the middle of that chapter. Given the same answers, the test asks the same words, so it is unit-testable with simulated
   learners and the placement can be recomputed from stored events.
 - **Stop:** after at least 12 items once 80% of the posterior lies within 3 neighbouring chapters, and after 24 at most.
-  About 20 items at 5–6 s each, 2 minutes. On the 21-chapter en-es pack that is plenty; a 250-chapter pack needs about
-  the same, since each answer roughly halves the plausible range.
+  Simulated learners (`placement.test.ts`) take 15–19 items, about 1.5–2 minutes at 5–6 s each, on the 21-chapter
+  en-es pack and on a 100-chapter one alike. Learners who answer honestly are placed within about a chapter and almost
+  never too high. Learners who guess instead of tapping "No lo sé" are placed too high about 5% of the time, and more than
+  3 chapters too high under 2% of the time. The checks and their self-correction catch those cases.
 - **Result:** the start chapter is the posterior's 25th percentile, rounded down: when unsure, place lower. Errors are
   cheap either way: too high and the checks below catch it (and self-correct); too low and the learner is taught a few
   words they know.
@@ -152,17 +158,20 @@ The cost is about 20 words asked twice (once in the test, once later as a check 
 
 - **Every test answer is a `review_events` row**, append-only, with its own exercise type (`placement-test`) and the
   usual fields. It uploads and restores like any event.
-- **Its rating is null**, and only the rating policy decides that: `GameResult` gains `purpose: 'study' | 'placement'`
-  (set by the test screen, never by a board, the way the registry adds the exercise type), and `rateResult` returns
-  `null` for `placement`. `src/core` still never branches on an exercise type. FSRS parameters are not touched.
-- **Replay skips events with no rating**: no card is created or changed. `answer` does the same for the cached card.
-  Replay determinism holds (skipping is deterministic); the replay test gets a case mixing rated and unrated events, and
-  the rating policy test a case for `placement`.
-- **Schema:** `review_events.rating` becomes nullable. In SQLite that means rebuilding the table in a migration, with the
-  append-only triggers dropped and recreated in the same transaction (as `erasePhoneProgress` does); in Postgres a new
-  migration drops `NOT NULL`. An older app that downloads a null rating throws in `parseServerEvent` and its sync stops
-  until it updates, instead of replaying wrongly. Acceptable before the closed test; afterwards it needs a minimum
-  app version first.
+- **Its rating is null**, and only the rating policy decides that: `rateResult(result, purpose)` takes an
+  `AnswerPurpose` (`'study' | 'placement'`), chosen by the screen asking and never by a board, and returns `null` for
+  `placement`. `answer` is for study answers (event and next card); `placementAnswer` makes the event only, and
+  `savePlacementAnswer` (`src/data`) stores it without a card and refuses a rated event. `src/core` still never branches
+  on an exercise type. FSRS parameters are not touched.
+- **Replay skips events with no rating**: no card is created or changed. Replay determinism holds (skipping is
+  deterministic); the replay, answer and rating policy tests cover it. The sky's learning order, accuracy and retention
+  ignore unrated events.
+- **Schema:** `review_events.rating` is nullable. SQLite migration 12 rebuilds the table: every row is copied
+  unchanged, `event_uploads` is set aside and put back (foreign keys cannot be switched off inside a transaction), and
+  the indexes and append-only triggers are recreated as in migration 1. Postgres migration
+  `20261127000000_review_events_unrated.sql` drops `NOT NULL`. `parseServerEvent` accepts a null rating but not a
+  missing one. An older app that downloads a null rating rejects that one row and leaves it out, as it does any invalid
+  row, so it neither stops syncing nor replays wrongly. It only loses an event that schedules nothing anyway.
 - **Stats:** placement events count as activity (a day with a test is a studied day) but not in accuracy or "words
   learned", since the test is designed to be answered wrong about half the time near the edge.
 

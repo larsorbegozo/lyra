@@ -1,6 +1,6 @@
 import { rateResult } from './rating-policy';
 import type { Scheduler } from './scheduler';
-import type { CardState, GameResult, ReviewEvent } from './types';
+import type { CardState, GameResult, Rating, ReviewEvent } from './types';
 
 /** Everything about an answer that does not come from the game: when, where and against which pack. */
 export interface AnswerContext {
@@ -22,14 +22,8 @@ export interface Answer {
   card: CardState;
 }
 
-/**
- * Turns a game result into its review event and the card's next state. The rating comes only from the rating policy;
- * the card is advanced exactly as `replayEvents` would, so the cached card can always be rebuilt from events.
- * Pass `card: null` for a word that has never been answered.
- */
-export function answer(scheduler: Scheduler, card: CardState | null, result: GameResult, context: AnswerContext): Answer {
-  const rating = rateResult(result);
-  const event: ReviewEvent = {
+function eventOf(result: GameResult, rating: Rating | null, context: AnswerContext): ReviewEvent {
+  return {
     id: context.eventId,
     wordId: result.wordId,
     exerciseType: result.exerciseType,
@@ -44,6 +38,23 @@ export function answer(scheduler: Scheduler, card: CardState | null, result: Gam
     learnerLanguage: context.learnerLanguage,
     packVersion: context.packVersion,
   };
+}
+
+/**
+ * Turns a study answer (a session's) into its review event and the card's next state. The rating comes only from the
+ * rating policy; the card is advanced exactly as `replayEvents` would, so the cached card can always be rebuilt from
+ * events. Pass `card: null` for a word that has never been answered.
+ */
+export function answer(scheduler: Scheduler, card: CardState | null, result: GameResult, context: AnswerContext): Answer {
+  const rating = rateResult(result, 'study');
   const before = card ?? scheduler.newCard(result.wordId, context.at);
-  return { event, card: scheduler.review(before, rating, context.at) };
+  return { event: eventOf(result, rating, context), card: scheduler.review(before, rating, context.at) };
+}
+
+/**
+ * Turns a placement test answer into its review event. The rating policy gives it no rating, so it changes no card: it
+ * is stored as history and only measures where the learner starts (docs/ARCHITECTURE.md, Placement test).
+ */
+export function placementAnswer(result: GameResult, context: AnswerContext): ReviewEvent {
+  return eventOf(result, rateResult(result, 'placement'), context);
 }

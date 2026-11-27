@@ -20,13 +20,18 @@ async function seededDatabase(): Promise<SqlDatabase> {
 function insertEvent(
   db: SqlDatabase,
   id: string,
-  overrides: { rating?: string; localDate?: string; wordId?: string } = {},
+  overrides: { rating?: string | null; localDate?: string; wordId?: string } = {},
 ) {
   return db.runAsync(
     `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
        answered_at, local_date, device_id, target_language, learner_language, pack_version)
      VALUES (?, ?, 'any-game', ?, 1, 0, 900, '2026-01-02T10:00:00.000Z', ?, 'device-a', 'en', 'es', 1)`,
-    [id, overrides.wordId ?? 'w-cat', overrides.rating ?? 'good', overrides.localDate ?? '2026-01-02'],
+    [
+      id,
+      overrides.wordId ?? 'w-cat',
+      overrides.rating === undefined ? 'good' : overrides.rating,
+      overrides.localDate ?? '2026-01-02',
+    ],
   );
 }
 
@@ -56,6 +61,12 @@ describe('review_events', () => {
     const db = await seededDatabase();
     await expect(insertEvent(db, 'e1', { rating: 'amazing' })).rejects.toThrow();
     await expect(insertEvent(db, 'e2', { localDate: '2026-01-02T10:00:00Z' })).rejects.toThrow();
+  });
+
+  it('accepts an event with no rating (a placement answer)', async () => {
+    const db = await seededDatabase();
+    await insertEvent(db, 'e1', { rating: null });
+    expect(await db.getAllAsync('SELECT id, rating FROM review_events', [])).toEqual([{ id: 'e1', rating: null }]);
   });
 
   it('rejects an event for a word that does not exist', async () => {

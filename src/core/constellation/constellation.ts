@@ -124,10 +124,14 @@ export interface StarLook {
   due: boolean;
 }
 
-/** The words in the order each was first answered, oldest first. Words never answered are absent. */
+/**
+ * The words in the order each was first answered, oldest first. Words never answered are absent. Answers with no rating
+ * (the placement test) are left out: they measure, they do not teach, and they never light a star.
+ */
 export function learningOrder(events: readonly ReviewEvent[]): string[] {
   const first = new Map<string, ReviewEvent>();
   for (const event of events) {
+    if (event.rating === null) continue;
     const seen = first.get(event.wordId);
     if (seen === undefined || event.answeredAt.localeCompare(seen.answeredAt) < 0) first.set(event.wordId, event);
   }

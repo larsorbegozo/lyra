@@ -19,7 +19,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
  *
  * This is the one place the app deletes review events, and it is the learner's own request (deleting their account and
  * choosing to erase this phone too). The append-only trigger is dropped and put back in the same transaction, so a failure
- * leaves everything as it was, and nothing else can delete an event. The trigger text must stay the same as in migration 1;
+ * leaves everything as it was, and nothing else can delete an event. The trigger text must stay the same as in migrations 1 and 12;
  * a test proves deleting is blocked again afterwards.
  */
 export function erasePhoneProgress(db: SqlDatabase): Promise<void> {

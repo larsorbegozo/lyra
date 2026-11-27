@@ -26,7 +26,7 @@ interface ServerEvent {
   id: string;
   word_id: string;
   exercise_type: string;
-  rating: string;
+  rating: string | null;
   correct: boolean;
   hints_used: number;
   response_time_ms: number;

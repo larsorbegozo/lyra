@@ -34,6 +34,26 @@ describe('accuracy', () => {
   });
 });
 
+const placement = (wordId: string, correct: boolean, answeredAt: string): ReviewEvent => ({
+  ...event(wordId, correct, answeredAt),
+  exerciseType: 'placement-test',
+  rating: null,
+});
+
+describe('placement answers', () => {
+  it('count as activity but not in accuracy or retention', () => {
+    const events = [
+      placement('a', false, '2026-01-01T09:00:00Z'),
+      placement('b', false, '2026-01-01T09:01:00Z'),
+      event('a', true, '2026-01-01T10:00:00Z'),
+      event('a', true, '2026-01-05T10:00:00Z'),
+    ];
+    expect(accuracy(events)).toEqual({ correct: 2, total: 2, rate: 1 });
+    expect(retention(events)).toEqual({ correct: 1, total: 1, rate: 1 });
+    expect(activityByDate(events).get('2026-01-01')).toBe(3);
+  });
+});
+
 describe('retention', () => {
   it('leaves out the first answer to each word, and counts the later ones', () => {
     const events = [

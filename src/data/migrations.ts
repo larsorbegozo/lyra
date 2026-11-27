@@ -200,4 +200,43 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN sounds_like TEXT;
     `,
   },
+  {
+    version: 12,
+    sql: `
+      -- A review event's rating may be NULL: a placement test answer is stored like any answer but schedules nothing
+      -- (docs/ARCHITECTURE.md, Placement test). SQLite cannot drop NOT NULL, so the table is rebuilt with every row
+      -- copied unchanged. event_uploads points at review_events and foreign keys cannot be switched off inside a
+      -- transaction, so its rows are set aside while the old table is dropped and put back once the new one has its
+      -- name. The append-only triggers are the same as in migration 1.
+      CREATE TEMP TABLE event_uploads_v12 AS SELECT event_id, uploaded_at FROM event_uploads;
+      DELETE FROM event_uploads;
+      CREATE TABLE review_events_v12 (
+        id TEXT PRIMARY KEY NOT NULL,
+        word_id TEXT NOT NULL REFERENCES words (id),
+        exercise_type TEXT NOT NULL,
+        rating TEXT CHECK (rating IS NULL OR rating IN ('again', 'hard', 'good', 'easy')),
+        correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+        hints_used INTEGER NOT NULL CHECK (hints_used >= 0),
+        response_time_ms INTEGER NOT NULL CHECK (response_time_ms >= 0),
+        answered_at TEXT NOT NULL,
+        local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        device_id TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        pack_version INTEGER NOT NULL
+      );
+      INSERT INTO review_events_v12 SELECT id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+        answered_at, local_date, device_id, target_language, learner_language, pack_version FROM review_events;
+      DROP TABLE review_events;
+      ALTER TABLE review_events_v12 RENAME TO review_events;
+      INSERT INTO event_uploads (event_id, uploaded_at) SELECT event_id, uploaded_at FROM event_uploads_v12;
+      DROP TABLE event_uploads_v12;
+      CREATE INDEX review_events_word_answered ON review_events (word_id, answered_at);
+      CREATE INDEX review_events_local_date ON review_events (local_date);
+      CREATE TRIGGER review_events_no_update BEFORE UPDATE ON review_events
+      BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
+      CREATE TRIGGER review_events_no_delete BEFORE DELETE ON review_events
+      BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
+    `,
+  },
 ];

@@ -57,7 +57,8 @@ function positionOf(row: unknown): DownloadCursor {
  */
 export function parseServerEvent(row: unknown): ReviewEvent {
   const field = fieldOf(row);
-  const rating = RATINGS.find((candidate) => candidate === field('rating'));
+  // A null rating is an answer that schedules nothing (a placement answer); anything else must be a known rating.
+  const rating = field('rating') === null ? null : RATINGS.find((candidate) => candidate === field('rating'));
   if (rating === undefined) throw new Error('Event field "rating" is not a known rating.');
   if (typeof field('correct') !== 'boolean') throw new Error('Event field "correct" is not true or false.');
   const answeredAt = new Date(text(field('answered_at'), 'answered_at'));

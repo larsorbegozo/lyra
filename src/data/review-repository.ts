@@ -18,7 +18,7 @@ interface EventRow {
   id: string;
   word_id: string;
   exercise_type: string;
-  rating: string;
+  rating: string | null;
   correct: number;
   hints_used: number;
   response_time_ms: number;
@@ -79,7 +79,7 @@ function eventFromRow(row: EventRow): ReviewEvent {
     id: row.id,
     wordId: row.word_id,
     exerciseType: row.exercise_type,
-    rating: oneOf(RATINGS, row.rating, 'rating'),
+    rating: row.rating === null ? null : oneOf(RATINGS, row.rating, 'rating'),
     correct: row.correct === 1,
     hintsUsed: row.hints_used,
     responseTimeMs: row.response_time_ms,
@@ -189,6 +189,15 @@ export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: Card
     await insertEvent(db, event);
     await saveCard(db, card);
   });
+}
+
+/**
+ * Appends a placement test answer: an event with no rating, which changes no card, so there is no card to save with it.
+ * A rated event is refused here, so a card can never fall behind its events.
+ */
+export async function savePlacementAnswer(db: SqlDatabase, event: ReviewEvent): Promise<void> {
+  if (event.rating !== null) throw new Error('Only an answer with no rating is saved without its card.');
+  await withWriteTransaction(db, () => insertEvent(db, event));
 }
 
 /** Appends one review event. Callers wrap it in a transaction together with the card it changes. */

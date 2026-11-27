@@ -1,4 +1,4 @@
-import { answer, createScheduler } from '@/core/learning';
+import { answer, createScheduler, placementAnswer } from '@/core/learning';
 import type { Scheduler } from '@/core/learning';
 
 import { getDeviceId } from './device';
@@ -15,6 +15,7 @@ import {
   loadWordProgress,
   markEventsUploaded,
   saveAnswer,
+  savePlacementAnswer,
 } from './review-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
@@ -82,6 +83,26 @@ describe('review repository', () => {
     await expect(saveAnswer(db, { ...second.event, id: first.event.id }, second.card)).rejects.toThrow();
     expect(await loadCard(db, 'cat')).toEqual(first.card);
     expect(await listReviewEvents(db)).toHaveLength(1);
+  });
+
+  it('saves a placement answer with no rating and no card, and the word stays new', async () => {
+    const db = await seeded();
+    const pack = await loadWordPackInfo(db, 'cat');
+    const event = placementAnswer(
+      { wordId: 'cat', exerciseType: 'placement-test', recallKind: 'recognition', correct: true, hintsUsed: 0, responseTimeMs: 800 },
+      { eventId: await newId(db, now), at: now, localDate: '2026-02-01', deviceId: await getDeviceId(db, now), ...pack },
+    );
+    await savePlacementAnswer(db, event);
+    expect(await listReviewEvents(db)).toEqual([event]);
+    expect(await loadCard(db, 'cat')).toBeNull();
+    expect((await loadSessionCandidates(db, now, 10)).newWords.map((word) => word.wordId)).toContain('cat');
+  });
+
+  it('refuses to save a rated answer without its card', async () => {
+    const db = await seeded();
+    const { event } = await answered(db, 'cat', true, now);
+    await expect(savePlacementAnswer(db, event)).rejects.toThrow('no rating');
+    expect(await listReviewEvents(db)).toEqual([]);
   });
 
   it('refuses an event and a card for different words', async () => {
