@@ -219,6 +219,15 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('text', 'correctSoft'),
   textOn('text', 'wrongSoft'),
   textOn('text', 'hintSoft'),
+  // Night screens (design/DESIGN.md §2): always the dark palette on its sky, whatever the theme.
+  ...(['text', 'textMuted', 'primaryText'] as const).map((key) =>
+    pair(
+      `night ${key} on sky`,
+      'text',
+      () => darkPalette[key],
+      () => darkPalette.sky,
+    ),
+  ),
   // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).
   ...categoryColorKeys.flatMap((key) => [
     pair(

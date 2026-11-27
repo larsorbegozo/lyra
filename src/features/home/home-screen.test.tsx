@@ -20,6 +20,7 @@ jest.mock('expo-router', () => {
     Stack: { Screen: () => null },
     // Focus is the first render in a test; the app re-runs it every time Home comes back into view.
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+    useIsFocused: () => true,
   };
 });
 

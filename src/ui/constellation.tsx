@@ -1,4 +1,4 @@
-import { Canvas, Group, Path } from '@shopify/react-native-skia';
+import { Canvas, Circle, Group, Path, RadialGradient, vec } from '@shopify/react-native-skia';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
@@ -42,10 +42,13 @@ const LINE_WIDTH = 1;
 const TAP_RADIUS = 32;
 
 const LINE_OPACITY = 0.28;
+/** How strong the glow behind the stars is at its middle; it fades to the bare sky at the edges. */
+const GLOW_OPACITY = 0.12;
 
 /**
- * A chapter's constellation (design/DESIGN.md §9): night sky, a star per word brighter the better it is known, lines in
- * the order the words were learned. One Skia canvas; the stars that are due pulse together on the UI thread.
+ * A chapter's constellation (design/DESIGN.md §9): a star per word brighter the better it is known, lines in the order the
+ * words were learned. It has no card: it draws on the night screen's own sky, over a soft glow that fades into it
+ * (§2, Night screens). One Skia canvas; the stars that are due pulse together on the UI thread.
  */
 export function Constellation({
   stars,
@@ -55,7 +58,7 @@ export function Constellation({
   reveal,
   aspectRatio = SKY_ASPECT,
 }: ConstellationProps) {
-  const { colors, radius } = useTheme();
+  const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const pulse = useAmbientPulse(stars.some((star) => star.due));
 
@@ -90,12 +93,13 @@ export function Constellation({
   const sky = (
     <View
       onLayout={onLayout}
-      style={[styles.sky, { aspectRatio, backgroundColor: colors.sky, borderRadius: radius.xl }]}
+      style={{ aspectRatio }}
       accessible
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
     >
       <Canvas style={styles.canvas} pointerEvents="none">
+        <Glow width={size.width} height={size.height} color={colors.primary} sky={colors.sky} />
         {linePath !== '' && (
           <Path path={linePath} color={starColors.line} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
@@ -115,8 +119,32 @@ export function Constellation({
   );
 }
 
+interface GlowProps {
+  width: number;
+  height: number;
+  color: string;
+  /** The sky the glow fades into, so its edge meets the screen without a seam. */
+  sky: string;
+}
+
+/**
+ * A soft oval of light behind the stars, so the constellation reads as the brightest part of the sky instead of a box. It
+ * is a circle stretched to the canvas, fading from `color` at its middle to the sky at its edge, inside the canvas.
+ */
+function Glow({ width, height, color, sky }: GlowProps) {
+  if (width === 0 || height === 0) return null;
+  const radius = height / 2;
+  const center = vec(width / 2, radius);
+  return (
+    <Group transform={[{ scaleX: width / height }]} origin={center} opacity={GLOW_OPACITY}>
+      <Circle c={center} r={radius}>
+        <RadialGradient c={center} r={radius} colors={[color, sky]} />
+      </Circle>
+    </Group>
+  );
+}
+
 const styles = StyleSheet.create({
-  sky: { overflow: 'hidden' },
   canvas: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 });
 export type { Reveal } from './constellation-reveal';
