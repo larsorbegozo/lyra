@@ -7,8 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Constellation } from '@/ui/constellation';
 import { IconButton } from '@/ui/icon-button';
+import { NightScreen } from '@/ui/night-screen';
 import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { WordRow } from '../vocabulary/word-row';
@@ -18,11 +19,19 @@ import { useSky } from './use-sky';
 /**
  * The constellation of one chapter (design/DESIGN.md §9, §14): its stars, the chapter's words under it (the same list a
  * screen reader can walk, since the stars themselves cannot be focused) and arrows to the other chapters. It opens on the
- * chapter the learner is working on. Tapping a star, or a word, opens that word.
+ * chapter the learner is working on. Tapping a star, or a word, opens that word. A night screen (§2).
  */
 export function SkyScreen() {
+  return (
+    <NightScreen seed="sky">
+      <SkyContent />
+    </NightScreen>
+  );
+}
+
+/** The sky screen's content, inside the night screen so it reads the night palette. */
+function SkyContent() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const loaded = useSky(db);
@@ -36,7 +45,7 @@ export function SkyScreen() {
   const openWord = (id: string) => router.push({ pathname: '/words/[id]', params: { id } });
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
       <ScreenHeader title={t('sky.title')} closeLabel={t('sky.back')} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {loaded.status === 'loading' && (

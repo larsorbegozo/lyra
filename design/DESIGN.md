@@ -114,17 +114,21 @@ The screens where the learner's sky is the point are **night screens**: Home, Co
 the whole screen is the sky, in light mode too, instead of a sky card on paper:
 
 - The screen renders with the **dark palette whatever the theme** (a theme scope around the screen), on `sky` instead of
-  `background`, with light status bar content. Cards, rows and buttons on it are the dark palette's, opaque, so every
-  contrast pair is the dark one the contrast test already checks.
+  `background`, with light status bar content while it is the screen in view (`NightScreen` in `src/ui`). Cards, rows and
+  buttons on it are the dark palette's, opaque; the contrast test checks the dark palette's text on `sky` too.
 - A **star field** covers the screen behind the content: up to 80 `starlight` points of three sizes at 15–50% opacity, at
   places seeded per screen so they never move between visits. It stays put while the content scrolls. In this first version
   it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6).
 - The **constellation has no card**: no fill, no corners, no border. It is drawn straight onto the screen's sky, with a soft
-  glow behind it in its pack's category color (fill at 12%, fading to nothing at the edges), so it reads as the brightest
-  part of the sky rather than a box. Its tap area and aspect ratio stay as they are (§9).
+  glow behind it (12% at its middle, fading into the sky at its edges), so it reads as the brightest part of the sky
+  rather than a box. The glow takes its pack's category color once packs carry one; until then it is `primary`. Its tap
+  area and aspect ratio stay as they are (§9).
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
+- **Built 27 November 2026:** Home, Constelación and the session results. The results are a phase of the study screen,
+  which is paper in light mode, so when they appear the night sky fades in over it (`duration.base`, an opacity fade that
+  reduce motion keeps) as the results fade in.
 
 ### Dark mode
 
@@ -823,6 +827,15 @@ is the one the session brightened most (the one being worked on if tied). Tappin
 shows the end at once; the frame-time watchdog (22 ms average over a second, shared with the ambient pulse) ends it early.
 The only haptic is the existing "session complete" one, with no tick per star. If the sky cannot be read, the results show
 only the answers.
+
+**Made more rewarding (decided with Lars, 27 November 2026):** a night screen (§2) whose whole block, buttons included,
+sits in the middle of the screen. From the top: "Sesión completa" as a `label` in `starText`; the constellation (its own
+soft glow, as on every night screen; a stronger gold glow with rays and sparkles was tried and dropped as overwhelming);
+the score as a big number ("7" in `wordHero`,
+"/10" in `title` `textMuted`, "a la primera" under it, read as one sentence by a screen reader); one pill per gain that is
+not zero ("5 palabras nuevas" in `primaryText`, "1 palabra subió de estado" in `familiarText`, `surface` with a `border`);
+the chapter's title as a caption; then "Listo" and "Otra sesión". The streak (a flame, the week's days) joins it when
+streaks exist.
 
 ### Learn
 

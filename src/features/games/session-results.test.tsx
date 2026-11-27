@@ -46,11 +46,11 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
 
 describe('SessionResults', () => {
   it('shows the answers, the chapter\'s sky as it ends, its title and what the session gained', async () => {
-    await renderThemed(<SessionResults correct={7} total={10} summary={summary({ newWords: 5, movedUp: 1 })} />);
+    await renderThemed(<SessionResults correct={7} total={10} summary={summary({ newWords: 5, movedUp: 1 })} actions={null} />);
     expect(screen.getByRole('header', { name: 'Sesión completa' })).toBeOnTheScreen();
-    expect(screen.getByText('7 de 10 a la primera.')).toBeOnTheScreen();
-    expect(screen.getByText('5 palabras nuevas.')).toBeOnTheScreen();
-    expect(screen.getByText('1 palabra avanzó de estado.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('7 de 10 a la primera.')).toBeOnTheScreen();
+    expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
+    expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
     expect(screen.getByText('Casa y comida 1')).toBeOnTheScreen();
     expect(
       screen.getByRole('image', { name: 'Constelación de Casa y comida 1: 1 de 2 estrellas encendida' }),
@@ -58,13 +58,13 @@ describe('SessionResults', () => {
   });
 
   it('says nothing about a gain of zero', async () => {
-    await renderThemed(<SessionResults correct={3} total={3} summary={summary({ newWords: 0, movedUp: 0 }, 0)} />);
-    expect(screen.queryByText(/nueva|avanz/)).toBeNull();
+    await renderThemed(<SessionResults correct={3} total={3} summary={summary({ newWords: 0, movedUp: 0 }, 0)} actions={null} />);
+    expect(screen.queryByText(/nueva|subi/)).toBeNull();
   });
 
   it('shows only the answers when the sky could not be read', async () => {
-    await renderThemed(<SessionResults correct={2} total={4} summary={null} />);
-    expect(screen.getByText('2 de 4 a la primera.')).toBeOnTheScreen();
+    await renderThemed(<SessionResults correct={2} total={4} summary={null} actions={null} />);
+    expect(screen.getByLabelText('2 de 4 a la primera.')).toBeOnTheScreen();
     expect(screen.queryByRole('image')).toBeNull();
   });
 });

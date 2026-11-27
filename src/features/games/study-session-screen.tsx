@@ -12,6 +12,7 @@ import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
+import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -68,6 +69,40 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
     if (source !== null) play(source);
   }, [introCard, play]);
 
+  // The results are a night screen of their own (design/DESIGN.md §2): the sky fades in where the paper of the games
+  // was, and they carry their buttons in the middle of the screen.
+  if (phase.kind === 'results') {
+    return (
+      <NightScreen seed="results" fadeIn>
+        <Stack.Screen options={{ headerShown: false }} />
+        <ScrollView
+          contentContainerStyle={[
+            styles.content,
+            { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+          ]}
+        >
+          <Animated.View entering={enter} style={styles.results}>
+            <SessionResults
+              correct={phase.correct}
+              total={phase.total}
+              summary={phase.summary}
+              actions={
+                guided !== undefined ? (
+                  <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+                ) : (
+                  <>
+                    <Button variant="primary" label={t('study.done')} onPress={close} />
+                    <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+                  </>
+                )
+              }
+            />
+          </Animated.View>
+        </ScrollView>
+      </NightScreen>
+    );
+  }
+
   return (
     // The keyboard of a typing game takes room from the screen instead of covering it (Android is edge-to-edge).
     <KeyboardAvoidingView
@@ -116,12 +151,6 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
           </Animated.View>
         )}
 
-        {phase.kind === 'results' && (
-          <Animated.View entering={enter}>
-            <SessionResults correct={phase.correct} total={phase.total} summary={phase.summary} />
-          </Animated.View>
-        )}
-
         {phase.kind === 'empty' && (
           <View style={styles.stack}>
             <ThemedText variant="title" accessibilityRole="header">
@@ -149,15 +178,6 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
           )}
-          {phase.kind === 'results' &&
-            (guided !== undefined ? (
-              <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-            ) : (
-              <>
-                <Button variant="primary" label={t('study.done')} onPress={close} />
-                <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
-              </>
-            ))}
           {(phase.kind === 'empty' || phase.kind === 'failed') && (
             <Button variant="primary" label={t('study.back')} onPress={close} />
           )}
@@ -174,5 +194,7 @@ const styles = StyleSheet.create({
   // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
   round: { flex: 1 },
   centerText: { textAlign: 'center' },
+  // The results and their buttons sit together in the middle of the screen.
+  results: { flexGrow: 1, justifyContent: 'center' },
   actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });

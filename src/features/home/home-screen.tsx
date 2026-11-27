@@ -10,6 +10,7 @@ import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
+import { NightScreen } from '@/ui/night-screen';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -30,10 +31,19 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
 }
 
 /**
- * Home (design/DESIGN.md §14), as far as phase 4 goes: the brand, and the Aprender card as the one primary action.
- * The constellation, streak, gems and daily goal join it when their features exist (no empty placeholders).
+ * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, and the Aprender
+ * card as the one primary action. Streak, gems and daily goal join it when their features exist (no empty placeholders).
  */
 export function HomeScreen() {
+  return (
+    <NightScreen seed="home">
+      <HomeContent />
+    </NightScreen>
+  );
+}
+
+/** Home's content, inside the night screen so it reads the night palette. */
+function HomeContent() {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -43,7 +53,6 @@ export function HomeScreen() {
 
   return (
     <ScrollView
-      style={{ backgroundColor: theme.colors.background }}
       contentContainerStyle={[
         styles.content,
         { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
