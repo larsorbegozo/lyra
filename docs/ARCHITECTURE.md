@@ -179,6 +179,24 @@ also every review event and card; words, packs and the device id stay). Erasing 
 events, at the learner's own request: the append-only trigger is dropped and recreated inside the same transaction, and
 a test proves deleting is blocked again afterwards.
 
+## Analytics (built 26 November 2026, for the closed test)
+
+**Decided by Lars (26 November 2026): server only, from the events learners already sync.** The app sends nothing new and
+no analytics tool is added. Migration `20261126000000_analytics.sql` puts four SQL functions in an `analytics` schema
+that the Supabase API does not expose; only the service role may run them, so they are read from the dashboard's SQL
+editor (`select * from analytics.retention();`):
+
+- `retention()`: per cohort (a learner's first `local_date`), how many answered anything on exactly day 1, 7 and 14.
+  A day that has not ended yet is null, not zero.
+- `sessions(gap)`: each learner's sessions. Events have no session id, so a session is a run of answers with no pause
+  longer than `gap` (30 minutes by default).
+- `daily_activity(gap)`: per local date, learners, sessions, answers and the median session length.
+- `learner_activity(gap)`: per account, first and last day, active days, sessions and answers.
+
+Only signed-in learners upload events, so testers are asked to sign in. Learners without an account are not counted;
+counting them would need the app to send something new, which is a larger privacy change and was not chosen. A deleted
+account's events cascade away, so it leaves these numbers too. The privacy policy names this purpose (section 3).
+
 ## Legal pages (written 25 November 2026)
 
 The privacy policy, terms of use and the web page for deleting an account (Google Play asks for both a policy URL and a
@@ -212,7 +230,7 @@ the app needs account deletion and the terms and privacy notice (Google Play req
 | 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game (Word Match), saving review events | A 20-item session saves events and schedules next reviews, with touch at 60 fps on the A22 5G |
 | 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
 | 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
-| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics | Day-7 retention and session counts say whether to continue |
+| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above) | Day-7 retention and session counts say whether to continue |
 | 8 | After validation | XP, streaks, goals; then Quests, gems and the store; leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
 
 ## Not now
