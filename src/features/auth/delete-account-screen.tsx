@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { erasePhoneProgress, forgetAccountSync } from '@/data/erase-progress';
+import { requestReminders } from '@/features/reminders/request-reminders';
 import type { SqlDatabase } from '@/data/sql-database';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -61,6 +62,7 @@ export function DeleteAccountView({
     }
     try {
       await (phoneChoice === 'erase' ? erasePhoneProgress(db) : forgetAccountSync(db));
+      requestReminders();
     } catch (error) {
       console.error('This phone could not be cleaned after deleting the account.', error);
       return 'unknown';

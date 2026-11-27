@@ -14,6 +14,7 @@ import { sendTermsToSupabase } from '@/data/supabase-terms';
 import { uploadPendingTerms } from '@/data/terms-acceptance';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { requestReminders } from '@/features/reminders/request-reminders';
 import { useDatabase } from '@/features/startup/database-provider';
 
 import { createSyncer, setSyncRequest } from './syncer';
@@ -52,6 +53,8 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await restorePlacements(db, fetchPlacements, now);
       await uploadPendingStudySessions(db, sendSessions, now);
       await restoreStudySessions(db, userId, fetchSessions, now);
+      // What was restored can change what there is to remind about.
+      requestReminders();
     });
     setSyncRequest(request);
     request();

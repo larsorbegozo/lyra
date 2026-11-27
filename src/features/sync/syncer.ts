@@ -3,7 +3,10 @@
  * second one in parallel; it makes the running one go round again once it finishes, so an answer saved a moment too late
  * for the pass in flight is still picked up. A pass that fails is logged and left for the next request: offline is normal.
  */
-export function createSyncer(pass: () => Promise<void>): () => void {
+export function createSyncer(
+  pass: () => Promise<void>,
+  failure = 'The answers could not be uploaded yet; they will be tried again.',
+): () => void {
   let running = false;
   let again = false;
   return () => {
@@ -19,7 +22,7 @@ export function createSyncer(pass: () => Promise<void>): () => void {
           await pass();
         } while (again);
       } catch (error) {
-        console.warn('The answers could not be uploaded yet; they will be tried again.', error);
+        console.warn(failure, error);
       } finally {
         running = false;
       }

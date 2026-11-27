@@ -11,6 +11,10 @@ import type { SqlDatabase } from './sql-database';
 
 const SESSION_SIZE_KEY = 'session_size';
 const DAILY_GOAL_KEY = 'daily_goal';
+const REMINDER_ENABLED_KEY = 'reminder_enabled';
+const REMINDER_TIME_KEY = 'reminder_time';
+const REMINDER_OFFER_KEY = 'reminder_offer_seen_at';
+const OFF = 'off';
 const START_LEVEL_KEY = 'start_level';
 const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
@@ -51,6 +55,37 @@ export async function loadDailyGoal(db: SqlDatabase): Promise<DailyGoal> {
 export const saveDailyGoal = (db: SqlDatabase, goal: DailyGoal, now: Date): Promise<void> =>
   write(db, DAILY_GOAL_KEY, String(goal), now);
 
+/** The daily reminder as the learner set it. A null time is the automatic one. */
+export interface ReminderSettings {
+  enabled: boolean;
+  /** Minutes after local midnight. */
+  time: number | null;
+}
+
+const clockTime = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+export async function loadReminderSettings(db: SqlDatabase): Promise<ReminderSettings> {
+  const [enabled, time] = await Promise.all([read(db, REMINDER_ENABLED_KEY), read(db, REMINDER_TIME_KEY)]);
+  const chosen = clockTime.exec(time ?? '');
+  return { enabled: enabled === 'on', time: chosen ? Number(chosen[1]) * 60 + Number(chosen[2]) : null };
+}
+
+export const saveReminderEnabled = (db: SqlDatabase, enabled: boolean, now: Date): Promise<void> =>
+  write(db, REMINDER_ENABLED_KEY, enabled ? 'on' : OFF, now);
+
+export function saveReminderTime(db: SqlDatabase, time: number | null, now: Date): Promise<void> {
+  const two = (value: number) => String(value).padStart(2, '0');
+  const stored = time === null ? 'auto' : `${two(Math.floor(time / 60))}:${two(time % 60)}`;
+  return write(db, REMINDER_TIME_KEY, stored, now);
+}
+
+/** Whether the one-time offer of the reminder was already shown. */
+export const loadReminderOfferSeen = async (db: SqlDatabase): Promise<boolean> =>
+  (await read(db, REMINDER_OFFER_KEY)) !== undefined;
+
+export const saveReminderOfferSeen = (db: SqlDatabase, now: Date): Promise<void> =>
+  write(db, REMINDER_OFFER_KEY, now.toISOString(), now);
+
 /** What the learner said they know, or null before they were asked. */
 export async function loadStartLevel(db: SqlDatabase): Promise<StartLevel | null> {
   const stored = await read(db, START_LEVEL_KEY);
@@ -85,7 +120,6 @@ const PREFERENCE_KEYS: Record<keyof Preferences, string> = {
   haptics: 'haptics',
   newWordAudio: 'new_word_audio',
 };
-const OFF = 'off';
 
 export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
   const isOn = async (name: keyof Preferences) => (await read(db, PREFERENCE_KEYS[name])) !== OFF;

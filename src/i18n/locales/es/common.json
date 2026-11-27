@@ -387,5 +387,30 @@
     "app": "La app",
     "font": "Tipografía {{name}}",
     "icons": "Los iconos se dibujaron para Lyra."
+  },
+  "reminder": {
+    "channel": "Recordatorio diario",
+    "streak_one": "Tu racha de {{count}} día sigue viva. Una sesión la mantiene.",
+    "streak_other": "Tu racha de {{count}} días sigue viva. Una sesión la mantiene.",
+    "reviews_one": "{{count}} repaso te espera. Son unos minutos.",
+    "reviews_other": "{{count}} repasos te esperan. Son unos minutos.",
+    "newWords": "Hay palabras nuevas esperándote.",
+    "title": "Recordatorio",
+    "switch": "Recordatorio diario",
+    "switchNote": "Un aviso al día, si aún no has estudiado.",
+    "time": "Hora",
+    "automatic": "Automática",
+    "chosen": "Elegir",
+    "learned": "Suena hacia las {{time}}, cuando sueles estudiar.",
+    "notLearned": "Suena hacia las {{time}}.",
+    "earlier": "Antes",
+    "later": "Después",
+    "blocked": "Las notificaciones están desactivadas para Lyra.",
+    "openSettings": "Abrir ajustes del teléfono",
+    "failed": "No se pudo leer o guardar el recordatorio.",
+    "offerTitle": "¿Te recuerdo cada día?",
+    "offerNote": "Un aviso a la hora en que sueles estudiar. Puedes cambiarlo en Ajustes.",
+    "offerYes": "Sí, recuérdame",
+    "offerNo": "Ahora no"
   }
 }

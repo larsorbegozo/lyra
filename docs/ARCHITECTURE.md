@@ -244,7 +244,7 @@ answers, so placement answers do not count) whose `local_date` is today, whichev
 `src/core/stats` over events, like every other stat. Nothing about the goal is stored per day, so changing the goal
 changes how today reads and nothing else; the goal never affects the streak.
 
-## Daily reminder (decided by Lars, 27 November 2026; to build before the closed test)
+## Daily reminder (decided by Lars, 27 November 2026; built)
 
 **Local notifications only** (`expo-notifications`, approved by Lars): the phone schedules them itself, from data it
 already has. No push, no token, no server job, and nothing new leaves the phone. A learner without an account gets it
@@ -274,9 +274,10 @@ denies by default and Google Play keeps for alarm and calendar apps. Tapping a r
 **Settings** (`local_settings`, never synced): `reminder_enabled`, `reminder_time` (`auto` or `HH:MM`) and
 `reminder_offer_seen_at`. No new table: the learned time comes from `study_sessions`.
 
-**Native and legal.** The library adds `RECEIVE_BOOT_COMPLETED` so scheduled reminders survive a restart. Its config
-plugin sets the Android notification icon (a white 96×96 PNG), which needs a new build: Expo Go shows its own. The privacy
-policy gains the notification permission and says reminders are made on the phone, in the pull request that adds the code.
+**Native and legal.** The library adds `RECEIVE_BOOT_COMPLETED` so scheduled reminders survive a restart. The Android
+notification icon (a white 96×96 PNG, set through the library's config plugin) is still to do with the release build: it
+needs the art and a new binary, and Expo Go shows its own icon. The privacy policy names the notification permission and
+says reminders are made on the phone.
 
 ## Local settings (built 25 November 2026)
 

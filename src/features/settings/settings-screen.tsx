@@ -10,6 +10,7 @@ import { loadDailyGoal, loadPreferences, saveDailyGoal, savePreference } from '@
 import type { Preferences } from '@/data/settings-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { loadStartPoint } from '@/features/placement/start-point';
+import { ReminderCard } from '@/features/reminders/reminder-card';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { setHapticsEnabled } from '@/ui/haptics';
@@ -93,6 +94,7 @@ export function SettingsScreen() {
             />
           </View>
         )}
+        <ReminderCard db={db} />
         {preferences !== null && (
           <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
             {ROWS.map(({ name, title, note }) => (

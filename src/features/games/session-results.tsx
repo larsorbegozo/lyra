@@ -21,6 +21,8 @@ interface SessionResultsProps {
   summary: SessionSummary | null;
   /** Null when the session was not recorded: the results then say nothing about the streak or the goal. */
   day: DayResult | null;
+  /** Something to offer under the streak, such as the daily reminder. */
+  offer?: ReactNode;
   /** The buttons, right under the results so the whole block sits together in the middle of the screen. */
   actions: ReactNode;
 }
@@ -30,7 +32,7 @@ interface SessionResultsProps {
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
  * session gained, the week's streak, and the buttons.
  */
-export function SessionResults({ correct, total, summary, day, actions }: SessionResultsProps) {
+export function SessionResults({ correct, total, summary, day, offer, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const chapter = summary?.sky?.chapter;
@@ -79,6 +81,7 @@ export function SessionResults({ correct, total, summary, day, actions }: Sessio
         </ThemedText>
       )}
       {day !== null && <StreakBlock day={day} />}
+      {offer}
       <View style={styles.actions}>{actions}</View>
     </View>
   );
