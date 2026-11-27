@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { WORD_STATES } from '@/core/learning';
 import { audioSource } from '@/data/audio-source';
 import { countWords, listWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
@@ -40,7 +41,6 @@ const sampleStars: readonly SkyStar[] = (
     ['mastered', true],
   ] as const
 ).map(([state, due], i) => ({ id: `${state}-${String(due)}`, state, due, x: (i + 0.5) / 6, y: i % 2 === 0 ? 0.42 : 0.58 }));
-const wordStates = ['new', 'learning', 'familiar', 'mastered'] as const;
 const sampleLines = sampleStars.slice(1).map((star, i) => [sampleStars[i].id, star.id] as const);
 const segments = [10, 20, 30].map((value) => ({ value, label: String(value) }));
 
@@ -166,7 +166,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
           <Constellation stars={sampleStars} lines={sampleLines} aspectRatio={2.2} accessibilityLabel={t('dev.starsHint')} />
         </View>
         <View style={styles.row}>
-          {wordStates.map((state) => (
+          {WORD_STATES.map((state) => (
             <StateBadge key={state} state={state} />
           ))}
         </View>
