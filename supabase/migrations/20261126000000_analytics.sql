@@ -24,15 +24,12 @@ returns table (
   day_14 integer
 )
 language sql stable set search_path = '' as $$
-  with days as (
-    select distinct user_id, local_date from public.review_events
-  ),
-  firsts as (
-    select user_id, min(local_date) as cohort_date from days group by user_id
-  ),
-  offsets as (
-    select f.cohort_date, f.user_id, d.local_date - f.cohort_date as day
-    from firsts f join days d using (user_id)
+  with offsets as (
+    select user_id, cohort_date, local_date - cohort_date as day
+    from (
+      select user_id, local_date, min(local_date) over (partition by user_id) as cohort_date
+      from public.review_events
+    ) e
   )
   select
     cohort_date,
@@ -86,9 +83,10 @@ language sql stable set search_path = '' as $$
   order by n.user_id, n.session_number;
 $$;
 
--- One row per local date: how many learners studied, in how many sessions, and how long a typical session lasted (from the
--- first answer to the last, so the time spent reading the first exercise is not counted).
-create function analytics.daily_activity(gap interval default interval '30 minutes')
+-- One row per local date: how many learners studied, in how many sessions, and the median session length. A session's
+-- length runs from its first answer to its last, so a session of one answer counts as 0 minutes. Both summaries use the
+-- default gap; query `analytics.sessions(gap)` directly to try another.
+create function analytics.daily_activity()
 returns table (
   local_date date,
   learners integer,
@@ -105,13 +103,13 @@ language sql stable set search_path = '' as $$
     round((percentile_cont(0.5) within group (
       order by extract(epoch from s.ended_at - s.started_at)
     ) / 60)::numeric, 1)
-  from analytics.sessions(gap) s
+  from analytics.sessions() s
   group by s.local_date
   order by s.local_date;
 $$;
 
 -- One row per learner, to see who is still studying during the closed test. Accounts appear by their id only.
-create function analytics.learner_activity(gap interval default interval '30 minutes')
+create function analytics.learner_activity()
 returns table (
   user_id uuid,
   first_day date,
@@ -128,7 +126,7 @@ language sql stable set search_path = '' as $$
     (select count(distinct e.local_date)::integer from public.review_events e where e.user_id = s.user_id),
     count(*)::integer,
     sum(s.answers)::integer
-  from analytics.sessions(gap) s
+  from analytics.sessions() s
   group by s.user_id
   order by min(s.local_date), s.user_id;
 $$;

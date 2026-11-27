@@ -190,8 +190,8 @@ editor (`select * from analytics.retention();`):
   A day that has not ended yet is null, not zero.
 - `sessions(gap)`: each learner's sessions. Events have no session id, so a session is a run of answers with no pause
   longer than `gap` (30 minutes by default).
-- `daily_activity(gap)`: per local date, learners, sessions, answers and the median session length.
-- `learner_activity(gap)`: per account, first and last day, active days, sessions and answers.
+- `daily_activity()`: per local date, learners, sessions, answers and the median session length (first to last answer).
+- `learner_activity()`: per account, first and last day, active days, sessions and answers.
 
 Only signed-in learners upload events, so testers are asked to sign in. Learners without an account are not counted;
 counting them would need the app to send something new, which is a larger privacy change and was not chosen. A deleted
