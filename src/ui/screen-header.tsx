@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FitText } from './fit-text';
 import { IconButton } from './icon-button';
 import { screenGutter, space } from './theme';
 import { ThemedText } from './themed-text';
@@ -20,9 +21,10 @@ export function ScreenHeader({ title, subtitle, closeLabel, onClose }: ScreenHea
     <View style={styles.header}>
       <View style={styles.title}>
         {title !== undefined && (
-          <ThemedText variant="display" accessibilityRole="header">
+          // Shrinks at large system fonts, so a one-word title is never split.
+          <FitText key={title} variant="display" accessibilityRole="header">
             {title}
-          </ThemedText>
+          </FitText>
         )}
         {subtitle !== undefined && (
           <ThemedText variant="caption" color="textMuted">

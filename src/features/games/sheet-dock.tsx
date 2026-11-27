@@ -1,11 +1,24 @@
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { screenGutter, space } from '@/ui/theme';
 
-/** Keeps a game's feedback sheet at the bottom of the screen, past the padding the screen puts around a game. */
+/** How the screen around a game brings the bottom of the game into view. */
+export const RevealSheetContext = createContext<() => void>(() => {});
+
+/**
+ * Keeps a game's feedback sheet at the bottom of the screen, past the padding the screen puts around a game. At large
+ * system fonts the game is taller than the screen, so the dock asks the screen to show the sheet once it is laid out:
+ * "Seguir" is never left below the fold (design/DESIGN.md §11).
+ */
 export function SheetDock({ children }: { children: ReactNode }) {
-  return <View style={styles.dock}>{children}</View>;
+  const reveal = useContext(RevealSheetContext);
+  return (
+    <View style={styles.dock} onLayout={reveal}>
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

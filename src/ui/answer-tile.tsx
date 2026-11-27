@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
@@ -7,7 +7,7 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
-import { duration, invisible, space, useTheme } from './theme';
+import { duration, invisible, space, tileFontScaleCaps, useTheme } from './theme';
 import type { Theme } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -19,8 +19,19 @@ interface AnswerTileProps {
   onPress: () => void;
 }
 
-/** The text steps down these styles while it does not fit (design/DESIGN.md §3). It still wraps at the last one. */
-const FIT_STEPS = ['bodyStrong', 'body', 'label'] as const;
+/**
+ * The steps the text goes down while it does not fit (design/DESIGN.md §3): smaller styles first, then the smallest one
+ * following the system font size less and less. It still wraps at the last step. A cap the system size does not reach
+ * would change nothing, and an unchanged text is not laid out again, so it is not a step.
+ */
+const fitSteps = (fontScale: number) => [
+  { variant: 'bodyStrong' as const },
+  { variant: 'body' as const },
+  { variant: 'label' as const },
+  ...tileFontScaleCaps
+    .filter((cap) => cap < fontScale)
+    .map((cap) => ({ variant: 'label' as const, maxFontSizeMultiplier: cap })),
+];
 /** More lines than this do not fit. */
 const MAX_LINES = 3;
 /** A line may end or start here without splitting a word. Chinese and Japanese break between any two characters. */
@@ -84,9 +95,10 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
   const theme = useTheme();
   const look = lookFor(state, theme, t);
   const disabled = state === 'disabled';
-  // How far down FIT_STEPS the text had to go; a new text starts at the top again.
+  const steps = fitSteps(useWindowDimensions().fontScale);
+  // How far down the steps the text had to go; a new text starts at the top again.
   const [fit, setFit] = useState({ text, step: 0 });
-  const step = fit.text === text ? fit.step : 0;
+  const step = fit.text === text ? Math.min(fit.step, steps.length - 1) : 0;
   // Padding shrinks as the border grows, so the text does not move when the state changes. The sides are narrow: two
   // tiles share a row in Word Match, and every dp counts for a long word.
   const padding = { paddingHorizontal: space.s2 - look.borderWidth, paddingVertical: space.s3 - look.borderWidth };
@@ -119,12 +131,12 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
             check or X appears, and stays centered. Without it a long answer wrapped and grew taller on answering. */}
         <View style={iconSlot} />
         <ThemedText
-          variant={FIT_STEPS[step]}
+          {...steps[step]}
           style={styles.text}
           onTextLayout={(event) => {
             const { lines } = event.nativeEvent;
             const tooBig = lines.length > MAX_LINES || splitsAWord(lines);
-            if (tooBig && step < FIT_STEPS.length - 1) setFit({ text, step: step + 1 });
+            if (tooBig && step < steps.length - 1) setFit({ text, step: step + 1 });
           }}
         >
           {text}
