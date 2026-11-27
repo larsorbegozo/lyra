@@ -1,4 +1,9 @@
+import { isValidElement } from 'react';
+
 import type { StoredWord } from '@/data/word-repository';
+
+import type { MeaningRound } from './choose-meaning/round';
+import type { BoardProps } from './game';
 
 import { pickGame } from './plan-round';
 import { GAMES } from './registry';
@@ -21,6 +26,20 @@ describe('the game registry', () => {
   it('checks a word with its own exercise type, and retries it like any missed word', () => {
     expect(gameFor(withExample, 'check')).toBe('quick-check');
     expect(gameFor(withExample, 'check', true)).toBe('choose-meaning');
+  });
+
+  it('plays the word by itself in a quick check, which has no card before it, and never in Elige el significado', () => {
+    const others = ['abrigo', 'camisa', 'zapato'].map((text) => testWord(text));
+    const playsOnStart = (exerciseType: string) => {
+      const game = GAMES.find((candidate) => candidate.exerciseType === exerciseType);
+      if (game === undefined) throw new Error(`No game ${exerciseType}.`);
+      const round = game.plan([plain], others, { fontScale: 1, allWords: [plain, ...others] });
+      const element = round.render({ onResult: jest.fn(), onComplete: jest.fn(), onCannotListen: jest.fn(), autoplayAudio: true });
+      if (!isValidElement<BoardProps<MeaningRound>>(element)) throw new Error('A round renders one board element.');
+      return element.props.round.playsWordOnStart;
+    };
+    expect(playsOnStart('quick-check')).toBe(true);
+    expect(playsOnStart('choose-meaning')).toBe(false);
   });
 
   it('reviews a word through Completa la frase when its example holds the word, and through Word Match otherwise', () => {

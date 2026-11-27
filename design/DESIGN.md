@@ -297,7 +297,9 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
   word's recording plays once by itself when its GameCard introduces it (changed by Lars in writing, 24 November 2026).
   It plays at the phone's media volume (Android gives no silent-mode signal without native code) and gets an off switch
   in settings when settings exist. Example sentences, reviews and games never play audio by themselves, except as a
-  game's section in §14 says (Escribe la palabra's feedback; Escucha y elige, whose question is the recording).
+  game's section in §14 says (Escribe la palabra's feedback; Escucha y elige, whose question is the recording; a quick
+  check, which has no GameCard, plays the word once as it appears, under the same switch: changed by Lars, 27 November
+  2026).
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
@@ -599,8 +601,9 @@ ends before it is full.
 **In sessions** (after placement; built 27 November 2026, with Home counting "por comprobar" apart). Each item is one of three kinds: a due **review**, a **new** word from the placed
 chapter onwards (taught on its GameCard first, as for "Empiezo de cero"), or a **check** of a word below it.
 
-- A check is Elige el significado with no GameCard before it, as "Sé algo" first asked every new word. Right: the usual
-  feedback, and the word is now learned. Wrong: the answer is shown plainly, then the word's GameCard, then it comes back
+- A check is Elige el significado with no GameCard before it, as "Sé algo" first asked every new word. With no card to
+  play it, the word's recording plays once by itself as the check appears (§7; off with "Audio de palabras nuevas").
+  Right: the usual feedback, and the word is now learned. Wrong: the answer is shown plainly, then the word's GameCard, then it comes back
   later in the session as a retry, like any new word missed (§14 Session).
 - Checks take at most half of the slots reviews leave free; new words take the rest. When the placed chapter runs out of
   new words, checks fill the gap before reviews do.
@@ -721,7 +724,8 @@ Decided when building it (phase 4):
 ### Elige el significado (second game)
 
 One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played by
-itself), then four `AnswerTile`s with translations, one right and three from other pack words. Tap one: the right tile
+itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
+from other pack words. Tap one: the right tile
 pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong, that tile shows its X, the other
 tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio;
 "Seguir" ends the round. Recognition game: it never earns Easy.
@@ -803,7 +807,8 @@ Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `Scree
 
 - **Juegos de escucha:** whether sessions use games that need to hear a recording.
 - **Vibración:** the haptics of §7.
-- **Audio de palabras nuevas:** whether a new word's recording plays by itself on its GameCard (§7).
+- **Audio de palabras nuevas:** whether a new word's recording plays by itself on its GameCard, and a checked word's
+  when its quick check appears (§7).
 
 Built 26 November 2026. These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
 feature exists; nothing is shown before it does.

@@ -13,12 +13,13 @@ import type { MeaningRound } from './round';
 
 /**
  * Elige el significado: the word, four translations, one tap. The answer is reported on the tap; the feedback sheet
- * then names the right one and "Seguir" ends the round.
+ * then names the right one and "Seguir" ends the round. When the round asks for it (a quick check), the word's recording
+ * plays once as it appears.
  */
-export function ChooseMeaningBoard({ round, onAnswer, onComplete }: BoardProps<MeaningRound>) {
+export function ChooseMeaningBoard({ round, onAnswer, onComplete, autoplayAudio }: BoardProps<MeaningRound>) {
   const { t } = useTranslation();
   const { word } = round;
-  const choice = useChoice(word, onAnswer);
+  const choice = useChoice(word, onAnswer, round.playsWordOnStart && autoplayAudio);
   const audio = choice.clipFor(word.audio);
 
   return (
