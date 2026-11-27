@@ -60,8 +60,8 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
   // Keys the scroll view, so each exercise starts at the top even when the one before ended scrolled to its feedback.
   const step = phase.kind === 'play' ? phase.roundNumber : phase.kind === 'intro' ? phase.card.id : phase.kind;
 
-  // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). Everything else plays
-  // only when the learner taps a speaker.
+  // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). The same switch lets a
+  // board play one by itself (a quick check, which has no card); everything else plays only on a tap.
   const introCard = phase.kind === 'intro' && study.newWordAudio ? phase.card : null;
   const { play } = clips;
   useEffect(() => {
@@ -146,6 +146,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
                 onResult: study.onResult,
                 onComplete: study.onRoundComplete,
                 onCannotListen: study.onCannotListen,
+                autoplayAudio: study.newWordAudio,
               })}
             </RevealSheetContext>
           </Animated.View>

@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { audioSource } from '@/data/audio-source';
 import { AudioButton } from '@/ui/audio-button';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -13,13 +15,20 @@ import type { MeaningRound } from './round';
 
 /**
  * Elige el significado: the word, four translations, one tap. The answer is reported on the tap; the feedback sheet
- * then names the right one and "Seguir" ends the round.
+ * then names the right one and "Seguir" ends the round. When the round asks for it (a quick check), the word's recording
+ * plays once as it appears.
  */
-export function ChooseMeaningBoard({ round, onAnswer, onComplete }: BoardProps<MeaningRound>) {
+export function ChooseMeaningBoard({ round, onAnswer, onComplete, autoplayAudio }: BoardProps<MeaningRound>) {
   const { t } = useTranslation();
   const { word } = round;
   const choice = useChoice(word, onAnswer);
   const audio = choice.clipFor(word.audio);
+  const startSource = round.playsWordOnStart && autoplayAudio ? audioSource(word.packId, word.audio) : null;
+  const { play } = choice;
+
+  useEffect(() => {
+    if (startSource !== null) play(startSource);
+  }, [startSource, play]);
 
   return (
     <View style={styles.board}>

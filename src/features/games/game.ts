@@ -36,6 +36,11 @@ export interface BoardProps<Round> {
   onComplete: () => void;
   /** For a board that needs the learner to hear: they cannot right now. Called instead of answering. */
   onCannotListen: () => void;
+  /**
+   * Whether a word's recording may play without a tap ("Audio de palabras nuevas" in Ajustes, design/DESIGN.md §7). A
+   * board that plays one by itself as a courtesy checks it; a board whose question is the recording does not.
+   */
+  autoplayAudio: boolean;
 }
 
 export interface GameDefinition<Round> {
@@ -68,7 +73,7 @@ export interface GameRound {
   /** The session words this round rates, in queue order. */
   wordIds: readonly string[];
   render: (
-    props: { onResult: (result: GameResult) => void } & Pick<BoardProps<unknown>, 'onComplete' | 'onCannotListen'>,
+    props: { onResult: (result: GameResult) => void } & Pick<BoardProps<unknown>, 'onComplete' | 'onCannotListen' | 'autoplayAudio'>,
   ) => ReactElement;
 }
 
@@ -101,8 +106,7 @@ export function defineGame<Round>(definition: GameDefinition<Round>): Game {
       return {
         exerciseType,
         wordIds,
-        render: ({ onResult, onComplete, onCannotListen }) =>
-          createElement(Board, { round, onAnswer: onAnswerFor(onResult), onComplete, onCannotListen }),
+        render: ({ onResult, ...props }) => createElement(Board, { round, onAnswer: onAnswerFor(onResult), ...props }),
       };
     },
   };

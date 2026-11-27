@@ -34,6 +34,7 @@ async function open() {
       onAnswer={onAnswer}
       onComplete={onComplete}
       onCannotListen={jest.fn()}
+      autoplayAudio
     />,
   );
   return { onAnswer, onComplete };
