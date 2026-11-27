@@ -69,25 +69,51 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
     if (source !== null) play(source);
   }, [introCard, play]);
 
-  // The results are a night screen (design/DESIGN.md §2): the sky fades in where the paper of the games was.
-  const night = phase.kind === 'results';
+  // The results are a night screen of their own (design/DESIGN.md §2): the sky fades in where the paper of the games
+  // was, and they carry their buttons in the middle of the screen.
+  if (phase.kind === 'results') {
+    return (
+      <NightScreen seed="results" fadeIn>
+        <Stack.Screen options={{ headerShown: false }} />
+        <ScrollView
+          contentContainerStyle={[
+            styles.content,
+            { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+          ]}
+        >
+          <Animated.View entering={enter} style={styles.results}>
+            <SessionResults
+              correct={phase.correct}
+              total={phase.total}
+              summary={phase.summary}
+              actions={
+                guided !== undefined ? (
+                  <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+                ) : (
+                  <>
+                    <Button variant="primary" label={t('study.done')} onPress={close} />
+                    <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+                  </>
+                )
+              }
+            />
+          </Animated.View>
+        </ScrollView>
+      </NightScreen>
+    );
+  }
 
-  const screen = (
+  return (
     // The keyboard of a typing game takes room from the screen instead of covering it (Android is edge-to-edge).
     <KeyboardAvoidingView
       behavior="padding"
-      style={[styles.screen, { paddingTop: insets.top }, !night && { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}
     >
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
-      <ScrollView
-        key={step}
-        ref={scroll}
-        contentContainerStyle={[styles.content, night && { paddingBottom: space.s6 + insets.bottom }]}
-        keyboardShouldPersistTaps="handled"
-      >
+      <ScrollView key={step} ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {phase.kind === 'loading' && (
           <ThemedText variant="body" color="textMuted" style={styles.centerText}>
             {t('study.loading')}
@@ -125,26 +151,6 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
           </Animated.View>
         )}
 
-        {phase.kind === 'results' && (
-          <Animated.View entering={enter} style={styles.results}>
-            <SessionResults
-              correct={phase.correct}
-              total={phase.total}
-              summary={phase.summary}
-              actions={
-                guided !== undefined ? (
-                  <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-                ) : (
-                  <>
-                    <Button variant="primary" label={t('study.done')} onPress={close} />
-                    <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
-                  </>
-                )
-              }
-            />
-          </Animated.View>
-        )}
-
         {phase.kind === 'empty' && (
           <View style={styles.stack}>
             <ThemedText variant="title" accessibilityRole="header">
@@ -166,9 +172,8 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         )}
       </ScrollView>
 
-      {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. The results carry
-          theirs in the middle of the screen. */}
-      {phase.kind !== 'play' && phase.kind !== 'loading' && phase.kind !== 'results' && (
+      {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. */}
+      {phase.kind !== 'play' && phase.kind !== 'loading' && (
         <View style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}>
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
@@ -179,13 +184,6 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         </View>
       )}
     </KeyboardAvoidingView>
-  );
-  return night ? (
-    <NightScreen seed="results" fadeIn>
-      {screen}
-    </NightScreen>
-  ) : (
-    screen
   );
 }
 

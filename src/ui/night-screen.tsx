@@ -35,7 +35,13 @@ export function NightScreen({ seed, fadeIn = false, children }: NightScreenProps
   );
 }
 
-function Sky({ seed, fadeIn, children }: Required<Omit<NightScreenProps, 'children'>> & { children: ReactNode }) {
+interface SkyProps {
+  seed: string;
+  fadeIn: boolean;
+  children: ReactNode;
+}
+
+function Sky({ seed, fadeIn, children }: SkyProps) {
   const { colors } = useTheme();
   // A screen covered by another stays mounted, so the light status bar is only asked for while this one is in view.
   const focused = useIsFocused();
