@@ -99,6 +99,21 @@ describe('restoreEvents', () => {
     expect(await listUnuploadedEvents(db, 10)).toEqual([]);
   });
 
+  it('stores a placement answer as history without giving its word a card', async () => {
+    const [studied] = await otherPhoneAnswers('cat', [1]);
+    const probe: ReviewEvent = { ...studied, id: '01890a5d-0000-7000-8000-000000000001', wordId: 'dog', exerciseType: 'placement-test', rating: null };
+    const server = fakeServer([serverRow(probe, '2026-02-20T10:00:00.000000+00:00'), serverRow(studied, '2026-02-20T10:00:01.000000+00:00')]);
+    const db = await emptyPhone();
+
+    expect(await restoreEvents(db, scheduler, USER, server.fetchPage, clock)).toEqual({ added: 2, skipped: 0 });
+
+    expect((await listReviewEvents(db)).map((event) => [event.wordId, event.rating]).sort()).toEqual([
+      ['cat', 'good'],
+      ['dog', null],
+    ]);
+    expect([...(await listCards(db)).keys()]).toEqual(['cat']);
+  });
+
   it('reads only what is new next time, and does nothing when there is nothing new', async () => {
     const [first, second] = await otherPhoneAnswers('cat', [1, 2]);
     const server = fakeServer([serverRow(first, '2026-02-20T10:00:00.000000+00:00')]);
@@ -231,6 +246,12 @@ describe('parseServerEvent', () => {
     learnerLanguage: 'es',
     packVersion: 2,
   }, '2026-02-02T00:00:00.000000+00:00')];
+
+  it('accepts no rating (a placement answer), but not a missing one', () => {
+    expect(parseServerEvent({ ...base, rating: null }).rating).toBeNull();
+    const { rating: _dropped, ...withoutRating } = base;
+    expect(() => parseServerEvent(withoutRating)).toThrow();
+  });
 
   it('stores the time the way the phone writes its own', () => {
     expect(parseServerEvent(base).answeredAt).toBe('2026-02-01T09:00:00.123Z');

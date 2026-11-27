@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent, WordState } from '../learning';
-import { wordState } from '../learning';
+import { isRated, wordState } from '../learning';
 import { addDays, weekdayOf } from '../time/local-date';
 
 // Everything on the stats screen (design/DESIGN.md §14, Profile), derived from review events and cards. Nothing here is
@@ -18,9 +18,14 @@ const share = (correct: number, total: number): Share => ({
   rate: total === 0 ? null : correct / total,
 });
 
-/** How many answers were right. Only the first attempt at a word in a session is ever stored, so this is first tries. */
+/**
+ * How many answers were right. Only the first attempt at a word in a session is ever stored, so this is first tries.
+ * Accuracy and retention count rated answers only: a placement answer is asked at the edge of what the learner knows on
+ * purpose, so it would drag both down without saying anything about their memory.
+ */
 export function accuracy(events: readonly ReviewEvent[]): Share {
-  return share(events.filter((event) => event.correct).length, events.length);
+  const counted = events.filter(isRated);
+  return share(counted.filter((event) => event.correct).length, counted.length);
 }
 
 /**
@@ -31,7 +36,7 @@ export function retention(events: readonly ReviewEvent[]): Share {
   const seen = new Set<string>();
   let correct = 0;
   let total = 0;
-  for (const event of [...events].sort(
+  for (const event of events.filter(isRated).sort(
     (a, b) => a.answeredAt.localeCompare(b.answeredAt) || a.id.localeCompare(b.id),
   )) {
     if (seen.has(event.wordId)) {
@@ -43,7 +48,7 @@ export function retention(events: readonly ReviewEvent[]): Share {
   return share(correct, total);
 }
 
-/** Answers given on each local calendar date (`YYYY-MM-DD`). Dates with none are absent. */
+/** Answers given on each local calendar date (`YYYY-MM-DD`), placement answers included. Dates with none are absent. */
 export function activityByDate(events: readonly ReviewEvent[]): Map<string, number> {
   const counts = new Map<string, number>();
   for (const event of events) counts.set(event.localDate, (counts.get(event.localDate) ?? 0) + 1);

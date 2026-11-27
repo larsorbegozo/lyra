@@ -11,6 +11,8 @@ import { ThemedText } from './themed-text';
 
 interface StateBadgeProps {
   state: WordState;
+  /** A new word still to be checked (it is before the start point): drawn as new, named apart. */
+  toCheck?: boolean;
 }
 
 // Icon and label are always shown together, never the icon alone (design/DESIGN.md §5, §11).
@@ -22,7 +24,7 @@ const looks = {
 } as const satisfies Record<WordState, { icon: IconName; color: keyof Palette }>;
 
 /** A word's learning state: its star and its name (Nueva, Aprendiendo, Familiar, Dominada). */
-export function StateBadge({ state }: StateBadgeProps) {
+export function StateBadge({ state, toCheck = false }: StateBadgeProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const look = looks[state];
@@ -30,7 +32,7 @@ export function StateBadge({ state }: StateBadgeProps) {
     <View style={styles.badge}>
       <Icon name={look.icon} color={colors[look.color]} size={size.iconSm} />
       <ThemedText variant="label" color={look.color}>
-        {t(`wordState.${state}`)}
+        {toCheck ? t('wordState.toCheck') : t(`wordState.${state}`)}
       </ThemedText>
     </View>
   );

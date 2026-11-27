@@ -5,7 +5,8 @@ import type { SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
-import { loadCard, loadSessionCandidates, loadWordPackInfo, saveAnswer } from '@/data/review-repository';
+import { loadCard, loadWordPackInfo, saveAnswer } from '@/data/review-repository';
+import { loadSessionCandidates } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 

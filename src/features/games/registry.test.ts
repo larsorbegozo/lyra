@@ -10,12 +10,17 @@ jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn(), useAudioPlayerStatus
 describe('the game registry', () => {
   const plain = testWord('jacket');
   const withExample = { ...plain, example: 'She wears a jacket.', exampleTranslation: 'Ella lleva una chaqueta.' };
-  const gameFor = (word: StoredWord, kind: 'new' | 'review', retry = false, graduated = false) =>
+  const gameFor = (word: StoredWord, kind: 'new' | 'review' | 'check', retry = false, graduated = false) =>
     pickGame(GAMES, testItem(word.id, kind, retry), word, { graduated, lastAnswer: null }).exerciseType;
 
   it('shows new words and retries through Elige el significado', () => {
     expect(gameFor(plain, 'new')).toBe('choose-meaning');
     expect(gameFor(withExample, 'review', true)).toBe('choose-meaning');
+  });
+
+  it('checks a word with its own exercise type, and retries it like any missed word', () => {
+    expect(gameFor(withExample, 'check')).toBe('quick-check');
+    expect(gameFor(withExample, 'check', true)).toBe('choose-meaning');
   });
 
   it('reviews a word through Completa la frase when its example holds the word, and through Word Match otherwise', () => {

@@ -1,7 +1,8 @@
 // A study session (design/DESIGN.md §14, "Session"): which words, in what order, and what happens after an answer.
 // Pure data in, data out. The runner in src/features/games stores the answers; this file only decides.
 
-export type SessionItemKind = 'review' | 'new';
+/** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
+export type SessionItemKind = 'review' | 'new' | 'check';
 
 export interface SessionItem {
   wordId: string;
@@ -24,8 +25,8 @@ export const START_LEVELS = ['from-zero', 'know-some'] as const;
 export type StartLevel = (typeof START_LEVELS)[number];
 
 /**
- * Onboarding's first session is short, 5 to 8 new words (design/DESIGN.md §14): longer for someone who knows some,
- * whose words are asked before they are taught and so go faster.
+ * Onboarding's first session is short, 5 to 8 words (design/DESIGN.md §14): longer for someone who knows some, half of
+ * whose words are quick checks.
  */
 export const firstSessionSize = (level: StartLevel): number => (level === 'know-some' ? 8 : 6);
 
@@ -43,28 +44,28 @@ export interface NewWordCandidate {
 export interface SessionCandidates {
   /** Words due for review, most overdue first. */
   dueWordIds: readonly string[];
-  /** Words never studied, in the order the pack teaches them. */
+  /** Words never studied that are to be taught, in the order the pack teaches them. */
   newWords: readonly NewWordCandidate[];
+  /** Words never studied that are to be checked, in the order to check them. */
+  checkWordIds: readonly string[];
 }
 
 /**
- * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then new words, all from the
- * one chapter the learner is on: the first that still has a word never studied. When that chapter has too few words
- * left, more reviews fill the space rather than words of the next chapter; when there is not enough of either, the
- * session is shorter.
+ * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then checks and new words.
+ * Checks take at most half of what the reviews leave free, and more only when there are too few new words. New words are
+ * all from one chapter: the first that still has a word to teach. When there are too few of both, more reviews fill the
+ * space rather than words of the next chapter; when there is not enough of any, the session is shorter.
  */
-export function planSession({ dueWordIds, newWords }: SessionCandidates, size: number): SessionItem[] {
-  const reviewSlots = Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
+export function planSession({ dueWordIds, newWords, checkWordIds }: SessionCandidates, size: number): SessionItem[] {
+  const free = size - Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
   const chapterId = newWords[0]?.chapterId;
-  const fresh = newWords
-    .filter((candidate) => candidate.chapterId === chapterId)
-    .slice(0, size - reviewSlots)
-    .map((candidate) => candidate.wordId);
-  const reviews = dueWordIds.slice(0, size - fresh.length);
-  return [
-    ...reviews.map((wordId) => ({ wordId, kind: 'review' as const, retry: false })),
-    ...fresh.map((wordId) => ({ wordId, kind: 'new' as const, retry: false })),
-  ];
+  const chapterWords = newWords.filter((candidate) => candidate.chapterId === chapterId);
+  const checks = checkWordIds.slice(0, Math.max(Math.floor(free / 2), free - chapterWords.length));
+  const fresh = chapterWords.slice(0, free - checks.length).map((candidate) => candidate.wordId);
+  const reviews = dueWordIds.slice(0, size - checks.length - fresh.length);
+  const items = (kind: SessionItemKind, wordIds: readonly string[]) =>
+    wordIds.map((wordId) => ({ wordId, kind, retry: false }));
+  return [...items('review', reviews), ...items('check', checks), ...items('new', fresh)];
 }
 
 export interface SessionState {

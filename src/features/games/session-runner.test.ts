@@ -10,6 +10,8 @@ import { saveSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 
+import { loadPlacementPack, recordPlacement } from '@/features/placement/start-point';
+
 import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
 
@@ -110,5 +112,22 @@ describe('session runner', () => {
     const state = await runner.begin(3);
     await expect(runner.submit(state, result('not-in-session', true))).rejects.toThrow('not waiting');
     expect(await listReviewEvents(db)).toEqual([]);
+  });
+
+  it('runs a placed session: checks and new words rated like any answer, and cards equal to a replay', async () => {
+    const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
+    const pack = await loadPlacementPack(db);
+    await recordPlacement(db, pack, pack.chapters[5]!.id, 'test', clock.at);
+
+    const state = await runner.begin(8);
+    expect(state.queue.map((item) => item.kind)).toEqual(['check', 'check', 'check', 'check', 'new', 'new', 'new', 'new']);
+    await play(runner, clock, state);
+
+    const events = await listReviewEvents(db);
+    expect(events).toHaveLength(8);
+    expect(await listCards(db)).toEqual(replayEvents(scheduler, events));
+    // What was checked is no longer offered as a check.
+    const answered = new Set(events.map((event) => event.wordId));
+    expect((await runner.begin(8)).queue.filter((item) => item.kind === 'check' && answered.has(item.wordId))).toEqual([]);
   });
 });

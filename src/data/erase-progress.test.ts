@@ -18,6 +18,8 @@ async function studiedDatabase(): Promise<SqlDatabase> {
     INSERT INTO event_uploads (event_id, uploaded_at) VALUES ('e1', '2026-01-02T11:00:00.000Z');
     INSERT INTO download_cursors (user_id, received_at, event_id) VALUES ('u1', '2026-01-02T11:00:00.000Z', 'e1');
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
+    INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id, uploaded_at)
+      VALUES ('pl1', 'p', 1, 'p/c1', 'test', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
   `);
   return db;
 }
@@ -35,6 +37,8 @@ describe('forgetAccountSync', () => {
     expect(await count(db, 'download_cursors')).toBe(0);
     expect(await count(db, 'review_events')).toBe(1);
     expect(await count(db, 'cards')).toBe(1);
+    // The placement stays and waits to go up to the next account.
+    expect(await db.getAllAsync('SELECT uploaded_at FROM placements', [])).toEqual([{ uploaded_at: null }]);
   });
 });
 
@@ -42,7 +46,7 @@ describe('erasePhoneProgress', () => {
   it('erases events, cards and sync marks, and keeps words, packs and the device id', async () => {
     const db = await studiedDatabase();
     await erasePhoneProgress(db);
-    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors']) {
+    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors', 'placements']) {
       expect(await count(db, table)).toBe(0);
     }
     expect(await count(db, 'words')).toBe(1);

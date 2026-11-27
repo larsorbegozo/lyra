@@ -9,17 +9,17 @@ import { withWriteTransaction } from './write-transaction';
  */
 export function forgetAccountSync(db: SqlDatabase): Promise<void> {
   return withWriteTransaction(db, async () => {
-    await db.execAsync('DELETE FROM event_uploads; DELETE FROM download_cursors;');
+    await db.execAsync('DELETE FROM event_uploads; DELETE FROM download_cursors; UPDATE placements SET uploaded_at = NULL;');
   });
 }
 
 /**
- * Erases everything the learner did on this phone: every review event, every card and the sync marks. Words and packs stay
+ * Erases everything the learner did on this phone: every review event, every card, every placement and the sync marks. Words and packs stay
  * (they are content), and so does the device id.
  *
  * This is the one place the app deletes review events, and it is the learner's own request (deleting their account and
  * choosing to erase this phone too). The append-only trigger is dropped and put back in the same transaction, so a failure
- * leaves everything as it was, and nothing else can delete an event. The trigger text must stay the same as in migration 1;
+ * leaves everything as it was, and nothing else can delete an event. The trigger text must stay the same as in migrations 1 and 12;
  * a test proves deleting is blocked again afterwards.
  */
 export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
@@ -30,6 +30,7 @@ export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
       DELETE FROM download_cursors;
       DELETE FROM cards;
       DELETE FROM review_events;
+      DELETE FROM placements;
       CREATE TRIGGER review_events_no_delete BEFORE DELETE ON review_events
       BEGIN SELECT RAISE(ABORT, 'review_events is append-only'); END;
     `);

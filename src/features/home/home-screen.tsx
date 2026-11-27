@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
+import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
@@ -21,10 +22,11 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
   if (next.status === 'failed') return t('home.countFailed');
   const parts = [
     next.data.newWords > 0 ? t('home.newWords', { count: next.data.newWords }) : null,
+    next.data.checks > 0 ? t('home.checks', { count: next.data.checks }) : null,
     next.data.reviews > 0 ? t('home.reviews', { count: next.data.reviews }) : null,
   ].filter((part): part is string => part !== null);
   if (parts.length === 0) return t('home.nothingDue');
-  return parts.length === 2 ? t('home.both', { first: parts[0], second: parts[1] }) : parts[0];
+  return parts.reduce((first, second) => t('home.both', { first, second }));
 }
 
 /**
@@ -72,6 +74,8 @@ export function HomeScreen() {
         </ThemedText>
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
+
+      <PlacementOffer />
 
       <View style={styles.links}>
         <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />

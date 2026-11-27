@@ -19,7 +19,8 @@ const STACKED_FONT_SCALE = 1.3;
 export function WordRow({ entry }: { entry: WordEntry }) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
-  const { word, state, due } = entry;
+  const { word, state, due, toCheck } = entry;
+  const stateName = toCheck ? t('wordState.toCheck') : t(`wordState.${state}`);
   const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
   const translation = word.translations.join(' / ');
 
@@ -27,7 +28,7 @@ export function WordRow({ entry }: { entry: WordEntry }) {
     <PressDown
       onPress={() => router.push({ pathname: '/words/[id]', params: { id: word.id } })}
       accessibilityRole="button"
-      accessibilityLabel={t('words.rowLabel', { term: word.term, translation, state: t(`wordState.${state}`) })}
+      accessibilityLabel={t('words.rowLabel', { term: word.term, translation, state: stateName })}
       surfaceStyle={() => [
         styles.row,
         stacked && styles.stacked,
@@ -41,7 +42,7 @@ export function WordRow({ entry }: { entry: WordEntry }) {
         </ThemedText>
       </View>
       <View style={!stacked && styles.status}>
-        <StateBadge state={state} />
+        <StateBadge state={state} toCheck={toCheck} />
         {due && (
           <ThemedText variant="caption" color="primaryText">
             {t('words.due')}

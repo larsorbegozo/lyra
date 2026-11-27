@@ -10,16 +10,19 @@ export interface WordEntry {
   state: WordState;
   /** Whether a review is waiting. Only words that were studied can be due. */
   due: boolean;
+  /** Never answered and before the learner's start point: still to be checked. */
+  toCheck: boolean;
 }
 
 export function buildEntries(
   words: readonly StoredWord[],
   cards: ReadonlyMap<string, CardState>,
   now: Date,
+  checks: ReadonlySet<string> = new Set(),
 ): WordEntry[] {
   return words.map((word) => {
     const card = cards.get(word.id) ?? null;
-    return { word, state: wordState(card), due: isDue(card, now) };
+    return { word, state: wordState(card), due: isDue(card, now), toCheck: card === null && checks.has(word.id) };
   });
 }
 
