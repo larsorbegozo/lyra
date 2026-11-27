@@ -270,6 +270,8 @@ is empty. Each is a `DATE` trigger on an
 Android channel `reminders` (named "Recordatorio diario"), which is created before asking for the permission: Android 13
 shows the prompt only once a channel exists. Delivery is inexact on purpose: exact alarms need a permission Android 14
 denies by default and Google Play keeps for alarm and calendar apps. Tapping a reminder opens the app. Not on web.
+Expo Go on Android rejects creating a channel (expo/expo#53907, found on the A22 on 27 November 2026): the reminder is
+then scheduled on the library's default channel. A real build makes its own; check it there.
 
 **Settings** (`local_settings`, never synced): `reminder_enabled`, `reminder_time` (`auto` or `HH:MM`) and
 `reminder_offer_seen_at`. No new table: the learned time comes from `study_sessions`.
