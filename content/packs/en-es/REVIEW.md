@@ -8,12 +8,13 @@ How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Li
 
 ## Recordings: every clip heard and approved (Lars, 26 November 2026)
 
-Some recordings were mispronounced, which makes a listening game unfair. Lars heard all 782 clips and marked each one
-(`audio-review.json`); the bad ones were rendered differently until every clip passed. How each of those 49 is rendered
-is in `audio-fixes.json`:
+Some recordings were mispronounced, which makes a listening game unfair. Lars heard all 782 clips and marked each one (the last 331 words approved in chat, recorded as such)
+(`audio-review.json`); the bad ones were rendered differently until every clip passed. How each fixed clip is rendered is
+in `audio-fixes.json`:
 
-- A single word said alone often comes out wrong. First try the word with a period at speed 0.9 (fixed about half).
-  What fixed the rest: say "Say this word. Word." and keep only the word (`keepLastPart`).
+- Every word: a word said alone came out wrong or robotic, so each is said as "Say this word. Word." and only the word is
+  kept (`keepLastPart`). A word starting with a hissing sound ("school", "cheap") blurs that pause, so 9 use
+  "Say this word... Word." instead. Lars approved all 391 words this way (27 November 2026).
 - A word the converter reads wrongly ("lives" as the plural of "life", past "read" as the present) needs its sounds
   written by hand (`phonemes`). No other change helps.
 - Homophones (`here` / `hear`, `where` / `wear`) are the very same sound.
