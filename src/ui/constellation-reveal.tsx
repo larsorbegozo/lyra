@@ -5,6 +5,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import type { RevealStep } from '@/core/constellation';
 
 import { StarMark } from './star-mark';
+import type { StarColors } from './star-mark';
 
 /** What the results screen animates: the stars a session brightened, and one value that runs from 0 to 1 across them. */
 export interface Reveal {
@@ -40,7 +41,7 @@ interface RevealedStarProps {
   step: RevealStep;
   slot: Slot;
   progress: SharedValue<number>;
-  colors: { star: string; starlight: string };
+  colors: StarColors;
 }
 
 /** A star that cross-fades from how bright it was to how bright it is now, after its line has been drawn. */
@@ -51,10 +52,10 @@ function RevealedStar({ x, y, step, slot, progress, colors }: RevealedStarProps)
   return (
     <>
       <Group opacity={dimmer}>
-        <StarMark x={x} y={y} level={step.from} colors={colors} />
+        <StarMark x={x} y={y} look={step.from} colors={colors} />
       </Group>
       <Group opacity={lit}>
-        <StarMark x={x} y={y} level={step.to} colors={colors} />
+        <StarMark x={x} y={y} look={step.to} colors={colors} />
       </Group>
     </>
   );
@@ -81,7 +82,7 @@ interface RevealLayerProps {
   reveal: Reveal;
   /** Where each star is on the canvas, in dp, by star id. */
   points: ReadonlyMap<string, Point>;
-  colors: { star: string; starlight: string };
+  colors: StarColors;
 }
 
 /** The lines the session added, each drawing itself in its step. Drawn under the stars. */
@@ -102,7 +103,7 @@ export function RevealedLines({
         path={`M${from.x} ${from.y} L${to.x} ${to.y}`}
         slot={slotOf(index, reveal.steps.length)}
         progress={reveal.progress}
-        color={colors.starlight}
+        color={colors.line}
         width={width}
         opacity={opacity}
       />

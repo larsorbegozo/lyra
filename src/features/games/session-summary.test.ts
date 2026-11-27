@@ -18,23 +18,23 @@ const word = (id: string): StoredWord => ({
   chapterId: 'c',
 });
 
-/** A sky of chapters, each a list of [word id, state, star level]. */
-function skyOf(chapters: [string, WordState, 0 | 1 | 2 | 3][][], current = 0, lines: [string, string][][] = []): Sky {
+/** A sky of chapters, each a list of [word id, state]. */
+function skyOf(chapters: [string, WordState][][], current = 0, lines: [string, string][][] = []): Sky {
   return {
     current,
     chapters: chapters.map((chapter, index) => ({
       title: `Chapter ${index + 1}`,
       entries: chapter.map(([id, state]) => ({ word: word(id), state, due: false })),
-      stars: chapter.map(([id, , level], i) => ({ id, x: i / 10, y: 0.5, level, due: false })),
+      stars: chapter.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),
       lines: lines[index] ?? [],
     })),
   };
 }
 
 describe('summarizeSession', () => {
-  const before = skyOf([[['a', 'learning', 1], ['b', 'new', 0], ['c', 'new', 0]], [['d', 'familiar', 2]]]);
+  const before = skyOf([[['a', 'learning'], ['b', 'new'], ['c', 'new']], [['d', 'familiar']]]);
   const after = skyOf(
-    [[['a', 'familiar', 2], ['b', 'learning', 1], ['c', 'new', 0]], [['d', 'familiar', 2]]],
+    [[['a', 'familiar'], ['b', 'learning'], ['c', 'new']], [['d', 'familiar']]],
     0,
     [[['a', 'b']]],
   );
@@ -44,9 +44,9 @@ describe('summarizeSession', () => {
     expect(summary.newWords).toBe(1);
     expect(summary.movedUp).toBe(1);
     expect(summary.sky?.chapter.title).toBe('Chapter 1');
-    expect(summary.sky?.steps.map((step) => [step.id, step.from, step.to])).toEqual([
-      ['b', 0, 1],
-      ['a', 1, 2],
+    expect(summary.sky?.steps.map((step) => [step.id, step.from.state, step.to.state])).toEqual([
+      ['b', 'new', 'learning'],
+      ['a', 'learning', 'familiar'],
     ]);
   });
 

@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react-native';
 
+import type { StarLook } from '@/core/constellation';
 import type { StoredWord } from '@/data/word-repository';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -20,6 +21,9 @@ const word = (id: string): StoredWord => ({
   chapterId: 'c',
 });
 
+const NEW: StarLook = { state: 'new', due: false };
+const LEARNING: StarLook = { state: 'learning', due: false };
+
 const summary = (gains: { newWords: number; movedUp: number }, steps = 1): SessionSummary => ({
   ...gains,
   sky: {
@@ -30,12 +34,12 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
         { word: word('b'), state: 'new', due: false },
       ],
       stars: [
-        { id: 'a', x: 0.3, y: 0.5, level: 1, due: false },
-        { id: 'b', x: 0.6, y: 0.5, level: 0, due: false },
+        { id: 'a', x: 0.3, y: 0.5, state: 'learning', due: false },
+        { id: 'b', x: 0.6, y: 0.5, state: 'new', due: false },
       ],
       lines: [],
     },
-    steps: Array.from({ length: steps }, () => ({ id: 'a', from: 0 as const, to: 1 as const, line: null })),
+    steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
   },
 });
 

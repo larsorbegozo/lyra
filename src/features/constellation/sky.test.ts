@@ -54,14 +54,14 @@ describe('buildSky', () => {
     expect(buildSky(entries([]), [], chapters).chapters[0]?.stars).toEqual(sky.chapters[0]?.stars);
   });
 
-  it('lights the stars by state, one step dimmer and pulsing while a review is due', () => {
+  it('gives each star the state of its word, and marks the ones with a review due', () => {
     const sky = buildSky(
       entries([card('w0', 100, later), card('w1', 10, later), card('w2', 10, '2026-01-31T00:00:00.000Z')]),
       ['w0', 'w1', 'w2'],
       chapters,
     );
     const [w0, w1, w2, w3] = sky.chapters[0]?.stars ?? [];
-    expect([w0?.level, w1?.level, w2?.level, w3?.level]).toEqual([3, 2, 1, 0]);
+    expect([w0?.state, w1?.state, w2?.state, w3?.state]).toEqual(['mastered', 'familiar', 'familiar', 'new']);
     expect([w0?.due, w1?.due, w2?.due, w3?.due]).toEqual([false, false, true, false]);
   });
 

@@ -1,6 +1,6 @@
 // The sky of design/DESIGN.md §9 as data for the screens: the pack's chapters, each with its stars and lines.
 
-import { constellationLines, currentChapter, layoutStars, starLevel } from '@/core/constellation';
+import { constellationLines, currentChapter, layoutStars } from '@/core/constellation';
 import type { StoredChapter } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
@@ -56,7 +56,7 @@ export function buildSky(
       entries: group,
       stars: group.map(({ word, state, due }, index): SkyStar => {
         const { x, y } = points[index] ?? { x: 0.5, y: 0.5 };
-        return { id: word.id, x, y, level: starLevel(state, due), due };
+        return { id: word.id, x, y, state, due };
       }),
       lines: constellationLines(learned.filter((wordId) => ids.has(wordId))),
     };

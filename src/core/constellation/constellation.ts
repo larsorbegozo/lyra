@@ -114,6 +114,16 @@ export function starLevel(state: WordState, due: boolean): StarLevel {
   return due && base > 0 ? STEP_DOWN[base] : base;
 }
 
+/**
+ * What a star is drawn from: its word's state gives its color, which it keeps while a review is due, and `starLevel` of
+ * both gives its size and brightness (DESIGN §9).
+ */
+export interface StarLook {
+  state: WordState;
+  /** A review is waiting: one step dimmer, and the star pulses. */
+  due: boolean;
+}
+
 /** The words in the order each was first answered, oldest first. Words never answered are absent. */
 export function learningOrder(events: readonly ReviewEvent[]): string[] {
   const first = new Map<string, ReviewEvent>();
