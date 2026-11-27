@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { skyLabel } from '@/features/constellation/sky-label';
-import { CelebrationGlow, useCelebration } from '@/ui/celebration-glow';
 import { Constellation } from '@/ui/constellation';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
@@ -21,18 +20,14 @@ interface SessionResultsProps {
   actions: ReactNode;
 }
 
-/** How far the glow reaches past the constellation, so its rays spread into the sky around it. */
-const GLOW_REACH = space.s9;
-
 /**
- * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the chapter's constellation over a
- * warm glow, its stars brightened by this session lighting one by one (a tap skips it) and a burst of sparkles when they
- * have, then how many words were right first try, what the session gained, and the buttons.
+ * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the chapter's constellation, its stars
+ * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
+ * session gained, and the buttons.
  */
 export function SessionResults({ correct, total, summary, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
-  const celebration = useCelebration(reveal?.progress);
   const chapter = summary?.sky?.chapter;
   const number = new Intl.NumberFormat(i18n.language);
 
@@ -44,9 +39,6 @@ export function SessionResults({ correct, total, summary, actions }: SessionResu
       {chapter !== undefined && (
         // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
         <Pressable onPress={skip} accessible={false} style={styles.hero}>
-          <View style={styles.glow}>
-            <CelebrationGlow strength={celebration.strength} burst={celebration.burst} />
-          </View>
           <Constellation
             stars={chapter.stars}
             lines={chapter.lines}
@@ -98,7 +90,6 @@ const styles = StyleSheet.create({
   block: { gap: space.s4 },
   centered: { textAlign: 'center' },
   hero: { marginVertical: space.s4 },
-  glow: { position: 'absolute', top: -GLOW_REACH, right: -GLOW_REACH, bottom: -GLOW_REACH, left: -GLOW_REACH },
   score: { alignItems: 'center' },
   pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s2 },
   pill: {

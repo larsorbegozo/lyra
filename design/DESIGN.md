@@ -741,14 +741,13 @@ The only haptic is the existing "session complete" one, with no tick per star. I
 only the answers.
 
 **Made more rewarding (decided with Lars, 27 November 2026):** a night screen (§2) whose whole block, buttons included,
-sits in the middle of the screen. From the top: "Sesión completa" as a `label` in `starText`; the constellation over a
-warm glow with ten soft rays (`star` at the middle through `primary` into the sky, an oval fading out on every side) that
-grows from 40% to full as the stars light; a burst of 24 gold sparkles flying outward for `celebrateMax` when the last star
-has lit (none with reduce motion; at once when nothing was brightened); the score as a big number ("7" in `wordHero`,
+sits in the middle of the screen. From the top: "Sesión completa" as a `label` in `starText`; the constellation (its own
+soft glow, as on every night screen; a stronger gold glow with rays and sparkles was tried and dropped as overwhelming);
+the score as a big number ("7" in `wordHero`,
 "/10" in `title` `textMuted`, "a la primera" under it, read as one sentence by a screen reader); one pill per gain that is
 not zero ("5 palabras nuevas" in `primaryText`, "1 palabra subió de estado" in `familiarText`, `surface` with a `border`);
 the chapter's title as a caption; then "Listo" and "Otra sesión". The streak (a flame, the week's days) joins it when
-streaks exist. `CelebrationGlow` and `useCelebration` are in `src/ui`.
+streaks exist.
 
 ### Learn
 
