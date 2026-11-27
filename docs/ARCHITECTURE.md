@@ -209,7 +209,7 @@ without them the server refuses unrated events, and the upload stops at the firs
 the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
 back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
-## Streak and daily goal (decided by Lars, 27 November 2026; built except the session results' streak block)
+## Streak and daily goal (decided by Lars, 27 November 2026; built)
 
 Brought forward from phase 8 because the closed test is judged on day-7 retention. What it looks like is in
 `design/DESIGN.md` §14 (Home, "Racha y meta diaria"); this is where its data comes from.

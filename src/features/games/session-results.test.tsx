@@ -5,6 +5,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { renderThemed } from '@/ui/render-themed';
 
 import { SessionResults } from './session-results';
+import type { DayResult } from './day-result';
 import type { SessionSummary } from './session-summary';
 
 const word = (id: string): StoredWord => ({
@@ -46,7 +47,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
 
 describe('SessionResults', () => {
   it('shows the answers, the chapter\'s sky as it ends, its title and what the session gained', async () => {
-    await renderThemed(<SessionResults correct={7} total={10} summary={summary({ newWords: 5, movedUp: 1 })} actions={null} />);
+    await renderThemed(<SessionResults correct={7} total={10} summary={summary({ newWords: 5, movedUp: 1 })} day={null} actions={null} />);
     expect(screen.getByRole('header', { name: 'Sesión completa' })).toBeOnTheScreen();
     expect(screen.getByLabelText('7 de 10 a la primera.')).toBeOnTheScreen();
     expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
@@ -58,13 +59,44 @@ describe('SessionResults', () => {
   });
 
   it('says nothing about a gain of zero', async () => {
-    await renderThemed(<SessionResults correct={3} total={3} summary={summary({ newWords: 0, movedUp: 0 }, 0)} actions={null} />);
+    await renderThemed(<SessionResults correct={3} total={3} summary={summary({ newWords: 0, movedUp: 0 }, 0)} day={null} actions={null} />);
     expect(screen.queryByText(/nueva|subi/)).toBeNull();
   });
 
   it('shows only the answers when the sky could not be read', async () => {
-    await renderThemed(<SessionResults correct={2} total={4} summary={null} actions={null} />);
+    await renderThemed(<SessionResults correct={2} total={4} summary={null} day={null} actions={null} />);
     expect(screen.getByLabelText('2 de 4 a la primera.')).toBeOnTheScreen();
     expect(screen.queryByRole('image')).toBeNull();
+  });
+
+  const day = (streak: DayResult['streak'], goalReached = false): DayResult => ({
+    streak,
+    goalReached,
+    // Monday 5 to Sunday 11 January 2026, studied Monday and Tuesday.
+    week: ['05', '06', '07', '08', '09', '10', '11'].map((d, i) => ({
+      date: `2026-01-${d}`,
+      status: i < 2 ? 'counted' : 'future',
+    })),
+  });
+  const show = (result: DayResult) =>
+    renderThemed(<SessionResults correct={1} total={1} summary={null} day={result} actions={null} />);
+
+  it('says the streak and the week in one sentence, and that the goal was met', async () => {
+    await show(day({ kind: 'ongoing', days: 2 }, true));
+    expect(screen.getByLabelText('Racha de 2 días. Esta semana: lunes, martes.')).toBeOnTheScreen();
+    expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
+  });
+
+  it('gives a milestone and a fresh start a line of their own', async () => {
+    await show(day({ kind: 'milestone', days: 7 }));
+    expect(screen.getByText('7 días seguidos. Esto ya es un hábito.', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
+  });
+
+  it('keeps the best streak in sight after a loss', async () => {
+    await show(day({ kind: 'again', days: 1, best: 23 }));
+    expect(
+      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true }),
+    ).toBeTruthy();
   });
 });

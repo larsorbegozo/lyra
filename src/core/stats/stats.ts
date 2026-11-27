@@ -98,6 +98,47 @@ export function countByState(
   return counts;
 }
 
+/** Streak lengths worth a line of their own on the results (design/DESIGN.md §14). */
+export const STREAK_MILESTONES = [7, 30, 100, 365] as const;
+export type StreakMilestone = (typeof STREAK_MILESTONES)[number];
+
+/** What a finished session did to the streak. */
+export type StreakMoment =
+  /** The first day the learner ever counted. */
+  | { kind: 'first'; days: 1 }
+  /** Day 1 after a lost streak; `best` is the longest run so far. */
+  | { kind: 'again'; days: 1; best: number }
+  /** This session is the one that reached a milestone. */
+  | { kind: 'milestone'; days: StreakMilestone }
+  /** Any other day, a day already counted included. */
+  | { kind: 'ongoing'; days: number };
+
+/** `datesBefore` are the days counted without the session just finished, which counts `date`. */
+export function streakMoment(datesBefore: ReadonlySet<string>, date: string): StreakMoment {
+  const { current } = streaks(new Set([...datesBefore, date]), date);
+  if (datesBefore.has(date)) return { kind: 'ongoing', days: current };
+  if (datesBefore.size === 0) return { kind: 'first', days: 1 };
+  if (current === 1) return { kind: 'again', days: 1, best: streaks(datesBefore, date).best };
+  const milestone = STREAK_MILESTONES.find((days) => days === current);
+  return milestone === undefined ? { kind: 'ongoing', days: current } : { kind: 'milestone', days: milestone };
+}
+
+export interface WeekDay {
+  date: string;
+  /** `pending` is today before it counts; `missed` a past day that did not. */
+  status: 'counted' | 'missed' | 'pending' | 'future';
+}
+
+/** The Monday-to-Sunday week of `today`, with which days the streak counts. */
+export function weekOf(dates: ReadonlySet<string>, today: string): WeekDay[] {
+  const monday = addDays(today, -weekdayOf(today));
+  return Array.from({ length: 7 }, (_, weekday) => {
+    const date = addDays(monday, weekday);
+    if (dates.has(date)) return { date, status: 'counted' };
+    return { date, status: date === today ? 'pending' : date < today ? 'missed' : 'future' };
+  });
+}
+
 export interface CalendarDay {
   date: string;
   count: number;

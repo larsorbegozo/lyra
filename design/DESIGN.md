@@ -910,7 +910,7 @@ chapter's caption and the buttons, one streak block, centered:
   placeholder is added for it.
 - A second session on a day already counted shows the same strip and "Racha: N días", with no animation.
 - The block is part of the results' one centered block and is read by a screen reader as one sentence ("Racha de 4 días.
-  Esta semana: lunes, martes, miércoles y jueves").
+  Esta semana: lunes, martes, miércoles, jueves").
 
 ### Learn
 

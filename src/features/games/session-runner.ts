@@ -1,7 +1,7 @@
 import { answer, createScheduler } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
 import { isSessionComplete, planSession, recordAnswer, startSession } from '@/core/session';
-import type { SessionItem, SessionState } from '@/core/session';
+import type { FinishedSession, SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
@@ -22,9 +22,10 @@ export interface SessionRunner {
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
   /**
    * Records that the session begun last reached its end, which is what counts the day for the streak. Nothing is recorded
-   * for a session with an item left or that stored no answer, and a session is recorded only once.
+   * for a session with an item left or that stored no answer, and a session is recorded only once. Resolves to what was
+   * recorded, or null.
    */
-  finish(state: SessionState): Promise<void>;
+  finish(state: SessionState): Promise<FinishedSession | null>;
 }
 
 /**
@@ -56,11 +57,11 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
     async finish(state) {
       const [wordId] = state.rated;
       const began = startedAt;
-      if (began === null || !isSessionComplete(state) || wordId === undefined) return;
+      if (began === null || !isSessionComplete(state) || wordId === undefined) return null;
       startedAt = null;
       const at = now();
       const [pack, id] = await Promise.all([loadWordPackInfo(db, wordId), newId(db, at)]);
-      await saveStudySession(db, {
+      const session: FinishedSession = {
         id,
         startedAt: began.toISOString(),
         completedAt: at.toISOString(),
@@ -69,7 +70,9 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
         deviceId,
         targetLanguage: pack.targetLanguage,
         learnerLanguage: pack.learnerLanguage,
-      });
+      };
+      await saveStudySession(db, session);
+      return session;
     },
     async submit(state, result) {
       const at = now();

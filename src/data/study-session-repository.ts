@@ -47,9 +47,13 @@ export function saveStudySession(db: SqlDatabase, session: FinishedSession): Pro
   return withWriteTransaction(db, () => insertStudySession(db, session));
 }
 
-/** Every local date with a finished session: the days the streak counts. */
-export async function listStudyDates(db: SqlDatabase): Promise<Set<string>> {
-  const rows = await db.getAllAsync<{ local_date: string }>('SELECT DISTINCT local_date FROM study_sessions', []);
+/** Every local date with a finished session: the days the streak counts. `without` leaves one session out. */
+export async function listStudyDates(db: SqlDatabase, without: string | null = null): Promise<Set<string>> {
+  // `IS NOT NULL` keeps every row, so no session left out needs no second query.
+  const rows = await db.getAllAsync<{ local_date: string }>(
+    'SELECT DISTINCT local_date FROM study_sessions WHERE id IS NOT ?',
+    [without],
+  );
   return new Set(rows.map((row) => row.local_date));
 }
 

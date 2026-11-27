@@ -15,6 +15,8 @@ import type { Sky } from '@/features/constellation/sky';
 import { requestSync } from '@/features/sync/syncer';
 import { haptics, play as playHaptic } from '@/ui/haptics';
 
+import { loadDayResult } from './day-result';
+import type { DayResult } from './day-result';
 import type { GameRound } from './game';
 import { planRound } from './plan-round';
 import { GAMES } from './registry';
@@ -32,8 +34,11 @@ export type StudyPhase =
   | { kind: 'failed' }
   | { kind: 'intro'; card: StoredWord; remaining: StoredWord[]; round: GameRound; roundNumber: number }
   | { kind: 'play'; round: GameRound; roundNumber: number }
-  /** `summary` is null when the sky could not be read: the results then show only the answers. */
-  | { kind: 'results'; correct: number; total: number; summary: SessionSummary | null };
+  /**
+   * `summary` is null when the sky could not be read, and `day` when the session could not be recorded or read back: the
+   * results then leave that part out.
+   */
+  | { kind: 'results'; correct: number; total: number; summary: SessionSummary | null; day: DayResult | null };
 
 export interface StudySession {
   phase: StudyPhase;
@@ -114,12 +119,14 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
 
   const finish = useCallback(async () => {
     const state = live.current;
-    // Recorded before the results appear, so what they say about today includes this session. Every answer is already
-    // saved by now; if this write fails the results still show.
+    // Recorded before the results appear, since they say what it did for the day. Every answer is already saved by now;
+    // if this fails the results still show.
+    let day: DayResult | null = null;
     try {
-      await state.runner?.finish(state.session);
+      const recorded = await state.runner?.finish(state.session);
+      if (recorded) day = await loadDayResult(db, recorded);
     } catch (error) {
-      console.error('The finished session could not be recorded.', error);
+      console.error('The finished session could not be recorded or read back.', error);
     }
     const answers = [...state.firstAnswers.values()];
     const skyAfter = state.skyBefore === null ? null : await readSky(db);
@@ -127,7 +134,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       state.skyBefore === null || skyAfter === null
         ? null
         : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
-    setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary });
+    setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary, day });
     playHaptic(haptics.sessionComplete);
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();

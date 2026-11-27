@@ -86,6 +86,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
               correct={phase.correct}
               total={phase.total}
               summary={phase.summary}
+              day={phase.day}
               actions={
                 guided !== undefined ? (
                   <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />

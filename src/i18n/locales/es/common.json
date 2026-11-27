@@ -167,7 +167,20 @@
     "empty": "No hay repasos pendientes ni palabras nuevas. Tu memoria está presumiendo.",
     "failedTitle": "No se pudo guardar",
     "failed": "Tu última respuesta no se guardó. Sal de la sesión y vuelve a empezar; lo que ya respondiste está guardado.",
-    "back": "Volver"
+    "back": "Volver",
+    "goalReached": "Meta de hoy cumplida",
+    "streakFirst": "Día 1. Todo empieza en algún sitio.",
+    "streakAgain_one": "Día 1 otra vez. Tu mejor marca, {{count}} día, sigue ahí.",
+    "streakAgain_other": "Día 1 otra vez. Tu mejor marca, {{count}} días, sigue ahí.",
+    "milestone7": "7 días seguidos. Esto ya es un hábito.",
+    "milestone30": "30 días seguidos. Tu memoria te lo agradece.",
+    "milestone100": "100 días. Esto ya es un estilo de vida.",
+    "milestone365": "Un año entero. Sin palabras (bueno, con muchas).",
+    "streakDays_one": "Racha: <count>{{days}}</count> día",
+    "streakDays_other": "Racha: <count>{{days}}</count> días",
+    "streakSpoken_one": "Racha de {{count}} día.",
+    "streakSpoken_other": "Racha de {{count}} días.",
+    "streakSummary": "{{streak}} Esta semana: {{days}}."
   },
   "wordState": {
     "new": "Nueva",
