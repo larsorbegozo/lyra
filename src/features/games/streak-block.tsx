@@ -2,45 +2,37 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import type { StreakMoment } from '@/core/stats';
-import { parseLocalDate } from '@/features/vocabulary/format-date';
-import { space, spring } from '@/ui/theme';
+import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
+import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+import { usePop } from '@/ui/use-pop';
 import { WeekStrip } from '@/ui/week-strip';
 
 import type { DayResult } from './day-result';
 
 /** The line of a moment that has one of its own, or null for an ordinary day. */
-function special(streak: StreakMoment, t: TFunction): string | null {
+function ownLine(streak: StreakMoment, t: TFunction): string | null {
   if (streak.kind === 'first') return t('study.streakFirst');
   if (streak.kind === 'again') return t('study.streakAgain', { count: streak.best });
   if (streak.kind === 'milestone') return t(`study.milestone${streak.days}`);
   return null;
 }
 
-/** Size a milestone's line pops from. */
-const POP_FROM = 0.92;
-
 /** The week and the one streak line of the session results (design/DESIGN.md §14). */
 export function StreakBlock({ day: { streak, week } }: { day: DayResult }) {
   const { t, i18n } = useTranslation();
-  const reduceMotion = useReducedMotion();
-  const scale = useSharedValue(1);
+  const { style, pop } = usePop();
   const milestone = streak.kind === 'milestone';
 
   useEffect(() => {
-    if (milestone && !reduceMotion) {
-      scale.value = POP_FROM;
-      scale.value = withSpring(1, spring.pop);
-    }
-  }, [milestone, reduceMotion, scale]);
-  const motion = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+    if (milestone) pop();
+  }, [milestone, pop]);
 
-  const format = (date: string, weekday: 'narrow' | 'long') =>
-    new Intl.DateTimeFormat(i18n.language, { weekday }).format(parseLocalDate(date));
-  const line = special(streak, t);
+  const format = (date: string, width: 'narrow' | 'long') => formatWeekday(i18n.language, parseLocalDate(date), width);
+  const line = ownLine(streak, t);
   const counted = week.filter((entry) => entry.status === 'counted').map((entry) => format(entry.date, 'long'));
 
   return (
@@ -55,7 +47,7 @@ export function StreakBlock({ day: { streak, week } }: { day: DayResult }) {
       <WeekStrip
         days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status }))}
       />
-      <Animated.View style={motion}>
+      <Animated.View style={style}>
         <ThemedText variant="body" color="textMuted" style={styles.centered}>
           {line ?? (
             <Trans

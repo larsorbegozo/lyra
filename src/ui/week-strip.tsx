@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
+import type { WeekDay } from '@/core/stats';
+
 import { Flame } from './icon';
 import { size, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
@@ -8,7 +10,7 @@ export interface WeekStripDay {
   key: string;
   /** The weekday's initial in the interface language. */
   initial: string;
-  status: 'counted' | 'missed' | 'pending' | 'future';
+  status: WeekDay['status'];
 }
 
 /**
