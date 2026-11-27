@@ -1,7 +1,8 @@
 import type { ReviewEvent } from '@/core/learning';
 
+import type { CursorQuery } from './supabase-cursor';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from './supabase-events';
-import type { EventsClient, EventsQuery } from './supabase-events';
+import type { EventsClient } from './supabase-events';
 
 const event: ReviewEvent = {
   id: '01890a5d-ac96-774b-bcce-b302099a8057',
@@ -22,7 +23,7 @@ const event: ReviewEvent = {
 function fakeClient(error: { message: string } | null, data: unknown[] | null = []) {
   const upsert = jest.fn(async () => ({ error }));
   const calls: string[] = [];
-  const query: EventsQuery = {
+  const query: CursorQuery = {
     or: (filter) => (calls.push(`or ${filter}`), query),
     order: (column, { ascending }) => (calls.push(`order ${column} ${ascending ? 'asc' : 'desc'}`), query),
     limit: async (count) => (calls.push(`limit ${count}`), { data, error }),
@@ -76,7 +77,7 @@ describe('fetchEventsFromSupabase', () => {
 
   it('asks only for what comes after the cursor, with the id breaking ties on the same timestamp', async () => {
     const { client, calls } = fakeClient(null);
-    await fetchEventsFromSupabase(client)({ receivedAt: '2026-11-25T19:36:00.123456+00:00', eventId: 'abc' }, 10);
+    await fetchEventsFromSupabase(client)({ receivedAt: '2026-11-25T19:36:00.123456+00:00', rowId: 'abc' }, 10);
     expect(calls[0]).toBe(
       'or received_at.gt."2026-11-25T19:36:00.123456+00:00",and(received_at.eq."2026-11-25T19:36:00.123456+00:00",id.gt.abc)',
     );

@@ -68,6 +68,26 @@ export function planSession({ dueWordIds, newWords, checkWordIds }: SessionCandi
   return [...items('review', reviews), ...items('check', checks), ...items('new', fresh)];
 }
 
+/**
+ * A session the learner finished, as `study_sessions` stores it: what the streak counts, since review events cannot say
+ * that a session reached its end (docs/ARCHITECTURE.md, Streak and daily goal). Immutable, like a review event.
+ */
+export interface FinishedSession {
+  /** UUIDv7 generated on the device. */
+  id: string;
+  /** UTC timestamps, ISO 8601. */
+  startedAt: string;
+  completedAt: string;
+  /** The device's calendar date when it finished, `YYYY-MM-DD`: the day it counts for. */
+  localDate: string;
+  /** First-try answers it stored. */
+  answers: number;
+  deviceId: string;
+  /** BCP 47 codes of the pack it studied. */
+  targetLanguage: string;
+  learnerLanguage: string;
+}
+
 export interface SessionState {
   /** Items still to answer, in order. */
   queue: readonly SessionItem[];

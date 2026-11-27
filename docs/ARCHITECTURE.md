@@ -209,7 +209,7 @@ without them the server refuses unrated events, and the upload stops at the firs
 the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
 back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
-## Streak and daily goal (decided by Lars, 27 November 2026; to build before the closed test)
+## Streak and daily goal (decided by Lars, 27 November 2026; `study_sessions` and its sync built, screens to come)
 
 Brought forward from phase 8 because the closed test is judged on day-7 retention. What it looks like is in
 `design/DESIGN.md` §14 (Home, "Racha y meta diaria"); this is where its data comes from.
@@ -286,8 +286,8 @@ Uploading runs while a learner is signed in: after signing in, when the app retu
 ends; offline or failing just leaves the events waiting.
 
 **Restore (built 25 November 2026).** Before uploading, the same pass reads the account's events it does not have yet:
-pages of 500 ordered by the server's own `received_at` (then `id`), after a per-account cursor kept in the local
-`download_cursors` table. The server's clock is used, not the answer's time, so an event another phone uploaded late is
+pages of 500 ordered by the server's own `received_at` (then `id`), after a cursor per account and server table kept in
+the local `download_cursors` table (finished sessions are restored the same way). The server's clock is used, not the answer's time, so an event another phone uploaded late is
 still read. Each page is stored in one transaction with the cards it changes and the cursor: events are checked
 (`parseServerEvent`), inserted if new, marked as uploaded, and each affected word's card is rebuilt by replaying all of that
 word's answers, the phone's own included. Two limits: an event for a word whose pack is not installed on the phone is
