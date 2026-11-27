@@ -343,7 +343,8 @@ Examples (es):
 - Daily reminder (drafts for the native-speaker review), title "Lyra", one body, chosen in this order:
   - A streak that is still alive on that day: "Tu racha de 4 días sigue viva. Una sesión la mantiene."
   - Reviews waiting by then: "8 repasos te esperan. Son unos minutos."
-  - Otherwise: "Hay palabras nuevas esperándote."
+  - Otherwise, while there are words never studied: "Hay palabras nuevas esperándote."
+  - With none of these there is no reminder that day: it never announces something that is not there.
   - 🔒 Never a threat ("perderás tu racha"), never about a streak already lost, never guilt (principle 7).
 
 ## 9. The constellation system
@@ -881,7 +882,8 @@ phone starts at 20 again. Each segment reads as "20 respuestas al día" to a scr
   it in `caption` ("Suena hacia las 19:45, cuando sueles estudiar"; "Suena hacia las 20:00" before there is enough to
   learn from). Elegir shows a `TimeStepper` (§11).
 - **Permission refused:** the switch goes back to off and a line says "Las notificaciones están desactivadas para
-  Lyra." with a `ghost` "Abrir ajustes del teléfono". Nothing is asked again by itself.
+  Lyra." with a `ghost` "Abrir ajustes del teléfono". Nothing is asked again by itself. The same shows if the permission
+  is taken away later in the phone's settings: the switch never reads on while nothing can sound.
 - These are choices for this phone only.
 
 ### Constelación (the sky, built 25 November 2026)
@@ -937,7 +939,7 @@ reminder exists (onboarding's first session included), a card under the streak b
 `bodyStrong`, one `caption` line ("Un aviso a la hora en que sueles estudiar. Puedes cambiarlo en Ajustes."), a
 `secondary` "Sí, recuérdame" and a `ghost` "Ahora no". "Listo" stays the screen's one primary button. Yes asks the
 system's permission and turns the reminder on if it is granted. Either answer, or leaving the results, ends the offer
-for good: it is shown once, never again.
+for good: it is shown once, never again, and not at all to someone who already turned the reminder on in Ajustes.
 
 ### Learn
 

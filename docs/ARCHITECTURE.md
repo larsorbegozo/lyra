@@ -260,12 +260,13 @@ What it says and where it is offered and set is in `design/DESIGN.md` §14 and �
 - **The days.** The next 7 days at that time, never one whose time has passed, and not today once a session was finished
   today. Seven and then silence: someone who has stopped opening the app is not chased.
 - **The message** of each day (§8 order): a streak still alive on that day, else the reviews due by that time, else new
-  words. A notification's text is fixed when it is scheduled, so the reviews are those the cards already make due by then,
+  words, else no reminder that day. A notification's text is fixed when it is scheduled, so the reviews are those the cards already make due by then,
   and the streak line appears only on the day the run can still be kept.
 
 **Scheduling** (`src/features/reminders`) cancels every scheduled reminder and schedules the plan again, so it is always
-safe to repeat: when the app comes to the foreground, when a session ends, and when the setting, the time or the account
-data changes. Turning the reminder off, and erasing the phone's progress, cancel them all. Each is a `DATE` trigger on an
+safe to repeat: when the app comes to the foreground, when a session ends, and when the setting, the time or the studied
+data changes (a restore, an erase). It is the only path that cancels too: turned off, or without the permission, the plan
+is empty. Each is a `DATE` trigger on an
 Android channel `reminders` (named "Recordatorio diario"), which is created before asking for the permission: Android 13
 shows the prompt only once a channel exists. Delivery is inexact on purpose: exact alarms need a permission Android 14
 denies by default and Google Play keeps for alarm and calendar apps. Tapping a reminder opens the app. Not on web.
