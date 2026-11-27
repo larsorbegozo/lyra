@@ -1,4 +1,4 @@
-import { Canvas, Circle, Group, Path, RadialGradient, vec } from '@shopify/react-native-skia';
+import { Canvas, Circle, Group, Path, RadialGradient } from '@shopify/react-native-skia';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
@@ -134,7 +134,7 @@ interface GlowProps {
 function Glow({ width, height, color, sky }: GlowProps) {
   if (width === 0 || height === 0) return null;
   const radius = height / 2;
-  const center = vec(width / 2, radius);
+  const center = { x: width / 2, y: radius };
   return (
     <Group transform={[{ scaleX: width / height }]} origin={center} opacity={GLOW_OPACITY}>
       <Circle c={center} r={radius}>

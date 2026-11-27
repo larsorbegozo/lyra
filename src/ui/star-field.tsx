@@ -1,11 +1,11 @@
-import { Canvas, Circle } from "@shopify/react-native-skia";
-import { useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
-import type { LayoutChangeEvent } from "react-native";
+import { Canvas, Circle } from '@shopify/react-native-skia';
+import { useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 
-import { scatterStars } from "@/core/constellation";
+import { scatterStars } from '@/core/constellation';
 
-import { useTheme } from "./theme";
+import { useTheme } from './theme';
 
 // Up to 80 background stars (with a constellation's 20, under the 150 a screen may draw, design/DESIGN.md §6), in three
 // sizes and four strengths from 15% to 50%, so the sky has some depth.

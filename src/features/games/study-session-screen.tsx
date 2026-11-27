@@ -82,7 +82,12 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
-      <ScrollView key={step} ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        key={step}
+        ref={scroll}
+        contentContainerStyle={[styles.content, night && { paddingBottom: space.s6 + insets.bottom }]}
+        keyboardShouldPersistTaps="handled"
+      >
         {phase.kind === 'loading' && (
           <ThemedText variant="body" color="textMuted" style={styles.centerText}>
             {t('study.loading')}
@@ -121,8 +126,22 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         )}
 
         {phase.kind === 'results' && (
-          <Animated.View entering={enter}>
-            <SessionResults correct={phase.correct} total={phase.total} summary={phase.summary} />
+          <Animated.View entering={enter} style={styles.results}>
+            <SessionResults
+              correct={phase.correct}
+              total={phase.total}
+              summary={phase.summary}
+              actions={
+                guided !== undefined ? (
+                  <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+                ) : (
+                  <>
+                    <Button variant="primary" label={t('study.done')} onPress={close} />
+                    <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+                  </>
+                )
+              }
+            />
           </Animated.View>
         )}
 
@@ -147,21 +166,13 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         )}
       </ScrollView>
 
-      {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. */}
-      {phase.kind !== 'play' && phase.kind !== 'loading' && (
+      {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. The results carry
+          theirs in the middle of the screen. */}
+      {phase.kind !== 'play' && phase.kind !== 'loading' && phase.kind !== 'results' && (
         <View style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}>
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
           )}
-          {phase.kind === 'results' &&
-            (guided !== undefined ? (
-              <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-            ) : (
-              <>
-                <Button variant="primary" label={t('study.done')} onPress={close} />
-                <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
-              </>
-            ))}
           {(phase.kind === 'empty' || phase.kind === 'failed') && (
             <Button variant="primary" label={t('study.back')} onPress={close} />
           )}
@@ -185,5 +196,7 @@ const styles = StyleSheet.create({
   // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
   round: { flex: 1 },
   centerText: { textAlign: 'center' },
+  // The results and their buttons sit together in the middle of the screen.
+  results: { flexGrow: 1, justifyContent: 'center' },
   actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });

@@ -220,7 +220,7 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('text', 'wrongSoft'),
   textOn('text', 'hintSoft'),
   // Night screens (design/DESIGN.md §2): always the dark palette on its sky, whatever the theme.
-  ...(['text', 'textMuted', 'primaryText'] as const).map((key) =>
+  ...(['text', 'textMuted', 'primaryText', 'starText'] as const).map((key) =>
     pair(
       `night ${key} on sky`,
       'text',
