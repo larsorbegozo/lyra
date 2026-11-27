@@ -67,8 +67,11 @@ export function SkyScreen() {
               accessibilityLabel={skyLabel(t, chapter)}
             />
             <View style={styles.words}>
-              {chapter.entries.map((entry) => (
-                <WordRow key={entry.word.id} entry={entry} />
+              {/* Keyed by place, not by word: changing chapter then updates the same rows instead of mounting new ones
+                  (each with its own icon canvas), which halved the time a chapter takes to appear. A row keeps no state
+                  of its own, so nothing carries over from the word that was in its place. */}
+              {chapter.entries.map((entry, place) => (
+                <WordRow key={place} entry={entry} />
               ))}
             </View>
           </>
