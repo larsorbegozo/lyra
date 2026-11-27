@@ -17,10 +17,10 @@ interface StateBadgeProps {
 
 // Icon and label are always shown together, never the icon alone (design/DESIGN.md §5, §11).
 const looks = {
-  new: { icon: 'star', color: 'textMuted' },
-  learning: { icon: 'starHalf', color: 'primaryText' },
-  familiar: { icon: 'starFilled', color: 'familiarText' },
-  mastered: { icon: 'starMastered', color: 'starText' },
+  new: { icon: 'stateNew', color: 'textMuted' },
+  learning: { icon: 'stateLearning', color: 'primaryText' },
+  familiar: { icon: 'stateFamiliar', color: 'familiarText' },
+  mastered: { icon: 'stateMastered', color: 'starText' },
 } as const satisfies Record<WordState, { icon: IconName; color: keyof Palette }>;
 
 /** A word's learning state: its star and its name (Nueva, Aprendiendo, Familiar, Dominada). */

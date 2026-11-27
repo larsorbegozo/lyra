@@ -22,6 +22,7 @@ import { MascotSlot } from '@/ui/mascot-slot';
 import { NightSky } from '@/ui/night-sky';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SessionHeader } from '@/ui/session-header';
+import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import type { ColorScheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -39,6 +40,7 @@ const sampleStars: readonly SkyStar[] = (
     ['mastered', true],
   ] as const
 ).map(([state, due], i) => ({ id: `${state}-${String(due)}`, state, due, x: (i + 0.5) / 6, y: i % 2 === 0 ? 0.42 : 0.58 }));
+const wordStates = ['new', 'learning', 'familiar', 'mastered'] as const;
 const sampleLines = sampleStars.slice(1).map((star, i) => [sampleStars[i].id, star.id] as const);
 const segments = [10, 20, 30].map((value) => ({ value, label: String(value) }));
 
@@ -162,6 +164,11 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         </ThemedText>
         <View style={[styles.stars, { backgroundColor: colors.sky, borderRadius: radius.xl }]}>
           <Constellation stars={sampleStars} lines={sampleLines} aspectRatio={2.2} accessibilityLabel={t('dev.starsHint')} />
+        </View>
+        <View style={styles.row}>
+          {wordStates.map((state) => (
+            <StateBadge key={state} state={state} />
+          ))}
         </View>
 
         <ThemedText variant="title">{t('dev.tiles')}</ThemedText>
