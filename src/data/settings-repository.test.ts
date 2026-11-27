@@ -35,9 +35,9 @@ describe('session size setting', () => {
 describe('preferences', () => {
   it('are all on until the learner turns one off, and can be turned on again', async () => {
     const db = await database();
-    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: true, newWordAudio: true });
+    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: true, sounds: true, newWordAudio: true });
     await savePreference(db, 'haptics', false, now);
-    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: false, newWordAudio: true });
+    expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: false, sounds: true, newWordAudio: true });
     await savePreference(db, 'haptics', true, now);
     expect((await loadPreferences(db)).haptics).toBe(true);
   });

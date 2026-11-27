@@ -13,7 +13,7 @@ import { loadStartPoint } from '@/features/placement/start-point';
 import { ReminderCard } from '@/features/reminders/reminder-card';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
-import { setHapticsEnabled } from '@/ui/haptics';
+import { setFeedbackEnabled } from '@/ui/feedback';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SwitchRow } from '@/ui/switch-row';
@@ -22,6 +22,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 const ROWS = [
   { name: 'listeningGames', title: 'settings.listening', note: 'settings.listeningNote' },
+  { name: 'sounds', title: 'settings.sounds', note: 'settings.soundsNote' },
   { name: 'haptics', title: 'settings.haptics', note: 'settings.hapticsNote' },
   { name: 'newWordAudio', title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
 ] as const;
@@ -66,7 +67,7 @@ export function SettingsScreen() {
 
   const change = (name: keyof Preferences, on: boolean) => {
     setPreferences((current) => current && { ...current, [name]: on });
-    if (name === 'haptics') setHapticsEnabled(on);
+    if (name === 'haptics' || name === 'sounds') setFeedbackEnabled({ [name]: on });
     reportSaving(savePreference(db, name, on, new Date()));
   };
 

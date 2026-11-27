@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { haptics, play } from '@/ui/haptics';
+import { giveFeedback } from '@/ui/feedback';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -47,14 +47,14 @@ export function WordMatchBoard({ round: { pairs }, onAnswer, onComplete }: Board
     const { state, outcome } = tap(round, side, wordId, clock());
     setRound(state);
     if (outcome.kind === 'mismatch') {
-      play(haptics.wrong);
+      giveFeedback('wrong');
       setFlash({
         term: outcome.termWordId,
         translation: outcome.translationWordId,
       });
       later(WRONG_MS, () => setFlash((current) => (current?.term === outcome.termWordId ? null : current)));
     } else if (outcome.kind === 'match') {
-      play(haptics.correct);
+      giveFeedback('correct');
       setFlash(null);
       if (outcome.pair.rated) {
         onAnswer({

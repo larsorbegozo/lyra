@@ -1,0 +1,64 @@
+import { createAudioPlayer } from 'expo-audio';
+import type { AudioPlayer } from 'expo-audio';
+import * as Haptics from 'expo-haptics';
+
+import correct from '../../assets/sounds/correct.wav';
+import milestone from '../../assets/sounds/milestone.wav';
+import sessionComplete from '../../assets/sounds/session-complete.wav';
+import wrong from '../../assets/sounds/wrong.wav';
+
+// What is heard and felt at the moments of design/DESIGN.md §7. Both only reinforce what is also seen, never replace it.
+// The sounds follow the phone's media volume, like word recordings.
+
+const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+const moments = {
+  correct: { sound: correct, haptic: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light) },
+  wrong: { sound: wrong, haptic: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium) },
+  sessionComplete: { sound: sessionComplete, haptic: success },
+  milestone: { sound: milestone, haptic: success },
+};
+
+export type FeedbackMoment = keyof typeof moments;
+
+// The learner's switches (Ajustes). Kept here so that no component that gives feedback has to know about settings.
+const enabled = { haptics: true, sounds: true };
+
+export function setFeedbackEnabled(change: Partial<typeof enabled>): void {
+  Object.assign(enabled, change);
+}
+
+const players = new Map<FeedbackMoment, AudioPlayer>();
+
+function playerFor(moment: FeedbackMoment): AudioPlayer {
+  const existing = players.get(moment);
+  if (existing !== undefined) return existing;
+  const player = createAudioPlayer(moments[moment].sound);
+  players.set(moment, player);
+  return player;
+}
+
+/** Loads the sounds ahead of the first answer, so that one is not late. */
+export function prepareFeedback(): void {
+  try {
+    (Object.keys(moments) as FeedbackMoment[]).forEach(playerFor);
+  } catch (error) {
+    console.warn('The sounds could not be loaded.', error);
+  }
+}
+
+async function playSound(moment: FeedbackMoment): Promise<void> {
+  const player = playerFor(moment);
+  // A player stays at the end of what it played.
+  await player.seekTo(0);
+  player.play();
+}
+
+/**
+ * The haptic and the sound of a moment, each unless the learner turned it off. `sound: false` is for a moment where a
+ * word's recording plays instead. A device that cannot do either is ignored: feedback must never break a session.
+ */
+export function giveFeedback(moment: FeedbackMoment, { sound = true }: { sound?: boolean } = {}): void {
+  if (enabled.haptics) moments[moment].haptic().catch(() => undefined);
+  if (enabled.sounds && sound) playSound(moment).catch(() => undefined);
+}

@@ -112,23 +112,26 @@ export const savePlacementOfferSeen = (db: SqlDatabase, now: Date): Promise<void
 export interface Preferences {
   listeningGames: boolean;
   haptics: boolean;
+  sounds: boolean;
   newWordAudio: boolean;
 }
 
 const PREFERENCE_KEYS: Record<keyof Preferences, string> = {
   listeningGames: 'listening_games',
   haptics: 'haptics',
+  sounds: 'sounds',
   newWordAudio: 'new_word_audio',
 };
 
 export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
   const isOn = async (name: keyof Preferences) => (await read(db, PREFERENCE_KEYS[name])) !== OFF;
-  const [listeningGames, haptics, newWordAudio] = await Promise.all([
+  const [listeningGames, haptics, sounds, newWordAudio] = await Promise.all([
     isOn('listeningGames'),
     isOn('haptics'),
+    isOn('sounds'),
     isOn('newWordAudio'),
   ]);
-  return { listeningGames, haptics, newWordAudio };
+  return { listeningGames, haptics, sounds, newWordAudio };
 }
 
 export const savePreference = (db: SqlDatabase, name: keyof Preferences, on: boolean, now: Date): Promise<void> =>

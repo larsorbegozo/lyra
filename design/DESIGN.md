@@ -298,17 +298,23 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
 | Session complete | short warm phrase | success notification |
 | Milestone (word mastered, pack done, streak 7/30/100…) | brighter phrase | success notification |
 
-- 🔒 UI sounds respect the phone's silent mode; word audio plays when the learner asks for it, with one exception: a new
+- 🔒 UI sounds follow the phone's media volume, like word audio, and have their own switch in Ajustes (changed by Lars
+  in writing, 27 November 2026; before, they respected silent mode. `expo-audio` can detect silent mode, but only for the
+  whole app, which would also silence recordings and listening games).
+- 🔒 Word audio plays when the learner asks for it, with one exception: a new
   word's recording plays once by itself when its GameCard introduces it (changed by Lars in writing, 24 November 2026).
-  It plays at the phone's media volume (Android gives no silent-mode signal without native code) and gets an off switch
-  in settings when settings exist. Example sentences, reviews and games never play audio by themselves, except as a
+  It plays at the phone's media volume and has an off switch in Ajustes. Example sentences, reviews and games never play audio by themselves, except as a
   game's section in §14 says (Escribe la palabra's feedback; Escucha y elige, whose question is the recording; a quick
   check, which has no GameCard, plays the word once as it appears, under the same switch: changed by Lars, 27 November
   2026).
 - Sounds are short (≤ 600 ms, celebrations ≤ 1.5 s), mixed quieter than word audio, and licensed (CC0 or made for Lyra,
   recorded in `assets/sounds/LICENSES.md`).
-- Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/haptics.ts` maps each
-  event above to its haptic; its switch is in Ajustes (§14).
+- **Built 27 November 2026:** four sounds in a bell-like "cristal" voice chosen by Lars, synthesized by
+  `content/scripts/generate-ui-sounds.py`. The milestone phrase plays on a streak milestone (7, 30, 100, 365), instead
+  of the session-complete one; word mastered and pack done have no moment on screen yet. Where a game plays the word as
+  its feedback appears (Escribe la palabra), the answer's sound is left out so the word is heard alone.
+- Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/feedback.ts` maps
+  each event above to its sound and haptic; both switches are in Ajustes (§14).
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -861,6 +867,7 @@ Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `Scree
 `SwitchRow`s, all on until changed, then "Nivel" (§14, Prueba de nivel) and the `ghost` "Créditos" button under it:
 
 - **Juegos de escucha:** whether sessions use games that need to hear a recording.
+- **Sonidos:** the sounds of §7 (added 27 November 2026).
 - **Vibración:** the haptics of §7.
 - **Audio de palabras nuevas:** whether a new word's recording plays by itself on its GameCard, and a checked word's
   when its quick check appears (§7).
@@ -1079,8 +1086,7 @@ fixed for them:
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
-- Duotone icon set and UI sounds: made later. Until then, the few icons the components need (check, close, speaker) are
-  simple paths drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`), and there are no UI sounds; haptics and
-  visuals carry the feedback.
+- Duotone icon set: made later. Until then, the few icons the components need (check, close, speaker) are simple paths
+  drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`).
 - Asking a signed-in learner to accept: those signed in before the checkbox, and everyone when the terms change. Needed
   before the server requires an acceptance to upload answers (`docs/ARCHITECTURE.md`, Terms acceptance).
