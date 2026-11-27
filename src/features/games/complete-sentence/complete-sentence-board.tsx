@@ -22,7 +22,7 @@ const BLANK = '_____';
 export function CompleteSentenceBoard({ round, onAnswer, onComplete }: BoardProps<CompleteRound>) {
   const { t } = useTranslation();
   const { word, before, after } = round;
-  const choice = useChoice(word, onAnswer);
+  const choice = useChoice(word, onAnswer, false);
   const answered = choice.outcome !== null;
   // Hearing the sentence before answering would give the term away.
   const sentenceAudio = answered ? choice.clipFor(word.exampleAudio) : null;
