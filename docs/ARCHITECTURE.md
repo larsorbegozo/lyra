@@ -106,6 +106,98 @@ as versioned files from Supabase Storage.
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
+## Placement test (DRAFT, 27 November 2026: proposed, not decided, not built)
+
+> **Draft for Lars to decide.** Not a rule until Lars approves it and it is moved into the sections above and `CLAUDE.md`.
+> What the learner sees, and the open decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel (DRAFT)").
+> Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
+> (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
+> `event-download`, `event-upload`, `review-repository` and `session-runner`.
+
+**Problem.** Today "Sé algo" only sets `askFirst` in `plan-round.ts`: new words are asked before they are taught, but
+teaching still starts at chapter 1, so a learner who knows 300 words meets them all, 8 a session.
+
+**The test** (pure, `src/core/placement`, new; no React, no I/O):
+
+- **Items:** words of the installed pack, in Elige el significado's form (word, up to four translations from the same
+  pack, plus "No lo sé"). Distractors follow that game's rules. Only pack data is used, so it works offline and for any
+  pair: the order it searches is the pack's teaching order, which is already per learner's language (cognates included).
+- **Model:** the unknown is `c`, the first chapter (in teaching order) the learner does not know; `c` goes from 0 to the
+  number of chapters (all known). For a word in chapter `k`, P(right | c) = g + (1 − g) · p, with p = 0.9 when k < c and
+  0.1 otherwise, and g = 1 / the number of tiles shown (the guess rate). "No lo sé" is a wrong answer. The prior over `c`
+  is uniform. After each answer the posterior over `c` is updated (Bayes, a few dozen numbers).
+- **Next item:** a word from the chapter at the posterior median (never the "all known" end), the unasked word nearest
+  the middle of that chapter. Given the same answers, the test asks the same words, so it is unit-testable with simulated
+  learners and the placement can be recomputed from stored events.
+- **Stop:** after at least 12 items once 80% of the posterior lies within 3 neighbouring chapters, and after 24 at most.
+  About 20 items at 5–6 s each, 2 minutes. On the 21-chapter en-es pack that is plenty; a 250-chapter pack needs about
+  the same, since each answer roughly halves the plausible range.
+- **Result:** the start chapter is the posterior's 25th percentile, rounded down: when unsure, place lower. Errors are
+  cheap either way: too high and the checks below catch it (and self-correct); too low and the learner is taught a few
+  words they know.
+- It assumes the teaching order runs roughly easiest first. The content pipeline already orders it that way; the soft
+  model tolerates the jumps between topic bands.
+
+**Do test answers feed FSRS? Proposed: no, they only place.** Reasons:
+
+1. A wrong test answer on a word never taught would be rated Again and create a card due tomorrow, from a chapter far
+   ahead, shown as a review without ever being taught.
+2. A right answer is one tap among four (25% chance by luck). Rated Good, it would light a star in a constellation the
+   learner never studied (🔒 design/DESIGN.md §9).
+3. The test chooses words to measure, not to learn. The check later gives each word a real first review in its place.
+
+The cost is about 20 words asked twice (once in the test, once later as a check or taught word).
+
+**How it fits the data rules:**
+
+- **Every test answer is a `review_events` row**, append-only, with its own exercise type (`placement-test`) and the
+  usual fields. It uploads and restores like any event.
+- **Its rating is null**, and only the rating policy decides that: `GameResult` gains `purpose: 'study' | 'placement'`
+  (set by the test screen, never by a board, the way the registry adds the exercise type), and `rateResult` returns
+  `null` for `placement`. `src/core` still never branches on an exercise type. FSRS parameters are not touched.
+- **Replay skips events with no rating**: no card is created or changed. `answer` does the same for the cached card.
+  Replay determinism holds (skipping is deterministic); the replay test gets a case mixing rated and unrated events, and
+  the rating policy test a case for `placement`.
+- **Schema:** `review_events.rating` becomes nullable. In SQLite that means rebuilding the table in a migration, with the
+  append-only triggers dropped and recreated in the same transaction (as `erasePhoneProgress` does); in Postgres a new
+  migration drops `NOT NULL`. An older app that downloads a null rating throws in `parseServerEvent` and its sync stops
+  until it updates, instead of replaying wrongly. Acceptable before the closed test; afterwards it needs a minimum
+  app version first.
+- **Stats:** placement events count as activity (a day with a test is a studied day) but not in accuracy or "words
+  learned", since the test is designed to be answered wrong about half the time near the edge.
+
+**Placement itself** is a decision, not a statistic, and a manual choice in Ajustes cannot be derived from answers. So it
+is stored as an append-only `placements` row: id (UUIDv7), pack id, pack version, start chapter id, source (`test`,
+`manual`, `from-zero`), `decided_at`, local date, device id. The latest row per pack wins. It syncs like
+`terms_acceptances` (a server table with RLS, insert-only, in the same migration), so a restored phone keeps its start
+point. This is new synced data, so `legal/pages/privacy.html` changes in the same pull request. `start_level` in
+`local_settings` goes away.
+
+**Checks: words below the start point, inside FSRS.** A word with no card, in a chapter below the start chapter, is a
+**pending check** (derived: placement + cards + chapters; nothing else is stored).
+
+- `SessionItemKind` gains `'check'` and `ItemRole` gains `'check'`. `planSession` takes due reviews (≤ 60%), then checks
+  (≤ half of what is left), then new words from the first chapter at or above the start that still has a word never
+  answered. Checks come from the highest pending chapter below the start, downwards.
+- A check is served by a registry entry that reuses the Elige el significado board with its own exercise type
+  (`quick-check`, recognition). `askFirst` disappears: "ask before teaching" becomes a property of the item, not of the
+  learner. Its intro rule in `planRound` stays the same: a missed check gets its GameCard and comes back as a retry.
+- **In FSRS a check is an ordinary first review**, with no special case:
+  - right → the policy says Good (recognition is capped at Good) → a new card reviewed Good: stability ≈ 3.9 days, due
+    in ≈ 4.8 days, Aprendiendo. The review at day 5 is the real confirmation; right again, stability ≈ 11 → Familiar.
+  - wrong → Again → the card enters FSRS's learning steps (due again within the day, then day 1, 3, ≈ 9). The word is
+    taught on its GameCard at once; its in-session retry is not rated (only first attempts are).
+  This is what "Sé algo" does today for every new word, so the scheduling is already proven; what changes is only
+  which words are asked first and where teaching starts.
+- **Self-correction** is derived too: a chapter whose `quick-check` events show fewer than 60% right once 8 or more were
+  answered stops offering checks; its remaining words become new words. Same events, same answer on every device.
+
+**What it changes, when built** (each with tests): `src/core/learning` (`GameResult.purpose`, nullable `Rating` on
+events, `rateResult`, `replayEvents`, `answer`), new `src/core/placement`, `src/core/session` (check items),
+`src/features/games` (registry entry, `planRound`, runner), `src/features/onboarding` and Ajustes, `src/data` (two
+migrations, `placements` repository, event parsing), Supabase migrations, the privacy policy. Rough order: core +
+tests → data → test screen → sessions → sky labels → Ajustes.
+
 ## Local settings (built 25 November 2026)
 
 The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches) live in the `local_settings` table: one row per key,
