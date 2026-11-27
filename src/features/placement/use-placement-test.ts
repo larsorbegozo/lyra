@@ -7,6 +7,7 @@ import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
 import { loadWordPackInfo, savePlacementAnswer } from '@/data/review-repository';
+import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { loadSky } from '@/features/constellation/load-sky';
 import type { SkyChapter } from '@/features/constellation/sky';
@@ -26,8 +27,8 @@ export interface PlacementResult {
   startChapter: number;
   title: string;
   chapters: number;
-  /** Words in the chapters before the start, which will be checked rather than taught. */
-  wordsBefore: number;
+  /** Words still to be checked: those before the start that were never studied. */
+  wordsToCheck: number;
   /** The start chapter's stars, or undefined when the sky could not be read. */
   sky: SkyChapter | undefined;
 }
@@ -60,15 +61,18 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 async function resultFor(db: SqlDatabase, pack: PlacementPack, startChapter: number): Promise<PlacementResult> {
   const chapter = pack.chapters[startChapter];
   // The sky only decorates the result, so a sky that cannot be read costs the constellation, not the placement.
-  const sky = await loadSky(db).catch((error: unknown) => {
-    console.error('The sky could not be read for the placement result.', error);
-    return null;
-  });
+  const [sky, checks] = await Promise.all([
+    loadSky(db).catch((error: unknown) => {
+      console.error('The sky could not be read for the placement result.', error);
+      return null;
+    }),
+    loadCheckWordIds(db),
+  ]);
   return {
     startChapter,
     title: chapter.title,
     chapters: pack.chapters.length,
-    wordsBefore: pack.chapters.slice(0, startChapter).reduce((sum, earlier) => sum + earlier.wordIds.length, 0),
+    wordsToCheck: checks.size,
     sky: sky?.chapters.find((candidate) => candidate.entries[0]?.word.chapterId === chapter.id),
   };
 }

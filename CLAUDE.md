@@ -67,6 +67,9 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   deleted by the app. The one exception is the learner deleting their account and choosing to erase this phone too
   (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), streaks, XP, accuracy and every stat are derived from events. If a derived value
   is cached for speed, it can always be rebuilt from events and is never the source of truth.
+- A **placement test** answer is a review event like any other but with **no rating**: it schedules nothing, replay skips
+  it, and it never lights a star or counts in accuracy. Where teaching starts is stored in the append-only `placements`
+  table (`docs/ARCHITECTURE.md`, Placement test).
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.

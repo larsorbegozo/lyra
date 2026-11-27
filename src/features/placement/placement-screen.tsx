@@ -149,9 +149,10 @@ function Result({ result, onContinue }: { result: PlacementResult; onContinue: (
       {result.sky !== undefined && (
         <Constellation stars={result.sky.stars} lines={result.sky.lines} accessibilityLabel={skyLabel(t, result.sky)} />
       )}
-      <ThemedText variant="body">
-        {atStart ? t('placement.fromStart') : t('placement.wordsBefore', { count: result.wordsBefore })}
-      </ThemedText>
+      {atStart && <ThemedText variant="body">{t('placement.fromStart')}</ThemedText>}
+      {result.wordsToCheck > 0 && (
+        <ThemedText variant="body">{t('placement.wordsBefore', { count: result.wordsToCheck })}</ThemedText>
+      )}
     </StepFrame>
   );
 }
