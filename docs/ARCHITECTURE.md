@@ -106,10 +106,10 @@ as versioned files from Supabase Storage.
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating, correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
-## Placement test (DRAFT, 27 November 2026: proposed, not decided, not built)
+## Placement test (decided by Lars 27 November 2026, not built)
 
-> **Draft for Lars to decide.** Not a rule until Lars approves it and it is moved into the sections above and `CLAUDE.md`.
-> What the learner sees, and the open decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel (DRAFT)").
+> **Decided by Lars, not built yet.** When it is built, the sections above and `CLAUDE.md` (Learning and data) are
+> updated to match. What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel").
 > Checked with Graphify at `611767d`: `rateResult` is called only by `answer`; `replayEvents` by `storePage`
 > (`event-download.ts`); `planSession` by `planNextSession`. Tests that cover them: `rating-policy`, `answer`, `replay`,
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
@@ -138,7 +138,7 @@ teaching still starts at chapter 1, so a learner who knows 300 words meets them 
 - It assumes the teaching order runs roughly easiest first. The content pipeline already orders it that way; the soft
   model tolerates the jumps between topic bands.
 
-**Do test answers feed FSRS? Proposed: no, they only place.** Reasons:
+**Test answers do not feed FSRS; they only place** (decided by Lars). Reasons:
 
 1. A wrong test answer on a word never taught would be rated Again and create a card due tomorrow, from a chapter far
    ahead, shown as a review without ever being taught.

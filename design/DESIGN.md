@@ -557,11 +557,10 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   the second pair, together with filtering sessions, words, sky and stats by it.
 - "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
 
-### Prueba de nivel (DRAFT, 27 November 2026: proposed, not decided, not built)
+### Prueba de nivel (decided 27 November 2026, not built)
 
-> **Draft for Lars to decide.** Nothing here is a rule yet. It would replace "Sé algo asks before teaching" above. The
-> engine and data side is in `docs/ARCHITECTURE.md` ("Placement test (DRAFT)"). The open decisions and a recommendation
-> for each are at the end of this section.
+> **Decided by Lars, not built yet.** When built, it replaces "Sé algo asks before teaching" above. The engine and data
+> side is in `docs/ARCHITECTURE.md` ("Placement test"). Lars's decisions are at the end of this section.
 
 **The idea.** "Sé algo" starts a short test. The result picks the chapter where teaching starts. The words before that
 chapter are not marked as known: each one comes back once, as a quick **check** mixed into ordinary sessions. A right
@@ -576,7 +575,8 @@ they know without the app pretending they know everything below their level.
 3. **The test**: about 20 items, one word per screen, in the Elige el significado layout (§14): the word in `wordHero`
    with its hint, four `AnswerTile`s and a fifth, quieter `ghost` "No lo sé" under them. **No `FeedbackSheet` and no
    right/wrong colors**: the tapped tile is acknowledged (a short press state) and the next word slides in, so the test
-   is fast (about 5–6 s an item) and no mistake is held up in front of the learner. The `SessionHeader` shows progress
+   is fast (about 5–6 s an item) and no mistake is held up in front of the learner. A wrong or "No lo sé" answer never opens the word's GameCard:
+   nothing is taught during the test, which always runs to its end to measure the level. The `SessionHeader` shows progress
    only. Audio is not played by itself and the test does not need it, so it works with "Juegos de escucha" off.
 4. **Result** (night screen, §2): the whole pack's chapters as a short row of constellations, the placed one lit as the
    start ("Empiezas en Comida 2 · capítulo 12 de 21") and one line about the rest: "Las 220 palabras de antes las
@@ -625,25 +625,18 @@ Moving the start point only changes words **never answered**: moving it up turns
 turns pending checks back into new words to be taught. Every word with an answer keeps its card and its history; nothing
 is reset, and the screen says so ("Lo que ya has estudiado no cambia.").
 
-**Open decisions for Lars** (recommendation first):
+**Decided by Lars (27 November 2026):**
 
-1. **Do test answers feed FSRS?** Recommended: **no**, they only place. They are stored as events, but with no rating
-   (`docs/ARCHITECTURE.md`). Alternative: rate them like any answer, which lights scattered stars in chapters never
-   studied and schedules missed words for review before they are taught.
-2. **Checks are mixed into sessions**, not a separate "Comprobar" mode. Recommended: mixed, at most half of the free
-   slots. Alternative: a separate optional mode, which most learners would never open, leaving the words below the start
-   point untouched.
-3. **Order of checks.** Recommended: from the chapter just below the start point downwards. Alternative: from the first
-   chapter upwards (easiest and most useful words first, but the uncertain edge waits the longest).
-4. **Self-correction rule** (fewer than 60% right after 8 checks in a chapter → teach the rest of it). Recommended: yes,
-   with these numbers until real data says otherwise.
-5. **"No lo sé" button in the test.** Recommended: yes. Without it a quarter of pure guesses are right and the test
-   places too high.
-6. **A test answer shows no right/wrong.** Recommended: no feedback during the test, only the result. Alternative: the
-   usual feedback, which makes it slower (about 10 s an item) and turns a measurement into a lesson.
-7. **Learners who already chose "Sé algo"** (today's ask-first). Recommended: keep their start point at chapter 1, drop
-   ask-first, and show "Repetir la prueba" once on Home ("Nueva: prueba de nivel"). There are no outside learners yet, so
-   this is mostly Lars's own phone.
+1. **Test answers do not feed FSRS**: they only place. They are stored as events with no rating (`docs/ARCHITECTURE.md`).
+2. **Checks are mixed into sessions**, at most half of the slots reviews leave free; no separate "Comprobar" mode.
+3. **Checks run from the chapter just below the start point downwards.**
+4. **Self-correction**: fewer than 60% right after 8 checks in a chapter → the rest of that chapter is taught. These
+   numbers hold until real data says otherwise.
+5. **"No lo sé" in the test**, and a wrong or "No lo sé" answer never shows the word's GameCard: it is a test, so it
+   carries on to the end to measure the level. Nothing is taught during the test.
+6. **No right/wrong during the test**, only the result at the end.
+7. **Learners who already chose "Sé algo"** keep their start point at chapter 1, lose ask-first, and are shown "Repetir
+   la prueba" once on Home ("Nueva: prueba de nivel").
 
 ### Home (Inicio)
 
