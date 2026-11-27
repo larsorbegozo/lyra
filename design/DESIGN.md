@@ -545,7 +545,7 @@ when their features exist; until then they are left out, not shown empty.
 ### Session (Aprender and Repaso)
 
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
-  (10 / 20 / 30). After the last item, "Seguir" offers more.
+  (10 / 20 / 30). After the last item, "Otra sesión" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
 - Each item is shown through a game chosen by the session runner from the word's state; the learner doesn't pick games.
   The game registry (`src/features/games/registry.ts`) lists games in order of preference; each item gets the first game that serves
@@ -588,7 +588,7 @@ Decided when building it (phase 4):
 - **New words** get their GameCard (word, translation, hint, example, both recordings, "Seguir") right before the round
   they first appear in. The word's recording plays once when its card appears (§7); everything else waits for a tap.
 - **Session end:** the results screen (§14, "Session results"): "Sesión completa", the chapter's constellation lighting up,
-  how many words were right on the first try, "Listo" and "Seguir" (another session).
+  how many words were right on the first try, "Listo" and "Otra sesión" (renamed from "Seguir", 26 November 2026).
 
 ### Elige el significado (second game)
 
@@ -691,7 +691,7 @@ than one pack exists.
 
 The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
 static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
-Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Seguir" if more is available).
+Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Otra sesión" if more is available).
 
 **Built 25 November 2026, as decided with Lars:** the title ("Sesión completa"), the constellation with the chapter's title under
 it, then "N de M a la primera", "N palabras nuevas" and "N palabras avanzaron de estado" (a line with a count of 0 is left out);
