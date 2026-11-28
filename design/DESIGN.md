@@ -408,10 +408,10 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
-### Groups and keys (decided by Lars, 27 November 2026; screens not built)
+### Groups and keys (decided by Lars, 27 November 2026; only "Inside a group" built)
 
 This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
-keys"); until the screens are built, the rest of this section describes the app.
+keys"); apart from the screen inside a group, the rest of this section describes the app until the others are built.
 
 **Rules the learner sees**
 
@@ -450,6 +450,22 @@ keys"); until the screens are built, the rest of this section describes the app.
 - Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
   learner holds a key.
 - No word counts for the group or its locked parts.
+
+**Built (27 November 2026; not yet tried on the A22):**
+
+- The header is the group's title. It opens on the part being studied: the first open one not finished, else the last
+  open one. The arrows fade at both ends.
+- Under an open part's stars, its progress to the key ("Faltan 6 palabras para la llave"). The bar sits on a `surface`
+  panel, because its `surfaceSunken` track cannot be told from the night sky. A finished part says "Parte terminada.", a
+  closed one "Cerrada. Las partes se abren en orden." The bar is left out once the learner holds a key for every part
+  still closed, since another finished part would earn none.
+- "Abrir parte N · 1 llave" is the screen's primary button, shown on whichever part is in view while this group has a
+  part a key can open. Opening moves to that part.
+- An open part lists its words under all that, as the sky screen does; they are what a screen reader walks. Tapping a
+  star or a word opens it. A closed part's words are in neither the screen nor its labels.
+- **Until the language sky exists**, the way in is a button under the constellation on the sky screen, "Ver el grupo X",
+  for the group of the chapter shown.
+- **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
 
 **Choosing the starting groups** (onboarding, after the level step; paper)
 

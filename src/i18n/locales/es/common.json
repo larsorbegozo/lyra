@@ -315,7 +315,7 @@
     "label_one": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendida",
     "label_other": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendidas",
     "closedLabel": "{{title}}, parte {{current}}: cerrada",
-    "closed": "Parte cerrada. Las partes se abren en orden, con llaves.",
+    "closed": "Cerrada. Las partes se abren en orden.",
     "finished": "Parte terminada.",
     "remaining_one": "Falta {{count}} palabra para la llave",
     "remaining_other": "Faltan {{count}} palabras para la llave",

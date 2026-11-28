@@ -48,8 +48,9 @@ as versioned files from Supabase Storage.
 ## Word groups and keys (decided by Lars, 27 November 2026; being built)
 
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
-storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, and the session planner (next-day words, new words
-from open parts). Nothing in the app opens a part yet. Where the rest is not built (sky, placement, screens), the app
+storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
+from open parts) and the screen inside a group, which can spend a key. Where the rest is not built (language sky,
+choosing the starting groups, spending a key from a list, placement), the app
 still works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
@@ -73,8 +74,16 @@ rules are not checked there, so that later words can have a part of their own.
 (`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` is applied (27 November 2026), so never edit that
 file; unlocks sync last in each pass.
 
-**Until the screens exist** (decided 27 November 2026): while nothing has been opened in a pack, the planner treats the
-first part of each suggested group as open and stores nothing, so no free pick is spent without the learner choosing.
+**Until the learner chooses** (27 November 2026): while a pack has no `starter` or `placement` unlock, the first part of
+each suggested group counts as open and nothing is stored for it, so no free pick is spent without the learner choosing.
+`keyState` alone decides this (`suggestedPartIds`), so the planner and the screens agree. Such a part is taught,
+finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
+the placement test can still choose a suggested part.
+
+**To settle when the chooser is built:** choosing ends the rule, so a suggested group left unpicked closes again. A new
+learner chooses before studying, but someone who already studied would see those parts close and lose the keys they had
+not spent from them.
+
 The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
 sky still draws chapters.
 

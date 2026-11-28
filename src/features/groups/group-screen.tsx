@@ -12,7 +12,7 @@ import { IconButton } from '@/ui/icon-button';
 import { NightScreen } from '@/ui/night-screen';
 import { ProgressBar } from '@/ui/progress-bar';
 import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space } from '@/ui/theme';
+import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
@@ -143,6 +143,7 @@ function PartSky({ title, number, part }: { title: string; number: number; part:
 /** Under the stars: how near the part is to its key, or why there is nothing to count. */
 function KeyProgress({ part }: { part: GroupPart }) {
   const { t } = useTranslation();
+  const { colors, radius } = useTheme();
   if (part.toKey === null) {
     if (part.open && !part.finished) return null;
     return (
@@ -153,7 +154,8 @@ function KeyProgress({ part }: { part: GroupPart }) {
   }
   const { done, total } = part.toKey;
   return (
-    <View style={styles.key}>
+    // On a surface, because a bar's track cannot be told from the night sky itself.
+    <View style={[styles.key, { backgroundColor: colors.surface, borderRadius: radius.md }]}>
       <View style={styles.bar}>
         <ProgressBar progress={done / total} tone="primary" accessibilityLabel={t('group.keyProgress', { done, total })} />
       </View>
@@ -169,7 +171,7 @@ const styles = StyleSheet.create({
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   pager: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   partName: { flex: 1, textAlign: 'center' },
-  key: { gap: space.s2 },
+  key: { gap: space.s2, padding: space.s4 },
   bar: { flexDirection: 'row' },
   centered: { textAlign: 'center' },
   words: { gap: space.s2 },

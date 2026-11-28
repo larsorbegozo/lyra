@@ -83,7 +83,7 @@ describe('GroupScreen', () => {
     await screen.findByText(`Parte 1 de ${total}`);
     await next();
     expect(closedPart(2)).toBeOnTheScreen();
-    expect(screen.getByText('Parte cerrada. Las partes se abren en orden, con llaves.')).toBeOnTheScreen();
+    expect(screen.getByText('Cerrada. Las partes se abren en orden.')).toBeOnTheScreen();
     expect(screen.queryByRole('progressbar')).toBeNull();
     for (const term of await termsOf(db, second!.wordIds)) {
       expect(row(term)).toBeNull();
