@@ -1,10 +1,14 @@
 // The language sky of design/DESIGN.md §9 as data: one star per group, grown by the share of its words learned.
 
-import type { GroupParts, KeyState } from '@/core/keys';
+import { scatterStars } from '@/core/constellation';
 import type { Point } from '@/core/constellation';
+import type { KeyState } from '@/core/keys';
+import type { GroupStarStage } from '@/ui/group-star';
+
+import type { TitledGroup } from '@/data/part-unlock-repository';
 
 /** How far a group has come, from its share of learned words. Each step has its own shape and size (§15). */
-export type GroupStage = 'closed' | 'opened' | 'half' | 'strong' | 'complete';
+export type GroupStage = GroupStarStage;
 
 /** The share of a group's words learned for the "half" and "strong" stars. */
 export const HALF_SHARE = 0.5;
@@ -36,25 +40,20 @@ export interface LanguageSky {
   keys: number;
 }
 
-/** The stage of every group, from the pack's parts, the key state and the learned words. */
+/** The stage of every group, from its parts, the key state and the learned words. */
 export function skyGroups(
-  titles: ReadonlyMap<string, string>,
-  parts: readonly GroupParts[],
+  groups: readonly TitledGroup[],
   state: Pick<KeyState, 'openPartIds'>,
   learned: ReadonlySet<string>,
 ): SkyGroup[] {
-  return parts.flatMap(({ id, parts: groupParts }) => {
-    const title = titles.get(id);
-    if (title === undefined) return [];
-    const wordIds = groupParts.flatMap((part) => part.wordIds);
-    const opened = groupParts.some((part) => state.openPartIds.has(part.id));
-    return [
-      {
-        id,
-        title,
-        stage: groupStage(wordIds.filter((wordId) => learned.has(wordId)).length, wordIds.length, opened),
-      },
-    ];
+  return groups.map(({ id, title, parts }) => {
+    const wordIds = parts.flatMap((part) => part.wordIds);
+    const opened = parts.some((part) => state.openPartIds.has(part.id));
+    return {
+      id,
+      title,
+      stage: groupStage(wordIds.filter((wordId) => learned.has(wordId)).length, wordIds.length, opened),
+    };
   });
 }
 
@@ -66,18 +65,9 @@ export const columnsFor = (fontScale: number): number => (fontScale > 2 ? 1 : fo
 /** The most a star is moved off its cell's middle, as a share of the cell. */
 const NUDGE = 0.12;
 
-/** A point for each of `count` stars, 0 to 1 across their own cell; the cell of star `i` is `cellOf(i)`. */
-export function nudges(count: number): Point[] {
-  return Array.from({ length: count }, (_, i) => {
-    // A cheap deterministic spread: the same count always gives the same sky, and it needs no random source.
-    const a = Math.sin((i + 1) * 12.9898) * 43758.5453;
-    const b = Math.sin((i + 1) * 78.233) * 12345.6789;
-    return {
-      x: (a - Math.floor(a) - 0.5) * 2 * NUDGE,
-      y: (b - Math.floor(b) - 0.5) * 2 * NUDGE,
-    };
-  });
-}
+/** How far each of `count` stars is moved off its cell's middle, as a share of the cell. The same count, the same sky. */
+export const nudges = (count: number): Point[] =>
+  scatterStars(count, 'language-sky').map(({ x, y }) => ({ x: (x - 0.5) * 2 * NUDGE, y: (y - 0.5) * 2 * NUDGE }));
 
 export const cellOf = (index: number, columns: number): { column: number; row: number } => ({
   column: index % columns,

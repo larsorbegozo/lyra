@@ -97,7 +97,6 @@ export function buildPartsSky({
     unfinished.flatMap((index) => (parts[index]?.entries ?? []).map(({ word }) => [word.id, index] as const)),
   );
   const latest = [...taught].reverse().find((wordId) => partOfWord.has(wordId));
-  const current =
-    latest !== undefined ? (partOfWord.get(latest) ?? -1) : unfinished.length > 0 ? unfinished[0]! : parts.length - 1;
+  const current = latest !== undefined ? (partOfWord.get(latest) ?? -1) : (unfinished[0] ?? parts.length - 1);
   return { parts, current, states: new Map(entries.map(({ word, state }) => [word.id, state])) };
 }

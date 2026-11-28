@@ -29,36 +29,26 @@ describe('groupStage', () => {
 });
 
 describe('skyGroups', () => {
-  const parts = [
+  const groups = [
     {
       id: 'g1',
+      title: 'Uno',
       suggested: true,
       parts: [
         { id: 'p1', wordIds: ['a', 'b'] },
         { id: 'p2', wordIds: ['c', 'd'] },
       ],
     },
-    { id: 'g2', suggested: false, parts: [{ id: 'p3', wordIds: ['e'] }] },
-    { id: 'g3', suggested: false, parts: [{ id: 'p4', wordIds: ['f'] }] },
+    { id: 'g2', title: 'Dos', suggested: false, parts: [{ id: 'p3', wordIds: ['e'] }] },
+    { id: 'g3', title: 'Tres', suggested: false, parts: [{ id: 'p4', wordIds: ['f'] }] },
   ];
-  const titles = new Map([
-    ['g1', 'Uno'],
-    ['g2', 'Dos'],
-    ['g3', 'Tres'],
-  ]);
 
   it('reads each group over all its parts, open or not', () => {
-    const groups = skyGroups(titles, parts, { openPartIds: new Set(['p1']) }, new Set(['a', 'b', 'c', 'e']));
-    expect(groups).toEqual([
+    const sky = skyGroups(groups, { openPartIds: new Set(['p1']) }, new Set(['a', 'b', 'c', 'e']));
+    expect(sky).toEqual([
       { id: 'g1', title: 'Uno', stage: 'half' },
       { id: 'g2', title: 'Dos', stage: 'complete' },
       { id: 'g3', title: 'Tres', stage: 'closed' },
-    ]);
-  });
-
-  it('leaves out a group with no title', () => {
-    expect(skyGroups(new Map([['g2', 'Dos']]), parts, { openPartIds: new Set() }, new Set())).toEqual([
-      { id: 'g2', title: 'Dos', stage: 'closed' },
     ]);
   });
 });

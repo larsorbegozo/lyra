@@ -31,10 +31,8 @@ export async function loadSky(db: SqlDatabase): Promise<Sky> {
       )
       .map((event) => event.wordId),
   );
-  return buildSky(
-    buildEntries(words, cards, new Date(), checks),
-    learned,
-    chapters,
-    { taught: learned.filter((wordId) => !aside.has(wordId)), startChapterId: placement?.startChapterId ?? null },
-  );
+  return buildSky(buildEntries(words, cards, new Date(), checks), learned, chapters, {
+    taught: learned.filter((wordId) => !aside.has(wordId)),
+    startChapterId: placement?.startChapterId ?? null,
+  });
 }

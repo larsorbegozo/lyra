@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { Canvas } from '@shopify/react-native-skia';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { hasLanguageName } from '@/i18n/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
 import { GroupStar, groupStarColorsOf } from '@/ui/group-star';
@@ -17,7 +18,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { cellOf, columnsFor, nudges } from './language-sky';
 import type { SkyGroup } from './language-sky';
-import { useLanguageSky } from './use-language-sky';
+import { loadLanguageSky } from './load-language-sky';
 
 /** The space a star has above its name, and the most lines a name takes before it is cut (the label says it whole). */
 const STAR_BAND = 64;
@@ -41,7 +42,9 @@ function SkyContent() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const loaded = useLanguageSky(db);
+  // Read again each time the screen comes into focus, so a part just finished shows at once.
+  const load = useCallback(() => loadLanguageSky(db), [db]);
+  const loaded = useFocusLoad(load, 'The language sky');
   const sky = loaded.status === 'ready' ? loaded.data : null;
 
   const name = sky === null ? undefined : hasLanguageName(sky.language) ? t(`languages.${sky.language}`) : sky.language;

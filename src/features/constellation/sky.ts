@@ -43,7 +43,7 @@ export function buildSky(
   entries: readonly WordEntry[],
   learned: readonly string[],
   chapters: readonly StoredChapter[],
-  working: WorkingOn = { taught: learned, startChapterId: null }
+  working: WorkingOn = { taught: learned, startChapterId: null },
 ): Sky {
   const byChapter = new Map<string, WordEntry[]>();
   for (const entry of entries) {
