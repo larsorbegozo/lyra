@@ -17,6 +17,7 @@ const REMINDER_OFFER_KEY = 'reminder_offer_seen_at';
 const OFF = 'off';
 const START_LEVEL_KEY = 'start_level';
 const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
+const STARTING_GROUPS_KEY = 'starting_group_ids';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
 const ONBOARDING_KEY = 'onboarding_completed_at';
 
@@ -100,6 +101,24 @@ export const loadOnboardingDone = async (db: SqlDatabase): Promise<boolean> =>
 
 export const saveOnboardingDone = (db: SqlDatabase, now: Date): Promise<void> =>
   write(db, ONBOARDING_KEY, now.toISOString(), now);
+
+/**
+ * The groups chosen to start with during onboarding, or null before choosing. Only a draft: the parts open when the first
+ * session starts (`openStarterParts`), so going back in onboarding can still change them.
+ */
+export async function loadStartingGroupIds(db: SqlDatabase): Promise<string[] | null> {
+  const stored = await read(db, STARTING_GROUPS_KEY);
+  if (stored === undefined) return null;
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) && parsed.every((id): id is string => typeof id === 'string') ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export const saveStartingGroupIds = (db: SqlDatabase, groupIds: readonly string[], now: Date): Promise<void> =>
+  write(db, STARTING_GROUPS_KEY, JSON.stringify(groupIds), now);
 
 /** Whether Home's one-time offer of the placement test was already answered. */
 export const loadPlacementOfferSeen = async (db: SqlDatabase): Promise<boolean> =>

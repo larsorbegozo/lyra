@@ -50,6 +50,8 @@ export interface KeyState {
   /** The next part of each group with nothing stored: what a free pick or the placement test can open. */
   pickablePartIds: readonly string[];
   freePicks: number;
+  /** Whether the learner has chosen where to start (a free pick or the placement test); until then nothing is stored. */
+  chosen: boolean;
   keys: number;
   /** Whether finishing one more part would give a key: never when there is already one for every closed part. */
   canEarnKey: boolean;
@@ -103,9 +105,21 @@ export function keyState(
     nextPartIds: firstOfEachGroup((id) => !isOpen(id)),
     pickablePartIds,
     freePicks: Math.max(0, Math.min(FREE_PICKS - opened('starter'), pickablePartIds.length)),
+    chosen,
     keys,
     canEarnKey: keys < locked,
   };
+}
+
+/**
+ * The parts the free picks open for these groups, in the order chosen: the next part still free to pick in each, as many
+ * as there are free picks. A group with nothing left to pick, or unknown, opens none.
+ */
+export function starterPartIds(groups: readonly GroupParts[], state: KeyState, groupIds: readonly string[]): string[] {
+  const pickable = new Set(state.pickablePartIds);
+  return groupIds
+    .flatMap((groupId) => groups.find((group) => group.id === groupId)?.parts.find((part) => pickable.has(part.id))?.id ?? [])
+    .slice(0, state.freePicks);
 }
 
 /** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */

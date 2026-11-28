@@ -166,6 +166,32 @@ export async function listPackLanguages(db: SqlDatabase): Promise<{ packId: stri
   return rows.map((row) => ({ packId: row.id, targetLanguage: row.target_language }));
 }
 
+/** A group as the learner sees it when choosing where to start. */
+export interface StartingGroup {
+  id: string;
+  /** Both in the learner's language. The subtitle is null for a pack installed before groups had one. */
+  title: string;
+  subtitle: string | null;
+  /** One of the groups the pack suggests to a new learner. */
+  suggested: boolean;
+}
+
+/**
+ * The groups of the first installed pack that has any: what a new learner chooses from. The suggested ones come first, so
+ * the cards chosen already are the ones in view, then the rest in the pack's order.
+ */
+export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup[]> {
+  const rows = await db.getAllAsync<{ id: string; title: string; subtitle: string | null; suggested: number }>(
+    `SELECT g.id, g.title, g.subtitle, g.suggested FROM word_groups g
+      WHERE g.deleted_at IS NULL AND g.pack_id = (
+        SELECT g2.pack_id FROM word_groups g2 JOIN word_packs p ON p.id = g2.pack_id
+         WHERE g2.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY g2.pack_id LIMIT 1)
+      ORDER BY g.suggested DESC, g.position`,
+    [],
+  );
+  return rows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle, suggested: row.suggested === 1 }));
+}
+
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */
 export async function getWords(db: SqlDatabase, ids: readonly string[]): Promise<Map<string, StoredWord>> {
   if (ids.length === 0) return new Map();

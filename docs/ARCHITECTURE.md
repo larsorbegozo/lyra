@@ -50,7 +50,7 @@ as versioned files from Supabase Storage.
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
 storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
 from open parts), the screen inside a group, which can spend a key, and the language sky (`/sky`, one star per group;
-`loadLanguageSky` reads `loadPackKeys` and the learned words). Where the rest is not built (choosing the starting groups, spending a key from a list, placement), the app
+`loadLanguageSky` reads `loadPackKeys` and the learned words). Choosing the starting groups is built too (onboarding; `openStarterParts`). Where the rest is not built (spending a key from a list, placement), the app
 still works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
@@ -80,9 +80,13 @@ each suggested group counts as open and nothing is stored for it, so no free pic
 finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
 the placement test can still choose a suggested part.
 
-**To settle when the chooser is built:** choosing ends the rule, so a suggested group left unpicked closes again. A new
-learner chooses before studying, but someone who already studied would see those parts close and lose the keys they had
-not spent from them.
+**The chooser** (built 28 November 2026). Choosing ends the rule, so a suggested group left unpicked closes. Only
+onboarding shows it, before the first session, so the learner has studied nothing yet; a learner who finished
+onboarding before it existed never sees it and keeps the suggested parts open as before. The choice is kept as a draft
+(`starting_group_ids` in `local_settings`) and written as `starter` unlocks when the first session starts
+(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` or `placement` unlock). Group
+subtitles are stored in `word_groups.subtitle` (SQLite migration 16); a pack installed before that has none until its
+next version, and the chooser shows titles alone.
 
 The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
 Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in

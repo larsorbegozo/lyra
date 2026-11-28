@@ -342,4 +342,13 @@ export const MIGRATIONS: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'part_unlocks is append-only'); END;
     `,
   },
+  {
+    version: 16,
+    sql: `
+      -- A line that describes a group when the learner chooses where to start (in the learner's language, like its
+      -- title). Content: filled when a pack is installed; a pack installed before this version has none until its next
+      -- version, and the chooser then shows the title alone.
+      ALTER TABLE word_groups ADD COLUMN subtitle TEXT;
+    `,
+  },
 ];

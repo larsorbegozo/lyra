@@ -1,7 +1,10 @@
-import { UNLOCK_SOURCES, canOpen, keyState } from '@/core/keys';
+import { UNLOCK_SOURCES, canOpen, keyState, starterPartIds } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
+import { localDateOf } from '@/core/time/local-date';
 
+import { getDeviceId } from './device';
 import { loadLearnedWordIds } from './learned-words';
+import { newId } from './new-id';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -108,6 +111,34 @@ export async function openPart(db: SqlDatabase, unlock: PartUnlock): Promise<boo
     opened = true;
   });
   return opened;
+}
+
+/**
+ * Opens the next part of each chosen group with a free pick (`starter`), checked and written in one transaction. Does
+ * nothing once the learner has chosen for this pack, so running it again is harmless (`starterPartIds` has the rules).
+ */
+export async function openStarterParts(
+  db: SqlDatabase,
+  choice: { packId: string; packVersion: number; groupIds: readonly string[] },
+  now: Date,
+): Promise<void> {
+  await withWriteTransaction(db, async () => {
+    const { groups, state } = await loadPackKeys(db, choice.packId);
+    if (state.chosen) return;
+    const deviceId = await getDeviceId(db, now);
+    for (const partId of starterPartIds(groups, state, choice.groupIds)) {
+      await insertPartUnlock(db, {
+        id: await newId(db, now),
+        packId: choice.packId,
+        packVersion: choice.packVersion,
+        partId,
+        source: 'starter',
+        unlockedAt: now.toISOString(),
+        localDate: localDateOf(now),
+        deviceId,
+      });
+    }
+  });
 }
 
 /** The oldest unlocks the server has not received, at most `limit`. */

@@ -469,11 +469,21 @@ keys"); apart from the screen inside a group, the rest of this section describes
   star or a word opens it. A closed part's words are in neither the screen nor its labels.
 - **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
 
-**Choosing the starting groups** (onboarding, after the level step; paper)
+**Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
+28 November 2026)
 
 - Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
   put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
 - Names and subtitles are content in the learner's language, stored in the word pack.
+- Built as "¿Con qué grupos empiezas?" with a line under it ("Elige 3 grupos de palabras. Abrirás más con llaves, que se
+  ganan aprendiendo.") and a `MultiChoiceList` (§11), one card per group, the suggested ones first (so the chosen cards are in view), then
+  the rest in the pack's order. Exactly 3 (every group of a pack with fewer).
+  The button is never disabled: pressing it with fewer chosen says "Elige 3 grupos para seguir.", and choosing a fourth
+  says "Ya tienes 3. Quita uno para elegir otro." (both above the button, where the press was, in a polite live region).
+- The choice is a draft until the first session starts (the size step's "Empezar"), so back still changes it; then the
+  first part of each group opens with a free pick.
+- Only new learners see it. A learner who finished onboarding before it existed keeps the pack's suggested parts open,
+  as before, and their free picks wait for the spend-a-key list.
 
 **Spending a key**
 
@@ -612,6 +622,7 @@ every state with real pack words, in light and dark.
   `bodyStrong` label and an optional `caption` line under it. The chosen card fills `primarySoft`, gets a `primary`
   border and shows a check in room that is always reserved, so choosing never re-wraps the text. Nothing need be chosen
   at first. A radio group for screen readers.
+- **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background (§2, Night screens): one still Skia canvas filling the screen behind its
   content, seeded per screen. Decoration: screen readers skip it.
 - **NightSky:** a decorative sky card (`sky`, `radiusXl`) with 70 stars of three sizes at fixed places, a quarter of them
@@ -688,13 +699,14 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with three steps, each fading in: welcome (`NightSky` with the `MascotSlot` filling the room above "Lyra",
-  one line, `primary` "Empezar" and `ghost` "Ya tengo cuenta"), level (`ChoiceList`, "Empiezo de cero" already chosen)
+- One screen with four steps, each fading in: welcome (`NightSky` with the `MascotSlot` filling the room above "Lyra",
+  one line, `primary` "Empezar" and `ghost` "Ya tengo cuenta"), level (`ChoiceList`, "Empiezo de cero" already chosen),
+  the groups to start with (§9, "Choosing the starting groups"; left out for a pack without groups)
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
-- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
-  or, once the size was chosen, back in the first session.
+- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,
+  the size step, or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
   size step; answers already given are kept. Its results have one button, "Seguir". Onboarding counts as finished as
   soon as those results show.

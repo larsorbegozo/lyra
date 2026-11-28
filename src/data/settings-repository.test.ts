@@ -1,5 +1,12 @@
 import { migrate } from './migrate';
-import { loadPreferences, loadSessionSize, savePreference, saveSessionSize } from './settings-repository';
+import {
+  loadPreferences,
+  loadSessionSize,
+  loadStartingGroupIds,
+  savePreference,
+  saveSessionSize,
+  saveStartingGroupIds,
+} from './settings-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
 
@@ -29,6 +36,27 @@ describe('session size setting', () => {
       `INSERT INTO local_settings (key, value, updated_at) VALUES ('session_size', '25', '2026-01-01T00:00:00.000Z')`,
     );
     expect(await loadSessionSize(db)).toBe(20);
+  });
+});
+
+describe('starting groups draft', () => {
+  it('is null before choosing and keeps the latest choice', async () => {
+    const db = await database();
+    expect(await loadStartingGroupIds(db)).toBeNull();
+    await saveStartingGroupIds(db, ['en:es/a', 'en:es/b'], now);
+    expect(await loadStartingGroupIds(db)).toEqual(['en:es/a', 'en:es/b']);
+  });
+
+  it('reads a stored value that is not a list of ids as no choice', async () => {
+    const db = await database();
+    for (const value of ['nope', '[1, 2]', '{"a": 1}']) {
+      await db.runAsync(
+        `INSERT INTO local_settings (key, value, updated_at) VALUES ('starting_group_ids', ?, '2026-01-01T00:00:00.000Z')
+         ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
+        [value],
+      );
+      expect(await loadStartingGroupIds(db)).toBeNull();
+    }
   });
 });
 

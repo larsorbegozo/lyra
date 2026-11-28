@@ -10,6 +10,7 @@ import {
   loadSessionSize,
   loadStartLevel,
   saveSessionSize,
+  saveStartingGroupIds,
   saveStartLevel,
 } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -103,6 +104,15 @@ async function show(prepare?: (db: SqlDatabase) => Promise<void>): Promise<SqlDa
 const press = (name: string, role: 'button' | 'radio' = 'button') =>
   fireEvent.press(screen.getByRole(role, { name }));
 
+const pack = BUNDLED_PACKS[0]!;
+const titleOf = (id: string) => pack.groups.find((group) => group.id === id)!.title;
+const suggested = pack.starterGroupIds.map(titleOf);
+const others = pack.groups.filter((group) => !pack.starterGroupIds.includes(group.id)).map((group) => group.title);
+/** A group's card, whose label is its title and its subtitle. */
+const groupCard = (title: string) => screen.getByRole('checkbox', { name: new RegExp(`^${title}\\. `) });
+const starterParts = (db: SqlDatabase) =>
+  db.getAllAsync<{ part_id: string }>("SELECT part_id FROM part_unlocks WHERE source = 'starter' ORDER BY part_id", []);
+
 describe('OnboardingScreen', () => {
   it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
@@ -120,6 +130,13 @@ describe('OnboardingScreen', () => {
     await waitFor(async () => expect(await loadStartLevel(db)).toBe('know-some'));
     await press('onContinue');
 
+    // The groups the pack suggests are chosen already; nothing opens until the first session starts.
+    expect(screen.getByText('¿Con qué grupos empiezas?')).toBeOnTheScreen();
+    for (const title of suggested) expect(groupCard(title)).toBeChecked();
+    for (const title of others) expect(groupCard(title)).not.toBeChecked();
+    await press('Empezar con estos 3');
+    expect(await starterParts(db)).toEqual([]);
+
     expect(await screen.findByText('Unos 5 minutos.')).toBeOnTheScreen();
     expect(await loadOnboardingDone(db)).toBe(false);
     await press('10', 'radio');
@@ -128,6 +145,9 @@ describe('OnboardingScreen', () => {
 
     expect(await screen.findByText('session of 8')).toBeOnTheScreen();
     expect(await loadSessionSize(db)).toBe(10);
+    expect((await starterParts(db)).map(({ part_id }) => part_id)).toEqual(
+      pack.starterGroupIds.map((id) => `en:es/${pack.groups.find((group) => group.id === id)!.parts[0]!.id}`).sort(),
+    );
     expect(await loadOnboardingDone(db)).toBe(false);
   });
 
@@ -177,7 +197,7 @@ describe('OnboardingScreen', () => {
     await press('Sé algo. Haces una prueba corta para empezar en tu nivel.', 'radio');
     await press('Seguir');
     await press('onFromZero');
-    expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+    expect(await screen.findByText('¿Con qué grupos empiezas?')).toBeOnTheScreen();
     expect(await loadStartLevel(db)).toBe('from-zero');
   });
 
@@ -201,8 +221,35 @@ describe('OnboardingScreen', () => {
     await waitFor(async () => expect(await loadOnboardingDone(db)).toBe(true));
   });
 
+  it('lets the groups be changed, and says why a press did nothing', async () => {
+    const db = await show((db) => saveStartLevel(db, 'from-zero', new Date()));
+    await screen.findByText('¿Con qué grupos empiezas?');
+
+    await fireEvent.press(groupCard(others[0]!));
+    expect(screen.getByText('Ya tienes 3. Quita uno para elegir otro.')).toBeOnTheScreen();
+    expect(groupCard(others[0]!)).not.toBeChecked();
+
+    await fireEvent.press(groupCard(suggested[0]!));
+    await press('Empezar con estos 3');
+    expect(screen.getByText('Elige 3 grupos para seguir.')).toBeOnTheScreen();
+
+    await fireEvent.press(groupCard(others[0]!));
+    await press('Empezar con estos 3');
+    await press('Empezar', 'button');
+    await screen.findByText(/^session of/);
+    const opened = (await starterParts(db)).map(({ part_id }) => part_id);
+    const firstPart = (title: string) =>
+      `en:es/${pack.groups.find((group) => group.title === title)!.parts[0]!.id}`;
+    expect(opened).toContain(firstPart(others[0]!));
+    expect(opened).not.toContain(firstPart(suggested[0]!));
+    expect(opened).toHaveLength(3);
+  });
+
   it('resumes after the level when it was already chosen, and goes back one step at a time', async () => {
-    await show((db) => saveStartLevel(db, 'know-some', new Date()));
+    await show(async (db) => {
+      await saveStartLevel(db, 'know-some', new Date());
+      await saveStartingGroupIds(db, pack.starterGroupIds.map((id) => `en:es/${id}`), new Date());
+    });
     expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
 
     let handled: boolean | null | undefined;
@@ -210,6 +257,12 @@ describe('OnboardingScreen', () => {
       handled = pressBack();
     });
     expect(handled).toBe(true);
+    expect(screen.getByText('¿Con qué grupos empiezas?')).toBeOnTheScreen();
+    for (const title of suggested) expect(groupCard(title)).toBeChecked();
+
+    await act(async () => {
+      handled = pressBack();
+    });
     expect(screen.getByRole('radio', { name: /^Sé algo/ })).toBeChecked();
 
     await press('Atrás');
