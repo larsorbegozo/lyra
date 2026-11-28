@@ -174,21 +174,6 @@ export async function listWordGroups(
   }));
 }
 
-/** The group of each chapter that has one, by chapter id: the group of the chapter's first word. */
-export async function listChapterGroups(db: SqlDatabase): Promise<Map<string, WordGroup>> {
-  const rows = await db.getAllAsync<{ chapter_id: string; id: string; title: string }>(
-    `SELECT w.chapter_id, g.id, g.title FROM words w
-       JOIN word_parts p ON p.id = w.part_id
-       JOIN word_groups g ON g.id = p.group_id
-      WHERE w.deleted_at IS NULL AND w.chapter_id IS NOT NULL AND g.deleted_at IS NULL
-      ORDER BY w.pack_id, w.position`,
-    [],
-  );
-  const groups = new Map<string, WordGroup>();
-  for (const { chapter_id, id, title } of rows) if (!groups.has(chapter_id)) groups.set(chapter_id, { id, title });
-  return groups;
-}
-
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */
 export async function getWords(db: SqlDatabase, ids: readonly string[]): Promise<Map<string, StoredWord>> {
   if (ids.length === 0) return new Map();

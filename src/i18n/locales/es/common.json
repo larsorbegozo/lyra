@@ -308,7 +308,8 @@
       "strong": "Casi toda aprendida",
       "complete": "Toda aprendida"
     },
-    "chapter": "Capítulo {{current}} de {{total}}"
+    "chapter": "Capítulo {{current}} de {{total}}",
+    "partTitle": "{{group}} · parte {{part}}"
   },
   "group": {
     "back": "Volver",

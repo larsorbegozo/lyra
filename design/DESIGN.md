@@ -501,7 +501,10 @@ keys"); apart from the screen inside a group, the rest of this section describes
   80%); that star inside a tilted gold orbit with a `starlight` point (all learned). `src/ui/group-star.tsx`.
 - One Skia canvas for every star (20 with the first pack); the names and the 48dp+ buttons are ordinary views over it. Nothing
   animates.
-- Home's sky card and the session results still show the chapter's constellation, not yet the part being studied.
+- Home's sky card and the session results show the **part being studied** (built 28 November 2026): of the open parts not
+  finished, the one with the word most recently taught, else the first of them, else the last open part. The caption is
+  "Verbos · parte 2 · 3 de 25" on Home and "Verbos · parte 2" on the results; the results show the part the session
+  brightened most, or the part being studied when that ties. Pressing Home's card still opens the language sky.
 
 **To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
 
@@ -804,7 +807,7 @@ words, quiet), daily goal progress. Nothing else above the fold.
 **Night (27 November 2026):** Home is a night screen (§2): the constellation floats on the screen's star field with no card.
 
 **Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
-live, "Capítulo 3 de 20" under it; pressing it opens the sky), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
+live, "Capítulo 3 de 20" under it; pressing it opens the sky; since 28 November 2026 the part being studied, §9), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
 shows in its place while it loads or when no words are installed.
 
 **Phase 4 Home** (built 24 November 2026): the brand ("Lyra" in `display`, the tagline in `textMuted`), the Aprender card
@@ -992,10 +995,8 @@ phone starts at 20 again. Each segment reads as "20 respuestas al día" to a scr
 
 ### Constelación (the sky, built 25 November 2026)
 
-A night screen (§2). Reached by pressing the constellation on Home. A title, a chapter pager (a chevron `IconButton` each side of the chapter's title, with "Capítulo 3 de 21" under it),
-the chapter's constellation (live, tappable) and the chapter's words as the same rows as the word list (§14 Learn).
-It opens on the chapter you are working on. The whole sky of all packs and a pack view with its chapters join it when more
-than one pack exists.
+A night screen (§2). Reached by pressing the constellation on Home. Since 27 November 2026 it is the language sky (§9,
+"The language sky"): one star per group, which opens the group. It replaced a chapter pager.
 
 ### Session results
 
@@ -1003,7 +1004,7 @@ A night screen (§2). The chapter's constellation; the stars practiced in this s
 static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
 Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Otra sesión" if more is available).
 
-**Built 25 November 2026, as decided with Lars:** the title ("Sesión completa"), the constellation with the chapter's title under
+**Built 25 November 2026, as decided with Lars** (since 28 November 2026 a part, not a chapter, §9): the title ("Sesión completa"), the constellation with the chapter's title under
 it, then "N de M a la primera", "N palabras nuevas" and "N palabras avanzaron de estado" (a line with a count of 0 is left out);
 when the next reviews are due and the streak join in a later change. Each star the session brightened takes a step of
 `duration.slow`, whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); in each step the line joining the star to

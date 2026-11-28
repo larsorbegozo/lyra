@@ -3,7 +3,7 @@ import { loadPlacement } from '@/data/placement-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { loadCheckWordIds, QUICK_CHECK_EXERCISE } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
-import { listAllWords, listChapterGroups, listChapters } from '@/data/word-repository';
+import { listAllWords, listChapters } from '@/data/word-repository';
 
 import { buildEntries } from '../vocabulary/word-entries';
 import { buildSky } from './sky';
@@ -11,10 +11,9 @@ import type { Sky } from './sky';
 
 /** The whole sky as it is in the database right now. */
 export async function loadSky(db: SqlDatabase): Promise<Sky> {
-  const [words, chapters, chapterGroups, cards, events, checks] = await Promise.all([
+  const [words, chapters, cards, events, checks] = await Promise.all([
     listAllWords(db),
     listChapters(db),
-    listChapterGroups(db),
     listCards(db),
     listReviewEvents(db),
     loadCheckWordIds(db),
@@ -37,6 +36,5 @@ export async function loadSky(db: SqlDatabase): Promise<Sky> {
     learned,
     chapters,
     { taught: learned.filter((wordId) => !aside.has(wordId)), startChapterId: placement?.startChapterId ?? null },
-    chapterGroups,
   );
 }

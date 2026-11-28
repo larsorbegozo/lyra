@@ -6,7 +6,7 @@ import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 import { openSessionRunner } from '@/features/games/session-runner';
-import { FIRST_LESSON_CHAPTER } from '@/features/games/test-first-lesson';
+import { FIRST_LESSON_PART } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -25,7 +25,7 @@ jest.mock('expo-router', () => {
   };
 });
 
-const taught = FIRST_LESSON_CHAPTER;
+const taught = FIRST_LESSON_PART;
 
 async function database(learn: number) {
   const db = createTestDatabase();
@@ -52,15 +52,15 @@ async function database(learn: number) {
 describe('SkyCard', () => {
   beforeEach(() => jest.mocked(router.push).mockClear());
 
-  it('shows the current chapter on Home and opens the sky when pressed', async () => {
+  it('shows the part being studied on Home and opens the sky when pressed', async () => {
     await database(2);
     await renderThemed(<SkyCard />);
     const card = await screen.findByRole('button', {
-      name: /Toca para abrir tu cielo/,
+      name: `${taught.groupTitle}, parte ${taught.number}: 2 de ${taught.wordIds.length} estrellas encendidas. Toca para abrir tu cielo.`,
     });
     // The caption repeats what the button's label already says, so a screen reader skips it.
     expect(
-      screen.getByText(`${taught.title} · 2 de ${taught.wordIds.length}`, {
+      screen.getByText(`${taught.groupTitle} · parte ${taught.number} · 2 de ${taught.wordIds.length}`, {
         includeHiddenElements: true,
       }),
     ).toBeOnTheScreen();

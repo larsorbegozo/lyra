@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { skyLabel } from '@/features/constellation/sky-label';
+import { partLabel, partTitle } from '@/features/constellation/part-label';
 import { Constellation } from '@/ui/constellation';
 import { Icon } from '@/ui/icon';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
@@ -28,14 +28,14 @@ interface SessionResultsProps {
 }
 
 /**
- * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the chapter's constellation, its stars
+ * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the constellation of the part studied, its stars
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
  * session gained, the week's streak, and the buttons.
  */
 export function SessionResults({ correct, total, summary, day, offer, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
-  const chapter = summary?.sky?.chapter;
+  const part = summary?.sky?.part;
   const number = new Intl.NumberFormat(i18n.language);
   const pills = [
     summary !== null && summary.newWords > 0 && (
@@ -52,14 +52,14 @@ export function SessionResults({ correct, total, summary, day, offer, actions }:
       <ThemedText variant="label" color="starText" accessibilityRole="header" style={styles.centered}>
         {t('study.complete')}
       </ThemedText>
-      {chapter !== undefined && (
+      {part !== undefined && (
         // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
         <Pressable onPress={skip} accessible={false} style={styles.hero}>
           <Constellation
-            stars={chapter.stars}
-            lines={chapter.lines}
+            stars={part.stars}
+            lines={part.lines}
             reveal={reveal}
-            accessibilityLabel={skyLabel(t, chapter)}
+            accessibilityLabel={partLabel(t, part)}
           />
         </Pressable>
       )}
@@ -75,9 +75,9 @@ export function SessionResults({ correct, total, summary, day, offer, actions }:
         </ThemedText>
       </View>
       {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
-      {chapter !== undefined && (
+      {part !== undefined && (
         <ThemedText variant="caption" color="textMuted" style={styles.centered}>
-          {chapter.title}
+          {partTitle(t, part)}
         </ThemedText>
       )}
       {day !== null && <StreakBlock day={day} />}

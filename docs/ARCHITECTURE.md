@@ -85,8 +85,10 @@ learner chooses before studying, but someone who already studied would see those
 not spent from them.
 
 The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
-Home's sky card and the session results still draw the chapter's constellation (`loadSky`, `buildSky`), not the part being
-studied; so does the placement test. Moving them to the part is the next step, after which the chapter sky data can go.
+Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
+`src/features/constellation/parts-sky.ts`): of the open parts not finished, the one holding the word most recently taught
+(quick checks aside), else the first of them, else the last open part. Only the placement test still draws chapters
+(`loadSky`, `buildSky`); that data goes once the placement test opens parts.
 
 **Opening and keys.**
 

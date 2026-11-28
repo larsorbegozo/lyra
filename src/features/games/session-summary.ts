@@ -1,29 +1,33 @@
 import { sessionGains, sessionReveal } from '@/core/constellation';
 import type { RevealStep, SessionGains } from '@/core/constellation';
-import type { WordState } from '@/core/learning';
-import type { Sky, SkyChapter } from '@/features/constellation/sky';
+import type { PartsSky, SkyPart } from '@/features/constellation/parts-sky';
 
-/** The constellation the results screen shows, and the stars of it that this session lit or brightened. */
+/** The part the results screen shows, and the stars of it that this session lit or brightened. */
 export interface ResultsSky {
-  chapter: SkyChapter;
+  part: SkyPart;
   steps: RevealStep[];
 }
 
 export interface SessionSummary extends SessionGains {
-  /** Null when the sky has no chapter to show (no words are installed). */
+  /** Null when there is no part to show (none is open, or no words are installed). */
   sky: ResultsSky | null;
 }
 
-const statesOf = (sky: Sky): Map<string, WordState> =>
-  new Map(sky.chapters.flatMap((chapter) => chapter.entries.map(({ word, state }) => [word.id, state] as const)));
-
 /**
- * What a session did, from the sky before its first answer and after its last. `answered` lists the words it asked, in the
- * order they were first answered: the stars brighten in that order.
+ * What a session did, from the open parts before its first answer and after its last. `answered` lists the words it
+ * asked, in the order they were first answered: the stars brighten in that order. The part shown is the one the session
+ * brightened most, or the part being studied when that ties (design/DESIGN.md §9).
  */
-export function summarizeSession(before: Sky, after: Sky, answered: readonly string[]): SessionSummary {
-  const gains = sessionGains(statesOf(before), statesOf(after), answered);
-  const { chapter, steps } = sessionReveal(before.chapters, after.chapters, answered, after.current);
-  const shown = after.chapters[chapter];
-  return { ...gains, sky: shown === undefined ? null : { chapter: shown, steps } };
+export function summarizeSession(before: PartsSky, after: PartsSky, answered: readonly string[]): SessionSummary {
+  const gains = sessionGains(before.states, after.states, answered);
+  // Matched by id, so a part opened between the two (none is, today, while studying) starts from no sky.
+  const was = new Map(before.parts.map((part) => [part.id, part]));
+  const { chapter, steps } = sessionReveal(
+    after.parts.map((part) => was.get(part.id)),
+    after.parts,
+    answered,
+    after.current,
+  );
+  const shown = after.parts[chapter];
+  return { ...gains, sky: shown === undefined ? null : { part: shown, steps } };
 }

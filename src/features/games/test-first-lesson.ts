@@ -14,6 +14,15 @@ const firstParts = new Set(
 export const FIRST_LESSON_INDEX = pack!.chapters.findIndex((chapter) => chapter.wordIds.some((id) => firstParts.has(id)));
 export const FIRST_LESSON_CHAPTER = pack!.chapters[FIRST_LESSON_INDEX]!;
 
+/** The part holding the first word taught, with its group's title and its number in the group. */
+const firstId = FIRST_LESSON_CHAPTER.wordIds.find((wordId) => firstParts.has(wordId));
+const firstGroup = pack!.groups.find((group) => group.parts.some((part) => part.wordIds.includes(firstId!)))!;
+export const FIRST_LESSON_PART = {
+  groupTitle: firstGroup.title,
+  number: firstGroup.parts.findIndex((part) => part.wordIds.includes(firstId!)) + 1,
+  wordIds: firstGroup.parts.find((part) => part.wordIds.includes(firstId!))!.wordIds,
+};
+
 /** The first word a new learner is taught, as the database stores it. */
 export async function firstTaughtWord(db: SqlDatabase): Promise<StoredWord> {
   const id = FIRST_LESSON_CHAPTER.wordIds.find((wordId) => firstParts.has(wordId));

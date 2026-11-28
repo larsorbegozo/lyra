@@ -28,9 +28,11 @@ const LEARNING: StarLook = { state: 'learning', due: false };
 const summary = (gains: { newWords: number; movedUp: number }, steps = 1): SessionSummary => ({
   ...gains,
   sky: {
-    chapter: {
-      id: 'c',
-      title: 'Casa y comida 1',
+    part: {
+      id: 'p',
+      groupId: 'g',
+      groupTitle: 'Casa',
+      number: 2,
       entries: [
         { word: word('a'), state: 'learning', due: false, toCheck: false },
         { word: word('b'), state: 'new', due: false, toCheck: false },
@@ -40,27 +42,40 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
         { id: 'b', x: 0.6, y: 0.5, state: 'new', due: false },
       ],
       lines: [],
-      group: null,
     },
     steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
   },
 });
 
 describe('SessionResults', () => {
-  it('shows the answers, the chapter\'s sky as it ends, its title and what the session gained', async () => {
-    await renderThemed(<SessionResults correct={7} total={10} summary={summary({ newWords: 5, movedUp: 1 })} day={null} actions={null} />);
+  it("shows the answers, the part's sky as it ends, its title and what the session gained", async () => {
+    await renderThemed(
+      <SessionResults
+        correct={7}
+        total={10}
+        summary={summary({ newWords: 5, movedUp: 1 })}
+        day={null}
+        actions={null}
+      />,
+    );
     expect(screen.getByRole('header', { name: 'Sesión completa' })).toBeOnTheScreen();
     expect(screen.getByLabelText('7 de 10 a la primera.')).toBeOnTheScreen();
     expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
     expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
-    expect(screen.getByText('Casa y comida 1')).toBeOnTheScreen();
-    expect(
-      screen.getByRole('image', { name: 'Constelación de Casa y comida 1: 1 de 2 estrellas encendida' }),
-    ).toBeOnTheScreen();
+    expect(screen.getByText('Casa · parte 2')).toBeOnTheScreen();
+    expect(screen.getByRole('image', { name: 'Casa, parte 2: 1 de 2 estrellas encendida' })).toBeOnTheScreen();
   });
 
   it('says nothing about a gain of zero', async () => {
-    await renderThemed(<SessionResults correct={3} total={3} summary={summary({ newWords: 0, movedUp: 0 }, 0)} day={null} actions={null} />);
+    await renderThemed(
+      <SessionResults
+        correct={3}
+        total={3}
+        summary={summary({ newWords: 0, movedUp: 0 }, 0)}
+        day={null}
+        actions={null}
+      />,
+    );
     expect(screen.queryByText(/nueva|subi/)).toBeNull();
   });
 

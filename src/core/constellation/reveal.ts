@@ -62,10 +62,10 @@ export interface SessionReveal {
 /**
  * The chapter whose constellation the results screen shows: the one the session brightened the most, or `current` (the
  * chapter being worked on) when that ties. With nothing brightened, it is `current` with no steps. `before` and `after`
- * list the same chapters in the same order.
+ * list the same chapters in the same order; a chapter with no sky before the session is undefined in `before`.
  */
 export function sessionReveal(
-  before: readonly ChapterSky[],
+  before: readonly (ChapterSky | undefined)[],
   after: readonly ChapterSky[],
   answered: readonly string[],
   current: number,
