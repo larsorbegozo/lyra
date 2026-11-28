@@ -4,8 +4,13 @@
 # Format: `## topic id.level | Title`, then the chapter's words, easiest first.
 
 ## connectors.1 | Conectores y palabras comodín 1
+so
+if
+all
 more
 when
+about
+some
 very
 other
 way
@@ -19,13 +24,14 @@ where
 even
 thing
 many
-too
-own
-really
-both
-still
 
 ## verbs.1 | Verbos 1
+go
+get
+see
+know
+like
+make
 use
 take
 come
@@ -40,12 +46,6 @@ put
 change
 help
 meet
-leave
-end
-start
-live
-let
-seem
 
 ## adjectives.1 | Adjetivos 1
 different
@@ -55,6 +55,7 @@ important
 right#correct
 long
 same
+great
 old
 high
 little
@@ -66,15 +67,17 @@ real
 clear
 young
 bad
-sure
-hard
+low
 
 ## when.1 | Cuándo 1
+now
+then
 first
 after
 second
 last
 before
+late
 next
 never
 again
@@ -83,7 +86,9 @@ during
 always
 early
 until
+once
 often
+ever
 soon
 already
 ago
@@ -93,21 +98,8 @@ finally
 usually
 suddenly
 
-## school.1 | Escuela y estudio 1
-number
-write
-school
-book
-read
-class
-history
-learn
-story
-paper
-teacher
-teach
-
 ## talk.1 | Hablar y preguntar 1
+say
 tell
 call
 show
@@ -115,38 +107,67 @@ ask
 talk
 hear
 word
+yes
 question
 thank
 speak
 phone
+describe
+explain
 answer
 letter
 agree
-news
-listen
-ring#sound
+mention
+please
 
-## where.1 | Dónde 1
-back#return
-here
-right#side
-around
-under
-far
-side
-across
-toward
-near
-above
-behind
-outside
-inside
-below
-beyond
-middle
+## money-work.1 | Dinero y trabajo 1
+company
+problem
+work
+market
+pay
+money
+office
+job
+buy
+business
+cost
+spend
+price
+sale
+law
+sell
+war
+shop
+bank
+customer
+
+## people.1 | Personas y familia 1
+group
+family
+people
+man
+child
+person
+member
+woman
+name
+friend
+mother
+team
+girl
+father
+someone
+police
+boy
+couple
+wife
+son
 
 ## mind.1 | Mente y emociones 1
+think
 mean
+idea
 feel
 love
 decide
@@ -159,12 +180,63 @@ remember
 enjoy
 happy
 wish
+surprise
+realize
 worry
+forget
 sorry
-fear
-dream
+
+## where.1 | Dónde 1
+up
+back#return
+here
+right#side
+down
+around
+under
+far
+side
+across
+toward
+near
+above
+front
+behind
+outside
+inside
+below
+beyond
+middle
+ahead
+
+## school.1 | Escuela y estudio 1
+number
+study
+example
+student
+write
+information
+school
+book
+read
+class
+history
+learn
+story
+test
+list
+language
+paper
+page
+teacher
+teach
+science
+university
+count
+lesson
 
 ## time.1 | Tiempo 1
+time
 year
 day
 week
@@ -186,30 +258,30 @@ season
 weekend
 afternoon
 
-## money-work.1 | Dinero y trabajo 1
-company
-problem
-work
-pay
-money
-office
-job
-buy
-spend
-price
-law
-sell
-war
-shop
-bank
-save
-poor
-card
-rich
-cheap
-expensive
+## body.1 | Cuerpo y salud 1
+back#body
+life
+hand
+face
+head
+eye
+body
+die
+patient
+health
+death
+rest
+foot
+arm
+laugh
+heart
+doctor
+hospital
+sleep
+touch
 
 ## places.1 | Lugares y viajes 1
+area
 place
 train
 world
@@ -223,36 +295,21 @@ drive
 space
 road
 travel
+station
+arrive
 street
+hotel
 mile
 bus
 village
 church
 trip
-
-## people.1 | Personas y familia 1
-family
-people
-man
-child
-member
-woman
-friend
-mother
-team
-girl
-father
-someone
-boy
-wife
-son
-everyone
-guy
-marry
-husband
-brother
-baby
-sister
+ride
+ship
+plane
+boat
+bridge
+bike
 
 ## arts.1 | Arte, juegos y ocio 1
 play#game
@@ -261,6 +318,7 @@ music
 film
 party
 computer
+win
 game
 sport
 draw
@@ -269,59 +327,65 @@ park
 picture
 paint
 television
+player
+match
 sing
+fun
+radio
+video
+band
 song
 dance
 newspaper
 magazine
+gift
 
-## home-food.1 | Casa y comida 1
+## home.1 | Casa 1
 home
 house
 room
-water
 light#lamp
-food
 table
-eat
 door
-wear
 fire
-drink
+key
 bed
+wall
 window
 floor
-restaurant
 box
 clean
 seat
 clock
-ring#jewelry
-clothes
 garden
+glass
+chair
+kitchen
+cup
+bottle
+plate
 
-## body.1 | Cuerpo y salud 1
-back#body
-life
-hand
-head
-eye
-body
-die
-death
-rest
-foot
-arm
-laugh
-heart
-doctor
-sleep
-touch
-hair
-dead
-weight
-smile
-sick
+## nature.1 | Naturaleza y animales 1
+air
+animal
+plant
+field
+tree
+fish
+star
+fly#insect
+dog
+rock
+sea
+farm
+mountain
+horse
+river
+bird
+beach
+flower
+forest
+cat
 
 ## colors.1 | Colores y formas 1
 line
@@ -329,41 +393,210 @@ color
 top
 black
 white
+round
+size
 red
 blue
 dark
 green
 shape
+flat
 edge
 corner
+square
+circle
+yellow
+gray
+brown
+pink
+orange
 
-## nature.1 | Naturaleza y animales 1
-air
-animal
-plant
-tree
-fish
-star
+## food.1 | Comida y bebida 1
+water
+food
+eat
+drink
+restaurant
+dinner
+cook
+coffee
+lunch
+egg
+tea
+fruit
+milk
+breakfast
+meat
+bread
+chicken
+
+## weather.1 | Clima 1
 cold
-fly#insect
 hot
-dog
-rock
-sea
+wind
+warm
+weather
+rain
+sun
+ice
+sky
+storm
+snow
+cloud
+
+## clothes.1 | Ropa 1
+wear
+dress
+ring#jewelry
+clothes
+bag
+shoe
+hat
+coat
+pocket
+shirt
+jacket
+
+## connectors.2 | Conectores y palabras comodín 2
+too
+own
+really
+both
+still
+why
+each
+between
+while
+another
+few
+something
+probably
+however
+without
+though
+less
+against
+enough
+quite
 
 ## verbs.2 | Verbos 2
+leave
+end
+start
+live
+become
+let
+seem
 keep
 run
 turn
 move
 bring
+follow
 open
 hold
 build
 type
+offer
+close
+happen
+
+## adjectives.2 | Adjetivos 2
+sure
+hard
+whole
+special
+light#weight
+free
+easy
+full
+short
+common
+strong
+nice
+simple
+necessary
+wrong
+fast
+foreign
+normal
+wide
+ready
+
+## talk.2 | Hablar y preguntar 2
+news
+lie
+listen
+voice
+promise
+message
+invite
+conversation
+ring#sound
+advice
+joke
+
+## money-work.2 | Dinero y trabajo 2
+save
+poor
+worker
+card
+dollar
+earn
+rich
+cheap
+expensive
+boss
+
+## mind.2 | Mente y emociones 2
+fear
+imagine
+memory
+prefer
+guess
+dream
+funny
+afraid
+sad
+angry
+lucky
+
+## body.2 | Cuerpo y salud 2
+hair
+dead
+weight
+smile
+blood
+leg
+pain
+mouth
+finger
+ear
+sick
+tooth
+nose
+
+## people.2 | Personas y familia 2
+everyone
+guy
+marry
+husband
+brother
+baby
+daughter
+sister
+neighbor
+kiss
+cousin
+grandmother
+uncle
+aunt
+
+## verbs.3 | Verbos 3
 pass
 level
 support
+lose
 stand
 fall
 send
@@ -372,22 +605,18 @@ grow
 watch
 walk
 stay
+sit
+stop
+return
+break#pause
+break#snap
+reach
+wait
+add
 
-## connectors.2 | Conectores y palabras comodín 2
-why
-each
-between
-while
-another
-few
-however
-without
-though
-less
-against
-enough
-quite
+## connectors.3 | Conectores y palabras comodín 3
 almost
+actually
 together
 nothing
 several
@@ -397,41 +626,40 @@ everything
 therefore
 instead
 piece
+except
 quickly
 easily
 
-## adjectives.2 | Adjetivos 2
-whole
-special
-light#weight
-free
-easy
-full
-short
-strong
-nice
-wrong
-fast
-wide
-ready
+## adjectives.3 | Adjetivos 3
 deep
 beautiful
+huge
+famous
+favorite
+useful
 safe
 heavy
+busy
 quiet
 dangerous
 loud
 
-## verbs.3 | Verbos 3
-sit
-stop
-break#pause
-break#snap
-reach
-wait
-add
+## verbs.4 | Verbos 4
 cut
 join
 pick
+check
+finish
+drop
+notice
+hit
+catch
+fail
+enter
+pull
+fill
 throw
+push
 fly#move
+fix
+remove

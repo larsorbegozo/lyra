@@ -29,6 +29,18 @@ everyone
 member*
 team
 marry
+person*
+daughter
+couple
+police*
+neighbor
+name
+group*
+cousin
+uncle
+aunt
+grandmother
+kiss
 
 ## body | Cuerpo y salud
 head
@@ -52,8 +64,20 @@ touch
 rest
 weight
 life
+face
+leg
+blood
+health
+patient*
+hospital*
+pain
+mouth
+nose
+ear
+tooth
+finger
 
-## home-food | Casa y comida
+## home | Casa
 home
 house
 room
@@ -69,14 +93,46 @@ clock
 light#lamp
 clean
 fire
+chair
+wall
+key
+kitchen
+glass
+cup
+plate
+bottle
+
+## food | Comida y bebida
 food
 eat
 drink
 water
 restaurant*
+bread
+milk
+egg
+meat
+coffee*
+tea*
+breakfast
+dinner
+lunch
+cook
+fruit*
+chicken
+
+## clothes | Ropa
 clothes
 wear
 ring#jewelry
+dress
+shirt
+shoe
+hat
+coat
+bag
+pocket
+jacket
 
 ## money-work | Dinero y trabajo
 money
@@ -100,6 +156,15 @@ save
 law
 war
 problem*
+business
+market*
+cost
+sale
+customer
+worker
+boss
+dollar*
+earn
 
 ## school | Escuela y estudio
 school
@@ -114,6 +179,18 @@ paper
 story
 history*
 number*
+student*
+study*
+test
+example*
+language
+information*
+science*
+university*
+page*
+list*
+lesson*
+count
 
 ## talk | Hablar y preguntar
 tell
@@ -133,6 +210,20 @@ word
 letter
 show
 ring#sound
+say
+explain*
+describe*
+mention*
+promise*
+invite*
+message*
+conversation*
+voice
+advice
+joke
+yes
+please
+lie
 
 ## mind | Mente y emociones
 mind
@@ -152,8 +243,23 @@ enjoy
 dream
 understand
 mean
+think
+forget
+imagine*
+prefer*
+guess
+realize
+idea*
+surprise*
+memory*
+angry
+sad
+afraid
+funny
+lucky
 
 ## time | Tiempo
+time
 year
 day
 week
@@ -195,6 +301,16 @@ drive
 mile*
 place
 space*
+area*
+station*
+hotel*
+ship
+boat
+plane
+bike
+bridge
+arrive
+ride
 
 ## nature | Naturaleza y animales
 animal*
@@ -207,8 +323,30 @@ rock
 star
 air*
 sea
+river
+mountain*
+forest
+bird
+cat
+horse
+flower
+beach
+field
+farm
+
+## weather | Clima
 hot
 cold
+weather
+wind
+rain
+snow
+sun
+cloud
+sky
+storm*
+ice
+warm
 
 ## arts | Arte, juegos y ocio
 music*
@@ -230,6 +368,14 @@ magazine
 newspaper
 park*
 computer*
+video*
+radio*
+band*
+match
+win
+player
+fun
+gift
 
 ## colors | Colores y formas
 color*
@@ -244,6 +390,16 @@ line*
 edge
 top
 corner
+yellow
+brown
+orange*
+pink
+gray
+circle*
+square
+round
+size
+flat
 
 ## where | Dónde
 here
@@ -263,6 +419,10 @@ side
 middle
 back#return
 right#side
+up
+down
+front
+ahead
 
 ## when | Cuándo
 before
@@ -287,6 +447,11 @@ first
 second*
 next
 half
+now
+then
+once
+ever
+late
 
 ## connectors | Conectores y palabras comodín
 more
@@ -334,6 +499,15 @@ piece
 quickly
 easily
 together
+so
+all
+if
+about
+something
+some
+probably*
+actually
+except*
 
 ## adjectives | Adjetivos
 good
@@ -376,6 +550,18 @@ whole
 clear*
 wrong
 right#correct
+great
+low
+common*
+foreign
+simple*
+normal*
+huge
+useful
+famous*
+favorite*
+necessary*
+busy
 
 ## verbs | Verbos
 take
@@ -430,3 +616,29 @@ plan*
 support
 level
 type*
+go
+know
+get
+make
+see
+become
+follow
+happen
+offer
+lose
+check
+finish
+notice
+catch
+hit
+fail
+enter
+pull
+push
+remove
+fill
+drop
+close
+like
+return
+fix

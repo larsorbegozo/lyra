@@ -28,7 +28,7 @@ back#body | espalda | Parte posterior del cuerpo humano
 back#return | de vuelta ; atrás | Volver a un lugar
 mean | significar ; querer decir
 child | niño ; niña
-tell | decir ; contar
+tell | decir ; contar | Decirle algo a alguien
 call | llamar
 show | mostrar
 life | vida
@@ -52,7 +52,7 @@ old | viejo ; antiguo
 school | escuela ; colegio
 high | alto
 different | diferente
-end | final ; terminar
+end | final ; terminar | El final, o terminar algo
 live | vivir
 world | mundo
 week | semana
@@ -147,7 +147,7 @@ easy | fácil
 add | añadir ; agregar
 pass | pasar
 sell | vender
-short | corto ; bajo
+short | corto ; bajo | De poca longitud o altura
 agree | estar de acuerdo
 law | ley
 paper | papel
@@ -219,7 +219,7 @@ window | ventana
 tree | árbol
 church | iglesia
 floor | suelo ; piso
-season | estación ; temporada
+season | estación ; temporada | Primavera, verano, otoño o invierno
 doctor | médico ; doctor
 fear | miedo ; temer
 red | rojo
@@ -280,7 +280,7 @@ city | ciudad
 country | país
 question | pregunta
 member | miembro
-party | fiesta ; partido
+party | fiesta ; partido | Celebración, o grupo político
 price | precio
 hope | esperar ; esperanza | Desear que algo pase
 line | línea ; fila
@@ -303,7 +303,7 @@ today | hoy
 far | lejos
 ago | hace
 maybe | tal vez ; a lo mejor
-everything | todo
+everything | todo | Todas las cosas
 everyone | todos
 someone | alguien
 nothing | nada
@@ -314,7 +314,7 @@ above | encima de
 behind | detrás de
 near | cerca
 inside | dentro
-below | abajo
+below | abajo | Más abajo que otra cosa
 beyond | más allá
 toward | hacia
 though | aunque
@@ -397,3 +397,209 @@ level | nivel
 piece | pedazo ; trozo
 kind | amable
 type | tipo
+go | ir
+know | saber | Tener información sobre algo
+get | conseguir ; obtener
+make | hacer ; fabricar
+see | ver | Percibir con los ojos
+become | convertirse en ; volverse
+follow | seguir
+happen | ocurrir ; suceder
+offer | ofrecer
+lose | perder
+check | revisar ; comprobar
+finish | acabar ; terminar | Llegar al final de una tarea
+notice | notar
+catch | atrapar ; coger
+hit | golpear ; pegar
+fail | fallar
+enter | entrar
+pull | jalar ; tirar de
+push | empujar
+remove | quitar ; sacar
+fill | llenar
+drop | dejar caer ; soltar
+close | cerrar
+like | gustar
+return | devolver ; regresar
+fix | arreglar ; reparar
+think | pensar
+forget | olvidar
+imagine | imaginar
+prefer | preferir
+guess | adivinar
+realize | darse cuenta
+idea | idea
+surprise | sorpresa
+memory | memoria ; recuerdo
+angry | enojado ; enfadado
+sad | triste
+afraid | asustado | Que tiene miedo
+funny | gracioso ; divertido
+lucky | afortunado ; con suerte
+say | decir | Expresar con palabras
+explain | explicar
+describe | describir
+mention | mencionar
+promise | prometer ; promesa
+invite | invitar
+message | mensaje
+conversation | conversación
+voice | voz
+advice | consejo
+joke | chiste ; broma
+yes | sí
+please | por favor
+lie | mentir
+person | persona
+daughter | hija
+couple | pareja
+police | policía
+neighbor | vecino ; vecina
+name | nombre
+group | grupo
+cousin | primo ; prima
+uncle | tío
+aunt | tía
+grandmother | abuela
+kiss | beso ; besar
+face | cara ; rostro
+leg | pierna
+blood | sangre
+health | salud
+patient | paciente
+hospital | hospital
+pain | dolor
+mouth | boca
+nose | nariz
+ear | oreja ; oído
+tooth | diente
+finger | dedo
+chair | silla
+wall | pared ; muro
+key | llave
+kitchen | cocina
+glass | vaso | Recipiente para beber
+cup | taza
+plate | plato
+bottle | botella
+bread | pan
+milk | leche
+egg | huevo
+meat | carne
+coffee | café
+tea | té
+breakfast | desayuno
+dinner | cena
+lunch | almuerzo
+cook | cocinar
+fruit | fruta
+chicken | pollo
+dress | vestido
+shirt | camisa
+shoe | zapato
+hat | sombrero ; gorro
+coat | abrigo
+bag | bolso ; bolsa
+pocket | bolsillo
+jacket | chaqueta ; campera
+weather | tiempo ; clima | Si hace sol, llueve o nieva
+wind | viento
+rain | lluvia ; llover
+snow | nieve ; nevar
+sun | sol
+cloud | nube
+sky | cielo
+storm | tormenta
+ice | hielo
+warm | cálido ; templado
+river | río
+mountain | montaña
+forest | bosque
+bird | pájaro ; ave
+cat | gato
+horse | caballo
+flower | flor
+beach | playa
+field | campo
+farm | granja
+area | zona ; área
+station | estación | Lugar donde paran trenes o autobuses
+hotel | hotel
+ship | barco ; buque
+boat | bote ; lancha
+plane | avión
+bike | bicicleta ; bici
+bridge | puente
+arrive | llegar
+ride | montar ; andar en | Ir en bici o a caballo
+business | negocio
+market | mercado
+cost | costar ; costo
+sale | venta
+customer | cliente
+worker | trabajador ; trabajadora
+boss | jefe ; jefa
+dollar | dólar
+earn | ganar | Recibir dinero por un trabajo
+student | estudiante
+study | estudiar
+test | examen ; prueba
+example | ejemplo
+language | idioma ; lengua
+information | información
+science | ciencia
+university | universidad
+page | página
+list | lista
+lesson | lección
+count | contar | Decir los números en orden
+video | video ; vídeo
+radio | radio
+band | banda
+match | partido | Juego entre dos equipos
+win | ganar | Ser el mejor en un juego
+player | jugador ; jugadora
+fun | diversión
+gift | regalo
+yellow | amarillo
+brown | marrón
+orange | naranja
+pink | rosa ; rosado
+gray | gris
+circle | círculo
+square | cuadrado
+round | redondo
+size | tamaño
+flat | plano
+up | arriba
+down | abajo ; hacia abajo | Hacia un lugar más bajo
+front | frente ; parte delantera
+ahead | adelante
+now | ahora
+then | entonces ; luego
+once | una vez
+ever | alguna vez
+late | tarde | Después de la hora
+so | así que
+all | todo ; toda | La cantidad entera de algo
+if | si
+about | sobre ; acerca de
+something | algo
+some | algunos ; algunas
+probably | probablemente
+actually | en realidad
+except | excepto ; salvo
+great | genial ; estupendo
+low | bajo | Cerca del suelo
+common | común
+foreign | extranjero
+simple | simple ; sencillo
+normal | normal
+huge | enorme
+useful | útil
+famous | famoso
+favorite | favorito
+necessary | necesario
+busy | ocupado
+time | tiempo | Lo que mide el reloj

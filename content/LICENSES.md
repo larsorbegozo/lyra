@@ -19,7 +19,7 @@ The same records live in the pack's metadata (`content/packs/en-es/pack.meta.jso
 | Spanish meanings and hints | Written for Lyra, drafted with Claude (Anthropic); review status in `content/packs/en-es/REVIEW.md` | CC BY-SA 4.0 | The Lyra authors |
 | English example sentences | Tatoeba CC0 export, https://tatoeba.org/en/downloads (sentence ids in `content/packs/en-es/examples.txt`) | CC0-1.0 | None required; credited as "Tatoeba contributors" |
 | Spanish translations of the examples | Drafted with Claude (Anthropic) | CC BY-SA 4.0 | The Lyra authors |
-| 114 example sentences (source id `lyra`) | Written for Lyra with Claude (Anthropic) | CC BY-SA 4.0 | The Lyra authors |
+| 226 example sentences (source id `lyra`) | Written for Lyra with Claude (Anthropic) | CC BY-SA 4.0 | The Lyra authors |
 | Recordings of every term and example | Kokoro v1.0 text-to-speech (voice `af_heart`), generated locally by `content/scripts/generate-audio.py` | Apache-2.0 | Kokoro by hexgrad (Apache-2.0 weights); kokoro-onnx by thewh1teagle (MIT) |
 
 Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are released under the same license

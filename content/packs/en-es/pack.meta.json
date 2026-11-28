@@ -4,7 +4,7 @@
     "formatVersion": 2,
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 7,
+    "version": 8,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {
@@ -29,7 +29,7 @@
       },
       {
         "kind": "example",
-        "description": "114 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
+        "description": "226 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
         "license": "CC BY-SA 4.0",
         "attribution": "The Lyra authors"
       },
