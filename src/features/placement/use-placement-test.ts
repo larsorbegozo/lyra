@@ -9,8 +9,6 @@ import { newId } from '@/data/new-id';
 import { loadWordPackInfo, savePlacementAnswer } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
-import { loadSky } from '@/features/constellation/load-sky';
-import type { SkyChapter } from '@/features/constellation/sky';
 import { clock } from '@/features/games/clock';
 import { planMeaningRound } from '@/features/games/choose-meaning/round';
 import type { MeaningRound } from '@/features/games/choose-meaning/round';
@@ -23,14 +21,12 @@ import type { PlacementPack } from './start-point';
 const PLACEMENT_EXERCISE = 'placement-test';
 
 export interface PlacementResult {
-  /** Index of the start chapter in the teaching order. */
-  startChapter: number;
-  title: string;
-  chapters: number;
-  /** Words still to be checked: those before the start that were never studied. */
+  /** Index of the start part in the teaching order; 0 means from the beginning. */
+  startPart: number;
+  /** Parts this result opened. */
+  opened: number;
+  /** Words still to be checked: those of parts a test opened that were never studied. */
   wordsToCheck: number;
-  /** The start chapter's stars, or undefined when the sky could not be read. */
-  sky: SkyChapter | undefined;
 }
 
 export type PlacementState =
@@ -58,28 +54,9 @@ interface Live {
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function resultFor(db: SqlDatabase, pack: PlacementPack, startChapter: number): Promise<PlacementResult> {
-  const chapter = pack.chapters[startChapter];
-  // The sky only decorates the result, so a sky that cannot be read costs the constellation, not the placement.
-  const [sky, checks] = await Promise.all([
-    loadSky(db).catch((error: unknown) => {
-      console.error('The sky could not be read for the placement result.', error);
-      return null;
-    }),
-    loadCheckWordIds(db),
-  ]);
-  return {
-    startChapter,
-    title: chapter.title,
-    chapters: pack.chapters.length,
-    wordsToCheck: checks.size,
-    sky: sky?.chapters.find((candidate) => candidate.entries[0]?.word.chapterId === chapter.id),
-  };
-}
-
 /**
  * Runs the placement test (design/DESIGN.md §14, "Prueba de nivel"). Every answer is stored as an unrated review event
- * before the next word shows; nothing is taught. When the estimator is done, the start point is recorded and `onPlaced`
+ * before the next word shows; nothing is taught. When the estimator is done, the result is recorded and `onPlaced`
  * is called. Leaving before that places nothing.
  */
 export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): PlacementTest {
@@ -107,7 +84,7 @@ export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): Placeme
       (pack) => {
         if (!test.open) return;
         test.pack = pack;
-        const step = placementStep(pack.chapters, []);
+        const step = placementStep(pack.parts, []);
         if (!step.done) ask(pack, step.nextWordId);
       },
       (error: unknown) => {
@@ -138,7 +115,7 @@ export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): Placeme
     await savePlacementAnswer(db, placementAnswer(result, { eventId, at, localDate: localDateOf(at), deviceId, ...info }));
     probes.push({ wordId, correct, optionCount: item.options.length });
 
-    const step = placementStep(pack.chapters, probes);
+    const step = placementStep(pack.parts, probes);
     // A beat for the tap to be seen before the screen changes.
     await pause(duration.fast);
     if (!live.current.open) return;
@@ -146,9 +123,10 @@ export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): Placeme
       ask(pack, step.nextWordId);
       return;
     }
-    await recordPlacement(db, pack, pack.chapters[step.startChapter].id, 'test', new Date());
+    const opened = await recordPlacement(db, pack, step.startPart, new Date());
     onPlaced();
-    setState({ kind: 'result', result: await resultFor(db, pack, step.startChapter) });
+    const checks = await loadCheckWordIds(db);
+    setState({ kind: 'result', result: { startPart: step.startPart, opened, wordsToCheck: checks.size } });
   };
 
   const answer = (optionWordId: string | null) => {

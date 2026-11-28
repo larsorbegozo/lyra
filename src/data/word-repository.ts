@@ -18,20 +18,12 @@ export interface StoredWord {
   soundsLike: readonly string[];
   /** The pack the word belongs to: `<target language>:<learner's language>`. */
   packId: string;
-  /** The chapter that teaches the word (a `StoredChapter` id), or null before its pack was installed with chapters. */
+  /** The chapter that teaches the word (its row id in `chapters`), or null before its pack was installed with chapters. */
   chapterId: string | null;
 }
 
 /** The language a pack teaches (BCP 47), from its id. */
 export const targetLanguageOf = (packId: string): string => packId.split(':')[0] ?? packId;
-
-/** A group of words a pack teaches together. */
-export interface StoredChapter {
-  /** `<pack id>/<the pack's own chapter id>`, unique across packs. */
-  id: string;
-  /** In the learner's language, for example `Casa y comida 1`. */
-  title: string;
-}
 
 interface WordRow {
   id: string;
@@ -128,14 +120,6 @@ export async function listAllWords(db: SqlDatabase): Promise<StoredWord[]> {
   return rows.map(wordFromRow);
 }
 
-/** Every chapter of an installed pack, in the order they are taught. */
-export async function listChapters(db: SqlDatabase): Promise<StoredChapter[]> {
-  return db.getAllAsync<StoredChapter>(
-    'SELECT id, title FROM chapters WHERE deleted_at IS NULL ORDER BY pack_id, position',
-    [],
-  );
-}
-
 /** A topic's words as one group (docs/ARCHITECTURE.md, Word groups and keys). */
 export interface WordGroup {
   /** `<pack id>/<the pack's own group id>`, unique across packs. */
@@ -179,8 +163,9 @@ export interface StartingGroup {
 }
 
 /**
- * The groups of the first installed pack that has any: what a new learner chooses from. The suggested ones come first, so
- * the cards chosen already are the ones in view, then the rest in the pack's order.
+ * The groups of the first installed pack that has any: what a new learner chooses from. A group with no part left to open
+ * (the placement test opened all of it) is left out, since a free pick could do nothing there. The suggested ones come
+ * first, so the cards chosen already are the ones in view, then the rest in the pack's order.
  */
 export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup[]> {
   const rows = await db.getAllAsync<{ id: string; title: string; subtitle: string | null; suggested: number }>(
@@ -188,6 +173,8 @@ export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup
       WHERE g.deleted_at IS NULL AND g.pack_id = (
         SELECT g2.pack_id FROM word_groups g2 JOIN word_packs p ON p.id = g2.pack_id
          WHERE g2.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY g2.pack_id LIMIT 1)
+        AND EXISTS (SELECT 1 FROM word_parts wp WHERE wp.group_id = g.id AND wp.deleted_at IS NULL
+          AND NOT EXISTS (SELECT 1 FROM part_unlocks u WHERE u.part_id = wp.id))
       ORDER BY g.suggested DESC, g.position`,
     [],
   );

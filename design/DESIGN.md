@@ -475,6 +475,8 @@ keys"); apart from the screen inside a group, the rest of this section describes
 - Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
   put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
 - Names and subtitles are content in the learner's language, stored in the word pack.
+- A group the placement test opened completely is not offered, since a free pick could do nothing there. With fewer than 3
+  left, the learner chooses that many; with none, the step is skipped.
 - Built as "¿Con qué grupos empiezas?" with a line under it ("Elige 3 grupos de palabras. Abrirás más con llaves, que se
   ganan aprendiendo.") and a `MultiChoiceList` (§11), one card per group, the suggested ones first (so the chosen cards are in view), then
   the rest in the pack's order. Exactly 3 (every group of a pack with fewer).
@@ -746,19 +748,19 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   the second pair, together with filtering sessions, words, sky and stats by it.
 - "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
 
-### Prueba de nivel (decided and built 27 November 2026)
+### Prueba de nivel (decided and built 27 November 2026; on word groups since 28 November 2026)
 
 > It replaces asking every new word before teaching it. The engine and data side is in `docs/ARCHITECTURE.md`
 > ("Placement test"). Lars's decisions are at the end of this section. Not yet tried on the A22 5G.
 
-**The idea.** "Sé algo" starts a short test. The result picks the chapter where teaching starts. The words before that
-chapter are not marked as known: each one comes back once, as a quick **check** mixed into ordinary sessions. A right
-check counts as the word's first review. A wrong one turns it into a new word that gets taught. The learner skips what
-they know without the app pretending they know everything below their level.
+**The idea.** "Sé algo" starts a short test. The result opens the word-group parts below the learner's level (§9). Their
+words are not marked as known: each one comes back once, as a quick **check** mixed into ordinary sessions. A right check
+counts as the word's first review. A wrong one turns it into a new word that gets taught. The learner skips what they
+know without the app pretending they know everything below their level. Opened parts earn keys like any other.
 
 **Flow in onboarding** (step 3, level):
 
-1. "Empiezo de cero" works as it does today: teaching starts at the first chapter and nothing is checked.
+1. "Empiezo de cero": nothing is opened by a test and nothing is checked.
 2. "Sé algo" → **test intro**: one line ("Unas 20 palabras, unos 2 minutos.") and one tip, said plainly: "Si no la
    sabes, toca «No lo sé». Adivinar solo te pone donde no toca." `primary` "Empezar", `ghost` "Mejor empiezo de cero".
 3. **The test**: about 20 items, one word per screen, in the Elige el significado layout (§14): the word in `wordHero`
@@ -767,58 +769,44 @@ they know without the app pretending they know everything below their level.
    is fast (about 5–6 s an item) and no mistake is held up in front of the learner. A wrong or "No lo sé" answer never opens the word's GameCard:
    nothing is taught during the test, which always runs to its end to measure the level. The `SessionHeader` shows progress
    only. Audio is not played by itself and the test does not need it, so it works with "Juegos de escucha" off.
-4. **Result** (night screen, §2): the whole pack's chapters as a short row of constellations, the placed one lit as the
-   start ("Empiezas en Comida 2 · capítulo 12 de 21") and one line about the rest: "Las 220 palabras de antes las
-   comprobaremos poco a poco en tus sesiones." `primary` "Seguir" (to the session size step), `ghost` "Empezar antes"
-   (opens the chapter picker, see Ajustes below). A result of chapter 1 says so kindly and works like "Empiezo de cero".
+4. **Result**: "Prueba terminada", how many parts were opened ("Hemos abierto 12 partes que parece que ya sabes.") and
+   how many words will be checked ("… Así también ganas llaves."), then `primary` "Seguir" (to the starting groups,
+   where the 3 free picks each open the next part beyond what the test opened). A result at the very beginning says so
+   kindly and works like "Empiezo de cero". A later test that opens nothing new says that.
 5. Leaving the test (back or close) before it ends returns to the level step with nothing placed. Answers already given
    stay stored (they are append-only) but place nothing.
 
-**As built:** step 4 is simpler than drawn above: the title "Empiezas en {chapter}", "Capítulo n de N", that chapter's
-own constellation (one canvas) and the line about the words before, with "Empezar antes" opening the chapter picker. The
-row of every chapter is not built. The progress bar counts against the 24 words the test can ask at most, so it usually
-ends before it is full.
+The progress bar counts against the 24 words the test can ask at most, so it usually ends before it is full.
 
-**In sessions** (after placement; built 27 November 2026, with Home counting "por comprobar" apart). Each item is one of three kinds: a due **review**, a **new** word from the placed
-chapter onwards (taught on its GameCard first, as for "Empiezo de cero"), or a **check** of a word below it.
+**In sessions** (after placement). Each item is one of three kinds: a due **review** (including words coming back for
+their second day), a **new** word from an open part (taught on its GameCard first), or a **check** of a word in a part the
+test opened.
 
 - A check is Elige el significado with no GameCard before it, as "Sé algo" first asked every new word. With no card to
   play it, the word's recording plays once by itself as the check appears (§7; off with "Audio de palabras nuevas").
   Right: the usual feedback, and the word is now learned. Wrong: the answer is shown plainly, then the word's GameCard, then it comes back
   later in the session as a retry, like any new word missed (§14 Session).
-- Checks take at most half of the slots reviews leave free; new words take the rest. When the placed chapter runs out of
-  new words, checks fill the gap before reviews do.
-- Checks run one chapter at a time, starting from the chapter just below the placed one and moving down towards the
-  first, each chapter's words in its teaching order. The edge of what the test measured is the least certain part, so it
-  is checked first.
-- **Self-correction:** once at least 8 words of a chapter were checked, if fewer than 60% were right, that chapter's
-  remaining words stop being checks and are taught as new words. The test can be wrong; the checks fix it.
-- The first session after the test is an ordinary Aprender session of 8 items: new words of the placed chapter and
-  checks, half and half.
+- Checks take at most half of the slots reviews leave free; new words take the rest. When new words run out, checks
+  fill the gap before reviews do.
+- Checks start from the last part the test opened and move down towards the first, each part's words in teaching order.
+  The edge of what the test measured is the least certain part, so it is checked first.
+- **Self-correction:** once at least 8 words of a part were checked, if fewer than 60% were right, that part's remaining
+  words stop being checks and are taught as new words. The test can be wrong; the checks fix it.
 
 **The sky (🔒 a star never shows more than the data supports).**
 
 - Test answers never light a star: they place the learner and nothing else (`docs/ARCHITECTURE.md` says why).
-- A word below the placed chapter that is not checked yet is **Nueva**, drawn as today. The chapter's word list says
-  "Por comprobar" in its state column instead of "Nueva" (so does the word list), and the chapter card counts it with the unlit stars. No new star
-  style: a pending check is a word with no evidence yet.
+- A word waiting to be checked is **Nueva**, drawn as today. Word lists say "Por comprobar" in its state column instead
+  of "Nueva". No new star style: a pending check is a word with no evidence yet.
 - A right check makes the word **Aprendiendo** (FSRS has one review: stability ≈ 4 days, due in ≈ 5). It turns
-  **Familiar** only when that review, about five days later, is answered right too. A placed learner's lower chapters
+  **Familiar** only when that review, about five days later, is answered right too. A placed learner's lower parts
   therefore light up lilac first and celeste a few days later, which is true.
 - A wrong check: the word is taught and is **Aprendiendo**, like any new word missed on its first try.
-- Lines join a chapter's stars in the order of their first rated answer (checks included, test answers ignored).
+- Lines join a part's stars in the order of their first rated answer (checks included, test answers ignored).
 
-**Ajustes: "Nivel"** (a `secondary` button under the switches, with "Capítulo 12 de 21 · Comida 2" under it). It opens a
-screen of its own (not a sheet), which shows where teaching starts and has three actions:
-
-- **Repetir la prueba**: the same test. Its result moves the start point.
-- **Elegir capítulo**: a list of the pack's chapters in teaching order, each with how many of its words are lit; tapping
-  one makes it the start point. For someone who knows their level or disagrees with the test.
-- **Empezar desde el principio**: start point back to chapter 1.
-
-Moving the start point only changes words **never answered**: moving it up turns more of them into checks; moving it down
-turns pending checks back into new words to be taught. Every word with an answer keeps its card and its history; nothing
-is reset, and the screen says so ("Lo que ya has estudiado no cambia.").
+**Ajustes: "Nivel"** (a `secondary` button under the switches). It opens a screen of its own with one line ("La prueba
+abre las partes que ya sabes. No cierra ninguna ni cambia lo que has estudiado.") and "Hacer la prueba". Choosing a
+chapter and starting from the beginning are gone: opened parts are never closed.
 
 **Home, once:** a learner who said "Sé algo" before the test existed sees a card under Aprender ("Nueva: prueba de
 nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
@@ -827,14 +815,13 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 1. **Test answers do not feed FSRS**: they only place. They are stored as events with no rating (`docs/ARCHITECTURE.md`).
 2. **Checks are mixed into sessions**, at most half of the slots reviews leave free; no separate "Comprobar" mode.
-3. **Checks run from the chapter just below the start point downwards.**
-4. **Self-correction**: fewer than 60% right after 8 checks in a chapter → the rest of that chapter is taught. These
+3. **Checks run from the highest part the test opened downwards.**
+4. **Self-correction**: fewer than 60% right after 8 checks in a part → the rest of that part is taught. These
    numbers hold until real data says otherwise.
 5. **"No lo sé" in the test**, and a wrong or "No lo sé" answer never shows the word's GameCard: it is a test, so it
    carries on to the end to measure the level. Nothing is taught during the test.
 6. **No right/wrong during the test**, only the result at the end.
-7. **Learners who already chose "Sé algo"** keep their start point at chapter 1, lose ask-first, and are shown "Repetir
-   la prueba" once on Home ("Nueva: prueba de nivel").
+7. **Learners who already chose "Sé algo"** are offered the test once on Home ("Nueva: prueba de nivel").
 
 ### Home (Inicio)
 

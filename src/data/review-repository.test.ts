@@ -85,45 +85,40 @@ describe('review repository', () => {
     expect(await listReviewEvents(db)).toHaveLength(1);
   });
 
-  describe('with a placement', () => {
-    /** Three chapters of two words; teaching starts at the third. */
+  describe('with parts the test opened', () => {
+    /** One group of three parts; the test opened the first two (`cat`, then `dog`), and `sun` waits in the third. */
     async function placed(): Promise<SqlDatabase> {
       const db = await seeded();
       await db.execAsync(`
-        INSERT INTO chapters (id, pack_id, title, position) VALUES ('en:es/c2', 'en:es', 'Two', 1), ('en:es/c3', 'en:es', 'Three', 2);
-        UPDATE words SET chapter_id = 'en:es/c2', position = 10 WHERE id = 'dog';
-        INSERT INTO words (id, pack_id, term, translations, chapter_id, position)
-          VALUES ('sun', 'en:es', 'sun', '["x"]', 'en:es/c3', 20);
-        INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id)
-          VALUES ('p1', 'en:es', 3, 'en:es/c3', 'test', '2026-01-10T10:00:00.000Z', '2026-01-10', 'd');
+        INSERT INTO word_groups (id, pack_id, title, position, suggested) VALUES ('en:es/g', 'en:es', 'G', 0, 1);
+        INSERT INTO word_parts (id, group_id, pack_id, position)
+          VALUES ('en:es/g.1', 'en:es/g', 'en:es', 0), ('en:es/g.2', 'en:es/g', 'en:es', 1), ('en:es/g.3', 'en:es/g', 'en:es', 2);
+        UPDATE words SET part_id = 'en:es/g.1' WHERE id = 'cat';
+        UPDATE words SET part_id = 'en:es/g.2', position = 10 WHERE id = 'dog';
+        INSERT INTO words (id, pack_id, term, translations, chapter_id, position, part_id)
+          VALUES ('sun', 'en:es', 'sun', '["x"]', 'en:es/c1', 20, 'en:es/g.3');
+        INSERT INTO part_unlocks (id, pack_id, pack_version, part_id, source, unlocked_at, local_date, device_id)
+          VALUES ('u1', 'en:es', 3, 'en:es/g.1', 'placement', '2026-01-10T10:00:00.000Z', '2026-01-10', 'd'),
+                 ('u2', 'en:es', 3, 'en:es/g.2', 'placement', '2026-01-10T10:00:00.000Z', '2026-01-10', 'd');
       `);
       return db;
     }
 
-    it('checks the words before the start chapter, nearest first, and teaches from it on', async () => {
+    it('checks their words, the last part first, and teaches nothing from a closed part', async () => {
       const candidates = await loadSessionCandidates(await placed(), now, 10);
       expect(candidates.checkWordIds).toEqual(['dog', 'cat']);
-      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['sun']);
+      expect(candidates.newWords).toEqual([]);
     });
 
-    it('follows the latest placement', async () => {
+    it('teaches what is left of a part once its checks fail', async () => {
       const db = await placed();
-      await db.execAsync(`INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id)
-        VALUES ('p2', 'en:es', 3, 'en:es/c1', 'from-zero', '2026-01-11T10:00:00.000Z', '2026-01-11', 'd')`);
-      const candidates = await loadSessionCandidates(db, now, 10);
-      expect(candidates.checkWordIds).toEqual([]);
-      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['cat', 'dog', 'sun']);
-    });
-
-    it('teaches what is left of a chapter once its checks fail', async () => {
-      const db = await placed();
-      await db.execAsync(`INSERT INTO words (id, pack_id, term, translations, chapter_id, position)
-        VALUES ('left', 'en:es', 'left', '["x"]', 'en:es/c2', 11)`);
-      // Eight checks of the second chapter, four right: below 60%.
+      await db.execAsync(`INSERT INTO words (id, pack_id, term, translations, chapter_id, position, part_id)
+        VALUES ('left', 'en:es', 'left', '["x"]', 'en:es/c1', 11, 'en:es/g.2')`);
+      // Eight checks of the second part, four right: below 60%.
       for (let i = 0; i < 8; i += 1) {
         await db.execAsync(`
-          INSERT INTO words (id, pack_id, term, translations, chapter_id, position, deleted_at)
-            VALUES ('k${i}', 'en:es', 'k${i}', '["x"]', 'en:es/c2', ${12 + i}, '2026-01-12T00:00:00.000Z');
+          INSERT INTO words (id, pack_id, term, translations, chapter_id, position, part_id, deleted_at)
+            VALUES ('k${i}', 'en:es', 'k${i}', '["x"]', 'en:es/c1', ${12 + i}, 'en:es/g.2', '2026-01-12T00:00:00.000Z');
           INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at,
               local_date, device_id, target_language, learner_language, pack_version)
             VALUES ('q${i}', 'k${i}', 'quick-check', '${i < 4 ? 'good' : 'again'}', ${i < 4 ? 1 : 0}, 0, 1,
@@ -132,7 +127,7 @@ describe('review repository', () => {
       }
       const candidates = await loadSessionCandidates(db, now, 10);
       expect(candidates.checkWordIds).toEqual(['cat']);
-      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['dog', 'left', 'sun']);
+      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['dog', 'left']);
     });
   });
 

@@ -1,7 +1,7 @@
 import type { Placement } from '@/core/placement';
 
 import { migrate } from './migrate';
-import { listUnuploadedPlacements, loadPlacement, savePlacement } from './placement-repository';
+import { insertPlacement, listUnuploadedPlacements, loadPlacement } from './placement-repository';
 import { parseServerPlacement, restorePlacements, uploadPendingPlacements } from './placement-sync';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
@@ -42,16 +42,16 @@ describe('placements', () => {
   it('has none before one is decided, and then the latest of each pack wins', async () => {
     const db = await empty();
     expect(await loadPlacement(db, 'en:es')).toBeNull();
-    await savePlacement(db, placement('b', '2026-02-02T10:00:00.000Z', { startChapterId: 'en:es/home-1' }));
-    await savePlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
-    await savePlacement(db, placement('c', '2026-02-03T10:00:00.000Z', { packId: 'fr:es' }));
+    await insertPlacement(db, placement('b', '2026-02-02T10:00:00.000Z', { startChapterId: 'en:es/home-1' }));
+    await insertPlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
+    await insertPlacement(db, placement('c', '2026-02-03T10:00:00.000Z', { packId: 'fr:es' }));
     expect((await loadPlacement(db, 'en:es'))?.id).toBe('b');
     expect((await loadPlacement(db, 'fr:es'))?.id).toBe('c');
   });
 
   it('uploads what the server does not have once, and again nothing', async () => {
     const db = await empty();
-    await savePlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
+    await insertPlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
     const send = jest.fn(() => Promise.resolve());
     await uploadPendingPlacements(db, send, clock);
     await uploadPendingPlacements(db, send, clock);
@@ -61,14 +61,14 @@ describe('placements', () => {
 
   it('keeps them waiting when the server refuses', async () => {
     const db = await empty();
-    await savePlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
+    await insertPlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
     await expect(uploadPendingPlacements(db, () => Promise.reject(new Error('offline')), clock)).rejects.toThrow('offline');
     expect(await listUnuploadedPlacements(db)).toHaveLength(1);
   });
 
   it('restores the account placements, leaving out a bad row and keeping what is already here', async () => {
     const db = await empty();
-    await savePlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
+    await insertPlacement(db, placement('a', '2026-02-01T10:00:00.000Z'));
     const newer = placement('b', '2026-02-05T10:00:00.000Z', { source: 'manual', startChapterId: 'en:es/home-1' });
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const rows = [serverRow(newer), serverRow(placement('a', '2026-02-01T10:00:00.000Z')), { id: 'x' }];

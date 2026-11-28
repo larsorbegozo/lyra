@@ -48,13 +48,15 @@ export interface KeyState {
   /** The next locked part of each group that has one: what a key can open. */
   nextPartIds: readonly string[];
   /**
-   * What a free pick or the placement test can open: the next part with nothing stored of each group no free pick has
-   * opened a part of. A free pick picks a group, so it never opens a second part of one.
+   * What a free pick can open: the next part with nothing stored of each group no free pick has opened a part of. A free
+   * pick picks a group, so it never opens a second part of one.
    */
   pickablePartIds: readonly string[];
   freePicks: number;
-  /** Whether the learner has chosen where to start (a free pick or the placement test); until then nothing is stored. */
-  chosen: boolean;
+  /** Whether a free pick has been used: onboarding's choice is then made. */
+  picked: boolean;
+  /** The parts the placement test opened: their words are checked rather than taught. */
+  placedPartIds: ReadonlySet<string>;
   keys: number;
   /** Whether finishing one more part would give a key: never when there is already one for every closed part. */
   canEarnKey: boolean;
@@ -121,7 +123,8 @@ export function keyState(
     nextPartIds: firstOfEachGroup((id) => !isOpen(id)),
     pickablePartIds,
     freePicks: Math.max(0, Math.min(FREE_PICKS - opened('starter'), pickablePartIds.length)),
-    chosen,
+    picked: opened('starter') > 0,
+    placedPartIds: new Set(open.flatMap((part) => (openedBy.get(part.id) === 'placement' ? [part.id] : []))),
     keys,
     canEarnKey: keys < locked,
   };
@@ -180,9 +183,20 @@ export function recommendedPart(groups: readonly GroupParts[], state: KeyState):
   return caughtUp ?? candidates.find(({ partId }) => openIn(partId).length === 0) ?? candidates[0] ?? null;
 }
 
-/** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */
+/**
+ * Whether the learner may open this part this way now. Never `placement`: the test opens its parts all at once
+ * (`savePlacementResult`).
+ */
 export function canOpen(state: KeyState, partId: string, source: UnlockSource): boolean {
   if (source === 'key') return state.keys > 0 && state.nextPartIds.includes(partId);
-  if (!state.pickablePartIds.includes(partId)) return false;
-  return source === 'placement' || state.freePicks > 0;
+  return source === 'starter' && state.freePicks > 0 && state.pickablePartIds.includes(partId);
+}
+
+/**
+ * The parts of every group in teaching order: every group's first part, in the pack's order of groups, then the second
+ * parts, and so on. The placement test searches them in this order.
+ */
+export function partsInTeachingOrder(groups: readonly GroupParts[]): { id: string; wordIds: readonly string[] }[] {
+  const longest = Math.max(0, ...groups.map((group) => group.parts.length));
+  return Array.from({ length: longest }, (_, number) => groups.flatMap((group) => group.parts[number] ?? [])).flat();
 }

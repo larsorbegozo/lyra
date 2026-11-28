@@ -5,6 +5,7 @@ export {
   canOpen,
   keyState,
   openableParts,
+  partsInTeachingOrder,
   recommendedPart,
   starterPartIds,
   usableFreePicks,

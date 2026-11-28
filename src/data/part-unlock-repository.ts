@@ -1,10 +1,12 @@
 import { UNLOCK_SOURCES, canOpen, keyState, starterPartIds } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
+import type { Placement } from '@/core/placement';
 import { localDateOf } from '@/core/time/local-date';
 
 import { getDeviceId } from './device';
 import { loadPackHistory } from './learned-words';
 import { newId } from './new-id';
+import { insertPlacement } from './placement-repository';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -118,9 +120,20 @@ export async function openPart(db: SqlDatabase, unlock: PartUnlock): Promise<boo
   return opened;
 }
 
+/** Adds one unlock per part, each with its own id, otherwise alike. Runs inside the caller's transaction. */
+async function insertUnlocks(
+  db: SqlDatabase,
+  shared: Omit<PartUnlock, 'id' | 'partId'>,
+  partIds: readonly string[],
+): Promise<void> {
+  for (const partId of partIds) {
+    await insertPartUnlock(db, { ...shared, id: await newId(db, new Date(shared.unlockedAt)), partId });
+  }
+}
+
 /**
  * Opens the next part of each chosen group with a free pick (`starter`), checked and written in one transaction. Does
- * nothing once the learner has chosen for this pack, so running it again is harmless (`starterPartIds` has the rules).
+ * nothing once a free pick was used for this pack, so running it again is harmless (`starterPartIds` has the rules).
  */
 export async function openStarterParts(
   db: SqlDatabase,
@@ -129,21 +142,37 @@ export async function openStarterParts(
 ): Promise<void> {
   await withWriteTransaction(db, async () => {
     const { groups, state } = await loadPackKeys(db, choice.packId);
-    if (state.chosen) return;
-    const deviceId = await getDeviceId(db, now);
-    for (const partId of starterPartIds(groups, state, choice.groupIds)) {
-      await insertPartUnlock(db, {
-        id: await newId(db, now),
-        packId: choice.packId,
-        packVersion: choice.packVersion,
-        partId,
-        source: 'starter',
-        unlockedAt: now.toISOString(),
-        localDate: localDateOf(now),
-        deviceId,
-      });
-    }
+    if (state.picked) return;
+    const shared = {
+      packId: choice.packId,
+      packVersion: choice.packVersion,
+      source: 'starter' as const,
+      unlockedAt: now.toISOString(),
+      localDate: localDateOf(now),
+      deviceId: await getDeviceId(db, now),
+    };
+    await insertUnlocks(db, shared, starterPartIds(groups, state, choice.groupIds));
   });
+}
+
+/**
+ * Stores the placement test's result and opens, as `placement`, each of its parts with nothing stored yet, in one
+ * transaction. Says how many it opened.
+ */
+export async function savePlacementResult(db: SqlDatabase, placement: Placement, partIds: readonly string[]): Promise<number> {
+  let opened = 0;
+  await withWriteTransaction(db, async () => {
+    const rows = await db.getAllAsync<{ part_id: string }>('SELECT part_id FROM part_unlocks WHERE pack_id = ?', [
+      placement.packId,
+    ]);
+    const stored = new Set(rows.map((row) => row.part_id));
+    const added = partIds.filter((id) => !stored.has(id));
+    const { packId, packVersion, decidedAt, localDate, deviceId } = placement;
+    await insertPlacement(db, placement);
+    await insertUnlocks(db, { packId, packVersion, source: 'placement', unlockedAt: decidedAt, localDate, deviceId }, added);
+    opened = added.length;
+  });
+  return opened;
 }
 
 /** The oldest unlocks the server has not received, at most `limit`. */

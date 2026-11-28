@@ -34,7 +34,9 @@ export function useGroupChoice(groupCount: number, initial: readonly string[]) {
     setHint(complete ? null : t('onboarding.groupsTooFew', { count: groupCount }));
     return complete;
   };
-  return { chosen, hint, toggle, confirm };
+  /** Drops from the choice what is no longer offered. */
+  const keepOnly = (offered: readonly string[]) => setChosen((current) => current.filter((id) => offered.includes(id)));
+  return { chosen, hint, toggle, confirm, keepOnly };
 }
 
 /**

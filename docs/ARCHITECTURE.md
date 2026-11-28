@@ -51,8 +51,8 @@ This replaces numbered levels. **Built so far:** the content side (parts, `group
 storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
 from open parts), the screen inside a group, which can spend a key, and the language sky (`/sky`, one star per group;
 `loadLanguageSky` reads `loadPackKeys` and the learned words). Choosing the starting groups is built too (onboarding; `openStarterParts`), and so is
-the spend-a-key list (`/keys`, below). Where the rest is not built (placement), the app
-still works as "Data" and "Placement test" describe. What the
+the spend-a-key list (`/keys`, below), and the placement test on parts. The pack still lists chapters, which only order
+the words ("Data"). What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
 **Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
@@ -96,7 +96,8 @@ anything loses the suggested parts on their first free pick; they had studied no
 onboarding shows it, before the first session, so the learner has studied nothing yet; a learner who finished
 onboarding before it existed never sees it and keeps the suggested parts open as before. The choice is kept as a draft
 (`starting_group_ids` in `local_settings`) and written as `starter` unlocks when the first session starts
-(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` or `placement` unlock). Group
+(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` unlock). `listStartingGroups`
+offers only groups with a part still closed, and onboarding reads it again after the placement test. Group
 subtitles are stored in `word_groups.subtitle` (SQLite migration 16); a pack installed before that has none until its
 next version, and the chooser shows titles alone.
 
@@ -118,11 +119,9 @@ longer be opened (another device, a double tap) the list is read again. The sess
 comparing the keys held before the session and after it (`PartsSky.keys`, read with the sky the results already
 compare; `SessionSummary.keysEarned`). The group screen's button spends a free pick too while one is left.
 
-The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
 Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
 `src/features/constellation/parts-sky.ts`): of the open parts not finished, the one holding the word most recently taught
-(quick checks aside), else the first of them, else the last open part. Only the placement test still draws chapters
-(`loadSky`, `buildSky`); that data goes once the placement test opens parts.
+(quick checks aside), else the first of them, else the last open part.
 
 **Opening and keys.**
 
@@ -166,11 +165,6 @@ then; it must not be a shortcut to keys or to Familiar.
   test opened.
 - Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away.
   Because `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
-
-**To work out when building:**
-
-- How the test searches groups. The proposal: it searches the parts in teaching order (every group's part 1, then the
-  part 2s) as it searches chapters today, and the parts before the start point open with source `placement`.
 
 ## Sessions
 
@@ -236,7 +230,7 @@ then; it must not be a shortcut to keys or to Familiar.
   test answer, which schedules nothing), correct, hints,
   response time, `answered_at`, local date, device id, pack version.
 
-## Placement test (decided by Lars and built 27 November 2026)
+## Placement test (decided by Lars; built 27 November 2026, on word groups since 28 November 2026)
 
 > What the learner sees, and Lars's decisions, are in `design/DESIGN.md` §14 ("Prueba de nivel"). The two Supabase
 > migrations must be applied before a build with the test is used signed in. Not yet tried on the A22 5G.
@@ -245,29 +239,31 @@ then; it must not be a shortcut to keys or to Familiar.
 > `event-download`, `event-upload`, `review-repository` and `session-runner`.
 
 **Problem it solves.** "Sé algo" first only asked new words before teaching them:
-teaching still starts at chapter 1, so a learner who knows 300 words meets them all, 8 a session.
+teaching still starts at the beginning, so a learner who knows 300 words meets them all, 8 a session.
+
+**It searches parts.** Its units are the parts of every group in teaching order (`partsInTeachingOrder`: every group's
+first part, then the second parts, and so on).
 
 **The test** (pure, `src/core/placement`, new; no React, no I/O):
 
 - **Items:** words of the installed pack, in Elige el significado's form (word, up to four translations from the same
   pack, plus "No lo sé"). Distractors follow that game's rules. Only pack data is used, so it works offline and for any
   pair: the order it searches is the pack's teaching order, which is already per learner's language (cognates included).
-- **Model:** the unknown is `c`, the first chapter (in teaching order) the learner does not know; `c` goes from 0 to the
-  number of chapters (all known). For a word in chapter `k`, P(right | c) = g + (1 − g) · p, where g = 1 / the number of
+- **Model:** the unknown is `c`, the first part (in teaching order) the learner does not know; `c` goes from 0 to the
+  number of parts (all known). For a word in part `k`, P(right | c) = g + (1 − g) · p, where g = 1 / the number of
   tiles shown (the guess rate) and p, the chance of knowing the word, slopes from 0.95 well below `c` to 0.05 well
-  above it (a logistic curve, 0.8 per chapter): nobody knows every word up to a line and none after it. "No lo sé" is a
+  above it (a logistic curve, 0.8 per part): nobody knows every word up to a line and none after it. "No lo sé" is a
   wrong answer. The prior over `c` is uniform. After each answer the posterior over `c` is updated (Bayes, a few dozen
   numbers).
-- **Next item:** a word from the chapter at the posterior median (never the "all known" end), the unasked word nearest
-  the middle of that chapter. Given the same answers, the test asks the same words, so it is unit-testable with simulated
+- **Next item:** a word from the part at the posterior median (never the "all known" end), the unasked word nearest
+  the middle of that part. Given the same answers, the test asks the same words, so it is unit-testable with simulated
   learners. The result is stored as a `placements` row (below), not recomputed from events, which do not record how many
   tiles were shown.
-- **Stop:** after at least 12 items once 80% of the posterior lies within 3 neighbouring chapters, and after 24 at most.
-  Simulated learners (`placement.test.ts`) take 15–19 items, about 1.5–2 minutes at 5–6 s each, on the 21-chapter
-  en-es pack and on a 100-chapter one alike. Learners who answer honestly are placed within about a chapter and almost
+- **Stop:** after at least 12 items once 80% of the posterior lies within 3 neighbouring parts, and after 24 at most.
+  Simulated learners (`placement.test.ts`) take 15–19 items, about 1.5–2 minutes at 5–6 s each, on the 21-part and 100-part packs alike. Learners who answer honestly are placed within about a part and almost
   never too high. Learners who guess instead of tapping "No lo sé" are placed too high about 5% of the time, and more than
-  3 chapters too high under 2% of the time. The checks and their self-correction catch those cases.
-- **Result:** the start chapter is the posterior's 25th percentile, rounded down: when unsure, place lower. Errors are
+  3 parts too high under 2% of the time. The checks and their self-correction catch those cases.
+- **Result:** the start part is the posterior's 25th percentile, rounded down: when unsure, place lower. Errors are
   cheap either way: too high and the checks below catch it (and self-correct); too low and the learner is taught a few
   words they know.
 - It assumes the teaching order runs roughly easiest first. The content pipeline already orders it that way; the soft
@@ -275,7 +271,7 @@ teaching still starts at chapter 1, so a learner who knows 300 words meets them 
 
 **Test answers do not feed FSRS; they only place** (decided by Lars). Reasons:
 
-1. A wrong test answer on a word never taught would be rated Again and create a card due tomorrow, from a chapter far
+1. A wrong test answer on a word never taught would be rated Again and create a card due tomorrow, from a part far
    ahead, shown as a review without ever being taught.
 2. A right answer is one tap among four (25% chance by luck). Rated Good, it would light a star in a constellation the
    learner never studied (🔒 design/DESIGN.md §9).
@@ -304,22 +300,22 @@ The cost is about 20 words asked twice (once in the test, once later as a check 
 - **Stats:** placement events count as activity (a day with a test is a studied day) but not in accuracy or "words
   learned", since the test is designed to be answered wrong about half the time near the edge.
 
-**Placement itself** is a decision, not a statistic, and a manual choice in Ajustes cannot be derived from answers. So it
-is stored as an append-only `placements` row: id (UUIDv7), pack id, pack version, start chapter id, source (`test`,
-`manual`, `from-zero`), `decided_at`, local date, device id. The latest row per pack wins. It syncs like
-`terms_acceptances` (a server table with RLS, insert-only, in the same migration), so a restored phone keeps its start
-point. This is new synced data, so `legal/pages/privacy.html` changes with it. Each sync pass sends and reads
-placements after the answers, so trouble with them never holds answers back. `start_level` in `local_settings` only records what
-onboarding asked (to resume it and size its first session); sessions no longer read it. Both Supabase migrations must be applied before a build with the test is used signed in:
-without them the server refuses unrated events, and the upload stops at the first one.
+**The result** is the parts before the start part, opened as `placement` unlocks (Word groups and keys), together with
+an append-only `placements` row saying the test was taken: id (UUIDv7), pack id, pack version, start part id (stored in
+the column `start_chapter_id`, which predates groups), source (`test`; `manual` and `from-zero` only on older rows),
+`decided_at`, local date, device id. Both are written in one transaction (`savePlacementResult`). A part with an unlock
+already is left as it is, so a repeated test only ever opens more. The row syncs like `terms_acceptances` (insert-only
+server table with RLS). Sessions read the unlocks, not the row; Home's offer reads the row. `start_level` in
+`local_settings` only records what onboarding asked. Both Supabase placement migrations must be applied before a build
+with the test is used signed in: without them the server refuses unrated events, and the upload stops at the first one.
 
-**Checks: words below the start point, inside FSRS.** A word with no card, in a chapter below the start chapter, is a
-**pending check** (derived: placement + cards + chapters; nothing else is stored).
+**Checks: words of the parts the test opened, inside FSRS.** A word with no card, in a part opened as `placement`, is a
+**pending check** (derived: unlocks + cards; nothing else is stored).
 
 - `SessionItemKind` and `ItemRole` have `'check'`. `loadSessionCandidates` splits the words never answered with
-  `splitByPlacement` (`src/core/placement`): checks, from the chapter just before the start downwards, and words to
-  teach, in teaching order. `planSession` takes due reviews (≤ 60%), then checks (≤ half of what is left, more only when
-  the chapter runs out of new words) and new words from one chapter.
+  `splitByPlacement` (`src/core/placement`): checks, from the last part the test opened down to the first, and words to
+  teach from the open parts. `planSession` takes due reviews (≤ 60%), the next-day words, then checks (≤ half of what is
+  left, more only when new words run out) and new words from one group.
 - A check is served by the `quick-check` game, which reuses the Elige el significado board with its own exercise type
   (recognition) and takes its wrong meanings from the whole pack. "Ask before teaching" is a property of the item, not of
   the learner: in `planRound`, a missed check gets its GameCard and comes back as a retry.
@@ -329,13 +325,11 @@ without them the server refuses unrated events, and the upload stops at the firs
   - wrong → Again → the card enters FSRS's learning steps (due again within the day, then day 1, 3, ≈ 9). The word is
     taught on its GameCard at once; its in-session retry is not rated (only first attempts are).
   This is how "Sé algo" first worked for every new word (asked before taught), so the scheduling is nothing new.
-- **Self-correction** is derived too: a chapter whose `quick-check` events show fewer than 60% right once 8 or more were
+- **Self-correction** is derived too: a part whose `quick-check` events show fewer than 60% right once 8 or more were
   answered stops offering checks; its remaining words become new words. Same events, same answer on every device.
 
-**On screen.** The test, the chapter picker, the Nivel screen (`/level`) and Home's one-time offer live in
-`src/features/placement`. The sky's current chapter (`loadSky`) ignores quick checks and anything first answered before
-the latest placement, and is the start chapter until something is taught after it, so a check never moves the learner
-back. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
+**On screen.** The test, the Nivel screen (`/level`, which only offers the test) and Home's one-time offer live in
+`src/features/placement`. Words still to be checked are named "Por comprobar" (`loadCheckWordIds`).
 
 ## Streak and daily goal (decided by Lars, 27 November 2026; built)
 

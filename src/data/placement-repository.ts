@@ -2,9 +2,8 @@ import { PLACEMENT_SOURCES } from '@/core/placement';
 import type { Placement } from '@/core/placement';
 
 import type { SqlDatabase } from './sql-database';
-import { withWriteTransaction } from './write-transaction';
 
-// Where teaching starts, per pack (`placements`). Rows are only added; `uploaded_at` is set once the server has one.
+// The placement test's results, per pack (`placements`). Rows are only added; `uploaded_at` is set once the server has one.
 
 interface PlacementRow {
   id: string;
@@ -48,11 +47,7 @@ export async function insertPlacement(db: SqlDatabase, placement: Placement): Pr
   ]);
 }
 
-export function savePlacement(db: SqlDatabase, placement: Placement): Promise<void> {
-  return withWriteTransaction(db, () => insertPlacement(db, placement));
-}
-
-/** The pack's current placement (its latest), or null when none was ever decided: teaching starts at the first chapter. */
+/** The pack's latest placement, or null when the learner never took the test. */
 export async function loadPlacement(db: SqlDatabase, packId: string): Promise<Placement | null> {
   const row = await db.getFirstAsync<PlacementRow>(
     `SELECT ${COLUMNS} FROM placements WHERE pack_id = ? ORDER BY decided_at DESC, id DESC LIMIT 1`,
