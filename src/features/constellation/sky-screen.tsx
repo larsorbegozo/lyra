@@ -10,6 +10,7 @@ import { Constellation } from '@/ui/constellation';
 import { IconButton } from '@/ui/icon-button';
 import { NightScreen } from '@/ui/night-screen';
 import { ScreenHeader } from '@/ui/screen-header';
+import { SwipePager } from '@/ui/swipe-pager';
 import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -19,8 +20,8 @@ import { useSky } from './use-sky';
 
 /**
  * The constellation of one chapter (design/DESIGN.md §9, §14): its stars, the chapter's words under it (the same list a
- * screen reader can walk, since the stars themselves cannot be focused) and arrows to the other chapters. It opens on the
- * chapter the learner is working on. Tapping a star, or a word, opens that word. A night screen (§2).
+ * screen reader can walk, since the stars themselves cannot be focused) and arrows, or a slide, to the other chapters.
+ * It opens on the chapter the learner is working on. Tapping a star, or a word, opens that word. A night screen (§2).
  */
 export function SkyScreen() {
   return (
@@ -71,12 +72,14 @@ function SkyContent() {
               </View>
               <IconButton icon="chevronRight" accessibilityLabel={t('sky.next')} onPress={() => goTo(index + 1)} />
             </View>
-            <Constellation
-              stars={chapter.stars}
-              lines={chapter.lines}
-              onStarPress={openWord}
-              accessibilityLabel={skyLabel(t, chapter)}
-            />
+            <SwipePager testID="sky-chapters" page={index} count={total} onPageChange={goTo}>
+              <Constellation
+                stars={chapter.stars}
+                lines={chapter.lines}
+                onStarPress={openWord}
+                accessibilityLabel={skyLabel(t, chapter)}
+              />
+            </SwipePager>
             {/* The way to a group's screen until the language sky replaces this one (design/DESIGN.md §9). */}
             {group && (
               <Button

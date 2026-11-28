@@ -1,5 +1,7 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { State } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
@@ -61,6 +63,16 @@ const row = (term: string) => screen.queryByRole('button', { name: new RegExp(`^
 const closedPart = (number: number) => screen.getByRole('image', { name: new RegExp(`parte ${number}: cerrada$`) });
 const next = () => fireEvent.press(screen.getByRole('button', { name: 'Parte siguiente' }));
 
+/** A finger sliding the stars sideways by `x` and lifting. */
+const slide = (x: number) =>
+  act(async () => {
+    fireGestureHandler(getByGestureTestId('group-parts'), [
+      { state: State.BEGAN },
+      { state: State.ACTIVE, translationX: x },
+      { state: State.END, translationX: x, velocityX: 0 },
+    ]);
+  });
+
 describe('GroupScreen', () => {
   beforeEach(() => jest.mocked(router.push).mockClear());
 
@@ -108,7 +120,7 @@ describe('GroupScreen', () => {
   });
 
   it('keeps every part of a group not started closed, and offers it the key another group earned', async () => {
-    const db = await database(other.id);
+    await database(other.id);
     await renderThemed(<GroupScreen />);
     await screen.findByText(`Parte 1 de ${other.parts.length}`);
     expect(closedPart(1)).toBeOnTheScreen();
@@ -120,6 +132,20 @@ describe('GroupScreen', () => {
     await learn(db, first!.wordIds.slice(0, needed));
     await renderThemed(<GroupScreen />);
     expect(await screen.findByRole('button', { name: 'Abrir parte 1 · 1 llave' })).toBeOnTheScreen();
+  });
+
+  it('changes part by sliding the stars, and stays put at the ends and on a short slide', async () => {
+    await database();
+    await renderThemed(<GroupScreen />);
+    await screen.findByText(`Parte 1 de ${total}`);
+    await slide(300);
+    expect(screen.getByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
+    await slide(-300);
+    expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    await slide(-20);
+    expect(screen.getByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    await slide(300);
+    expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
   });
 
   it('opens a word whose row is pressed', async () => {

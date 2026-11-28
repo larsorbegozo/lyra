@@ -12,6 +12,7 @@ import { IconButton } from '@/ui/icon-button';
 import { NightScreen } from '@/ui/night-screen';
 import { ProgressBar } from '@/ui/progress-bar';
 import { ScreenHeader } from '@/ui/screen-header';
+import { SwipePager } from '@/ui/swipe-pager';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -22,7 +23,7 @@ import type { Group, GroupPart } from './load-group';
 import { openWithKey } from './open-with-key';
 
 /**
- * Inside a group (design/DESIGN.md §9): one part at a time as stars, with arrows between parts, the way to the next key
+ * Inside a group (design/DESIGN.md §9): one part at a time as stars, changed with arrows or by sliding them, the way to the next key
  * under them and, for an open part, its words (the list a screen reader walks, since stars cannot be focused). A closed
  * part shows faint dots and names nothing. It opens on the part being studied. A night screen (§2).
  */
@@ -95,7 +96,9 @@ function GroupContent() {
                 onPress={() => setChosen(index + 1)}
               />
             </View>
-            <PartSky title={group.title} number={index + 1} part={part} />
+            <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
+              <PartSky title={group.title} number={index + 1} part={part} />
+            </SwipePager>
             <KeyProgress part={part} />
             {group.openable !== null && (
               <Button
