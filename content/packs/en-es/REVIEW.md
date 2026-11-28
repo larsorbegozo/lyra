@@ -122,7 +122,7 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
   (`home-food.1` is gone), so wipe the test database on the phone before trying it.
 - Examples: 94 copied unchanged from Tatoeba CC0, 112 written for Lyra. The Spanish follows the subject pronoun rule.
 - Recordings: every new word uses "Say this word. Word." (or "Say this word... Word." when it starts with s, sh or ch),
-  in `audio-fixes.json`. **None of the 412 new clips has been heard yet**: run `npm run review:audio -- en-es`.
+  in `audio-fixes.json`. **Only 19 of the 412 new clips have been reviewed** (28 November 2026); the other 393 are "To review" in `npm run review:audio -- en-es`.
 - Left out on purpose: `do`, `have`, `be` and the other
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
@@ -135,7 +135,7 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
       `earn` / `win` (ganar), `time` / `weather` (tiempo).
 - [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
 - [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
-- [ ] The 412 new recordings.
+- [ ] The 412 new recordings (19 done).
 
 ## Check: word groups and parts (added 27 November 2026)
 
