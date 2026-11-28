@@ -1,4 +1,4 @@
-# Topics of the first Lyra pack (en-es): the single primary topic of every word, drafted by Claude, to be reviewed by Lars.
+# Topics of the first Lyra pack (en-es): the single primary topic of every word, drafted by Claude, reviewed by Lars.
 # - Format: a "## topic id | Title | Subtitle" line (both written in the learner's language; the subtitle
 #   describes the group when the learner chooses it), then one word per line,
 #   written as in glosses.txt: term[#sense]. Every word of the pack is in exactly one topic.

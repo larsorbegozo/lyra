@@ -1,6 +1,6 @@
 # Example sentences for the en-es pack. One per line:  word id | Tatoeba sentence id | English sentence | Spanish translation
 # - The English sentence is copied unchanged from Tatoeba's CC0 export (https://tatoeba.org/sentences/show/<id>). Public domain.
-# - The Spanish translation was drafted by Claude for Lyra (CC BY-SA 4.0, like the rest of the pack) and is not reviewed yet.
+# - The Spanish translation was drafted by Claude for Lyra (CC BY-SA 4.0, like the rest of the pack) and reviewed by Lars (see REVIEW.md).
 #   Tatoeba's own Spanish translations are not used: none of them is CC0, and a license with attribution duties is not needed.
 # - Where the source id is `lyra`, the sentence was written for Lyra (CC BY-SA 4.0): no short, clean CC0 sentence fit the sense.
 # - Every Spanish sentence spells out its subject pronoun (yo, tú, él, ella, nosotros, ellos) wherever the English has one: clear
