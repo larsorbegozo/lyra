@@ -147,16 +147,20 @@ function Steps({ start }: { start: Start }) {
       () => saveStartLevel(db, 'know-some', new Date()),
       () => undefined,
     );
-  const afterTest = () =>
-    save(
-      async () => {
-        const left = await listStartingGroups(db);
+  const afterTest = () => {
+    listStartingGroups(db).then(
+      (left) => {
         setGroups(left);
         groupChoice.keepOnly(left.map((group) => group.id));
         setStep(left.length > 0 ? 'groups' : 'size');
       },
-      () => undefined,
+      // The result screen has nowhere to say so: go on with the groups as they were.
+      (error: unknown) => {
+        console.error('The groups left to choose could not be read.', error);
+        setStep(afterLevel);
+      },
     );
+  };
   const saveGroups = () => {
     if (groupChoice.confirm()) save(() => saveStartingGroupIds(db, groupChoice.chosen, new Date()), () => setStep('size'));
   };

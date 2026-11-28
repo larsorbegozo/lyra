@@ -58,24 +58,22 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   const order = new Map(
     packs.flatMap(({ groups }) => partsInTeachingOrder(groups).map((part, index) => [part.id, index] as const)),
   );
-  const { checkWordIds, taughtWordIds } = splitByPlacement(
+  const { checks, taught } = splitByPlacement(
     unanswered.map((row) => ({
       wordId: row.id,
+      groupId: row.group_id,
       partId: row.part_id,
       partOrder: order.get(row.part_id ?? '') ?? 0,
       placed: row.part_id !== null && placed.has(row.part_id),
     })),
     failed,
   );
-  const rowOf = new Map(unanswered.map((row) => [row.id, row]));
   return {
-    checkWordIds,
+    checkWordIds: checks.map((word) => word.wordId),
     // A word with no part (a pack without groups) is never locked.
-    newWords: taughtWordIds.flatMap((wordId) => {
-      const row = rowOf.get(wordId);
-      if (row === undefined || (row.part_id !== null && !open.has(row.part_id))) return [];
-      return [{ wordId, groupId: row.group_id }];
-    }),
+    newWords: taught
+      .filter((word) => word.partId === null || open.has(word.partId))
+      .map(({ wordId, groupId }) => ({ wordId, groupId })),
   };
 }
 

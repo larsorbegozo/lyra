@@ -120,6 +120,17 @@ export async function openPart(db: SqlDatabase, unlock: PartUnlock): Promise<boo
   return opened;
 }
 
+/** Adds one unlock per part, each with its own id, otherwise alike. Runs inside the caller's transaction. */
+async function insertUnlocks(
+  db: SqlDatabase,
+  shared: Omit<PartUnlock, 'id' | 'partId'>,
+  partIds: readonly string[],
+): Promise<void> {
+  for (const partId of partIds) {
+    await insertPartUnlock(db, { ...shared, id: await newId(db, new Date(shared.unlockedAt)), partId });
+  }
+}
+
 /**
  * Opens the next part of each chosen group with a free pick (`starter`), checked and written in one transaction. Does
  * nothing once a free pick was used for this pack, so running it again is harmless (`starterPartIds` has the rules).
@@ -132,19 +143,15 @@ export async function openStarterParts(
   await withWriteTransaction(db, async () => {
     const { groups, state } = await loadPackKeys(db, choice.packId);
     if (state.picked) return;
-    const deviceId = await getDeviceId(db, now);
-    for (const partId of starterPartIds(groups, state, choice.groupIds)) {
-      await insertPartUnlock(db, {
-        id: await newId(db, now),
-        packId: choice.packId,
-        packVersion: choice.packVersion,
-        partId,
-        source: 'starter',
-        unlockedAt: now.toISOString(),
-        localDate: localDateOf(now),
-        deviceId,
-      });
-    }
+    const shared = {
+      packId: choice.packId,
+      packVersion: choice.packVersion,
+      source: 'starter' as const,
+      unlockedAt: now.toISOString(),
+      localDate: localDateOf(now),
+      deviceId: await getDeviceId(db, now),
+    };
+    await insertUnlocks(db, shared, starterPartIds(groups, state, choice.groupIds));
   });
 }
 
@@ -159,21 +166,11 @@ export async function savePlacementResult(db: SqlDatabase, placement: Placement,
       placement.packId,
     ]);
     const stored = new Set(rows.map((row) => row.part_id));
-    const at = new Date(placement.decidedAt);
+    const added = partIds.filter((id) => !stored.has(id));
+    const { packId, packVersion, decidedAt, localDate, deviceId } = placement;
     await insertPlacement(db, placement);
-    for (const partId of partIds.filter((id) => !stored.has(id))) {
-      await insertPartUnlock(db, {
-        id: await newId(db, at),
-        packId: placement.packId,
-        packVersion: placement.packVersion,
-        partId,
-        source: 'placement',
-        unlockedAt: placement.decidedAt,
-        localDate: placement.localDate,
-        deviceId: placement.deviceId,
-      });
-      opened += 1;
-    }
+    await insertUnlocks(db, { packId, packVersion, source: 'placement', unlockedAt: decidedAt, localDate, deviceId }, added);
+    opened = added.length;
   });
   return opened;
 }

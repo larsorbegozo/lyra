@@ -21,25 +21,25 @@ export interface UnansweredWord {
   placed: boolean;
 }
 
-export interface SplitWords {
+export interface SplitWords<Word extends UnansweredWord> {
   /** Words to check, from the last part the test opened down to the first, each part in teaching order. */
-  checkWordIds: string[];
+  checks: Word[];
   /** Words to teach, in the order given. */
-  taughtWordIds: string[];
+  taught: Word[];
 }
 
 /**
  * Splits the words never answered, given in teaching order, into those to check and those to teach. A word of a part the
  * test opened is checked, unless that part's checks failed (`failedPartIds`): then it is taught like any new word.
  */
-export function splitByPlacement(words: readonly UnansweredWord[], failedPartIds: ReadonlySet<string>): SplitWords {
-  const isCheck = (word: UnansweredWord) => word.placed && word.partId !== null && !failedPartIds.has(word.partId);
+export function splitByPlacement<Word extends UnansweredWord>(
+  words: readonly Word[],
+  failedPartIds: ReadonlySet<string>,
+): SplitWords<Word> {
+  const isCheck = (word: Word) => word.placed && word.partId !== null && !failedPartIds.has(word.partId);
   return {
     // The sort is stable, so words of one part keep their order.
-    checkWordIds: words
-      .filter(isCheck)
-      .sort((a, b) => b.partOrder - a.partOrder)
-      .map((word) => word.wordId),
-    taughtWordIds: words.filter((word) => !isCheck(word)).map((word) => word.wordId),
+    checks: words.filter(isCheck).sort((a, b) => b.partOrder - a.partOrder),
+    taught: words.filter((word) => !isCheck(word)),
   };
 }
