@@ -92,13 +92,17 @@ earned.
 **Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
 then; it must not be a shortcut to keys or to Familiar.
 
-**Open, to decide with Lars before building:**
+**Placement test and Ajustes** (decided by Lars, 27 November 2026):
 
-1. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
-   as it searches chapters today, and the parts before the start point open with source `placement`.
-   **Decided (Lars, 27 November 2026):** parts the test opens earn keys like any other, finished by the same rule (checks
-   are rated answers, so they count). To decide: whether a placed learner also gets the 3 free picks.
-2. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
+- Parts the test opens earn keys like any other, finished by the same rule (checks are rated answers, so they count).
+- A placed learner also gets the **3 free picks**. Each opens the next part still locked in a group, beyond what the test
+  opened.
+- Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away. Because
+  `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
+
+**To work out when building:** how the test searches groups. The proposal: it searches the parts in teaching order (every
+group's part 1, then the part 2s) as it searches chapters today, and the parts before the start point open with source
+`placement`.
 
 ## Sessions
 

@@ -420,7 +420,8 @@ keys"); until they are built, the rest of this section describes the app.
   part of any group.
   The word "star" keeps meaning a word: keys are never called stars.
 - 🔒 Keys are earned only by learning. They cannot be bought.
-- Parts opened by the placement test earn keys too.
+- Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
+- Ajustes "Nivel" only offers repeating the test.
 - No spare keys: the learner never holds more keys than there are locked parts, and once everything is open, keys
   disappear from the screens.
 - When the learner has a key, one option is marked **Recomendado**. It never blocks another choice.
