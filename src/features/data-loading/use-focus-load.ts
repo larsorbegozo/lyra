@@ -14,27 +14,41 @@ export type Loaded<T> = { status: 'loading' } | { status: 'failed' } | { status:
  * `load` must be stable (wrap it in `useCallback`), or the screen would reload on every render.
  */
 export function useFocusLoad<T>(load: () => Promise<T>, what: string): Loaded<T> {
+  return useReloadableFocusLoad(load, what)[0];
+}
+
+/** `useFocusLoad` for a screen that also changes what it shows: the second value reads it again. */
+export function useReloadableFocusLoad<T>(load: () => Promise<T>, what: string): [Loaded<T>, () => Promise<void>] {
   const [loaded, setLoaded] = useState<Loaded<T>>({ status: 'loading' });
 
-  useFocusEffect(
-    useCallback(() => {
-      let active = true;
+  /** Loads and shows the result, unless it is no longer wanted by the time it arrives. */
+  const read = useCallback(
+    (wanted: () => boolean) =>
       load().then(
         (data) => {
           // Coming back to a screen whose data did not change must not re-render it, least of all during the transition.
-          if (active)
+          if (wanted())
             setLoaded((now) => (now.status === 'ready' && sameData(now.data, data) ? now : { status: 'ready', data }));
         },
         (error: unknown) => {
           console.error(`${what} could not be loaded.`, error);
-          if (active) setLoaded({ status: 'failed' });
+          if (wanted()) setLoaded({ status: 'failed' });
         },
-      );
+      ),
+    [load, what],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      void read(() => active);
       return () => {
         active = false;
       };
-    }, [load, what]),
+    }, [read]),
   );
 
-  return loaded;
+  const reload = useCallback(() => read(() => true), [read]);
+
+  return [loaded, reload];
 }

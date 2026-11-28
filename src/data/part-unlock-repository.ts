@@ -50,9 +50,9 @@ export async function insertPartUnlock(db: SqlDatabase, unlock: PartUnlock): Pro
 }
 
 /** The pack's groups, each with its parts in the order they open and the ids of their words. */
-async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupParts[]> {
-  const rows = await db.getAllAsync<{ group_id: string; part_id: string; word_id: string }>(
-    `SELECT p.group_id, p.id AS part_id, w.id AS word_id
+export async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupParts[]> {
+  const rows = await db.getAllAsync<{ group_id: string; suggested: number; part_id: string; word_id: string }>(
+    `SELECT p.group_id, g.suggested, p.id AS part_id, w.id AS word_id
        FROM word_parts p
        JOIN word_groups g ON g.id = p.group_id
        JOIN words w ON w.part_id = p.id AND w.deleted_at IS NULL
@@ -60,12 +60,17 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupPar
       ORDER BY g.position, p.position, w.position`,
     [packId],
   );
-  const groups = new Map<string, Map<string, string[]>>();
-  for (const { group_id, part_id, word_id } of rows) {
-    const parts = groups.get(group_id) ?? new Map<string, string[]>();
-    groups.set(group_id, parts.set(part_id, [...(parts.get(part_id) ?? []), word_id]));
+  const groups = new Map<string, { suggested: boolean; parts: Map<string, string[]> }>();
+  for (const { group_id, suggested, part_id, word_id } of rows) {
+    const group = groups.get(group_id) ?? { suggested: suggested === 1, parts: new Map<string, string[]>() };
+    groups.set(group_id, group);
+    group.parts.set(part_id, [...(group.parts.get(part_id) ?? []), word_id]);
   }
-  return [...groups].map(([id, parts]) => ({ id, parts: [...parts].map(([partId, wordIds]) => ({ id: partId, wordIds })) }));
+  return [...groups].map(([id, { suggested, parts }]) => ({
+    id,
+    suggested,
+    parts: [...parts].map(([partId, wordIds]) => ({ id: partId, wordIds })),
+  }));
 }
 
 /**
@@ -75,7 +80,7 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupPar
 export const RIGHT_DAYS = 'COUNT(DISTINCT CASE WHEN e.correct = 1 THEN e.local_date END)';
 
 /** The pack's words answered right on enough different days. Unrated answers (the placement test) do not count. */
-async function loadLearnedWordIds(db: SqlDatabase, packId: string): Promise<Set<string>> {
+export async function loadLearnedWordIds(db: SqlDatabase, packId: string): Promise<Set<string>> {
   const rows = await db.getAllAsync<{ word_id: string }>(
     `SELECT e.word_id FROM review_events e
        JOIN words w ON w.id = e.word_id

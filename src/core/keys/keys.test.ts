@@ -4,10 +4,10 @@ import type { PartUnlock, UnlockSource } from './keys';
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
 
 const groups = [
-  { id: 'a', parts: [{ id: 'a.1', wordIds: words('a1', 10) }, { id: 'a.2', wordIds: words('a2', 10) }] },
-  { id: 'b', parts: [{ id: 'b.1', wordIds: words('b1', 15) }] },
-  { id: 'c', parts: [{ id: 'c.1', wordIds: words('c1', 10) }] },
-  { id: 'd', parts: [{ id: 'd.1', wordIds: words('d1', 10) }] },
+  { id: 'a', suggested: false, parts: [{ id: 'a.1', wordIds: words('a1', 10) }, { id: 'a.2', wordIds: words('a2', 10) }] },
+  { id: 'b', suggested: false, parts: [{ id: 'b.1', wordIds: words('b1', 15) }] },
+  { id: 'c', suggested: false, parts: [{ id: 'c.1', wordIds: words('c1', 10) }] },
+  { id: 'd', suggested: false, parts: [{ id: 'd.1', wordIds: words('d1', 10) }] },
 ];
 
 const unlock = (partId: string, source: UnlockSource, hour = 10): PartUnlock => ({
@@ -70,6 +70,36 @@ describe('keyState', () => {
   it('never goes below zero when two devices spent the same key on different parts', () => {
     const spent = [...starters, unlock('a.2', 'key', 11), unlock('d.1', 'key', 12)];
     expect(keyState(groups, spent, new Set(words('a1', 8))).keys).toBe(0);
+  });
+});
+
+describe('suggested parts, before the learner has chosen', () => {
+  const suggested = groups.map((group) => ({ ...group, suggested: group.id === 'a' || group.id === 'b' }));
+
+  it('are open and can finish, but spend no free pick and can still be picked', () => {
+    const state = keyState(suggested, [], new Set(words('a1', 8)));
+    expect([...state.openPartIds]).toEqual(['a.1', 'b.1']);
+    expect([...state.suggestedPartIds]).toEqual(['a.1', 'b.1']);
+    expect(state.nextPartIds).toEqual(['a.2', 'c.1', 'd.1']);
+    expect(state).toMatchObject({ freePicks: 3, keys: 1, lockedParts: 3 });
+    expect(canOpen(state, 'a.1', 'starter')).toBe(true);
+    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
+    expect(canOpen(state, 'a.1', 'key')).toBe(false);
+    expect(canOpen(state, 'a.2', 'key')).toBe(true);
+  });
+
+  it('stay open when a key is spent', () => {
+    const state = keyState(suggested, [unlock('a.2', 'key')], new Set(words('a1', 8)));
+    expect([...state.openPartIds].sort()).toEqual(['a.1', 'a.2', 'b.1']);
+    expect(state.keys).toBe(0);
+  });
+
+  it('close once the learner picks or is placed', () => {
+    for (const source of ['starter', 'placement'] as const) {
+      const state = keyState(suggested, [unlock('c.1', source)], new Set());
+      expect([...state.openPartIds]).toEqual(['c.1']);
+      expect(state.suggestedPartIds.size).toBe(0);
+    }
   });
 });
 

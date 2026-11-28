@@ -40,6 +40,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
         { id: 'b', x: 0.6, y: 0.5, state: 'new', due: false },
       ],
       lines: [],
+      group: null,
     },
     steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
   },

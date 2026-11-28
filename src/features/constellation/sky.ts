@@ -1,7 +1,7 @@
 // The sky of design/DESIGN.md §9 as data for the screens: the pack's chapters, each with its stars and lines.
 
 import { constellationLines, currentChapter, layoutStars } from '@/core/constellation';
-import type { StoredChapter } from '@/data/word-repository';
+import type { StoredChapter, WordGroup } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
 import type { WordEntry } from '../vocabulary/word-entries';
@@ -15,6 +15,8 @@ export interface SkyChapter {
   stars: SkyStar[];
   /** Joins the words learned, in the order they were first learned. */
   lines: [string, string][];
+  /** The group the chapter's words belong to, or null in a pack without groups. */
+  group: WordGroup | null;
 }
 
 export interface Sky {
@@ -44,6 +46,7 @@ export function buildSky(
   learned: readonly string[],
   chapters: readonly StoredChapter[],
   working: WorkingOn = { taught: learned, startChapterId: null },
+  chapterGroups: ReadonlyMap<string, WordGroup> = new Map(),
 ): Sky {
   const byChapter = new Map<string, WordEntry[]>();
   for (const entry of entries) {
@@ -70,6 +73,7 @@ export function buildSky(
         return { id: word.id, x, y, state, due };
       }),
       lines: constellationLines(learned.filter((wordId) => ids.has(wordId))),
+      group: chapterGroups.get(id) ?? null,
     };
   });
   const start = groups.findIndex(({ id }) => id === working.startChapterId);

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
+import { Button } from '@/ui/button';
 import { Constellation } from '@/ui/constellation';
 import { IconButton } from '@/ui/icon-button';
 import { NightScreen } from '@/ui/night-screen';
@@ -43,6 +44,7 @@ function SkyContent() {
   const total = sky?.chapters.length ?? 0;
   const goTo = (next: number) => setChosen(Math.min(Math.max(next, 0), total - 1));
   const openWord = (id: string) => router.push({ pathname: '/words/[id]', params: { id } });
+  const group = chapter?.group;
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
@@ -75,6 +77,14 @@ function SkyContent() {
               onStarPress={openWord}
               accessibilityLabel={skyLabel(t, chapter)}
             />
+            {/* The way to a group's screen until the language sky replaces this one (design/DESIGN.md §9). */}
+            {group && (
+              <Button
+                variant="secondary"
+                label={t('sky.openGroup', { title: group.title })}
+                onPress={() => router.push({ pathname: '/group', params: { id: group.id } })}
+              />
+            )}
             <View style={styles.words}>
               {/* Keyed by place, not by word: changing chapter then updates the same rows instead of mounting new ones
                   (each with its own icon canvas), which halved the time a chapter takes to appear. A row keeps no state

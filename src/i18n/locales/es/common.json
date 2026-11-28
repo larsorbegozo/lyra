@@ -301,7 +301,27 @@
     "label_one": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendida",
     "label_other": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendidas",
     "progress": "{{title}} · {{count}} de {{total}}",
-    "open": "{{label}}. Toca para abrir tu constelación."
+    "open": "{{label}}. Toca para abrir tu constelación.",
+    "openGroup": "Ver el grupo {{title}}"
+  },
+  "group": {
+    "back": "Volver",
+    "loading": "Mirando el cielo…",
+    "failed": "No se pudo cargar el grupo. Cierra la app y ábrela de nuevo.",
+    "missing": "Este grupo ya no está en tu paquete.",
+    "part": "Parte {{current}} de {{total}}",
+    "previous": "Parte anterior",
+    "next": "Parte siguiente",
+    "label_one": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendida",
+    "label_other": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendidas",
+    "closedLabel": "{{title}}, parte {{current}}: cerrada",
+    "closed": "Parte cerrada. Las partes se abren en orden, con llaves.",
+    "finished": "Parte terminada.",
+    "remaining_one": "Falta {{count}} palabra para la llave",
+    "remaining_other": "Faltan {{count}} palabras para la llave",
+    "keyProgress": "Hacia la llave: {{done}} de {{total}}",
+    "openPart": "Abrir parte {{part}} · 1 llave",
+    "openFailed": "No se pudo abrir la parte. Inténtalo otra vez."
   },
   "account": {
     "title": "Cuenta",

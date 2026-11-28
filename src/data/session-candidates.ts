@@ -3,7 +3,7 @@ import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf } from '@/core/time/local-date';
 
-import { RIGHT_DAYS } from './part-unlock-repository';
+import { RIGHT_DAYS, loadKeyState } from './part-unlock-repository';
 
 import type { SqlDatabase } from './sql-database';
 
@@ -30,16 +30,10 @@ interface UnansweredRow {
   /** 1 when the word's chapter comes before the one its pack's latest placement starts at. */
   before_start: number;
   group_id: string | null;
-  /** 1 when the word's part is open, so it may be taught. */
-  open: number;
+  /** The part the word opens with, or null in a pack without groups. */
+  part_id: string | null;
+  pack_id: string;
 }
-
-/**
- * Whether part `p` of group `g` is open: it was unlocked. Until the learner has opened anything in a pack, the first part
- * of each group the pack suggests counts as open; nothing is stored for that.
- */
-const OPEN_PART = `(EXISTS (SELECT 1 FROM part_unlocks u WHERE u.part_id = p.id)
-  OR (g.suggested = 1 AND p.position = 0 AND NOT EXISTS (SELECT 1 FROM part_unlocks u WHERE u.pack_id = p.pack_id)))`;
 
 interface Unanswered {
   checkWordIds: string[];
@@ -53,13 +47,12 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
     // All of them, not the first few: which ones are checks depends on the whole list. A pack is small.
     db.getAllAsync<UnansweredRow>(
       `SELECT w.id, w.chapter_id, c.position, COALESCE(c.position < start.position, 0) AS before_start,
-         g.id AS group_id, COALESCE(${OPEN_PART}, 1) AS open
+         p.group_id, w.part_id, w.pack_id
        FROM words w
        LEFT JOIN chapters c ON c.id = w.chapter_id
        LEFT JOIN chapters start ON start.id = (SELECT p.start_chapter_id FROM placements p
          WHERE p.pack_id = w.pack_id ORDER BY p.decided_at DESC, p.id DESC LIMIT 1)
        LEFT JOIN word_parts p ON p.id = w.part_id
-       LEFT JOIN word_groups g ON g.id = p.group_id
        WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards k WHERE k.word_id = w.id)
        ORDER BY w.pack_id, w.position`,
       [],
@@ -75,7 +68,15 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
     })),
     failed,
   );
-  const open = new Map(unanswered.filter((row) => row.open === 1).map((row) => [row.id, row.group_id]));
+  const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
+  const states = await Promise.all(packIds.map((packId) => loadKeyState(db, packId)));
+  const openParts = new Set(states.flatMap((state) => [...state.openPartIds]));
+  // A word with no part (a pack without groups) is never locked.
+  const open = new Map(
+    unanswered
+      .filter((row) => row.part_id === null || openParts.has(row.part_id))
+      .map((row) => [row.id, row.group_id]),
+  );
   return {
     checkWordIds,
     newWords: newWords.flatMap(({ wordId }) => {

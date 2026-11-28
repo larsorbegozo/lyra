@@ -136,6 +136,42 @@ export async function listChapters(db: SqlDatabase): Promise<StoredChapter[]> {
   );
 }
 
+/** A topic's words as one group (docs/ARCHITECTURE.md, Word groups and keys). */
+export interface WordGroup {
+  /** `<pack id>/<the pack's own group id>`, unique across packs. */
+  id: string;
+  /** In the learner's language. */
+  title: string;
+}
+
+/** The group with this id and the installed version of its pack, or null when there is no such group. */
+export async function getWordGroup(
+  db: SqlDatabase,
+  id: string,
+): Promise<(WordGroup & { packId: string; packVersion: number }) | null> {
+  const row = await db.getFirstAsync<{ id: string; title: string; pack_id: string; version: number }>(
+    `SELECT g.id, g.title, g.pack_id, p.version FROM word_groups g JOIN word_packs p ON p.id = g.pack_id
+      WHERE g.id = ? AND g.deleted_at IS NULL AND p.deleted_at IS NULL`,
+    [id],
+  );
+  return row === null ? null : { id: row.id, title: row.title, packId: row.pack_id, packVersion: row.version };
+}
+
+/** The group of each chapter that has one, by chapter id: the group of the chapter's first word. */
+export async function listChapterGroups(db: SqlDatabase): Promise<Map<string, WordGroup>> {
+  const rows = await db.getAllAsync<{ chapter_id: string; id: string; title: string }>(
+    `SELECT w.chapter_id, g.id, g.title FROM words w
+       JOIN word_parts p ON p.id = w.part_id
+       JOIN word_groups g ON g.id = p.group_id
+      WHERE w.deleted_at IS NULL AND w.chapter_id IS NOT NULL AND g.deleted_at IS NULL
+      ORDER BY w.pack_id, w.position`,
+    [],
+  );
+  const groups = new Map<string, WordGroup>();
+  for (const { chapter_id, id, title } of rows) if (!groups.has(chapter_id)) groups.set(chapter_id, { id, title });
+  return groups;
+}
+
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */
 export async function getWords(db: SqlDatabase, ids: readonly string[]): Promise<Map<string, StoredWord>> {
   if (ids.length === 0) return new Map();

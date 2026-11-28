@@ -91,6 +91,18 @@ describe('openPart', () => {
     expect((await listUnuploadedPartUnlocks(db, 10)).map((row) => row.id)).toEqual(['a.1-starter']);
     expect((await loadKeyState(db, PACK)).nextPartIds).toEqual([`${PACK}/a.2`, `${PACK}/b.1`]);
   });
+
+  it('keeps teaching the suggested part after a key is spent on it', async () => {
+    const db = await installed();
+    for (const id of parts['a.1']) {
+      await answer(db, id, '2026-01-01');
+      await answer(db, id, '2026-01-02');
+    }
+    expect(await openPart(db, unlock('a.2', 'key'))).toBe(true);
+    expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/a.1`, `${PACK}/a.2`]);
+    // a.1 has no cards here, so its words are still new and come before a.2's.
+    expect(await newIds(db)).toEqual([...parts['a.1'], ...parts['a.2']]);
+  });
 });
 
 async function study(db: SqlDatabase, wordId: string, localDate: string, correct: number) {

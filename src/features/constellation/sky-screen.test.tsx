@@ -90,6 +90,13 @@ describe('SkyScreen', () => {
     expect(screen.getByText(`Capítulo ${chapters} de ${chapters}`)).toBeOnTheScreen();
   });
 
+  it('leads to the group of the chapter shown', async () => {
+    await database(0);
+    await renderThemed(<SkyScreen />);
+    await fireEvent.press(await screen.findByRole('button', { name: /^Ver el grupo / }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining('/') } });
+  });
+
   it('opens the word of a row that is pressed', async () => {
     const db = await database(0);
     const [first] = await listWords(db, 1);
