@@ -91,8 +91,10 @@ then; it must not be a shortcut to keys or to Familiar.
 **Open, to decide with Lars before building:**
 
 1. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
-   as it searches chapters today, and the parts before the start point open with source `placement`. To decide: whether
-   finishing those parts through checks earns keys, and whether a placed learner also gets the 3 free picks.
+   as it searches chapters today, and the parts before the start point open with source `placement`. To decide: whether a
+   placed learner also gets the 3 free picks. **Decided
+   (Lars, 27 November 2026):** parts the test opens earn keys like any other, finished by the same rule (checks are rated
+   answers, so they count).
 2. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
 
 ## Sessions
