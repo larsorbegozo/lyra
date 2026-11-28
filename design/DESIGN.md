@@ -408,7 +408,7 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
-### Groups and keys (decided by Lars, 27 November 2026; only "Inside a group" built)
+### Groups and keys (decided by Lars, 27 November 2026; "Inside a group" and "The language sky" built)
 
 This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
 keys"); apart from the screen inside a group, the rest of this section describes the app until the others are built.
@@ -467,8 +467,6 @@ keys"); apart from the screen inside a group, the rest of this section describes
   part a key can open. Opening moves to that part.
 - An open part lists its words under all that, as the sky screen does; they are what a screen reader walks. Tapping a
   star or a word opens it. A closed part's words are in neither the screen nor its labels.
-- **Until the language sky exists**, the way in is a button under the constellation on the sky screen, "Ver el grupo X",
-  for the group of the chapter shown.
 - **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
 
 **Choosing the starting groups** (onboarding, after the level step; paper)
@@ -490,6 +488,20 @@ keys"); apart from the screen inside a group, the rest of this section describes
 - Home's sky card and the session results show the **part being studied**, not the language sky.
 - The key counter sits at the top of Home, next to the streak.
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
+
+**The language sky, built (27 November 2026; seen in the iOS simulator, not yet on the A22):** `src/features/constellation/sky-screen.tsx`.
+
+- The title is the language's name (from `languages.<code>` in the interface text); the key count (`KeyChip`, a key and a
+  number) sits in the header and is left out at zero. Each star is a button with its name under it, two lines at most; a
+  screen reader says the whole name and the stage ("Verbos. Casi toda aprendida"), never a word count.
+- Stars sit on a loose grid of three columns (a seeded nudge keeps it from reading as a table), in the pack's order. At a
+  system text scale above 1.3 it is two columns, above 2 one, so a name is never split inside a word.
+- Stage by share of learned words: faint outline (not opened, name muted); small lilac point (opened: a part is open or
+  a word learned); light blue four-pointed star (at least half); gold star with four long and four short points (at least
+  80%); that star inside a tilted gold orbit with a `starlight` point (all learned). `src/ui/group-star.tsx`.
+- One Skia canvas for every star (20 with the first pack); the names and the 48dp+ buttons are ordinary views over it. Nothing
+  animates.
+- Home's sky card and the session results still show the chapter's constellation, not yet the part being studied.
 
 **To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
 

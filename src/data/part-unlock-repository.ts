@@ -74,14 +74,17 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupPar
   }));
 }
 
-/** A pack's groups and the key state derived from them, its unlocks and its learned words. */
-export async function loadPackKeys(db: SqlDatabase, packId: string): Promise<{ groups: GroupParts[]; state: KeyState }> {
+/** A pack's groups, the key state derived from them, its unlocks and its learned words, and those learned words. */
+export async function loadPackKeys(
+  db: SqlDatabase,
+  packId: string,
+): Promise<{ groups: GroupParts[]; state: KeyState; learned: ReadonlySet<string> }> {
   const [rows, groups, learned] = await Promise.all([
     db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]),
     loadGroupParts(db, packId),
     loadLearnedWordIds(db, packId),
   ]);
-  return { groups, state: keyState(groups, rows.map(unlockFromRow), learned) };
+  return { groups, state: keyState(groups, rows.map(unlockFromRow), learned), learned };
 }
 
 export const loadKeyState = async (db: SqlDatabase, packId: string): Promise<KeyState> =>

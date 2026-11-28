@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { FitText } from './fit-text';
@@ -12,11 +13,13 @@ interface ScreenHeaderProps {
   subtitle?: string;
   /** 🔒 What a screen reader calls the close button. */
   closeLabel: string;
+  /** Something small before the close button, for example the keys the learner holds. */
+  accessory?: ReactNode;
   onClose: () => void;
 }
 
 /** The top of a screen that opens over another: its title and a close button (design/DESIGN.md §11). */
-export function ScreenHeader({ title, subtitle, closeLabel, onClose }: ScreenHeaderProps) {
+export function ScreenHeader({ title, subtitle, closeLabel, accessory, onClose }: ScreenHeaderProps) {
   return (
     <View style={styles.header}>
       <View style={styles.title}>
@@ -32,6 +35,7 @@ export function ScreenHeader({ title, subtitle, closeLabel, onClose }: ScreenHea
           </ThemedText>
         )}
       </View>
+      {accessory}
       <IconButton icon="close" accessibilityLabel={closeLabel} onPress={onClose} />
     </View>
   );

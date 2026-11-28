@@ -290,19 +290,25 @@
     "calendarLabel_other": "Actividad de las últimas {{weeks}} semanas: {{count}} días con respuestas"
   },
   "sky": {
-    "title": "Constelación",
+    "title": "Tu cielo",
     "back": "Volver",
     "loading": "Mirando el cielo…",
     "failed": "No se pudo cargar la constelación. Cierra la app y ábrela de nuevo.",
-    "empty": "Aún no hay palabras que formen una constelación.",
-    "chapter": "Capítulo {{current}} de {{total}}",
-    "previous": "Capítulo anterior",
-    "next": "Capítulo siguiente",
+    "empty": "Aún no hay grupos de palabras en tu cielo.",
     "label_one": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendida",
     "label_other": "Constelación de {{title}}: {{count}} de {{total}} estrellas encendidas",
     "progress": "{{title}} · {{count}} de {{total}}",
-    "open": "{{label}}. Toca para abrir tu constelación.",
-    "openGroup": "Ver el grupo {{title}}"
+    "open": "{{label}}. Toca para abrir tu cielo.",
+    "keys_one": "{{count}} llave",
+    "keys_other": "{{count}} llaves",
+    "stage": {
+      "closed": "Sin abrir",
+      "opened": "Abierto",
+      "half": "Más de la mitad aprendida",
+      "strong": "Casi toda aprendida",
+      "complete": "Toda aprendida"
+    },
+    "chapter": "Capítulo {{current}} de {{total}}"
   },
   "group": {
     "back": "Volver",

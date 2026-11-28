@@ -157,6 +157,23 @@ export async function getWordGroup(
   return row === null ? null : { id: row.id, title: row.title, packId: row.pack_id, packVersion: row.version };
 }
 
+/** Every group of the installed packs in teaching order, with the pack it is in and the language that pack teaches. */
+export async function listWordGroups(
+  db: SqlDatabase,
+): Promise<(WordGroup & { packId: string; targetLanguage: string })[]> {
+  const rows = await db.getAllAsync<{ id: string; title: string; pack_id: string; target_language: string }>(
+    `SELECT g.id, g.title, g.pack_id, p.target_language FROM word_groups g JOIN word_packs p ON p.id = g.pack_id
+      WHERE g.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY g.pack_id, g.position`,
+    [],
+  );
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    packId: row.pack_id,
+    targetLanguage: row.target_language,
+  }));
+}
+
 /** The group of each chapter that has one, by chapter id: the group of the chapter's first word. */
 export async function listChapterGroups(db: SqlDatabase): Promise<Map<string, WordGroup>> {
   const rows = await db.getAllAsync<{ chapter_id: string; id: string; title: string }>(
