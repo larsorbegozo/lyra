@@ -28,6 +28,7 @@ yarn-error.*
 
 # Python environment for content/scripts/generate-audio.py
 .venv-audio/
+__pycache__/
 
 # macOS
 .DS_Store

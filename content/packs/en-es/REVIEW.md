@@ -114,19 +114,19 @@ frequent topic first. Difficulty is frequency rank first, plus word length, minu
 
 206 words were added from the NGSL, mostly from its top 1000, picked by hand: first the frequent words the first pack had
 left out (`go`, `know`, `get`, `make`, `see`, `say`, `think`, `time`), then words that fill the
-topics. Glosses, hints, topics and examples were drafted by Claude; none of it is reviewed yet.
+topics. Glosses, hints, topics and examples were drafted by Claude. Lars has approved the recordings; the rest he has not reviewed yet.
 
 - New topics: `Casa y comida` was split into `Casa` and `Comida y bebida`, and `Ropa` (clothes, wear, ring#jewelry and
   8 new words) and `Clima` (hot and cold from Naturaleza, and 10 new words) were added. 20 topics, 32 chapters.
 - Chapters were cut again with `--force`, which is allowed only because the pack has not shipped. Chapter ids changed
   (`home-food.1` is gone), so wipe the test database on the phone before trying it.
-- Examples: 94 copied unchanged from Tatoeba CC0, 112 written for Lyra. The Spanish follows the subject pronoun rule.
+- Examples: 91 copied unchanged from Tatoeba CC0, 115 written for Lyra. The Spanish follows the subject pronoun rule.
 - Recordings: every new word uses "Say this word. Word." (or "Say this word... Word." when it starts with s, sh or ch),
-  in `audio-fixes.json`. **Lars approved all 412 new clips** (28 November 2026), and all 1194 clips of the pack are approved. Twelve were
-  rendered again on the way: 9 still said their old sentence (generated before the pack was rebuilt), and "lives"
-  (`cousin`, `farm`), "an egg" (`egg`) and "at a" (`hospital`) have hand-written phonemes; Lars picked the last two from
-  four versions each. After
-  changing a sentence, run `npm run build:pack` **before** `generate-audio.py`, which reads the text from `pack.json`.
+  in `audio-fixes.json`. **Lars approved all 412 new clips** (28 November 2026), and all 1194 clips of the pack are
+  approved. Twelve were rendered again on the way: 9 still said their old sentence (generated before the pack was
+  rebuilt), and "lives" (`cousin`, `farm`), "an egg" (`egg`) and "at a" (`hospital`) have hand-written phonemes; Lars
+  picked the last two from four versions each. After changing a sentence, run `npm run build:pack` **before**
+  `generate-audio.py`, which reads the text from `pack.json`.
 - Left out on purpose: `do`, `have`, `be` and the other
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
@@ -135,7 +135,8 @@ Proofread by Claude (28 November 2026, pack version 10): "coger" removed from `c
 America); `happen` accepts "pasar" and `all` accepts "todos ; todas", with hints on `pass` and `everyone`; `up` accepts
 "hacia arriba"; `return` is only "devolver"; four Spanish example translations made more natural. Nine examples were
 replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some`, `blood`, `hit`, `hospital`, `science`,
-`cat`) or the very sentence `game` uses (`fun`); their 9 new sentence recordings still need to be heard.
+`cat`) or the very sentence `game` uses (`fun`). Some other sentences are still used by two words
+(for example `go` and `play#game`); they are left as they are for now.
 
 ### Check
 - [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
