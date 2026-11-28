@@ -3,13 +3,14 @@ import type { SessionCandidates, SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
 const words = (items: readonly SessionItem[]) => items.map((item) => item.wordId);
-/** `n` new words, numbered from 1, all taught by one chapter. */
-const fresh = (prefix: string, n: number, chapterId: string | null = 'c1') =>
-  ids(prefix, n).map((wordId) => ({ wordId, chapterId }));
+/** `n` new words, numbered from 1, all of one group. */
+const fresh = (prefix: string, n: number, groupId: string | null = 'g1') =>
+  ids(prefix, n).map((wordId) => ({ wordId, groupId }));
 
-/** A learner with no placement has nothing to check, unless a test says so. */
-const planSession = (candidates: Omit<SessionCandidates, 'checkWordIds'> & { checkWordIds?: string[] }, size: number) =>
-  plan({ checkWordIds: [], ...candidates }, size);
+type Optional = 'checkWordIds' | 'nextDayWordIds';
+/** A learner has nothing to check and no word waiting for its second day, unless a test says so. */
+const planSession = (candidates: Omit<SessionCandidates, Optional> & Partial<Pick<SessionCandidates, Optional>>, size: number) =>
+  plan({ checkWordIds: [], nextDayWordIds: [], ...candidates }, size);
 
 describe('planSession', () => {
   it('puts due reviews first, capped at 60% of the session, then new words', () => {
@@ -19,6 +20,17 @@ describe('planSession', () => {
     expect(words(plan).slice(0, 12)).toEqual(ids('due', 12));
     expect(words(plan).slice(12)).toEqual(ids('new', 8));
     expect(plan.every((item) => !item.retry)).toBe(true);
+  });
+
+  it('takes next-day words after the due reviews and before new words', () => {
+    const plan = planSession({ dueWordIds: ids('due', 30), nextDayWordIds: ids('next', 3), newWords: fresh('new', 30) }, 10);
+    expect(words(plan)).toEqual([...ids('due', 6), ...ids('next', 3), ...ids('new', 1)]);
+    expect(plan.slice(0, 9).every((item) => item.kind === 'review')).toBe(true);
+  });
+
+  it('leaves no room for new words when the next-day words fill the session', () => {
+    const plan = planSession({ dueWordIds: ids('due', 2), nextDayWordIds: ids('next', 30), newWords: fresh('new', 30) }, 10);
+    expect(words(plan)).toEqual([...ids('due', 2), ...ids('next', 8)]);
   });
 
   it('fills with new words when few reviews are due', () => {

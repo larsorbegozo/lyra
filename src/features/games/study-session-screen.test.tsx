@@ -18,6 +18,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
+import { FIRST_LESSON_CHAPTER, firstTaughtWord } from './test-first-lesson';
 import type { GuidedSession } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -96,7 +97,8 @@ describe('StudySessionScreen', () => {
     expect(screen.getByRole('button', { name: 'Salir de la sesión' })).toBeOnTheScreen();
 
     // The first new word's recording plays by itself, once.
-    const [first] = (await listWords(db, 1)).map((word) => audioSource(word.packId, word.audio));
+    const taught = await firstTaughtWord(db);
+    const first = audioSource(taught.packId, taught.audio);
     expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
     expect(mockPlayer.replace).toHaveBeenCalledWith(first);
     expect(mockPlayer.play).toHaveBeenCalledTimes(1);
@@ -106,12 +108,12 @@ describe('StudySessionScreen', () => {
     await playThrough(db);
 
     expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
-    // Every word of this first session was new, and all of them come from the first chapter, whose sky is lit.
-    const [firstChapter] = BUNDLED_PACKS[0]!.chapters;
+    // Every word of this first session was new, and all of them come from one chapter, whose sky is lit.
+    const firstChapter = FIRST_LESSON_CHAPTER;
     expect(screen.getByText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
     expect(
       screen.getByRole('image', {
-        name: `Constelación de ${firstChapter!.title}: ${DEFAULT_SESSION_SIZE} de ${firstChapter!.wordIds.length} estrellas encendidas`,
+        name: `Constelación de ${firstChapter.title}: ${DEFAULT_SESSION_SIZE} de ${firstChapter.wordIds.length} estrellas encendidas`,
       }),
     ).toBeOnTheScreen();
     const events = await listReviewEvents(db);

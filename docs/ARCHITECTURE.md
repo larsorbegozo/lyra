@@ -48,8 +48,9 @@ as versioned files from Supabase Storage.
 ## Word groups and keys (decided by Lars, 27 November 2026; being built)
 
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
-storage, the key rules (`src/core/keys`), `part_unlocks` and its sync. Nothing in the app opens a part yet: until the
-rest is built, it works as "Data" and "Placement test" describe. What the
+storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, and the session planner (next-day words, new words
+from open parts). Nothing in the app opens a part yet. Where the rest is not built (sky, placement, screens), the app
+still works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
 **Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
@@ -71,6 +72,11 @@ rules are not checked there, so that later words can have a part of their own.
 `word_parts` and each word's `part_id` (SQLite migration 15). Unlocks name a part by its row id
 (`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` is applied (27 November 2026), so never edit that
 file; unlocks sync last in each pass.
+
+**Until the screens exist** (decided 27 November 2026): while nothing has been opened in a pack, the planner treats the
+first part of each suggested group as open and stores nothing, so no free pick is spent without the learner choosing.
+The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
+sky still draws chapters.
 
 **Opening and keys.**
 
@@ -117,15 +123,14 @@ then; it must not be a shortcut to keys or to Familiar.
 
 **To work out when building:**
 
-- How the next-day answers share a session with due reviews (at most 60% today), checks and new words, above all for a
-  placed learner, who gets many of them.
 - How the test searches groups. The proposal: it searches the parts in teaching order (every group's part 1, then the
   part 2s) as it searches chapters today, and the parts before the start point open with source `placement`.
 
 ## Sessions
 
-- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then checks of
-  words before the learner's start point (Placement test, below) and new words from one chapter, in teaching order;
+- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then the words
+  waiting for their second day (Word groups and keys, above; they may fill the session), then checks of words before the
+  learner's start point (Placement test, below) and new words from one group's open parts, in teaching order;
   reviews fill the space when both run out. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
 - **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt

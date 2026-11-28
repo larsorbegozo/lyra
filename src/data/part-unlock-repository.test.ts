@@ -4,6 +4,7 @@ import { parsePack } from '@/core/packs';
 import { importPack } from './import-pack';
 import { migrate } from './migrate';
 import { listUnuploadedPartUnlocks, loadKeyState, openPart } from './part-unlock-repository';
+import { loadSessionCandidates, loadWaitingWork } from './session-candidates';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
 
@@ -89,5 +90,60 @@ describe('openPart', () => {
     expect(await openPart(db, unlock('a.2', 'key'))).toBe(false);
     expect((await listUnuploadedPartUnlocks(db, 10)).map((row) => row.id)).toEqual(['a.1-starter']);
     expect((await loadKeyState(db, PACK)).nextPartIds).toEqual([`${PACK}/a.2`, `${PACK}/b.1`]);
+  });
+});
+
+async function study(db: SqlDatabase, wordId: string, localDate: string, correct: number) {
+  await answer(db, wordId, localDate, correct, correct ? 'good' : 'again');
+  await db.runAsync(
+    `INSERT INTO cards (word_id, phase, due_at, last_review_at, reps, lapses, memory)
+     VALUES (?, 'review', '2026-02-01T00:00:00.000Z', ?, 1, 0, '{}') ON CONFLICT (word_id) DO NOTHING`,
+    [wordId, `${localDate}T10:00:00.000Z`],
+  );
+}
+
+const candidates = (db: SqlDatabase, at: string) => loadSessionCandidates(db, new Date(at), 50);
+const newIds = async (db: SqlDatabase) => (await candidates(db, '2026-01-02T12:00:00.000Z')).newWords.map((word) => word.wordId);
+
+describe('loadSessionCandidates: open parts', () => {
+  it('teaches from the first part of the suggested groups while nothing has been opened', async () => {
+    const db = await installed();
+    expect(await newIds(db)).toEqual(parts['a.1']);
+  });
+
+  it('teaches from the opened parts only, once there are any', async () => {
+    const db = await installed();
+    await openPart(db, unlock('b.1', 'starter'));
+    expect(await newIds(db)).toEqual(parts['b.1']);
+    const [first] = (await candidates(db, '2026-01-02T12:00:00.000Z')).newWords;
+    expect(first.groupId).toBe(`${PACK}/b`);
+  });
+});
+
+describe('loadSessionCandidates: next-day words', () => {
+  const [right, wrong] = parts['a.1'];
+
+  it('brings a word back from the next local date until it is right on two days', async () => {
+    const db = await installed();
+    await study(db, right, '2026-01-02', 1);
+    await study(db, wrong, '2026-01-02', 0);
+    expect((await candidates(db, '2026-01-02T12:00:00.000Z')).nextDayWordIds).toEqual([]);
+    expect([...(await candidates(db, '2026-01-03T12:00:00.000Z')).nextDayWordIds].sort()).toEqual([right, wrong].sort());
+    await answer(db, right, '2026-01-03');
+    await answer(db, wrong, '2026-01-03');
+    expect((await candidates(db, '2026-01-04T12:00:00.000Z')).nextDayWordIds).toEqual([wrong]);
+  });
+
+  it('leaves a word already due to the due reviews', async () => {
+    const db = await installed();
+    await study(db, right, '2026-01-02', 1);
+    const after = await candidates(db, '2026-02-02T12:00:00.000Z');
+    expect([after.dueWordIds, after.nextDayWordIds]).toEqual([[right], []]);
+  });
+
+  it('counts such a word as waiting from the next day for the reminder', async () => {
+    const db = await installed();
+    await study(db, right, '2026-01-02', 1);
+    expect((await loadWaitingWork(db)).dueAts).toEqual([new Date(2026, 0, 3).toISOString()]);
   });
 });

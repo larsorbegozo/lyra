@@ -7,6 +7,7 @@ import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 import { listWords } from '@/data/word-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
+import { FIRST_LESSON_CHAPTER, FIRST_LESSON_INDEX, firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -24,7 +25,7 @@ jest.mock('expo-router', () => {
   };
 });
 
-const [firstChapter] = BUNDLED_PACKS[0]!.chapters;
+const taught = FIRST_LESSON_CHAPTER;
 const chapters = BUNDLED_PACKS[0]!.chapters.length;
 
 async function database(learn: number) {
@@ -54,13 +55,13 @@ describe('SkyScreen', () => {
 
   it('opens on the chapter being worked on, says how many stars are lit and lists its words', async () => {
     const db = await database(3);
-    const [first] = await listWords(db, 1);
+    const first = await firstTaughtWord(db);
     await renderThemed(<SkyScreen />);
-    expect(await screen.findByText(`Capítulo 1 de ${chapters}`)).toBeOnTheScreen();
-    expect(screen.getByText(firstChapter!.title)).toBeOnTheScreen();
+    expect(await screen.findByText(`Capítulo ${FIRST_LESSON_INDEX + 1} de ${chapters}`)).toBeOnTheScreen();
+    expect(screen.getByText(taught.title)).toBeOnTheScreen();
     expect(
       screen.getByRole('image', {
-        name: `Constelación de ${firstChapter!.title}: 3 de ${firstChapter!.wordIds.length} estrellas encendidas`,
+        name: `Constelación de ${taught.title}: 3 de ${taught.wordIds.length} estrellas encendidas`,
       }),
     ).toBeOnTheScreen();
     expect(screen.getByText(first.term)).toBeOnTheScreen();
@@ -71,7 +72,7 @@ describe('SkyScreen', () => {
     await renderThemed(<SkyScreen />);
     expect(
       await screen.findByRole('image', {
-        name: `Constelación de ${firstChapter!.title}: 1 de ${firstChapter!.wordIds.length} estrellas encendida`,
+        name: `Constelación de ${taught.title}: 1 de ${taught.wordIds.length} estrellas encendida`,
       }),
     ).toBeOnTheScreen();
   });
@@ -107,7 +108,7 @@ describe('SkyCard', () => {
     const card = await screen.findByRole('button', { name: /Toca para abrir tu constelación/ });
     // The caption repeats what the button's label already says, so a screen reader skips it.
     expect(
-      screen.getByText(`${firstChapter!.title} · 2 de ${firstChapter!.wordIds.length}`, { includeHiddenElements: true }),
+      screen.getByText(`${taught.title} · 2 de ${taught.wordIds.length}`, { includeHiddenElements: true }),
     ).toBeOnTheScreen();
     await fireEvent.press(card);
     expect(router.push).toHaveBeenCalledWith('/sky');

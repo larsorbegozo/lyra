@@ -68,14 +68,20 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupPar
   return [...groups].map(([id, parts]) => ({ id, parts: [...parts].map(([partId, wordIds]) => ({ id: partId, wordIds })) }));
 }
 
+/**
+ * SQL over a word's rated events `e`: the different days it was answered right. A word is learned once this reaches
+ * LEARNED_DATES.
+ */
+export const RIGHT_DAYS = 'COUNT(DISTINCT CASE WHEN e.correct = 1 THEN e.local_date END)';
+
 /** The pack's words answered right on enough different days. Unrated answers (the placement test) do not count. */
 async function loadLearnedWordIds(db: SqlDatabase, packId: string): Promise<Set<string>> {
   const rows = await db.getAllAsync<{ word_id: string }>(
     `SELECT e.word_id FROM review_events e
        JOIN words w ON w.id = e.word_id
-      WHERE w.pack_id = ? AND e.rating IS NOT NULL AND e.correct = 1
+      WHERE w.pack_id = ? AND e.rating IS NOT NULL
       GROUP BY e.word_id
-     HAVING COUNT(DISTINCT e.local_date) >= ?`,
+     HAVING ${RIGHT_DAYS} >= ?`,
     [packId, LEARNED_DATES],
   );
   return new Set(rows.map((row) => row.word_id));
