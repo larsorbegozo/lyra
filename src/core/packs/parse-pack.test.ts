@@ -23,7 +23,7 @@ function validPack(): Record<string, unknown> {
 
 /** One starter group with one part that holds exactly these word ids. */
 function groupOf(wordIds: string[]) {
-  return { groups: [{ id: 'all', title: 'Todo', parts: [{ id: 'all.1', wordIds }] }], starterGroupIds: ['all'] };
+  return { groups: [{ id: 'all', title: 'Todo', subtitle: 'De todo', parts: [{ id: 'all.1', wordIds }] }], starterGroupIds: ['all'] };
 }
 
 /** A chapter that holds exactly these word ids, for tests that replace the words of validPack. */
@@ -257,6 +257,7 @@ describe('parsePack: groups', () => {
   const group = (id: string, ...parts: string[][]) => ({
     id,
     title: id,
+    subtitle: id,
     parts: parts.map((wordIds, index) => ({ id: `${id}.${index + 1}`, wordIds })),
   });
 

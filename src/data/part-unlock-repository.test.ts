@@ -26,8 +26,8 @@ const pack = parsePack({
   words: all.map((id) => ({ id, term: id, translations: [id] })),
   chapters: [{ id: 'all', title: 'Todo', wordIds: all }],
   groups: [
-    { id: 'a', title: 'A', parts: [{ id: 'a.1', wordIds: parts['a.1'] }, { id: 'a.2', wordIds: parts['a.2'] }] },
-    { id: 'b', title: 'B', parts: [{ id: 'b.1', wordIds: parts['b.1'] }] },
+    { id: 'a', title: 'A', subtitle: 'A', parts: [{ id: 'a.1', wordIds: parts['a.1'] }, { id: 'a.2', wordIds: parts['a.2'] }] },
+    { id: 'b', title: 'B', subtitle: 'B', parts: [{ id: 'b.1', wordIds: parts['b.1'] }] },
   ],
   starterGroupIds: ['a'],
 });

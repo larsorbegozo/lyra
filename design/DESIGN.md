@@ -463,12 +463,13 @@ keys"); until the screens are built, the rest of this section describes the app.
   choice. No word counts. The key can be kept for later.
 - Reached from the key counter and offered on the session results when a key is earned.
 
-**To decide before building:**
+**Decided (Lars, 27 November 2026)**
 
-1. A word's star dims when it is forgotten (🔒 above), but a group's star, as drawn here, never dims: learning on two
-   days is never undone. Whether that is an accepted exception.
-2. What Home's sky card and the session results show: the part being studied, or the language sky.
-3. Where the key counter sits on Home.
+- A group's star never dims. It records words learned, which is never undone, as keys are never taken back. This is the
+  one exception to "dims when the word is forgotten" above: word stars still dim, inside their group.
+- Home's sky card and the session results show the **part being studied**, not the language sky.
+- The key counter sits at the top of Home, next to the streak.
+- The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
 
 **To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
 

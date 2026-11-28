@@ -30,7 +30,7 @@ function pack(overrides: Record<string, unknown> = {}): Pack {
     ],
     words: STARTER_WORDS,
     chapters: [{ id: 'all', title: 'Todo', wordIds: words.map((word) => word.id) }],
-    groups: [{ id: 'all', title: 'Todo', parts: [{ id: 'all.1', wordIds: words.map((word) => word.id) }] }],
+    groups: [{ id: 'all', title: 'Todo', subtitle: 'De todo', parts: [{ id: 'all.1', wordIds: words.map((word) => word.id) }] }],
     starterGroupIds: ['all'],
     ...overrides,
   });

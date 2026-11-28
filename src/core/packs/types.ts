@@ -77,6 +77,8 @@ export interface PackGroup {
   id: string;
   /** In the learner's language, for example `Casa`. */
   title: string;
+  /** In the learner's language: describes the group when the learner chooses it. */
+  subtitle: string;
   parts: readonly PackPart[];
 }
 

@@ -157,14 +157,15 @@ function parsePart(raw: unknown, path: string, c: Checker): PackPart | null {
 }
 
 function parseGroup(raw: unknown, path: string, c: Checker): PackGroup | null {
-  const o = c.object(raw, path, ['id', 'title', 'parts']);
+  const o = c.object(raw, path, ['id', 'title', 'subtitle', 'parts']);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
   const title = c.text(o.title, `${path}.title`);
+  const subtitle = c.text(o.subtitle, `${path}.subtitle`);
   const rawParts = c.list(o.parts, `${path}.parts`) ?? [];
   const parts = rawParts.map((part, i) => parsePart(part, `${path}.parts[${i}]`, c)).filter((part) => part !== null);
-  if (!id || !title || parts.length === 0) return null;
-  return { id, title, parts };
+  if (!id || !title || !subtitle || parts.length === 0) return null;
+  return { id, title, subtitle, parts };
 }
 
 function parseTextList(raw: unknown, path: string, c: Checker): readonly string[] | null {

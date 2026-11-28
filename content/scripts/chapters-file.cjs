@@ -8,8 +8,8 @@ const keyOf = ({ term, sense }) => (sense ? `${term}#${sense}` : term);
 const wordId = (key, idPrefix) => `${idPrefix}.${key.replaceAll('#', '.')}`;
 
 /**
- * The blocks of a topics.txt or chapters.txt: a `## id | Title` line, then one word per line. `#` lines are comments.
- * `describe` says what the file's headers look like, for the error message.
+ * The blocks of a topics.txt, chapters.txt or parts.txt: a `## id | Title` line, with a `| Subtitle` in topics.txt, then
+ * one word per line. `#` lines are comments. `describe` says what the file's headers look like, for the error message.
  */
 function readBlocks(path, describe) {
   const blocks = [];
@@ -19,11 +19,11 @@ function readBlocks(path, describe) {
       const text = line.trim();
       const where = `${path} line ${index + 1}`;
       if (text.startsWith('##')) {
-        const [id, title, ...extra] = text.slice(2).split('|').map((part) => part.trim());
+        const [id, title, subtitle, ...extra] = text.slice(2).split('|').map((part) => part.trim());
         if (!id || !title || extra.length > 0 || blocks.some((block) => block.id === id)) {
           throw new Error(`${where}: expected a new "## ${describe}"`);
         }
-        blocks.push({ id, title, lines: [] });
+        blocks.push({ id, title, subtitle, lines: [] });
       } else if (text !== '' && !text.startsWith('#')) {
         if (blocks.length === 0) throw new Error(`${where}: a word before any "## ${describe}" line`);
         blocks.at(-1).lines.push(text);

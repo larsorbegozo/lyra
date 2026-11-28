@@ -4,7 +4,7 @@
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 
-const { readChapters, wordId } = require('./chapters-file.cjs');
+const { readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
 
 /** Word -> frequency rank (1 = most frequent), from a CSV whose first column is the word. */
 function readWordRanks(csvPath) {
@@ -162,9 +162,16 @@ function buildPack(packDir) {
   const partsPath = join(packDir, 'parts.txt');
   if (!existsSync(partsPath)) throw new Error(`${partsPath} is missing: write topics.txt, then run \`npm run build:parts\``);
   // parts.txt has the shape of chapters.txt, and lists a group's parts together.
+  const subtitles = new Map(
+    readBlocks(join(packDir, 'topics.txt'), 'topic id | Title | Subtitle').map(({ id, subtitle }) => [id, subtitle]),
+  );
   const groups = [];
   for (const { id, topicId, title, words: keys } of readChapters(partsPath)) {
-    if (groups.at(-1)?.id !== topicId) groups.push({ id: topicId, title, parts: [] });
+    if (groups.at(-1)?.id !== topicId) {
+      const subtitle = subtitles.get(topicId);
+      if (!subtitle) throw new Error(`topics.txt: "${topicId}" needs a subtitle`);
+      groups.push({ id: topicId, title, subtitle, parts: [] });
+    }
     groups.at(-1).parts.push({ id, wordIds: idsOf(keys, 'parts.txt', id) });
   }
   return { ...header, words, chapters, groups };
