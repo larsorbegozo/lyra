@@ -74,11 +74,10 @@ export interface PackCredits {
 
 /** The sources of every installed pack, for the credits screen. */
 export async function listPackCredits(db: SqlDatabase): Promise<PackCredits[]> {
-  const rows = await db.getAllAsync<{
-    id: string;
-    target_language: string;
-    sources: string;
-  }>('SELECT id, target_language, sources FROM word_packs WHERE deleted_at IS NULL ORDER BY id', []);
+  const rows = await db.getAllAsync<{ id: string; target_language: string; sources: string }>(
+    'SELECT id, target_language, sources FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
+    [],
+  );
   return rows.map((row) => ({
     packId: row.id,
     targetLanguage: row.target_language,
@@ -150,40 +149,23 @@ export async function getWordGroup(
   db: SqlDatabase,
   id: string,
 ): Promise<(WordGroup & { packId: string; packVersion: number }) | null> {
-  const row = await db.getFirstAsync<{
-    id: string;
-    title: string;
-    pack_id: string;
-    version: number;
-  }>(
+  const row = await db.getFirstAsync<{ id: string; title: string; pack_id: string; version: number }>(
     `SELECT g.id, g.title, g.pack_id, p.version FROM word_groups g JOIN word_packs p ON p.id = g.pack_id
       WHERE g.id = ? AND g.deleted_at IS NULL AND p.deleted_at IS NULL`,
     [id],
   );
-  return row === null
-    ? null
-    : {
-        id: row.id,
-        title: row.title,
-        packId: row.pack_id,
-        packVersion: row.version,
-      };
+  return row === null ? null : { id: row.id, title: row.title, packId: row.pack_id, packVersion: row.version };
 }
 
 /** Every installed pack, its version and the language it teaches (BCP 47), in pack order. */
 export async function listPackLanguages(
   db: SqlDatabase,
 ): Promise<{ packId: string; packVersion: number; targetLanguage: string }[]> {
-  const rows = await db.getAllAsync<{
-    id: string;
-    version: number;
-    target_language: string;
-  }>('SELECT id, version, target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY id', []);
-  return rows.map((row) => ({
-    packId: row.id,
-    packVersion: row.version,
-    targetLanguage: row.target_language,
-  }));
+  const rows = await db.getAllAsync<{ id: string; version: number; target_language: string }>(
+    'SELECT id, version, target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
+    [],
+  );
+  return rows.map((row) => ({ packId: row.id, packVersion: row.version, targetLanguage: row.target_language }));
 }
 
 /** A group as the learner sees it when choosing where to start. */
@@ -201,12 +183,7 @@ export interface StartingGroup {
  * the cards chosen already are the ones in view, then the rest in the pack's order.
  */
 export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup[]> {
-  const rows = await db.getAllAsync<{
-    id: string;
-    title: string;
-    subtitle: string | null;
-    suggested: number;
-  }>(
+  const rows = await db.getAllAsync<{ id: string; title: string; subtitle: string | null; suggested: number }>(
     `SELECT g.id, g.title, g.subtitle, g.suggested FROM word_groups g
       WHERE g.deleted_at IS NULL AND g.pack_id = (
         SELECT g2.pack_id FROM word_groups g2 JOIN word_packs p ON p.id = g2.pack_id
@@ -214,12 +191,7 @@ export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup
       ORDER BY g.suggested DESC, g.position`,
     [],
   );
-  return rows.map((row) => ({
-    id: row.id,
-    title: row.title,
-    subtitle: row.subtitle,
-    suggested: row.suggested === 1,
-  }));
+  return rows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle, suggested: row.suggested === 1 }));
 }
 
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */

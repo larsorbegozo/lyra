@@ -69,10 +69,7 @@ const NUDGE = 0.12;
 
 /** How far each of `count` stars is moved off its cell's middle, as a share of the cell. The same count, the same sky. */
 export const nudges = (count: number): Point[] =>
-  scatterStars(count, 'language-sky').map(({ x, y }) => ({
-    x: (x - 0.5) * 2 * NUDGE,
-    y: (y - 0.5) * 2 * NUDGE,
-  }));
+  scatterStars(count, 'language-sky').map(({ x, y }) => ({ x: (x - 0.5) * 2 * NUDGE, y: (y - 0.5) * 2 * NUDGE }));
 
 export const cellOf = (index: number, columns: number): { column: number; row: number } => ({
   column: index % columns,

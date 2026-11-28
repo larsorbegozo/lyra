@@ -44,12 +44,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
       ],
       lines: [],
     },
-    steps: Array.from({ length: steps }, () => ({
-      id: 'a',
-      from: NEW,
-      to: LEARNING,
-      line: null,
-    })),
+    steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
   },
 });
 
@@ -69,11 +64,7 @@ describe('SessionResults', () => {
     expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
     expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
     expect(screen.getByText('Casa · parte 2')).toBeOnTheScreen();
-    expect(
-      screen.getByRole('image', {
-        name: 'Casa, parte 2: 1 de 2 estrellas encendida',
-      }),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('image', { name: 'Casa, parte 2: 1 de 2 estrellas encendida' })).toBeOnTheScreen();
   });
 
   it('offers to spend a key the session earned, and nothing when it earned none', async () => {
@@ -135,20 +126,14 @@ describe('SessionResults', () => {
 
   it('gives a milestone and a fresh start a line of their own', async () => {
     await show(day({ kind: 'milestone', days: 7 }));
-    expect(
-      screen.getByText('7 días seguidos. Esto ya es un hábito.', {
-        includeHiddenElements: true,
-      }),
-    ).toBeTruthy();
+    expect(screen.getByText('7 días seguidos. Esto ya es un hábito.', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
   });
 
   it('keeps the best streak in sight after a loss', async () => {
     await show(day({ kind: 'again', days: 1, best: 23 }));
     expect(
-      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', {
-        includeHiddenElements: true,
-      }),
+      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true }),
     ).toBeTruthy();
   });
 });

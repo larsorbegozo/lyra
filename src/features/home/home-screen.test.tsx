@@ -13,9 +13,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { HomeScreen } from './home-screen';
 
-jest.mock('@/features/startup/database-provider', () => ({
-  useDatabase: jest.fn(),
-}));
+jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {

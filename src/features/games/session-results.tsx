@@ -131,12 +131,7 @@ const styles = StyleSheet.create({
   centered: { textAlign: 'center' },
   hero: { marginVertical: space.s4 },
   score: { alignItems: 'center' },
-  pills: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: space.s2,
-  },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s2 },
   pillLabel: { flexShrink: 1 },
   pill: {
     flexDirection: 'row',
@@ -148,12 +143,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.s2,
   },
   actions: { gap: space.s3, marginTop: space.s4 },
-  key: {
-    gap: space.s3,
-    padding: space.s4,
-    borderWidth: 1,
-    borderRadius: radius.lg,
-  },
+  key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   keyTitleText: { flex: 1 },
 });

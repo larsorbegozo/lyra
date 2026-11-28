@@ -1,6 +1,6 @@
 // The spend-a-key list (design/DESIGN.md §9, "Spending a key"): what can be opened now, one part marked "Recomendado".
 
-import { openableParts, recommendedPart } from '@/core/keys';
+import { openableParts, recommendedPart, usableFreePicks } from '@/core/keys';
 import type { OpenablePart } from '@/core/keys';
 import type { SqlDatabase } from '@/data/sql-database';
 
@@ -27,40 +27,31 @@ export interface KeyList {
   items: KeyListItem[];
 }
 
-/** The list over the packs of the sky's language. Only one part is recommended: the first pack's that has one. */
+/** The list over the packs of the sky's language. One part is recommended: the first pack's that has one. */
 export function keyListOf(packs: readonly InstalledPack[]): KeyList {
-  const items = packs.flatMap((pack) => {
-    const recommended = recommendedPart(pack.groups, pack.state)?.partId;
-    return openableParts(pack.state).flatMap((openable): KeyListItem[] => {
-      const group = pack.groups.find((candidate) => candidate.parts.some((part) => part.id === openable.partId));
+  const recommended = packs.map(({ groups, state }) => recommendedPart(groups, state)).find((part) => part !== null);
+  const items = packs.flatMap(({ packId, packVersion, groups, state }) =>
+    openableParts(state).flatMap((openable): KeyListItem[] => {
+      const group = groups.find((candidate) => candidate.parts.some((part) => part.id === openable.partId));
       if (group === undefined) return [];
       return [
         {
           ...openable,
-          packId: pack.packId,
-          packVersion: pack.packVersion,
+          packId,
+          packVersion,
           groupId: group.id,
           groupTitle: group.title,
           subtitle: group.subtitle,
           number: group.parts.findIndex((part) => part.id === openable.partId) + 1,
-          recommended: openable.partId === recommended,
+          recommended: openable.partId === recommended?.partId,
         },
       ];
-    });
-  });
-  const first = items.find((item) => item.recommended);
-  const marked = items.map((item) => ({
-    ...item,
-    recommended: item === first,
-  }));
+    }),
+  );
   return {
     keys: packs.reduce((sum, { state }) => sum + state.keys, 0),
-    freePicks: packs.reduce(
-      (sum, { state }) =>
-        sum + Math.min(state.freePicks, openableParts(state).filter(({ source }) => source === 'starter').length),
-      0,
-    ),
-    items: [...marked.filter((item) => item.recommended), ...marked.filter((item) => !item.recommended)],
+    freePicks: packs.reduce((sum, { state }) => sum + usableFreePicks(state), 0),
+    items: [...items.filter((item) => item.recommended), ...items.filter((item) => !item.recommended)],
   };
 }
 

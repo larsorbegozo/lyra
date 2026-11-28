@@ -6,8 +6,8 @@ import { openPart } from '@/data/part-unlock-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 
 /**
- * Opens the part the learner chose, spending what `source` says (a key or a free pick), and says whether it did: not when
- * the rules no longer allow it.
+ * Opens the part the learner chose, spending what `source` says (a key or a free pick), and says whether it did: not
+ * when the rules no longer allow it.
  */
 export async function openChosenPart(
   db: SqlDatabase,

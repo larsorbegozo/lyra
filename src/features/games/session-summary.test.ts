@@ -33,19 +33,8 @@ function skyOf(
       groupId: 'g',
       groupTitle: 'Group',
       number: index + 1,
-      entries: part.map(([id, state]) => ({
-        word: word(id),
-        state,
-        due: false,
-        toCheck: false,
-      })),
-      stars: part.map(([id, state], i) => ({
-        id,
-        x: i / 10,
-        y: 0.5,
-        state,
-        due: false,
-      })),
+      entries: part.map(([id, state]) => ({ word: word(id), state, due: false, toCheck: false })),
+      stars: part.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),
       lines: lines[index] ?? [],
     })),
     states: new Map([...parts.flat(), ...extra]),
@@ -56,12 +45,7 @@ function skyOf(
 describe('summarizeSession', () => {
   it('counts a word of a closed part (a quick check) in the gains', () => {
     const summary = summarizeSession(skyOf([], 0, [], [['z', 'new']]), skyOf([], 0, [], [['z', 'learning']]), ['z']);
-    expect(summary).toEqual({
-      newWords: 1,
-      movedUp: 0,
-      sky: null,
-      keysEarned: 0,
-    });
+    expect(summary).toEqual({ newWords: 1, movedUp: 0, sky: null, keysEarned: 0 });
   });
 
   it('lights every star of a part opened since the session began', () => {
@@ -108,12 +92,7 @@ describe('summarizeSession', () => {
   });
 
   it('has no sky when no part is open', () => {
-    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({
-      newWords: 0,
-      movedUp: 0,
-      sky: null,
-      keysEarned: 0,
-    });
+    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null, keysEarned: 0 });
   });
 
   it('counts the keys the session earned, and none when it earned none', () => {

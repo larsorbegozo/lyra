@@ -51,11 +51,7 @@ export function partStars(entries: readonly WordEntry[]): SkyStar[] {
 
 export interface PartsSkyInput {
   /** The pack's groups in order, each with its title and its parts' word ids in order. */
-  groups: readonly {
-    id: string;
-    title: string;
-    parts: readonly { id: string; wordIds: readonly string[] }[];
-  }[];
+  groups: readonly { id: string; title: string; parts: readonly { id: string; wordIds: readonly string[] }[] }[];
   openPartIds: ReadonlySet<string>;
   finishedPartIds: ReadonlySet<string>;
   /** Every installed word with its state. */
@@ -106,10 +102,5 @@ export function buildPartsSky({
   );
   const latest = [...taught].reverse().find((wordId) => partOfWord.has(wordId));
   const current = latest !== undefined ? (partOfWord.get(latest) ?? -1) : (unfinished[0] ?? parts.length - 1);
-  return {
-    parts,
-    current,
-    states: new Map(entries.map(({ word, state }) => [word.id, state])),
-    keys,
-  };
+  return { parts, current, states: new Map(entries.map(({ word, state }) => [word.id, state])), keys };
 }

@@ -40,10 +40,7 @@ function GroupContent() {
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // `part` is a part just opened from the key list, to show first.
-  const { id, part: shownFirst } = useLocalSearchParams<{
-    id: string;
-    part?: string;
-  }>();
+  const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -56,12 +53,7 @@ function GroupContent() {
     try {
       const partId = from.parts[index]?.id;
       if (partId === undefined) return;
-      const part = {
-        packId: from.packId,
-        packVersion: from.packVersion,
-        partId,
-        source,
-      };
+      const part = { packId: from.packId, packVersion: from.packVersion, partId, source };
       const done = await openChosenPart(db, part, new Date());
       await reload();
       if (!done) return;
@@ -99,10 +91,7 @@ function GroupContent() {
                 onPress={() => setChosen(index - 1)}
               />
               <ThemedText variant="heading" style={styles.partName}>
-                {t('group.part', {
-                  current: index + 1,
-                  total: group.parts.length,
-                })}
+                {t('group.part', { current: index + 1, total: group.parts.length })}
               </ThemedText>
               <IconButton
                 icon="chevronRight"
@@ -155,12 +144,7 @@ function PartSky({ title, number, part }: { title: string; number: number; part:
       stars={part.stars}
       lines={part.lines}
       onStarPress={(wordId) => router.push({ pathname: '/words/[id]', params: { id: wordId } })}
-      accessibilityLabel={t('group.label', {
-        title,
-        current: number,
-        count: part.lit,
-        total: part.stars.length,
-      })}
+      accessibilityLabel={t('group.label', { title, current: number, count: part.lit, total: part.stars.length })}
     />
   );
 }
@@ -193,11 +177,7 @@ function KeyProgress({ part }: { part: GroupPart }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: {
-    gap: space.s4,
-    paddingHorizontal: screenGutter,
-    paddingTop: space.s4,
-  },
+  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   pager: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   partName: { flex: 1, textAlign: 'center' },
   key: { gap: space.s2, padding: space.s4 },

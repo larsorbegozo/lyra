@@ -20,9 +20,9 @@ import type { KeyList, KeyListItem } from './key-list';
 import { openChosenPart } from './open-chosen-part';
 
 /**
- * Spending a key (design/DESIGN.md §9): what can be opened now, the next part of each group, with the recommended one first
- * and chosen to begin with. Any other can be chosen instead, and the key can be kept for later. A learner with free picks
- * spends those first. Opening goes to the group, on the part just opened. A night screen (§2).
+ * Spending a key (design/DESIGN.md §9): what can be opened now, the next part of each group, with the recommended one
+ * first and chosen to begin with. Any other can be chosen instead, and the key can be kept for later. A learner with
+ * free picks spends those first. Opening goes to the group, on the part just opened. A night screen (§2).
  */
 export function KeyListScreen() {
   return (
@@ -102,10 +102,7 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
         return;
       }
       requestSync();
-      router.replace({
-        pathname: '/group',
-        params: { id: item.groupId, part: item.partId },
-      });
+      router.replace({ pathname: '/group', params: { id: item.groupId, part: item.partId } });
     } catch (error) {
       console.error('A part could not be opened from the key list.', error);
       setProblem('failed');
@@ -116,7 +113,9 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
     <>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.s6 }]}>
         <View style={styles.intro}>
-          {list.freePicks > 0 && <ThemedText variant="body">{t('sky.freePicks', { count: list.freePicks })}</ThemedText>}
+          {list.freePicks > 0 && (
+            <ThemedText variant="body">{t('sky.freePicks', { count: list.freePicks })}</ThemedText>
+          )}
           {list.keys > 0 && (
             <ThemedText variant="body" color="textMuted">
               {t('keys.intro')}
@@ -170,11 +169,7 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: {
-    gap: space.s4,
-    paddingHorizontal: screenGutter,
-    paddingTop: space.s4,
-  },
+  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   intro: { gap: space.s2 },
   actions: { gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s4 },
 });

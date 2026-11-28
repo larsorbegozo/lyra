@@ -62,14 +62,8 @@ export interface TitledGroup extends GroupParts {
 
 /** The pack's groups, each with its title and its parts in the order they open and the ids of their words. */
 async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGroup[]> {
-  const rows = await db.getAllAsync<{
-    group_id: string;
-    title: string;
-    subtitle: string | null;
-    suggested: number;
-    part_id: string;
-    word_id: string;
-  }>(
+  type Row = { group_id: string; title: string; subtitle: string | null; suggested: number; part_id: string };
+  const rows = await db.getAllAsync<Row & { word_id: string }>(
     `SELECT p.group_id, g.title, g.subtitle, g.suggested, p.id AS part_id, w.id AS word_id
        FROM word_parts p
        JOIN word_groups g ON g.id = p.group_id
@@ -78,22 +72,10 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGr
       ORDER BY g.position, p.position, w.position`,
     [packId],
   );
-  const groups = new Map<
-    string,
-    {
-      title: string;
-      subtitle: string | null;
-      suggested: boolean;
-      parts: Map<string, string[]>;
-    }
-  >();
+  const groups = new Map<string, Omit<TitledGroup, 'id' | 'parts'> & { parts: Map<string, string[]> }>();
   for (const { group_id, title, subtitle, suggested, part_id, word_id } of rows) {
-    const group = groups.get(group_id) ?? {
-      title,
-      subtitle,
-      suggested: suggested === 1,
-      parts: new Map<string, string[]>(),
-    };
+    const parts = new Map<string, string[]>();
+    const group = groups.get(group_id) ?? { title, subtitle, suggested: suggested === 1, parts };
     groups.set(group_id, group);
     group.parts.set(part_id, [...(group.parts.get(part_id) ?? []), word_id]);
   }
@@ -110,21 +92,13 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGr
 export async function loadPackKeys(
   db: SqlDatabase,
   packId: string,
-): Promise<{
-  groups: TitledGroup[];
-  state: KeyState;
-  learned: ReadonlySet<string>;
-}> {
+): Promise<{ groups: TitledGroup[]; state: KeyState; learned: ReadonlySet<string> }> {
   const [rows, groups, history] = await Promise.all([
     db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]),
     loadGroupParts(db, packId),
     loadPackHistory(db, packId),
   ]);
-  return {
-    groups,
-    state: keyState(groups, rows.map(unlockFromRow), history),
-    learned: history.learned,
-  };
+  return { groups, state: keyState(groups, rows.map(unlockFromRow), history), learned: history.learned };
 }
 
 export const loadKeyState = async (db: SqlDatabase, packId: string): Promise<KeyState> =>

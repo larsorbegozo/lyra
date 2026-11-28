@@ -16,9 +16,9 @@ export interface SessionSummary extends SessionGains {
 }
 
 /**
- * What a session did, from the open parts and keys before its first answer and after its last. `answered` lists the words it
- * asked, in the order they were first answered: the stars brighten in that order. The part shown is the one the session
- * brightened most, or the part being studied when that ties (design/DESIGN.md §9).
+ * What a session did, from the open parts and keys before its first answer and after its last. `answered` lists
+ * the words it asked, in the order they were first answered: the stars brighten in that order. The part shown is the
+ * one the session brightened most, or the part being studied when that ties (design/DESIGN.md §9).
  */
 export function summarizeSession(before: PartsSky, after: PartsSky, answered: readonly string[]): SessionSummary {
   const gains = sessionGains(before.states, after.states, answered);

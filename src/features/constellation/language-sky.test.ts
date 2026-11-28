@@ -40,20 +40,8 @@ describe('skyGroups', () => {
         { id: 'p2', wordIds: ['c', 'd'] },
       ],
     },
-    {
-      id: 'g2',
-      title: 'Dos',
-      subtitle: null,
-      suggested: false,
-      parts: [{ id: 'p3', wordIds: ['e'] }],
-    },
-    {
-      id: 'g3',
-      title: 'Tres',
-      subtitle: null,
-      suggested: false,
-      parts: [{ id: 'p4', wordIds: ['f'] }],
-    },
+    { id: 'g2', title: 'Dos', subtitle: null, suggested: false, parts: [{ id: 'p3', wordIds: ['e'] }] },
+    { id: 'g3', title: 'Tres', subtitle: null, suggested: false, parts: [{ id: 'p4', wordIds: ['f'] }] },
   ];
 
   it('reads each group over all its parts, open or not', () => {

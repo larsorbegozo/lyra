@@ -74,10 +74,7 @@ function HomeContent() {
     <ScrollView
       contentContainerStyle={[
         styles.content,
-        {
-          paddingTop: insets.top + space.s6,
-          paddingBottom: insets.bottom + space.s6,
-        },
+        { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
       ]}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -118,10 +115,7 @@ function HomeContent() {
         style={[
           styles.card,
           theme.elevation[1],
-          {
-            backgroundColor: theme.colors.surface,
-            borderRadius: theme.radius.xl,
-          },
+          { backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl },
         ]}
       >
         <ThemedText variant="title">{t('home.learnTitle')}</ThemedText>

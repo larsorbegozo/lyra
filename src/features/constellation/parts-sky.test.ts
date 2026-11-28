@@ -52,13 +52,7 @@ describe('buildPartsSky', () => {
   });
 
   it('passes over a finished part, and over answers that are not teaching', () => {
-    const sky = buildPartsSky(
-      input({
-        finishedPartIds: new Set(['p3']),
-        learned: ['a', 'e'],
-        taught: ['a', 'e'],
-      }),
-    );
+    const sky = buildPartsSky(input({ finishedPartIds: new Set(['p3']), learned: ['a', 'e'], taught: ['a', 'e'] }));
     expect(sky.parts[sky.current]?.id).toBe('p1');
     expect(buildPartsSky(input({ learned: ['e', 'a'], taught: ['e'] })).parts[0]?.id).toBe('p1');
   });
@@ -70,10 +64,7 @@ describe('buildPartsSky', () => {
 
   it("joins the part's learned words in order and counts its lit stars", () => {
     const sky = buildPartsSky(
-      input({
-        entries: [entry('a', 'learning'), entry('b', 'familiar'), entry('e')],
-        learned: ['b', 'e', 'a'],
-      }),
+      input({ entries: [entry('a', 'learning'), entry('b', 'familiar'), entry('e')], learned: ['b', 'e', 'a'] }),
     );
     expect(sky.parts[0]?.lines).toEqual([['b', 'a']]);
     expect(litStars(sky.parts[0]!)).toBe(2);

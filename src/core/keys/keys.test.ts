@@ -1,4 +1,4 @@
-import { canOpen, keyState, openableParts, recommendedPart, starterPartIds } from './keys';
+import { canOpen, keyState, openableParts, recommendedPart, starterPartIds, usableFreePicks } from './keys';
 import type { PartUnlock, UnlockSource } from './keys';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
@@ -192,6 +192,15 @@ describe('openableParts', () => {
       { partId: 'd.1', source: 'starter' },
     ]);
     expect(canOpen(state, 'a.2', 'starter')).toBe(false);
+  });
+
+  it('counts only the free picks something can still use', () => {
+    const allSuggested = groups.map((group) => ({ ...group, suggested: true }));
+    // Every first part is open by suggestion: three picks, nothing left for them to open.
+    const state = keyState(allSuggested, [], history(new Set(), '2025-12-31T10:00:00.000Z'));
+    expect(state.freePicks).toBe(3);
+    expect(usableFreePicks(state)).toBe(0);
+    expect(usableFreePicks(keyState(groups, [unlock('a.1', 'starter')], history(new Set())))).toBe(2);
   });
 });
 

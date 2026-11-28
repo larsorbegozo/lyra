@@ -11,11 +11,7 @@ import { createTestDatabase } from './test-database';
 
 const PACK = 'en:es';
 const wordIds = (prefix: string) => Array.from({ length: 5 }, (_, i) => `${prefix}-${i}`);
-const parts = {
-  'a.1': wordIds('a1'),
-  'a.2': wordIds('a2'),
-  'b.1': wordIds('b1'),
-};
+const parts = { 'a.1': wordIds('a1'), 'a.2': wordIds('a2'), 'b.1': wordIds('b1') };
 const all = Object.values(parts).flat();
 
 const pack = parsePack({
@@ -142,11 +138,7 @@ describe('openStarterParts', () => {
   const choose = (db: SqlDatabase, groupIds: string[]) =>
     openStarterParts(
       db,
-      {
-        packId: PACK,
-        packVersion: 1,
-        groupIds: groupIds.map((id) => `${PACK}/${id}`),
-      },
+      { packId: PACK, packVersion: 1, groupIds: groupIds.map((id) => `${PACK}/${id}`) },
       new Date('2026-01-01T10:00:00.000Z'),
     );
 

@@ -35,8 +35,5 @@ export async function loadSkyPacks(db: SqlDatabase): Promise<{ language: string;
   const packs = await loadInstalledPacks(db);
   const language = packs[0]?.targetLanguage;
   if (language === undefined) return null;
-  return {
-    language,
-    packs: packs.filter((pack) => pack.targetLanguage === language),
-  };
+  return { language, packs: packs.filter((pack) => pack.targetLanguage === language) };
 }

@@ -15,9 +15,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { GroupScreen } from './group-screen';
 
-jest.mock('@/features/startup/database-provider', () => ({
-  useDatabase: jest.fn(),
-}));
+jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('@/features/sync/syncer', () => ({ requestSync: jest.fn() }));
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
@@ -84,17 +82,9 @@ describe('GroupScreen', () => {
     await renderThemed(<GroupScreen />);
     expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: suggested.title })).toBeOnTheScreen();
-    expect(
-      screen.getByRole('image', {
-        name: new RegExp(`^${suggested.title}, parte 1: `),
-      }),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('image', { name: new RegExp(`^${suggested.title}, parte 1: `) })).toBeOnTheScreen();
     expect(screen.getByText(`Faltan ${needed - 2} palabras para la llave`)).toBeOnTheScreen();
-    expect(
-      screen.getByRole('progressbar', {
-        name: `Hacia la llave: 2 de ${needed}`,
-      }),
-    ).toBeOnTheScreen();
+    expect(screen.getByRole('progressbar', { name: `Hacia la llave: 2 de ${needed}` })).toBeOnTheScreen();
     for (const term of await termsOf(db, first!.wordIds)) expect(row(term)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
   });
@@ -151,10 +141,9 @@ describe('GroupScreen', () => {
 
   it('shows the part named by the key list first', async () => {
     await database();
-    jest.mocked(useLocalSearchParams).mockReturnValue({
-      id: `${packId}/${suggested.id}`,
-      part: `${packId}/${second!.id}`,
-    });
+    jest
+      .mocked(useLocalSearchParams)
+      .mockReturnValue({ id: `${packId}/${suggested.id}`, part: `${packId}/${second!.id}` });
     await renderThemed(<GroupScreen />);
     expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
   });
@@ -179,10 +168,7 @@ describe('GroupScreen', () => {
     await screen.findByText(`Parte 1 de ${total}`);
     const [term] = await termsOf(db, first!.wordIds.slice(0, 1));
     await fireEvent.press(row(term!)!);
-    expect(router.push).toHaveBeenCalledWith({
-      pathname: '/words/[id]',
-      params: { id: first!.wordIds[0] },
-    });
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/words/[id]', params: { id: first!.wordIds[0] } });
   });
 
   it('says when the group is not in any installed pack', async () => {

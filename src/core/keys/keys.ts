@@ -100,10 +100,7 @@ export function keyState(
   const progress = new Map(
     open.map((part) => [
       part.id,
-      {
-        done: part.wordIds.filter((id) => learned.has(id)).length,
-        needed: wordsToFinish(part.wordIds.length),
-      },
+      { done: part.wordIds.filter((id) => learned.has(id)).length, needed: wordsToFinish(part.wordIds.length) },
     ]),
   );
   const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
@@ -141,7 +138,6 @@ export function starterPartIds(groups: readonly GroupParts[], state: KeyState, g
     .slice(0, state.freePicks);
 }
 
-/** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */
 /** A part the learner can open now, and what opening it spends: a free pick (`starter`) or a key. */
 export interface OpenablePart {
   partId: string;
@@ -160,11 +156,15 @@ export function openableParts(state: KeyState): OpenablePart[] {
   });
 }
 
+/** The free picks something can still use: never more than the parts a free pick can open now. */
+export const usableFreePicks = (state: KeyState): number =>
+  Math.min(state.freePicks, openableParts(state).filter(({ source }) => source === 'starter').length);
+
 /**
- * The one openable part marked "Recomendado" (design/DESIGN.md §9), or null when nothing can be opened. A free pick comes
- * before a key, since it costs nothing that could open a later part. Among those, the next part of a group whose open
- * parts are all finished (the learner is done with what they had there), else the first part of a group not started,
- * else the first in the pack's order. It only marks a choice; every other one stays as open to pick.
+ * The one openable part marked "Recomendado" (design/DESIGN.md §9), or null when nothing can be opened. A free pick
+ * comes before a key, since it costs nothing that could open a later part. Among those, the next part of a group whose
+ * open parts are all finished (the learner is done with what they had there), else the first part of a group not
+ * started, else the first in the pack's order. It only marks a choice; every other one stays as open to pick.
  */
 export function recommendedPart(groups: readonly GroupParts[], state: KeyState): OpenablePart | null {
   const openable = openableParts(state);
@@ -180,6 +180,7 @@ export function recommendedPart(groups: readonly GroupParts[], state: KeyState):
   return caughtUp ?? candidates.find(({ partId }) => openIn(partId).length === 0) ?? candidates[0] ?? null;
 }
 
+/** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */
 export function canOpen(state: KeyState, partId: string, source: UnlockSource): boolean {
   if (source === 'key') return state.keys > 0 && state.nextPartIds.includes(partId);
   if (!state.pickablePartIds.includes(partId)) return false;

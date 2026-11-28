@@ -130,18 +130,7 @@ function ChoiceCard({ role, option, selected, onPress }: ChoiceCardProps) {
 
 const styles = StyleSheet.create({
   list: { gap: space.s3 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.s3,
-    padding: space.s4,
-    borderWidth: 2,
-  },
+  card: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s4, borderWidth: 2 },
   text: { flex: 1, gap: space.s1 },
-  badge: {
-    alignSelf: 'flex-start',
-    borderWidth: 1,
-    paddingHorizontal: space.s2,
-    paddingVertical: space.s1,
-  },
+  badge: { alignSelf: 'flex-start', borderWidth: 1, paddingHorizontal: space.s2, paddingVertical: space.s1 },
 });

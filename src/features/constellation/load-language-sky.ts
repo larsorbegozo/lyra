@@ -1,6 +1,6 @@
+import { usableFreePicks } from '@/core/keys';
 import type { SqlDatabase } from '@/data/sql-database';
 
-import { keyListOf } from '../groups/key-list';
 import { skyGroups } from './language-sky';
 import type { LanguageSky } from './language-sky';
 import { loadSkyPacks } from './load-installed-packs';
@@ -12,11 +12,10 @@ import { loadSkyPacks } from './load-installed-packs';
 export async function loadLanguageSky(db: SqlDatabase): Promise<LanguageSky | null> {
   const sky = await loadSkyPacks(db);
   if (sky === null) return null;
-  const { keys, freePicks } = keyListOf(sky.packs);
   return {
     language: sky.language,
     groups: sky.packs.flatMap(({ groups, state, learned }) => skyGroups(groups, state, learned)),
-    keys,
-    freePicks,
+    keys: sky.packs.reduce((sum, { state }) => sum + state.keys, 0),
+    freePicks: sky.packs.reduce((sum, { state }) => sum + usableFreePicks(state), 0),
   };
 }
