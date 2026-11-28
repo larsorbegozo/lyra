@@ -122,7 +122,10 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
   (`home-food.1` is gone), so wipe the test database on the phone before trying it.
 - Examples: 94 copied unchanged from Tatoeba CC0, 112 written for Lyra. The Spanish follows the subject pronoun rule.
 - Recordings: every new word uses "Say this word. Word." (or "Say this word... Word." when it starts with s, sh or ch),
-  in `audio-fixes.json`. **Only 19 of the 412 new clips have been reviewed** (28 November 2026); the other 393 are "To review" in `npm run review:audio -- en-es`.
+  in `audio-fixes.json`. **Lars approved 400 of the 412 new clips** (28 November 2026). The other 12 were rendered again and show as
+  "Changed" in `npm run review:audio -- en-es`: 9 still said their old sentence (generated before the pack was rebuilt),
+  and "lives" (`cousin`, `farm`) and "an egg" (`egg`) were mispronounced and now have hand-written phonemes. After
+  changing a sentence, run `npm run build:pack` **before** `generate-audio.py`, which reads the text from `pack.json`.
 - Left out on purpose: `do`, `have`, `be` and the other
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
@@ -141,7 +144,7 @@ replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some
       `earn` / `win` (ganar), `time` / `weather` (tiempo).
 - [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
 - [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
-- [ ] The 412 new recordings (19 done).
+- [ ] The 412 new recordings (400 approved, 12 to hear again).
 
 ## Check: word groups and parts (added 27 November 2026)
 
