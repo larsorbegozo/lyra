@@ -59,27 +59,32 @@ function KeyListContent() {
           ) : undefined
         }
       />
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
-        {loaded.status === 'loading' && (
-          <ThemedText variant="body" color="textMuted">
-            {t('keys.loading')}
-          </ThemedText>
-        )}
-        {loaded.status === 'failed' && <ThemedText variant="body">{t('keys.failed')}</ThemedText>}
-        {list !== null && list.items.length === 0 && (
-          <>
-            <ThemedText variant="body">{t('keys.empty')}</ThemedText>
-            <Button variant="secondary" label={t('keys.back')} onPress={() => router.back()} />
-          </>
-        )}
-        {list !== null && list.items.length > 0 && <Choice list={list} reload={reload} />}
-      </ScrollView>
+      {list !== null && list.items.length > 0 ? (
+        <Choice list={list} reload={reload} />
+      ) : (
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
+          {loaded.status === 'loading' && (
+            <ThemedText variant="body" color="textMuted">
+              {t('keys.loading')}
+            </ThemedText>
+          )}
+          {loaded.status === 'failed' && <ThemedText variant="body">{t('keys.failed')}</ThemedText>}
+          {list !== null && (
+            <>
+              <ThemedText variant="body">{t('keys.empty')}</ThemedText>
+              <Button variant="secondary" label={t('keys.back')} onPress={() => router.back()} />
+            </>
+          )}
+        </ScrollView>
+      )}
     </View>
   );
 }
 
+/** The list, scrolling, and under it the buttons, which stay in view however long the list is. */
 function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }) {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // The recommended part is chosen to begin with; it is first, and the list always has one.
   const [chosenId, setChosenId] = useState<string | null>(null);
@@ -109,44 +114,44 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
 
   return (
     <>
-      <View style={styles.intro}>
-        {list.freePicks > 0 && <ThemedText variant="body">{t('sky.freePicks', { count: list.freePicks })}</ThemedText>}
-        {list.keys > 0 && (
-          <ThemedText variant="body" color="textMuted">
-            {t('keys.intro')}
-          </ThemedText>
-        )}
-      </View>
-      <ChoiceList
-        accessibilityLabel={t('keys.listLabel')}
-        value={chosen?.partId ?? null}
-        onChange={(partId) => {
-          setProblem(null);
-          setChosenId(partId);
-        }}
-        options={list.items.map((item) => ({
-          value: item.partId,
-          label: item.groupTitle,
-          badge: item.recommended ? t('keys.recommended') : undefined,
-          description: [
-            t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', {
-              part: item.number,
-            }),
-            // A group not started yet is described, as when choosing where to start.
-            item.number === 1 ? item.subtitle : null,
-          ]
-            .filter((line) => line !== null)
-            .join('\n'),
-        }))}
-      />
-      {/* Above the buttons, where the press was, and read out when it appears. */}
-      {problem !== null && (
-        <ThemedText variant="body" accessibilityLiveRegion="polite">
-          {t(problem === 'gone' ? 'keys.gone' : 'keys.openFailed')}
-        </ThemedText>
-      )}
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.s6 }]}>
+        <View style={styles.intro}>
+          {list.freePicks > 0 && <ThemedText variant="body">{t('sky.freePicks', { count: list.freePicks })}</ThemedText>}
+          {list.keys > 0 && (
+            <ThemedText variant="body" color="textMuted">
+              {t('keys.intro')}
+            </ThemedText>
+          )}
+        </View>
+        <ChoiceList
+          accessibilityLabel={t('keys.listLabel')}
+          value={chosen?.partId ?? null}
+          onChange={(partId) => {
+            setProblem(null);
+            setChosenId(partId);
+          }}
+          options={list.items.map((item) => ({
+            value: item.partId,
+            label: item.groupTitle,
+            badge: item.recommended ? t('keys.recommended') : undefined,
+            description: [
+              t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number }),
+              // A group not started yet is described, as when choosing where to start.
+              item.number === 1 ? item.subtitle : null,
+            ]
+              .filter((line) => line !== null)
+              .join('\n'),
+          }))}
+        />
+      </ScrollView>
       {chosen !== undefined && (
-        <View style={styles.actions}>
+        <View style={[styles.actions, { paddingBottom: insets.bottom + space.s4 }]}>
+          {/* Above the buttons, where the press was, and read out when it appears. */}
+          {problem !== null && (
+            <ThemedText variant="body" accessibilityLiveRegion="polite">
+              {t(problem === 'gone' ? 'keys.gone' : 'keys.openFailed')}
+            </ThemedText>
+          )}
           <Button
             variant="primary"
             label={t(chosen.source === 'key' ? 'keys.openKey' : 'keys.openFree')}
@@ -171,5 +176,5 @@ const styles = StyleSheet.create({
     paddingTop: space.s4,
   },
   intro: { gap: space.s2 },
-  actions: { gap: space.s3, marginTop: space.s2 },
+  actions: { gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s4 },
 });

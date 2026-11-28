@@ -182,6 +182,17 @@ describe('openableParts', () => {
       { partId: 'd.1', source: 'key' },
     ]);
   });
+
+  it('never offers a free pick a second part of a group a free pick opened', () => {
+    const state = keyState(groups, [unlock('a.1', 'starter')], history(new Set()));
+    expect(state.freePicks).toBe(2);
+    expect(openableParts(state)).toEqual([
+      { partId: 'b.1', source: 'starter' },
+      { partId: 'c.1', source: 'starter' },
+      { partId: 'd.1', source: 'starter' },
+    ]);
+    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
+  });
 });
 
 describe('recommendedPart', () => {

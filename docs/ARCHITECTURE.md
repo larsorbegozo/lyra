@@ -102,7 +102,8 @@ next version, and the chooser shows titles alone.
 
 **The spend-a-key list** (built 28 November 2026, `/keys`, `src/features/groups/key-list.ts`). It lists
 `openableParts`: the next part of each group, opened with a free pick while one is left and the part can be picked, else
-with a key (a group whose next part neither can open is left out). One is **recommended** (`recommendedPart`, in
+with a key (a group whose next part neither can open is left out). A free pick picks a group, so it never opens a second
+part of a group a free pick already opened (`pickablePartIds`); that part takes a key. One is **recommended** (`recommendedPart`, in
 `src/core/keys`), kept simple:
 
 1. a free pick before a key, since a free pick cannot open a later part the way a key can;

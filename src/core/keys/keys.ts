@@ -47,7 +47,10 @@ export interface KeyState {
   finishedPartIds: ReadonlySet<string>;
   /** The next locked part of each group that has one: what a key can open. */
   nextPartIds: readonly string[];
-  /** The next part of each group with nothing stored: what a free pick or the placement test can open. */
+  /**
+   * What a free pick or the placement test can open: the next part with nothing stored of each group no free pick has
+   * opened a part of. A free pick picks a group, so it never opens a second part of one.
+   */
   pickablePartIds: readonly string[];
   freePicks: number;
   /** Whether the learner has chosen where to start (a free pick or the placement test); until then nothing is stored. */
@@ -106,9 +109,10 @@ export function keyState(
   const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
   const opened = (source: UnlockSource) => open.filter((part) => openedBy.get(part.id) === source).length;
   const locked = parts.length - open.length;
-  const firstOfEachGroup = (wanted: (id: string) => boolean) =>
-    groups.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
-  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id));
+  const firstOfEachGroup = (wanted: (id: string) => boolean, from = groups) =>
+    from.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
+  const notPicked = groups.filter((group) => !group.parts.some((part) => openedBy.get(part.id) === 'starter'));
+  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id), notPicked);
 
   // No spare keys: never more than there are parts left to open.
   const keys = Math.max(0, Math.min(finished.length - opened('key'), locked));

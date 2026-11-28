@@ -503,10 +503,11 @@ keys"); apart from the screen inside a group, the rest of this section describes
   is in `docs/ARCHITECTURE.md` ("The spend-a-key list"): free picks first, then going on in a group whose open parts are
   finished, then a group not started.
 - "Abrir con 1 llave" (or "Abrir gratis") is the primary button; "Guardar la llave para más tarde" (or "Ahora no")
-  closes the list and spends nothing. Opening goes to the group, on the part just opened. If it can no longer be opened,
+  closes the list and spends nothing. Both stay pinned under the list, which scrolls (a pack has about 20 groups). Opening goes to the group, on the part just opened. If it can no longer be opened,
   "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
 - With nothing to open: "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
-- **Ways in:** the `KeyChip` on the language sky and on Home (left of the streak, while the learner holds a key; both say
+- **Ways in:** the `KeyChip` on the language sky and on Home (left of the streak, while the learner holds a key; at the
+  largest text sizes Home's chips wrap under the name instead of leaving the screen; both say
   "1 llave. Elegir qué abrir" to a screen reader); on the language sky, a panel with "Elegir qué abrir" while a learner
   who never chose has free picks; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
   session earned one (not in onboarding's first session, which cannot earn one). From the results, the list replaces the

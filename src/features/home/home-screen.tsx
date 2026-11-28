@@ -165,9 +165,11 @@ function HomeContent() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
   brand: { gap: space.s1 },
-  chips: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2 },
+  // At large text the chips go under the name instead of off the screen.
   brandRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: space.s3,
