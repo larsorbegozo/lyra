@@ -417,8 +417,7 @@ keys"); until they are built, the rest of this section describes the app.
   shown for the group.
 - A group opens in **parts** of about 25%, easiest words first.
 - Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
-  part of any group.
-  The word "star" keeps meaning a word: keys are never called stars.
+  part of any group. The word "star" keeps meaning a word: keys are never called stars.
 - 🔒 Keys are earned only by learning. They cannot be bought.
 - Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
 - Ajustes "Nivel" only offers repeating the test.
