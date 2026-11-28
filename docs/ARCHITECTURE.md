@@ -45,6 +45,53 @@ as versioned files from Supabase Storage.
   advancing the card exactly as replay would, so the cached `cards` row always equals a replay of the word's events
   (a test checks this after a whole session).
 
+## Word groups and keys (decided by Lars, 27 November 2026; not built)
+
+This replaces numbered levels. Until it is built, the app works as "Data" and "Placement test" describe. What the learner
+sees is in `design/DESIGN.md` §9 ("Groups and keys").
+
+**Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one group.
+
+**Parts.** A group's words are ordered easiest first (the same difficulty as today) and cut into up to 4 parts of about
+25%, each of at least 10 words: `parts = max(1, min(4, floor(words / 10)))`, split as evenly as possible. A group of 11
+words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored in
+the pack. **A published part is never re-cut:** words added later join a new part at the end of their group.
+
+**Opening and keys.**
+
+- A new learner opens the first part of **3 groups** for free. The pack suggests which three (data, never code); the
+  learner can change them.
+- A part is **finished** once every word in it has reached **Familiar** at least once. Forgetting a word later takes
+  nothing back.
+- Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
+  the choice: no share of the other groups is required.
+- **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
+- **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always reviewed
+  when due.
+- New words of one session still come from a single group.
+
+**What is stored.** Opening a part is a decision, so it is stored in an append-only table, `part_unlocks`: id (UUIDv7),
+pack id, pack version, part id, source (`starter`, `key`, `placement`), `unlocked_at`, local date, device id. It follows
+the rules of `placements`: never updated or deleted by the app (the one exception is `erasePhoneProgress`), synced with
+RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
+
+**Everything else is derived.** "Has reached Familiar" comes from replaying a word's events, with the thresholds of
+`src/core/learning`. Finished parts come from that. The key balance is finished parts minus parts opened with a key, and
+is never stored. It is shown as 0 if two offline devices spent the same key; the parts both opened stay open.
+
+**Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
+then; it must not be a shortcut to Familiar.
+
+**Open, to decide with Lars before building:**
+
+1. **Running out of new words.** Familiar needs a second right answer days after the first (about 5 days, Placement
+   test, "Checks"). A learner who does many sessions at once can be taught every open word and have no new word and no
+   key for days.
+2. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
+   as it searches chapters today, and the parts before the start point open with source `placement`. To decide: whether
+   finishing those parts through checks earns keys, and whether a placed learner also gets the 3 free picks.
+3. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
+
 ## Sessions
 
 - **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then checks of
@@ -77,7 +124,7 @@ as versioned files from Supabase Storage.
   source); `npm run build:pack` finds them on disk and writes `src/data/bundled-audio.ts`, the static table Metro needs.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a
   downloaded pack (phase 6) changes that function and nothing that plays audio.
-- **Chapters (decided and built 25 November 2026)**: a pack's words are grouped by **topic** (house, sports, food,
+- **Chapters (decided and built 25 November 2026; to be replaced by Word groups and keys, below)**: a pack's words are grouped by **topic** (house, sports, food,
   travel, body, weather…; start with about 15–20) and cut into numbered **levels** of 20 words, easiest first (Casa 1 is
   the easiest, Casa 7 the hardest; the number of levels follows the topic's size). A level is a chapter and a constellation
   (`design/DESIGN.md` §9).
