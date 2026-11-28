@@ -72,6 +72,8 @@ the pack. **A published part is never re-cut:** words added later join a new par
 - Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
   the choice: no share of the other groups is required.
 - **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
+- **No spare keys** (Lars, 27 November 2026). A learner never holds more keys than there are parts left to open, and once
+  every part is open there are no keys: none is shown and finishing a part earns none.
 - **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always reviewed
   when due.
 - New words of one session still come from a single group.
@@ -82,8 +84,10 @@ the rules of `placements`: never updated or deleted by the app (the one exceptio
 RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
 
 **Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events.
-Finished parts come from that. The key balance is finished parts minus parts opened with a key, and
-is never stored. It is shown as 0 if two offline devices spent the same key; the parts both opened stay open.
+Finished parts come from that. The key balance is never stored: it is finished parts minus parts opened with a key, no
+lower than 0 and no higher than the number of parts still locked. It is 0 if two offline devices spent the same key; the
+parts both opened stay open. If a later pack version adds parts, keys that this limit was hiding count again: they were
+earned.
 
 **Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
 then; it must not be a shortcut to keys or to Familiar.
@@ -91,10 +95,9 @@ then; it must not be a shortcut to keys or to Familiar.
 **Open, to decide with Lars before building:**
 
 1. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
-   as it searches chapters today, and the parts before the start point open with source `placement`. To decide: whether a
-   placed learner also gets the 3 free picks. **Decided
-   (Lars, 27 November 2026):** parts the test opens earn keys like any other, finished by the same rule (checks are rated
-   answers, so they count).
+   as it searches chapters today, and the parts before the start point open with source `placement`.
+   **Decided (Lars, 27 November 2026):** parts the test opens earn keys like any other, finished by the same rule (checks
+   are rated answers, so they count). To decide: whether a placed learner also gets the 3 free picks.
 2. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
 
 ## Sessions
