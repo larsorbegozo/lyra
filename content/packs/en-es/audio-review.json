@@ -660,10 +660,10 @@
     "markedAt": "2026-11-27T01:19:40.996Z"
   },
   "blood.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "429c19df361869d5b28808a2e06d75555c2c451a",
-    "markedAt": "2026-11-28T22:48:08.826Z"
+    "sound": "caac053feb7dbd4b06eaf5a9d93ab942c825d485",
+    "markedAt": "2026-11-28T23:02:37.898Z"
   },
   "blood.word.m4a": {
     "status": "ok",
@@ -972,10 +972,10 @@
     "markedAt": "2026-11-27T01:19:40.998Z"
   },
   "cat.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "ab85d5b6e09c9a1e4a755d09a78132bf434cc0b7",
-    "markedAt": "2026-11-28T22:52:38.439Z"
+    "sound": "7eeda876aa261b471ad72ffd0217a5bb77e1fe77",
+    "markedAt": "2026-11-28T23:02:57.252Z"
   },
   "cat.word.m4a": {
     "status": "ok",
@@ -1380,10 +1380,10 @@
     "markedAt": "2026-11-28T22:43:46.329Z"
   },
   "cousin.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "\"lives\" is mispronounced",
-    "sound": "89a93987e6f9b4604f6bdf163562dff62acafb84",
-    "markedAt": "2026-11-28T22:54:17.948Z"
+    "sound": "02b83c4ec75ac98ba24c77973f4ad6049d23ee8c",
+    "markedAt": "2026-11-28T23:03:00.631Z"
   },
   "cousin.word.m4a": {
     "status": "ok",
@@ -1404,10 +1404,10 @@
     "markedAt": "2026-11-28T22:52:02.804Z"
   },
   "customer.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "9b684a00cd99efd0cec8c93fc3e117b49c84dd17",
-    "markedAt": "2026-11-28T22:43:36.745Z"
+    "sound": "6a65c81da761c06bbea48e7f1b9b442b7d035b5a",
+    "markedAt": "2026-11-28T23:02:09.532Z"
   },
   "customer.word.m4a": {
     "status": "ok",
@@ -1848,10 +1848,10 @@
     "markedAt": "2026-11-27T01:19:40.999Z"
   },
   "egg.sentence.m4a": {
-    "status": "bad",
-    "note": "\"an egg\" is mispronounced",
-    "sound": "b442ca80f23e6fcf37e9afdbe5497fc557259744",
-    "markedAt": "2026-11-28T22:51:43.405Z"
+    "status": "ok",
+    "note": "Chosen by Lars from four versions in chat",
+    "sound": "f83920cdb43c52b2bcdcc584e85f3405ac488da3",
+    "markedAt": "2026-11-28T23:04:38.766Z"
   },
   "egg.word.m4a": {
     "status": "ok",
@@ -2100,10 +2100,10 @@
     "markedAt": "2026-11-27T01:18:58.977Z"
   },
   "farm.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "\"Lives\" is mispronounced",
-    "sound": "adef13293b0ca847807789305e8b8278f4afccf1",
-    "markedAt": "2026-11-28T22:49:08.573Z"
+    "sound": "429e8740e25d5ba27cacdb739aa511e801c23206",
+    "markedAt": "2026-11-28T23:02:41.231Z"
   },
   "farm.word.m4a": {
     "status": "ok",
@@ -2508,10 +2508,10 @@
     "markedAt": "2026-11-27T01:19:40.996Z"
   },
   "fun.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "1e2595c8fd8e5b503736cb509b23ae71235451c7",
-    "markedAt": "2026-11-28T22:46:45.565Z"
+    "sound": "b5cd693d355898dd26fd506c803c99ab56c1419d",
+    "markedAt": "2026-11-28T23:02:31.345Z"
   },
   "fun.word.m4a": {
     "status": "ok",
@@ -2940,10 +2940,10 @@
     "markedAt": "2026-11-27T01:19:40.996Z"
   },
   "hit.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "7ce364bfe963c2edf11a29814e6ead1ba8791c39",
-    "markedAt": "2026-11-28T22:45:31.540Z"
+    "sound": "23a0d0427231898d71d4ac26bd1275f7d5e41191",
+    "markedAt": "2026-11-28T23:02:13.219Z"
   },
   "hit.word.m4a": {
     "status": "ok",
@@ -3000,10 +3000,10 @@
     "markedAt": "2026-11-28T22:49:26.540Z"
   },
   "hospital.sentence.m4a": {
-    "status": "bad",
-    "note": "Wrong audio",
-    "sound": "452823b5c491bc858cbd5bcb5ece4acf31daeb0a",
-    "markedAt": "2026-11-28T22:46:03.684Z"
+    "status": "ok",
+    "note": "Chosen by Lars from four versions in chat",
+    "sound": "e8d539573f518a7bb7bef315d26c99aac235382c",
+    "markedAt": "2026-11-28T23:04:38.781Z"
   },
   "hospital.word.m4a": {
     "status": "ok",
@@ -3444,10 +3444,10 @@
     "markedAt": "2026-11-27T01:18:59.875Z"
   },
   "lesson.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audii",
-    "sound": "dea92baa73070013ebdcd03474c763388040454d",
-    "markedAt": "2026-11-28T22:50:22.357Z"
+    "sound": "ddbdf21527209b2b6d457445d89a43d8283f013b",
+    "markedAt": "2026-11-28T23:02:45.476Z"
   },
   "lesson.word.m4a": {
     "status": "ok",
@@ -5340,10 +5340,10 @@
     "markedAt": "2026-11-27T00:48:51.232Z"
   },
   "science.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "20c3df78292f922ea5f91056d7f6f29617c2506f",
-    "markedAt": "2026-11-28T22:46:55.002Z"
+    "sound": "221c5a3fead2cec6c6b755182c9075a87d669696",
+    "markedAt": "2026-11-28T23:02:34.826Z"
   },
   "science.word.m4a": {
     "status": "ok",
@@ -5712,10 +5712,10 @@
     "markedAt": "2026-11-28T21:52:48.408Z"
   },
   "some.sentence.m4a": {
-    "status": "bad",
+    "status": "ok",
     "note": "Wrong audio",
-    "sound": "ac154060ce90eb1159630812a45ec8d8b4cf04f7",
-    "markedAt": "2026-11-28T22:40:35.291Z"
+    "sound": "32917bd77eeca17872e5cf7d14be4161edf75a55",
+    "markedAt": "2026-11-28T23:02:03.597Z"
   },
   "some.word.m4a": {
     "status": "ok",
