@@ -408,28 +408,69 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
-### Groups and keys (decided by Lars, 27 November 2026; not built)
+### Groups and keys (decided by Lars, 27 November 2026; screens not built)
 
 This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
-keys"); until they are built, the rest of this section describes the app.
+keys"); until the screens are built, the rest of this section describes the app.
 
-- **One topic, one constellation**, holding all its words. It fills up over time. The stats shown for a chapter today are
-  shown for the group.
-- A group opens in **parts** of about 25%, easiest words first.
+**Rules the learner sees**
+
+- A group is every word of one topic. It opens in **parts** of about 25%, easiest words first.
 - Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
-  part of any group. The word "star" keeps meaning a word: keys are never called stars.
+  part of any group. The word "star" never means a key.
 - 🔒 Keys are earned only by learning. They cannot be bought.
 - Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
 - Ajustes "Nivel" only offers repeating the test.
 - No spare keys: the learner never holds more keys than there are locked parts, and once everything is open, keys
   disappear from the screens.
-- When the learner has a key, one option is marked **Recomendado**. It never blocks another choice.
-- The first 3 groups are preselected with a sensible mix the learner can change.
 - No chests, random rewards or prices: one finished part, one key, one part.
 
-Not designed yet: the screens (choosing groups, spending a key, the sky with groups), how a locked word looks, and
-whether a constellation of about 80 stars stays readable and inside the §6 budget on the A22 (§9 "Budget" assumes at
-most 20 stars per card).
+**The language sky** (a night screen, replaces Constelación's chapter pager)
+
+- The sky is the language: its title is the language's name, and **each star is a group**, named under it. "A word is a
+  star" holds inside a group.
+- A group's star grows with the share of its words **learned** (right on two different days, as for keys). Shape and size
+  change with color, so no state rests on color alone (§15):
+
+  | Group | Star |
+  | --- | --- |
+  | Not opened | Faint outline, name muted |
+  | Opened | Small lilac point |
+  | At least half learned | Light blue four-pointed star |
+  | At least 80% learned | Large gold star |
+  | All learned | Gold star with an **orbit**: a thin tilted gold ring around it, with a small `starlight` point on the ring |
+
+- Pressing a star opens its group. The learner's key count sits in the header while they hold one.
+
+**Inside a group**
+
+- One **part** at a time, with arrows between parts ("Parte 1 de 4"): its words as stars, drawn as §9 draws words, so a
+  screen holds one part and never the whole group.
+- A locked part's words show as very faint dots, with no names and no lines.
+- Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
+  learner holds a key.
+- No word counts for the group or its locked parts.
+
+**Choosing the starting groups** (onboarding, after the level step; paper)
+
+- Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
+  put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
+- Names and subtitles are content in the learner's language, stored in the word pack.
+
+**Spending a key**
+
+- A list of what can be opened (the next part of each group), one marked **Recomendado**, which never blocks another
+  choice. No word counts. The key can be kept for later.
+- Reached from the key counter and offered on the session results when a key is earned.
+
+**To decide before building:**
+
+1. A word's star dims when it is forgotten (🔒 above), but a group's star, as drawn here, never dims: learning on two
+   days is never undone. Whether that is an accepted exception.
+2. What Home's sky card and the session results show: the part being studied, or the language sky.
+3. Where the key counter sits on Home.
+
+**To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
 
 ## 10. The mascot: Lyra
 
