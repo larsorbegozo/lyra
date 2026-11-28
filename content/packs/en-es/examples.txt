@@ -452,7 +452,7 @@ en-es.yes | 10018183 | Yes, I live here. | Sí, yo vivo aquí.
 en-es.please | 10735690 | Please take me back. | Por favor, llévame de vuelta.
 en-es.lie | 11627571 | Why would you lie about that? | ¿Por qué mentirías tú sobre eso?
 en-es.person | 8976406 | You're a very strong person. | Tú eres una persona muy fuerte.
-en-es.daughter | lyra | Their daughter is ten years old. | La hija de ellos tiene diez años.
+en-es.daughter | lyra | Their daughter is ten years old. | Su hija tiene diez años.
 en-es.couple | 11688149 | Are we a couple? | ¿Somos nosotros una pareja?
 en-es.police | lyra | Call the police! | ¡Llama a la policía!
 en-es.neighbor | lyra | My neighbor has a big dog. | Mi vecino tiene un perro grande.
@@ -487,7 +487,7 @@ en-es.bread | lyra | I want some bread, please. | Yo quiero pan, por favor.
 en-es.milk | 10101827 | I drink whole milk. | Yo bebo leche entera.
 en-es.egg | lyra | I eat an egg every morning. | Yo como un huevo cada mañana.
 en-es.meat | lyra | I don't eat meat. | Yo no como carne.
-en-es.coffee | 8865116 | I like black coffee. | A mí me gusta el café solo.
+en-es.coffee | 8865116 | I like black coffee. | A mí me gusta el café negro.
 en-es.tea | 8736861 | Have you had your tea yet? | ¿Ya tomaste tú tu té?
 en-es.breakfast | lyra | What do you eat for breakfast? | ¿Qué comes tú en el desayuno?
 en-es.dinner | 12776650 | How about dinner tomorrow night? | ¿Qué tal una cena mañana por la noche?
@@ -560,7 +560,7 @@ en-es.band | 8805555 | I love that band, too. | A mí también me encanta esa ba
 en-es.match | lyra | We won the match. | Nosotros ganamos el partido.
 en-es.win | 9938080 | You can't win if you don't play. | Tú no puedes ganar si no juegas.
 en-es.player | lyra | He is a good player. | Él es un buen jugador.
-en-es.fun | 11862816 | The game was a lot of fun. | El juego fue muy divertido.
+en-es.fun | 11862816 | The game was a lot of fun. | El juego fue una gran diversión.
 en-es.gift | lyra | This gift is for you. | Este regalo es para ti.
 en-es.yellow | lyra | The sun is yellow. | El sol es amarillo.
 en-es.brown | lyra | She has brown eyes. | Ella tiene los ojos marrones.
@@ -596,7 +596,7 @@ en-es.common | 10116948 | That sort of thing is very common here. | Ese tipo de 
 en-es.foreign | lyra | I like foreign films. | A mí me gustan las películas extranjeras.
 en-es.simple | 12318990 | This is too simple. | Esto es demasiado simple.
 en-es.normal | lyra | Is this normal? | ¿Es esto normal?
-en-es.huge | lyra | Their house is huge. | La casa de ellos es enorme.
+en-es.huge | lyra | Their house is huge. | Su casa es enorme.
 en-es.useful | lyra | This book is very useful. | Este libro es muy útil.
 en-es.famous | lyra | She is a famous singer. | Ella es una cantante famosa.
 en-es.favorite | 11215887 | This is my favorite show. | Este es mi programa favorito.

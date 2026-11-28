@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 9,
+  "version": 10,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -84,7 +84,9 @@
       "term": "all",
       "translations": [
         "todo",
-        "toda"
+        "toda",
+        "todos",
+        "todas"
       ],
       "hint": "La cantidad entera de algo",
       "example": "I ate all the bread.",
@@ -223,7 +225,8 @@
       "id": "en-es.up",
       "term": "up",
       "translations": [
-        "arriba"
+        "arriba",
+        "hacia arriba"
       ],
       "example": "Look up at the sky.",
       "exampleTranslation": "Mira hacia arriba, al cielo.",
@@ -1919,8 +1922,10 @@
       "term": "happen",
       "translations": [
         "ocurrir",
-        "suceder"
+        "suceder",
+        "pasar"
       ],
+      "hint": "Tener lugar",
       "example": "It will happen very soon.",
       "exampleTranslation": "Ocurrirá muy pronto.",
       "audio": "audio/happen.word.m4a",
@@ -2668,9 +2673,9 @@
       "id": "en-es.return",
       "term": "return",
       "translations": [
-        "devolver",
-        "regresar"
+        "devolver"
       ],
+      "hint": "Dar algo a quien lo tenía",
       "example": "I need to return this book.",
       "exampleTranslation": "Yo necesito devolver este libro.",
       "audio": "audio/return.word.m4a",
@@ -3233,6 +3238,7 @@
       "translations": [
         "pasar"
       ],
+      "hint": "Ir más allá de algo, o dar algo",
       "example": "Can you pass the salt?",
       "exampleTranslation": "¿Puedes tú pasar la sal?",
       "audio": "audio/pass.word.m4a",
@@ -4313,6 +4319,7 @@
       "translations": [
         "todos"
       ],
+      "hint": "Todas las personas",
       "example": "Everyone is here.",
       "exampleTranslation": "Todos están aquí.",
       "audio": "audio/everyone.word.m4a",
@@ -4482,8 +4489,7 @@
       "id": "en-es.catch",
       "term": "catch",
       "translations": [
-        "atrapar",
-        "coger"
+        "atrapar"
       ],
       "example": "Can you catch the ball?",
       "exampleTranslation": "¿Puedes tú atrapar la pelota?",
@@ -5137,7 +5143,7 @@
         "enorme"
       ],
       "example": "Their house is huge.",
-      "exampleTranslation": "La casa de ellos es enorme.",
+      "exampleTranslation": "Su casa es enorme.",
       "audio": "audio/huge.word.m4a",
       "exampleAudio": "audio/huge.sentence.m4a"
     },
@@ -5271,7 +5277,7 @@
         "diversión"
       ],
       "example": "The game was a lot of fun.",
-      "exampleTranslation": "El juego fue muy divertido.",
+      "exampleTranslation": "El juego fue una gran diversión.",
       "audio": "audio/fun.word.m4a",
       "exampleAudio": "audio/fun.sentence.m4a"
     },
@@ -5361,7 +5367,7 @@
         "hija"
       ],
       "example": "Their daughter is ten years old.",
-      "exampleTranslation": "La hija de ellos tiene diez años.",
+      "exampleTranslation": "Su hija tiene diez años.",
       "audio": "audio/daughter.word.m4a",
       "exampleAudio": "audio/daughter.sentence.m4a"
     },
@@ -6272,7 +6278,7 @@
         "café"
       ],
       "example": "I like black coffee.",
-      "exampleTranslation": "A mí me gusta el café solo.",
+      "exampleTranslation": "A mí me gusta el café negro.",
       "audio": "audio/coffee.word.m4a",
       "exampleAudio": "audio/coffee.sentence.m4a"
     },

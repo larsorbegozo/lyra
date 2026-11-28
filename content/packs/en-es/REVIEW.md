@@ -127,6 +127,12 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
 
+Proofread by Claude (28 November 2026, pack version 10): "coger" removed from `catch` (vulgar in much of Latin
+America); `happen` accepts "pasar" and `all` accepts "todos ; todas", with hints on `pass` and `everyone`; `up` accepts
+"hacia arriba"; `return` is only "devolver"; four Spanish example translations made more natural. Not yet changed, since
+they need new recordings: the idiomatic or gloomy examples of `customer`, `lesson`, `some`, `blood`, `hit`, `hospital`,
+`science` and `cat`, and `fun`, whose English sentence is the very one `game` uses.
+
 ### Check
 - [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
 - [ ] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
