@@ -37,7 +37,8 @@ as versioned files from Supabase Storage.
 - **Game result** (same shape for every game): word id, exercise type, correct, hints used, response time.
 - **Rating policy** (initial; tune with data, never per game): wrong → Again; correct with a hint → Hard; correct → Good;
   only unaided recall (for example typing a word heard in audio) can earn Easy. Recognition exercises such as matching are
-  capped at Good. A placement test answer gets no rating at all (Placement test, below).
+  capped at Good. A placement test answer gets no rating at all (Placement test, below), nor does a Repaso answer about
+  a word Aprender would not ask today (Repaso, below).
 - **Scheduler wrapper**: the only place that imports ts-fsrs. Fuzz off or seeded, so replays are deterministic. Keeping
   the raw events means schedules can be recomputed with any future algorithm.
 - **Replay**: rebuilds every card's state from its ordered events. Used on a new device and to verify sync.
@@ -155,8 +156,8 @@ finished parts minus parts opened with a key, no lower than 0 and no higher than
 0 if two offline devices spent the same key; the parts both opened stay open. If a later pack version adds parts, keys
 that this limit was hiding count again: they were earned.
 
-**Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
-then; it must not be a shortcut to keys or to Familiar.
+**Practising any word whenever the learner likes** is Repaso (below, after Sessions): a word Aprender would not ask
+today is answered there without a rating, so it is never a shortcut to keys or to Familiar.
 
 **Placement test and Ajustes** (decided by Lars, 27 November 2026):
 
@@ -178,6 +179,42 @@ then; it must not be a shortcut to keys or to Familiar.
 - **Ids and device**: every event id is a UUIDv7 made on the device; its random bits come from SQLite's `randomblob()`
   (the OS secure source), so no crypto library is needed. The device id is made once and kept in `device_meta`.
   `local_date` is the device's calendar date at the moment of the answer.
+
+## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; not built)
+
+What the learner sees is in `design/DESIGN.md` §14 ("Session (Aprender and Repaso)") and §9 ("Inside a group"). Repaso
+is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Home's Repaso row
+(all the pack's taught words; designed, built after). Both plan the same way, over different words.
+
+**It never teaches.** It only asks words the learner has already been taught or checked (a word with at least one rated
+answer). New words still come only from open parts through Aprender, so keys keep deciding what is taught.
+
+**How an answer is rated** (it must not be a shortcut to keys or to Familiar):
+
+- A word **Aprender would ask today** (a due review, or a word waiting for its second day; Word groups and keys, above)
+  is rated as in Aprender. It is the same answer the learner would have given there, so it schedules its word, counts
+  toward the part's key, the daily goal and accuracy, exactly as a study answer does.
+- **Any other word is answered without a rating**, like a placement answer: it is stored in `review_events` with
+  `rating` null, changes no card, does not count as learned (keys), cannot raise a word to Familiar, and is left out of
+  accuracy and the daily goal. Replay, the sky, the stats and the goal already read only rated events (`isRated`).
+- Which of the two an item is gets decided when the session is planned, from the same candidates Aprender reads, and is
+  carried on the item; a board never knows. `AnswerPurpose` gains `'practice'`, and `rateResult(result, 'practice')`
+  returns null; a rated Repaso item is answered with `'study'`. A test proves that no run of unrated practice answers
+  changes a card, a learned date or a key.
+- **The cost, accepted:** a word that was not due and is missed tells FSRS nothing. Letting such a miss bring the review
+  forward is a later decision of its own.
+- An unrated practice answer is told apart from a placement answer by its exercise type (the game's own id, never
+  `placement-test`). Nothing new is stored or synced, so neither a migration nor the privacy policy changes.
+
+**Planning** (pure, in `src/core/session`, beside `planSession`): from the eligible words of the group (or the pack), at
+most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, then the rest
+ranked by how likely they are to be forgotten now (lowest retrievability first, computed in the scheduler wrapper,
+which stays the only place that reads the scheduler's numbers), ties in teaching order. A wrong first try comes back
+once as a retry, as in Aprender; retries store nothing. With no eligible word there is no session (the entry shows its
+empty state instead).
+
+**Streak.** A finished Repaso writes its `study_sessions` row like any session that stored at least one answer, rated or
+not, so it counts for the streak (Lars, 28 November 2026). The daily goal still counts only rated answers.
 
 ## Data
 
@@ -343,7 +380,8 @@ its own append-only table, `study_sessions`, written when the results appear:
 - id (UUIDv7 from the device), `started_at` and `completed_at` (UTC), `local_date` (the device's calendar date at
   `completed_at`: a session finished at 00:03 counts for the new day), the number of first-try answers it stored, device
   id, and the target and learner's language of the pack it studied. Only a session that stored at least one answer is
-  recorded. "Otra sesión" is a session like any other; the placement test writes no row.
+  recorded. "Otra sesión" is a session like any other, and so is a Repaso, even one whose answers were all unrated
+  (Repaso, above); the placement test writes no row.
 - **Never updated or deleted by the app**, like `review_events` (an append-only trigger), with the same one exception:
   `erasePhoneProgress` erases it too, inside the same transaction. Account deletion cascades it away on the server.
 - **Syncs like `placements`:** a server table with RLS in the same migration (a learner inserts and reads only their own

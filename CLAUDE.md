@@ -74,6 +74,9 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 - A **placement test** answer is a review event like any other but with **no rating**: it schedules nothing, replay skips
   it, and it never lights a star or counts in accuracy. Where teaching starts is stored in the append-only `placements`
   table (`docs/ARCHITECTURE.md`, Placement test).
+- **Repaso** (practice whenever the learner likes) never teaches a new word. An answer about a word Aprender would ask
+  today is rated as in Aprender; any other is stored with **no rating**, like a placement answer, so practice is never a
+  shortcut to keys or to Familiar (`docs/ARCHITECTURE.md`, Repaso; decided by Lars, 28 November 2026).
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.
