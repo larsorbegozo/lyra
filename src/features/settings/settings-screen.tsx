@@ -1,5 +1,5 @@
 import { router, Stack } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,8 +8,6 @@ import { DAILY_GOALS } from '@/core/stats';
 import type { DailyGoal } from '@/core/stats';
 import { loadDailyGoal, loadPreferences, saveDailyGoal, savePreference } from '@/data/settings-repository';
 import type { Preferences } from '@/data/settings-repository';
-import { useFocusLoad } from '@/features/data-loading/use-focus-load';
-import { loadStartPoint } from '@/features/placement/start-point';
 import { ReminderCard } from '@/features/reminders/reminder-card';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -27,7 +25,7 @@ const ROWS = [
   { name: 'newWordAudio', title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
 ] as const;
 
-/** Ajustes (design/DESIGN.md §14): the daily goal, the switches for this phone, the learner's level and the way to the credits. */
+/** Ajustes (design/DESIGN.md §14): the daily goal, the switches for this phone, the placement test and the way to the credits. */
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { colors, elevation, radius } = useTheme();
@@ -36,9 +34,6 @@ export function SettingsScreen() {
   const [preferences, setPreferences] = useState<Preferences | null>(null);
   const [failed, setFailed] = useState(false);
   const [goal, setGoal] = useState<DailyGoal | null>(null);
-  const load = useCallback(() => loadStartPoint(db), [db]);
-  const startPoint = useFocusLoad(load, 'The start point');
-  const point = startPoint.status === 'ready' ? startPoint.data : null;
 
   useEffect(() => {
     Promise.all([loadPreferences(db), loadDailyGoal(db)]).then(
@@ -111,14 +106,7 @@ export function SettingsScreen() {
             ))}
           </View>
         )}
-        {point !== null && (
-          <View style={styles.level}>
-            <Button variant="secondary" label={t('level.title')} onPress={() => router.push('/level')} />
-            <ThemedText variant="caption" color="textMuted" style={styles.centered}>
-              {t('level.current', { current: point.index + 1, total: point.chapters, title: point.title })}
-            </ThemedText>
-          </View>
-        )}
+        <Button variant="secondary" label={t('level.title')} onPress={() => router.push('/level')} />
         <Button variant="ghost" label={t('settings.credits')} onPress={() => router.push('/credits')} />
       </ScrollView>
     </View>
@@ -129,6 +117,4 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
   card: { gap: space.s2, padding: space.s4 },
-  level: { gap: space.s1 },
-  centered: { textAlign: 'center' },
 });

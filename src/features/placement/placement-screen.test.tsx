@@ -3,6 +3,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
+import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
 import { loadPlacement } from '@/data/placement-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { createTestDatabase } from '@/data/test-database';
@@ -10,7 +11,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { PlacementScreen } from './placement-screen';
-import { loadPlacementPack, recordPlacement, startFromZero } from './start-point';
+import { loadPlacementPack, recordPlacement } from './start-point';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-haptics', () => ({
@@ -58,14 +59,16 @@ describe('PlacementScreen', () => {
     await screen.findByText('¿Qué significa?');
     const asked = await dontKnowEverything();
 
-    expect(await screen.findByText(/^Empiezas en /)).toBeOnTheScreen();
+    expect(await screen.findByText('Prueba terminada')).toBeOnTheScreen();
     expect(screen.getByText('Empezamos por el principio. Así no se te escapa nada.')).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(asked);
     expect(events.every((event) => event.exerciseType === 'placement-test' && event.rating === null && !event.correct)).toBe(true);
     expect(await listCards(db)).toEqual(new Map());
     const pack = await loadPlacementPack(db);
-    expect(await loadPlacement(db, pack.packId)).toMatchObject({ source: 'test', startChapterId: pack.chapters[0].id });
+    expect(await loadPlacement(db, pack.packId)).toMatchObject({ source: 'test', startChapterId: pack.parts[0]!.id });
+    // Nothing known, nothing opened.
+    expect((await loadKeyState(db, pack.packId)).placedPartIds.size).toBe(0);
     expect(props.onPlaced).toHaveBeenCalledTimes(1);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
@@ -85,14 +88,32 @@ describe('PlacementScreen', () => {
   });
 });
 
-describe('startFromZero', () => {
-  it('records nothing without an earlier placement, and moves the start back after one', async () => {
+describe('recordPlacement', () => {
+  it('opens every part before the start one, and a later test only adds to them', async () => {
     const { db } = await show();
     const pack = await loadPlacementPack(db);
-    await startFromZero(db, new Date('2026-02-01T00:00:00.000Z'));
-    expect(await loadPlacement(db, pack.packId)).toBeNull();
-    await recordPlacement(db, pack, pack.chapters[3].id, 'test', new Date('2026-02-02T00:00:00.000Z'));
-    await startFromZero(db, new Date('2026-02-03T00:00:00.000Z'));
-    expect(await loadPlacement(db, pack.packId)).toMatchObject({ source: 'from-zero', startChapterId: pack.chapters[0].id });
+    const placed = async () => [...(await loadKeyState(db, pack.packId)).placedPartIds].sort();
+    const upTo = (count: number) => pack.parts.slice(0, count).map((part) => part.id).sort();
+
+    expect(await recordPlacement(db, pack, 5, new Date('2026-02-01T00:00:00.000Z'))).toBe(5);
+    expect(await placed()).toEqual(upTo(5));
+    expect(await recordPlacement(db, pack, 2, new Date('2026-02-02T00:00:00.000Z'))).toBe(0);
+    expect(await placed()).toEqual(upTo(5));
+    expect(await recordPlacement(db, pack, 7, new Date('2026-02-03T00:00:00.000Z'))).toBe(2);
+    expect(await placed()).toEqual(upTo(7));
+  });
+
+  it('leaves the free picks to use, each on a part beyond what the test opened', async () => {
+    const { db } = await show();
+    const pack = await loadPlacementPack(db);
+    await recordPlacement(db, pack, 5, new Date('2026-02-01T00:00:00.000Z'));
+    const before = await loadKeyState(db, pack.packId);
+    expect(before.freePicks).toBe(3);
+
+    const groupIds = BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack.packId}/${id}`);
+    await openStarterParts(db, { ...pack, groupIds }, new Date('2026-02-02T00:00:00.000Z'));
+    const after = await loadKeyState(db, pack.packId);
+    expect(after.freePicks).toBe(0);
+    expect(after.openPartIds.size).toBe(before.openPartIds.size + 3);
   });
 });

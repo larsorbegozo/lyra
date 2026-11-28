@@ -4,7 +4,7 @@ export {
   UNLOCK_SOURCES,
   canOpen,
   keyState,
-  openableParts,
+  openableParts, partsInTeachingOrder,
   recommendedPart,
   starterPartIds,
   usableFreePicks,

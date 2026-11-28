@@ -21,7 +21,6 @@ import type { StartingGroup } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { PlacementScreen } from '@/features/placement/placement-screen';
-import { startFromZero } from '@/features/placement/start-point';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
@@ -135,10 +134,7 @@ function Steps({ start }: { start: Start }) {
   const saveFromZero = () => {
     setLevel('from-zero');
     save(
-      async () => {
-        await startFromZero(db, new Date());
-        await saveStartLevel(db, 'from-zero', new Date());
-      },
+      () => saveStartLevel(db, 'from-zero', new Date()),
       () => setStep(afterLevel),
     );
   };

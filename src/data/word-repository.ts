@@ -18,20 +18,12 @@ export interface StoredWord {
   soundsLike: readonly string[];
   /** The pack the word belongs to: `<target language>:<learner's language>`. */
   packId: string;
-  /** The chapter that teaches the word (a `StoredChapter` id), or null before its pack was installed with chapters. */
+  /** The chapter that teaches the word (its row id in `chapters`), or null before its pack was installed with chapters. */
   chapterId: string | null;
 }
 
 /** The language a pack teaches (BCP 47), from its id. */
 export const targetLanguageOf = (packId: string): string => packId.split(':')[0] ?? packId;
-
-/** A group of words a pack teaches together. */
-export interface StoredChapter {
-  /** `<pack id>/<the pack's own chapter id>`, unique across packs. */
-  id: string;
-  /** In the learner's language, for example `Casa y comida 1`. */
-  title: string;
-}
 
 interface WordRow {
   id: string;
@@ -126,14 +118,6 @@ export async function listAllWords(db: SqlDatabase): Promise<StoredWord[]> {
     [],
   );
   return rows.map(wordFromRow);
-}
-
-/** Every chapter of an installed pack, in the order they are taught. */
-export async function listChapters(db: SqlDatabase): Promise<StoredChapter[]> {
-  return db.getAllAsync<StoredChapter>(
-    'SELECT id, title FROM chapters WHERE deleted_at IS NULL ORDER BY pack_id, position',
-    [],
-  );
 }
 
 /** A topic's words as one group (docs/ARCHITECTURE.md, Word groups and keys). */

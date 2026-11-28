@@ -5,17 +5,14 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PLACEMENT_MAX_ITEMS } from '@/core/placement';
-import { skyLabel } from '@/features/constellation/sky-label';
 import { StepFrame } from '@/ui/step-frame';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerTile } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
-import { Constellation } from '@/ui/constellation';
 import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { ChapterPicker } from './chapter-picker';
 import { usePlacementTest } from './use-placement-test';
 import type { PlacementResult, PlacementState } from './use-placement-test';
 
@@ -127,32 +124,19 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
 
 function Result({ result, onContinue }: { result: PlacementResult; onContinue: () => void }) {
   const { t } = useTranslation();
-  const [choosing, setChoosing] = useState(false);
-  const atStart = result.startChapter === 0;
-  // Someone who disagrees with a higher place picks the chapter themselves, and goes on from there.
-  if (choosing) return <ChapterPicker onBack={() => setChoosing(false)} onChosen={onContinue} />;
+  const { startPart, opened, wordsToCheck } = result;
   return (
-    <StepFrame
-      actions={
-        <>
-          <Button variant="primary" label={t('placement.continue')} onPress={onContinue} />
-          {!atStart && <Button variant="ghost" label={t('placement.startEarlier')} onPress={() => setChoosing(true)} />}
-        </>
-      }
-    >
+    <StepFrame actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
       <ThemedText variant="title" accessibilityRole="header">
-        {t('placement.startsAt', { chapter: result.title })}
+        {t('placement.done')}
       </ThemedText>
-      <ThemedText variant="caption" color="textMuted">
-        {t('sky.chapter', { current: result.startChapter + 1, total: result.chapters })}
-      </ThemedText>
-      {result.sky !== undefined && (
-        <Constellation stars={result.sky.stars} lines={result.sky.lines} accessibilityLabel={skyLabel(t, result.sky)} />
+      {startPart === 0 && <ThemedText variant="body">{t('placement.fromStart')}</ThemedText>}
+      {startPart > 0 && (
+        <ThemedText variant="body">
+          {opened > 0 ? t('placement.opened', { count: opened }) : t('placement.nothingNew')}
+        </ThemedText>
       )}
-      {atStart && <ThemedText variant="body">{t('placement.fromStart')}</ThemedText>}
-      {result.wordsToCheck > 0 && (
-        <ThemedText variant="body">{t('placement.wordsBefore', { count: result.wordsToCheck })}</ThemedText>
-      )}
+      {wordsToCheck > 0 && <ThemedText variant="body">{t('placement.toCheck', { count: wordsToCheck })}</ThemedText>}
     </StepFrame>
   );
 }

@@ -1,34 +1,30 @@
-import { LEARNED_DATES } from '@/core/keys';
+import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
 import { RIGHT_DAYS } from './learned-words';
-import { loadKeyState } from './part-unlock-repository';
+import { loadPackKeys } from './part-unlock-repository';
 import type { SqlDatabase } from './sql-database';
 
-// What the next study session can draw from, read from cards, words, opened parts and the learner's placement.
+// What the next study session can draw from, read from cards, words and opened parts.
 
-/** The exercise type of a quick check, stored on its events: how its chapter's checks are judged. Never renamed. */
+/** The exercise type of a quick check, stored on its events: how its part's checks are judged. Never renamed. */
 export const QUICK_CHECK_EXERCISE = 'quick-check';
 
-/** The chapters where the placement proved too high: their checks failed, so what is left of them is taught. */
-async function listFailedChapterIds(db: SqlDatabase): Promise<Set<string>> {
-  const rows = await db.getAllAsync<{ chapter_id: string; answered: number; correct: number }>(
-    `SELECT w.chapter_id, COUNT(*) AS answered, SUM(e.correct) AS correct
+/** The parts where the placement proved too high: their checks failed, so what is left of them is taught. */
+async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
+  const rows = await db.getAllAsync<{ part_id: string; answered: number; correct: number }>(
+    `SELECT w.part_id, COUNT(*) AS answered, SUM(e.correct) AS correct
      FROM review_events e JOIN words w ON w.id = e.word_id
-     WHERE e.exercise_type = ? AND w.chapter_id IS NOT NULL GROUP BY w.chapter_id`,
+     WHERE e.exercise_type = ? AND w.part_id IS NOT NULL GROUP BY w.part_id`,
     [QUICK_CHECK_EXERCISE],
   );
-  return new Set(rows.filter((row) => failedChecks(row.answered, row.correct)).map((row) => row.chapter_id));
+  return new Set(rows.filter((row) => failedChecks(row.answered, row.correct)).map((row) => row.part_id));
 }
 
 interface UnansweredRow {
   id: string;
-  chapter_id: string | null;
-  position: number | null;
-  /** 1 when the word's chapter comes before the one its pack's latest placement starts at. */
-  before_start: number;
   group_id: string | null;
   /** The part the word opens with, or null in a pack without groups. */
   part_id: string | null;
@@ -46,38 +42,38 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   const [unanswered, failed] = await Promise.all([
     // All of them, not the first few: which ones are checks depends on the whole list. A pack is small.
     db.getAllAsync<UnansweredRow>(
-      `SELECT w.id, w.chapter_id, c.position, COALESCE(c.position < start.position, 0) AS before_start,
-         p.group_id, w.part_id, w.pack_id
+      `SELECT w.id, p.group_id, w.part_id, w.pack_id
        FROM words w
-       LEFT JOIN chapters c ON c.id = w.chapter_id
-       LEFT JOIN chapters start ON start.id = (SELECT p.start_chapter_id FROM placements p
-         WHERE p.pack_id = w.pack_id ORDER BY p.decided_at DESC, p.id DESC LIMIT 1)
        LEFT JOIN word_parts p ON p.id = w.part_id
        WHERE w.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM cards k WHERE k.word_id = w.id)
        ORDER BY w.pack_id, w.position`,
       [],
     ),
-    listFailedChapterIds(db),
+    listFailedPartIds(db),
   ]);
-  const { checkWordIds, newWords } = splitByPlacement(
+  const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
+  const packs = await Promise.all(packIds.map((packId) => loadPackKeys(db, packId)));
+  const open = new Set(packs.flatMap(({ state }) => [...state.openPartIds]));
+  const placed = new Set(packs.flatMap(({ state }) => [...state.placedPartIds]));
+  const order = new Map(
+    packs.flatMap(({ groups }) => partsInTeachingOrder(groups).map((part, index) => [part.id, index] as const)),
+  );
+  const { checkWordIds, taughtWordIds } = splitByPlacement(
     unanswered.map((row) => ({
       wordId: row.id,
-      chapterId: row.chapter_id,
-      chapterPosition: row.position,
-      beforeStart: row.before_start === 1,
+      partId: row.part_id,
+      partOrder: order.get(row.part_id ?? '') ?? 0,
+      placed: row.part_id !== null && placed.has(row.part_id),
     })),
     failed,
   );
-  const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
-  const states = await Promise.all(packIds.map((packId) => loadKeyState(db, packId)));
-  const openParts = new Set(states.flatMap((state) => [...state.openPartIds]));
   const rowOf = new Map(unanswered.map((row) => [row.id, row]));
   return {
     checkWordIds,
     // A word with no part (a pack without groups) is never locked.
-    newWords: newWords.flatMap(({ wordId }) => {
+    newWords: taughtWordIds.flatMap((wordId) => {
       const row = rowOf.get(wordId);
-      if (row === undefined || (row.part_id !== null && !openParts.has(row.part_id))) return [];
+      if (row === undefined || (row.part_id !== null && !open.has(row.part_id))) return [];
       return [{ wordId, groupId: row.group_id }];
     }),
   };
@@ -129,7 +125,7 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
 
 /**
  * What a session can draw from: words due by `now` (most overdue first), words not due that wait for their second day,
- * words never studied to teach (from open parts, in pack order) and to check (before the pack's start point), at most
+ * words never studied to teach (from open parts, in pack order) and to check (parts the placement test opened), at most
  * `limit` of each. Words dropped from their pack are left out.
  */
 export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {

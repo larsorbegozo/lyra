@@ -49,10 +49,8 @@ describe('SettingsScreen', () => {
     expect(screen.getByRole('radio', { name: '50 respuestas al día', checked: true })).toBeOnTheScreen();
   });
 
-  it("shows where teaching starts and opens Nivel", async () => {
+  it('opens Nivel', async () => {
     await open(true);
-    const chapters = BUNDLED_PACKS[0]!.chapters;
-    expect(await screen.findByText(`Capítulo 1 de ${chapters.length} · ${chapters[0]!.title}`)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Nivel' }));
     expect(router.push).toHaveBeenCalledWith('/level');
   });
