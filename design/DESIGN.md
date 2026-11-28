@@ -416,7 +416,8 @@ keys"); until they are built, the rest of this section describes the app.
 - **One topic, one constellation**, holding all its words. It fills up over time. The stats shown for a chapter today are
   shown for the group.
 - A group opens in **parts** of about 25%, easiest words first.
-- Finishing a part (every word Familiar at least once) earns a **key** (`llave`). A key opens the next part of any group.
+- Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
+  part of any group.
   The word "star" keeps meaning a word: keys are never called stars.
 - 🔒 Keys are earned only by learning. They cannot be bought.
 - When the learner has a key, one option is marked **Recomendado**. It never blocks another choice.

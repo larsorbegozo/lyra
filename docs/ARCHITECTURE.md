@@ -61,8 +61,14 @@ the pack. **A published part is never re-cut:** words added later join a new par
 
 - A new learner opens the first part of **3 groups** for free. The pack suggests which three (data, never code); the
   learner can change them.
-- A part is **finished** once every word in it has reached **Familiar** at least once. Forgetting a word later takes
-  nothing back.
+- A part is **finished** once **80% of its words** (rounded up) have been **learned**: answered right on **two different
+  local dates**. The dates need not be consecutive, and a wrong answer in between erases nothing. Only rated answers
+  count, so retries and placement test answers do not. Forgetting a word later takes nothing back.
+- The other words of a finished part stay open: they are still taught and reviewed.
+- **The second answer comes the next day.** The session planner brings a word taught on an earlier date and not yet
+  learned back from the next local date, even before FSRS says it is due. It is an ordinary rated review. So the first
+  key can arrive the day after a part is taught.
+- **Familiar is not part of this.** Its thresholds and the scheduler do not change; it only says how a star looks.
 - Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
   the choice: no share of the other groups is required.
 - **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
@@ -75,22 +81,19 @@ pack id, pack version, part id, source (`starter`, `key`, `placement`), `unlocke
 the rules of `placements`: never updated or deleted by the app (the one exception is `erasePhoneProgress`), synced with
 RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
 
-**Everything else is derived.** "Has reached Familiar" comes from replaying a word's events, with the thresholds of
-`src/core/learning`. Finished parts come from that. The key balance is finished parts minus parts opened with a key, and
+**Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events.
+Finished parts come from that. The key balance is finished parts minus parts opened with a key, and
 is never stored. It is shown as 0 if two offline devices spent the same key; the parts both opened stay open.
 
 **Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
-then; it must not be a shortcut to Familiar.
+then; it must not be a shortcut to keys or to Familiar.
 
 **Open, to decide with Lars before building:**
 
-1. **Running out of new words.** Familiar needs a second right answer days after the first (about 5 days, Placement
-   test, "Checks"). A learner who does many sessions at once can be taught every open word and have no new word and no
-   key for days.
-2. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
+1. **Placement test.** Proposed: the test searches the parts in teaching order (every group's part 1, then the part 2s)
    as it searches chapters today, and the parts before the start point open with source `placement`. To decide: whether
    finishing those parts through checks earns keys, and whether a placed learner also gets the 3 free picks.
-3. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
+2. **Ajustes "Nivel"** (choose a chapter, start from the beginning) has no meaning yet with groups.
 
 ## Sessions
 
