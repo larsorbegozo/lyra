@@ -145,7 +145,7 @@ wait | esperar ; aguardar | Quedarse hasta que algo pase
 team | equipo
 easy | fácil
 add | añadir ; agregar
-pass | pasar
+pass | pasar | Ir más allá de algo, o dar algo
 sell | vender
 short | corto ; bajo | De poca longitud o altura
 agree | estar de acuerdo
@@ -304,7 +304,7 @@ far | lejos
 ago | hace
 maybe | tal vez ; a lo mejor
 everything | todo | Todas las cosas
-everyone | todos
+everyone | todos | Todas las personas
 someone | alguien
 nothing | nada
 between | entre
@@ -404,13 +404,13 @@ make | hacer ; fabricar
 see | ver | Percibir con los ojos
 become | convertirse en ; volverse
 follow | seguir
-happen | ocurrir ; suceder
+happen | ocurrir ; suceder ; pasar | Tener lugar
 offer | ofrecer
 lose | perder
 check | revisar ; comprobar
 finish | acabar ; terminar | Llegar al final de una tarea
 notice | notar
-catch | atrapar ; coger
+catch | atrapar
 hit | golpear ; pegar
 fail | fallar
 enter | entrar
@@ -421,7 +421,7 @@ fill | llenar
 drop | dejar caer ; soltar
 close | cerrar
 like | gustar
-return | devolver ; regresar
+return | devolver | Dar algo a quien lo tenía
 fix | arreglar ; reparar
 think | pensar
 forget | olvidar
@@ -572,7 +572,7 @@ square | cuadrado
 round | redondo
 size | tamaño
 flat | plano
-up | arriba
+up | arriba ; hacia arriba
 down | abajo ; hacia abajo | Hacia un lugar más bajo
 front | frente ; parte delantera
 ahead | adelante
@@ -582,7 +582,7 @@ once | una vez
 ever | alguna vez
 late | tarde | Después de la hora
 so | así que
-all | todo ; toda | La cantidad entera de algo
+all | todo ; toda ; todos ; todas | La cantidad entera de algo
 if | si
 about | sobre ; acerca de
 something | algo

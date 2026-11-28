@@ -6,7 +6,7 @@ checked by Lars or a native speaker yet. Do not call the pack finished, and do n
 How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Line format:
 `term[#sense] | meaning ; variant | hint`.
 
-## Recordings: every clip heard and approved (Lars, 26 November 2026)
+## Recordings: every clip heard and approved (Lars, 26 and 28 November 2026)
 
 Some recordings were mispronounced, which makes a listening game unfair. Lars heard all 782 clips and marked each one (the last 331 words approved in chat, recorded as such)
 (`audio-review.json`); the bad ones were rendered differently until every clip passed. How each fixed clip is rendered is
@@ -78,8 +78,8 @@ carry a hint.
 
 ## Also open
 
-- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 371 English sentences are copied unchanged from Tatoeba's CC0
-      export; 226 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 368 English sentences are copied unchanged from Tatoeba's CC0
+      export; 229 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
@@ -114,18 +114,29 @@ frequent topic first. Difficulty is frequency rank first, plus word length, minu
 
 206 words were added from the NGSL, mostly from its top 1000, picked by hand: first the frequent words the first pack had
 left out (`go`, `know`, `get`, `make`, `see`, `say`, `think`, `time`), then words that fill the
-topics. Glosses, hints, topics and examples were drafted by Claude; none of it is reviewed yet.
+topics. Glosses, hints, topics and examples were drafted by Claude. Lars has approved the recordings; the rest he has not reviewed yet.
 
 - New topics: `Casa y comida` was split into `Casa` and `Comida y bebida`, and `Ropa` (clothes, wear, ring#jewelry and
   8 new words) and `Clima` (hot and cold from Naturaleza, and 10 new words) were added. 20 topics, 32 chapters.
 - Chapters were cut again with `--force`, which is allowed only because the pack has not shipped. Chapter ids changed
   (`home-food.1` is gone), so wipe the test database on the phone before trying it.
-- Examples: 94 copied unchanged from Tatoeba CC0, 112 written for Lyra. The Spanish follows the subject pronoun rule.
+- Examples: 91 copied unchanged from Tatoeba CC0, 115 written for Lyra. The Spanish follows the subject pronoun rule.
 - Recordings: every new word uses "Say this word. Word." (or "Say this word... Word." when it starts with s, sh or ch),
-  in `audio-fixes.json`. **None of the 412 new clips has been heard yet**: run `npm run review:audio -- en-es`.
+  in `audio-fixes.json`. **Lars approved all 412 new clips** (28 November 2026), and all 1194 clips of the pack are
+  approved. Twelve were rendered again on the way: 9 still said their old sentence (generated before the pack was
+  rebuilt), and "lives" (`cousin`, `farm`), "an egg" (`egg`) and "at a" (`hospital`) have hand-written phonemes; Lars
+  picked the last two from four versions each. After changing a sentence, run `npm run build:pack` **before**
+  `generate-audio.py`, which reads the text from `pack.json`.
 - Left out on purpose: `do`, `have`, `be` and the other
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
+
+Proofread by Claude (28 November 2026, pack version 10): "coger" removed from `catch` (vulgar in much of Latin
+America); `happen` accepts "pasar" and `all` accepts "todos ; todas", with hints on `pass` and `everyone`; `up` accepts
+"hacia arriba"; `return` is only "devolver"; four Spanish example translations made more natural. Nine examples were
+replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some`, `blood`, `hit`, `hospital`, `science`,
+`cat`) or the very sentence `game` uses (`fun`). Some other sentences are still used by two words
+(for example `go` and `play#game`); they are left as they are for now.
 
 ### Check
 - [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
@@ -135,7 +146,7 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
       `earn` / `win` (ganar), `time` / `weather` (tiempo).
 - [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
 - [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
-- [ ] The 412 new recordings.
+- [x] The 412 new recordings.
 
 ## Check: word groups and parts (added 27 November 2026)
 

@@ -599,5 +599,9 @@
   "grandmother.word.m4a": { "text": "Say this word. Grandmother.", "keepLastPart": true },
   "uncle.word.m4a": { "text": "Say this word. Uncle.", "keepLastPart": true },
   "aunt.word.m4a": { "text": "Say this word. Aunt.", "keepLastPart": true },
-  "time.word.m4a": { "text": "Say this word. Time.", "keepLastPart": true }
+  "time.word.m4a": { "text": "Say this word. Time.", "keepLastPart": true },
+  "cousin.sentence.m4a": { "phonemes": "maɪ kˈʌzən lˈɪvz ɪn ɐnˈʌðɚ sˈɪɾi." },
+  "farm.sentence.m4a": { "phonemes": "maɪ ˈʌŋkəl lˈɪvz ˌɔn ɐ fˈɑːɹm." },
+  "egg.sentence.m4a": { "phonemes": "aɪ ˈiːt ə nˈɛɡ ˈɛvɹi mˈɔːɹnɪŋ." },
+  "hospital.sentence.m4a": { "phonemes": "maɪ mˈʌðɚ wˈɜːks æt ə hˈɑːspɪɾəl." }
 }
