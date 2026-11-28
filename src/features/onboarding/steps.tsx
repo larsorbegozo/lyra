@@ -73,10 +73,7 @@ interface GroupsChoiceProps {
   onToggle: (groupId: string) => void;
 }
 
-/**
- * Where to start (design/DESIGN.md §9): every group with its subtitle, and no word counts. The suggested ones come first,
- * so the preselected cards are the ones in view.
- */
+/** Where to start (design/DESIGN.md §9): every group with its subtitle, and no word counts. */
 export function GroupsChoice({ groups, count, value, onToggle }: GroupsChoiceProps) {
   const { t } = useTranslation();
   return (
@@ -88,7 +85,7 @@ export function GroupsChoice({ groups, count, value, onToggle }: GroupsChoicePro
         {t('onboarding.groupsIntro', { count })}
       </ThemedText>
       <MultiChoiceList
-        options={[...groups.filter((g) => g.suggested), ...groups.filter((g) => !g.suggested)].map((group) => ({
+        options={groups.map((group) => ({
           value: group.id,
           label: group.title,
           ...(group.subtitle === null ? {} : { description: group.subtitle }),

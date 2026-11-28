@@ -119,16 +119,12 @@ const candidates = (db: SqlDatabase, at: string) => loadSessionCandidates(db, ne
 const newIds = async (db: SqlDatabase) => (await candidates(db, '2026-01-02T12:00:00.000Z')).newWords.map((word) => word.wordId);
 
 describe('openStarterParts', () => {
-  const choose = (db: SqlDatabase, groupIds: string[], ids = ['s1', 's2', 's3']) =>
-    openStarterParts(db, {
-      packId: PACK,
-      packVersion: 1,
-      groupIds: groupIds.map((id) => `${PACK}/${id}`),
-      ids,
-      deviceId: 'device-a',
-      unlockedAt: '2026-01-01T10:00:00.000Z',
-      localDate: '2026-01-01',
-    });
+  const choose = (db: SqlDatabase, groupIds: string[]) =>
+    openStarterParts(
+      db,
+      { packId: PACK, packVersion: 1, groupIds: groupIds.map((id) => `${PACK}/${id}`) },
+      new Date('2026-01-01T10:00:00.000Z'),
+    );
 
   it('opens the first part of each chosen group, which ends the suggested parts nobody chose', async () => {
     const db = await installed();
@@ -142,13 +138,13 @@ describe('openStarterParts', () => {
   it('does nothing once the learner has chosen, so running it again is harmless', async () => {
     const db = await installed();
     await choose(db, ['a']);
-    await choose(db, ['b'], ['s4']);
+    await choose(db, ['b']);
     expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/a.1`]);
   });
 
   it('skips a group it may not open and stops at the free picks', async () => {
     const db = await installed();
-    await choose(db, ['missing', 'a', 'b'], ['s1', 's2', 's3']);
+    await choose(db, ['missing', 'a', 'b']);
     expect([...(await loadKeyState(db, PACK)).openPartIds].sort()).toEqual([`${PACK}/a.1`, `${PACK}/b.1`]);
   });
 });

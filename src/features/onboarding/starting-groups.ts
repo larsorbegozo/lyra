@@ -1,7 +1,7 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
 import { FREE_PICKS } from '@/core/keys';
-import { localDateOf } from '@/core/time/local-date';
-import { getDeviceId } from '@/data/device';
-import { newId } from '@/data/new-id';
 import { openStarterParts } from '@/data/part-unlock-repository';
 import { loadStartingGroupIds } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -17,23 +17,34 @@ export function toggleGroup(chosen: readonly string[], groupId: string, count: n
 }
 
 /**
+ * The groups step's choice: what is chosen, why the last press did nothing (`hint`), and `confirm`, which says whether
+ * the choice is complete and, when it is not, why.
+ */
+export function useGroupChoice(groupCount: number, initial: readonly string[]) {
+  const { t } = useTranslation();
+  const [chosen, setChosen] = useState<readonly string[]>(initial);
+  const [hint, setHint] = useState<string | null>(null);
+  const toggle = (groupId: string) => {
+    const next = toggleGroup(chosen, groupId, groupCount);
+    setHint(next === 'full' ? t('onboarding.groupsFull', { count: groupCount }) : null);
+    if (next !== 'full') setChosen(next);
+  };
+  const confirm = (): boolean => {
+    const complete = chosen.length >= groupCount;
+    setHint(complete ? null : t('onboarding.groupsTooFew', { count: groupCount }));
+    return complete;
+  };
+  return { chosen, hint, toggle, confirm };
+}
+
+/**
  * Opens the first part of each group chosen in onboarding, from the draft saved there. Called as the first session is
  * about to start; harmless to call again (`openStarterParts` does nothing once the learner has chosen).
  */
 export async function openStartingGroups(db: SqlDatabase, now: Date): Promise<void> {
   const groupIds = await loadStartingGroupIds(db);
   const first = groupIds?.[0];
-  if (groupIds === null || first === undefined) return;
-  const group = await getWordGroup(db, first);
-  if (group === null) return;
-  const [deviceId, ids] = await Promise.all([getDeviceId(db, now), Promise.all(groupIds.map(() => newId(db, now)))]);
-  await openStarterParts(db, {
-    packId: group.packId,
-    packVersion: group.packVersion,
-    groupIds,
-    ids,
-    deviceId,
-    unlockedAt: now.toISOString(),
-    localDate: localDateOf(now),
-  });
+  const group = first === undefined ? null : await getWordGroup(db, first);
+  if (groupIds === null || group === null) return;
+  await openStarterParts(db, { packId: group.packId, packVersion: group.packVersion, groupIds }, now);
 }

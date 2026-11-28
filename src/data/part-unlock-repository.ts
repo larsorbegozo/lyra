@@ -1,7 +1,10 @@
-import { UNLOCK_SOURCES, canOpen, keyState } from '@/core/keys';
+import { UNLOCK_SOURCES, canOpen, keyState, starterPartIds } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
+import { localDateOf } from '@/core/time/local-date';
 
+import { getDeviceId } from './device';
 import { loadLearnedWordIds } from './learned-words';
+import { newId } from './new-id';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -110,45 +113,29 @@ export async function openPart(db: SqlDatabase, unlock: PartUnlock): Promise<boo
   return opened;
 }
 
-/** What a starter unlock needs besides its part: everything `PartUnlock` has, one id per group chosen. */
-export interface StarterChoice {
-  packId: string;
-  packVersion: number;
-  groupIds: readonly string[];
-  /** Fresh unlock ids, at least one per group. */
-  ids: readonly string[];
-  deviceId: string;
-  unlockedAt: string;
-  localDate: string;
-}
-
 /**
- * Opens the next part of each chosen group with a free pick (`starter`), in one transaction. Does nothing once the learner
- * has chosen for this pack (a `starter` or `placement` unlock exists), so running it again is harmless. A group the rules
- * no longer allow is skipped.
+ * Opens the next part of each chosen group with a free pick (`starter`), checked and written in one transaction. Does
+ * nothing once the learner has chosen for this pack, so running it again is harmless (`starterPartIds` has the rules).
  */
-export async function openStarterParts(db: SqlDatabase, choice: StarterChoice): Promise<void> {
+export async function openStarterParts(
+  db: SqlDatabase,
+  choice: { packId: string; packVersion: number; groupIds: readonly string[] },
+  now: Date,
+): Promise<void> {
   await withWriteTransaction(db, async () => {
-    const chosen = await db.getFirstAsync<{ id: string }>(
-      "SELECT id FROM part_unlocks WHERE pack_id = ? AND source != 'key' LIMIT 1",
-      [choice.packId],
-    );
-    if (chosen !== null) return;
-    for (const [index, groupId] of choice.groupIds.entries()) {
-      const { groups, state } = await loadPackKeys(db, choice.packId);
-      const parts = new Set(groups.find((group) => group.id === groupId)?.parts.map((part) => part.id));
-      const partId = state.pickablePartIds.find((id) => parts.has(id));
-      const id = choice.ids[index];
-      if (partId === undefined || id === undefined || !canOpen(state, partId, 'starter')) continue;
+    const { groups, state } = await loadPackKeys(db, choice.packId);
+    if (state.chosen) return;
+    const deviceId = await getDeviceId(db, now);
+    for (const partId of starterPartIds(groups, state, choice.groupIds)) {
       await insertPartUnlock(db, {
-        id,
+        id: await newId(db, now),
         packId: choice.packId,
         packVersion: choice.packVersion,
         partId,
         source: 'starter',
-        unlockedAt: choice.unlockedAt,
-        localDate: choice.localDate,
-        deviceId: choice.deviceId,
+        unlockedAt: now.toISOString(),
+        localDate: localDateOf(now),
+        deviceId,
       });
     }
   });

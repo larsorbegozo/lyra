@@ -28,7 +28,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { FirstSession } from './first-session';
 import { StepFrame } from '@/ui/step-frame';
-import { openStartingGroups, startingGroupCount, toggleGroup } from './starting-groups';
+import { openStartingGroups, startingGroupCount, useGroupChoice } from './starting-groups';
 import { GroupsChoice, LevelChoice, SizeChoice, Welcome } from './steps';
 
 type Step = 'welcome' | 'level' | 'placement' | 'groups' | 'size' | 'session';
@@ -86,11 +86,10 @@ function Steps({ start }: { start: Start }) {
   const [step, setStep] = useState(start.step);
   const [level, setLevel] = useState(start.level);
   const [size, setSize] = useState(start.size);
-  const [chosenGroups, setChosenGroups] = useState(start.chosenGroups);
-  const [groupsHint, setGroupsHint] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const hasGroups = start.groups.length > 0;
   const groupCount = startingGroupCount(start.groups.length);
+  const groupChoice = useGroupChoice(groupCount, start.chosenGroups);
   const afterLevel: Step = hasGroups ? 'groups' : 'size';
   const signedIn = useRef(false);
 
@@ -150,17 +149,8 @@ function Steps({ start }: { start: Start }) {
       () => saveStartLevel(db, 'know-some', new Date()),
       () => undefined,
     );
-  const toggle = (groupId: string) => {
-    const next = toggleGroup(chosenGroups, groupId, groupCount);
-    setGroupsHint(next === 'full' ? t('onboarding.groupsFull', { count: groupCount }) : null);
-    if (next !== 'full') setChosenGroups(next);
-  };
   const saveGroups = () => {
-    if (chosenGroups.length < groupCount) {
-      setGroupsHint(t('onboarding.groupsTooFew', { count: groupCount }));
-      return;
-    }
-    save(() => saveStartingGroupIds(db, chosenGroups, new Date()), () => setStep('size'));
+    if (groupChoice.confirm()) save(() => saveStartingGroupIds(db, groupChoice.chosen, new Date()), () => setStep('size'));
   };
   // The chosen groups open as the first session is about to start, so going back can still change them.
   const saveSize = () =>
@@ -201,9 +191,9 @@ function Steps({ start }: { start: Start }) {
     groups: (
       <>
         {/* By the button, where the press that did nothing was. */}
-        {groupsHint !== null && (
+        {groupChoice.hint !== null && (
           <ThemedText variant="body" accessibilityLiveRegion="polite" style={styles.centered}>
-            {groupsHint}
+            {groupChoice.hint}
           </ThemedText>
         )}
         <Button variant="primary" label={t('onboarding.groupsStart', { count: groupCount })} onPress={saveGroups} />
@@ -222,8 +212,8 @@ function Steps({ start }: { start: Start }) {
           <GroupsChoice
             groups={start.groups}
             count={groupCount}
-            value={chosenGroups}
-            onToggle={toggle}
+            value={groupChoice.chosen}
+            onToggle={groupChoice.toggle}
           />
         )}
         {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
