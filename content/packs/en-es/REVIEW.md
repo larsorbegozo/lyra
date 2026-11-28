@@ -114,7 +114,7 @@ frequent topic first. Difficulty is frequency rank first, plus word length, minu
 
 206 words were added from the NGSL, mostly from its top 1000, picked by hand: first the frequent words the first pack had
 left out (`go`, `know`, `get`, `make`, `see`, `say`, `think`, `time`), then words that fill the
-topics. Glosses, hints, topics and examples were drafted by Claude. Lars has approved the recordings; the rest he has not reviewed yet.
+topics. Glosses, hints, topics and examples were drafted by Claude. Lars reviewed them and approved the recordings (28 November 2026).
 
 - New topics: `Casa y comida` was split into `Casa` and `Comida y bebida`, and `Ropa` (clothes, wear, ring#jewelry and
   8 new words) and `Clima` (hot and cold from Naturaleza, and 10 new words) were added. 20 topics, 32 chapters.
@@ -139,13 +139,13 @@ replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some
 (for example `go` and `play#game`); they are left as they are for now.
 
 ### Check
-- [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
-- [ ] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
+- [x] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
+- [x] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
       (contar), `end` / `finish` (terminar), `watch` / `see` (ver), `short` / `low` (bajo), `late` (tarde),
       `season` / `station` (estación), `party` / `match` (partido), `everything` / `all` (todo), `below` / `down` (abajo),
       `earn` / `win` (ganar), `time` / `weather` (tiempo).
-- [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
-- [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
+- [x] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
+- [x] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
 - [x] The 412 new recordings.
 
 ## Check: word groups and parts (added 27 November 2026)
