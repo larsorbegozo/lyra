@@ -47,16 +47,17 @@ as versioned files from Supabase Storage.
 
 ## Word groups and keys (decided by Lars, 27 November 2026; not built)
 
-This replaces numbered levels. Until it is built, the app works as "Data" and "Placement test" describe. What the learner
-sees is in `design/DESIGN.md` §9 ("Groups and keys").
+This replaces numbered levels. Until it is built, the app works as "Data" and "Placement test" describe. What the
+learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
-**Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one group.
+**Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
+group.
 
 **Parts.** A group's words are ordered easiest first (the same difficulty as today) and cut into up to 4 parts of about
 25%, each of at least 10 words: `parts = max(1, min(4, floor(words / 10)))`, split as evenly as possible. A group of 11
-words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored in
-the pack. **A published part is never re-cut:** words added later join a new part at the
-end of their group, which the size and count limits above do not apply to.
+words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored
+in the pack. **A published part is never re-cut:** words added later join a new part at the end of their group, which
+the size and count limits above do not apply to.
 
 **Opening and keys.**
 
@@ -67,16 +68,16 @@ end of their group, which the size and count limits above do not apply to.
   count, so retries and placement test answers do not. Forgetting a word later takes nothing back.
 - The other words of a finished part stay open: they are still taught and reviewed.
 - **The second answer comes the next day.** The session planner brings a word first rated on an earlier date (taught or
-  checked) and not yet learned back from the next local date, even before FSRS says it is due. It is an ordinary rated review. So the first
-  key can arrive the day after a part is taught.
+  checked) and not yet learned back from the next local date, even before FSRS says it is due. It is an ordinary rated
+  review. So the first key can arrive the day after a part is taught.
 - **Familiar is not part of this.** Its thresholds and the scheduler do not change; it only says how a star looks.
 - Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
   the choice: no share of the other groups is required.
 - **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
-- **No spare keys** (Lars, 27 November 2026). A learner never holds more keys than there are parts left to open, and once
-  every part is open there are no keys: none is shown and finishing a part earns none.
-- **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always reviewed
-  when due.
+- **No spare keys** (Lars, 27 November 2026). A learner never holds more keys than there are parts left to open, and
+  once every part is open there are no keys: none is shown and finishing a part earns none.
+- **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always
+  reviewed when due.
 - New words of one session still come from a single group.
 
 **What is stored.** Opening a part is a decision, so it is stored in an append-only table, `part_unlocks`: id (UUIDv7),
@@ -85,11 +86,10 @@ the rules of `placements`: never updated or deleted by the app (the one exceptio
 RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
 
 **Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events.
-Finished parts come from that. Unused free picks are 3 minus the
-`starter` rows. The key balance is never stored: it is finished parts minus parts opened with a key, no
-lower than 0 and no higher than the number of parts still locked. It is 0 if two offline devices spent the same key; the
-parts both opened stay open. If a later pack version adds parts, keys that this limit was hiding count again: they were
-earned.
+Finished parts come from that. Unused free picks are 3 minus the `starter` rows. The key balance is never stored: it is
+finished parts minus parts opened with a key, no lower than 0 and no higher than the number of parts still locked. It is
+0 if two offline devices spent the same key; the parts both opened stay open. If a later pack version adds parts, keys
+that this limit was hiding count again: they were earned.
 
 **Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
 then; it must not be a shortcut to keys or to Familiar.
@@ -97,18 +97,17 @@ then; it must not be a shortcut to keys or to Familiar.
 **Placement test and Ajustes** (decided by Lars, 27 November 2026):
 
 - Parts the test opens earn keys like any other, finished by the same rule (checks are rated answers, so they count).
-- A placed learner also gets the **3 free picks**. Each opens the next part still locked in a group, beyond what the test
-  opened.
-- Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away. Because
-  `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
+- A placed learner also gets the **3 free picks**. Each opens the next part still locked in a group, beyond what the
+  test opened.
+- Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away.
+  Because `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
 
 **To work out when building:**
 
 - How the next-day answers share a session with due reviews (at most 60% today), checks and new words, above all for a
   placed learner, who gets many of them.
-- How the test searches groups. The proposal: it searches the parts in teaching order (every
-  group's part 1, then the part 2s) as it searches chapters today, and the parts before the start point open with source
-  `placement`.
+- How the test searches groups. The proposal: it searches the parts in teaching order (every group's part 1, then the
+  part 2s) as it searches chapters today, and the parts before the start point open with source `placement`.
 
 ## Sessions
 
@@ -143,10 +142,9 @@ then; it must not be a shortcut to keys or to Familiar.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a
   downloaded pack (phase 6) changes that function and nothing that plays audio.
 - **Chapters (decided and built 25 November 2026; to be replaced by Word groups and keys, above)**: a pack's words are
-  grouped by **topic** (house, sports, food,
-  travel, body, weather…; start with about 15–20) and cut into numbered **levels** of 20 words, easiest first (Casa 1 is
-  the easiest, Casa 7 the hardest; the number of levels follows the topic's size). A level is a chapter and a constellation
-  (`design/DESIGN.md` §9).
+  grouped by **topic** (house, sports, food, travel, body, weather…; start with about 15–20) and cut into numbered
+  **levels** of 20 words, easiest first (Casa 1 is the easiest, Casa 7 the hardest; the number of levels follows the
+  topic's size). A level is a chapter and a constellation (`design/DESIGN.md` §9).
   - A topic with fewer than 20 words is merged into a related topic or becomes one short level.
   - Each word has exactly one primary topic. Secondary tags may come later, for review modes only, never for teaching.
   - **Verbos, Adjetivos and Conectores** are leftover topics: a word goes to a concrete topic when one fits ("eat" to Food)
