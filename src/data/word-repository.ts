@@ -163,8 +163,9 @@ export interface StartingGroup {
 }
 
 /**
- * The groups of the first installed pack that has any: what a new learner chooses from. The suggested ones come first, so
- * the cards chosen already are the ones in view, then the rest in the pack's order.
+ * The groups of the first installed pack that has any: what a new learner chooses from. A group with no part left to open
+ * (the placement test opened all of it) is left out, since a free pick could do nothing there. The suggested ones come
+ * first, so the cards chosen already are the ones in view, then the rest in the pack's order.
  */
 export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup[]> {
   const rows = await db.getAllAsync<{ id: string; title: string; subtitle: string | null; suggested: number }>(
@@ -172,6 +173,8 @@ export async function listStartingGroups(db: SqlDatabase): Promise<StartingGroup
       WHERE g.deleted_at IS NULL AND g.pack_id = (
         SELECT g2.pack_id FROM word_groups g2 JOIN word_packs p ON p.id = g2.pack_id
          WHERE g2.deleted_at IS NULL AND p.deleted_at IS NULL ORDER BY g2.pack_id LIMIT 1)
+        AND EXISTS (SELECT 1 FROM word_parts wp WHERE wp.group_id = g.id AND wp.deleted_at IS NULL
+          AND NOT EXISTS (SELECT 1 FROM part_unlocks u WHERE u.part_id = wp.id))
       ORDER BY g.suggested DESC, g.position`,
     [],
   );

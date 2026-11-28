@@ -86,8 +86,10 @@ function Steps({ start }: { start: Start }) {
   const [level, setLevel] = useState(start.level);
   const [size, setSize] = useState(start.size);
   const [failed, setFailed] = useState(false);
-  const hasGroups = start.groups.length > 0;
-  const groupCount = startingGroupCount(start.groups.length);
+  // Read again after the placement test, which can leave some groups with nothing to choose.
+  const [groups, setGroups] = useState(start.groups);
+  const hasGroups = groups.length > 0;
+  const groupCount = startingGroupCount(groups.length);
   const groupChoice = useGroupChoice(groupCount, start.chosenGroups);
   const afterLevel: Step = hasGroups ? 'groups' : 'size';
   const signedIn = useRef(false);
@@ -145,6 +147,16 @@ function Steps({ start }: { start: Start }) {
       () => saveStartLevel(db, 'know-some', new Date()),
       () => undefined,
     );
+  const afterTest = () =>
+    save(
+      async () => {
+        const left = await listStartingGroups(db);
+        setGroups(left);
+        groupChoice.keepOnly(left.map((group) => group.id));
+        setStep(left.length > 0 ? 'groups' : 'size');
+      },
+      () => undefined,
+    );
   const saveGroups = () => {
     if (groupChoice.confirm()) save(() => saveStartingGroupIds(db, groupChoice.chosen, new Date()), () => setStep('size'));
   };
@@ -164,7 +176,7 @@ function Steps({ start }: { start: Start }) {
         onBack={() => setStep('level')}
         onFromZero={saveFromZero}
         onPlaced={savePlaced}
-        onContinue={() => setStep(afterLevel)}
+        onContinue={afterTest}
       />
     );
   }
@@ -206,7 +218,7 @@ function Steps({ start }: { start: Start }) {
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
         {step === 'groups' && (
           <GroupsChoice
-            groups={start.groups}
+            groups={groups}
             count={groupCount}
             value={groupChoice.chosen}
             onToggle={groupChoice.toggle}

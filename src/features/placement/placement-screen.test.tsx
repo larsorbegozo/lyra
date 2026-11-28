@@ -7,6 +7,7 @@ import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
 import { loadPlacement } from '@/data/placement-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { createTestDatabase } from '@/data/test-database';
+import { listStartingGroups } from '@/data/word-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -101,6 +102,17 @@ describe('recordPlacement', () => {
     expect(await placed()).toEqual(upTo(5));
     expect(await recordPlacement(db, pack, 7, new Date('2026-02-03T00:00:00.000Z'))).toBe(2);
     expect(await placed()).toEqual(upTo(7));
+  });
+
+  it('offers to choose only groups with a part still closed', async () => {
+    const { db } = await show();
+    const pack = await loadPlacementPack(db);
+    const all = await listStartingGroups(db);
+    // Everything but the last part.
+    await recordPlacement(db, pack, pack.parts.length - 1, new Date('2026-02-01T00:00:00.000Z'));
+    const left = await listStartingGroups(db);
+    expect(all.length).toBeGreaterThan(1);
+    expect(left).toHaveLength(1);
   });
 
   it('leaves the free picks to use, each on a part beyond what the test opened', async () => {

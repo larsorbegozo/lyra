@@ -475,6 +475,8 @@ keys"); apart from the screen inside a group, the rest of this section describes
 - Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
   put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
 - Names and subtitles are content in the learner's language, stored in the word pack.
+- A group the placement test opened completely is not offered, since a free pick could do nothing there. With fewer than 3
+  left, the learner chooses that many; with none, the step is skipped.
 - Built as "¿Con qué grupos empiezas?" with a line under it ("Elige 3 grupos de palabras. Abrirás más con llaves, que se
   ganan aprendiendo.") and a `MultiChoiceList` (§11), one card per group, the suggested ones first (so the chosen cards are in view), then
   the rest in the pack's order. Exactly 3 (every group of a pack with fewer).

@@ -96,7 +96,8 @@ anything loses the suggested parts on their first free pick; they had studied no
 onboarding shows it, before the first session, so the learner has studied nothing yet; a learner who finished
 onboarding before it existed never sees it and keeps the suggested parts open as before. The choice is kept as a draft
 (`starting_group_ids` in `local_settings`) and written as `starter` unlocks when the first session starts
-(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` or `placement` unlock). Group
+(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` unlock). `listStartingGroups`
+offers only groups with a part still closed, and onboarding reads it again after the placement test. Group
 subtitles are stored in `word_groups.subtitle` (SQLite migration 16); a pack installed before that has none until its
 next version, and the chooser shows titles alone.
 
