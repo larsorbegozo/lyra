@@ -136,3 +136,13 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
 - [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
 - [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
 - [ ] The 412 new recordings.
+
+## Check: word groups and parts (added 27 November 2026)
+
+`parts.txt` is the result of `npm run build:parts`: 20 groups in 48 parts, which will replace the chapters above. The app
+does not use it yet. To rebuild after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before the
+pack ships).
+
+- [ ] The parts of each group go from easy to hard in a sensible way.
+- [ ] The three suggested starter groups (`starterGroupIds` in `pack.meta.json`): Verbos, Personas y familia, Comida y
+      bebida. Claude chose them.

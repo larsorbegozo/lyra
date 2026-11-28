@@ -45,9 +45,10 @@ as versioned files from Supabase Storage.
   advancing the card exactly as replay would, so the cached `cards` row always equals a replay of the word's events
   (a test checks this after a whole session).
 
-## Word groups and keys (decided by Lars, 27 November 2026; not built)
+## Word groups and keys (decided by Lars, 27 November 2026; being built)
 
-This replaces numbered levels. Until it is built, the app works as "Data" and "Placement test" describe. What the
+This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack). Until
+the rest is built, the app works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
 **Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
@@ -58,6 +59,11 @@ group.
 words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored
 in the pack. **A published part is never re-cut:** words added later join a new part at the end of their group, which
 the size and count limits above do not apply to.
+
+**In the pack.** `npm run build:parts` cuts `topics.txt` into `parts.txt`, which is then reviewed by hand and read by
+`npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`), and
+`starterGroupIds`, the groups suggested to a new learner. `parsePack` requires every word in exactly one part. The size
+rules are not checked there, so that later words can have a part of their own.
 
 **Opening and keys.**
 
@@ -126,7 +132,7 @@ then; it must not be a shortcut to keys or to Familiar.
 - **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
   first session works without a connection; other packs download.
-  The file format (version 2) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
+  The file format (version 3) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
   with a missing source or license for any kind of content it uses. A pack lists its `chapters` in teaching order, each
   with its word ids, and every word is in exactly one; `importPack` stores each word's chapter and its place in that
   order, and the app reads words by it (never by `rowid`). One word is one sense: two senses of a term are two
