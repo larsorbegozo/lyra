@@ -408,6 +408,29 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
+### Groups and keys (decided by Lars, 27 November 2026; not built)
+
+This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
+keys"); until they are built, the rest of this section describes the app.
+
+- **One topic, one constellation**, holding all its words. It fills up over time. The stats shown for a chapter today are
+  shown for the group.
+- A group opens in **parts** of about 25%, easiest words first.
+- Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
+  part of any group. The word "star" keeps meaning a word: keys are never called stars.
+- 🔒 Keys are earned only by learning. They cannot be bought.
+- Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
+- Ajustes "Nivel" only offers repeating the test.
+- No spare keys: the learner never holds more keys than there are locked parts, and once everything is open, keys
+  disappear from the screens.
+- When the learner has a key, one option is marked **Recomendado**. It never blocks another choice.
+- The first 3 groups are preselected with a sensible mix the learner can change.
+- No chests, random rewards or prices: one finished part, one key, one part.
+
+Not designed yet: the screens (choosing groups, spending a key, the sky with groups), how a locked word looks, and
+whether a constellation of about 80 stars stays readable and inside the §6 budget on the A22 (§9 "Budget" assumes at
+most 20 stars per card).
+
 ## 10. The mascot: Lyra
 
 Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars owns it, and the license and ownership note
