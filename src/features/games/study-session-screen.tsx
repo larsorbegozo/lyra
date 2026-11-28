@@ -79,7 +79,10 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         <ScrollView
           contentContainerStyle={[
             styles.content,
-            { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+            {
+              paddingTop: insets.top + space.s6,
+              paddingBottom: insets.bottom + space.s6,
+            },
           ]}
         >
           <Animated.View entering={enter} style={styles.results}>
@@ -89,6 +92,8 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
               summary={phase.summary}
               day={phase.day}
               offer={phase.day !== null && <ReminderOffer db={db} />}
+              // Onboarding's first session cannot earn one (a word is learned on its second day) and has its own way on.
+              onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}
               actions={
                 guided !== undefined ? (
                   <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
@@ -193,7 +198,11 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingVertical: space.s6 },
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: screenGutter,
+    paddingVertical: space.s6,
+  },
   stack: { gap: space.s4 },
   // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
   round: { flex: 1 },

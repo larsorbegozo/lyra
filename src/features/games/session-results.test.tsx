@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 
 import type { StarLook } from '@/core/constellation';
 import type { StoredWord } from '@/data/word-repository';
@@ -25,8 +25,9 @@ const word = (id: string): StoredWord => ({
 const NEW: StarLook = { state: 'new', due: false };
 const LEARNING: StarLook = { state: 'learning', due: false };
 
-const summary = (gains: { newWords: number; movedUp: number }, steps = 1): SessionSummary => ({
+const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEarned = 0): SessionSummary => ({
   ...gains,
+  keysEarned,
   sky: {
     part: {
       id: 'p',
@@ -43,7 +44,12 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1): Sessi
       ],
       lines: [],
     },
-    steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
+    steps: Array.from({ length: steps }, () => ({
+      id: 'a',
+      from: NEW,
+      to: LEARNING,
+      line: null,
+    })),
   },
 });
 
@@ -63,7 +69,31 @@ describe('SessionResults', () => {
     expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
     expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
     expect(screen.getByText('Casa · parte 2')).toBeOnTheScreen();
-    expect(screen.getByRole('image', { name: 'Casa, parte 2: 1 de 2 estrellas encendida' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('image', {
+        name: 'Casa, parte 2: 1 de 2 estrellas encendida',
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  it('offers to spend a key the session earned, and nothing when it earned none', async () => {
+    const onSpendKey = jest.fn();
+    const results = (keys: number) => (
+      <SessionResults
+        correct={3}
+        total={3}
+        summary={summary({ newWords: 0, movedUp: 1 }, 1, keys)}
+        day={null}
+        onSpendKey={onSpendKey}
+        actions={null}
+      />
+    );
+    await renderThemed(results(1));
+    expect(screen.getByText('Has ganado una llave')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Elegir qué abrir' }));
+    expect(onSpendKey).toHaveBeenCalled();
+    await renderThemed(results(0));
+    expect(screen.queryByText(/llave/)).toBeNull();
   });
 
   it('says nothing about a gain of zero', async () => {
@@ -105,14 +135,20 @@ describe('SessionResults', () => {
 
   it('gives a milestone and a fresh start a line of their own', async () => {
     await show(day({ kind: 'milestone', days: 7 }));
-    expect(screen.getByText('7 días seguidos. Esto ya es un hábito.', { includeHiddenElements: true })).toBeTruthy();
+    expect(
+      screen.getByText('7 días seguidos. Esto ya es un hábito.', {
+        includeHiddenElements: true,
+      }),
+    ).toBeTruthy();
     expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
   });
 
   it('keeps the best streak in sight after a loss', async () => {
     await show(day({ kind: 'again', days: 1, best: 23 }));
     expect(
-      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true }),
+      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', {
+        includeHiddenElements: true,
+      }),
     ).toBeTruthy();
   });
 });

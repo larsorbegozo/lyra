@@ -11,7 +11,11 @@ import { createTestDatabase } from './test-database';
 
 const PACK = 'en:es';
 const wordIds = (prefix: string) => Array.from({ length: 5 }, (_, i) => `${prefix}-${i}`);
-const parts = { 'a.1': wordIds('a1'), 'a.2': wordIds('a2'), 'b.1': wordIds('b1') };
+const parts = {
+  'a.1': wordIds('a1'),
+  'a.2': wordIds('a2'),
+  'b.1': wordIds('b1'),
+};
 const all = Object.values(parts).flat();
 
 const pack = parsePack({
@@ -104,6 +108,22 @@ describe('openPart', () => {
     // a.1 has no cards here, so its words are still new and come before a.2's.
     expect(await newIds(db)).toEqual([...parts['a.1'], ...parts['a.2']]);
   });
+
+  it('keeps the suggested part open for a learner who studied it before spending a free pick', async () => {
+    const db = await installed();
+    // Unrated answers (the placement test) are not studying.
+    await answer(db, parts['a.1'][0], '2025-12-30', 1, null);
+    await answer(db, parts['a.1'][0], '2025-12-31');
+    expect(await openPart(db, unlock('b.1', 'starter'))).toBe(true);
+    expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/a.1`, `${PACK}/b.1`]);
+  });
+
+  it('closes the suggested part nobody chose when the first rated answer came after the pick', async () => {
+    const db = await installed();
+    await answer(db, parts['a.1'][0], '2025-12-31', 1, null);
+    expect(await openPart(db, unlock('b.1', 'starter'))).toBe(true);
+    expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/b.1`]);
+  });
 });
 
 async function study(db: SqlDatabase, wordId: string, localDate: string, correct: number) {
@@ -122,7 +142,11 @@ describe('openStarterParts', () => {
   const choose = (db: SqlDatabase, groupIds: string[]) =>
     openStarterParts(
       db,
-      { packId: PACK, packVersion: 1, groupIds: groupIds.map((id) => `${PACK}/${id}`) },
+      {
+        packId: PACK,
+        packVersion: 1,
+        groupIds: groupIds.map((id) => `${PACK}/${id}`),
+      },
       new Date('2026-01-01T10:00:00.000Z'),
     );
 

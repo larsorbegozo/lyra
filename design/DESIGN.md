@@ -408,7 +408,7 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
-### Groups and keys (decided by Lars, 27 November 2026; "Inside a group" and "The language sky" built)
+### Groups and keys (decided by Lars, 27 November 2026; "Inside a group", "The language sky" and "Spending a key" built)
 
 This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
 keys"); apart from the screen inside a group, the rest of this section describes the app until the others are built.
@@ -491,12 +491,34 @@ keys"); apart from the screen inside a group, the rest of this section describes
   choice. No word counts. The key can be kept for later.
 - Reached from the key counter and offered on the session results when a key is earned.
 
+**Spending a key, built (28 November 2026; seen in the iOS simulator, not yet on the A22):**
+`src/features/groups/key-list-screen.tsx`, route `/keys`.
+
+- A night screen titled "Abrir una parte", with the `KeyChip` in the header while the learner holds a key. Under it
+  "Una llave abre la parte siguiente de cualquier grupo." (and "Puedes abrir 3 partes sin gastar llaves." for a learner
+  with free picks).
+- A `ChoiceList` (§11), one card per part: the group's name, then "Parte 2 · 1 llave" or "Parte 1 · gratis", and for a
+  group not started its subtitle. The recommended card comes first, carries a small "Recomendado" mark (a `starText`
+  outline pill over the name) and is chosen to begin with; pressing another chooses it instead. What Recomendado picks
+  is in `docs/ARCHITECTURE.md` ("The spend-a-key list"): free picks first, then going on in a group whose open parts are
+  finished, then a group not started.
+- "Abrir con 1 llave" (or "Abrir gratis") is the primary button; "Guardar la llave para más tarde" (or "Ahora no")
+  closes the list and spends nothing. Opening goes to the group, on the part just opened. If it can no longer be opened,
+  "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
+- With nothing to open: "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
+- **Ways in:** the `KeyChip` on the language sky and on Home (left of the streak, while the learner holds a key; both say
+  "1 llave. Elegir qué abrir" to a screen reader); on the language sky, a panel with "Elegir qué abrir" while a learner
+  who never chose has free picks; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
+  session earned one (not in onboarding's first session, which cannot earn one). From the results, the list replaces the
+  results, so closing it goes back to Home.
+- The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
+
 **Decided (Lars, 27 November 2026)**
 
 - A group's star never dims. It records words learned, which is never undone, as keys are never taken back. This is the
   one exception to "dims when the word is forgotten" above: word stars still dim, inside their group.
 - Home's sky card and the session results show the **part being studied**, not the language sky.
-- The key counter sits at the top of Home, next to the streak.
+- The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
 
 **The language sky, built (27 November 2026; seen in the iOS simulator, not yet on the A22):** `src/features/constellation/sky-screen.tsx`.
@@ -621,7 +643,10 @@ every state with real pack words, in light and dark.
 - **ChoiceList:** a few large choices, one card each (`surface`, 2dp `border`, `radiusLg`, at least 64dp), with a
   `bodyStrong` label and an optional `caption` line under it. The chosen card fills `primarySoft`, gets a `primary`
   border and shows a check in room that is always reserved, so choosing never re-wraps the text. Nothing need be chosen
-  at first. A radio group for screen readers.
+  at first. A radio group for screen readers. A card can carry a short mark over its label (`badge`, a `starText`
+  outline pill in `label` type, such as "Recomendado"); it is read first by a screen reader and never decides the choice.
+- **KeyChip:** the keys held: a `star` key and the count in a `surface` pill, at least 48dp. Pressable where it opens
+  the spend-a-key list (Home, the language sky); display only inside that list.
 - **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background (§2, Night screens): one still Skia canvas filling the screen behind its
   content, seeded per screen. Decoration: screen readers skip it.

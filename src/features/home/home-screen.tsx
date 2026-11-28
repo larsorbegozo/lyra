@@ -1,16 +1,20 @@
 import { router, Stack } from 'expo-router';
+import { useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
+import { loadKeyList } from '@/features/groups/key-list';
 import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
+import { KeyChip } from '@/ui/key-chip';
 import { NightScreen } from '@/ui/night-screen';
 import { StreakChip } from '@/ui/streak-chip';
 import { screenGutter, space, useTheme } from '@/ui/theme';
@@ -61,12 +65,19 @@ function HomeContent() {
   const summary = summarize(next, t);
   const today = useToday(db);
   const streak = today.status === 'ready' ? today.data.streak : null;
+  const loadKeys = useCallback(async () => (await loadKeyList(db)).keys, [db]);
+  const keysLoaded = useFocusLoad(loadKeys, 'The key count');
+  const keys = keysLoaded.status === 'ready' ? keysLoaded.data : 0;
+  const number = new Intl.NumberFormat(i18n.language);
 
   return (
     <ScrollView
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
+        {
+          paddingTop: insets.top + space.s6,
+          paddingBottom: insets.bottom + space.s6,
+        },
       ]}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -75,16 +86,26 @@ function HomeContent() {
           <ThemedText variant="display" accessibilityRole="header">
             {APP_NAME}
           </ThemedText>
-          {streak !== null && (
-            <StreakChip
-              count={new Intl.NumberFormat(i18n.language).format(streak.days)}
-              lit={streak.countsToday}
-              accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', {
-                count: streak.days,
-              })}
-              onPress={() => router.push('/stats')}
-            />
-          )}
+          {/* The keys sit next to the streak while the learner holds one (design/DESIGN.md §9). */}
+          <View style={styles.chips}>
+            {keys > 0 && (
+              <KeyChip
+                count={number.format(keys)}
+                accessibilityLabel={t('sky.keysButton', { count: keys })}
+                onPress={() => router.push('/keys')}
+              />
+            )}
+            {streak !== null && (
+              <StreakChip
+                count={number.format(streak.days)}
+                lit={streak.countsToday}
+                accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', {
+                  count: streak.days,
+                })}
+                onPress={() => router.push('/stats')}
+              />
+            )}
+          </View>
         </View>
         <ThemedText variant="body" color="textMuted">
           {t('app.tagline')}
@@ -97,7 +118,10 @@ function HomeContent() {
         style={[
           styles.card,
           theme.elevation[1],
-          { backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl },
+          {
+            backgroundColor: theme.colors.surface,
+            borderRadius: theme.radius.xl,
+          },
         ]}
       >
         <ThemedText variant="title">{t('home.learnTitle')}</ThemedText>
@@ -141,7 +165,13 @@ function HomeContent() {
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
   brand: { gap: space.s1 },
-  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
+  chips: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.s3,
+  },
   card: { gap: space.s3, padding: space.s6 },
   links: { gap: space.s3 },
   dev: { alignItems: 'center', gap: space.s1 },

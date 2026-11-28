@@ -13,7 +13,9 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { HomeScreen } from './home-screen';
 
-jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+jest.mock('@/features/startup/database-provider', () => ({
+  useDatabase: jest.fn(),
+}));
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
@@ -47,6 +49,37 @@ describe('HomeScreen', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
     expect(router.push).toHaveBeenCalledWith('/session');
+  });
+
+  it('shows the keys next to the streak while the learner holds one, and opens the key list', async () => {
+    const db = await database(true);
+    const pack = BUNDLED_PACKS[0]!;
+    const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
+    await show(db);
+    await screen.findByText('20 nuevas');
+    expect(screen.queryByRole('button', { name: /llaves?\. / })).toBeNull();
+    // Finishing a part (80% of its words learned on two days) earns a key.
+    for (const wordId of part.wordIds) {
+      for (const day of ['2026-01-01', '2026-01-02']) {
+        await db.runAsync(
+          `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+             answered_at, local_date, device_id, target_language, learner_language, pack_version)
+           VALUES (?, ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
+          [
+            `${wordId}-${day}`,
+            wordId,
+            `${day}T10:00:00.000Z`,
+            day,
+            pack.targetLanguage,
+            pack.learnerLanguage,
+            pack.version,
+          ],
+        );
+      }
+    }
+    await show(db);
+    await fireEvent.press(await screen.findByRole('button', { name: '1 llave. Elegir qué abrir' }));
+    expect(router.push).toHaveBeenCalledWith('/keys');
   });
 
   it('links to the list of words', async () => {

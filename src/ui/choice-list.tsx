@@ -6,8 +6,16 @@ import { PressDown } from './press-down';
 import { duration, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
+/** One card. `badge` is a short mark over the label, such as "Recomendado"; it only marks, it never decides. */
+interface ChoiceOption<Value extends string> {
+  value: Value;
+  label: string;
+  description?: string;
+  badge?: string;
+}
+
 interface ChoiceListProps<Value extends string> {
-  options: readonly { value: Value; label: string; description?: string }[];
+  options: readonly ChoiceOption<Value>[];
   /** Null while nothing is chosen. */
   value: Value | null;
   onChange: (value: Value) => void;
@@ -36,7 +44,7 @@ export function ChoiceList<Value extends string>({ options, value, onChange, acc
 }
 
 interface MultiChoiceListProps<Value extends string> {
-  options: readonly { value: Value; label: string; description?: string }[];
+  options: readonly ChoiceOption<Value>[];
   /** The chosen values, in the order they were chosen. */
   value: readonly Value[];
   /** Pressing a card that is chosen unchooses it; pressing one that is not chooses it. */
@@ -68,7 +76,7 @@ export function MultiChoiceList<Value extends string>({
 
 interface ChoiceCardProps {
   role: 'radio' | 'checkbox';
-  option: { label: string; description?: string };
+  option: Omit<ChoiceOption<string>, 'value'>;
   selected: boolean;
   onPress: () => void;
 }
@@ -79,7 +87,7 @@ function ChoiceCard({ role, option, selected, onPress }: ChoiceCardProps) {
     <PressDown
       onPress={onPress}
       accessibilityRole={role}
-      accessibilityLabel={option.description === undefined ? option.label : `${option.label}. ${option.description}`}
+      accessibilityLabel={[option.badge, option.label, option.description].filter(Boolean).join('. ')}
       accessibilityState={{ checked: selected }}
       surfaceStyle={() => [
         styles.card,
@@ -92,6 +100,13 @@ function ChoiceCard({ role, option, selected, onPress }: ChoiceCardProps) {
       ]}
     >
       <View style={styles.text}>
+        {option.badge !== undefined && (
+          <View style={[styles.badge, { borderRadius: radius.pill, borderColor: colors.star }]}>
+            <ThemedText variant="label" color="starText">
+              {option.badge}
+            </ThemedText>
+          </View>
+        )}
         <ThemedText variant="bodyStrong">{option.label}</ThemedText>
         {option.description !== undefined && (
           <ThemedText variant="caption" color="textMuted">
@@ -115,6 +130,18 @@ function ChoiceCard({ role, option, selected, onPress }: ChoiceCardProps) {
 
 const styles = StyleSheet.create({
   list: { gap: space.s3 },
-  card: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s4, borderWidth: 2 },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.s3,
+    padding: space.s4,
+    borderWidth: 2,
+  },
   text: { flex: 1, gap: space.s1 },
+  badge: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    paddingHorizontal: space.s2,
+    paddingVertical: space.s1,
+  },
 });

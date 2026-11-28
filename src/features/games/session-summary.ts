@@ -11,10 +11,12 @@ export interface ResultsSky {
 export interface SessionSummary extends SessionGains {
   /** Null when there is no part to show (none is open, or no words are installed). */
   sky: ResultsSky | null;
+  /** Keys the session earned: the learner holds this many more than before it. */
+  keysEarned: number;
 }
 
 /**
- * What a session did, from the open parts before its first answer and after its last. `answered` lists the words it
+ * What a session did, from the open parts and keys before its first answer and after its last. `answered` lists the words it
  * asked, in the order they were first answered: the stars brighten in that order. The part shown is the one the session
  * brightened most, or the part being studied when that ties (design/DESIGN.md §9).
  */
@@ -29,5 +31,9 @@ export function summarizeSession(before: PartsSky, after: PartsSky, answered: re
     after.current,
   );
   const shown = after.parts[chapter];
-  return { ...gains, sky: shown === undefined ? null : { part: shown, steps } };
+  return {
+    ...gains,
+    sky: shown === undefined ? null : { part: shown, steps },
+    keysEarned: Math.max(0, after.keys - before.keys),
+  };
 }

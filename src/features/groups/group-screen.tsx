@@ -20,7 +20,7 @@ import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { WordRow } from '../vocabulary/word-row';
 import { loadGroup } from './load-group';
 import type { Group, GroupPart } from './load-group';
-import { openWithKey } from './open-with-key';
+import { openChosenPart } from './open-chosen-part';
 
 /**
  * Inside a group (design/DESIGN.md §9): one part at a time as stars, changed with arrows or by sliding them, the way to the next key
@@ -39,7 +39,11 @@ function GroupContent() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // `part` is a part just opened from the key list, to show first.
+  const { id, part: shownFirst } = useLocalSearchParams<{
+    id: string;
+    part?: string;
+  }>();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -47,12 +51,18 @@ function GroupContent() {
   const [loaded, reload] = useReloadableFocusLoad(load, 'The group');
   const group = loaded.status === 'ready' ? loaded.data : null;
 
-  const open = async (from: Group, index: number) => {
+  const open = async (from: Group, { index, source }: NonNullable<Group['openable']>) => {
     setFailed(false);
     try {
       const partId = from.parts[index]?.id;
       if (partId === undefined) return;
-      const done = await openWithKey(db, { packId: from.packId, packVersion: from.packVersion, partId }, new Date());
+      const part = {
+        packId: from.packId,
+        packVersion: from.packVersion,
+        partId,
+        source,
+      };
+      const done = await openChosenPart(db, part, new Date());
       await reload();
       if (!done) return;
       setChosen(index);
@@ -63,7 +73,8 @@ function GroupContent() {
     }
   };
 
-  const index = chosen ?? group?.studying ?? 0;
+  const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
+  const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
   const openable = group?.openable ?? null;
 
@@ -88,7 +99,10 @@ function GroupContent() {
                 onPress={() => setChosen(index - 1)}
               />
               <ThemedText variant="heading" style={styles.partName}>
-                {t('group.part', { current: index + 1, total: group.parts.length })}
+                {t('group.part', {
+                  current: index + 1,
+                  total: group.parts.length,
+                })}
               </ThemedText>
               <IconButton
                 icon="chevronRight"
@@ -104,7 +118,9 @@ function GroupContent() {
             {openable !== null && (
               <Button
                 variant="primary"
-                label={t('group.openPart', { part: openable + 1 })}
+                label={t(openable.source === 'key' ? 'group.openPart' : 'group.openPartFree', {
+                  part: openable.index + 1,
+                })}
                 onPress={() => void open(group, openable)}
               />
             )}
@@ -139,7 +155,12 @@ function PartSky({ title, number, part }: { title: string; number: number; part:
       stars={part.stars}
       lines={part.lines}
       onStarPress={(wordId) => router.push({ pathname: '/words/[id]', params: { id: wordId } })}
-      accessibilityLabel={t('group.label', { title, current: number, count: part.lit, total: part.stars.length })}
+      accessibilityLabel={t('group.label', {
+        title,
+        current: number,
+        count: part.lit,
+        total: part.stars.length,
+      })}
     />
   );
 }
@@ -172,7 +193,11 @@ function KeyProgress({ part }: { part: GroupPart }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  content: {
+    gap: space.s4,
+    paddingHorizontal: screenGutter,
+    paddingTop: space.s4,
+  },
   pager: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   partName: { flex: 1, textAlign: 'center' },
   key: { gap: space.s2, padding: space.s4 },
