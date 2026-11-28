@@ -455,6 +455,10 @@ keys"); apart from the screen inside a group, the rest of this section describes
 
 - The header is the group's title. It opens on the part being studied: the first open one not finished, else the last
   open one. The arrows fade at both ends.
+- **Sliding the stars sideways also changes part** (asked by Lars after trying it on the A22, 27 November 2026); the arrows
+  stay, as the way a screen reader uses. The stars follow the finger, resist past the first and last part, and the next
+  part slides in. A vertical drag still scrolls and a tap still opens the word. The sky screen's chapters slide the same
+  way (`src/ui/swipe-pager.tsx`).
 - Under an open part's stars, its progress to the key ("Faltan 6 palabras para la llave"). The bar sits on a `surface`
   panel, because its `surfaceSunken` track cannot be told from the night sky. A finished part says "Parte terminada.", a
   closed one "Cerrada. Las partes se abren en orden." The bar is left out once the learner holds a key for every part
