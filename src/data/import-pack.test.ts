@@ -18,7 +18,7 @@ const STARTER_WORDS = [
 function pack(overrides: Record<string, unknown> = {}): Pack {
   const words = (overrides.words ?? STARTER_WORDS) as { id: string }[];
   return parsePack({
-    formatVersion: 2,
+    formatVersion: 3,
     targetLanguage: 'en',
     learnerLanguage: 'es',
     version: 1,
@@ -30,6 +30,9 @@ function pack(overrides: Record<string, unknown> = {}): Pack {
     ],
     words: STARTER_WORDS,
     chapters: [{ id: 'all', title: 'Todo', wordIds: words.map((word) => word.id) }],
+    // Not stored yet: parsePack only needs them to cover the words.
+    groups: [{ id: 'all', title: 'Todo', parts: [{ id: 'all.1', wordIds: words.map((word) => word.id) }] }],
+    starterGroupIds: ['all'],
     ...overrides,
   });
 }

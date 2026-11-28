@@ -1,5 +1,10 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "starterGroupIds": [
+    "verbs",
+    "people",
+    "food"
+  ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
   "version": 8,
@@ -7635,6 +7640,965 @@
         "en-es.fly.move",
         "en-es.fix",
         "en-es.remove"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "connectors",
+      "title": "Conectores y palabras comodín",
+      "parts": [
+        {
+          "id": "connectors.1",
+          "wordIds": [
+            "en-es.so",
+            "en-es.if",
+            "en-es.all",
+            "en-es.more",
+            "en-es.when",
+            "en-es.about",
+            "en-es.some",
+            "en-es.very",
+            "en-es.other",
+            "en-es.way",
+            "en-es.also",
+            "en-es.only",
+            "en-es.how",
+            "en-es.most"
+          ]
+        },
+        {
+          "id": "connectors.2",
+          "wordIds": [
+            "en-es.much",
+            "en-es.because",
+            "en-es.where",
+            "en-es.even",
+            "en-es.thing",
+            "en-es.many",
+            "en-es.too",
+            "en-es.own",
+            "en-es.really",
+            "en-es.both",
+            "en-es.still",
+            "en-es.why",
+            "en-es.each",
+            "en-es.between"
+          ]
+        },
+        {
+          "id": "connectors.3",
+          "wordIds": [
+            "en-es.while",
+            "en-es.another",
+            "en-es.few",
+            "en-es.something",
+            "en-es.probably",
+            "en-es.however",
+            "en-es.without",
+            "en-es.though",
+            "en-es.less",
+            "en-es.against",
+            "en-es.enough",
+            "en-es.quite",
+            "en-es.almost"
+          ]
+        },
+        {
+          "id": "connectors.4",
+          "wordIds": [
+            "en-es.actually",
+            "en-es.together",
+            "en-es.nothing",
+            "en-es.several",
+            "en-es.perhaps",
+            "en-es.maybe",
+            "en-es.everything",
+            "en-es.therefore",
+            "en-es.instead",
+            "en-es.piece",
+            "en-es.except",
+            "en-es.quickly",
+            "en-es.easily"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "Verbos",
+      "parts": [
+        {
+          "id": "verbs.1",
+          "wordIds": [
+            "en-es.go",
+            "en-es.get",
+            "en-es.see",
+            "en-es.know",
+            "en-es.like",
+            "en-es.make",
+            "en-es.use",
+            "en-es.take",
+            "en-es.come",
+            "en-es.look",
+            "en-es.want",
+            "en-es.give",
+            "en-es.find",
+            "en-es.plan",
+            "en-es.need",
+            "en-es.try",
+            "en-es.put",
+            "en-es.change",
+            "en-es.help",
+            "en-es.meet"
+          ]
+        },
+        {
+          "id": "verbs.2",
+          "wordIds": [
+            "en-es.leave",
+            "en-es.end",
+            "en-es.start",
+            "en-es.live",
+            "en-es.become",
+            "en-es.let",
+            "en-es.seem",
+            "en-es.keep",
+            "en-es.run",
+            "en-es.turn",
+            "en-es.move",
+            "en-es.bring",
+            "en-es.follow",
+            "en-es.open",
+            "en-es.hold",
+            "en-es.build",
+            "en-es.type",
+            "en-es.offer",
+            "en-es.close",
+            "en-es.happen"
+          ]
+        },
+        {
+          "id": "verbs.3",
+          "wordIds": [
+            "en-es.pass",
+            "en-es.level",
+            "en-es.support",
+            "en-es.lose",
+            "en-es.stand",
+            "en-es.fall",
+            "en-es.send",
+            "en-es.allow",
+            "en-es.grow",
+            "en-es.watch",
+            "en-es.walk",
+            "en-es.stay",
+            "en-es.sit",
+            "en-es.stop",
+            "en-es.return",
+            "en-es.break.pause",
+            "en-es.break.snap",
+            "en-es.reach",
+            "en-es.wait"
+          ]
+        },
+        {
+          "id": "verbs.4",
+          "wordIds": [
+            "en-es.add",
+            "en-es.cut",
+            "en-es.join",
+            "en-es.pick",
+            "en-es.check",
+            "en-es.finish",
+            "en-es.drop",
+            "en-es.notice",
+            "en-es.hit",
+            "en-es.catch",
+            "en-es.fail",
+            "en-es.enter",
+            "en-es.pull",
+            "en-es.fill",
+            "en-es.throw",
+            "en-es.push",
+            "en-es.fly.move",
+            "en-es.fix",
+            "en-es.remove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "title": "Adjetivos",
+      "parts": [
+        {
+          "id": "adjectives.1",
+          "wordIds": [
+            "en-es.different",
+            "en-es.good",
+            "en-es.new",
+            "en-es.important",
+            "en-es.right.correct",
+            "en-es.long",
+            "en-es.same",
+            "en-es.great",
+            "en-es.old",
+            "en-es.high",
+            "en-es.little",
+            "en-es.big",
+            "en-es.kind"
+          ]
+        },
+        {
+          "id": "adjectives.2",
+          "wordIds": [
+            "en-es.possible",
+            "en-es.small",
+            "en-es.real",
+            "en-es.clear",
+            "en-es.young",
+            "en-es.bad",
+            "en-es.low",
+            "en-es.sure",
+            "en-es.hard",
+            "en-es.whole",
+            "en-es.special",
+            "en-es.light.weight",
+            "en-es.free"
+          ]
+        },
+        {
+          "id": "adjectives.3",
+          "wordIds": [
+            "en-es.easy",
+            "en-es.full",
+            "en-es.short",
+            "en-es.common",
+            "en-es.strong",
+            "en-es.nice",
+            "en-es.simple",
+            "en-es.necessary",
+            "en-es.wrong",
+            "en-es.fast",
+            "en-es.foreign",
+            "en-es.normal",
+            "en-es.wide"
+          ]
+        },
+        {
+          "id": "adjectives.4",
+          "wordIds": [
+            "en-es.ready",
+            "en-es.deep",
+            "en-es.beautiful",
+            "en-es.huge",
+            "en-es.famous",
+            "en-es.favorite",
+            "en-es.useful",
+            "en-es.safe",
+            "en-es.heavy",
+            "en-es.busy",
+            "en-es.quiet",
+            "en-es.dangerous",
+            "en-es.loud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "Cuándo",
+      "parts": [
+        {
+          "id": "when.1",
+          "wordIds": [
+            "en-es.now",
+            "en-es.then",
+            "en-es.first",
+            "en-es.after",
+            "en-es.second",
+            "en-es.last",
+            "en-es.before",
+            "en-es.late",
+            "en-es.next",
+            "en-es.never",
+            "en-es.again",
+            "en-es.since",
+            "en-es.during",
+            "en-es.always"
+          ]
+        },
+        {
+          "id": "when.2",
+          "wordIds": [
+            "en-es.early",
+            "en-es.until",
+            "en-es.once",
+            "en-es.often",
+            "en-es.ever",
+            "en-es.soon",
+            "en-es.already",
+            "en-es.ago",
+            "en-es.half",
+            "en-es.sometimes",
+            "en-es.finally",
+            "en-es.usually",
+            "en-es.suddenly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "Hablar y preguntar",
+      "parts": [
+        {
+          "id": "talk.1",
+          "wordIds": [
+            "en-es.say",
+            "en-es.tell",
+            "en-es.call",
+            "en-es.show",
+            "en-es.ask",
+            "en-es.talk",
+            "en-es.hear",
+            "en-es.word",
+            "en-es.yes",
+            "en-es.question",
+            "en-es.thank"
+          ]
+        },
+        {
+          "id": "talk.2",
+          "wordIds": [
+            "en-es.speak",
+            "en-es.phone",
+            "en-es.describe",
+            "en-es.explain",
+            "en-es.answer",
+            "en-es.letter",
+            "en-es.agree",
+            "en-es.mention",
+            "en-es.please",
+            "en-es.news"
+          ]
+        },
+        {
+          "id": "talk.3",
+          "wordIds": [
+            "en-es.lie",
+            "en-es.listen",
+            "en-es.voice",
+            "en-es.promise",
+            "en-es.message",
+            "en-es.invite",
+            "en-es.conversation",
+            "en-es.ring.sound",
+            "en-es.advice",
+            "en-es.joke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Dónde",
+      "parts": [
+        {
+          "id": "where.1",
+          "wordIds": [
+            "en-es.up",
+            "en-es.back.return",
+            "en-es.here",
+            "en-es.right.side",
+            "en-es.down",
+            "en-es.around",
+            "en-es.under",
+            "en-es.far",
+            "en-es.side",
+            "en-es.across",
+            "en-es.toward"
+          ]
+        },
+        {
+          "id": "where.2",
+          "wordIds": [
+            "en-es.near",
+            "en-es.above",
+            "en-es.front",
+            "en-es.behind",
+            "en-es.outside",
+            "en-es.inside",
+            "en-es.below",
+            "en-es.beyond",
+            "en-es.middle",
+            "en-es.ahead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-work",
+      "title": "Dinero y trabajo",
+      "parts": [
+        {
+          "id": "money-work.1",
+          "wordIds": [
+            "en-es.company",
+            "en-es.problem",
+            "en-es.work",
+            "en-es.market",
+            "en-es.pay",
+            "en-es.money",
+            "en-es.office",
+            "en-es.job",
+            "en-es.buy",
+            "en-es.business"
+          ]
+        },
+        {
+          "id": "money-work.2",
+          "wordIds": [
+            "en-es.cost",
+            "en-es.spend",
+            "en-es.price",
+            "en-es.sale",
+            "en-es.law",
+            "en-es.sell",
+            "en-es.war",
+            "en-es.shop",
+            "en-es.bank",
+            "en-es.customer"
+          ]
+        },
+        {
+          "id": "money-work.3",
+          "wordIds": [
+            "en-es.save",
+            "en-es.poor",
+            "en-es.worker",
+            "en-es.card",
+            "en-es.dollar",
+            "en-es.earn",
+            "en-es.rich",
+            "en-es.cheap",
+            "en-es.expensive",
+            "en-es.boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Personas y familia",
+      "parts": [
+        {
+          "id": "people.1",
+          "wordIds": [
+            "en-es.group",
+            "en-es.family",
+            "en-es.people",
+            "en-es.man",
+            "en-es.child",
+            "en-es.person",
+            "en-es.member",
+            "en-es.woman",
+            "en-es.name",
+            "en-es.friend",
+            "en-es.mother",
+            "en-es.team"
+          ]
+        },
+        {
+          "id": "people.2",
+          "wordIds": [
+            "en-es.girl",
+            "en-es.father",
+            "en-es.someone",
+            "en-es.police",
+            "en-es.boy",
+            "en-es.couple",
+            "en-es.wife",
+            "en-es.son",
+            "en-es.everyone",
+            "en-es.guy",
+            "en-es.marry"
+          ]
+        },
+        {
+          "id": "people.3",
+          "wordIds": [
+            "en-es.husband",
+            "en-es.brother",
+            "en-es.baby",
+            "en-es.daughter",
+            "en-es.sister",
+            "en-es.neighbor",
+            "en-es.kiss",
+            "en-es.cousin",
+            "en-es.grandmother",
+            "en-es.uncle",
+            "en-es.aunt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Tiempo",
+      "parts": [
+        {
+          "id": "time.1",
+          "wordIds": [
+            "en-es.time",
+            "en-es.year",
+            "en-es.day",
+            "en-es.week",
+            "en-es.month",
+            "en-es.minute",
+            "en-es.future",
+            "en-es.hour",
+            "en-es.today",
+            "en-es.age",
+            "en-es.night"
+          ]
+        },
+        {
+          "id": "time.2",
+          "wordIds": [
+            "en-es.morning",
+            "en-es.date.calendar",
+            "en-es.date.meeting",
+            "en-es.summer",
+            "en-es.evening",
+            "en-es.yesterday",
+            "en-es.tomorrow",
+            "en-es.season",
+            "en-es.weekend",
+            "en-es.afternoon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "title": "Mente y emociones",
+      "parts": [
+        {
+          "id": "mind.1",
+          "wordIds": [
+            "en-es.think",
+            "en-es.mean",
+            "en-es.idea",
+            "en-es.feel",
+            "en-es.love",
+            "en-es.decide",
+            "en-es.hope",
+            "en-es.believe",
+            "en-es.reason",
+            "en-es.understand",
+            "en-es.mind"
+          ]
+        },
+        {
+          "id": "mind.2",
+          "wordIds": [
+            "en-es.remember",
+            "en-es.enjoy",
+            "en-es.happy",
+            "en-es.wish",
+            "en-es.surprise",
+            "en-es.realize",
+            "en-es.worry",
+            "en-es.forget",
+            "en-es.sorry",
+            "en-es.fear"
+          ]
+        },
+        {
+          "id": "mind.3",
+          "wordIds": [
+            "en-es.imagine",
+            "en-es.memory",
+            "en-es.prefer",
+            "en-es.guess",
+            "en-es.dream",
+            "en-es.funny",
+            "en-es.afraid",
+            "en-es.sad",
+            "en-es.angry",
+            "en-es.lucky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Escuela y estudio",
+      "parts": [
+        {
+          "id": "school.1",
+          "wordIds": [
+            "en-es.number",
+            "en-es.study",
+            "en-es.example",
+            "en-es.student",
+            "en-es.write",
+            "en-es.information",
+            "en-es.school",
+            "en-es.book",
+            "en-es.read",
+            "en-es.class",
+            "en-es.history",
+            "en-es.learn"
+          ]
+        },
+        {
+          "id": "school.2",
+          "wordIds": [
+            "en-es.story",
+            "en-es.test",
+            "en-es.list",
+            "en-es.language",
+            "en-es.paper",
+            "en-es.page",
+            "en-es.teacher",
+            "en-es.teach",
+            "en-es.science",
+            "en-es.university",
+            "en-es.count",
+            "en-es.lesson"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Cuerpo y salud",
+      "parts": [
+        {
+          "id": "body.1",
+          "wordIds": [
+            "en-es.back.body",
+            "en-es.life",
+            "en-es.hand",
+            "en-es.face",
+            "en-es.head",
+            "en-es.eye",
+            "en-es.body",
+            "en-es.die",
+            "en-es.patient",
+            "en-es.health",
+            "en-es.death"
+          ]
+        },
+        {
+          "id": "body.2",
+          "wordIds": [
+            "en-es.rest",
+            "en-es.foot",
+            "en-es.arm",
+            "en-es.laugh",
+            "en-es.heart",
+            "en-es.doctor",
+            "en-es.hospital",
+            "en-es.sleep",
+            "en-es.touch",
+            "en-es.hair",
+            "en-es.dead"
+          ]
+        },
+        {
+          "id": "body.3",
+          "wordIds": [
+            "en-es.weight",
+            "en-es.smile",
+            "en-es.blood",
+            "en-es.leg",
+            "en-es.pain",
+            "en-es.mouth",
+            "en-es.finger",
+            "en-es.ear",
+            "en-es.sick",
+            "en-es.tooth",
+            "en-es.nose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Lugares y viajes",
+      "parts": [
+        {
+          "id": "places.1",
+          "wordIds": [
+            "en-es.area",
+            "en-es.place",
+            "en-es.train",
+            "en-es.world",
+            "en-es.country",
+            "en-es.visit",
+            "en-es.center",
+            "en-es.car",
+            "en-es.city",
+            "en-es.town",
+            "en-es.drive",
+            "en-es.space",
+            "en-es.road",
+            "en-es.travel",
+            "en-es.station"
+          ]
+        },
+        {
+          "id": "places.2",
+          "wordIds": [
+            "en-es.arrive",
+            "en-es.street",
+            "en-es.hotel",
+            "en-es.mile",
+            "en-es.bus",
+            "en-es.village",
+            "en-es.church",
+            "en-es.trip",
+            "en-es.ride",
+            "en-es.ship",
+            "en-es.plane",
+            "en-es.boat",
+            "en-es.bridge",
+            "en-es.bike"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arts",
+      "title": "Arte, juegos y ocio",
+      "parts": [
+        {
+          "id": "arts.1",
+          "wordIds": [
+            "en-es.play.game",
+            "en-es.play.instrument",
+            "en-es.music",
+            "en-es.film",
+            "en-es.party",
+            "en-es.computer",
+            "en-es.win",
+            "en-es.game",
+            "en-es.sport",
+            "en-es.draw",
+            "en-es.art",
+            "en-es.park",
+            "en-es.picture",
+            "en-es.paint"
+          ]
+        },
+        {
+          "id": "arts.2",
+          "wordIds": [
+            "en-es.television",
+            "en-es.player",
+            "en-es.match",
+            "en-es.sing",
+            "en-es.fun",
+            "en-es.radio",
+            "en-es.video",
+            "en-es.band",
+            "en-es.song",
+            "en-es.dance",
+            "en-es.newspaper",
+            "en-es.magazine",
+            "en-es.gift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Casa",
+      "parts": [
+        {
+          "id": "home.1",
+          "wordIds": [
+            "en-es.home",
+            "en-es.house",
+            "en-es.room",
+            "en-es.light.lamp",
+            "en-es.table",
+            "en-es.door",
+            "en-es.fire",
+            "en-es.key",
+            "en-es.bed",
+            "en-es.wall",
+            "en-es.window",
+            "en-es.floor"
+          ]
+        },
+        {
+          "id": "home.2",
+          "wordIds": [
+            "en-es.box",
+            "en-es.clean",
+            "en-es.seat",
+            "en-es.clock",
+            "en-es.garden",
+            "en-es.glass",
+            "en-es.chair",
+            "en-es.kitchen",
+            "en-es.cup",
+            "en-es.bottle",
+            "en-es.plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Colores y formas",
+      "parts": [
+        {
+          "id": "colors.1",
+          "wordIds": [
+            "en-es.line",
+            "en-es.color",
+            "en-es.top",
+            "en-es.black",
+            "en-es.white",
+            "en-es.round",
+            "en-es.size",
+            "en-es.red",
+            "en-es.blue",
+            "en-es.dark",
+            "en-es.green"
+          ]
+        },
+        {
+          "id": "colors.2",
+          "wordIds": [
+            "en-es.shape",
+            "en-es.flat",
+            "en-es.edge",
+            "en-es.corner",
+            "en-es.square",
+            "en-es.circle",
+            "en-es.yellow",
+            "en-es.gray",
+            "en-es.brown",
+            "en-es.pink",
+            "en-es.orange"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "title": "Naturaleza y animales",
+      "parts": [
+        {
+          "id": "nature.1",
+          "wordIds": [
+            "en-es.air",
+            "en-es.animal",
+            "en-es.plant",
+            "en-es.field",
+            "en-es.tree",
+            "en-es.fish",
+            "en-es.star",
+            "en-es.fly.insect",
+            "en-es.dog",
+            "en-es.rock"
+          ]
+        },
+        {
+          "id": "nature.2",
+          "wordIds": [
+            "en-es.sea",
+            "en-es.farm",
+            "en-es.mountain",
+            "en-es.horse",
+            "en-es.river",
+            "en-es.bird",
+            "en-es.beach",
+            "en-es.flower",
+            "en-es.forest",
+            "en-es.cat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Comida y bebida",
+      "parts": [
+        {
+          "id": "food.1",
+          "wordIds": [
+            "en-es.water",
+            "en-es.food",
+            "en-es.eat",
+            "en-es.drink",
+            "en-es.restaurant",
+            "en-es.dinner",
+            "en-es.cook",
+            "en-es.coffee",
+            "en-es.lunch",
+            "en-es.egg",
+            "en-es.tea",
+            "en-es.fruit",
+            "en-es.milk",
+            "en-es.breakfast",
+            "en-es.meat",
+            "en-es.bread",
+            "en-es.chicken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Clima",
+      "parts": [
+        {
+          "id": "weather.1",
+          "wordIds": [
+            "en-es.cold",
+            "en-es.hot",
+            "en-es.wind",
+            "en-es.warm",
+            "en-es.weather",
+            "en-es.rain",
+            "en-es.sun",
+            "en-es.ice",
+            "en-es.sky",
+            "en-es.storm",
+            "en-es.snow",
+            "en-es.cloud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "title": "Ropa",
+      "parts": [
+        {
+          "id": "clothes.1",
+          "wordIds": [
+            "en-es.wear",
+            "en-es.dress",
+            "en-es.ring.jewelry",
+            "en-es.clothes",
+            "en-es.bag",
+            "en-es.shoe",
+            "en-es.hat",
+            "en-es.coat",
+            "en-es.pocket",
+            "en-es.shirt",
+            "en-es.jacket"
+          ]
+        }
       ]
     }
   ]

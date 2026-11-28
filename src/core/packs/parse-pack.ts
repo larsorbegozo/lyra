@@ -1,5 +1,5 @@
 import { PACK_FORMAT_VERSION, SOURCE_KINDS } from './types';
-import type { Pack, PackChapter, PackSource, PackWord, SourceKind } from './types';
+import type { Pack, PackChapter, PackGroup, PackPart, PackSource, PackWord, SourceKind } from './types';
 
 /** Thrown for a pack that breaks the format. `issues` lists every problem found, each with its path. */
 export class PackFormatError extends Error {
@@ -142,10 +142,29 @@ function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | nul
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
   const title = c.text(o.title, `${path}.title`);
-  const items = c.list(o.wordIds, `${path}.wordIds`);
-  const wordIds = items?.map((item, i) => c.text(item, `${path}.wordIds[${i}]`));
-  if (!id || !title || !wordIds || !wordIds.every((wordId): wordId is string => wordId !== null)) return null;
+  const wordIds = parseTextList(o.wordIds, `${path}.wordIds`, c);
+  if (!id || !title || !wordIds) return null;
   return { id, title, wordIds };
+}
+
+function parsePart(raw: unknown, path: string, c: Checker): PackPart | null {
+  const o = c.object(raw, path, ['id', 'wordIds']);
+  if (!o) return null;
+  const id = c.text(o.id, `${path}.id`);
+  const wordIds = parseTextList(o.wordIds, `${path}.wordIds`, c);
+  if (!id || !wordIds) return null;
+  return { id, wordIds };
+}
+
+function parseGroup(raw: unknown, path: string, c: Checker): PackGroup | null {
+  const o = c.object(raw, path, ['id', 'title', 'parts']);
+  if (!o) return null;
+  const id = c.text(o.id, `${path}.id`);
+  const title = c.text(o.title, `${path}.title`);
+  const rawParts = c.list(o.parts, `${path}.parts`) ?? [];
+  const parts = rawParts.map((part, i) => parsePart(part, `${path}.parts[${i}]`, c)).filter((part) => part !== null);
+  if (!id || !title || parts.length === 0) return null;
+  return { id, title, parts };
 }
 
 function parseTextList(raw: unknown, path: string, c: Checker): readonly string[] | null {
@@ -169,31 +188,38 @@ function requireSources(sources: readonly PackSource[], words: readonly PackWord
   }
 }
 
-function requireUniqueIds(words: readonly PackWord[], c: Checker): void {
+function requireUnique(ids: readonly string[], path: string, what: string, c: Checker): void {
   const seen = new Set<string>();
-  for (const word of words) {
-    if (seen.has(word.id)) c.fail('words', `duplicate word id "${word.id}"`);
-    seen.add(word.id);
+  for (const id of ids) {
+    if (seen.has(id)) c.fail(path, `duplicate ${what} id "${id}"`);
+    seen.add(id);
   }
 }
 
-/** Chapter ids are unique, and every word is taught in exactly one chapter, so the teaching order covers the pack. */
-function requireChaptersCoverWords(chapters: readonly PackChapter[], words: readonly PackWord[], c: Checker): void {
-  const chapterIds = new Set<string>();
-  const taughtIn = new Map<string, string>();
+/**
+ * The units of one way of cutting the pack (its chapters, or the parts of its groups) have unique ids, and every word
+ * is in exactly one of them, so nothing is left out or taught twice.
+ */
+function requireCoverWords(
+  units: readonly (PackChapter | PackPart)[],
+  path: string,
+  what: string,
+  words: readonly PackWord[],
+  c: Checker,
+): void {
+  requireUnique(units.map((unit) => unit.id), path, what, c);
+  const heldBy = new Map<string, string>();
   const known = new Set(words.map((word) => word.id));
-  for (const chapter of chapters) {
-    if (chapterIds.has(chapter.id)) c.fail('chapters', `duplicate chapter id "${chapter.id}"`);
-    chapterIds.add(chapter.id);
-    for (const wordId of chapter.wordIds) {
-      if (!known.has(wordId)) c.fail(`chapters.${chapter.id}`, `"${wordId}" is not a word of this pack`);
-      const first = taughtIn.get(wordId);
-      if (first !== undefined) c.fail(`chapters.${chapter.id}`, `"${wordId}" is already in chapter "${first}"`);
-      taughtIn.set(wordId, chapter.id);
+  for (const unit of units) {
+    for (const wordId of unit.wordIds) {
+      if (!known.has(wordId)) c.fail(`${path}.${unit.id}`, `"${wordId}" is not a word of this pack`);
+      const first = heldBy.get(wordId);
+      if (first !== undefined) c.fail(`${path}.${unit.id}`, `"${wordId}" is already in ${what} "${first}"`);
+      heldBy.set(wordId, unit.id);
     }
   }
   for (const word of words) {
-    if (!taughtIn.has(word.id)) c.fail('chapters', `word "${word.id}" is in no chapter`);
+    if (!heldBy.has(word.id)) c.fail(path, `word "${word.id}" is in no ${what}`);
   }
 }
 
@@ -209,6 +235,8 @@ export function parsePack(input: unknown): Pack {
     'sources',
     'words',
     'chapters',
+    'groups',
+    'starterGroupIds',
   ]);
   if (!o) throw new PackFormatError(c.issues);
 
@@ -228,12 +256,22 @@ export function parsePack(input: unknown): Pack {
   const rawChapters = c.list(o.chapters, 'chapters') ?? [];
   const chapters = rawChapters.map((chapter, i) => parseChapter(chapter, `chapters[${i}]`, c)).filter((chapter) => chapter !== null);
 
+  const rawGroups = c.list(o.groups, 'groups') ?? [];
+  const groups = rawGroups.map((group, i) => parseGroup(group, `groups[${i}]`, c)).filter((group) => group !== null);
+  const starterGroupIds = parseTextList(o.starterGroupIds, 'starterGroupIds', c) ?? [];
+
   requireSources(sources, words, c);
-  requireUniqueIds(words, c);
-  requireChaptersCoverWords(chapters, words, c);
+  requireUnique(words.map((word) => word.id), 'words', 'word', c);
+  requireCoverWords(chapters, 'chapters', 'chapter', words, c);
+  requireUnique(groups.map((group) => group.id), 'groups', 'group', c);
+  requireCoverWords(groups.flatMap((group) => group.parts), 'groups', 'part', words, c);
+  requireUnique(starterGroupIds, 'starterGroupIds', 'group', c);
+  for (const id of starterGroupIds) {
+    if (!groups.some((group) => group.id === id)) c.fail('starterGroupIds', `"${id}" is not a group of this pack`);
+  }
 
   if (c.issues.length > 0 || !targetLanguage || !learnerLanguage || !title || typeof version !== 'number') {
     throw new PackFormatError(c.issues);
   }
-  return { formatVersion: PACK_FORMAT_VERSION, targetLanguage, learnerLanguage, version, title, sources, words, chapters };
+  return { formatVersion: PACK_FORMAT_VERSION, targetLanguage, learnerLanguage, version, title, sources, words, chapters, groups, starterGroupIds };
 }

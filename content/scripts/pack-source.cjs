@@ -147,17 +147,27 @@ function buildPack(packDir) {
 
   const chaptersPath = join(packDir, 'chapters.txt');
   if (!existsSync(chaptersPath)) throw new Error(`${chaptersPath} is missing: write topics.txt, then run \`npm run build:chapters\``);
+  const idsOf = (keys, file, unit) =>
+    keys.map((key) => {
+      const id = wordId(key, idPrefix);
+      if (!wordIds.has(id)) throw new Error(`${file}: "${id}" in "${unit}" is not a word of this pack`);
+      return id;
+    });
   const chapters = readChapters(chaptersPath).map(({ id, title, words: keys }) => ({
     id,
     title,
-    wordIds: keys.map((key) => wordId(key, idPrefix)),
+    wordIds: idsOf(keys, 'chapters.txt', id),
   }));
-  for (const chapter of chapters) {
-    for (const id of chapter.wordIds) {
-      if (!wordIds.has(id)) throw new Error(`chapters.txt: "${id}" in "${chapter.id}" is not a word of this pack`);
-    }
+
+  const partsPath = join(packDir, 'parts.txt');
+  if (!existsSync(partsPath)) throw new Error(`${partsPath} is missing: write topics.txt, then run \`npm run build:parts\``);
+  // parts.txt has the shape of chapters.txt, and lists a group's parts together.
+  const groups = [];
+  for (const { id, topicId, title, words: keys } of readChapters(partsPath)) {
+    if (groups.at(-1)?.id !== topicId) groups.push({ id: topicId, title, parts: [] });
+    groups.at(-1).parts.push({ id, wordIds: idsOf(keys, 'parts.txt', id) });
   }
-  return { ...header, words, chapters };
+  return { ...header, words, chapters, groups };
 }
 
 /** A markdown table of every word, its accepted answers and its example, for reading the whole pack at a glance. */

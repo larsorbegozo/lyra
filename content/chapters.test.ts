@@ -1,6 +1,20 @@
 import { readFileSync } from 'node:fs';
 
-import { LEVEL_SIZE, MIN_LEVEL, buildChapters, keyOf, readChapters, readTopics, sliceLevels, teachingOrder, wordId } from './scripts/chapter-source.cjs';
+import {
+  LEVEL_SIZE,
+  MAX_PARTS,
+  MIN_LEVEL,
+  MIN_PART,
+  buildChapters,
+  buildParts,
+  keyOf,
+  readChapters,
+  readTopics,
+  sliceLevels,
+  sliceParts,
+  teachingOrder,
+  wordId,
+} from './scripts/chapter-source.cjs';
 import { packFolders, readEntries } from './scripts/pack-source.cjs';
 
 // Runs from the repository root (npm test). chapters.txt is the reviewed, frozen result: a published level is never
@@ -28,6 +42,27 @@ describe('sliceLevels', () => {
   });
 });
 
+describe('sliceParts', () => {
+  const sizes = (count: number) => sliceParts(Array.from({ length: count }, (_, index) => index)).map((part) => part.length);
+
+  it.each([
+    [4, [4]],
+    [11, [11]],
+    [19, [19]],
+    [20, [10, 10]],
+    [34, [12, 11, 11]],
+    [80, [20, 20, 20, 20]],
+    [90, [23, 23, 22, 22]],
+  ])('cuts %i words into parts of %j', (count, expected) => {
+    expect(sizes(count)).toEqual(expected);
+  });
+
+  it('never loses or reorders a word', () => {
+    const words = Array.from({ length: 53 }, (_, index) => index);
+    expect(sliceParts(words).flat()).toEqual(words);
+  });
+});
+
 describe('teachingOrder', () => {
   it('puts every topic\'s level 1 before any level 2, and the more frequent topic first within a level', () => {
     const chapters = [
@@ -36,6 +71,40 @@ describe('teachingOrder', () => {
       { id: 'a.1', level: 1, meanRank: 20 },
     ];
     expect(teachingOrder(chapters).map((chapter) => chapter.id)).toEqual(['a.1', 'b.1', 'a.2']);
+  });
+});
+
+describe.each(packFolders(PACKS_DIR).filter((folder) => folder === FIRST_PACK))('%s word groups', (folder) => {
+  const packDir = `${PACKS_DIR}/${folder}`;
+  const parts = readChapters(`${packDir}/parts.txt`);
+  const topics = readTopics(`${packDir}/topics.txt`);
+  const keys = readEntries(`${packDir}/glosses.txt`).map(keyOf);
+
+  it('puts every word of the pack in exactly one part, in the group of its topic', () => {
+    expect(parts.flatMap((part) => part.words).sort()).toEqual([...keys].sort());
+    const topicOf = new Map(topics.flatMap((topic) => topic.words.map(({ key }) => [key, topic.id] as const)));
+    for (const part of parts) for (const key of part.words) expect(topicOf.get(key)).toBe(part.topicId);
+  });
+
+  it('opens each group in at most MAX_PARTS parts of at least MIN_PART words, listed together and in order', () => {
+    const groups = [...new Set(parts.map((part) => part.topicId))];
+    expect(parts.map((part) => part.topicId)).toEqual(groups.flatMap((id) => parts.filter((part) => part.topicId === id).map(() => id)));
+    for (const id of groups) {
+      const levels = parts.filter((part) => part.topicId === id).map((part) => part.level);
+      expect(levels).toEqual(levels.map((_, index) => index + 1));
+      expect(levels.length).toBeLessThanOrEqual(MAX_PARTS);
+    }
+    for (const part of parts) expect(part.words.length).toBeGreaterThanOrEqual(MIN_PART);
+  });
+
+  // Holds until the pack ships; after that a part is frozen and words added later get parts of their own.
+  it('is what build:parts makes from topics.txt', () => {
+    expect(parts.map(({ id, title, words }) => ({ id, title, words }))).toEqual(buildParts(packDir));
+  });
+
+  it('suggests three starter groups', () => {
+    const { pack } = JSON.parse(readFileSync(`${packDir}/pack.meta.json`, 'utf8')) as { pack: { starterGroupIds: string[] } };
+    expect(pack.starterGroupIds).toHaveLength(3);
   });
 });
 
