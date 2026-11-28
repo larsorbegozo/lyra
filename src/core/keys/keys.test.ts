@@ -56,7 +56,7 @@ describe('keyState', () => {
 
   it('never holds more keys than there are locked parts', () => {
     const everything = new Set(groups.flatMap((group) => group.parts.flatMap((part) => part.wordIds)));
-    expect(keyState(groups, starters, everything).keys).toBe(2);
+    expect(keyState(groups, starters, everything)).toMatchObject({ keys: 2, canEarnKey: false });
     const all = [...starters, unlock('a.2', 'key'), unlock('d.1', 'key')];
     expect(keyState(groups, all, everything)).toMatchObject({ keys: 0, freePicks: 0, nextPartIds: [] });
   });
@@ -79,9 +79,9 @@ describe('suggested parts, before the learner has chosen', () => {
   it('are open and can finish, but spend no free pick and can still be picked', () => {
     const state = keyState(suggested, [], new Set(words('a1', 8)));
     expect([...state.openPartIds]).toEqual(['a.1', 'b.1']);
-    expect([...state.suggestedPartIds]).toEqual(['a.1', 'b.1']);
     expect(state.nextPartIds).toEqual(['a.2', 'c.1', 'd.1']);
-    expect(state).toMatchObject({ freePicks: 3, keys: 1, lockedParts: 3 });
+    expect(state).toMatchObject({ freePicks: 3, keys: 1, canEarnKey: true });
+    expect(state.progress.get('a.1')).toEqual({ done: 8, needed: 8 });
     expect(canOpen(state, 'a.1', 'starter')).toBe(true);
     expect(canOpen(state, 'a.2', 'starter')).toBe(false);
     expect(canOpen(state, 'a.1', 'key')).toBe(false);
@@ -98,7 +98,6 @@ describe('suggested parts, before the learner has chosen', () => {
     for (const source of ['starter', 'placement'] as const) {
       const state = keyState(suggested, [unlock('c.1', source)], new Set());
       expect([...state.openPartIds]).toEqual(['c.1']);
-      expect(state.suggestedPartIds.size).toBe(0);
     }
   });
 });

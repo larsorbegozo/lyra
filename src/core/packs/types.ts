@@ -69,8 +69,8 @@ export interface PackPart {
 }
 
 /**
- * Every word of one topic: one constellation, opened in parts (docs/ARCHITECTURE.md, Word groups and keys). Groups are
- * not used by the app yet: it still teaches by chapters.
+ * Every word of one topic: one constellation, opened in parts (docs/ARCHITECTURE.md, Word groups and keys). New words
+ * are taught from open parts; the sky and the placement test still go by chapters.
  */
 export interface PackGroup {
   /** The topic id. */

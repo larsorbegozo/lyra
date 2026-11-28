@@ -1,10 +1,10 @@
 import { LEARNED_DATES } from '@/core/keys';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
-import { addDays, localDateOf } from '@/core/time/local-date';
+import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
-import { RIGHT_DAYS, loadKeyState } from './part-unlock-repository';
-
+import { RIGHT_DAYS } from './learned-words';
+import { loadKeyState } from './part-unlock-repository';
 import type { SqlDatabase } from './sql-database';
 
 // What the next study session can draw from, read from cards, words, opened parts and the learner's placement.
@@ -71,17 +71,14 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
   const states = await Promise.all(packIds.map((packId) => loadKeyState(db, packId)));
   const openParts = new Set(states.flatMap((state) => [...state.openPartIds]));
-  // A word with no part (a pack without groups) is never locked.
-  const open = new Map(
-    unanswered
-      .filter((row) => row.part_id === null || openParts.has(row.part_id))
-      .map((row) => [row.id, row.group_id]),
-  );
+  const rowOf = new Map(unanswered.map((row) => [row.id, row]));
   return {
     checkWordIds,
+    // A word with no part (a pack without groups) is never locked.
     newWords: newWords.flatMap(({ wordId }) => {
-      const groupId = open.get(wordId);
-      return groupId === undefined ? [] : [{ wordId, groupId }];
+      const row = rowOf.get(wordId);
+      if (row === undefined || (row.part_id !== null && !openParts.has(row.part_id))) return [];
+      return [{ wordId, groupId: row.group_id }];
     }),
   };
 }
@@ -107,12 +104,6 @@ const loadUnlearned = (db: SqlDatabase): Promise<UnlearnedWord[]> =>
     [LEARNED_DATES],
   );
 
-/** The first moment of a local date, UTC ISO 8601. */
-const startOfDay = (localDate: string): string => {
-  const [year, month, day] = localDate.split('-').map(Number);
-  return new Date(year, month - 1, day).toISOString();
-};
-
 /** The words still to be checked, for screens that name them apart. */
 export const loadCheckWordIds = async (db: SqlDatabase): Promise<Set<string>> =>
   new Set((await loadUnanswered(db)).checkWordIds);
@@ -128,7 +119,7 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
     loadUnanswered(db),
   ]);
   // A word not yet learned waits from the next day on, even before it is due.
-  const nextDayAt = new Map(unlearned.map((word) => [word.word_id, startOfDay(addDays(word.last_date, 1))]));
+  const nextDayAt = new Map(unlearned.map((word) => [word.word_id, startOfLocalDate(addDays(word.last_date, 1)).toISOString()]));
   const dueAts = cards.map(({ word_id, due_at }) => {
     const sooner = nextDayAt.get(word_id);
     return sooner !== undefined && sooner < due_at ? sooner : due_at;

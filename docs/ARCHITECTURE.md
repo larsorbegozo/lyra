@@ -76,7 +76,7 @@ file; unlocks sync last in each pass.
 
 **Until the learner chooses** (27 November 2026): while a pack has no `starter` or `placement` unlock, the first part of
 each suggested group counts as open and nothing is stored for it, so no free pick is spent without the learner choosing.
-`keyState` alone decides this (`suggestedPartIds`), so the planner and the screens agree. Such a part is taught,
+`keyState` alone decides this, so the planner and the screens agree. Such a part is taught,
 finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
 the placement test can still choose a suggested part.
 

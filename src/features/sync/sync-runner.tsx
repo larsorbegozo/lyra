@@ -58,11 +58,10 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await restorePlacements(db, fetchPlacements, now);
       await uploadPendingStudySessions(db, sendSessions, now);
       await restoreStudySessions(db, userId, fetchSessions, now);
-      // What was restored can change what there is to remind about.
-      requestReminders();
-      // Last: nothing else depends on them yet.
       await uploadPendingPartUnlocks(db, sendUnlocks, now);
       await restorePartUnlocks(db, userId, fetchUnlocks, now);
+      // What was restored, opened parts included, can change what there is to remind about.
+      requestReminders();
     }, 'The answers could not be uploaded yet; they will be tried again.');
     setSyncRequest(request);
     request();

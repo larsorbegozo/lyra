@@ -65,6 +65,7 @@ function GroupContent() {
 
   const index = chosen ?? group?.studying ?? 0;
   const part = group?.parts[index];
+  const openable = group?.openable ?? null;
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
@@ -100,11 +101,11 @@ function GroupContent() {
               <PartSky title={group.title} number={index + 1} part={part} />
             </SwipePager>
             <KeyProgress part={part} />
-            {group.openable !== null && (
+            {openable !== null && (
               <Button
                 variant="primary"
-                label={t('group.openPart', { part: group.openable + 1 })}
-                onPress={() => void open(group, group.openable ?? 0)}
+                label={t('group.openPart', { part: openable + 1 })}
+                onPress={() => void open(group, openable)}
               />
             )}
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
@@ -155,7 +156,7 @@ function KeyProgress({ part }: { part: GroupPart }) {
       </ThemedText>
     );
   }
-  const { done, total } = part.toKey;
+  const { done, needed: total } = part.toKey;
   return (
     // On a surface, because a bar's track cannot be told from the night sky itself.
     <View style={[styles.key, { backgroundColor: colors.surface, borderRadius: radius.md }]}>

@@ -1,6 +1,7 @@
-import { LEARNED_DATES, UNLOCK_SOURCES, canOpen, keyState } from '@/core/keys';
+import { UNLOCK_SOURCES, canOpen, keyState } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
 
+import { loadLearnedWordIds } from './learned-words';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -50,7 +51,7 @@ export async function insertPartUnlock(db: SqlDatabase, unlock: PartUnlock): Pro
 }
 
 /** The pack's groups, each with its parts in the order they open and the ids of their words. */
-export async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupParts[]> {
+async function loadGroupParts(db: SqlDatabase, packId: string): Promise<GroupParts[]> {
   const rows = await db.getAllAsync<{ group_id: string; suggested: number; part_id: string; word_id: string }>(
     `SELECT p.group_id, g.suggested, p.id AS part_id, w.id AS word_id
        FROM word_parts p
@@ -73,29 +74,18 @@ export async function loadGroupParts(db: SqlDatabase, packId: string): Promise<G
   }));
 }
 
-/**
- * SQL over a word's rated events `e`: the different days it was answered right. A word is learned once this reaches
- * LEARNED_DATES.
- */
-export const RIGHT_DAYS = 'COUNT(DISTINCT CASE WHEN e.correct = 1 THEN e.local_date END)';
-
-/** The pack's words answered right on enough different days. Unrated answers (the placement test) do not count. */
-export async function loadLearnedWordIds(db: SqlDatabase, packId: string): Promise<Set<string>> {
-  const rows = await db.getAllAsync<{ word_id: string }>(
-    `SELECT e.word_id FROM review_events e
-       JOIN words w ON w.id = e.word_id
-      WHERE w.pack_id = ? AND e.rating IS NOT NULL
-      GROUP BY e.word_id
-     HAVING ${RIGHT_DAYS} >= ?`,
-    [packId, LEARNED_DATES],
-  );
-  return new Set(rows.map((row) => row.word_id));
+/** A pack's groups and the key state derived from them, its unlocks and its learned words. */
+export async function loadPackKeys(db: SqlDatabase, packId: string): Promise<{ groups: GroupParts[]; state: KeyState }> {
+  const [rows, groups, learned] = await Promise.all([
+    db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]),
+    loadGroupParts(db, packId),
+    loadLearnedWordIds(db, packId),
+  ]);
+  return { groups, state: keyState(groups, rows.map(unlockFromRow), learned) };
 }
 
-export async function loadKeyState(db: SqlDatabase, packId: string): Promise<KeyState> {
-  const rows = await db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]);
-  return keyState(await loadGroupParts(db, packId), rows.map(unlockFromRow), await loadLearnedWordIds(db, packId));
-}
+export const loadKeyState = async (db: SqlDatabase, packId: string): Promise<KeyState> =>
+  (await loadPackKeys(db, packId)).state;
 
 /**
  * Opens a part when the rules allow it and says whether it did. Checked and written in one transaction, so a double tap

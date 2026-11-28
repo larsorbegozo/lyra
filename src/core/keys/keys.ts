@@ -29,13 +29,21 @@ export const FREE_PICKS = 3;
 /** A word is learned once it has been answered right on this many different local dates. */
 export const LEARNED_DATES = 2;
 /** The share of a part's words that must be learned to finish it: four in five, rounded up. */
-export const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
+const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
+
+export interface PartProgress {
+  done: number;
+  needed: number;
+}
 
 export interface KeyState {
-  /** The parts words are taught from: opened, or suggested while the learner has not chosen (`suggestedPartIds`). */
+  /**
+   * The parts words are taught from: opened, or, until the learner has chosen, the first part of each suggested group,
+   * for which nothing is stored.
+   */
   openPartIds: ReadonlySet<string>;
-  /** Open only because the learner has not chosen yet: nothing is stored for them, and they can still be picked. */
-  suggestedPartIds: ReadonlySet<string>;
+  /** How far each open part is toward finishing: its learned words, out of those it needs. */
+  progress: ReadonlyMap<string, PartProgress>;
   finishedPartIds: ReadonlySet<string>;
   /** The next locked part of each group that has one: what a key can open. */
   nextPartIds: readonly string[];
@@ -43,8 +51,8 @@ export interface KeyState {
   pickablePartIds: readonly string[];
   freePicks: number;
   keys: number;
-  /** How many parts of the pack are still closed. */
-  lockedParts: number;
+  /** Whether finishing one more part would give a key: never when there is already one for every closed part. */
+  canEarnKey: boolean;
 }
 
 export function keyState(
@@ -72,25 +80,31 @@ export function keyState(
 
   const parts = groups.flatMap((group) => group.parts);
   const open = parts.filter((part) => isOpen(part.id));
-  const finished = open.filter(
-    (part) => part.wordIds.filter((id) => learned.has(id)).length >= wordsToFinish(part.wordIds.length),
+  const progress = new Map(
+    open.map((part) => [
+      part.id,
+      { done: part.wordIds.filter((id) => learned.has(id)).length, needed: wordsToFinish(part.wordIds.length) },
+    ]),
   );
+  const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
   const opened = (source: UnlockSource) => open.filter((part) => openedBy.get(part.id) === source).length;
   const locked = parts.length - open.length;
   const firstOfEachGroup = (wanted: (id: string) => boolean) =>
     groups.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
   const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id));
 
+  // No spare keys: never more than there are parts left to open.
+  const keys = Math.max(0, Math.min(finished.length - opened('key'), locked));
+
   return {
-    openPartIds: new Set(open.map((part) => part.id)),
-    suggestedPartIds,
-    finishedPartIds: new Set(finished.map((part) => part.id)),
+    openPartIds: new Set(progress.keys()),
+    progress,
+    finishedPartIds: new Set(finished),
     nextPartIds: firstOfEachGroup((id) => !isOpen(id)),
     pickablePartIds,
     freePicks: Math.max(0, Math.min(FREE_PICKS - opened('starter'), pickablePartIds.length)),
-    // No spare keys: never more than there are parts left to open.
-    keys: Math.max(0, Math.min(finished.length - opened('key'), locked)),
-    lockedParts: locked,
+    keys,
+    canEarnKey: keys < locked,
   };
 }
 
