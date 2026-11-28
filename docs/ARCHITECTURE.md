@@ -69,8 +69,8 @@ rules are not checked there, so that later words can have a part of their own.
 **In the code.** `keyState` (`src/core/keys`) derives what is open, finished, free to pick and the key balance;
 `openPart` (`src/data`) checks the rules and writes in one transaction. Installing a pack stores `word_groups`,
 `word_parts` and each word's `part_id` (SQLite migration 15). Unlocks name a part by its row id
-(`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` must be applied before a build with this
-is used signed in; unlocks sync last in each pass, so a missing table holds nothing else back.
+(`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` is applied (27 November 2026), so never edit that
+file; unlocks sync last in each pass.
 
 **Opening and keys.**
 
