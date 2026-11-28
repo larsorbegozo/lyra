@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler } from 'react-native';
+import { BackHandler, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -9,12 +9,15 @@ import type { SessionSize, StartLevel } from '@/core/session';
 import {
   loadChosenSessionSize,
   loadOnboardingDone,
+  loadStartingGroupIds,
   loadStartLevel,
   saveOnboardingDone,
   saveSessionSize,
+  saveStartingGroupIds,
   saveStartLevel,
 } from '@/data/settings-repository';
-import { listTargetLanguages } from '@/data/word-repository';
+import { listStartingGroups, listTargetLanguages } from '@/data/word-repository';
+import type { StartingGroup } from '@/data/word-repository';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { PlacementScreen } from '@/features/placement/placement-screen';
@@ -25,17 +28,20 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { FirstSession } from './first-session';
 import { StepFrame } from '@/ui/step-frame';
-import { LevelChoice, SizeChoice, Welcome } from './steps';
+import { openStartingGroups, startingGroupCount, toggleGroup } from './starting-groups';
+import { GroupsChoice, LevelChoice, SizeChoice, Welcome } from './steps';
 
-type Step = 'welcome' | 'level' | 'placement' | 'size' | 'session';
-/** Where Android back and the chevron go from a choice. Null on the first step; the session handles its own. */
-const PREVIOUS: Record<Step, Step | null> = {
-  welcome: null,
-  level: 'welcome',
-  placement: 'level',
-  size: 'level',
-  session: null,
-};
+type Step = 'welcome' | 'level' | 'placement' | 'groups' | 'size' | 'session';
+/**
+ * Where Android back and the chevron go from a choice. Null on the first step; the session handles its own. A pack
+ * without groups has no groups step.
+ */
+function previousStep(step: Step, hasGroups: boolean): Step | null {
+  if (step === 'level') return 'welcome';
+  if (step === 'placement' || step === 'groups') return 'level';
+  if (step === 'size') return hasGroups ? 'groups' : 'level';
+  return null;
+}
 
 /** Onboarding is behind: Home takes its place. */
 const leave = () => router.replace('/');
@@ -47,9 +53,20 @@ interface Start {
   size: SessionSize;
   /** The only language there is to learn, or null when there is none or more than one. */
   language: string | null;
+  /** The groups to start with, to choose from. Empty for a pack without groups. */
+  groups: StartingGroup[];
+  /** The groups chosen so far: the saved draft, else the ones the pack suggests. */
+  chosenGroups: string[];
 }
 
-const FRESH: Start = { step: 'welcome', level: 'from-zero', size: DEFAULT_SESSION_SIZE, language: null };
+const FRESH: Start = {
+  step: 'welcome',
+  level: 'from-zero',
+  size: DEFAULT_SESSION_SIZE,
+  language: null,
+  groups: [],
+  chosenGroups: [],
+};
 
 /** Calls `onSignIn` when someone signs in while this is mounted (not when they already were). */
 function SignInWatcher({ client, onSignIn }: { client: SupabaseClient; onSignIn: () => void }) {
@@ -69,7 +86,12 @@ function Steps({ start }: { start: Start }) {
   const [step, setStep] = useState(start.step);
   const [level, setLevel] = useState(start.level);
   const [size, setSize] = useState(start.size);
+  const [chosenGroups, setChosenGroups] = useState(start.chosenGroups);
+  const [groupsHint, setGroupsHint] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const hasGroups = start.groups.length > 0;
+  const groupCount = startingGroupCount(start.groups.length);
+  const afterLevel: Step = hasGroups ? 'groups' : 'size';
   const signedIn = useRef(false);
 
   // Also called as the first session's results show: closing the app there must not start onboarding over.
@@ -94,12 +116,12 @@ function Steps({ start }: { start: Start }) {
   useFocusEffect(
     useCallback(() => {
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
-        const previous = PREVIOUS[step];
+        const previous = previousStep(step, hasGroups);
         if (previous !== null) setStep(previous);
         return previous !== null;
       });
       return () => back.remove();
-    }, [step]),
+    }, [step, hasGroups]),
   );
 
   const backToSize = useCallback(() => setStep('size'), []);
@@ -118,7 +140,7 @@ function Steps({ start }: { start: Start }) {
         await startFromZero(db, new Date());
         await saveStartLevel(db, 'from-zero', new Date());
       },
-      () => setStep('size'),
+      () => setStep(afterLevel),
     );
   };
   // Someone who knows some takes the test before their level counts as chosen.
@@ -128,7 +150,27 @@ function Steps({ start }: { start: Start }) {
       () => saveStartLevel(db, 'know-some', new Date()),
       () => undefined,
     );
-  const saveSize = () => save(() => saveSessionSize(db, size, new Date()), () => setStep('session'));
+  const toggle = (groupId: string) => {
+    const next = toggleGroup(chosenGroups, groupId, groupCount);
+    setGroupsHint(next === 'full' ? t('onboarding.groupsFull', { count: groupCount }) : null);
+    if (next !== 'full') setChosenGroups(next);
+  };
+  const saveGroups = () => {
+    if (chosenGroups.length < groupCount) {
+      setGroupsHint(t('onboarding.groupsTooFew', { count: groupCount }));
+      return;
+    }
+    save(() => saveStartingGroupIds(db, chosenGroups, new Date()), () => setStep('size'));
+  };
+  // The chosen groups open as the first session is about to start, so going back can still change them.
+  const saveSize = () =>
+    save(
+      async () => {
+        await openStartingGroups(db, new Date());
+        await saveSessionSize(db, size, new Date());
+      },
+      () => setStep('session'),
+    );
 
   if (step === 'placement') {
     return (
@@ -136,7 +178,7 @@ function Steps({ start }: { start: Start }) {
         onBack={() => setStep('level')}
         onFromZero={saveFromZero}
         onPlaced={savePlaced}
-        onContinue={() => setStep('size')}
+        onContinue={() => setStep(afterLevel)}
       />
     );
   }
@@ -147,7 +189,7 @@ function Steps({ start }: { start: Start }) {
     );
   }
 
-  const previous = PREVIOUS[step];
+  const previous = previousStep(step, hasGroups);
   const actions = {
     welcome: (
       <>
@@ -156,6 +198,17 @@ function Steps({ start }: { start: Start }) {
       </>
     ),
     level: <Button variant="primary" label={t('onboarding.next')} onPress={chooseLevel} />,
+    groups: (
+      <>
+        {/* By the button, where the press that did nothing was. */}
+        {groupsHint !== null && (
+          <ThemedText variant="body" accessibilityLiveRegion="polite" style={styles.centered}>
+            {groupsHint}
+          </ThemedText>
+        )}
+        <Button variant="primary" label={t('onboarding.groupsStart', { count: groupCount })} onPress={saveGroups} />
+      </>
+    ),
     size: <Button variant="primary" label={t('onboarding.finish')} onPress={saveSize} />,
   }[step];
 
@@ -165,6 +218,14 @@ function Steps({ start }: { start: Start }) {
       <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
         {step === 'welcome' && <Welcome />}
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
+        {step === 'groups' && (
+          <GroupsChoice
+            groups={start.groups}
+            count={groupCount}
+            value={chosenGroups}
+            onToggle={toggle}
+          />
+        )}
         {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
         {failed && (
           <ThemedText variant="body" color="wrong" accessibilityLiveRegion="polite">
@@ -177,13 +238,14 @@ function Steps({ start }: { start: Start }) {
 }
 
 /** Where to start: someone who closed the app during the first session goes back to it. */
-function resumeAt(done: boolean, level: StartLevel | null, size: SessionSize | null): Step {
+function resumeAt(done: boolean, level: StartLevel | null, size: SessionSize | null, groupsToChoose: boolean): Step {
   if (level === null) return 'welcome';
-  return !done && size !== null ? 'session' : 'size';
+  if (!done && size !== null) return 'session';
+  return groupsToChoose ? 'groups' : 'size';
 }
 
 /**
- * Onboarding, guest first (design/DESIGN.md §14): welcome, level, session size, a first session and the offer of an
+ * Onboarding, guest first (design/DESIGN.md §14): welcome, level, the groups to start with (§9), session size, a first session and the offer of an
  * account, offline up to that offer. Each choice is saved as its step is passed, so closing the app halfway resumes
  * with them.
  */
@@ -193,14 +255,23 @@ export function OnboardingScreen() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([loadOnboardingDone(db), loadStartLevel(db), loadChosenSessionSize(db), listTargetLanguages(db)]).then(
-      ([done, level, size, languages]) => {
+    Promise.all([
+      loadOnboardingDone(db),
+      loadStartLevel(db),
+      loadChosenSessionSize(db),
+      listTargetLanguages(db),
+      listStartingGroups(db),
+      loadStartingGroupIds(db),
+    ]).then(
+      ([done, level, size, languages, groups, draft]) => {
         if (!active) return;
         setStart({
-          step: resumeAt(done, level, size),
+          step: resumeAt(done, level, size, groups.length > 0 && draft === null),
           level: level ?? FRESH.level,
           size: size ?? FRESH.size,
           language: languages.length === 1 ? languages[0] : null,
+          groups,
+          chosenGroups: draft ?? groups.filter((group) => group.suggested).map((group) => group.id),
         });
       },
       (error: unknown) => {
@@ -220,3 +291,5 @@ export function OnboardingScreen() {
     </>
   );
 }
+
+const styles = StyleSheet.create({ centered: { textAlign: 'center' } });
