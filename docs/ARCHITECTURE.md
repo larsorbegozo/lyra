@@ -49,8 +49,8 @@ as versioned files from Supabase Storage.
 
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
 storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
-from open parts) and the screen inside a group, which can spend a key. Where the rest is not built (language sky,
-choosing the starting groups, spending a key from a list, placement), the app
+from open parts), the screen inside a group, which can spend a key, and the language sky (`/sky`, one star per group;
+`loadLanguageSky` reads `loadPackKeys` and the learned words). Where the rest is not built (choosing the starting groups, spending a key from a list, placement), the app
 still works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
@@ -85,7 +85,10 @@ learner chooses before studying, but someone who already studied would see those
 not spent from them.
 
 The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
-sky still draws chapters.
+Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
+`src/features/constellation/parts-sky.ts`): of the open parts not finished, the one holding the word most recently taught
+(quick checks aside), else the first of them, else the last open part. Only the placement test still draws chapters
+(`loadSky`, `buildSky`); that data goes once the placement test opens parts.
 
 **Opening and keys.**
 

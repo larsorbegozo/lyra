@@ -157,19 +157,13 @@ export async function getWordGroup(
   return row === null ? null : { id: row.id, title: row.title, packId: row.pack_id, packVersion: row.version };
 }
 
-/** The group of each chapter that has one, by chapter id: the group of the chapter's first word. */
-export async function listChapterGroups(db: SqlDatabase): Promise<Map<string, WordGroup>> {
-  const rows = await db.getAllAsync<{ chapter_id: string; id: string; title: string }>(
-    `SELECT w.chapter_id, g.id, g.title FROM words w
-       JOIN word_parts p ON p.id = w.part_id
-       JOIN word_groups g ON g.id = p.group_id
-      WHERE w.deleted_at IS NULL AND w.chapter_id IS NOT NULL AND g.deleted_at IS NULL
-      ORDER BY w.pack_id, w.position`,
+/** Every installed pack and the language it teaches (BCP 47), in pack order. */
+export async function listPackLanguages(db: SqlDatabase): Promise<{ packId: string; targetLanguage: string }[]> {
+  const rows = await db.getAllAsync<{ id: string; target_language: string }>(
+    'SELECT id, target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
     [],
   );
-  const groups = new Map<string, WordGroup>();
-  for (const { chapter_id, id, title } of rows) if (!groups.has(chapter_id)) groups.set(chapter_id, { id, title });
-  return groups;
+  return rows.map((row) => ({ packId: row.id, targetLanguage: row.target_language }));
 }
 
 /** The words with these ids, keyed by id. A word dropped from its pack is still returned: its events stay valid. */

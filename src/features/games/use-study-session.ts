@@ -10,8 +10,8 @@ import { loadPreferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
-import { loadSky } from '@/features/constellation/load-sky';
-import type { Sky } from '@/features/constellation/sky';
+import { loadPartsSky } from '@/features/constellation/load-parts-sky';
+import type { PartsSky } from '@/features/constellation/parts-sky';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { giveFeedback } from '@/ui/feedback';
@@ -71,17 +71,17 @@ interface Live {
   listening: boolean;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
-  /** The sky as the session found it, for the results screen to show what the session changed. */
-  skyBefore: Sky | null;
+  /** The open parts as the session found them, for the results screen to show what the session changed. */
+  skyBefore: PartsSky | null;
   /** Answers are saved one after another, in the order they were given. */
   saving: Promise<void>;
   roundNumber: number;
 }
 
 /** The sky only decorates the results, so a sky that cannot be read costs the results their constellation, not the session. */
-async function readSky(db: SqlDatabase): Promise<Sky | null> {
+async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
   try {
-    return await loadSky(db);
+    return await loadPartsSky(db, new Date());
   } catch (error) {
     console.error('The sky could not be read for the results.', error);
     return null;

@@ -1,7 +1,7 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { constellationLines, layoutStars, learningOrder } from '@/core/constellation';
+import { constellationLines, learningOrder } from '@/core/constellation';
 import type { PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
@@ -10,6 +10,7 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
+import { partStars } from '../constellation/parts-sky';
 import { buildEntries } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
@@ -65,11 +66,7 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       checks,
     );
     // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const points = layoutStars(entries.map(({ word }) => word.id));
-    const stars = entries.map(({ word, state: wordState, due }, index): SkyStar => {
-      const { x, y } = points[index] ?? { x: 0.5, y: 0.5 };
-      return { id: word.id, x, y, state: wordState, due };
-    });
+    const stars = partStars(entries);
     const ids = new Set(wordIds);
     return {
       id,

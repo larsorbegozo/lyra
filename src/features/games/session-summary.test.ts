@@ -1,6 +1,6 @@
 import type { WordState } from '@/core/learning';
 import type { StoredWord } from '@/data/word-repository';
-import type { Sky } from '@/features/constellation/sky';
+import type { PartsSky } from '@/features/constellation/parts-sky';
 
 import { summarizeSession } from './session-summary';
 
@@ -18,47 +18,78 @@ const word = (id: string): StoredWord => ({
   chapterId: 'c',
 });
 
-/** A sky of chapters, each a list of [word id, state]. */
-function skyOf(chapters: [string, WordState][][], current = 0, lines: [string, string][][] = []): Sky {
+/** Open parts, each a list of [word id, state]. Every word is also in `states`, with `extra` words of closed parts. */
+function skyOf(
+  parts: [string, WordState][][],
+  current = 0,
+  lines: [string, string][][] = [],
+  extra: [string, WordState][] = [],
+): PartsSky {
   return {
-    current,
-    chapters: chapters.map((chapter, index) => ({
-      id: `c${index}`,
-      title: `Chapter ${index + 1}`,
-      entries: chapter.map(([id, state]) => ({ word: word(id), state, due: false, toCheck: false })),
-      stars: chapter.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),
+    current: parts.length === 0 ? -1 : current,
+    parts: parts.map((part, index) => ({
+      id: `p${index}`,
+      groupId: 'g',
+      groupTitle: 'Group',
+      number: index + 1,
+      entries: part.map(([id, state]) => ({ word: word(id), state, due: false, toCheck: false })),
+      stars: part.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),
       lines: lines[index] ?? [],
-      group: null,
     })),
+    states: new Map([...parts.flat(), ...extra]),
   };
 }
 
 describe('summarizeSession', () => {
-  const before = skyOf([[['a', 'learning'], ['b', 'new'], ['c', 'new']], [['d', 'familiar']]]);
+  it('counts a word of a closed part (a quick check) in the gains', () => {
+    const summary = summarizeSession(skyOf([], 0, [], [['z', 'new']]), skyOf([], 0, [], [['z', 'learning']]), ['z']);
+    expect(summary).toEqual({ newWords: 1, movedUp: 0, sky: null });
+  });
+
+  it('lights every star of a part opened since the session began', () => {
+    const summary = summarizeSession(skyOf([]), skyOf([[['a', 'learning']]]), ['a']);
+    expect(summary.sky?.steps.map((step) => step.id)).toEqual(['a']);
+  });
+
+  const before = skyOf([
+    [
+      ['a', 'learning'],
+      ['b', 'new'],
+      ['c', 'new'],
+    ],
+    [['d', 'familiar']],
+  ]);
   const after = skyOf(
-    [[['a', 'familiar'], ['b', 'learning'], ['c', 'new']], [['d', 'familiar']]],
+    [
+      [
+        ['a', 'familiar'],
+        ['b', 'learning'],
+        ['c', 'new'],
+      ],
+      [['d', 'familiar']],
+    ],
     0,
     [[['a', 'b']]],
   );
 
-  it('counts the new words and the known words that moved up, and picks the chapter it brightened', () => {
+  it('counts the new words and the known words that moved up, and picks the part it brightened', () => {
     const summary = summarizeSession(before, after, ['b', 'a']);
     expect(summary.newWords).toBe(1);
     expect(summary.movedUp).toBe(1);
-    expect(summary.sky?.chapter.title).toBe('Chapter 1');
+    expect(summary.sky?.part.number).toBe(1);
     expect(summary.sky?.steps.map((step) => [step.id, step.from.state, step.to.state])).toEqual([
       ['b', 'new', 'learning'],
       ['a', 'learning', 'familiar'],
     ]);
   });
 
-  it('shows the chapter being worked on, with nothing to light, after a session that brightened nothing', () => {
+  it('shows the part being studied, with nothing to light, after a session that brightened nothing', () => {
     const summary = summarizeSession(before, before, ['d']);
-    expect(summary.sky?.chapter.title).toBe('Chapter 1');
+    expect(summary.sky?.part.number).toBe(1);
     expect(summary.sky?.steps).toEqual([]);
   });
 
-  it('has no sky when there are no chapters', () => {
+  it('has no sky when no part is open', () => {
     expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null });
   });
 });

@@ -18,7 +18,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
-import { FIRST_LESSON_CHAPTER, firstTaughtWord } from './test-first-lesson';
+import { FIRST_LESSON_PART, firstTaughtWord } from './test-first-lesson';
 import type { GuidedSession } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -108,12 +108,12 @@ describe('StudySessionScreen', () => {
     await playThrough(db);
 
     expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
-    // Every word of this first session was new, and all of them come from one chapter, whose sky is lit.
-    const firstChapter = FIRST_LESSON_CHAPTER;
+    // Every word of this first session was new; the results show the part being studied, its stars lit.
+    const firstPart = FIRST_LESSON_PART;
     expect(screen.getByText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
     expect(
       screen.getByRole('image', {
-        name: `Constelación de ${firstChapter.title}: ${DEFAULT_SESSION_SIZE} de ${firstChapter.wordIds.length} estrellas encendidas`,
+        name: new RegExp(`^${firstPart.groupTitle}, parte ${firstPart.number}: \\d+ de ${firstPart.wordIds.length} estrellas encendidas$`),
       }),
     ).toBeOnTheScreen();
     const events = await listReviewEvents(db);

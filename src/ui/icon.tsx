@@ -18,6 +18,11 @@ const shapes = {
   close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
+  // A key (llave): a round bow, a stem and two teeth.
+  key: {
+    fill: 'M8 11.5 A3.5 3.5 0 1 1 7.99 11.5 Z',
+    strokes: ['M8 11.5 A3.5 3.5 0 1 1 7.99 11.5', 'M10.5 13 L19 4.5', 'M16 7.5 L18.5 10', 'M13.5 10 L15.5 12'],
+  },
   speaker: {
     fill: 'M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z',
     strokes: [
