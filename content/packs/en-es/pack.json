@@ -1,8 +1,13 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "starterGroupIds": [
+    "verbs",
+    "people",
+    "food"
+  ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 7,
+  "version": 9,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -27,7 +32,7 @@
     },
     {
       "kind": "example",
-      "description": "114 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
+      "description": "226 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
       "license": "CC BY-SA 4.0",
       "attribution": "The Lyra authors"
     },
@@ -41,6 +46,88 @@
   ],
   "words": [
     {
+      "id": "en-es.say",
+      "term": "say",
+      "translations": [
+        "decir"
+      ],
+      "hint": "Expresar con palabras",
+      "example": "Say that again!",
+      "exampleTranslation": "¡Dilo otra vez!",
+      "audio": "audio/say.word.m4a",
+      "exampleAudio": "audio/say.sentence.m4a"
+    },
+    {
+      "id": "en-es.go",
+      "term": "go",
+      "translations": [
+        "ir"
+      ],
+      "example": "Go play outside.",
+      "exampleTranslation": "Ve a jugar afuera.",
+      "audio": "audio/go.word.m4a",
+      "exampleAudio": "audio/go.sentence.m4a"
+    },
+    {
+      "id": "en-es.so",
+      "term": "so",
+      "translations": [
+        "así que"
+      ],
+      "example": "It was late, so I went home.",
+      "exampleTranslation": "Era tarde, así que yo me fui a casa.",
+      "audio": "audio/so.word.m4a",
+      "exampleAudio": "audio/so.sentence.m4a"
+    },
+    {
+      "id": "en-es.all",
+      "term": "all",
+      "translations": [
+        "todo",
+        "toda"
+      ],
+      "hint": "La cantidad entera de algo",
+      "example": "I ate all the bread.",
+      "exampleTranslation": "Yo me comí todo el pan.",
+      "audio": "audio/all.word.m4a",
+      "exampleAudio": "audio/all.sentence.m4a"
+    },
+    {
+      "id": "en-es.if",
+      "term": "if",
+      "translations": [
+        "si"
+      ],
+      "example": "What if you fall?",
+      "exampleTranslation": "¿Y si tú te caes?",
+      "audio": "audio/if.word.m4a",
+      "exampleAudio": "audio/if.sentence.m4a"
+    },
+    {
+      "id": "en-es.about",
+      "term": "about",
+      "translations": [
+        "sobre",
+        "acerca de"
+      ],
+      "example": "You were right about me.",
+      "exampleTranslation": "Tú tenías razón sobre mí.",
+      "audio": "audio/about.word.m4a",
+      "exampleAudio": "audio/about.sentence.m4a"
+    },
+    {
+      "id": "en-es.know",
+      "term": "know",
+      "translations": [
+        "saber"
+      ],
+      "hint": "Tener información sobre algo",
+      "example": "I still don't really know.",
+      "exampleTranslation": "Yo todavía no lo sé bien.",
+      "audio": "audio/know.word.m4a",
+      "exampleAudio": "audio/know.sentence.m4a"
+    },
+    {
       "id": "en-es.more",
       "term": "more",
       "translations": [
@@ -52,6 +139,29 @@
       "exampleAudio": "audio/more.sentence.m4a"
     },
     {
+      "id": "en-es.get",
+      "term": "get",
+      "translations": [
+        "conseguir",
+        "obtener"
+      ],
+      "example": "I need to get a new phone.",
+      "exampleTranslation": "Yo necesito conseguir un teléfono nuevo.",
+      "audio": "audio/get.word.m4a",
+      "exampleAudio": "audio/get.sentence.m4a"
+    },
+    {
+      "id": "en-es.like",
+      "term": "like",
+      "translations": [
+        "gustar"
+      ],
+      "example": "I like your advice.",
+      "exampleTranslation": "A mí me gusta tu consejo.",
+      "audio": "audio/like.word.m4a",
+      "exampleAudio": "audio/like.sentence.m4a"
+    },
+    {
       "id": "en-es.when",
       "term": "when",
       "translations": [
@@ -61,6 +171,76 @@
       "exampleTranslation": "¿Cuándo se va ella?",
       "audio": "audio/when.word.m4a",
       "exampleAudio": "audio/when.sentence.m4a"
+    },
+    {
+      "id": "en-es.think",
+      "term": "think",
+      "translations": [
+        "pensar"
+      ],
+      "example": "I think about you.",
+      "exampleTranslation": "Yo pienso en ti.",
+      "audio": "audio/think.word.m4a",
+      "exampleAudio": "audio/think.sentence.m4a"
+    },
+    {
+      "id": "en-es.make",
+      "term": "make",
+      "translations": [
+        "hacer",
+        "fabricar"
+      ],
+      "example": "I'll make dinner.",
+      "exampleTranslation": "Yo haré la cena.",
+      "audio": "audio/make.word.m4a",
+      "exampleAudio": "audio/make.sentence.m4a"
+    },
+    {
+      "id": "en-es.time",
+      "term": "time",
+      "translations": [
+        "tiempo"
+      ],
+      "hint": "Lo que mide el reloj",
+      "example": "I don't have time today.",
+      "exampleTranslation": "Yo no tengo tiempo hoy.",
+      "audio": "audio/time.word.m4a",
+      "exampleAudio": "audio/time.sentence.m4a"
+    },
+    {
+      "id": "en-es.see",
+      "term": "see",
+      "translations": [
+        "ver"
+      ],
+      "hint": "Percibir con los ojos",
+      "example": "I can see the dog.",
+      "exampleTranslation": "Yo puedo ver al perro.",
+      "audio": "audio/see.word.m4a",
+      "exampleAudio": "audio/see.sentence.m4a"
+    },
+    {
+      "id": "en-es.up",
+      "term": "up",
+      "translations": [
+        "arriba"
+      ],
+      "example": "Look up at the sky.",
+      "exampleTranslation": "Mira hacia arriba, al cielo.",
+      "audio": "audio/up.word.m4a",
+      "exampleAudio": "audio/up.sentence.m4a"
+    },
+    {
+      "id": "en-es.some",
+      "term": "some",
+      "translations": [
+        "algunos",
+        "algunas"
+      ],
+      "example": "Some people fight back.",
+      "exampleTranslation": "Algunas personas se defienden.",
+      "audio": "audio/some.word.m4a",
+      "exampleAudio": "audio/some.sentence.m4a"
     },
     {
       "id": "en-es.other",
@@ -175,6 +355,29 @@
       "exampleTranslation": "¿Puedo yo usar tu teléfono?",
       "audio": "audio/use.word.m4a",
       "exampleAudio": "audio/use.sentence.m4a"
+    },
+    {
+      "id": "en-es.now",
+      "term": "now",
+      "translations": [
+        "ahora"
+      ],
+      "example": "Tom has to leave now.",
+      "exampleTranslation": "Tom tiene que irse ahora.",
+      "audio": "audio/now.word.m4a",
+      "exampleAudio": "audio/now.sentence.m4a"
+    },
+    {
+      "id": "en-es.then",
+      "term": "then",
+      "translations": [
+        "entonces",
+        "luego"
+      ],
+      "example": "Turn it off, then turn it back on.",
+      "exampleTranslation": "Apágalo y luego vuelve a encenderlo.",
+      "audio": "audio/then.word.m4a",
+      "exampleAudio": "audio/then.sentence.m4a"
     },
     {
       "id": "en-es.also",
@@ -502,6 +705,7 @@
         "decir",
         "contar"
       ],
+      "hint": "Decirle algo a alguien",
       "example": "You have to tell me.",
       "exampleTranslation": "Tú tienes que decírmelo.",
       "audio": "audio/tell.word.m4a",
@@ -550,6 +754,19 @@
       "exampleTranslation": "Yo trabajo para una empresa pequeña.",
       "audio": "audio/company.word.m4a",
       "exampleAudio": "audio/company.sentence.m4a"
+    },
+    {
+      "id": "en-es.down",
+      "term": "down",
+      "translations": [
+        "abajo",
+        "hacia abajo"
+      ],
+      "hint": "Hacia un lugar más bajo",
+      "example": "Look down.",
+      "exampleTranslation": "Mira hacia abajo.",
+      "audio": "audio/down.word.m4a",
+      "exampleAudio": "audio/down.sentence.m4a"
     },
     {
       "id": "en-es.show",
@@ -699,6 +916,18 @@
       "exampleAudio": "audio/same.sentence.m4a"
     },
     {
+      "id": "en-es.great",
+      "term": "great",
+      "translations": [
+        "genial",
+        "estupendo"
+      ],
+      "example": "Have a great class!",
+      "exampleTranslation": "¡Que tengas una clase genial!",
+      "audio": "audio/great.word.m4a",
+      "exampleAudio": "audio/great.sentence.m4a"
+    },
+    {
       "id": "en-es.try",
       "term": "try",
       "translations": [
@@ -826,6 +1055,17 @@
       "exampleAudio": "audio/talk.sentence.m4a"
     },
     {
+      "id": "en-es.something",
+      "term": "something",
+      "translations": [
+        "algo"
+      ],
+      "example": "Does Mary need something?",
+      "exampleTranslation": "¿Necesita Mary algo?",
+      "audio": "audio/something.word.m4a",
+      "exampleAudio": "audio/something.sentence.m4a"
+    },
+    {
       "id": "en-es.put",
       "term": "put",
       "translations": [
@@ -847,6 +1087,18 @@
       "exampleTranslation": "Yo dormí una hora más.",
       "audio": "audio/another.word.m4a",
       "exampleAudio": "audio/another.sentence.m4a"
+    },
+    {
+      "id": "en-es.become",
+      "term": "become",
+      "translations": [
+        "convertirse en",
+        "volverse"
+      ],
+      "example": "I'd like to become a teacher.",
+      "exampleTranslation": "Yo quisiera convertirme en profesor.",
+      "audio": "audio/become.word.m4a",
+      "exampleAudio": "audio/become.sentence.m4a"
     },
     {
       "id": "en-es.country",
@@ -895,6 +1147,18 @@
       "exampleAudio": "audio/school.sentence.m4a"
     },
     {
+      "id": "en-es.late",
+      "term": "late",
+      "translations": [
+        "tarde"
+      ],
+      "hint": "Después de la hora",
+      "example": "Tell Tom I'll be late.",
+      "exampleTranslation": "Dile a Tom que yo llegaré tarde.",
+      "audio": "audio/late.word.m4a",
+      "exampleAudio": "audio/late.sentence.m4a"
+    },
+    {
       "id": "en-es.high",
       "term": "high",
       "translations": [
@@ -934,6 +1198,7 @@
         "final",
         "terminar"
       ],
+      "hint": "El final, o terminar algo",
       "example": "Death is the end.",
       "exampleTranslation": "La muerte es el final.",
       "audio": "audio/end.word.m4a",
@@ -1053,6 +1318,17 @@
       "exampleTranslation": "La casa no estaba cerrada con llave.",
       "audio": "audio/house.word.m4a",
       "exampleAudio": "audio/house.sentence.m4a"
+    },
+    {
+      "id": "en-es.group",
+      "term": "group",
+      "translations": [
+        "grupo"
+      ],
+      "example": "We work in a small group.",
+      "exampleTranslation": "Nosotros trabajamos en un grupo pequeño.",
+      "audio": "audio/group.word.m4a",
+      "exampleAudio": "audio/group.sentence.m4a"
     },
     {
       "id": "en-es.woman",
@@ -1224,6 +1500,28 @@
       "exampleAudio": "audio/small.sentence.m4a"
     },
     {
+      "id": "en-es.study",
+      "term": "study",
+      "translations": [
+        "estudiar"
+      ],
+      "example": "They need more time to study.",
+      "exampleTranslation": "Ellos necesitan más tiempo para estudiar.",
+      "audio": "audio/study.word.m4a",
+      "exampleAudio": "audio/study.sentence.m4a"
+    },
+    {
+      "id": "en-es.follow",
+      "term": "follow",
+      "translations": [
+        "seguir"
+      ],
+      "example": "Would you follow her advice?",
+      "exampleTranslation": "¿Seguirías tú su consejo?",
+      "audio": "audio/follow.word.m4a",
+      "exampleAudio": "audio/follow.sentence.m4a"
+    },
+    {
       "id": "en-es.important",
       "term": "important",
       "translations": [
@@ -1358,6 +1656,29 @@
       "exampleAudio": "audio/however.sentence.m4a"
     },
     {
+      "id": "en-es.area",
+      "term": "area",
+      "translations": [
+        "zona",
+        "área"
+      ],
+      "example": "How well do you know this area?",
+      "exampleTranslation": "¿Qué tan bien conoces tú esta zona?",
+      "audio": "audio/area.word.m4a",
+      "exampleAudio": "audio/area.sentence.m4a"
+    },
+    {
+      "id": "en-es.name",
+      "term": "name",
+      "translations": [
+        "nombre"
+      ],
+      "example": "Add your name to the list.",
+      "exampleTranslation": "Añade tu nombre a la lista.",
+      "audio": "audio/name.word.m4a",
+      "exampleAudio": "audio/name.sentence.m4a"
+    },
+    {
       "id": "en-es.read",
       "term": "read",
       "translations": [
@@ -1392,6 +1713,17 @@
       "exampleAudio": "audio/month.sentence.m4a"
     },
     {
+      "id": "en-es.business",
+      "term": "business",
+      "translations": [
+        "negocio"
+      ],
+      "example": "My father has a small business.",
+      "exampleTranslation": "Mi padre tiene un pequeño negocio.",
+      "audio": "audio/business.word.m4a",
+      "exampleAudio": "audio/business.sentence.m4a"
+    },
+    {
       "id": "en-es.without",
       "term": "without",
       "translations": [
@@ -1401,6 +1733,17 @@
       "exampleTranslation": "Yo tomo café sin leche.",
       "audio": "audio/without.word.m4a",
       "exampleAudio": "audio/without.sentence.m4a"
+    },
+    {
+      "id": "en-es.information",
+      "term": "information",
+      "translations": [
+        "información"
+      ],
+      "example": "I need more information.",
+      "exampleTranslation": "Yo necesito más información.",
+      "audio": "audio/information.word.m4a",
+      "exampleAudio": "audio/information.sentence.m4a"
     },
     {
       "id": "en-es.open",
@@ -1424,6 +1767,17 @@
       "exampleTranslation": "¿Qué es una palabra?",
       "audio": "audio/word.word.m4a",
       "exampleAudio": "audio/word.sentence.m4a"
+    },
+    {
+      "id": "en-es.market",
+      "term": "market",
+      "translations": [
+        "mercado"
+      ],
+      "example": "Is the market open this weekend?",
+      "exampleTranslation": "¿Está abierto el mercado este fin de semana?",
+      "audio": "audio/market.word.m4a",
+      "exampleAudio": "audio/market.sentence.m4a"
     },
     {
       "id": "en-es.pay",
@@ -1504,6 +1858,17 @@
       "exampleAudio": "audio/though.sentence.m4a"
     },
     {
+      "id": "en-es.yes",
+      "term": "yes",
+      "translations": [
+        "sí"
+      ],
+      "example": "Yes, I live here.",
+      "exampleTranslation": "Sí, yo vivo aquí.",
+      "audio": "audio/yes.word.m4a",
+      "exampleAudio": "audio/yes.sentence.m4a"
+    },
+    {
       "id": "en-es.love",
       "term": "love",
       "translations": [
@@ -1539,6 +1904,40 @@
       "exampleAudio": "audio/plan.sentence.m4a"
     },
     {
+      "id": "en-es.example",
+      "term": "example",
+      "translations": [
+        "ejemplo"
+      ],
+      "example": "Can you give me an example?",
+      "exampleTranslation": "¿Puedes tú darme un ejemplo?",
+      "audio": "audio/example.word.m4a",
+      "exampleAudio": "audio/example.sentence.m4a"
+    },
+    {
+      "id": "en-es.happen",
+      "term": "happen",
+      "translations": [
+        "ocurrir",
+        "suceder"
+      ],
+      "example": "It will happen very soon.",
+      "exampleTranslation": "Ocurrirá muy pronto.",
+      "audio": "audio/happen.word.m4a",
+      "exampleAudio": "audio/happen.sentence.m4a"
+    },
+    {
+      "id": "en-es.offer",
+      "term": "offer",
+      "translations": [
+        "ofrecer"
+      ],
+      "example": "Can I offer you some coffee?",
+      "exampleTranslation": "¿Puedo yo ofrecerte un café?",
+      "audio": "audio/offer.word.m4a",
+      "exampleAudio": "audio/offer.sentence.m4a"
+    },
+    {
       "id": "en-es.young",
       "term": "young",
       "translations": [
@@ -1548,6 +1947,17 @@
       "exampleTranslation": "Yo soy joven y sano.",
       "audio": "audio/young.word.m4a",
       "exampleAudio": "audio/young.sentence.m4a"
+    },
+    {
+      "id": "en-es.close",
+      "term": "close",
+      "translations": [
+        "cerrar"
+      ],
+      "example": "Please close the window.",
+      "exampleTranslation": "Por favor, cierra la ventana.",
+      "audio": "audio/close.word.m4a",
+      "exampleAudio": "audio/close.sentence.m4a"
     },
     {
       "id": "en-es.buy",
@@ -1616,6 +2026,29 @@
       "exampleAudio": "audio/hour.sentence.m4a"
     },
     {
+      "id": "en-es.student",
+      "term": "student",
+      "translations": [
+        "estudiante"
+      ],
+      "example": "I am a student.",
+      "exampleTranslation": "Yo soy estudiante.",
+      "audio": "audio/student.word.m4a",
+      "exampleAudio": "audio/student.sentence.m4a"
+    },
+    {
+      "id": "en-es.face",
+      "term": "face",
+      "translations": [
+        "cara",
+        "rostro"
+      ],
+      "example": "Wash your face.",
+      "exampleTranslation": "Lávate la cara.",
+      "audio": "audio/face.word.m4a",
+      "exampleAudio": "audio/face.sentence.m4a"
+    },
+    {
       "id": "en-es.hope",
       "term": "hope",
       "translations": [
@@ -1627,6 +2060,29 @@
       "exampleTranslation": "Yo espero la paz.",
       "audio": "audio/hope.word.m4a",
       "exampleAudio": "audio/hope.sentence.m4a"
+    },
+    {
+      "id": "en-es.idea",
+      "term": "idea",
+      "translations": [
+        "idea"
+      ],
+      "example": "I know that's a bad idea.",
+      "exampleTranslation": "Yo sé que esa es una mala idea.",
+      "audio": "audio/idea.word.m4a",
+      "exampleAudio": "audio/idea.sentence.m4a"
+    },
+    {
+      "id": "en-es.cost",
+      "term": "cost",
+      "translations": [
+        "costar",
+        "costo"
+      ],
+      "example": "Why does it cost so much?",
+      "exampleTranslation": "¿Por qué cuesta tanto?",
+      "audio": "audio/cost.word.m4a",
+      "exampleAudio": "audio/cost.sentence.m4a"
     },
     {
       "id": "en-es.less",
@@ -1730,6 +2186,28 @@
       "exampleTranslation": "¿En qué nivel estás tú?",
       "audio": "audio/level.word.m4a",
       "exampleAudio": "audio/level.sentence.m4a"
+    },
+    {
+      "id": "en-es.person",
+      "term": "person",
+      "translations": [
+        "persona"
+      ],
+      "example": "You're a very strong person.",
+      "exampleTranslation": "Tú eres una persona muy fuerte.",
+      "audio": "audio/person.word.m4a",
+      "exampleAudio": "audio/person.sentence.m4a"
+    },
+    {
+      "id": "en-es.once",
+      "term": "once",
+      "translations": [
+        "una vez"
+      ],
+      "example": "Ask her once more.",
+      "exampleTranslation": "Pregúntale una vez más.",
+      "audio": "audio/once.word.m4a",
+      "exampleAudio": "audio/once.sentence.m4a"
     },
     {
       "id": "en-es.member",
@@ -1857,6 +2335,18 @@
       "exampleAudio": "audio/age.sentence.m4a"
     },
     {
+      "id": "en-es.low",
+      "term": "low",
+      "translations": [
+        "bajo"
+      ],
+      "hint": "Cerca del suelo",
+      "example": "The table is too low.",
+      "exampleTranslation": "La mesa es demasiado baja.",
+      "audio": "audio/low.word.m4a",
+      "exampleAudio": "audio/low.sentence.m4a"
+    },
+    {
       "id": "en-es.speak",
       "term": "speak",
       "translations": [
@@ -1902,6 +2392,17 @@
       "exampleAudio": "audio/possible.sentence.m4a"
     },
     {
+      "id": "en-es.actually",
+      "term": "actually",
+      "translations": [
+        "en realidad"
+      ],
+      "example": "I'm not actually from here.",
+      "exampleTranslation": "En realidad, yo no soy de aquí.",
+      "audio": "audio/actually.word.m4a",
+      "exampleAudio": "audio/actually.sentence.m4a"
+    },
+    {
       "id": "en-es.together",
       "term": "together",
       "translations": [
@@ -1942,6 +2443,7 @@
         "fiesta",
         "partido"
       ],
+      "hint": "Celebración, o grupo político",
       "example": "No one went to Tom's party.",
       "exampleTranslation": "Nadie fue a la fiesta de Tom.",
       "audio": "audio/party.word.m4a",
@@ -1957,6 +2459,17 @@
       "exampleTranslation": "Yo ya comí.",
       "audio": "audio/already.word.m4a",
       "exampleAudio": "audio/already.sentence.m4a"
+    },
+    {
+      "id": "en-es.lose",
+      "term": "lose",
+      "translations": [
+        "perder"
+      ],
+      "example": "How can I lose weight fast?",
+      "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
+      "audio": "audio/lose.word.m4a",
+      "exampleAudio": "audio/lose.sentence.m4a"
     },
     {
       "id": "en-es.story",
@@ -2003,6 +2516,17 @@
       "exampleTranslation": "Yo leí el libro entero.",
       "audio": "audio/whole.word.m4a",
       "exampleAudio": "audio/whole.sentence.m4a"
+    },
+    {
+      "id": "en-es.ever",
+      "term": "ever",
+      "translations": [
+        "alguna vez"
+      ],
+      "example": "Does Tom ever sleep?",
+      "exampleTranslation": "¿Duerme Tom alguna vez?",
+      "audio": "audio/ever.word.m4a",
+      "exampleAudio": "audio/ever.sentence.m4a"
     },
     {
       "id": "en-es.fall",
@@ -2074,6 +2598,29 @@
       "exampleAudio": "audio/watch.sentence.m4a"
     },
     {
+      "id": "en-es.probably",
+      "term": "probably",
+      "translations": [
+        "probablemente"
+      ],
+      "example": "You're probably fine.",
+      "exampleTranslation": "Tú probablemente estás bien.",
+      "audio": "audio/probably.word.m4a",
+      "exampleAudio": "audio/probably.sentence.m4a"
+    },
+    {
+      "id": "en-es.test",
+      "term": "test",
+      "translations": [
+        "examen",
+        "prueba"
+      ],
+      "example": "I have a test tomorrow.",
+      "exampleTranslation": "Yo tengo un examen mañana.",
+      "audio": "audio/test.word.m4a",
+      "exampleAudio": "audio/test.sentence.m4a"
+    },
+    {
       "id": "en-es.visit",
       "term": "visit",
       "translations": [
@@ -2116,6 +2663,18 @@
       "exampleTranslation": "No hay nada bueno.",
       "audio": "audio/nothing.word.m4a",
       "exampleAudio": "audio/nothing.sentence.m4a"
+    },
+    {
+      "id": "en-es.return",
+      "term": "return",
+      "translations": [
+        "devolver",
+        "regresar"
+      ],
+      "example": "I need to return this book.",
+      "exampleTranslation": "Yo necesito devolver este libro.",
+      "audio": "audio/return.word.m4a",
+      "exampleAudio": "audio/return.sentence.m4a"
     },
     {
       "id": "en-es.mother",
@@ -2290,6 +2849,18 @@
       "exampleAudio": "audio/decide.sentence.m4a"
     },
     {
+      "id": "en-es.language",
+      "term": "language",
+      "translations": [
+        "idioma",
+        "lengua"
+      ],
+      "example": "Let's learn a language together.",
+      "exampleTranslation": "Aprendamos un idioma juntos.",
+      "audio": "audio/language.word.m4a",
+      "exampleAudio": "audio/language.sentence.m4a"
+    },
+    {
       "id": "en-es.class",
       "term": "class",
       "translations": [
@@ -2415,6 +2986,18 @@
       "exampleAudio": "audio/top.sentence.m4a"
     },
     {
+      "id": "en-es.win",
+      "term": "win",
+      "translations": [
+        "ganar"
+      ],
+      "hint": "Ser el mejor en un juego",
+      "example": "You can't win if you don't play.",
+      "exampleTranslation": "Tú no puedes ganar si no juegas.",
+      "audio": "audio/win.word.m4a",
+      "exampleAudio": "audio/win.sentence.m4a"
+    },
+    {
       "id": "en-es.color",
       "term": "color",
       "translations": [
@@ -2526,6 +3109,17 @@
       "exampleTranslation": "Este sitio web es gratis.",
       "audio": "audio/free.word.m4a",
       "exampleAudio": "audio/free.sentence.m4a"
+    },
+    {
+      "id": "en-es.sale",
+      "term": "sale",
+      "translations": [
+        "venta"
+      ],
+      "example": "The house is for sale.",
+      "exampleTranslation": "La casa está en venta.",
+      "audio": "audio/sale.word.m4a",
+      "exampleAudio": "audio/sale.sentence.m4a"
     },
     {
       "id": "en-es.body",
@@ -2662,6 +3256,7 @@
         "corto",
         "bajo"
       ],
+      "hint": "De poca longitud o altura",
       "example": "Tom is a short man.",
       "exampleTranslation": "Tom es un hombre bajo.",
       "audio": "audio/short.word.m4a",
@@ -2695,6 +3290,7 @@
       "translations": [
         "todo"
       ],
+      "hint": "Todas las cosas",
       "example": "I'm done with everything.",
       "exampleTranslation": "Yo ya terminé con todo.",
       "audio": "audio/everything.word.m4a",
@@ -2868,6 +3464,17 @@
       "exampleAudio": "audio/cut.sentence.m4a"
     },
     {
+      "id": "en-es.describe",
+      "term": "describe",
+      "translations": [
+        "describir"
+      ],
+      "example": "I can't describe it.",
+      "exampleTranslation": "Yo no puedo describirlo.",
+      "audio": "audio/describe.word.m4a",
+      "exampleAudio": "audio/describe.sentence.m4a"
+    },
+    {
       "id": "en-es.strong",
       "term": "strong",
       "translations": [
@@ -2913,6 +3520,28 @@
       "exampleTranslation": "¿Quieres tú unirte a nosotros?",
       "audio": "audio/join.word.m4a",
       "exampleAudio": "audio/join.sentence.m4a"
+    },
+    {
+      "id": "en-es.please",
+      "term": "please",
+      "translations": [
+        "por favor"
+      ],
+      "example": "Please take me back.",
+      "exampleTranslation": "Por favor, llévame de vuelta.",
+      "audio": "audio/please.word.m4a",
+      "exampleAudio": "audio/please.sentence.m4a"
+    },
+    {
+      "id": "en-es.health",
+      "term": "health",
+      "translations": [
+        "salud"
+      ],
+      "example": "Your own health is also important.",
+      "exampleTranslation": "Tu propia salud también es importante.",
+      "audio": "audio/health.word.m4a",
+      "exampleAudio": "audio/health.sentence.m4a"
     },
     {
       "id": "en-es.eat",
@@ -2981,6 +3610,40 @@
       "exampleTranslation": "Yo tengo una cita con ella esta noche.",
       "audio": "audio/date_meeting.word.m4a",
       "exampleAudio": "audio/date_meeting.sentence.m4a"
+    },
+    {
+      "id": "en-es.customer",
+      "term": "customer",
+      "translations": [
+        "cliente"
+      ],
+      "example": "The customer is always right.",
+      "exampleTranslation": "El cliente siempre tiene la razón.",
+      "audio": "audio/customer.word.m4a",
+      "exampleAudio": "audio/customer.sentence.m4a"
+    },
+    {
+      "id": "en-es.front",
+      "term": "front",
+      "translations": [
+        "frente",
+        "parte delantera"
+      ],
+      "example": "Sit in the front.",
+      "exampleTranslation": "Siéntate en la parte delantera.",
+      "audio": "audio/front.word.m4a",
+      "exampleAudio": "audio/front.sentence.m4a"
+    },
+    {
+      "id": "en-es.explain",
+      "term": "explain",
+      "translations": [
+        "explicar"
+      ],
+      "example": "Could you explain it one more time?",
+      "exampleTranslation": "¿Podrías tú explicarlo una vez más?",
+      "audio": "audio/explain.word.m4a",
+      "exampleAudio": "audio/explain.sentence.m4a"
     },
     {
       "id": "en-es.door",
@@ -3122,6 +3785,28 @@
       "exampleAudio": "audio/happy.sentence.m4a"
     },
     {
+      "id": "en-es.couple",
+      "term": "couple",
+      "translations": [
+        "pareja"
+      ],
+      "example": "Are we a couple?",
+      "exampleTranslation": "¿Somos nosotros una pareja?",
+      "audio": "audio/couple.word.m4a",
+      "exampleAudio": "audio/couple.sentence.m4a"
+    },
+    {
+      "id": "en-es.round",
+      "term": "round",
+      "translations": [
+        "redondo"
+      ],
+      "example": "The table is round.",
+      "exampleTranslation": "La mesa es redonda.",
+      "audio": "audio/round.word.m4a",
+      "exampleAudio": "audio/round.sentence.m4a"
+    },
+    {
       "id": "en-es.road",
       "term": "road",
       "translations": [
@@ -3132,6 +3817,17 @@
       "exampleTranslation": "Este es un camino privado.",
       "audio": "audio/road.word.m4a",
       "exampleAudio": "audio/road.sentence.m4a"
+    },
+    {
+      "id": "en-es.list",
+      "term": "list",
+      "translations": [
+        "lista"
+      ],
+      "example": "Let's make a list.",
+      "exampleTranslation": "Hagamos una lista.",
+      "audio": "audio/list.word.m4a",
+      "exampleAudio": "audio/list.sentence.m4a"
     },
     {
       "id": "en-es.wish",
@@ -3195,6 +3891,17 @@
       "exampleAudio": "audio/teach.sentence.m4a"
     },
     {
+      "id": "en-es.field",
+      "term": "field",
+      "translations": [
+        "campo"
+      ],
+      "example": "The children play in the field.",
+      "exampleTranslation": "Los niños juegan en el campo.",
+      "audio": "audio/field.word.m4a",
+      "exampleAudio": "audio/field.sentence.m4a"
+    },
+    {
       "id": "en-es.air",
       "term": "air",
       "translations": [
@@ -3239,6 +3946,17 @@
       "exampleAudio": "audio/instead.sentence.m4a"
     },
     {
+      "id": "en-es.realize",
+      "term": "realize",
+      "translations": [
+        "darse cuenta"
+      ],
+      "example": "I didn't realize it was so late.",
+      "exampleTranslation": "Yo no me di cuenta de que era tan tarde.",
+      "audio": "audio/realize.word.m4a",
+      "exampleAudio": "audio/realize.sentence.m4a"
+    },
+    {
       "id": "en-es.usually",
       "term": "usually",
       "translations": [
@@ -3248,6 +3966,17 @@
       "exampleTranslation": "Yo normalmente como en casa.",
       "audio": "audio/usually.word.m4a",
       "exampleAudio": "audio/usually.sentence.m4a"
+    },
+    {
+      "id": "en-es.mention",
+      "term": "mention",
+      "translations": [
+        "mencionar"
+      ],
+      "example": "Did she mention me?",
+      "exampleTranslation": "¿Me mencionó ella?",
+      "audio": "audio/mention.word.m4a",
+      "exampleAudio": "audio/mention.sentence.m4a"
     },
     {
       "id": "en-es.save",
@@ -3261,6 +3990,17 @@
       "exampleTranslation": "Yo estoy intentando ahorrar algo de dinero.",
       "audio": "audio/save.word.m4a",
       "exampleAudio": "audio/save.sentence.m4a"
+    },
+    {
+      "id": "en-es.common",
+      "term": "common",
+      "translations": [
+        "común"
+      ],
+      "example": "That sort of thing is very common here.",
+      "exampleTranslation": "Ese tipo de cosa es muy común aquí.",
+      "audio": "audio/common.word.m4a",
+      "exampleAudio": "audio/common.sentence.m4a"
     },
     {
       "id": "en-es.listen",
@@ -3297,6 +4037,29 @@
       "exampleAudio": "audio/foot.sentence.m4a"
     },
     {
+      "id": "en-es.check",
+      "term": "check",
+      "translations": [
+        "revisar",
+        "comprobar"
+      ],
+      "example": "Give me some time to check.",
+      "exampleTranslation": "Dame un poco de tiempo para revisar.",
+      "audio": "audio/check.word.m4a",
+      "exampleAudio": "audio/check.sentence.m4a"
+    },
+    {
+      "id": "en-es.lie",
+      "term": "lie",
+      "translations": [
+        "mentir"
+      ],
+      "example": "Why would you lie about that?",
+      "exampleTranslation": "¿Por qué mentirías tú sobre eso?",
+      "audio": "audio/lie.word.m4a",
+      "exampleAudio": "audio/lie.sentence.m4a"
+    },
+    {
       "id": "en-es.pick",
       "term": "pick",
       "translations": [
@@ -3318,6 +4081,28 @@
       "exampleTranslation": "¿Cuál es tu animal salvaje favorito?",
       "audio": "audio/animal.word.m4a",
       "exampleAudio": "audio/animal.sentence.m4a"
+    },
+    {
+      "id": "en-es.arrive",
+      "term": "arrive",
+      "translations": [
+        "llegar"
+      ],
+      "example": "When did she arrive?",
+      "exampleTranslation": "¿Cuándo llegó ella?",
+      "audio": "audio/arrive.word.m4a",
+      "exampleAudio": "audio/arrive.sentence.m4a"
+    },
+    {
+      "id": "en-es.patient",
+      "term": "patient",
+      "translations": [
+        "paciente"
+      ],
+      "example": "Be patient with people.",
+      "exampleTranslation": "Sé paciente con la gente.",
+      "audio": "audio/patient.word.m4a",
+      "exampleAudio": "audio/patient.sentence.m4a"
     },
     {
       "id": "en-es.street",
@@ -3353,6 +4138,17 @@
       "exampleAudio": "audio/sport.sentence.m4a"
     },
     {
+      "id": "en-es.voice",
+      "term": "voice",
+      "translations": [
+        "voz"
+      ],
+      "example": "His voice is really deep.",
+      "exampleTranslation": "Su voz es muy grave.",
+      "audio": "audio/voice.word.m4a",
+      "exampleAudio": "audio/voice.sentence.m4a"
+    },
+    {
       "id": "en-es.piece",
       "term": "piece",
       "translations": [
@@ -3365,6 +4161,19 @@
       "exampleAudio": "audio/piece.sentence.m4a"
     },
     {
+      "id": "en-es.finish",
+      "term": "finish",
+      "translations": [
+        "acabar",
+        "terminar"
+      ],
+      "hint": "Llegar al final de una tarea",
+      "example": "Let's finish the first season.",
+      "exampleTranslation": "Terminemos la primera temporada.",
+      "audio": "audio/finish.word.m4a",
+      "exampleAudio": "audio/finish.sentence.m4a"
+    },
+    {
       "id": "en-es.fire",
       "term": "fire",
       "translations": [
@@ -3374,6 +4183,17 @@
       "exampleTranslation": "Yo activé la alarma de incendios.",
       "audio": "audio/fire.word.m4a",
       "exampleAudio": "audio/fire.sentence.m4a"
+    },
+    {
+      "id": "en-es.police",
+      "term": "police",
+      "translations": [
+        "policía"
+      ],
+      "example": "Call the police!",
+      "exampleTranslation": "¡Llama a la policía!",
+      "audio": "audio/police.word.m4a",
+      "exampleAudio": "audio/police.sentence.m4a"
     },
     {
       "id": "en-es.poor",
@@ -3443,6 +4263,40 @@
       "exampleAudio": "audio/fast.sentence.m4a"
     },
     {
+      "id": "en-es.foreign",
+      "term": "foreign",
+      "translations": [
+        "extranjero"
+      ],
+      "example": "I like foreign films.",
+      "exampleTranslation": "A mí me gustan las películas extranjeras.",
+      "audio": "audio/foreign.word.m4a",
+      "exampleAudio": "audio/foreign.sentence.m4a"
+    },
+    {
+      "id": "en-es.surprise",
+      "term": "surprise",
+      "translations": [
+        "sorpresa"
+      ],
+      "example": "This party is a surprise.",
+      "exampleTranslation": "Esta fiesta es una sorpresa.",
+      "audio": "audio/surprise.word.m4a",
+      "exampleAudio": "audio/surprise.sentence.m4a"
+    },
+    {
+      "id": "en-es.drop",
+      "term": "drop",
+      "translations": [
+        "dejar caer",
+        "soltar"
+      ],
+      "example": "Don't drop the glass.",
+      "exampleTranslation": "No dejes caer el vaso.",
+      "audio": "audio/drop.word.m4a",
+      "exampleAudio": "audio/drop.sentence.m4a"
+    },
+    {
       "id": "en-es.art",
       "term": "art",
       "translations": [
@@ -3463,6 +4317,28 @@
       "exampleTranslation": "Todos están aquí.",
       "audio": "audio/everyone.word.m4a",
       "exampleAudio": "audio/everyone.sentence.m4a"
+    },
+    {
+      "id": "en-es.forget",
+      "term": "forget",
+      "translations": [
+        "olvidar"
+      ],
+      "example": "Did you forget to tell Tom?",
+      "exampleTranslation": "¿Olvidaste tú decírselo a Tom?",
+      "audio": "audio/forget.word.m4a",
+      "exampleAudio": "audio/forget.sentence.m4a"
+    },
+    {
+      "id": "en-es.page",
+      "term": "page",
+      "translations": [
+        "página"
+      ],
+      "example": "Read the first page.",
+      "exampleTranslation": "Lee la primera página.",
+      "audio": "audio/page.word.m4a",
+      "exampleAudio": "audio/page.sentence.m4a"
     },
     {
       "id": "en-es.worry",
@@ -3511,6 +4387,17 @@
       "exampleAudio": "audio/park.sentence.m4a"
     },
     {
+      "id": "en-es.key",
+      "term": "key",
+      "translations": [
+        "llave"
+      ],
+      "example": "I don't have my key.",
+      "exampleTranslation": "Yo no tengo mi llave.",
+      "audio": "audio/key.word.m4a",
+      "exampleAudio": "audio/key.sentence.m4a"
+    },
+    {
       "id": "en-es.inside",
       "term": "inside",
       "translations": [
@@ -3520,6 +4407,17 @@
       "exampleTranslation": "Tom está atrapado dentro.",
       "audio": "audio/inside.word.m4a",
       "exampleAudio": "audio/inside.sentence.m4a"
+    },
+    {
+      "id": "en-es.notice",
+      "term": "notice",
+      "translations": [
+        "notar"
+      ],
+      "example": "Did you notice?",
+      "exampleTranslation": "¿Lo notaste tú?",
+      "audio": "audio/notice.word.m4a",
+      "exampleAudio": "audio/notice.sentence.m4a"
     },
     {
       "id": "en-es.plant",
@@ -3545,6 +4443,29 @@
       "exampleAudio": "audio/paint.sentence.m4a"
     },
     {
+      "id": "en-es.worker",
+      "term": "worker",
+      "translations": [
+        "trabajador",
+        "trabajadora"
+      ],
+      "example": "You're a hard worker.",
+      "exampleTranslation": "Tú eres muy trabajador.",
+      "audio": "audio/worker.word.m4a",
+      "exampleAudio": "audio/worker.sentence.m4a"
+    },
+    {
+      "id": "en-es.necessary",
+      "term": "necessary",
+      "translations": [
+        "necesario"
+      ],
+      "example": "Change is necessary and possible.",
+      "exampleTranslation": "El cambio es necesario y posible.",
+      "audio": "audio/necessary.word.m4a",
+      "exampleAudio": "audio/necessary.sentence.m4a"
+    },
+    {
       "id": "en-es.evening",
       "term": "evening",
       "translations": [
@@ -3558,6 +4479,18 @@
       "exampleAudio": "audio/evening.sentence.m4a"
     },
     {
+      "id": "en-es.catch",
+      "term": "catch",
+      "translations": [
+        "atrapar",
+        "coger"
+      ],
+      "example": "Can you catch the ball?",
+      "exampleTranslation": "¿Puedes tú atrapar la pelota?",
+      "audio": "audio/catch.word.m4a",
+      "exampleAudio": "audio/catch.sentence.m4a"
+    },
+    {
       "id": "en-es.son",
       "term": "son",
       "translations": [
@@ -3569,6 +4502,18 @@
       "exampleAudio": "audio/son.sentence.m4a"
     },
     {
+      "id": "en-es.simple",
+      "term": "simple",
+      "translations": [
+        "simple",
+        "sencillo"
+      ],
+      "example": "This is too simple.",
+      "exampleTranslation": "Esto es demasiado simple.",
+      "audio": "audio/simple.word.m4a",
+      "exampleAudio": "audio/simple.sentence.m4a"
+    },
+    {
       "id": "en-es.bed",
       "term": "bed",
       "translations": [
@@ -3578,6 +4523,18 @@
       "exampleTranslation": "Yo me acuesto tarde.",
       "audio": "audio/bed.word.m4a",
       "exampleAudio": "audio/bed.sentence.m4a"
+    },
+    {
+      "id": "en-es.hit",
+      "term": "hit",
+      "translations": [
+        "golpear",
+        "pegar"
+      ],
+      "example": "Why did you hit him again?",
+      "exampleTranslation": "¿Por qué lo golpeaste tú otra vez?",
+      "audio": "audio/hit.word.m4a",
+      "exampleAudio": "audio/hit.sentence.m4a"
     },
     {
       "id": "en-es.guy",
@@ -3601,6 +4558,75 @@
       "exampleTranslation": "Ayer hizo más frío.",
       "audio": "audio/yesterday.word.m4a",
       "exampleAudio": "audio/yesterday.sentence.m4a"
+    },
+    {
+      "id": "en-es.size",
+      "term": "size",
+      "translations": [
+        "tamaño"
+      ],
+      "example": "What size is your room?",
+      "exampleTranslation": "¿De qué tamaño es tu habitación?",
+      "audio": "audio/size.word.m4a",
+      "exampleAudio": "audio/size.sentence.m4a"
+    },
+    {
+      "id": "en-es.station",
+      "term": "station",
+      "translations": [
+        "estación"
+      ],
+      "hint": "Lugar donde paran trenes o autobuses",
+      "example": "Where is the train station?",
+      "exampleTranslation": "¿Dónde está la estación de tren?",
+      "audio": "audio/station.word.m4a",
+      "exampleAudio": "audio/station.sentence.m4a"
+    },
+    {
+      "id": "en-es.fail",
+      "term": "fail",
+      "translations": [
+        "fallar"
+      ],
+      "example": "To fail is to learn.",
+      "exampleTranslation": "Fallar es aprender.",
+      "audio": "audio/fail.word.m4a",
+      "exampleAudio": "audio/fail.sentence.m4a"
+    },
+    {
+      "id": "en-es.player",
+      "term": "player",
+      "translations": [
+        "jugador",
+        "jugadora"
+      ],
+      "example": "He is a good player.",
+      "exampleTranslation": "Él es un buen jugador.",
+      "audio": "audio/player.word.m4a",
+      "exampleAudio": "audio/player.sentence.m4a"
+    },
+    {
+      "id": "en-es.enter",
+      "term": "enter",
+      "translations": [
+        "entrar"
+      ],
+      "example": "Please enter the room.",
+      "exampleTranslation": "Por favor, entra en la habitación.",
+      "audio": "audio/enter.word.m4a",
+      "exampleAudio": "audio/enter.sentence.m4a"
+    },
+    {
+      "id": "en-es.wall",
+      "term": "wall",
+      "translations": [
+        "pared",
+        "muro"
+      ],
+      "example": "It's behind that wall.",
+      "exampleTranslation": "Está detrás de esa pared.",
+      "audio": "audio/wall.word.m4a",
+      "exampleAudio": "audio/wall.sentence.m4a"
     },
     {
       "id": "en-es.tomorrow",
@@ -3654,6 +4680,7 @@
         "estación",
         "temporada"
       ],
+      "hint": "Primavera, verano, otoño o invierno",
       "example": "Let's finish the first season.",
       "exampleTranslation": "Terminemos la primera temporada.",
       "audio": "audio/season.word.m4a",
@@ -3683,11 +4710,23 @@
       "exampleAudio": "audio/wide.sentence.m4a"
     },
     {
+      "id": "en-es.hotel",
+      "term": "hotel",
+      "translations": [
+        "hotel"
+      ],
+      "example": "Our hotel is near the sea.",
+      "exampleTranslation": "Nuestro hotel está cerca del mar.",
+      "audio": "audio/hotel.word.m4a",
+      "exampleAudio": "audio/hotel.sentence.m4a"
+    },
+    {
       "id": "en-es.below",
       "term": "below",
       "translations": [
         "abajo"
       ],
+      "hint": "Más abajo que otra cosa",
       "example": "They watched the sun dip below the horizon.",
       "exampleTranslation": "Ellos vieron el sol hundirse bajo el horizonte.",
       "audio": "audio/below.word.m4a",
@@ -3762,6 +4801,17 @@
       "exampleAudio": "audio/card.sentence.m4a"
     },
     {
+      "id": "en-es.hospital",
+      "term": "hospital",
+      "translations": [
+        "hospital"
+      ],
+      "example": "Don't take me to the hospital.",
+      "exampleTranslation": "No me lleves al hospital.",
+      "audio": "audio/hospital.word.m4a",
+      "exampleAudio": "audio/hospital.sentence.m4a"
+    },
+    {
       "id": "en-es.quickly",
       "term": "quickly",
       "translations": [
@@ -3806,6 +4856,18 @@
       "exampleTranslation": "Nosotros vemos televisión por la noche.",
       "audio": "audio/television.word.m4a",
       "exampleAudio": "audio/television.sentence.m4a"
+    },
+    {
+      "id": "en-es.pull",
+      "term": "pull",
+      "translations": [
+        "jalar",
+        "tirar de"
+      ],
+      "example": "Pull the door to open it.",
+      "exampleTranslation": "Jala la puerta para abrirla.",
+      "audio": "audio/pull.word.m4a",
+      "exampleAudio": "audio/pull.sentence.m4a"
     },
     {
       "id": "en-es.red",
@@ -3909,6 +4971,18 @@
       "exampleAudio": "audio/fish.sentence.m4a"
     },
     {
+      "id": "en-es.promise",
+      "term": "promise",
+      "translations": [
+        "prometer",
+        "promesa"
+      ],
+      "example": "I'll be there. I promise.",
+      "exampleTranslation": "Yo estaré allí. Yo lo prometo.",
+      "audio": "audio/promise.word.m4a",
+      "exampleAudio": "audio/promise.sentence.m4a"
+    },
+    {
       "id": "en-es.touch",
       "term": "touch",
       "translations": [
@@ -3943,6 +5017,18 @@
       "exampleAudio": "audio/deep.sentence.m4a"
     },
     {
+      "id": "en-es.except",
+      "term": "except",
+      "translations": [
+        "excepto",
+        "salvo"
+      ],
+      "example": "Everyone came except Tom.",
+      "exampleTranslation": "Todos vinieron excepto Tom.",
+      "audio": "audio/except.word.m4a",
+      "exampleAudio": "audio/except.sentence.m4a"
+    },
+    {
       "id": "en-es.clean",
       "term": "clean",
       "translations": [
@@ -3955,6 +5041,17 @@
       "exampleAudio": "audio/clean.sentence.m4a"
     },
     {
+      "id": "en-es.fill",
+      "term": "fill",
+      "translations": [
+        "llenar"
+      ],
+      "example": "Can you fill my glass?",
+      "exampleTranslation": "¿Puedes tú llenar mi vaso?",
+      "audio": "audio/fill.word.m4a",
+      "exampleAudio": "audio/fill.sentence.m4a"
+    },
+    {
       "id": "en-es.star",
       "term": "star",
       "translations": [
@@ -3964,6 +5061,18 @@
       "exampleTranslation": "Esa estrella brillante de ahí es Vega.",
       "audio": "audio/star.word.m4a",
       "exampleAudio": "audio/star.sentence.m4a"
+    },
+    {
+      "id": "en-es.match",
+      "term": "match",
+      "translations": [
+        "partido"
+      ],
+      "hint": "Juego entre dos equipos",
+      "example": "We won the match.",
+      "exampleTranslation": "Nosotros ganamos el partido.",
+      "audio": "audio/match.word.m4a",
+      "exampleAudio": "audio/match.sentence.m4a"
     },
     {
       "id": "en-es.seat",
@@ -3989,6 +5098,17 @@
       "exampleAudio": "audio/throw.sentence.m4a"
     },
     {
+      "id": "en-es.normal",
+      "term": "normal",
+      "translations": [
+        "normal"
+      ],
+      "example": "Is this normal?",
+      "exampleTranslation": "¿Es esto normal?",
+      "audio": "audio/normal.word.m4a",
+      "exampleAudio": "audio/normal.sentence.m4a"
+    },
+    {
       "id": "en-es.blue",
       "term": "blue",
       "translations": [
@@ -4011,6 +5131,28 @@
       "exampleAudio": "audio/box.sentence.m4a"
     },
     {
+      "id": "en-es.huge",
+      "term": "huge",
+      "translations": [
+        "enorme"
+      ],
+      "example": "Their house is huge.",
+      "exampleTranslation": "La casa de ellos es enorme.",
+      "audio": "audio/huge.word.m4a",
+      "exampleAudio": "audio/huge.sentence.m4a"
+    },
+    {
+      "id": "en-es.message",
+      "term": "message",
+      "translations": [
+        "mensaje"
+      ],
+      "example": "That's a great message.",
+      "exampleTranslation": "Ese es un gran mensaje.",
+      "audio": "audio/message.word.m4a",
+      "exampleAudio": "audio/message.sentence.m4a"
+    },
+    {
       "id": "en-es.cold",
       "term": "cold",
       "translations": [
@@ -4020,6 +5162,17 @@
       "exampleTranslation": "La sopa se enfrió.",
       "audio": "audio/cold.word.m4a",
       "exampleAudio": "audio/cold.sentence.m4a"
+    },
+    {
+      "id": "en-es.push",
+      "term": "push",
+      "translations": [
+        "empujar"
+      ],
+      "example": "Don't push me.",
+      "exampleTranslation": "No me empujes.",
+      "audio": "audio/push.word.m4a",
+      "exampleAudio": "audio/push.sentence.m4a"
     },
     {
       "id": "en-es.baby",
@@ -4090,6 +5243,50 @@
       "exampleAudio": "audio/dog.sentence.m4a"
     },
     {
+      "id": "en-es.dress",
+      "term": "dress",
+      "translations": [
+        "vestido"
+      ],
+      "example": "She has a red dress.",
+      "exampleTranslation": "Ella tiene un vestido rojo.",
+      "audio": "audio/dress.word.m4a",
+      "exampleAudio": "audio/dress.sentence.m4a"
+    },
+    {
+      "id": "en-es.guess",
+      "term": "guess",
+      "translations": [
+        "adivinar"
+      ],
+      "example": "Can you guess my age?",
+      "exampleTranslation": "¿Puedes tú adivinar mi edad?",
+      "audio": "audio/guess.word.m4a",
+      "exampleAudio": "audio/guess.sentence.m4a"
+    },
+    {
+      "id": "en-es.fun",
+      "term": "fun",
+      "translations": [
+        "diversión"
+      ],
+      "example": "The game was a lot of fun.",
+      "exampleTranslation": "El juego fue muy divertido.",
+      "audio": "audio/fun.word.m4a",
+      "exampleAudio": "audio/fun.sentence.m4a"
+    },
+    {
+      "id": "en-es.science",
+      "term": "science",
+      "translations": [
+        "ciencia"
+      ],
+      "example": "Science is real.",
+      "exampleTranslation": "La ciencia es real.",
+      "audio": "audio/science.word.m4a",
+      "exampleAudio": "audio/science.sentence.m4a"
+    },
+    {
       "id": "en-es.hair",
       "term": "hair",
       "translations": [
@@ -4100,6 +5297,17 @@
       "exampleTranslation": "Tú tienes el pelo grueso.",
       "audio": "audio/hair.word.m4a",
       "exampleAudio": "audio/hair.sentence.m4a"
+    },
+    {
+      "id": "en-es.useful",
+      "term": "useful",
+      "translations": [
+        "útil"
+      ],
+      "example": "This book is very useful.",
+      "exampleTranslation": "Este libro es muy útil.",
+      "audio": "audio/useful.word.m4a",
+      "exampleAudio": "audio/useful.sentence.m4a"
     },
     {
       "id": "en-es.restaurant",
@@ -4122,6 +5330,40 @@
       "exampleTranslation": "Estos son tiempos oscuros.",
       "audio": "audio/dark.word.m4a",
       "exampleAudio": "audio/dark.sentence.m4a"
+    },
+    {
+      "id": "en-es.imagine",
+      "term": "imagine",
+      "translations": [
+        "imaginar"
+      ],
+      "example": "Imagine a big house by the sea.",
+      "exampleTranslation": "Imagina una casa grande junto al mar.",
+      "audio": "audio/imagine.word.m4a",
+      "exampleAudio": "audio/imagine.sentence.m4a"
+    },
+    {
+      "id": "en-es.earn",
+      "term": "earn",
+      "translations": [
+        "ganar"
+      ],
+      "hint": "Recibir dinero por un trabajo",
+      "example": "She wants to earn more money.",
+      "exampleTranslation": "Ella quiere ganar más dinero.",
+      "audio": "audio/earn.word.m4a",
+      "exampleAudio": "audio/earn.sentence.m4a"
+    },
+    {
+      "id": "en-es.daughter",
+      "term": "daughter",
+      "translations": [
+        "hija"
+      ],
+      "example": "Their daughter is ten years old.",
+      "exampleTranslation": "La hija de ellos tiene diez años.",
+      "audio": "audio/daughter.word.m4a",
+      "exampleAudio": "audio/daughter.sentence.m4a"
     },
     {
       "id": "en-es.newspaper",
@@ -4155,6 +5397,18 @@
       "exampleTranslation": "¿Qué tal una cena este fin de semana?",
       "audio": "audio/weekend.word.m4a",
       "exampleAudio": "audio/weekend.sentence.m4a"
+    },
+    {
+      "id": "en-es.memory",
+      "term": "memory",
+      "translations": [
+        "memoria",
+        "recuerdo"
+      ],
+      "example": "My grandmother has a good memory.",
+      "exampleTranslation": "Mi abuela tiene buena memoria.",
+      "audio": "audio/memory.word.m4a",
+      "exampleAudio": "audio/memory.sentence.m4a"
     },
     {
       "id": "en-es.green",
@@ -4226,6 +5480,17 @@
       "exampleAudio": "audio/afternoon.sentence.m4a"
     },
     {
+      "id": "en-es.prefer",
+      "term": "prefer",
+      "translations": [
+        "preferir"
+      ],
+      "example": "Some people prefer that.",
+      "exampleTranslation": "Algunas personas prefieren eso.",
+      "audio": "audio/prefer.word.m4a",
+      "exampleAudio": "audio/prefer.sentence.m4a"
+    },
+    {
       "id": "en-es.clothes",
       "term": "clothes",
       "translations": [
@@ -4284,6 +5549,17 @@
       "exampleAudio": "audio/dream.sentence.m4a"
     },
     {
+      "id": "en-es.university",
+      "term": "university",
+      "translations": [
+        "universidad"
+      ],
+      "example": "My sister goes to university.",
+      "exampleTranslation": "Mi hermana va a la universidad.",
+      "audio": "audio/university.word.m4a",
+      "exampleAudio": "audio/university.sentence.m4a"
+    },
+    {
       "id": "en-es.easily",
       "term": "easily",
       "translations": [
@@ -4295,6 +5571,17 @@
       "exampleAudio": "audio/easily.sentence.m4a"
     },
     {
+      "id": "en-es.dollar",
+      "term": "dollar",
+      "translations": [
+        "dólar"
+      ],
+      "example": "It costs one dollar.",
+      "exampleTranslation": "Cuesta un dólar.",
+      "audio": "audio/dollar.word.m4a",
+      "exampleAudio": "audio/dollar.sentence.m4a"
+    },
+    {
       "id": "en-es.garden",
       "term": "garden",
       "translations": [
@@ -4304,6 +5591,29 @@
       "exampleTranslation": "Antes había un jardín aquí.",
       "audio": "audio/garden.word.m4a",
       "exampleAudio": "audio/garden.sentence.m4a"
+    },
+    {
+      "id": "en-es.fix",
+      "term": "fix",
+      "translations": [
+        "arreglar",
+        "reparar"
+      ],
+      "example": "Let's fix it together.",
+      "exampleTranslation": "Arreglémoslo juntos.",
+      "audio": "audio/fix.word.m4a",
+      "exampleAudio": "audio/fix.sentence.m4a"
+    },
+    {
+      "id": "en-es.ahead",
+      "term": "ahead",
+      "translations": [
+        "adelante"
+      ],
+      "example": "The station is just ahead.",
+      "exampleTranslation": "La estación está justo adelante.",
+      "audio": "audio/ahead.word.m4a",
+      "exampleAudio": "audio/ahead.sentence.m4a"
     },
     {
       "id": "en-es.weight",
@@ -4318,6 +5628,17 @@
       "soundsLike": [
         "wait"
       ]
+    },
+    {
+      "id": "en-es.conversation",
+      "term": "conversation",
+      "translations": [
+        "conversación"
+      ],
+      "example": "We had a long conversation.",
+      "exampleTranslation": "Nosotros tuvimos una conversación larga.",
+      "audio": "audio/conversation.word.m4a",
+      "exampleAudio": "audio/conversation.sentence.m4a"
     },
     {
       "id": "en-es.magazine",
@@ -4376,6 +5697,17 @@
       "exampleAudio": "audio/suddenly.sentence.m4a"
     },
     {
+      "id": "en-es.favorite",
+      "term": "favorite",
+      "translations": [
+        "favorito"
+      ],
+      "example": "This is my favorite show.",
+      "exampleTranslation": "Este es mi programa favorito.",
+      "audio": "audio/favorite.word.m4a",
+      "exampleAudio": "audio/favorite.sentence.m4a"
+    },
+    {
       "id": "en-es.rich",
       "term": "rich",
       "translations": [
@@ -4385,6 +5717,63 @@
       "exampleTranslation": "La familia de él es muy rica.",
       "audio": "audio/rich.word.m4a",
       "exampleAudio": "audio/rich.sentence.m4a"
+    },
+    {
+      "id": "en-es.wind",
+      "term": "wind",
+      "translations": [
+        "viento"
+      ],
+      "example": "The wind is very cold today.",
+      "exampleTranslation": "El viento está muy frío hoy.",
+      "audio": "audio/wind.word.m4a",
+      "exampleAudio": "audio/wind.sentence.m4a"
+    },
+    {
+      "id": "en-es.famous",
+      "term": "famous",
+      "translations": [
+        "famoso"
+      ],
+      "example": "She is a famous singer.",
+      "exampleTranslation": "Ella es una cantante famosa.",
+      "audio": "audio/famous.word.m4a",
+      "exampleAudio": "audio/famous.sentence.m4a"
+    },
+    {
+      "id": "en-es.blood",
+      "term": "blood",
+      "translations": [
+        "sangre"
+      ],
+      "example": "There is blood on your shirt.",
+      "exampleTranslation": "Hay sangre en tu camisa.",
+      "audio": "audio/blood.word.m4a",
+      "exampleAudio": "audio/blood.sentence.m4a"
+    },
+    {
+      "id": "en-es.warm",
+      "term": "warm",
+      "translations": [
+        "cálido",
+        "templado"
+      ],
+      "example": "This coat is very warm.",
+      "exampleTranslation": "Este abrigo es muy cálido.",
+      "audio": "audio/warm.word.m4a",
+      "exampleAudio": "audio/warm.sentence.m4a"
+    },
+    {
+      "id": "en-es.count",
+      "term": "count",
+      "translations": [
+        "contar"
+      ],
+      "hint": "Decir los números en orden",
+      "example": "Can you count to ten?",
+      "exampleTranslation": "¿Sabes tú contar hasta diez?",
+      "audio": "audio/count.word.m4a",
+      "exampleAudio": "audio/count.sentence.m4a"
     },
     {
       "id": "en-es.safe",
@@ -4399,6 +5788,64 @@
       "exampleAudio": "audio/safe.sentence.m4a"
     },
     {
+      "id": "en-es.invite",
+      "term": "invite",
+      "translations": [
+        "invitar"
+      ],
+      "example": "I want to invite you to my party.",
+      "exampleTranslation": "Yo quiero invitarte a mi fiesta.",
+      "audio": "audio/invite.word.m4a",
+      "exampleAudio": "audio/invite.sentence.m4a"
+    },
+    {
+      "id": "en-es.advice",
+      "term": "advice",
+      "translations": [
+        "consejo"
+      ],
+      "example": "Thank you for the advice.",
+      "exampleTranslation": "Gracias por el consejo.",
+      "audio": "audio/advice.word.m4a",
+      "exampleAudio": "audio/advice.sentence.m4a"
+    },
+    {
+      "id": "en-es.glass",
+      "term": "glass",
+      "translations": [
+        "vaso"
+      ],
+      "hint": "Recipiente para beber",
+      "example": "Go drink a glass of water.",
+      "exampleTranslation": "Ve a beber un vaso de agua.",
+      "audio": "audio/glass.word.m4a",
+      "exampleAudio": "audio/glass.sentence.m4a"
+    },
+    {
+      "id": "en-es.radio",
+      "term": "radio",
+      "translations": [
+        "radio"
+      ],
+      "example": "I listen to the radio in the car.",
+      "exampleTranslation": "Yo escucho la radio en el coche.",
+      "audio": "audio/radio.word.m4a",
+      "exampleAudio": "audio/radio.sentence.m4a"
+    },
+    {
+      "id": "en-es.ride",
+      "term": "ride",
+      "translations": [
+        "montar",
+        "andar en"
+      ],
+      "hint": "Ir en bici o a caballo",
+      "example": "Can you ride a bike?",
+      "exampleTranslation": "¿Sabes tú montar en bicicleta?",
+      "audio": "audio/ride.word.m4a",
+      "exampleAudio": "audio/ride.sentence.m4a"
+    },
+    {
       "id": "en-es.heavy",
       "term": "heavy",
       "translations": [
@@ -4408,6 +5855,29 @@
       "exampleTranslation": "Mi teléfono es pesado.",
       "audio": "audio/heavy.word.m4a",
       "exampleAudio": "audio/heavy.sentence.m4a"
+    },
+    {
+      "id": "en-es.remove",
+      "term": "remove",
+      "translations": [
+        "quitar",
+        "sacar"
+      ],
+      "example": "Please remove your shoes.",
+      "exampleTranslation": "Por favor, quítate los zapatos.",
+      "audio": "audio/remove.word.m4a",
+      "exampleAudio": "audio/remove.sentence.m4a"
+    },
+    {
+      "id": "en-es.chair",
+      "term": "chair",
+      "translations": [
+        "silla"
+      ],
+      "example": "I need a new chair.",
+      "exampleTranslation": "Yo necesito una silla nueva.",
+      "audio": "audio/chair.word.m4a",
+      "exampleAudio": "audio/chair.sentence.m4a"
     },
     {
       "id": "en-es.expensive",
@@ -4421,6 +5891,76 @@
       "exampleAudio": "audio/expensive.sentence.m4a"
     },
     {
+      "id": "en-es.video",
+      "term": "video",
+      "translations": [
+        "video",
+        "vídeo"
+      ],
+      "example": "Watch this video.",
+      "exampleTranslation": "Mira este video.",
+      "audio": "audio/video.word.m4a",
+      "exampleAudio": "audio/video.sentence.m4a"
+    },
+    {
+      "id": "en-es.weather",
+      "term": "weather",
+      "translations": [
+        "tiempo",
+        "clima"
+      ],
+      "hint": "Si hace sol, llueve o nieva",
+      "example": "The weather is nice here.",
+      "exampleTranslation": "Aquí hace buen tiempo.",
+      "audio": "audio/weather.word.m4a",
+      "exampleAudio": "audio/weather.sentence.m4a"
+    },
+    {
+      "id": "en-es.flat",
+      "term": "flat",
+      "translations": [
+        "plano"
+      ],
+      "example": "The ground here is flat.",
+      "exampleTranslation": "El terreno aquí es plano.",
+      "audio": "audio/flat.word.m4a",
+      "exampleAudio": "audio/flat.sentence.m4a"
+    },
+    {
+      "id": "en-es.farm",
+      "term": "farm",
+      "translations": [
+        "granja"
+      ],
+      "example": "My uncle lives on a farm.",
+      "exampleTranslation": "Mi tío vive en una granja.",
+      "audio": "audio/farm.word.m4a",
+      "exampleAudio": "audio/farm.sentence.m4a"
+    },
+    {
+      "id": "en-es.band",
+      "term": "band",
+      "translations": [
+        "banda"
+      ],
+      "example": "I love that band, too.",
+      "exampleTranslation": "A mí también me encanta esa banda.",
+      "audio": "audio/band.word.m4a",
+      "exampleAudio": "audio/band.sentence.m4a"
+    },
+    {
+      "id": "en-es.ship",
+      "term": "ship",
+      "translations": [
+        "barco",
+        "buque"
+      ],
+      "example": "The ship is very big.",
+      "exampleTranslation": "El barco es muy grande.",
+      "audio": "audio/ship.word.m4a",
+      "exampleAudio": "audio/ship.sentence.m4a"
+    },
+    {
       "id": "en-es.cheap",
       "term": "cheap",
       "translations": [
@@ -4430,6 +5970,50 @@
       "exampleTranslation": "Esto es baratísimo.",
       "audio": "audio/cheap.word.m4a",
       "exampleAudio": "audio/cheap.sentence.m4a"
+    },
+    {
+      "id": "en-es.leg",
+      "term": "leg",
+      "translations": [
+        "pierna"
+      ],
+      "example": "My leg hurts.",
+      "exampleTranslation": "Me duele la pierna.",
+      "audio": "audio/leg.word.m4a",
+      "exampleAudio": "audio/leg.sentence.m4a"
+    },
+    {
+      "id": "en-es.dinner",
+      "term": "dinner",
+      "translations": [
+        "cena"
+      ],
+      "example": "How about dinner tomorrow night?",
+      "exampleTranslation": "¿Qué tal una cena mañana por la noche?",
+      "audio": "audio/dinner.word.m4a",
+      "exampleAudio": "audio/dinner.sentence.m4a"
+    },
+    {
+      "id": "en-es.horse",
+      "term": "horse",
+      "translations": [
+        "caballo"
+      ],
+      "example": "She has a white horse.",
+      "exampleTranslation": "Ella tiene un caballo blanco.",
+      "audio": "audio/horse.word.m4a",
+      "exampleAudio": "audio/horse.sentence.m4a"
+    },
+    {
+      "id": "en-es.pain",
+      "term": "pain",
+      "translations": [
+        "dolor"
+      ],
+      "example": "I'm still in pain.",
+      "exampleTranslation": "Yo todavía tengo dolor.",
+      "audio": "audio/pain.word.m4a",
+      "exampleAudio": "audio/pain.sentence.m4a"
     },
     {
       "id": "en-es.edge",
@@ -4443,6 +6027,17 @@
       "exampleAudio": "audio/edge.sentence.m4a"
     },
     {
+      "id": "en-es.river",
+      "term": "river",
+      "translations": [
+        "río"
+      ],
+      "example": "How deep does the river get?",
+      "exampleTranslation": "¿Qué tan profundo es el río?",
+      "audio": "audio/river.word.m4a",
+      "exampleAudio": "audio/river.sentence.m4a"
+    },
+    {
       "id": "en-es.corner",
       "term": "corner",
       "translations": [
@@ -4452,6 +6047,166 @@
       "exampleTranslation": "La tienda está en la esquina.",
       "audio": "audio/corner.word.m4a",
       "exampleAudio": "audio/corner.sentence.m4a"
+    },
+    {
+      "id": "en-es.cook",
+      "term": "cook",
+      "translations": [
+        "cocinar"
+      ],
+      "example": "I love to cook.",
+      "exampleTranslation": "A mí me encanta cocinar.",
+      "audio": "audio/cook.word.m4a",
+      "exampleAudio": "audio/cook.sentence.m4a"
+    },
+    {
+      "id": "en-es.neighbor",
+      "term": "neighbor",
+      "translations": [
+        "vecino",
+        "vecina"
+      ],
+      "example": "My neighbor has a big dog.",
+      "exampleTranslation": "Mi vecino tiene un perro grande.",
+      "audio": "audio/neighbor.word.m4a",
+      "exampleAudio": "audio/neighbor.sentence.m4a"
+    },
+    {
+      "id": "en-es.rain",
+      "term": "rain",
+      "translations": [
+        "lluvia",
+        "llover"
+      ],
+      "example": "Why does it rain so much here?",
+      "exampleTranslation": "¿Por qué llueve tanto aquí?",
+      "audio": "audio/rain.word.m4a",
+      "exampleAudio": "audio/rain.sentence.m4a"
+    },
+    {
+      "id": "en-es.busy",
+      "term": "busy",
+      "translations": [
+        "ocupado"
+      ],
+      "example": "I am busy today.",
+      "exampleTranslation": "Yo estoy ocupado hoy.",
+      "audio": "audio/busy.word.m4a",
+      "exampleAudio": "audio/busy.sentence.m4a"
+    },
+    {
+      "id": "en-es.lesson",
+      "term": "lesson",
+      "translations": [
+        "lección"
+      ],
+      "example": "Did you learn your lesson?",
+      "exampleTranslation": "¿Aprendiste tú la lección?",
+      "audio": "audio/lesson.word.m4a",
+      "exampleAudio": "audio/lesson.sentence.m4a"
+    },
+    {
+      "id": "en-es.funny",
+      "term": "funny",
+      "translations": [
+        "gracioso",
+        "divertido"
+      ],
+      "example": "You think that's funny?",
+      "exampleTranslation": "¿Tú crees que eso es gracioso?",
+      "audio": "audio/funny.word.m4a",
+      "exampleAudio": "audio/funny.sentence.m4a"
+    },
+    {
+      "id": "en-es.mountain",
+      "term": "mountain",
+      "translations": [
+        "montaña"
+      ],
+      "example": "We can see the mountain from here.",
+      "exampleTranslation": "Nosotros podemos ver la montaña desde aquí.",
+      "audio": "audio/mountain.word.m4a",
+      "exampleAudio": "audio/mountain.sentence.m4a"
+    },
+    {
+      "id": "en-es.bag",
+      "term": "bag",
+      "translations": [
+        "bolso",
+        "bolsa"
+      ],
+      "example": "The phone is in my bag.",
+      "exampleTranslation": "El teléfono está en mi bolso.",
+      "audio": "audio/bag.word.m4a",
+      "exampleAudio": "audio/bag.sentence.m4a"
+    },
+    {
+      "id": "en-es.plane",
+      "term": "plane",
+      "translations": [
+        "avión"
+      ],
+      "example": "The plane is late.",
+      "exampleTranslation": "El avión llega tarde.",
+      "audio": "audio/plane.word.m4a",
+      "exampleAudio": "audio/plane.sentence.m4a"
+    },
+    {
+      "id": "en-es.bird",
+      "term": "bird",
+      "translations": [
+        "pájaro",
+        "ave"
+      ],
+      "example": "Do you hear a bird?",
+      "exampleTranslation": "¿Oyes tú un pájaro?",
+      "audio": "audio/bird.word.m4a",
+      "exampleAudio": "audio/bird.sentence.m4a"
+    },
+    {
+      "id": "en-es.beach",
+      "term": "beach",
+      "translations": [
+        "playa"
+      ],
+      "example": "Let's go to the beach.",
+      "exampleTranslation": "Vamos a la playa.",
+      "audio": "audio/beach.word.m4a",
+      "exampleAudio": "audio/beach.sentence.m4a"
+    },
+    {
+      "id": "en-es.flower",
+      "term": "flower",
+      "translations": [
+        "flor"
+      ],
+      "example": "This flower is beautiful.",
+      "exampleTranslation": "Esta flor es hermosa.",
+      "audio": "audio/flower.word.m4a",
+      "exampleAudio": "audio/flower.sentence.m4a"
+    },
+    {
+      "id": "en-es.boat",
+      "term": "boat",
+      "translations": [
+        "bote",
+        "lancha"
+      ],
+      "example": "We went out in a small boat.",
+      "exampleTranslation": "Nosotros salimos en un bote pequeño.",
+      "audio": "audio/boat.word.m4a",
+      "exampleAudio": "audio/boat.sentence.m4a"
+    },
+    {
+      "id": "en-es.kitchen",
+      "term": "kitchen",
+      "translations": [
+        "cocina"
+      ],
+      "example": "The food is in the kitchen.",
+      "exampleTranslation": "La comida está en la cocina.",
+      "audio": "audio/kitchen.word.m4a",
+      "exampleAudio": "audio/kitchen.sentence.m4a"
     },
     {
       "id": "en-es.quiet",
@@ -4466,6 +6221,62 @@
       "exampleAudio": "audio/quiet.sentence.m4a"
     },
     {
+      "id": "en-es.lunch",
+      "term": "lunch",
+      "translations": [
+        "almuerzo"
+      ],
+      "example": "Lunch is ready.",
+      "exampleTranslation": "El almuerzo está listo.",
+      "audio": "audio/lunch.word.m4a",
+      "exampleAudio": "audio/lunch.sentence.m4a"
+    },
+    {
+      "id": "en-es.afraid",
+      "term": "afraid",
+      "translations": [
+        "asustado"
+      ],
+      "hint": "Que tiene miedo",
+      "example": "I'm afraid of everything.",
+      "exampleTranslation": "Yo le tengo miedo a todo.",
+      "audio": "audio/afraid.word.m4a",
+      "exampleAudio": "audio/afraid.sentence.m4a"
+    },
+    {
+      "id": "en-es.sun",
+      "term": "sun",
+      "translations": [
+        "sol"
+      ],
+      "example": "What time does the sun set?",
+      "exampleTranslation": "¿A qué hora se pone el sol?",
+      "audio": "audio/sun.word.m4a",
+      "exampleAudio": "audio/sun.sentence.m4a"
+    },
+    {
+      "id": "en-es.egg",
+      "term": "egg",
+      "translations": [
+        "huevo"
+      ],
+      "example": "I eat an egg every morning.",
+      "exampleTranslation": "Yo como un huevo cada mañana.",
+      "audio": "audio/egg.word.m4a",
+      "exampleAudio": "audio/egg.sentence.m4a"
+    },
+    {
+      "id": "en-es.coffee",
+      "term": "coffee",
+      "translations": [
+        "café"
+      ],
+      "example": "I like black coffee.",
+      "exampleTranslation": "A mí me gusta el café solo.",
+      "audio": "audio/coffee.word.m4a",
+      "exampleAudio": "audio/coffee.sentence.m4a"
+    },
+    {
       "id": "en-es.dangerous",
       "term": "dangerous",
       "translations": [
@@ -4475,6 +6286,206 @@
       "exampleTranslation": "Es una época peligrosa.",
       "audio": "audio/dangerous.word.m4a",
       "exampleAudio": "audio/dangerous.sentence.m4a"
+    },
+    {
+      "id": "en-es.gift",
+      "term": "gift",
+      "translations": [
+        "regalo"
+      ],
+      "example": "This gift is for you.",
+      "exampleTranslation": "Este regalo es para ti.",
+      "audio": "audio/gift.word.m4a",
+      "exampleAudio": "audio/gift.sentence.m4a"
+    },
+    {
+      "id": "en-es.mouth",
+      "term": "mouth",
+      "translations": [
+        "boca"
+      ],
+      "example": "Open your mouth, please.",
+      "exampleTranslation": "Abre la boca, por favor.",
+      "audio": "audio/mouth.word.m4a",
+      "exampleAudio": "audio/mouth.sentence.m4a"
+    },
+    {
+      "id": "en-es.square",
+      "term": "square",
+      "translations": [
+        "cuadrado"
+      ],
+      "example": "This box is square.",
+      "exampleTranslation": "Esta caja es cuadrada.",
+      "audio": "audio/square.word.m4a",
+      "exampleAudio": "audio/square.sentence.m4a"
+    },
+    {
+      "id": "en-es.shoe",
+      "term": "shoe",
+      "translations": [
+        "zapato"
+      ],
+      "example": "What's his shoe size?",
+      "exampleTranslation": "¿Qué número de zapato usa él?",
+      "audio": "audio/shoe.word.m4a",
+      "exampleAudio": "audio/shoe.sentence.m4a"
+    },
+    {
+      "id": "en-es.cup",
+      "term": "cup",
+      "translations": [
+        "taza"
+      ],
+      "example": "The cup is full!",
+      "exampleTranslation": "¡La taza está llena!",
+      "audio": "audio/cup.word.m4a",
+      "exampleAudio": "audio/cup.sentence.m4a"
+    },
+    {
+      "id": "en-es.finger",
+      "term": "finger",
+      "translations": [
+        "dedo"
+      ],
+      "example": "I cut my finger yesterday.",
+      "exampleTranslation": "Yo me corté el dedo ayer.",
+      "audio": "audio/finger.word.m4a",
+      "exampleAudio": "audio/finger.sentence.m4a"
+    },
+    {
+      "id": "en-es.forest",
+      "term": "forest",
+      "translations": [
+        "bosque"
+      ],
+      "example": "There are many trees in the forest.",
+      "exampleTranslation": "Hay muchos árboles en el bosque.",
+      "audio": "audio/forest.word.m4a",
+      "exampleAudio": "audio/forest.sentence.m4a"
+    },
+    {
+      "id": "en-es.bridge",
+      "term": "bridge",
+      "translations": [
+        "puente"
+      ],
+      "example": "We're near the bridge.",
+      "exampleTranslation": "Nosotros estamos cerca del puente.",
+      "audio": "audio/bridge.word.m4a",
+      "exampleAudio": "audio/bridge.sentence.m4a"
+    },
+    {
+      "id": "en-es.ice",
+      "term": "ice",
+      "translations": [
+        "hielo"
+      ],
+      "example": "Do you have any ice?",
+      "exampleTranslation": "¿Tienes tú hielo?",
+      "audio": "audio/ice.word.m4a",
+      "exampleAudio": "audio/ice.sentence.m4a"
+    },
+    {
+      "id": "en-es.tea",
+      "term": "tea",
+      "translations": [
+        "té"
+      ],
+      "example": "Have you had your tea yet?",
+      "exampleTranslation": "¿Ya tomaste tú tu té?",
+      "audio": "audio/tea.word.m4a",
+      "exampleAudio": "audio/tea.sentence.m4a"
+    },
+    {
+      "id": "en-es.bottle",
+      "term": "bottle",
+      "translations": [
+        "botella"
+      ],
+      "example": "Is there a bottle of water?",
+      "exampleTranslation": "¿Hay una botella de agua?",
+      "audio": "audio/bottle.word.m4a",
+      "exampleAudio": "audio/bottle.sentence.m4a"
+    },
+    {
+      "id": "en-es.fruit",
+      "term": "fruit",
+      "translations": [
+        "fruta"
+      ],
+      "example": "I eat fruit every day.",
+      "exampleTranslation": "Yo como fruta todos los días.",
+      "audio": "audio/fruit.word.m4a",
+      "exampleAudio": "audio/fruit.sentence.m4a"
+    },
+    {
+      "id": "en-es.ear",
+      "term": "ear",
+      "translations": [
+        "oreja",
+        "oído"
+      ],
+      "example": "My ear hurts.",
+      "exampleTranslation": "Me duele el oído.",
+      "audio": "audio/ear.word.m4a",
+      "exampleAudio": "audio/ear.sentence.m4a"
+    },
+    {
+      "id": "en-es.cat",
+      "term": "cat",
+      "translations": [
+        "gato"
+      ],
+      "example": "You're a good cat.",
+      "exampleTranslation": "Tú eres un buen gato.",
+      "audio": "audio/cat.word.m4a",
+      "exampleAudio": "audio/cat.sentence.m4a"
+    },
+    {
+      "id": "en-es.kiss",
+      "term": "kiss",
+      "translations": [
+        "beso",
+        "besar"
+      ],
+      "example": "Give me a kiss.",
+      "exampleTranslation": "Dame un beso.",
+      "audio": "audio/kiss.word.m4a",
+      "exampleAudio": "audio/kiss.sentence.m4a"
+    },
+    {
+      "id": "en-es.plate",
+      "term": "plate",
+      "translations": [
+        "plato"
+      ],
+      "example": "Can I take your plate?",
+      "exampleTranslation": "¿Puedo yo llevarme tu plato?",
+      "audio": "audio/plate.word.m4a",
+      "exampleAudio": "audio/plate.sentence.m4a"
+    },
+    {
+      "id": "en-es.sad",
+      "term": "sad",
+      "translations": [
+        "triste"
+      ],
+      "example": "Why are you sad?",
+      "exampleTranslation": "¿Por qué estás tú triste?",
+      "audio": "audio/sad.word.m4a",
+      "exampleAudio": "audio/sad.sentence.m4a"
+    },
+    {
+      "id": "en-es.circle",
+      "term": "circle",
+      "translations": [
+        "círculo"
+      ],
+      "example": "Draw a circle.",
+      "exampleTranslation": "Dibuja un círculo.",
+      "audio": "audio/circle.word.m4a",
+      "exampleAudio": "audio/circle.sentence.m4a"
     },
     {
       "id": "en-es.sick",
@@ -4488,6 +6499,256 @@
       "exampleAudio": "audio/sick.sentence.m4a"
     },
     {
+      "id": "en-es.joke",
+      "term": "joke",
+      "translations": [
+        "chiste",
+        "broma"
+      ],
+      "example": "That was a funny joke.",
+      "exampleTranslation": "Ese fue un chiste gracioso.",
+      "audio": "audio/joke.word.m4a",
+      "exampleAudio": "audio/joke.sentence.m4a"
+    },
+    {
+      "id": "en-es.sky",
+      "term": "sky",
+      "translations": [
+        "cielo"
+      ],
+      "example": "The sky is very blue today.",
+      "exampleTranslation": "El cielo está muy azul hoy.",
+      "audio": "audio/sky.word.m4a",
+      "exampleAudio": "audio/sky.sentence.m4a"
+    },
+    {
+      "id": "en-es.hat",
+      "term": "hat",
+      "translations": [
+        "sombrero",
+        "gorro"
+      ],
+      "example": "I like your hat.",
+      "exampleTranslation": "A mí me gusta tu sombrero.",
+      "audio": "audio/hat.word.m4a",
+      "exampleAudio": "audio/hat.sentence.m4a"
+    },
+    {
+      "id": "en-es.milk",
+      "term": "milk",
+      "translations": [
+        "leche"
+      ],
+      "example": "I drink whole milk.",
+      "exampleTranslation": "Yo bebo leche entera.",
+      "audio": "audio/milk.word.m4a",
+      "exampleAudio": "audio/milk.sentence.m4a"
+    },
+    {
+      "id": "en-es.angry",
+      "term": "angry",
+      "translations": [
+        "enojado",
+        "enfadado"
+      ],
+      "example": "I'm never angry.",
+      "exampleTranslation": "Yo nunca estoy enojado.",
+      "audio": "audio/angry.word.m4a",
+      "exampleAudio": "audio/angry.sentence.m4a"
+    },
+    {
+      "id": "en-es.breakfast",
+      "term": "breakfast",
+      "translations": [
+        "desayuno"
+      ],
+      "example": "What do you eat for breakfast?",
+      "exampleTranslation": "¿Qué comes tú en el desayuno?",
+      "audio": "audio/breakfast.word.m4a",
+      "exampleAudio": "audio/breakfast.sentence.m4a"
+    },
+    {
+      "id": "en-es.yellow",
+      "term": "yellow",
+      "translations": [
+        "amarillo"
+      ],
+      "example": "The sun is yellow.",
+      "exampleTranslation": "El sol es amarillo.",
+      "audio": "audio/yellow.word.m4a",
+      "exampleAudio": "audio/yellow.sentence.m4a"
+    },
+    {
+      "id": "en-es.gray",
+      "term": "gray",
+      "translations": [
+        "gris"
+      ],
+      "example": "The sky is gray today.",
+      "exampleTranslation": "El cielo está gris hoy.",
+      "audio": "audio/gray.word.m4a",
+      "exampleAudio": "audio/gray.sentence.m4a"
+    },
+    {
+      "id": "en-es.boss",
+      "term": "boss",
+      "translations": [
+        "jefe",
+        "jefa"
+      ],
+      "example": "I never see my boss.",
+      "exampleTranslation": "Yo nunca veo a mi jefe.",
+      "audio": "audio/boss.word.m4a",
+      "exampleAudio": "audio/boss.sentence.m4a"
+    },
+    {
+      "id": "en-es.coat",
+      "term": "coat",
+      "translations": [
+        "abrigo"
+      ],
+      "example": "Take your coat, it's cold.",
+      "exampleTranslation": "Lleva tu abrigo, hace frío.",
+      "audio": "audio/coat.word.m4a",
+      "exampleAudio": "audio/coat.sentence.m4a"
+    },
+    {
+      "id": "en-es.pocket",
+      "term": "pocket",
+      "translations": [
+        "bolsillo"
+      ],
+      "example": "My phone is in my pocket.",
+      "exampleTranslation": "Mi teléfono está en mi bolsillo.",
+      "audio": "audio/pocket.word.m4a",
+      "exampleAudio": "audio/pocket.sentence.m4a"
+    },
+    {
+      "id": "en-es.lucky",
+      "term": "lucky",
+      "translations": [
+        "afortunado",
+        "con suerte"
+      ],
+      "example": "You are very lucky.",
+      "exampleTranslation": "Tú eres muy afortunado.",
+      "audio": "audio/lucky.word.m4a",
+      "exampleAudio": "audio/lucky.sentence.m4a"
+    },
+    {
+      "id": "en-es.meat",
+      "term": "meat",
+      "translations": [
+        "carne"
+      ],
+      "example": "I don't eat meat.",
+      "exampleTranslation": "Yo no como carne.",
+      "audio": "audio/meat.word.m4a",
+      "exampleAudio": "audio/meat.sentence.m4a"
+    },
+    {
+      "id": "en-es.shirt",
+      "term": "shirt",
+      "translations": [
+        "camisa"
+      ],
+      "example": "Put on a shirt.",
+      "exampleTranslation": "Ponte una camisa.",
+      "audio": "audio/shirt.word.m4a",
+      "exampleAudio": "audio/shirt.sentence.m4a"
+    },
+    {
+      "id": "en-es.brown",
+      "term": "brown",
+      "translations": [
+        "marrón"
+      ],
+      "example": "She has brown eyes.",
+      "exampleTranslation": "Ella tiene los ojos marrones.",
+      "audio": "audio/brown.word.m4a",
+      "exampleAudio": "audio/brown.sentence.m4a"
+    },
+    {
+      "id": "en-es.snow",
+      "term": "snow",
+      "translations": [
+        "nieve",
+        "nevar"
+      ],
+      "example": "Children love the snow.",
+      "exampleTranslation": "A los niños les encanta la nieve.",
+      "audio": "audio/snow.word.m4a",
+      "exampleAudio": "audio/snow.sentence.m4a"
+    },
+    {
+      "id": "en-es.bike",
+      "term": "bike",
+      "translations": [
+        "bicicleta",
+        "bici"
+      ],
+      "example": "The boy doesn't have a bike.",
+      "exampleTranslation": "El chico no tiene bicicleta.",
+      "audio": "audio/bike.word.m4a",
+      "exampleAudio": "audio/bike.sentence.m4a"
+    },
+    {
+      "id": "en-es.storm",
+      "term": "storm",
+      "translations": [
+        "tormenta"
+      ],
+      "example": "A big storm is coming.",
+      "exampleTranslation": "Viene una gran tormenta.",
+      "audio": "audio/storm.word.m4a",
+      "exampleAudio": "audio/storm.sentence.m4a"
+    },
+    {
+      "id": "en-es.tooth",
+      "term": "tooth",
+      "translations": [
+        "diente"
+      ],
+      "example": "This tooth hurts.",
+      "exampleTranslation": "Me duele este diente.",
+      "audio": "audio/tooth.word.m4a",
+      "exampleAudio": "audio/tooth.sentence.m4a"
+    },
+    {
+      "id": "en-es.cloud",
+      "term": "cloud",
+      "translations": [
+        "nube"
+      ],
+      "example": "There is not a cloud in the sky.",
+      "exampleTranslation": "No hay ni una nube en el cielo.",
+      "audio": "audio/cloud.word.m4a",
+      "exampleAudio": "audio/cloud.sentence.m4a"
+    },
+    {
+      "id": "en-es.nose",
+      "term": "nose",
+      "translations": [
+        "nariz"
+      ],
+      "example": "My nose is cold.",
+      "exampleTranslation": "Mi nariz está fría.",
+      "audio": "audio/nose.word.m4a",
+      "exampleAudio": "audio/nose.sentence.m4a"
+    },
+    {
+      "id": "en-es.pink",
+      "term": "pink",
+      "translations": [
+        "rosa",
+        "rosado"
+      ],
+      "example": "I like the pink dress.",
+      "exampleTranslation": "A mí me gusta el vestido rosa.",
+      "audio": "audio/pink.word.m4a",
+      "exampleAudio": "audio/pink.sentence.m4a"
+    },
+    {
       "id": "en-es.loud",
       "term": "loud",
       "translations": [
@@ -4499,6 +6760,96 @@
       "exampleTranslation": "Yo oí un golpe fuerte.",
       "audio": "audio/loud.word.m4a",
       "exampleAudio": "audio/loud.sentence.m4a"
+    },
+    {
+      "id": "en-es.jacket",
+      "term": "jacket",
+      "translations": [
+        "chaqueta",
+        "campera"
+      ],
+      "example": "This jacket is too big.",
+      "exampleTranslation": "Esta chaqueta es demasiado grande.",
+      "audio": "audio/jacket.word.m4a",
+      "exampleAudio": "audio/jacket.sentence.m4a"
+    },
+    {
+      "id": "en-es.bread",
+      "term": "bread",
+      "translations": [
+        "pan"
+      ],
+      "example": "I want some bread, please.",
+      "exampleTranslation": "Yo quiero pan, por favor.",
+      "audio": "audio/bread.word.m4a",
+      "exampleAudio": "audio/bread.sentence.m4a"
+    },
+    {
+      "id": "en-es.chicken",
+      "term": "chicken",
+      "translations": [
+        "pollo"
+      ],
+      "example": "I like chicken.",
+      "exampleTranslation": "A mí me gusta el pollo.",
+      "audio": "audio/chicken.word.m4a",
+      "exampleAudio": "audio/chicken.sentence.m4a"
+    },
+    {
+      "id": "en-es.cousin",
+      "term": "cousin",
+      "translations": [
+        "primo",
+        "prima"
+      ],
+      "example": "My cousin lives in another city.",
+      "exampleTranslation": "Mi primo vive en otra ciudad.",
+      "audio": "audio/cousin.word.m4a",
+      "exampleAudio": "audio/cousin.sentence.m4a"
+    },
+    {
+      "id": "en-es.orange",
+      "term": "orange",
+      "translations": [
+        "naranja"
+      ],
+      "example": "My bag is orange.",
+      "exampleTranslation": "Mi bolso es naranja.",
+      "audio": "audio/orange.word.m4a",
+      "exampleAudio": "audio/orange.sentence.m4a"
+    },
+    {
+      "id": "en-es.grandmother",
+      "term": "grandmother",
+      "translations": [
+        "abuela"
+      ],
+      "example": "My grandmother is a beautiful woman.",
+      "exampleTranslation": "Mi abuela es una mujer hermosa.",
+      "audio": "audio/grandmother.word.m4a",
+      "exampleAudio": "audio/grandmother.sentence.m4a"
+    },
+    {
+      "id": "en-es.uncle",
+      "term": "uncle",
+      "translations": [
+        "tío"
+      ],
+      "example": "I don't see my uncle very often.",
+      "exampleTranslation": "Yo no veo a mi tío muy a menudo.",
+      "audio": "audio/uncle.word.m4a",
+      "exampleAudio": "audio/uncle.sentence.m4a"
+    },
+    {
+      "id": "en-es.aunt",
+      "term": "aunt",
+      "translations": [
+        "tía"
+      ],
+      "example": "My aunt makes great food.",
+      "exampleTranslation": "Mi tía hace una comida estupenda.",
+      "audio": "audio/aunt.word.m4a",
+      "exampleAudio": "audio/aunt.sentence.m4a"
     }
   ],
   "chapters": [
@@ -4506,8 +6857,13 @@
       "id": "connectors.1",
       "title": "Conectores y palabras comodín 1",
       "wordIds": [
+        "en-es.so",
+        "en-es.if",
+        "en-es.all",
         "en-es.more",
         "en-es.when",
+        "en-es.about",
+        "en-es.some",
         "en-es.very",
         "en-es.other",
         "en-es.way",
@@ -4520,18 +6876,19 @@
         "en-es.where",
         "en-es.even",
         "en-es.thing",
-        "en-es.many",
-        "en-es.too",
-        "en-es.own",
-        "en-es.really",
-        "en-es.both",
-        "en-es.still"
+        "en-es.many"
       ]
     },
     {
       "id": "verbs.1",
       "title": "Verbos 1",
       "wordIds": [
+        "en-es.go",
+        "en-es.get",
+        "en-es.see",
+        "en-es.know",
+        "en-es.like",
+        "en-es.make",
         "en-es.use",
         "en-es.take",
         "en-es.come",
@@ -4545,13 +6902,7 @@
         "en-es.put",
         "en-es.change",
         "en-es.help",
-        "en-es.meet",
-        "en-es.leave",
-        "en-es.end",
-        "en-es.start",
-        "en-es.live",
-        "en-es.let",
-        "en-es.seem"
+        "en-es.meet"
       ]
     },
     {
@@ -4565,6 +6916,7 @@
         "en-es.right.correct",
         "en-es.long",
         "en-es.same",
+        "en-es.great",
         "en-es.old",
         "en-es.high",
         "en-es.little",
@@ -4576,19 +6928,21 @@
         "en-es.clear",
         "en-es.young",
         "en-es.bad",
-        "en-es.sure",
-        "en-es.hard"
+        "en-es.low"
       ]
     },
     {
       "id": "when.1",
       "title": "Cuándo 1",
       "wordIds": [
+        "en-es.now",
+        "en-es.then",
         "en-es.first",
         "en-es.after",
         "en-es.second",
         "en-es.last",
         "en-es.before",
+        "en-es.late",
         "en-es.next",
         "en-es.never",
         "en-es.again",
@@ -4597,7 +6951,9 @@
         "en-es.always",
         "en-es.early",
         "en-es.until",
+        "en-es.once",
         "en-es.often",
+        "en-es.ever",
         "en-es.soon",
         "en-es.already",
         "en-es.ago",
@@ -4609,27 +6965,10 @@
       ]
     },
     {
-      "id": "school.1",
-      "title": "Escuela y estudio 1",
-      "wordIds": [
-        "en-es.number",
-        "en-es.write",
-        "en-es.school",
-        "en-es.book",
-        "en-es.read",
-        "en-es.class",
-        "en-es.history",
-        "en-es.learn",
-        "en-es.story",
-        "en-es.paper",
-        "en-es.teacher",
-        "en-es.teach"
-      ]
-    },
-    {
       "id": "talk.1",
       "title": "Hablar y preguntar 1",
       "wordIds": [
+        "en-es.say",
         "en-es.tell",
         "en-es.call",
         "en-es.show",
@@ -4637,46 +6976,79 @@
         "en-es.talk",
         "en-es.hear",
         "en-es.word",
+        "en-es.yes",
         "en-es.question",
         "en-es.thank",
         "en-es.speak",
         "en-es.phone",
+        "en-es.describe",
+        "en-es.explain",
         "en-es.answer",
         "en-es.letter",
         "en-es.agree",
-        "en-es.news",
-        "en-es.listen",
-        "en-es.ring.sound"
+        "en-es.mention",
+        "en-es.please"
       ]
     },
     {
-      "id": "where.1",
-      "title": "Dónde 1",
+      "id": "money-work.1",
+      "title": "Dinero y trabajo 1",
       "wordIds": [
-        "en-es.back.return",
-        "en-es.here",
-        "en-es.right.side",
-        "en-es.around",
-        "en-es.under",
-        "en-es.far",
-        "en-es.side",
-        "en-es.across",
-        "en-es.toward",
-        "en-es.near",
-        "en-es.above",
-        "en-es.behind",
-        "en-es.outside",
-        "en-es.inside",
-        "en-es.below",
-        "en-es.beyond",
-        "en-es.middle"
+        "en-es.company",
+        "en-es.problem",
+        "en-es.work",
+        "en-es.market",
+        "en-es.pay",
+        "en-es.money",
+        "en-es.office",
+        "en-es.job",
+        "en-es.buy",
+        "en-es.business",
+        "en-es.cost",
+        "en-es.spend",
+        "en-es.price",
+        "en-es.sale",
+        "en-es.law",
+        "en-es.sell",
+        "en-es.war",
+        "en-es.shop",
+        "en-es.bank",
+        "en-es.customer"
+      ]
+    },
+    {
+      "id": "people.1",
+      "title": "Personas y familia 1",
+      "wordIds": [
+        "en-es.group",
+        "en-es.family",
+        "en-es.people",
+        "en-es.man",
+        "en-es.child",
+        "en-es.person",
+        "en-es.member",
+        "en-es.woman",
+        "en-es.name",
+        "en-es.friend",
+        "en-es.mother",
+        "en-es.team",
+        "en-es.girl",
+        "en-es.father",
+        "en-es.someone",
+        "en-es.police",
+        "en-es.boy",
+        "en-es.couple",
+        "en-es.wife",
+        "en-es.son"
       ]
     },
     {
       "id": "mind.1",
       "title": "Mente y emociones 1",
       "wordIds": [
+        "en-es.think",
         "en-es.mean",
+        "en-es.idea",
         "en-es.feel",
         "en-es.love",
         "en-es.decide",
@@ -4689,16 +7061,75 @@
         "en-es.enjoy",
         "en-es.happy",
         "en-es.wish",
+        "en-es.surprise",
+        "en-es.realize",
         "en-es.worry",
-        "en-es.sorry",
-        "en-es.fear",
-        "en-es.dream"
+        "en-es.forget",
+        "en-es.sorry"
+      ]
+    },
+    {
+      "id": "where.1",
+      "title": "Dónde 1",
+      "wordIds": [
+        "en-es.up",
+        "en-es.back.return",
+        "en-es.here",
+        "en-es.right.side",
+        "en-es.down",
+        "en-es.around",
+        "en-es.under",
+        "en-es.far",
+        "en-es.side",
+        "en-es.across",
+        "en-es.toward",
+        "en-es.near",
+        "en-es.above",
+        "en-es.front",
+        "en-es.behind",
+        "en-es.outside",
+        "en-es.inside",
+        "en-es.below",
+        "en-es.beyond",
+        "en-es.middle",
+        "en-es.ahead"
+      ]
+    },
+    {
+      "id": "school.1",
+      "title": "Escuela y estudio 1",
+      "wordIds": [
+        "en-es.number",
+        "en-es.study",
+        "en-es.example",
+        "en-es.student",
+        "en-es.write",
+        "en-es.information",
+        "en-es.school",
+        "en-es.book",
+        "en-es.read",
+        "en-es.class",
+        "en-es.history",
+        "en-es.learn",
+        "en-es.story",
+        "en-es.test",
+        "en-es.list",
+        "en-es.language",
+        "en-es.paper",
+        "en-es.page",
+        "en-es.teacher",
+        "en-es.teach",
+        "en-es.science",
+        "en-es.university",
+        "en-es.count",
+        "en-es.lesson"
       ]
     },
     {
       "id": "time.1",
       "title": "Tiempo 1",
       "wordIds": [
+        "en-es.time",
         "en-es.year",
         "en-es.day",
         "en-es.week",
@@ -4722,36 +7153,36 @@
       ]
     },
     {
-      "id": "money-work.1",
-      "title": "Dinero y trabajo 1",
+      "id": "body.1",
+      "title": "Cuerpo y salud 1",
       "wordIds": [
-        "en-es.company",
-        "en-es.problem",
-        "en-es.work",
-        "en-es.pay",
-        "en-es.money",
-        "en-es.office",
-        "en-es.job",
-        "en-es.buy",
-        "en-es.spend",
-        "en-es.price",
-        "en-es.law",
-        "en-es.sell",
-        "en-es.war",
-        "en-es.shop",
-        "en-es.bank",
-        "en-es.save",
-        "en-es.poor",
-        "en-es.card",
-        "en-es.rich",
-        "en-es.cheap",
-        "en-es.expensive"
+        "en-es.back.body",
+        "en-es.life",
+        "en-es.hand",
+        "en-es.face",
+        "en-es.head",
+        "en-es.eye",
+        "en-es.body",
+        "en-es.die",
+        "en-es.patient",
+        "en-es.health",
+        "en-es.death",
+        "en-es.rest",
+        "en-es.foot",
+        "en-es.arm",
+        "en-es.laugh",
+        "en-es.heart",
+        "en-es.doctor",
+        "en-es.hospital",
+        "en-es.sleep",
+        "en-es.touch"
       ]
     },
     {
       "id": "places.1",
       "title": "Lugares y viajes 1",
       "wordIds": [
+        "en-es.area",
         "en-es.place",
         "en-es.train",
         "en-es.world",
@@ -4765,40 +7196,21 @@
         "en-es.space",
         "en-es.road",
         "en-es.travel",
+        "en-es.station",
+        "en-es.arrive",
         "en-es.street",
+        "en-es.hotel",
         "en-es.mile",
         "en-es.bus",
         "en-es.village",
         "en-es.church",
-        "en-es.trip"
-      ]
-    },
-    {
-      "id": "people.1",
-      "title": "Personas y familia 1",
-      "wordIds": [
-        "en-es.family",
-        "en-es.people",
-        "en-es.man",
-        "en-es.child",
-        "en-es.member",
-        "en-es.woman",
-        "en-es.friend",
-        "en-es.mother",
-        "en-es.team",
-        "en-es.girl",
-        "en-es.father",
-        "en-es.someone",
-        "en-es.boy",
-        "en-es.wife",
-        "en-es.son",
-        "en-es.everyone",
-        "en-es.guy",
-        "en-es.marry",
-        "en-es.husband",
-        "en-es.brother",
-        "en-es.baby",
-        "en-es.sister"
+        "en-es.trip",
+        "en-es.ride",
+        "en-es.ship",
+        "en-es.plane",
+        "en-es.boat",
+        "en-es.bridge",
+        "en-es.bike"
       ]
     },
     {
@@ -4811,6 +7223,7 @@
         "en-es.film",
         "en-es.party",
         "en-es.computer",
+        "en-es.win",
         "en-es.game",
         "en-es.sport",
         "en-es.draw",
@@ -4819,67 +7232,73 @@
         "en-es.picture",
         "en-es.paint",
         "en-es.television",
+        "en-es.player",
+        "en-es.match",
         "en-es.sing",
+        "en-es.fun",
+        "en-es.radio",
+        "en-es.video",
+        "en-es.band",
         "en-es.song",
         "en-es.dance",
         "en-es.newspaper",
-        "en-es.magazine"
+        "en-es.magazine",
+        "en-es.gift"
       ]
     },
     {
-      "id": "home-food.1",
-      "title": "Casa y comida 1",
+      "id": "home.1",
+      "title": "Casa 1",
       "wordIds": [
         "en-es.home",
         "en-es.house",
         "en-es.room",
-        "en-es.water",
         "en-es.light.lamp",
-        "en-es.food",
         "en-es.table",
-        "en-es.eat",
         "en-es.door",
-        "en-es.wear",
         "en-es.fire",
-        "en-es.drink",
+        "en-es.key",
         "en-es.bed",
+        "en-es.wall",
         "en-es.window",
         "en-es.floor",
-        "en-es.restaurant",
         "en-es.box",
         "en-es.clean",
         "en-es.seat",
         "en-es.clock",
-        "en-es.ring.jewelry",
-        "en-es.clothes",
-        "en-es.garden"
+        "en-es.garden",
+        "en-es.glass",
+        "en-es.chair",
+        "en-es.kitchen",
+        "en-es.cup",
+        "en-es.bottle",
+        "en-es.plate"
       ]
     },
     {
-      "id": "body.1",
-      "title": "Cuerpo y salud 1",
+      "id": "nature.1",
+      "title": "Naturaleza y animales 1",
       "wordIds": [
-        "en-es.back.body",
-        "en-es.life",
-        "en-es.hand",
-        "en-es.head",
-        "en-es.eye",
-        "en-es.body",
-        "en-es.die",
-        "en-es.death",
-        "en-es.rest",
-        "en-es.foot",
-        "en-es.arm",
-        "en-es.laugh",
-        "en-es.heart",
-        "en-es.doctor",
-        "en-es.sleep",
-        "en-es.touch",
-        "en-es.hair",
-        "en-es.dead",
-        "en-es.weight",
-        "en-es.smile",
-        "en-es.sick"
+        "en-es.air",
+        "en-es.animal",
+        "en-es.plant",
+        "en-es.field",
+        "en-es.tree",
+        "en-es.fish",
+        "en-es.star",
+        "en-es.fly.insect",
+        "en-es.dog",
+        "en-es.rock",
+        "en-es.sea",
+        "en-es.farm",
+        "en-es.mountain",
+        "en-es.horse",
+        "en-es.river",
+        "en-es.bird",
+        "en-es.beach",
+        "en-es.flower",
+        "en-es.forest",
+        "en-es.cat"
       ]
     },
     {
@@ -4891,49 +7310,258 @@
         "en-es.top",
         "en-es.black",
         "en-es.white",
+        "en-es.round",
+        "en-es.size",
         "en-es.red",
         "en-es.blue",
         "en-es.dark",
         "en-es.green",
         "en-es.shape",
+        "en-es.flat",
         "en-es.edge",
-        "en-es.corner"
+        "en-es.corner",
+        "en-es.square",
+        "en-es.circle",
+        "en-es.yellow",
+        "en-es.gray",
+        "en-es.brown",
+        "en-es.pink",
+        "en-es.orange"
       ]
     },
     {
-      "id": "nature.1",
-      "title": "Naturaleza y animales 1",
+      "id": "food.1",
+      "title": "Comida y bebida 1",
       "wordIds": [
-        "en-es.air",
-        "en-es.animal",
-        "en-es.plant",
-        "en-es.tree",
-        "en-es.fish",
-        "en-es.star",
+        "en-es.water",
+        "en-es.food",
+        "en-es.eat",
+        "en-es.drink",
+        "en-es.restaurant",
+        "en-es.dinner",
+        "en-es.cook",
+        "en-es.coffee",
+        "en-es.lunch",
+        "en-es.egg",
+        "en-es.tea",
+        "en-es.fruit",
+        "en-es.milk",
+        "en-es.breakfast",
+        "en-es.meat",
+        "en-es.bread",
+        "en-es.chicken"
+      ]
+    },
+    {
+      "id": "weather.1",
+      "title": "Clima 1",
+      "wordIds": [
         "en-es.cold",
-        "en-es.fly.insect",
         "en-es.hot",
-        "en-es.dog",
-        "en-es.rock",
-        "en-es.sea"
+        "en-es.wind",
+        "en-es.warm",
+        "en-es.weather",
+        "en-es.rain",
+        "en-es.sun",
+        "en-es.ice",
+        "en-es.sky",
+        "en-es.storm",
+        "en-es.snow",
+        "en-es.cloud"
+      ]
+    },
+    {
+      "id": "clothes.1",
+      "title": "Ropa 1",
+      "wordIds": [
+        "en-es.wear",
+        "en-es.dress",
+        "en-es.ring.jewelry",
+        "en-es.clothes",
+        "en-es.bag",
+        "en-es.shoe",
+        "en-es.hat",
+        "en-es.coat",
+        "en-es.pocket",
+        "en-es.shirt",
+        "en-es.jacket"
+      ]
+    },
+    {
+      "id": "connectors.2",
+      "title": "Conectores y palabras comodín 2",
+      "wordIds": [
+        "en-es.too",
+        "en-es.own",
+        "en-es.really",
+        "en-es.both",
+        "en-es.still",
+        "en-es.why",
+        "en-es.each",
+        "en-es.between",
+        "en-es.while",
+        "en-es.another",
+        "en-es.few",
+        "en-es.something",
+        "en-es.probably",
+        "en-es.however",
+        "en-es.without",
+        "en-es.though",
+        "en-es.less",
+        "en-es.against",
+        "en-es.enough",
+        "en-es.quite"
       ]
     },
     {
       "id": "verbs.2",
       "title": "Verbos 2",
       "wordIds": [
+        "en-es.leave",
+        "en-es.end",
+        "en-es.start",
+        "en-es.live",
+        "en-es.become",
+        "en-es.let",
+        "en-es.seem",
         "en-es.keep",
         "en-es.run",
         "en-es.turn",
         "en-es.move",
         "en-es.bring",
+        "en-es.follow",
         "en-es.open",
         "en-es.hold",
         "en-es.build",
         "en-es.type",
+        "en-es.offer",
+        "en-es.close",
+        "en-es.happen"
+      ]
+    },
+    {
+      "id": "adjectives.2",
+      "title": "Adjetivos 2",
+      "wordIds": [
+        "en-es.sure",
+        "en-es.hard",
+        "en-es.whole",
+        "en-es.special",
+        "en-es.light.weight",
+        "en-es.free",
+        "en-es.easy",
+        "en-es.full",
+        "en-es.short",
+        "en-es.common",
+        "en-es.strong",
+        "en-es.nice",
+        "en-es.simple",
+        "en-es.necessary",
+        "en-es.wrong",
+        "en-es.fast",
+        "en-es.foreign",
+        "en-es.normal",
+        "en-es.wide",
+        "en-es.ready"
+      ]
+    },
+    {
+      "id": "talk.2",
+      "title": "Hablar y preguntar 2",
+      "wordIds": [
+        "en-es.news",
+        "en-es.lie",
+        "en-es.listen",
+        "en-es.voice",
+        "en-es.promise",
+        "en-es.message",
+        "en-es.invite",
+        "en-es.conversation",
+        "en-es.ring.sound",
+        "en-es.advice",
+        "en-es.joke"
+      ]
+    },
+    {
+      "id": "money-work.2",
+      "title": "Dinero y trabajo 2",
+      "wordIds": [
+        "en-es.save",
+        "en-es.poor",
+        "en-es.worker",
+        "en-es.card",
+        "en-es.dollar",
+        "en-es.earn",
+        "en-es.rich",
+        "en-es.cheap",
+        "en-es.expensive",
+        "en-es.boss"
+      ]
+    },
+    {
+      "id": "mind.2",
+      "title": "Mente y emociones 2",
+      "wordIds": [
+        "en-es.fear",
+        "en-es.imagine",
+        "en-es.memory",
+        "en-es.prefer",
+        "en-es.guess",
+        "en-es.dream",
+        "en-es.funny",
+        "en-es.afraid",
+        "en-es.sad",
+        "en-es.angry",
+        "en-es.lucky"
+      ]
+    },
+    {
+      "id": "body.2",
+      "title": "Cuerpo y salud 2",
+      "wordIds": [
+        "en-es.hair",
+        "en-es.dead",
+        "en-es.weight",
+        "en-es.smile",
+        "en-es.blood",
+        "en-es.leg",
+        "en-es.pain",
+        "en-es.mouth",
+        "en-es.finger",
+        "en-es.ear",
+        "en-es.sick",
+        "en-es.tooth",
+        "en-es.nose"
+      ]
+    },
+    {
+      "id": "people.2",
+      "title": "Personas y familia 2",
+      "wordIds": [
+        "en-es.everyone",
+        "en-es.guy",
+        "en-es.marry",
+        "en-es.husband",
+        "en-es.brother",
+        "en-es.baby",
+        "en-es.daughter",
+        "en-es.sister",
+        "en-es.neighbor",
+        "en-es.kiss",
+        "en-es.cousin",
+        "en-es.grandmother",
+        "en-es.uncle",
+        "en-es.aunt"
+      ]
+    },
+    {
+      "id": "verbs.3",
+      "title": "Verbos 3",
+      "wordIds": [
         "en-es.pass",
         "en-es.level",
         "en-es.support",
+        "en-es.lose",
         "en-es.stand",
         "en-es.fall",
         "en-es.send",
@@ -4941,27 +7569,23 @@
         "en-es.grow",
         "en-es.watch",
         "en-es.walk",
-        "en-es.stay"
+        "en-es.stay",
+        "en-es.sit",
+        "en-es.stop",
+        "en-es.return",
+        "en-es.break.pause",
+        "en-es.break.snap",
+        "en-es.reach",
+        "en-es.wait",
+        "en-es.add"
       ]
     },
     {
-      "id": "connectors.2",
-      "title": "Conectores y palabras comodín 2",
+      "id": "connectors.3",
+      "title": "Conectores y palabras comodín 3",
       "wordIds": [
-        "en-es.why",
-        "en-es.each",
-        "en-es.between",
-        "en-es.while",
-        "en-es.another",
-        "en-es.few",
-        "en-es.however",
-        "en-es.without",
-        "en-es.though",
-        "en-es.less",
-        "en-es.against",
-        "en-es.enough",
-        "en-es.quite",
         "en-es.almost",
+        "en-es.actually",
         "en-es.together",
         "en-es.nothing",
         "en-es.several",
@@ -4971,52 +7595,1030 @@
         "en-es.therefore",
         "en-es.instead",
         "en-es.piece",
+        "en-es.except",
         "en-es.quickly",
         "en-es.easily"
       ]
     },
     {
-      "id": "adjectives.2",
-      "title": "Adjetivos 2",
+      "id": "adjectives.3",
+      "title": "Adjetivos 3",
       "wordIds": [
-        "en-es.whole",
-        "en-es.special",
-        "en-es.light.weight",
-        "en-es.free",
-        "en-es.easy",
-        "en-es.full",
-        "en-es.short",
-        "en-es.strong",
-        "en-es.nice",
-        "en-es.wrong",
-        "en-es.fast",
-        "en-es.wide",
-        "en-es.ready",
         "en-es.deep",
         "en-es.beautiful",
+        "en-es.huge",
+        "en-es.famous",
+        "en-es.favorite",
+        "en-es.useful",
         "en-es.safe",
         "en-es.heavy",
+        "en-es.busy",
         "en-es.quiet",
         "en-es.dangerous",
         "en-es.loud"
       ]
     },
     {
-      "id": "verbs.3",
-      "title": "Verbos 3",
+      "id": "verbs.4",
+      "title": "Verbos 4",
       "wordIds": [
-        "en-es.sit",
-        "en-es.stop",
-        "en-es.break.pause",
-        "en-es.break.snap",
-        "en-es.reach",
-        "en-es.wait",
-        "en-es.add",
         "en-es.cut",
         "en-es.join",
         "en-es.pick",
+        "en-es.check",
+        "en-es.finish",
+        "en-es.drop",
+        "en-es.notice",
+        "en-es.hit",
+        "en-es.catch",
+        "en-es.fail",
+        "en-es.enter",
+        "en-es.pull",
+        "en-es.fill",
         "en-es.throw",
-        "en-es.fly.move"
+        "en-es.push",
+        "en-es.fly.move",
+        "en-es.fix",
+        "en-es.remove"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "connectors",
+      "title": "Conectores y palabras comodín",
+      "subtitle": "Para unir tus ideas",
+      "parts": [
+        {
+          "id": "connectors.1",
+          "wordIds": [
+            "en-es.so",
+            "en-es.if",
+            "en-es.all",
+            "en-es.more",
+            "en-es.when",
+            "en-es.about",
+            "en-es.some",
+            "en-es.very",
+            "en-es.other",
+            "en-es.way",
+            "en-es.also",
+            "en-es.only",
+            "en-es.how",
+            "en-es.most"
+          ]
+        },
+        {
+          "id": "connectors.2",
+          "wordIds": [
+            "en-es.much",
+            "en-es.because",
+            "en-es.where",
+            "en-es.even",
+            "en-es.thing",
+            "en-es.many",
+            "en-es.too",
+            "en-es.own",
+            "en-es.really",
+            "en-es.both",
+            "en-es.still",
+            "en-es.why",
+            "en-es.each",
+            "en-es.between"
+          ]
+        },
+        {
+          "id": "connectors.3",
+          "wordIds": [
+            "en-es.while",
+            "en-es.another",
+            "en-es.few",
+            "en-es.something",
+            "en-es.probably",
+            "en-es.however",
+            "en-es.without",
+            "en-es.though",
+            "en-es.less",
+            "en-es.against",
+            "en-es.enough",
+            "en-es.quite",
+            "en-es.almost"
+          ]
+        },
+        {
+          "id": "connectors.4",
+          "wordIds": [
+            "en-es.actually",
+            "en-es.together",
+            "en-es.nothing",
+            "en-es.several",
+            "en-es.perhaps",
+            "en-es.maybe",
+            "en-es.everything",
+            "en-es.therefore",
+            "en-es.instead",
+            "en-es.piece",
+            "en-es.except",
+            "en-es.quickly",
+            "en-es.easily"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "Verbos",
+      "subtitle": "Lo que haces cada día",
+      "parts": [
+        {
+          "id": "verbs.1",
+          "wordIds": [
+            "en-es.go",
+            "en-es.get",
+            "en-es.see",
+            "en-es.know",
+            "en-es.like",
+            "en-es.make",
+            "en-es.use",
+            "en-es.take",
+            "en-es.come",
+            "en-es.look",
+            "en-es.want",
+            "en-es.give",
+            "en-es.find",
+            "en-es.plan",
+            "en-es.need",
+            "en-es.try",
+            "en-es.put",
+            "en-es.change",
+            "en-es.help",
+            "en-es.meet"
+          ]
+        },
+        {
+          "id": "verbs.2",
+          "wordIds": [
+            "en-es.leave",
+            "en-es.end",
+            "en-es.start",
+            "en-es.live",
+            "en-es.become",
+            "en-es.let",
+            "en-es.seem",
+            "en-es.keep",
+            "en-es.run",
+            "en-es.turn",
+            "en-es.move",
+            "en-es.bring",
+            "en-es.follow",
+            "en-es.open",
+            "en-es.hold",
+            "en-es.build",
+            "en-es.type",
+            "en-es.offer",
+            "en-es.close",
+            "en-es.happen"
+          ]
+        },
+        {
+          "id": "verbs.3",
+          "wordIds": [
+            "en-es.pass",
+            "en-es.level",
+            "en-es.support",
+            "en-es.lose",
+            "en-es.stand",
+            "en-es.fall",
+            "en-es.send",
+            "en-es.allow",
+            "en-es.grow",
+            "en-es.watch",
+            "en-es.walk",
+            "en-es.stay",
+            "en-es.sit",
+            "en-es.stop",
+            "en-es.return",
+            "en-es.break.pause",
+            "en-es.break.snap",
+            "en-es.reach",
+            "en-es.wait"
+          ]
+        },
+        {
+          "id": "verbs.4",
+          "wordIds": [
+            "en-es.add",
+            "en-es.cut",
+            "en-es.join",
+            "en-es.pick",
+            "en-es.check",
+            "en-es.finish",
+            "en-es.drop",
+            "en-es.notice",
+            "en-es.hit",
+            "en-es.catch",
+            "en-es.fail",
+            "en-es.enter",
+            "en-es.pull",
+            "en-es.fill",
+            "en-es.throw",
+            "en-es.push",
+            "en-es.fly.move",
+            "en-es.fix",
+            "en-es.remove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "title": "Adjetivos",
+      "subtitle": "Cómo son las cosas",
+      "parts": [
+        {
+          "id": "adjectives.1",
+          "wordIds": [
+            "en-es.different",
+            "en-es.good",
+            "en-es.new",
+            "en-es.important",
+            "en-es.right.correct",
+            "en-es.long",
+            "en-es.same",
+            "en-es.great",
+            "en-es.old",
+            "en-es.high",
+            "en-es.little",
+            "en-es.big",
+            "en-es.kind"
+          ]
+        },
+        {
+          "id": "adjectives.2",
+          "wordIds": [
+            "en-es.possible",
+            "en-es.small",
+            "en-es.real",
+            "en-es.clear",
+            "en-es.young",
+            "en-es.bad",
+            "en-es.low",
+            "en-es.sure",
+            "en-es.hard",
+            "en-es.whole",
+            "en-es.special",
+            "en-es.light.weight",
+            "en-es.free"
+          ]
+        },
+        {
+          "id": "adjectives.3",
+          "wordIds": [
+            "en-es.easy",
+            "en-es.full",
+            "en-es.short",
+            "en-es.common",
+            "en-es.strong",
+            "en-es.nice",
+            "en-es.simple",
+            "en-es.necessary",
+            "en-es.wrong",
+            "en-es.fast",
+            "en-es.foreign",
+            "en-es.normal",
+            "en-es.wide"
+          ]
+        },
+        {
+          "id": "adjectives.4",
+          "wordIds": [
+            "en-es.ready",
+            "en-es.deep",
+            "en-es.beautiful",
+            "en-es.huge",
+            "en-es.famous",
+            "en-es.favorite",
+            "en-es.useful",
+            "en-es.safe",
+            "en-es.heavy",
+            "en-es.busy",
+            "en-es.quiet",
+            "en-es.dangerous",
+            "en-es.loud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "Cuándo",
+      "subtitle": "Antes, después y a veces",
+      "parts": [
+        {
+          "id": "when.1",
+          "wordIds": [
+            "en-es.now",
+            "en-es.then",
+            "en-es.first",
+            "en-es.after",
+            "en-es.second",
+            "en-es.last",
+            "en-es.before",
+            "en-es.late",
+            "en-es.next",
+            "en-es.never",
+            "en-es.again",
+            "en-es.since",
+            "en-es.during",
+            "en-es.always"
+          ]
+        },
+        {
+          "id": "when.2",
+          "wordIds": [
+            "en-es.early",
+            "en-es.until",
+            "en-es.once",
+            "en-es.often",
+            "en-es.ever",
+            "en-es.soon",
+            "en-es.already",
+            "en-es.ago",
+            "en-es.half",
+            "en-es.sometimes",
+            "en-es.finally",
+            "en-es.usually",
+            "en-es.suddenly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "Hablar y preguntar",
+      "subtitle": "Para conversar",
+      "parts": [
+        {
+          "id": "talk.1",
+          "wordIds": [
+            "en-es.say",
+            "en-es.tell",
+            "en-es.call",
+            "en-es.show",
+            "en-es.ask",
+            "en-es.talk",
+            "en-es.hear",
+            "en-es.word",
+            "en-es.yes",
+            "en-es.question",
+            "en-es.thank"
+          ]
+        },
+        {
+          "id": "talk.2",
+          "wordIds": [
+            "en-es.speak",
+            "en-es.phone",
+            "en-es.describe",
+            "en-es.explain",
+            "en-es.answer",
+            "en-es.letter",
+            "en-es.agree",
+            "en-es.mention",
+            "en-es.please",
+            "en-es.news"
+          ]
+        },
+        {
+          "id": "talk.3",
+          "wordIds": [
+            "en-es.lie",
+            "en-es.listen",
+            "en-es.voice",
+            "en-es.promise",
+            "en-es.message",
+            "en-es.invite",
+            "en-es.conversation",
+            "en-es.ring.sound",
+            "en-es.advice",
+            "en-es.joke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Dónde",
+      "subtitle": "Arriba, cerca y alrededor",
+      "parts": [
+        {
+          "id": "where.1",
+          "wordIds": [
+            "en-es.up",
+            "en-es.back.return",
+            "en-es.here",
+            "en-es.right.side",
+            "en-es.down",
+            "en-es.around",
+            "en-es.under",
+            "en-es.far",
+            "en-es.side",
+            "en-es.across",
+            "en-es.toward"
+          ]
+        },
+        {
+          "id": "where.2",
+          "wordIds": [
+            "en-es.near",
+            "en-es.above",
+            "en-es.front",
+            "en-es.behind",
+            "en-es.outside",
+            "en-es.inside",
+            "en-es.below",
+            "en-es.beyond",
+            "en-es.middle",
+            "en-es.ahead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-work",
+      "title": "Dinero y trabajo",
+      "subtitle": "Comprar, pagar y trabajar",
+      "parts": [
+        {
+          "id": "money-work.1",
+          "wordIds": [
+            "en-es.company",
+            "en-es.problem",
+            "en-es.work",
+            "en-es.market",
+            "en-es.pay",
+            "en-es.money",
+            "en-es.office",
+            "en-es.job",
+            "en-es.buy",
+            "en-es.business"
+          ]
+        },
+        {
+          "id": "money-work.2",
+          "wordIds": [
+            "en-es.cost",
+            "en-es.spend",
+            "en-es.price",
+            "en-es.sale",
+            "en-es.law",
+            "en-es.sell",
+            "en-es.war",
+            "en-es.shop",
+            "en-es.bank",
+            "en-es.customer"
+          ]
+        },
+        {
+          "id": "money-work.3",
+          "wordIds": [
+            "en-es.save",
+            "en-es.poor",
+            "en-es.worker",
+            "en-es.card",
+            "en-es.dollar",
+            "en-es.earn",
+            "en-es.rich",
+            "en-es.cheap",
+            "en-es.expensive",
+            "en-es.boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Personas y familia",
+      "subtitle": "La gente de tu vida",
+      "parts": [
+        {
+          "id": "people.1",
+          "wordIds": [
+            "en-es.group",
+            "en-es.family",
+            "en-es.people",
+            "en-es.man",
+            "en-es.child",
+            "en-es.person",
+            "en-es.member",
+            "en-es.woman",
+            "en-es.name",
+            "en-es.friend",
+            "en-es.mother",
+            "en-es.team"
+          ]
+        },
+        {
+          "id": "people.2",
+          "wordIds": [
+            "en-es.girl",
+            "en-es.father",
+            "en-es.someone",
+            "en-es.police",
+            "en-es.boy",
+            "en-es.couple",
+            "en-es.wife",
+            "en-es.son",
+            "en-es.everyone",
+            "en-es.guy",
+            "en-es.marry"
+          ]
+        },
+        {
+          "id": "people.3",
+          "wordIds": [
+            "en-es.husband",
+            "en-es.brother",
+            "en-es.baby",
+            "en-es.daughter",
+            "en-es.sister",
+            "en-es.neighbor",
+            "en-es.kiss",
+            "en-es.cousin",
+            "en-es.grandmother",
+            "en-es.uncle",
+            "en-es.aunt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Tiempo",
+      "subtitle": "Días, meses y momentos",
+      "parts": [
+        {
+          "id": "time.1",
+          "wordIds": [
+            "en-es.time",
+            "en-es.year",
+            "en-es.day",
+            "en-es.week",
+            "en-es.month",
+            "en-es.minute",
+            "en-es.future",
+            "en-es.hour",
+            "en-es.today",
+            "en-es.age",
+            "en-es.night"
+          ]
+        },
+        {
+          "id": "time.2",
+          "wordIds": [
+            "en-es.morning",
+            "en-es.date.calendar",
+            "en-es.date.meeting",
+            "en-es.summer",
+            "en-es.evening",
+            "en-es.yesterday",
+            "en-es.tomorrow",
+            "en-es.season",
+            "en-es.weekend",
+            "en-es.afternoon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "title": "Mente y emociones",
+      "subtitle": "Lo que piensas y sientes",
+      "parts": [
+        {
+          "id": "mind.1",
+          "wordIds": [
+            "en-es.think",
+            "en-es.mean",
+            "en-es.idea",
+            "en-es.feel",
+            "en-es.love",
+            "en-es.decide",
+            "en-es.hope",
+            "en-es.believe",
+            "en-es.reason",
+            "en-es.understand",
+            "en-es.mind"
+          ]
+        },
+        {
+          "id": "mind.2",
+          "wordIds": [
+            "en-es.remember",
+            "en-es.enjoy",
+            "en-es.happy",
+            "en-es.wish",
+            "en-es.surprise",
+            "en-es.realize",
+            "en-es.worry",
+            "en-es.forget",
+            "en-es.sorry",
+            "en-es.fear"
+          ]
+        },
+        {
+          "id": "mind.3",
+          "wordIds": [
+            "en-es.imagine",
+            "en-es.memory",
+            "en-es.prefer",
+            "en-es.guess",
+            "en-es.dream",
+            "en-es.funny",
+            "en-es.afraid",
+            "en-es.sad",
+            "en-es.angry",
+            "en-es.lucky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Escuela y estudio",
+      "subtitle": "Clases, libros y exámenes",
+      "parts": [
+        {
+          "id": "school.1",
+          "wordIds": [
+            "en-es.number",
+            "en-es.study",
+            "en-es.example",
+            "en-es.student",
+            "en-es.write",
+            "en-es.information",
+            "en-es.school",
+            "en-es.book",
+            "en-es.read",
+            "en-es.class",
+            "en-es.history",
+            "en-es.learn"
+          ]
+        },
+        {
+          "id": "school.2",
+          "wordIds": [
+            "en-es.story",
+            "en-es.test",
+            "en-es.list",
+            "en-es.language",
+            "en-es.paper",
+            "en-es.page",
+            "en-es.teacher",
+            "en-es.teach",
+            "en-es.science",
+            "en-es.university",
+            "en-es.count",
+            "en-es.lesson"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Cuerpo y salud",
+      "subtitle": "Tu cuerpo y cómo estás",
+      "parts": [
+        {
+          "id": "body.1",
+          "wordIds": [
+            "en-es.back.body",
+            "en-es.life",
+            "en-es.hand",
+            "en-es.face",
+            "en-es.head",
+            "en-es.eye",
+            "en-es.body",
+            "en-es.die",
+            "en-es.patient",
+            "en-es.health",
+            "en-es.death"
+          ]
+        },
+        {
+          "id": "body.2",
+          "wordIds": [
+            "en-es.rest",
+            "en-es.foot",
+            "en-es.arm",
+            "en-es.laugh",
+            "en-es.heart",
+            "en-es.doctor",
+            "en-es.hospital",
+            "en-es.sleep",
+            "en-es.touch",
+            "en-es.hair",
+            "en-es.dead"
+          ]
+        },
+        {
+          "id": "body.3",
+          "wordIds": [
+            "en-es.weight",
+            "en-es.smile",
+            "en-es.blood",
+            "en-es.leg",
+            "en-es.pain",
+            "en-es.mouth",
+            "en-es.finger",
+            "en-es.ear",
+            "en-es.sick",
+            "en-es.tooth",
+            "en-es.nose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Lugares y viajes",
+      "subtitle": "Moverte por la ciudad y más lejos",
+      "parts": [
+        {
+          "id": "places.1",
+          "wordIds": [
+            "en-es.area",
+            "en-es.place",
+            "en-es.train",
+            "en-es.world",
+            "en-es.country",
+            "en-es.visit",
+            "en-es.center",
+            "en-es.car",
+            "en-es.city",
+            "en-es.town",
+            "en-es.drive",
+            "en-es.space",
+            "en-es.road",
+            "en-es.travel",
+            "en-es.station"
+          ]
+        },
+        {
+          "id": "places.2",
+          "wordIds": [
+            "en-es.arrive",
+            "en-es.street",
+            "en-es.hotel",
+            "en-es.mile",
+            "en-es.bus",
+            "en-es.village",
+            "en-es.church",
+            "en-es.trip",
+            "en-es.ride",
+            "en-es.ship",
+            "en-es.plane",
+            "en-es.boat",
+            "en-es.bridge",
+            "en-es.bike"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arts",
+      "title": "Arte, juegos y ocio",
+      "subtitle": "Música, deporte y diversión",
+      "parts": [
+        {
+          "id": "arts.1",
+          "wordIds": [
+            "en-es.play.game",
+            "en-es.play.instrument",
+            "en-es.music",
+            "en-es.film",
+            "en-es.party",
+            "en-es.computer",
+            "en-es.win",
+            "en-es.game",
+            "en-es.sport",
+            "en-es.draw",
+            "en-es.art",
+            "en-es.park",
+            "en-es.picture",
+            "en-es.paint"
+          ]
+        },
+        {
+          "id": "arts.2",
+          "wordIds": [
+            "en-es.television",
+            "en-es.player",
+            "en-es.match",
+            "en-es.sing",
+            "en-es.fun",
+            "en-es.radio",
+            "en-es.video",
+            "en-es.band",
+            "en-es.song",
+            "en-es.dance",
+            "en-es.newspaper",
+            "en-es.magazine",
+            "en-es.gift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Casa",
+      "subtitle": "Cuartos, muebles y objetos",
+      "parts": [
+        {
+          "id": "home.1",
+          "wordIds": [
+            "en-es.home",
+            "en-es.house",
+            "en-es.room",
+            "en-es.light.lamp",
+            "en-es.table",
+            "en-es.door",
+            "en-es.fire",
+            "en-es.key",
+            "en-es.bed",
+            "en-es.wall",
+            "en-es.window",
+            "en-es.floor"
+          ]
+        },
+        {
+          "id": "home.2",
+          "wordIds": [
+            "en-es.box",
+            "en-es.clean",
+            "en-es.seat",
+            "en-es.clock",
+            "en-es.garden",
+            "en-es.glass",
+            "en-es.chair",
+            "en-es.kitchen",
+            "en-es.cup",
+            "en-es.bottle",
+            "en-es.plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Colores y formas",
+      "subtitle": "Describe lo que ves",
+      "parts": [
+        {
+          "id": "colors.1",
+          "wordIds": [
+            "en-es.line",
+            "en-es.color",
+            "en-es.top",
+            "en-es.black",
+            "en-es.white",
+            "en-es.round",
+            "en-es.size",
+            "en-es.red",
+            "en-es.blue",
+            "en-es.dark",
+            "en-es.green"
+          ]
+        },
+        {
+          "id": "colors.2",
+          "wordIds": [
+            "en-es.shape",
+            "en-es.flat",
+            "en-es.edge",
+            "en-es.corner",
+            "en-es.square",
+            "en-es.circle",
+            "en-es.yellow",
+            "en-es.gray",
+            "en-es.brown",
+            "en-es.pink",
+            "en-es.orange"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "title": "Naturaleza y animales",
+      "subtitle": "El campo, el mar y sus habitantes",
+      "parts": [
+        {
+          "id": "nature.1",
+          "wordIds": [
+            "en-es.air",
+            "en-es.animal",
+            "en-es.plant",
+            "en-es.field",
+            "en-es.tree",
+            "en-es.fish",
+            "en-es.star",
+            "en-es.fly.insect",
+            "en-es.dog",
+            "en-es.rock"
+          ]
+        },
+        {
+          "id": "nature.2",
+          "wordIds": [
+            "en-es.sea",
+            "en-es.farm",
+            "en-es.mountain",
+            "en-es.horse",
+            "en-es.river",
+            "en-es.bird",
+            "en-es.beach",
+            "en-es.flower",
+            "en-es.forest",
+            "en-es.cat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Comida y bebida",
+      "subtitle": "Para pedir, cocinar y comer",
+      "parts": [
+        {
+          "id": "food.1",
+          "wordIds": [
+            "en-es.water",
+            "en-es.food",
+            "en-es.eat",
+            "en-es.drink",
+            "en-es.restaurant",
+            "en-es.dinner",
+            "en-es.cook",
+            "en-es.coffee",
+            "en-es.lunch",
+            "en-es.egg",
+            "en-es.tea",
+            "en-es.fruit",
+            "en-es.milk",
+            "en-es.breakfast",
+            "en-es.meat",
+            "en-es.bread",
+            "en-es.chicken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Clima",
+      "subtitle": "Sol, lluvia y frío",
+      "parts": [
+        {
+          "id": "weather.1",
+          "wordIds": [
+            "en-es.cold",
+            "en-es.hot",
+            "en-es.wind",
+            "en-es.warm",
+            "en-es.weather",
+            "en-es.rain",
+            "en-es.sun",
+            "en-es.ice",
+            "en-es.sky",
+            "en-es.storm",
+            "en-es.snow",
+            "en-es.cloud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "title": "Ropa",
+      "subtitle": "Lo que te pones",
+      "parts": [
+        {
+          "id": "clothes.1",
+          "wordIds": [
+            "en-es.wear",
+            "en-es.dress",
+            "en-es.ring.jewelry",
+            "en-es.clothes",
+            "en-es.bag",
+            "en-es.shoe",
+            "en-es.hat",
+            "en-es.coat",
+            "en-es.pocket",
+            "en-es.shirt",
+            "en-es.jacket"
+          ]
+        }
       ]
     }
   ]

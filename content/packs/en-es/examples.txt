@@ -397,3 +397,209 @@ en-es.shop | lyra | The shop is closed today. | La tienda está cerrada hoy.
 en-es.date.meeting | lyra | I have a date with her tonight. | Yo tengo una cita con ella esta noche.
 en-es.wide | lyra | The river is very wide. | El río es muy ancho.
 en-es.trip | lyra | We took a trip to the sea. | Nosotros hicimos un viaje al mar.
+en-es.go | 10142353 | Go play outside. | Ve a jugar afuera.
+en-es.know | 9041558 | I still don't really know. | Yo todavía no lo sé bien.
+en-es.get | lyra | I need to get a new phone. | Yo necesito conseguir un teléfono nuevo.
+en-es.make | 10114112 | I'll make dinner. | Yo haré la cena.
+en-es.see | 8738181 | I can see the dog. | Yo puedo ver al perro.
+en-es.become | 12065415 | I'd like to become a teacher. | Yo quisiera convertirme en profesor.
+en-es.follow | 10108831 | Would you follow her advice? | ¿Seguirías tú su consejo?
+en-es.happen | 11186210 | It will happen very soon. | Ocurrirá muy pronto.
+en-es.offer | lyra | Can I offer you some coffee? | ¿Puedo yo ofrecerte un café?
+en-es.lose | 11889122 | How can I lose weight fast? | ¿Cómo puedo yo perder peso rápido?
+en-es.check | 10017978 | Give me some time to check. | Dame un poco de tiempo para revisar.
+en-es.finish | 11627115 | Let's finish the first season. | Terminemos la primera temporada.
+en-es.notice | 11591775 | Did you notice? | ¿Lo notaste tú?
+en-es.catch | lyra | Can you catch the ball? | ¿Puedes tú atrapar la pelota?
+en-es.hit | 12421910 | Why did you hit him again? | ¿Por qué lo golpeaste tú otra vez?
+en-es.fail | 12773219 | To fail is to learn. | Fallar es aprender.
+en-es.enter | lyra | Please enter the room. | Por favor, entra en la habitación.
+en-es.pull | lyra | Pull the door to open it. | Jala la puerta para abrirla.
+en-es.push | lyra | Don't push me. | No me empujes.
+en-es.remove | lyra | Please remove your shoes. | Por favor, quítate los zapatos.
+en-es.fill | lyra | Can you fill my glass? | ¿Puedes tú llenar mi vaso?
+en-es.drop | lyra | Don't drop the glass. | No dejes caer el vaso.
+en-es.close | lyra | Please close the window. | Por favor, cierra la ventana.
+en-es.like | 10116947 | I like your advice. | A mí me gusta tu consejo.
+en-es.return | lyra | I need to return this book. | Yo necesito devolver este libro.
+en-es.fix | 11670063 | Let's fix it together. | Arreglémoslo juntos.
+en-es.think | 11610576 | I think about you. | Yo pienso en ti.
+en-es.forget | 12475606 | Did you forget to tell Tom? | ¿Olvidaste tú decírselo a Tom?
+en-es.imagine | lyra | Imagine a big house by the sea. | Imagina una casa grande junto al mar.
+en-es.prefer | 11607364 | Some people prefer that. | Algunas personas prefieren eso.
+en-es.guess | lyra | Can you guess my age? | ¿Puedes tú adivinar mi edad?
+en-es.realize | lyra | I didn't realize it was so late. | Yo no me di cuenta de que era tan tarde.
+en-es.idea | 8805562 | I know that's a bad idea. | Yo sé que esa es una mala idea.
+en-es.surprise | lyra | This party is a surprise. | Esta fiesta es una sorpresa.
+en-es.memory | lyra | My grandmother has a good memory. | Mi abuela tiene buena memoria.
+en-es.angry | 9798443 | I'm never angry. | Yo nunca estoy enojado.
+en-es.sad | lyra | Why are you sad? | ¿Por qué estás tú triste?
+en-es.afraid | 11448788 | I'm afraid of everything. | Yo le tengo miedo a todo.
+en-es.funny | 12343822 | You think that's funny? | ¿Tú crees que eso es gracioso?
+en-es.lucky | lyra | You are very lucky. | Tú eres muy afortunado.
+en-es.say | 10355842 | Say that again! | ¡Dilo otra vez!
+en-es.explain | 12773250 | Could you explain it one more time? | ¿Podrías tú explicarlo una vez más?
+en-es.describe | 9478355 | I can't describe it. | Yo no puedo describirlo.
+en-es.mention | lyra | Did she mention me? | ¿Me mencionó ella?
+en-es.promise | 10147473 | I'll be there. I promise. | Yo estaré allí. Yo lo prometo.
+en-es.invite | lyra | I want to invite you to my party. | Yo quiero invitarte a mi fiesta.
+en-es.message | 11019152 | That's a great message. | Ese es un gran mensaje.
+en-es.conversation | lyra | We had a long conversation. | Nosotros tuvimos una conversación larga.
+en-es.voice | 10094815 | His voice is really deep. | Su voz es muy grave.
+en-es.advice | lyra | Thank you for the advice. | Gracias por el consejo.
+en-es.joke | lyra | That was a funny joke. | Ese fue un chiste gracioso.
+en-es.yes | 10018183 | Yes, I live here. | Sí, yo vivo aquí.
+en-es.please | 10735690 | Please take me back. | Por favor, llévame de vuelta.
+en-es.lie | 11627571 | Why would you lie about that? | ¿Por qué mentirías tú sobre eso?
+en-es.person | 8976406 | You're a very strong person. | Tú eres una persona muy fuerte.
+en-es.daughter | lyra | Their daughter is ten years old. | La hija de ellos tiene diez años.
+en-es.couple | 11688149 | Are we a couple? | ¿Somos nosotros una pareja?
+en-es.police | lyra | Call the police! | ¡Llama a la policía!
+en-es.neighbor | lyra | My neighbor has a big dog. | Mi vecino tiene un perro grande.
+en-es.name | 12196595 | Add your name to the list. | Añade tu nombre a la lista.
+en-es.group | lyra | We work in a small group. | Nosotros trabajamos en un grupo pequeño.
+en-es.cousin | lyra | My cousin lives in another city. | Mi primo vive en otra ciudad.
+en-es.uncle | 11521362 | I don't see my uncle very often. | Yo no veo a mi tío muy a menudo.
+en-es.aunt | lyra | My aunt makes great food. | Mi tía hace una comida estupenda.
+en-es.grandmother | 11699404 | My grandmother is a beautiful woman. | Mi abuela es una mujer hermosa.
+en-es.kiss | lyra | Give me a kiss. | Dame un beso.
+en-es.face | lyra | Wash your face. | Lávate la cara.
+en-es.leg | lyra | My leg hurts. | Me duele la pierna.
+en-es.blood | lyra | There is blood on your shirt. | Hay sangre en tu camisa.
+en-es.health | 9165928 | Your own health is also important. | Tu propia salud también es importante.
+en-es.patient | 12128439 | Be patient with people. | Sé paciente con la gente.
+en-es.hospital | 11006477 | Don't take me to the hospital. | No me lleves al hospital.
+en-es.pain | 10830068 | I'm still in pain. | Yo todavía tengo dolor.
+en-es.mouth | lyra | Open your mouth, please. | Abre la boca, por favor.
+en-es.nose | lyra | My nose is cold. | Mi nariz está fría.
+en-es.ear | lyra | My ear hurts. | Me duele el oído.
+en-es.tooth | lyra | This tooth hurts. | Me duele este diente.
+en-es.finger | 8732376 | I cut my finger yesterday. | Yo me corté el dedo ayer.
+en-es.chair | 10110282 | I need a new chair. | Yo necesito una silla nueva.
+en-es.wall | 11550132 | It's behind that wall. | Está detrás de esa pared.
+en-es.key | 11601021 | I don't have my key. | Yo no tengo mi llave.
+en-es.kitchen | lyra | The food is in the kitchen. | La comida está en la cocina.
+en-es.glass | 8910019 | Go drink a glass of water. | Ve a beber un vaso de agua.
+en-es.cup | 9833859 | The cup is full! | ¡La taza está llena!
+en-es.plate | 10205663 | Can I take your plate? | ¿Puedo yo llevarme tu plato?
+en-es.bottle | lyra | Is there a bottle of water? | ¿Hay una botella de agua?
+en-es.bread | lyra | I want some bread, please. | Yo quiero pan, por favor.
+en-es.milk | 10101827 | I drink whole milk. | Yo bebo leche entera.
+en-es.egg | lyra | I eat an egg every morning. | Yo como un huevo cada mañana.
+en-es.meat | lyra | I don't eat meat. | Yo no como carne.
+en-es.coffee | 8865116 | I like black coffee. | A mí me gusta el café solo.
+en-es.tea | 8736861 | Have you had your tea yet? | ¿Ya tomaste tú tu té?
+en-es.breakfast | lyra | What do you eat for breakfast? | ¿Qué comes tú en el desayuno?
+en-es.dinner | 12776650 | How about dinner tomorrow night? | ¿Qué tal una cena mañana por la noche?
+en-es.lunch | lyra | Lunch is ready. | El almuerzo está listo.
+en-es.cook | lyra | I love to cook. | A mí me encanta cocinar.
+en-es.fruit | lyra | I eat fruit every day. | Yo como fruta todos los días.
+en-es.chicken | lyra | I like chicken. | A mí me gusta el pollo.
+en-es.dress | lyra | She has a red dress. | Ella tiene un vestido rojo.
+en-es.shirt | 10092879 | Put on a shirt. | Ponte una camisa.
+en-es.shoe | 10112452 | What's his shoe size? | ¿Qué número de zapato usa él?
+en-es.hat | lyra | I like your hat. | A mí me gusta tu sombrero.
+en-es.coat | lyra | Take your coat, it's cold. | Lleva tu abrigo, hace frío.
+en-es.bag | 10147189 | The phone is in my bag. | El teléfono está en mi bolso.
+en-es.pocket | 10147191 | My phone is in my pocket. | Mi teléfono está en mi bolsillo.
+en-es.jacket | lyra | This jacket is too big. | Esta chaqueta es demasiado grande.
+en-es.weather | 10108823 | The weather is nice here. | Aquí hace buen tiempo.
+en-es.wind | lyra | The wind is very cold today. | El viento está muy frío hoy.
+en-es.rain | 12774889 | Why does it rain so much here? | ¿Por qué llueve tanto aquí?
+en-es.snow | lyra | Children love the snow. | A los niños les encanta la nieve.
+en-es.sun | 9110480 | What time does the sun set? | ¿A qué hora se pone el sol?
+en-es.cloud | lyra | There is not a cloud in the sky. | No hay ni una nube en el cielo.
+en-es.sky | lyra | The sky is very blue today. | El cielo está muy azul hoy.
+en-es.storm | lyra | A big storm is coming. | Viene una gran tormenta.
+en-es.ice | 10147170 | Do you have any ice? | ¿Tienes tú hielo?
+en-es.warm | lyra | This coat is very warm. | Este abrigo es muy cálido.
+en-es.river | 12391106 | How deep does the river get? | ¿Qué tan profundo es el río?
+en-es.mountain | lyra | We can see the mountain from here. | Nosotros podemos ver la montaña desde aquí.
+en-es.forest | lyra | There are many trees in the forest. | Hay muchos árboles en el bosque.
+en-es.bird | 11559369 | Do you hear a bird? | ¿Oyes tú un pájaro?
+en-es.cat | 6813819 | You're a good cat. | Tú eres un buen gato.
+en-es.horse | lyra | She has a white horse. | Ella tiene un caballo blanco.
+en-es.flower | lyra | This flower is beautiful. | Esta flor es hermosa.
+en-es.beach | lyra | Let's go to the beach. | Vamos a la playa.
+en-es.field | lyra | The children play in the field. | Los niños juegan en el campo.
+en-es.farm | lyra | My uncle lives on a farm. | Mi tío vive en una granja.
+en-es.area | 10094797 | How well do you know this area? | ¿Qué tan bien conoces tú esta zona?
+en-es.station | lyra | Where is the train station? | ¿Dónde está la estación de tren?
+en-es.hotel | lyra | Our hotel is near the sea. | Nuestro hotel está cerca del mar.
+en-es.ship | lyra | The ship is very big. | El barco es muy grande.
+en-es.boat | lyra | We went out in a small boat. | Nosotros salimos en un bote pequeño.
+en-es.plane | lyra | The plane is late. | El avión llega tarde.
+en-es.bike | 10159486 | The boy doesn't have a bike. | El chico no tiene bicicleta.
+en-es.bridge | 12391120 | We're near the bridge. | Nosotros estamos cerca del puente.
+en-es.arrive | 8738175 | When did she arrive? | ¿Cuándo llegó ella?
+en-es.ride | lyra | Can you ride a bike? | ¿Sabes tú montar en bicicleta?
+en-es.business | lyra | My father has a small business. | Mi padre tiene un pequeño negocio.
+en-es.market | 12765433 | Is the market open this weekend? | ¿Está abierto el mercado este fin de semana?
+en-es.cost | 10741557 | Why does it cost so much? | ¿Por qué cuesta tanto?
+en-es.sale | lyra | The house is for sale. | La casa está en venta.
+en-es.customer | lyra | The customer is always right. | El cliente siempre tiene la razón.
+en-es.worker | 10152300 | You're a hard worker. | Tú eres muy trabajador.
+en-es.boss | 10142269 | I never see my boss. | Yo nunca veo a mi jefe.
+en-es.dollar | lyra | It costs one dollar. | Cuesta un dólar.
+en-es.earn | lyra | She wants to earn more money. | Ella quiere ganar más dinero.
+en-es.student | lyra | I am a student. | Yo soy estudiante.
+en-es.study | 12775095 | They need more time to study. | Ellos necesitan más tiempo para estudiar.
+en-es.test | lyra | I have a test tomorrow. | Yo tengo un examen mañana.
+en-es.example | lyra | Can you give me an example? | ¿Puedes tú darme un ejemplo?
+en-es.language | 11191640 | Let's learn a language together. | Aprendamos un idioma juntos.
+en-es.information | lyra | I need more information. | Yo necesito más información.
+en-es.science | 9373219 | Science is real. | La ciencia es real.
+en-es.university | lyra | My sister goes to university. | Mi hermana va a la universidad.
+en-es.page | lyra | Read the first page. | Lee la primera página.
+en-es.list | 10082567 | Let's make a list. | Hagamos una lista.
+en-es.lesson | 8573070 | Did you learn your lesson? | ¿Aprendiste tú la lección?
+en-es.count | lyra | Can you count to ten? | ¿Sabes tú contar hasta diez?
+en-es.video | lyra | Watch this video. | Mira este video.
+en-es.radio | lyra | I listen to the radio in the car. | Yo escucho la radio en el coche.
+en-es.band | 8805555 | I love that band, too. | A mí también me encanta esa banda.
+en-es.match | lyra | We won the match. | Nosotros ganamos el partido.
+en-es.win | 9938080 | You can't win if you don't play. | Tú no puedes ganar si no juegas.
+en-es.player | lyra | He is a good player. | Él es un buen jugador.
+en-es.fun | 11862816 | The game was a lot of fun. | El juego fue muy divertido.
+en-es.gift | lyra | This gift is for you. | Este regalo es para ti.
+en-es.yellow | lyra | The sun is yellow. | El sol es amarillo.
+en-es.brown | lyra | She has brown eyes. | Ella tiene los ojos marrones.
+en-es.orange | lyra | My bag is orange. | Mi bolso es naranja.
+en-es.pink | lyra | I like the pink dress. | A mí me gusta el vestido rosa.
+en-es.gray | lyra | The sky is gray today. | El cielo está gris hoy.
+en-es.circle | lyra | Draw a circle. | Dibuja un círculo.
+en-es.square | lyra | This box is square. | Esta caja es cuadrada.
+en-es.round | lyra | The table is round. | La mesa es redonda.
+en-es.size | lyra | What size is your room? | ¿De qué tamaño es tu habitación?
+en-es.flat | lyra | The ground here is flat. | El terreno aquí es plano.
+en-es.up | lyra | Look up at the sky. | Mira hacia arriba, al cielo.
+en-es.down | lyra | Look down. | Mira hacia abajo.
+en-es.front | lyra | Sit in the front. | Siéntate en la parte delantera.
+en-es.ahead | lyra | The station is just ahead. | La estación está justo adelante.
+en-es.now | 10110335 | Tom has to leave now. | Tom tiene que irse ahora.
+en-es.then | 5047265 | Turn it off, then turn it back on. | Apágalo y luego vuelve a encenderlo.
+en-es.once | 11383737 | Ask her once more. | Pregúntale una vez más.
+en-es.ever | 7969604 | Does Tom ever sleep? | ¿Duerme Tom alguna vez?
+en-es.late | 8867315 | Tell Tom I'll be late. | Dile a Tom que yo llegaré tarde.
+en-es.so | lyra | It was late, so I went home. | Era tarde, así que yo me fui a casa.
+en-es.all | lyra | I ate all the bread. | Yo me comí todo el pan.
+en-es.if | 10320577 | What if you fall? | ¿Y si tú te caes?
+en-es.about | 10141852 | You were right about me. | Tú tenías razón sobre mí.
+en-es.something | 12774686 | Does Mary need something? | ¿Necesita Mary algo?
+en-es.some | 8507645 | Some people fight back. | Algunas personas se defienden.
+en-es.probably | 11282043 | You're probably fine. | Tú probablemente estás bien.
+en-es.actually | 9802561 | I'm not actually from here. | En realidad, yo no soy de aquí.
+en-es.except | lyra | Everyone came except Tom. | Todos vinieron excepto Tom.
+en-es.great | 10093149 | Have a great class! | ¡Que tengas una clase genial!
+en-es.low | lyra | The table is too low. | La mesa es demasiado baja.
+en-es.common | 10116948 | That sort of thing is very common here. | Ese tipo de cosa es muy común aquí.
+en-es.foreign | lyra | I like foreign films. | A mí me gustan las películas extranjeras.
+en-es.simple | 12318990 | This is too simple. | Esto es demasiado simple.
+en-es.normal | lyra | Is this normal? | ¿Es esto normal?
+en-es.huge | lyra | Their house is huge. | La casa de ellos es enorme.
+en-es.useful | lyra | This book is very useful. | Este libro es muy útil.
+en-es.famous | lyra | She is a famous singer. | Ella es una cantante famosa.
+en-es.favorite | 11215887 | This is my favorite show. | Este es mi programa favorito.
+en-es.necessary | 9992936 | Change is necessary and possible. | El cambio es necesario y posible.
+en-es.busy | lyra | I am busy today. | Yo estoy ocupado hoy.
+en-es.time | lyra | I don't have time today. | Yo no tengo tiempo hoy.

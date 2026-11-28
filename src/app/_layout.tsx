@@ -3,6 +3,7 @@ import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'e
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/i18n';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
@@ -67,12 +68,15 @@ export default function RootLayout() {
   if (!fontsSettled) return null;
 
   return (
-    <ThemeProvider>
-      <DatabaseProvider>
-        <SyncRunner />
-        <ReminderRunner />
-        <ThemedStack />
-      </DatabaseProvider>
-    </ThemeProvider>
+    // Gestures (swiping between parts) only work below this view.
+    <GestureHandlerRootView>
+      <ThemeProvider>
+        <DatabaseProvider>
+          <SyncRunner />
+          <ReminderRunner />
+          <ThemedStack />
+        </DatabaseProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

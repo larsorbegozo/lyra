@@ -33,6 +33,8 @@ interface ConstellationProps {
    * after the line that joins it is drawn. `stars` and `lines` are how the sky looks at the end.
    */
   reveal?: Reveal;
+  /** A part that is still closed: every star is the same very faint dot, with no lines (design/DESIGN.md §9). */
+  faint?: boolean;
   /** Width over height of the card. A wider card stretches the same layout, for a small one on Home. */
   aspectRatio?: number;
 }
@@ -42,6 +44,9 @@ const LINE_WIDTH = 1;
 const TAP_RADIUS = 32;
 
 const LINE_OPACITY = 0.28;
+/** A closed part's stars: smaller and much fainter than a new word's outline. */
+const FAINT_RADIUS = 2;
+const FAINT_OPACITY = 0.3;
 /** How strong the glow behind the stars is at its middle; it fades to the bare sky at the edges. */
 const GLOW_OPACITY = 0.12;
 
@@ -56,6 +61,7 @@ export function Constellation({
   onStarPress,
   accessibilityLabel,
   reveal,
+  faint = false,
   aspectRatio = SKY_ASPECT,
 }: ConstellationProps) {
   const { colors } = useTheme();
@@ -106,8 +112,17 @@ export function Constellation({
         {reveal !== undefined && (
           <RevealedLines reveal={reveal} points={points} colors={starColors} width={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
-        {fixedStars.filter((star) => !star.due).map(drawStar)}
-        <Group opacity={pulse}>{fixedStars.filter((star) => star.due).map(drawStar)}</Group>
+        {faint ? (
+          stars.map((star) => {
+            const { x, y } = at(star);
+            return <Circle key={star.id} cx={x} cy={y} r={FAINT_RADIUS} color={starColors.line} opacity={FAINT_OPACITY} />;
+          })
+        ) : (
+          <>
+            {fixedStars.filter((star) => !star.due).map(drawStar)}
+            <Group opacity={pulse}>{fixedStars.filter((star) => star.due).map(drawStar)}</Group>
+          </>
+        )}
         {reveal !== undefined && <RevealedStars reveal={reveal} points={points} colors={starColors} />}
       </Canvas>
     </View>

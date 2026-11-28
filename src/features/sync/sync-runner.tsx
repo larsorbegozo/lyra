@@ -6,8 +6,10 @@ import { coalesce } from '@/core/background/background-task';
 import { createScheduler } from '@/core/learning';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
+import { restorePartUnlocks, uploadPendingPartUnlocks } from '@/data/part-unlock-sync';
 import { restorePlacements, uploadPendingPlacements } from '@/data/placement-sync';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
+import { fetchPartUnlocksFromSupabase, sendPartUnlocksToSupabase } from '@/data/supabase-part-unlocks';
 import { restoreStudySessions, uploadPendingStudySessions } from '@/data/study-session-sync';
 import { fetchPlacementsFromSupabase, sendPlacementsToSupabase } from '@/data/supabase-placements';
 import { fetchStudySessionsFromSupabase, sendStudySessionsToSupabase } from '@/data/supabase-study-sessions';
@@ -24,7 +26,7 @@ import { setSyncRequest } from './syncer';
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
  * answers the phone does not have (a new phone, or another one the learner studies on) and rebuilds the cards they change,
  * then it sends the answers the server does not have. Before both, it sends any terms acceptance still waiting, and after
- * both it sends and reads the placements (where teaching starts) and the finished sessions (the streak). It runs right after signing in, whenever the app comes back to the
+ * both it sends and reads the placements (where teaching starts) and the finished sessions (the streak), then the opened parts. It runs right after signing in, whenever the app comes back to the
  * foreground, and when a study session ends (`requestSync`). Offline or failing is normal: nothing is lost and the next
  * try carries on. Studying never waits for it.
  */
@@ -42,6 +44,8 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const fetchPlacements = fetchPlacementsFromSupabase(client);
     const sendSessions = sendStudySessionsToSupabase(client);
     const fetchSessions = fetchStudySessionsFromSupabase(client);
+    const sendUnlocks = sendPartUnlocksToSupabase(client);
+    const fetchUnlocks = fetchPartUnlocksFromSupabase(client);
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = coalesce(async () => {
@@ -54,7 +58,9 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await restorePlacements(db, fetchPlacements, now);
       await uploadPendingStudySessions(db, sendSessions, now);
       await restoreStudySessions(db, userId, fetchSessions, now);
-      // What was restored can change what there is to remind about.
+      await uploadPendingPartUnlocks(db, sendUnlocks, now);
+      await restorePartUnlocks(db, userId, fetchUnlocks, now);
+      // What was restored, opened parts included, can change what there is to remind about.
       requestReminders();
     }, 'The answers could not be uploaded yet; they will be tried again.');
     setSyncRequest(request);

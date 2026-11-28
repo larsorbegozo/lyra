@@ -28,6 +28,7 @@ function skyOf(chapters: [string, WordState][][], current = 0, lines: [string, s
       entries: chapter.map(([id, state]) => ({ word: word(id), state, due: false, toCheck: false })),
       stars: chapter.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),
       lines: lines[index] ?? [],
+      group: null,
     })),
   };
 }

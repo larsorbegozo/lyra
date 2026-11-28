@@ -2,6 +2,10 @@
 
 // Reanimated 4 runs animations on the JS thread in Jest and adds its matchers (toHaveAnimatedStyle).
 require('react-native-reanimated').setUpTests();
+// Worklets run native code; its mock runs them as plain functions.
+jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+// Gesture Handler is native; its setup lets suites drive gestures with `fireGestureHandler`.
+require('react-native-gesture-handler/jestSetup');
 
 // Skia draws with native code (CanvasKit in Jest needs a wasm test environment). Component tests check structure and
 // accessibility, not pixels, so the drawing primitives Lyra uses render as plain views or nothing.

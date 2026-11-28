@@ -78,8 +78,8 @@ carry a hint.
 
 ## Also open
 
-- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 277 English sentences are copied unchanged from Tatoeba's CC0
-      export; 114 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 371 English sentences are copied unchanged from Tatoeba's CC0
+      export; 226 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
@@ -96,10 +96,10 @@ Drafted by Claude on 25 November 2026. `topics.txt` gives every word exactly one
 `*`; `chapters.txt` is the result of `npm run build:chapters`: each topic sorted from easiest to hardest and cut into
 levels of 20 (a remainder under 10 joins the level before it), then taught level by level across topics, the most
 frequent topic first. Difficulty is frequency rank first, plus word length, minus a bonus for cognates
-(`content/scripts/chapter-source.cjs`). 21 chapters, 391 words. To change a topic: edit `topics.txt`, then run
+(`content/scripts/chapter-source.cjs`). 32 chapters, 597 words (206 added on 27 November 2026, see "New words" below). To change a topic: edit `topics.txt`, then run
 `npm run build:chapters -- en-es --force` (only allowed before the pack ships: a published level is never re-cut).
 
-- [ ] Each topic holds words that belong together, and its Spanish title reads naturally (17 topics).
+- [ ] Each topic holds words that belong together, and its Spanish title reads naturally (20 topics).
 - [ ] Words with no concrete topic fell into `Verbos`, `Adjetivos` and `Conectores y palabras comodín` only. Say if a word
       there has a better topic.
 - [ ] Odd fits to look at: `life`, `law`, `war`, `problem` (in Cuerpo y salud and Dinero y trabajo), `marry` (Personas),
@@ -109,3 +109,40 @@ frequent topic first. Difficulty is frequency rank first, plus word length, minu
       ends with Verbos 3. Say if you want a different order (it would be set by hand in `chapters.txt`).
 - [ ] The three small chapters (Escuela y estudio, Naturaleza y animales, Colores y formas, 12 words each) are fine as
       they are, or should be merged with a related topic.
+
+## New words (added 27 November 2026, pack version 8)
+
+206 words were added from the NGSL, mostly from its top 1000, picked by hand: first the frequent words the first pack had
+left out (`go`, `know`, `get`, `make`, `see`, `say`, `think`, `time`), then words that fill the
+topics. Glosses, hints, topics and examples were drafted by Claude; none of it is reviewed yet.
+
+- New topics: `Casa y comida` was split into `Casa` and `Comida y bebida`, and `Ropa` (clothes, wear, ring#jewelry and
+  8 new words) and `Clima` (hot and cold from Naturaleza, and 10 new words) were added. 20 topics, 32 chapters.
+- Chapters were cut again with `--force`, which is allowed only because the pack has not shipped. Chapter ids changed
+  (`home-food.1` is gone), so wipe the test database on the phone before trying it.
+- Examples: 94 copied unchanged from Tatoeba CC0, 112 written for Lyra. The Spanish follows the subject pronoun rule.
+- Recordings: every new word uses "Say this word. Word." (or "Say this word... Word." when it starts with s, sh or ch),
+  in `audio-fixes.json`. **None of the 412 new clips has been heard yet**: run `npm run review:audio -- en-es`.
+- Left out on purpose: `do`, `have`, `be` and the other
+  function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
+  `start`), `choose` (same as `pick`), `through` (same as `across`).
+
+### Check
+- [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
+- [ ] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
+      (contar), `end` / `finish` (terminar), `watch` / `see` (ver), `short` / `low` (bajo), `late` (tarde),
+      `season` / `station` (estación), `party` / `match` (partido), `everything` / `all` (todo), `below` / `down` (abajo),
+      `earn` / `win` (ganar), `time` / `weather` (tiempo).
+- [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
+- [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
+- [ ] The 412 new recordings.
+
+## Check: word groups and parts (added 27 November 2026)
+
+`parts.txt` is the result of `npm run build:parts`: 20 groups in 48 parts, which will replace the chapters above. The app
+does not use it yet. To rebuild after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before the
+pack ships).
+
+- [ ] The parts of each group go from easy to hard in a sensible way.
+- [ ] The three suggested starter groups (`starterGroupIds` in `pack.meta.json`): Verbos, Personas y familia, Comida y
+      bebida. Claude chose them.

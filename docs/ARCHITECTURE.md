@@ -45,10 +45,101 @@ as versioned files from Supabase Storage.
   advancing the card exactly as replay would, so the cached `cards` row always equals a replay of the word's events
   (a test checks this after a whole session).
 
+## Word groups and keys (decided by Lars, 27 November 2026; being built)
+
+This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
+storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
+from open parts) and the screen inside a group, which can spend a key. Where the rest is not built (language sky,
+choosing the starting groups, spending a key from a list, placement), the app
+still works as "Data" and "Placement test" describe. What the
+learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
+
+**Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
+group.
+
+**Parts.** A group's words are ordered easiest first (the same difficulty as today) and cut into up to 4 parts of about
+25%, each of at least 10 words: `parts = max(1, min(4, floor(words / 10)))`, split as evenly as possible. A group of 11
+words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored
+in the pack. **A published part is never re-cut:** words added later join a new part at the end of their group, which
+the size and count limits above do not apply to.
+
+**In the pack.** `npm run build:parts` cuts `topics.txt` into `parts.txt`, which is then reviewed by hand and read by
+`npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`), and
+`starterGroupIds`, the groups suggested to a new learner. `parsePack` requires every word in exactly one part. The size
+rules are not checked there, so that later words can have a part of their own.
+
+**In the code.** `keyState` (`src/core/keys`) derives what is open, finished, free to pick and the key balance;
+`openPart` (`src/data`) checks the rules and writes in one transaction. Installing a pack stores `word_groups`,
+`word_parts` and each word's `part_id` (SQLite migration 15). Unlocks name a part by its row id
+(`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` is applied (27 November 2026), so never edit that
+file; unlocks sync last in each pass.
+
+**Until the learner chooses** (27 November 2026): while a pack has no `starter` or `placement` unlock, the first part of
+each suggested group counts as open and nothing is stored for it, so no free pick is spent without the learner choosing.
+`keyState` alone decides this, so the planner and the screens agree. Such a part is taught,
+finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
+the placement test can still choose a suggested part.
+
+**To settle when the chooser is built:** choosing ends the rule, so a suggested group left unpicked closes again. A new
+learner chooses before studying, but someone who already studied would see those parts close and lose the keys they had
+not spent from them.
+
+The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
+sky still draws chapters.
+
+**Opening and keys.**
+
+- A new learner opens the first part of **3 groups** for free. The pack suggests which three (data, never code); the
+  learner can change them.
+- A part is **finished** once **80% of its words** (rounded up) have been **learned**: answered right on **two different
+  local dates**. The dates need not be consecutive, and a wrong answer in between erases nothing. Only rated answers
+  count, so retries and placement test answers do not. Forgetting a word later takes nothing back.
+- The other words of a finished part stay open: they are still taught and reviewed.
+- **The second answer comes the next day.** The session planner brings a word first rated on an earlier date (taught or
+  checked) and not yet learned back from the next local date, even before FSRS says it is due. It is an ordinary rated
+  review. So the first key can arrive the day after a part is taught.
+- **Familiar is not part of this.** Its thresholds and the scheduler do not change; it only says how a star looks.
+- Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
+  the choice: no share of the other groups is required.
+- **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
+- **No spare keys** (Lars, 27 November 2026). A learner never holds more keys than there are parts left to open, and
+  once every part is open there are no keys: none is shown and finishing a part earns none.
+- **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always
+  reviewed when due.
+- New words of one session still come from a single group.
+
+**What is stored.** Opening a part is a decision, so it is stored in an append-only table, `part_unlocks`: id (UUIDv7),
+pack id, pack version, part id, source (`starter`, `key`, `placement`), `unlocked_at`, local date, device id. It follows
+the rules of `placements`: never updated or deleted by the app (the one exception is `erasePhoneProgress`), synced with
+RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
+
+**Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events.
+Finished parts come from that. Unused free picks are 3 minus the `starter` rows. The key balance is never stored: it is
+finished parts minus parts opened with a key, no lower than 0 and no higher than the number of parts still locked. It is
+0 if two offline devices spent the same key; the parts both opened stay open. If a later pack version adds parts, keys
+that this limit was hiding count again: they were earned.
+
+**Later, not part of this:** practising any word whenever the learner likes. How such an answer is rated is decided
+then; it must not be a shortcut to keys or to Familiar.
+
+**Placement test and Ajustes** (decided by Lars, 27 November 2026):
+
+- Parts the test opens earn keys like any other, finished by the same rule (checks are rated answers, so they count).
+- A placed learner also gets the **3 free picks**. Each opens the next part still locked in a group, beyond what the
+  test opened.
+- Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away.
+  Because `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
+
+**To work out when building:**
+
+- How the test searches groups. The proposal: it searches the parts in teaching order (every group's part 1, then the
+  part 2s) as it searches chapters today, and the parts before the start point open with source `placement`.
+
 ## Sessions
 
-- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then checks of
-  words before the learner's start point (Placement test, below) and new words from one chapter, in teaching order;
+- **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then the words
+  waiting for their second day (Word groups and keys, above; they may fill the session), then checks of words before the
+  learner's start point (Placement test, below) and new words from one group's open parts, in teaching order;
   reviews fill the space when both run out. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
 - **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt
@@ -62,7 +153,7 @@ as versioned files from Supabase Storage.
 - **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
   first session works without a connection; other packs download.
-  The file format (version 2) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
+  The file format (version 3) is defined in `src/core/packs/types.ts` and checked by `parsePack`, which rejects a pack
   with a missing source or license for any kind of content it uses. A pack lists its `chapters` in teaching order, each
   with its word ids, and every word is in exactly one; `importPack` stores each word's chapter and its place in that
   order, and the app reads words by it (never by `rowid`). One word is one sense: two senses of a term are two
@@ -77,10 +168,10 @@ as versioned files from Supabase Storage.
   source); `npm run build:pack` finds them on disk and writes `src/data/bundled-audio.ts`, the static table Metro needs.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a
   downloaded pack (phase 6) changes that function and nothing that plays audio.
-- **Chapters (decided and built 25 November 2026)**: a pack's words are grouped by **topic** (house, sports, food,
-  travel, body, weather…; start with about 15–20) and cut into numbered **levels** of 20 words, easiest first (Casa 1 is
-  the easiest, Casa 7 the hardest; the number of levels follows the topic's size). A level is a chapter and a constellation
-  (`design/DESIGN.md` §9).
+- **Chapters (decided and built 25 November 2026; to be replaced by Word groups and keys, above)**: a pack's words are
+  grouped by **topic** (house, sports, food, travel, body, weather…; start with about 15–20) and cut into numbered
+  **levels** of 20 words, easiest first (Casa 1 is the easiest, Casa 7 the hardest; the number of levels follows the
+  topic's size). A level is a chapter and a constellation (`design/DESIGN.md` §9).
   - A topic with fewer than 20 words is merged into a related topic or becomes one short level.
   - Each word has exactly one primary topic. Secondary tags may come later, for review modes only, never for teaching.
   - **Verbos, Adjetivos and Conectores** are leftover topics: a word goes to a concrete topic when one fits ("eat" to Food)

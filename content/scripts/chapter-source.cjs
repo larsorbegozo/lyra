@@ -58,8 +58,24 @@ function teachingOrder(items) {
     .map(({ item }) => item);
 }
 
-/** Builds the chapters of one pack folder from its topics.txt, glosses.txt and frequency list. Deterministic. */
-function buildChapters(packDir) {
+/** Most parts a group opens in, and the fewest words a part has (docs/ARCHITECTURE.md, Word groups and keys). */
+const MAX_PARTS = 4;
+const MIN_PART = 10;
+
+/** Cuts a group's sorted words into its parts, as even as possible, the earlier ones taking the remainder. */
+function sliceParts(sorted) {
+  const count = Math.max(1, Math.min(MAX_PARTS, Math.floor(sorted.length / MIN_PART)));
+  const size = Math.floor(sorted.length / count);
+  const longer = sorted.length % count;
+  let start = 0;
+  return Array.from({ length: count }, (_, index) => sorted.slice(start, (start += size + (index < longer ? 1 : 0))));
+}
+
+/**
+ * The topics of one pack folder, each word with its frequency rank, easiest first. Checks that topics.txt gives every
+ * word of glosses.txt exactly one topic. Deterministic.
+ */
+function sortedTopics(packDir) {
   const contentDir = resolve(packDir, '..', '..');
   const { wordList } = JSON.parse(readFileSync(join(packDir, 'pack.meta.json'), 'utf8'));
   const ranks = readWordRanks(join(contentDir, wordList));
@@ -75,16 +91,25 @@ function buildChapters(packDir) {
   const missing = [...known].filter((key) => !seen.has(key));
   if (missing.length > 0) throw new Error(`topics.txt: no topic for ${missing.join(', ')}`);
 
-  const chapters = topics.flatMap((topic) => {
-    const sorted = topic.words
+  return topics.map((topic) => ({
+    ...topic,
+    words: topic.words
       .map(({ key, cognate }) => {
         const rank = ranks.get(termOf(key));
         return { key, rank, score: difficulty({ rank, key, cognate }) };
       })
-      .sort((a, b) => a.score - b.score || a.rank - b.rank || a.key.localeCompare(b.key));
-    return sliceLevels(sorted).map((level, index) => ({
+      .sort((a, b) => a.score - b.score || a.rank - b.rank || a.key.localeCompare(b.key)),
+  }));
+}
+
+const meanRank = (words) => words.reduce((sum, { rank }) => sum + rank, 0) / words.length;
+
+/** Builds the chapters of one pack folder. Deterministic. */
+function buildChapters(packDir) {
+  const chapters = sortedTopics(packDir).flatMap((topic) =>
+    sliceLevels(topic.words).map((level, index) => ({
       level: index + 1,
-      meanRank: level.reduce((sum, { rank }) => sum + rank, 0) / level.length,
+      meanRank: meanRank(level),
       chapter: {
         id: `${topic.id}.${index + 1}`,
         topicId: topic.id,
@@ -92,9 +117,38 @@ function buildChapters(packDir) {
         title: `${topic.title} ${index + 1}`,
         words: level.map(({ key }) => key),
       },
-    }));
-  });
+    })),
+  );
   return teachingOrder(chapters).map(({ chapter }) => chapter);
+}
+
+/**
+ * The parts of every group of one pack folder: a group is a whole topic, listed with the one whose first part is most
+ * frequent first, each followed by its own parts in the order they open. Deterministic.
+ */
+function buildParts(packDir) {
+  return sortedTopics(packDir)
+    .map((topic) => ({ topic, parts: sliceParts(topic.words) }))
+    .sort((a, b) => meanRank(a.parts[0]) - meanRank(b.parts[0]))
+    .flatMap(({ topic, parts }) =>
+      parts.map((words, index) => ({
+        id: `${topic.id}.${index + 1}`,
+        title: topic.title,
+        words: words.map(({ key }) => key),
+      })),
+    );
+}
+
+/** The text of parts.txt: one block per part, a group's parts together and in order. */
+function partsFile(parts) {
+  const header = [
+    '# Word groups of this pack and the parts they open in: one group per topic, its parts in order, easiest words first.',
+    '# Generated once by `npm run build:parts` from topics.txt (content/scripts/chapter-source.cjs), then reviewed by',
+    '# hand. A published part is never re-cut: a word added later joins a new part at the end of its group.',
+    "# Format: `## topic id.part | Group title`, then the part's words, easiest first.",
+    '',
+  ];
+  return [...header, ...parts.map((part) => [`## ${part.id} | ${part.title}`, ...part.words, ''].join('\n'))].join('\n');
 }
 
 /** The text of chapters.txt: one block per chapter, in teaching order. */
@@ -112,13 +166,18 @@ function chaptersFile(chapters) {
 
 module.exports = {
   LEVEL_SIZE,
+  MAX_PARTS,
   MIN_LEVEL,
+  MIN_PART,
   buildChapters,
+  buildParts,
   chaptersFile,
+  partsFile,
   keyOf,
   readChapters,
   readTopics,
   sliceLevels,
+  sliceParts,
   teachingOrder,
   wordId,
 };

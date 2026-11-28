@@ -1,7 +1,7 @@
-// The word pack file format (version 2): one JSON file per (target language, learner's language) pair.
+// The word pack file format (version 3): one JSON file per (target language, learner's language) pair.
 // Packs are content, not code: a new language pair is a new file, never a code change (CLAUDE.md, Languages).
 
-export const PACK_FORMAT_VERSION = 2;
+export const PACK_FORMAT_VERSION = 3;
 
 /** What a source record vouches for. Every kind a pack actually uses must have at least one source. */
 export const SOURCE_KINDS = ['word-list', 'translation', 'example', 'audio', 'image'] as const;
@@ -61,6 +61,27 @@ export interface PackChapter {
   wordIds: readonly string[];
 }
 
+/** The words of one part of a group, in the order they are taught. Parts open one at a time, in order. */
+export interface PackPart {
+  /** Stable across pack versions, unique inside the pack. A published part is never re-cut. */
+  id: string;
+  wordIds: readonly string[];
+}
+
+/**
+ * Every word of one topic: one constellation, opened in parts (docs/ARCHITECTURE.md, Word groups and keys). New words
+ * are taught from open parts; the sky and the placement test still go by chapters.
+ */
+export interface PackGroup {
+  /** The topic id. */
+  id: string;
+  /** In the learner's language, for example `Casa`. */
+  title: string;
+  /** In the learner's language: describes the group when the learner chooses it. */
+  subtitle: string;
+  parts: readonly PackPart[];
+}
+
 export interface Pack {
   formatVersion: typeof PACK_FORMAT_VERSION;
   /** BCP 47 code of the language taught, for example `en`. */
@@ -74,4 +95,8 @@ export interface Pack {
   words: readonly PackWord[];
   /** In teaching order: the order new words are taught is the chapters' order, then each chapter's `wordIds`. */
   chapters: readonly PackChapter[];
+  /** Every word of the pack is in exactly one part of one group. */
+  groups: readonly PackGroup[];
+  /** The groups suggested to a new learner, who can choose others. */
+  starterGroupIds: readonly string[];
 }

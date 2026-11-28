@@ -76,7 +76,7 @@ describe('en-es pack', () => {
 
   it('is a first pack of a few hundred words', () => {
     expect(pack.words.length).toBeGreaterThanOrEqual(300);
-    expect(pack.words.length).toBeLessThanOrEqual(500);
+    expect(pack.words.length).toBeLessThanOrEqual(800);
   });
 
   it('gives every sense of a repeated word its own id, ending in the sense name', () => {

@@ -35,15 +35,17 @@ export const REVIEW_SHARE = 0.6;
 /** A wrong word comes back this many items later (or at the end of a shorter session). */
 export const RETRY_GAP = 3;
 
-/** A word never studied, with the chapter that teaches it (null for a word installed before packs had chapters). */
+/** A word never studied, with its word group (null for a word installed before packs had groups). */
 export interface NewWordCandidate {
   wordId: string;
-  chapterId: string | null;
+  groupId: string | null;
 }
 
 export interface SessionCandidates {
   /** Words due for review, most overdue first. */
   dueWordIds: readonly string[];
+  /** Words not yet due that wait for their second right day (docs/ARCHITECTURE.md, Word groups and keys), oldest first. */
+  nextDayWordIds: readonly string[];
   /** Words never studied that are to be taught, in the order the pack teaches them. */
   newWords: readonly NewWordCandidate[];
   /** Words never studied that are to be checked, in the order to check them. */
@@ -51,21 +53,24 @@ export interface SessionCandidates {
 }
 
 /**
- * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then checks and new words.
- * Checks take at most half of what the reviews leave free, and more only when there are too few new words. New words are
- * all from one chapter: the first that still has a word to teach. When there are too few of both, more reviews fill the
- * space rather than words of the next chapter; when there is not enough of any, the session is shorter.
+ * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then the words waiting for
+ * their second day, then checks and new words with what is left. Checks take at most half of that, and more only when
+ * there are too few new words. New words are all from one group: the first that still has a word to teach. When there are
+ * too few of both, more reviews fill the space rather than words of the next group; when there is not enough of any, the
+ * session is shorter.
  */
-export function planSession({ dueWordIds, newWords, checkWordIds }: SessionCandidates, size: number): SessionItem[] {
-  const free = size - Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
-  const chapterId = newWords[0]?.chapterId;
-  const chapterWords = newWords.filter((candidate) => candidate.chapterId === chapterId);
-  const checks = checkWordIds.slice(0, Math.max(Math.floor(free / 2), free - chapterWords.length));
-  const fresh = chapterWords.slice(0, free - checks.length).map((candidate) => candidate.wordId);
-  const reviews = dueWordIds.slice(0, size - checks.length - fresh.length);
+export function planSession({ dueWordIds, nextDayWordIds, newWords, checkWordIds }: SessionCandidates, size: number): SessionItem[] {
+  const cappedDue = Math.min(dueWordIds.length, Math.floor(size * REVIEW_SHARE));
+  const nextDay = nextDayWordIds.slice(0, size - cappedDue);
+  const free = size - cappedDue - nextDay.length;
+  const groupId = newWords[0]?.groupId;
+  const groupWords = newWords.filter((candidate) => candidate.groupId === groupId);
+  const checks = checkWordIds.slice(0, Math.max(Math.floor(free / 2), free - groupWords.length));
+  const fresh = groupWords.slice(0, free - checks.length).map((candidate) => candidate.wordId);
+  const due = dueWordIds.slice(0, size - nextDay.length - checks.length - fresh.length);
   const items = (kind: SessionItemKind, wordIds: readonly string[]) =>
     wordIds.map((wordId) => ({ wordId, kind, retry: false }));
-  return [...items('review', reviews), ...items('check', checks), ...items('new', fresh)];
+  return [...items('review', [...due, ...nextDay]), ...items('check', checks), ...items('new', fresh)];
 }
 
 /**

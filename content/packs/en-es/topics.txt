@@ -1,12 +1,13 @@
 # Topics of the first Lyra pack (en-es): the single primary topic of every word, drafted by Claude, to be reviewed by Lars.
-# - Format: a "## topic id | Title" line (the title is written in the learner's language), then one word per line,
+# - Format: a "## topic id | Title | Subtitle" line (both written in the learner's language; the subtitle
+#   describes the group when the learner chooses it), then one word per line,
 #   written as in glosses.txt: term[#sense]. Every word of the pack is in exactly one topic.
 # - A trailing "*" marks a cognate: a word that looks and means about the same in the learner's language (Spanish for
 #   en-es), so it is easier. It lowers the word's difficulty (content/scripts/chapter-source.cjs).
 # - The order inside a topic does not matter: `npm run build:chapters` sorts by difficulty and cuts levels of 20.
 # - Verbos, Adjetivos and Conectores take only words with no concrete topic.
 
-## people | Personas y familia
+## people | Personas y familia | La gente de tu vida
 people
 child
 man
@@ -29,8 +30,20 @@ everyone
 member*
 team
 marry
+person*
+daughter
+couple
+police*
+neighbor
+name
+group*
+cousin
+uncle
+aunt
+grandmother
+kiss
 
-## body | Cuerpo y salud
+## body | Cuerpo y salud | Tu cuerpo y cómo estás
 head
 hand
 body
@@ -52,8 +65,20 @@ touch
 rest
 weight
 life
+face
+leg
+blood
+health
+patient*
+hospital*
+pain
+mouth
+nose
+ear
+tooth
+finger
 
-## home-food | Casa y comida
+## home | Casa | Cuartos, muebles y objetos
 home
 house
 room
@@ -69,16 +94,48 @@ clock
 light#lamp
 clean
 fire
+chair
+wall
+key
+kitchen
+glass
+cup
+plate
+bottle
+
+## food | Comida y bebida | Para pedir, cocinar y comer
 food
 eat
 drink
 water
 restaurant*
+bread
+milk
+egg
+meat
+coffee*
+tea*
+breakfast
+dinner
+lunch
+cook
+fruit*
+chicken
+
+## clothes | Ropa | Lo que te pones
 clothes
 wear
 ring#jewelry
+dress
+shirt
+shoe
+hat
+coat
+bag
+pocket
+jacket
 
-## money-work | Dinero y trabajo
+## money-work | Dinero y trabajo | Comprar, pagar y trabajar
 money
 pay
 buy
@@ -100,8 +157,17 @@ save
 law
 war
 problem*
+business
+market*
+cost
+sale
+customer
+worker
+boss
+dollar*
+earn
 
-## school | Escuela y estudio
+## school | Escuela y estudio | Clases, libros y exámenes
 school
 learn
 teach
@@ -114,8 +180,20 @@ paper
 story
 history*
 number*
+student*
+study*
+test
+example*
+language
+information*
+science*
+university*
+page*
+list*
+lesson*
+count
 
-## talk | Hablar y preguntar
+## talk | Hablar y preguntar | Para conversar
 tell
 talk
 speak
@@ -133,8 +211,22 @@ word
 letter
 show
 ring#sound
+say
+explain*
+describe*
+mention*
+promise*
+invite*
+message*
+conversation*
+voice
+advice
+joke
+yes
+please
+lie
 
-## mind | Mente y emociones
+## mind | Mente y emociones | Lo que piensas y sientes
 mind
 believe
 hope
@@ -152,8 +244,23 @@ enjoy
 dream
 understand
 mean
+think
+forget
+imagine*
+prefer*
+guess
+realize
+idea*
+surprise*
+memory*
+angry
+sad
+afraid
+funny
+lucky
 
-## time | Tiempo
+## time | Tiempo | Días, meses y momentos
+time
 year
 day
 week
@@ -175,7 +282,7 @@ future*
 date#calendar
 date#meeting
 
-## places | Lugares y viajes
+## places | Lugares y viajes | Moverte por la ciudad y más lejos
 country
 city
 town
@@ -195,8 +302,18 @@ drive
 mile*
 place
 space*
+area*
+station*
+hotel*
+ship
+boat
+plane
+bike
+bridge
+arrive
+ride
 
-## nature | Naturaleza y animales
+## nature | Naturaleza y animales | El campo, el mar y sus habitantes
 animal*
 dog
 fish
@@ -207,10 +324,32 @@ rock
 star
 air*
 sea
+river
+mountain*
+forest
+bird
+cat
+horse
+flower
+beach
+field
+farm
+
+## weather | Clima | Sol, lluvia y frío
 hot
 cold
+weather
+wind
+rain
+snow
+sun
+cloud
+sky
+storm*
+ice
+warm
 
-## arts | Arte, juegos y ocio
+## arts | Arte, juegos y ocio | Música, deporte y diversión
 music*
 song
 sing
@@ -230,8 +369,16 @@ magazine
 newspaper
 park*
 computer*
+video*
+radio*
+band*
+match
+win
+player
+fun
+gift
 
-## colors | Colores y formas
+## colors | Colores y formas | Describe lo que ves
 color*
 black
 white
@@ -244,8 +391,18 @@ line*
 edge
 top
 corner
+yellow
+brown
+orange*
+pink
+gray
+circle*
+square
+round
+size
+flat
 
-## where | Dónde
+## where | Dónde | Arriba, cerca y alrededor
 here
 around
 under
@@ -263,8 +420,12 @@ side
 middle
 back#return
 right#side
+up
+down
+front
+ahead
 
-## when | Cuándo
+## when | Cuándo | Antes, después y a veces
 before
 after
 during
@@ -287,8 +448,13 @@ first
 second*
 next
 half
+now
+then
+once
+ever
+late
 
-## connectors | Conectores y palabras comodín
+## connectors | Conectores y palabras comodín | Para unir tus ideas
 more
 most
 other
@@ -334,8 +500,17 @@ piece
 quickly
 easily
 together
+so
+all
+if
+about
+something
+some
+probably*
+actually
+except*
 
-## adjectives | Adjetivos
+## adjectives | Adjetivos | Cómo son las cosas
 good
 bad
 big
@@ -376,8 +551,20 @@ whole
 clear*
 wrong
 right#correct
+great
+low
+common*
+foreign
+simple*
+normal*
+huge
+useful
+famous*
+favorite*
+necessary*
+busy
 
-## verbs | Verbos
+## verbs | Verbos | Lo que haces cada día
 take
 come
 use
@@ -430,3 +617,29 @@ plan*
 support
 level
 type*
+go
+know
+get
+make
+see
+become
+follow
+happen
+offer
+lose
+check
+finish
+notice
+catch
+hit
+fail
+enter
+pull
+push
+remove
+fill
+drop
+close
+like
+return
+fix

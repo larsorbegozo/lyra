@@ -181,9 +181,9 @@ describe('review repository', () => {
     const db = await seeded();
     const cat = await answered(db, 'cat', true, now);
     await saveAnswer(db, cat.event, cat.card);
-    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }], checkWordIds: [] });
+    expect(await loadSessionCandidates(db, now, 10)).toEqual({ dueWordIds: [], nextDayWordIds: [], newWords: [{ wordId: 'dog', groupId: null }], checkWordIds: [] });
     const later = new Date(Date.parse(cat.card.dueAt) + 1000);
-    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], newWords: [{ wordId: 'dog', chapterId: 'en:es/c1' }], checkWordIds: [] });
+    expect(await loadSessionCandidates(db, later, 10)).toEqual({ dueWordIds: ['cat'], nextDayWordIds: [], newWords: [{ wordId: 'dog', groupId: null }], checkWordIds: [] });
   });
 
   it('tells how far each answered word is: whether it left the learning phase, and its latest answer', async () => {

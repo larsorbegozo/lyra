@@ -2,7 +2,7 @@ import { PackFormatError, parsePack } from './parse-pack';
 
 function validPack(): Record<string, unknown> {
   return {
-    formatVersion: 2,
+    formatVersion: 3,
     targetLanguage: 'en',
     learnerLanguage: 'es',
     version: 1,
@@ -17,7 +17,13 @@ function validPack(): Record<string, unknown> {
       { id: 'w-dog', term: 'dog', translations: ['perro', 'can'] },
     ],
     chapters: [{ id: 'basics', title: 'Lo básico', wordIds: ['w-cat', 'w-dog'] }],
+    ...groupOf(['w-cat', 'w-dog']),
   };
+}
+
+/** One starter group with one part that holds exactly these word ids. */
+function groupOf(wordIds: string[]) {
+  return { groups: [{ id: 'all', title: 'Todo', subtitle: 'De todo', parts: [{ id: 'all.1', wordIds }] }], starterGroupIds: ['all'] };
 }
 
 /** A chapter that holds exactly these word ids, for tests that replace the words of validPack. */
@@ -33,8 +39,9 @@ function allIssuesOf(input: unknown): readonly string[] {
   return [];
 }
 
-// Most tests replace a pack's words without caring about chapters, so they look at every problem but the chapters'.
-const issuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => !issue.startsWith('chapters'));
+// Most tests replace a pack's words without caring how they are cut, so they look at every other problem.
+const issuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => !/^(chapters|groups)/.test(issue));
+const groupIssuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => /^(groups|starterGroupIds)/.test(issue));
 const chapterIssuesOf = (input: unknown) => allIssuesOf(input).filter((issue) => issue.startsWith('chapters'));
 
 describe('parsePack', () => {
@@ -68,7 +75,7 @@ describe('parsePack', () => {
   });
 
   it('rejects an unknown format version and unknown fields', () => {
-    expect(issuesOf({ ...validPack(), formatVersion: 1 })).toEqual(['formatVersion: must be 2']);
+    expect(issuesOf({ ...validPack(), formatVersion: 2 })).toEqual(['formatVersion: must be 3']);
     expect(issuesOf({ ...validPack(), tittle: 'typo' })).toEqual(['pack.tittle: unknown field (typo?)']);
   });
 
@@ -122,6 +129,7 @@ describe('parsePack', () => {
         { kind: 'audio', description: 'Synthesized', license: 'CC0-1.0' },
       ];
       pack.chapters = chapterOf(['a']);
+      Object.assign(pack, groupOf(['a']));
       expect(parsePack(pack).words[0]?.exampleAudio).toBe('audio/a.sentence.m4a');
     });
 
@@ -245,6 +253,38 @@ describe('parsePack: chapters', () => {
   });
 });
 
+describe('parsePack: groups', () => {
+  const group = (id: string, ...parts: string[][]) => ({
+    id,
+    title: id,
+    subtitle: id,
+    parts: parts.map((wordIds, index) => ({ id: `${id}.${index + 1}`, wordIds })),
+  });
+
+  it('keeps the groups, their parts in order and the starter groups', () => {
+    const groups = [group('pets', ['w-dog'], ['w-cat'])];
+    const pack = parsePack({ ...validPack(), groups, starterGroupIds: ['pets'] });
+    expect(pack.groups).toEqual(groups);
+    expect(pack.starterGroupIds).toEqual(['pets']);
+  });
+
+  it('needs every word in exactly one part of one group', () => {
+    const groups = [group('a', ['w-cat']), group('b', ['w-cat', 'w-bird'])];
+    expect(groupIssuesOf({ ...validPack(), groups, starterGroupIds: ['a'] })).toEqual([
+      'groups.b.1: "w-cat" is already in part "a.1"',
+      'groups.b.1: "w-bird" is not a word of this pack',
+      'groups: word "w-dog" is in no part',
+    ]);
+  });
+
+  it('rejects duplicate group ids and a starter group the pack does not have', () => {
+    const groups = [group('a', ['w-cat']), group('a', ['w-dog'])];
+    expect(groupIssuesOf({ ...validPack(), groups, starterGroupIds: ['missing'] })).toEqual(
+      expect.arrayContaining(['groups: duplicate group id "a"', 'starterGroupIds: "missing" is not a group of this pack']),
+    );
+  });
+});
+
 describe('parsePack: hints', () => {
   it('accepts a hint, and accepts words that clash without one (a game decides whether a hint is needed)', () => {
     const pack = parsePack({
@@ -254,6 +294,7 @@ describe('parsePack: hints', () => {
         { id: 'b', term: 'tomorrow', translations: ['mañana'] },
       ],
       chapters: chapterOf(['a', 'b']),
+      ...groupOf(['a', 'b']),
     });
     expect(pack.words.map((w) => w.hint)).toEqual(['antes del mediodía', undefined]);
   });

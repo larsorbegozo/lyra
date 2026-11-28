@@ -8,6 +8,7 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { listWords } from '@/data/word-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
+import { firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -64,7 +65,7 @@ describe('WordsScreen', () => {
 
   it('filters by state, and a word that was answered is no longer new', async () => {
     const { db, learned } = await database(true);
-    const [word] = await listWords(db, 1);
+    const word = await firstTaughtWord(db);
     await show(db);
     await screen.findByText(`${packSize} palabras`);
     await fireEvent.press(screen.getByRole('radio', { name: 'Aprendiendo' }));

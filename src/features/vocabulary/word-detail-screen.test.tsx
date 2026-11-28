@@ -5,8 +5,8 @@ import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
-import { listWords } from '@/data/word-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
+import { firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -30,7 +30,7 @@ async function open(answerFirst: 'none' | 'right' | 'wrong', wordId?: string) {
   const db = createTestDatabase();
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
-  const [word] = await listWords(db, 1);
+  const word = await firstTaughtWord(db);
   if (answerFirst !== 'none') {
     const runner = await openSessionRunner({ db, now: () => new Date() });
     const state = await runner.begin(1);

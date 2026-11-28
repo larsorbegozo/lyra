@@ -1,10 +1,11 @@
 {
   "wordList": "ngsl/NGSL_12_stats.csv",
   "pack": {
-    "formatVersion": 2,
+    "formatVersion": 3,
+    "starterGroupIds": ["verbs", "people", "food"],
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 7,
+    "version": 9,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {
@@ -29,7 +30,7 @@
       },
       {
         "kind": "example",
-        "description": "114 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
+        "description": "226 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
         "license": "CC BY-SA 4.0",
         "attribution": "The Lyra authors"
       },

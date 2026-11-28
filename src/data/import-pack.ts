@@ -12,6 +12,9 @@ function packRowId(pack: Pick<Pack, 'targetLanguage' | 'learnerLanguage'>): stri
 
 /** A chapter's row id: its own id in the pack, made unique across packs by the pack's id. */
 export const chapterRowId = (packId: string, chapterId: string): string => `${packId}/${chapterId}`;
+/** Group and part ids are made unique across packs the same way. */
+export const groupRowId = (packId: string, groupId: string): string => `${packId}/${groupId}`;
+export const partRowId = (packId: string, partId: string): string => `${packId}/${partId}`;
 
 interface Placement {
   chapterId: string;
@@ -22,7 +25,7 @@ interface Placement {
 /** Soft-deletes the rows of a pack that a newer version no longer lists, so nothing is ever removed for good. */
 async function softDeleteMissing(
   db: SqlDatabase,
-  table: 'words' | 'chapters',
+  table: 'words' | 'chapters' | 'word_groups' | 'word_parts',
   packId: string,
   kept: ReadonlySet<string>,
   deletedAt: string,
@@ -51,6 +54,37 @@ async function installChapters(db: SqlDatabase, packId: string, pack: Pack, impo
   const kept = new Set(pack.chapters.map((chapter) => chapterRowId(packId, chapter.id)));
   await softDeleteMissing(db, 'chapters', packId, kept, importedAt);
   return placement;
+}
+
+/** Stores the pack's groups and their parts (before its words) and returns the part of each word. */
+async function installGroups(db: SqlDatabase, packId: string, pack: Pack, importedAt: string): Promise<Map<string, string>> {
+  const partOf = new Map<string, string>();
+  const keptGroups = new Set<string>();
+  const keptParts = new Set<string>();
+  const suggested = new Set(pack.starterGroupIds);
+  for (const [index, group] of pack.groups.entries()) {
+    const groupId = groupRowId(packId, group.id);
+    keptGroups.add(groupId);
+    await db.runAsync(
+      `INSERT INTO word_groups (id, pack_id, title, position, suggested) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT (id) DO UPDATE SET title = excluded.title, position = excluded.position,
+         suggested = excluded.suggested, deleted_at = NULL`,
+      [groupId, packId, group.title, index, suggested.has(group.id) ? 1 : 0],
+    );
+    for (const [position, part] of group.parts.entries()) {
+      const partId = partRowId(packId, part.id);
+      keptParts.add(partId);
+      await db.runAsync(
+        `INSERT INTO word_parts (id, group_id, pack_id, position) VALUES (?, ?, ?, ?)
+         ON CONFLICT (id) DO UPDATE SET group_id = excluded.group_id, position = excluded.position, deleted_at = NULL`,
+        [partId, groupId, packId, position],
+      );
+      for (const wordId of part.wordIds) partOf.set(wordId, partId);
+    }
+  }
+  await softDeleteMissing(db, 'word_parts', packId, keptParts, importedAt);
+  await softDeleteMissing(db, 'word_groups', packId, keptGroups, importedAt);
+  return partOf;
 }
 
 /**
@@ -87,19 +121,21 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
     );
 
     const placement = await installChapters(db, packId, pack, importedAt);
+    const partOf = await installGroups(db, packId, pack, importedAt);
 
     for (const word of pack.words) {
       const place = placement.get(word.id);
       if (!place) throw new Error(`Word "${word.id}" is in no chapter.`);
       await db.runAsync(
         `INSERT INTO words (id, pack_id, term, translations, hint, example, example_translation, audio_uri,
-           example_audio_uri, image_uri, chapter_id, position, sounds_like)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           example_audio_uri, image_uri, chapter_id, position, sounds_like, part_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET
            term = excluded.term, translations = excluded.translations, hint = excluded.hint, example = excluded.example,
            example_translation = excluded.example_translation, audio_uri = excluded.audio_uri,
            example_audio_uri = excluded.example_audio_uri, image_uri = excluded.image_uri,
            chapter_id = excluded.chapter_id, position = excluded.position, sounds_like = excluded.sounds_like,
+           part_id = excluded.part_id,
            deleted_at = NULL`,
         [
           word.id,
@@ -115,6 +151,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
           place.chapterId,
           place.position,
           word.soundsLike ? JSON.stringify(word.soundsLike) : null,
+          partOf.get(word.id) ?? null,
         ],
       );
     }

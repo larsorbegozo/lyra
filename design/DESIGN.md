@@ -408,6 +408,91 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
+### Groups and keys (decided by Lars, 27 November 2026; only "Inside a group" built)
+
+This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
+keys"); apart from the screen inside a group, the rest of this section describes the app until the others are built.
+
+**Rules the learner sees**
+
+- A group is every word of one topic. It opens in **parts** of about 25%, easiest words first.
+- Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
+  part of any group. The word "star" never means a key.
+- 🔒 Keys are earned only by learning. They cannot be bought.
+- Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
+- Ajustes "Nivel" only offers repeating the test.
+- No spare keys: the learner never holds more keys than there are locked parts, and once everything is open, keys
+  disappear from the screens.
+- No chests, random rewards or prices: one finished part, one key, one part.
+
+**The language sky** (a night screen, replaces Constelación's chapter pager)
+
+- The sky is the language: its title is the language's name, and **each star is a group**, named under it. "A word is a
+  star" holds inside a group.
+- A group's star grows with the share of its words **learned** (right on two different days, as for keys). Shape and size
+  change with color, so no state rests on color alone (§15):
+
+  | Group | Star |
+  | --- | --- |
+  | Not opened | Faint outline, name muted |
+  | Opened | Small lilac point |
+  | At least half learned | Light blue four-pointed star |
+  | At least 80% learned | Large gold star |
+  | All learned | Gold star with an **orbit**: a thin tilted gold ring around it, with a small `starlight` point on the ring |
+
+- Pressing a star opens its group. The learner's key count sits in the header while they hold one.
+
+**Inside a group**
+
+- One **part** at a time, with arrows between parts ("Parte 1 de 4"): its words as stars, drawn as §9 draws words, so a
+  screen holds one part and never the whole group.
+- A locked part's words show as very faint dots, with no names and no lines.
+- Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
+  learner holds a key.
+- No word counts for the group or its locked parts.
+
+**Built (27 November 2026; not yet tried on the A22):**
+
+- The header is the group's title. It opens on the part being studied: the first open one not finished, else the last
+  open one. The arrows fade at both ends.
+- **Sliding the stars sideways also changes part** (asked by Lars after trying it on the A22, 27 November 2026); the arrows
+  stay, as the way a screen reader uses. The stars follow the finger, resist past the first and last part, and the next
+  part slides in. A vertical drag still scrolls and a tap still opens the word. The sky screen's chapters slide the same
+  way (`src/ui/swipe-pager.tsx`).
+- Under an open part's stars, its progress to the key ("Faltan 6 palabras para la llave"). The bar sits on a `surface`
+  panel, because its `surfaceSunken` track cannot be told from the night sky. A finished part says "Parte terminada.", a
+  closed one "Cerrada. Las partes se abren en orden." The bar is left out once the learner holds a key for every part
+  still closed, since another finished part would earn none.
+- "Abrir parte N · 1 llave" is the screen's primary button, shown on whichever part is in view while this group has a
+  part a key can open. Opening moves to that part.
+- An open part lists its words under all that, as the sky screen does; they are what a screen reader walks. Tapping a
+  star or a word opens it. A closed part's words are in neither the screen nor its labels.
+- **Until the language sky exists**, the way in is a button under the constellation on the sky screen, "Ver el grupo X",
+  for the group of the chapter shown.
+- **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
+
+**Choosing the starting groups** (onboarding, after the level step; paper)
+
+- Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
+  put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
+- Names and subtitles are content in the learner's language, stored in the word pack.
+
+**Spending a key**
+
+- A list of what can be opened (the next part of each group), one marked **Recomendado**, which never blocks another
+  choice. No word counts. The key can be kept for later.
+- Reached from the key counter and offered on the session results when a key is earned.
+
+**Decided (Lars, 27 November 2026)**
+
+- A group's star never dims. It records words learned, which is never undone, as keys are never taken back. This is the
+  one exception to "dims when the word is forgotten" above: word stars still dim, inside their group.
+- Home's sky card and the session results show the **part being studied**, not the language sky.
+- The key counter sits at the top of Home, next to the streak.
+- The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
+
+**To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
+
 ## 10. The mascot: Lyra
 
 Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars owns it, and the license and ownership note

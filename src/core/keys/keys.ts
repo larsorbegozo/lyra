@@ -1,0 +1,116 @@
+// Which parts of a pack's word groups are open and what the learner can open next (docs/ARCHITECTURE.md, Word groups and
+// keys). Everything here is derived from the unlocks and the learned words; no balance is ever stored.
+
+export const UNLOCK_SOURCES = ['starter', 'key', 'placement'] as const;
+export type UnlockSource = (typeof UNLOCK_SOURCES)[number];
+
+/** One decision to open a part, as stored in `part_unlocks`. Never changed or removed. */
+export interface PartUnlock {
+  id: string;
+  packId: string;
+  packVersion: number;
+  partId: string;
+  source: UnlockSource;
+  unlockedAt: string;
+  localDate: string;
+  deviceId: string;
+}
+
+/** A group's parts in the order they open, each with its words. */
+export interface GroupParts {
+  id: string;
+  /** Whether the pack suggests the group to a new learner. */
+  suggested: boolean;
+  parts: readonly { id: string; wordIds: readonly string[] }[];
+}
+
+/** The groups a learner opens without a key. */
+export const FREE_PICKS = 3;
+/** A word is learned once it has been answered right on this many different local dates. */
+export const LEARNED_DATES = 2;
+/** The share of a part's words that must be learned to finish it: four in five, rounded up. */
+const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
+
+export interface PartProgress {
+  done: number;
+  needed: number;
+}
+
+export interface KeyState {
+  /**
+   * The parts words are taught from: opened, or, until the learner has chosen, the first part of each suggested group,
+   * for which nothing is stored.
+   */
+  openPartIds: ReadonlySet<string>;
+  /** How far each open part is toward finishing: its learned words, out of those it needs. */
+  progress: ReadonlyMap<string, PartProgress>;
+  finishedPartIds: ReadonlySet<string>;
+  /** The next locked part of each group that has one: what a key can open. */
+  nextPartIds: readonly string[];
+  /** The next part of each group with nothing stored: what a free pick or the placement test can open. */
+  pickablePartIds: readonly string[];
+  freePicks: number;
+  keys: number;
+  /** Whether finishing one more part would give a key: never when there is already one for every closed part. */
+  canEarnKey: boolean;
+}
+
+export function keyState(
+  groups: readonly GroupParts[],
+  unlocks: readonly PartUnlock[],
+  learned: ReadonlySet<string>,
+): KeyState {
+  // Two offline devices may open the same part: it counts once, as its earliest unlock says.
+  const openedBy = new Map<string, UnlockSource>();
+  const oldestFirst = [...unlocks].sort((a, b) => a.unlockedAt.localeCompare(b.unlockedAt) || a.id.localeCompare(b.id));
+  for (const { partId, source } of oldestFirst) if (!openedBy.has(partId)) openedBy.set(partId, source);
+
+  // Until the learner has chosen where to start (free picks, or the placement test), the first part of each suggested
+  // group is open, so there is something to learn. A key does not choose, so spending one closes none of these.
+  const chosen = unlocks.some(({ source }) => source !== 'key');
+  const suggestedPartIds = new Set(
+    chosen
+      ? []
+      : groups.flatMap((group) => {
+          const first = group.parts[0]?.id;
+          return group.suggested && first !== undefined && !openedBy.has(first) ? [first] : [];
+        }),
+  );
+  const isOpen = (id: string) => openedBy.has(id) || suggestedPartIds.has(id);
+
+  const parts = groups.flatMap((group) => group.parts);
+  const open = parts.filter((part) => isOpen(part.id));
+  const progress = new Map(
+    open.map((part) => [
+      part.id,
+      { done: part.wordIds.filter((id) => learned.has(id)).length, needed: wordsToFinish(part.wordIds.length) },
+    ]),
+  );
+  const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
+  const opened = (source: UnlockSource) => open.filter((part) => openedBy.get(part.id) === source).length;
+  const locked = parts.length - open.length;
+  const firstOfEachGroup = (wanted: (id: string) => boolean) =>
+    groups.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
+  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id));
+
+  // No spare keys: never more than there are parts left to open.
+  const keys = Math.max(0, Math.min(finished.length - opened('key'), locked));
+
+  return {
+    openPartIds: new Set(progress.keys()),
+    progress,
+    finishedPartIds: new Set(finished),
+    nextPartIds: firstOfEachGroup((id) => !isOpen(id)),
+    pickablePartIds,
+    freePicks: Math.max(0, Math.min(FREE_PICKS - opened('starter'), pickablePartIds.length)),
+    keys,
+    canEarnKey: keys < locked,
+  };
+}
+
+/** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */
+export function canOpen(state: KeyState, partId: string, source: UnlockSource): boolean {
+  if (source === 'key') return state.keys > 0 && state.nextPartIds.includes(partId);
+  if (!state.pickablePartIds.includes(partId)) return false;
+  return source === 'placement' || state.freePicks > 0;
+}
