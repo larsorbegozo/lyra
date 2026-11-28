@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
+import { openStarterParts } from '@/data/part-unlock-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -68,7 +69,7 @@ describe('SkyScreen', () => {
     await database();
     await renderThemed(<SkyScreen />);
     expect(await screen.findByText('Inglés')).toBeOnTheScreen();
-    expect(screen.getAllByRole('button', { name: /^(?!Volver)/ })).toHaveLength(pack.groups.length);
+    expect(screen.getAllByRole('button', { name: /^(?!Volver|Elegir qué abrir)/ })).toHaveLength(pack.groups.length);
   });
 
   it('opens the groups the learner starts with and leaves the others closed', async () => {
@@ -116,11 +117,26 @@ describe('SkyScreen', () => {
     const db = await database();
     await renderThemed(<SkyScreen />);
     await screen.findByText('Inglés');
-    expect(screen.queryByLabelText(/llaves?$/)).toBeNull();
+    expect(screen.queryByLabelText(/llaves?\. /)).toBeNull();
     // Finishing a part (80% of its words learned) earns a key.
     await learn(db, started.parts[0]!.wordIds);
     await renderThemed(<SkyScreen />);
-    expect(await screen.findByLabelText('1 llave')).toBeOnTheScreen();
+    await fireEvent.press(await screen.findByRole('button', { name: '1 llave. Elegir qué abrir' }));
+    expect(router.push).toHaveBeenCalledWith('/keys');
+  });
+
+  it('offers the free picks of a learner who never chose where to start, and none once they have', async () => {
+    const db = await database();
+    await renderThemed(<SkyScreen />);
+    expect(await screen.findByText('Puedes abrir 3 partes sin gastar llaves.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Elegir qué abrir' }));
+    expect(router.push).toHaveBeenCalledWith('/keys');
+
+    const starterIds = pack.starterGroupIds.map((id) => `${packId}/${id}`);
+    await openStarterParts(db, { packId, packVersion: pack.version, groupIds: starterIds }, new Date('2026-01-01'));
+    await renderThemed(<SkyScreen />);
+    await screen.findByText('Inglés');
+    expect(screen.queryByText(/sin gastar llaves/)).toBeNull();
   });
 
   it('keeps a long group name whole for a screen reader', async () => {

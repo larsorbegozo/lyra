@@ -29,6 +29,7 @@ const input = (over: Partial<PartsSkyInput>): PartsSkyInput => ({
   entries: ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => entry(id)),
   learned: [],
   taught: [],
+  keys: 0,
   ...over,
 });
 

@@ -38,6 +38,8 @@ export interface LanguageSky {
   groups: SkyGroup[];
   /** Keys the learner holds; the screen shows them only while there is one. */
   keys: number;
+  /** Free picks left that can open something (a learner who never chose where to start has them). */
+  freePicks: number;
 }
 
 /** The stage of every group, from its parts, the key state and the learned words. */

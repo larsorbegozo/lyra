@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { partLabel, partTitle } from '@/features/constellation/part-label';
+import { Button } from '@/ui/button';
 import { Constellation } from '@/ui/constellation';
 import { Icon } from '@/ui/icon';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
@@ -23,6 +24,8 @@ interface SessionResultsProps {
   day: DayResult | null;
   /** Something to offer under the streak, such as the daily reminder. */
   offer?: ReactNode;
+  /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
+  onSpendKey?: () => void;
   /** The buttons, right under the results so the whole block sits together in the middle of the screen. */
   actions: ReactNode;
 }
@@ -32,7 +35,7 @@ interface SessionResultsProps {
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
  * session gained, the week's streak, and the buttons.
  */
-export function SessionResults({ correct, total, summary, day, offer, actions }: SessionResultsProps) {
+export function SessionResults({ correct, total, summary, day, offer, onSpendKey, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const part = summary?.sky?.part;
@@ -75,6 +78,9 @@ export function SessionResults({ correct, total, summary, day, offer, actions }:
         </ThemedText>
       </View>
       {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
+      {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
+        <KeyEarned count={summary.keysEarned} onSpendKey={onSpendKey} />
+      )}
       {part !== undefined && (
         <ThemedText variant="caption" color="textMuted" style={styles.centered}>
           {partTitle(t, part)}
@@ -83,6 +89,26 @@ export function SessionResults({ correct, total, summary, day, offer, actions }:
       {day !== null && <StreakBlock day={day} />}
       {offer}
       <View style={styles.actions}>{actions}</View>
+    </View>
+  );
+}
+
+/** A key the session earned, and the way to spend it (design/DESIGN.md §9, "Spending a key"). */
+function KeyEarned({ count, onSpendKey }: { count: number; onSpendKey: () => void }) {
+  const { t } = useTranslation();
+  const { colors, size } = useTheme();
+  return (
+    <View style={[styles.key, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <View style={styles.keyTitle}>
+        <Icon name="key" color={colors.star} size={size.iconMd} />
+        <ThemedText variant="bodyStrong" color="starText" style={styles.keyTitleText}>
+          {t('study.keyEarned', { count })}
+        </ThemedText>
+      </View>
+      <ThemedText variant="body" color="textMuted">
+        {t('study.keyEarnedBody')}
+      </ThemedText>
+      <Button variant="secondary" label={t('study.useKey')} onPress={onSpendKey} />
     </View>
   );
 }
@@ -117,4 +143,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.s2,
   },
   actions: { gap: space.s3, marginTop: space.s4 },
+  key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  keyTitleText: { flex: 1 },
 });

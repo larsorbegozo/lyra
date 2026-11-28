@@ -50,7 +50,8 @@ as versioned files from Supabase Storage.
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
 storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
 from open parts), the screen inside a group, which can spend a key, and the language sky (`/sky`, one star per group;
-`loadLanguageSky` reads `loadPackKeys` and the learned words). Choosing the starting groups is built too (onboarding; `openStarterParts`). Where the rest is not built (spending a key from a list, placement), the app
+`loadLanguageSky` reads `loadPackKeys` and the learned words). Choosing the starting groups is built too (onboarding; `openStarterParts`), and so is
+the spend-a-key list (`/keys`, below). Where the rest is not built (placement), the app
 still works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
@@ -80,6 +81,17 @@ each suggested group counts as open and nothing is stored for it, so no free pic
 finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
 the placement test can still choose a suggested part.
 
+**Studied before choosing** (28 November 2026). A learner who finished onboarding before the chooser existed studied
+the suggested parts with their 3 free picks unspent, and the spend-a-key list lets them spend those picks. Choosing
+would end the rule above and close what they were studying, so the rule has a second half: **the suggested parts stay
+open for good when the pack's first rated answer came before its first `starter` or `placement` unlock** (`keyState`,
+from `PackHistory.firstAnsweredAt`, `loadPackHistory` in `src/data/learned-words.ts`). Nothing is stored for them, so
+no free pick is spent and no new unlock source or migration is needed; it is derived from synced rows, so every device
+agrees. Recording the suggested parts as `starter` unlocks first was rejected: that spends the very picks the learner
+was promised. A learner who chooses in onboarding does so before any answer (and placement answers are unrated), so
+for them choosing still closes the suggested groups they left out. A learner from before the chooser who never answered
+anything loses the suggested parts on their first free pick; they had studied none of them.
+
 **The chooser** (built 28 November 2026). Choosing ends the rule, so a suggested group left unpicked closes. Only
 onboarding shows it, before the first session, so the learner has studied nothing yet; a learner who finished
 onboarding before it existed never sees it and keeps the suggested parts open as before. The choice is kept as a draft
@@ -87,6 +99,24 @@ onboarding before it existed never sees it and keeps the suggested parts open as
 (`openStarterParts`, one transaction, which does nothing once the pack has a `starter` or `placement` unlock). Group
 subtitles are stored in `word_groups.subtitle` (SQLite migration 16); a pack installed before that has none until its
 next version, and the chooser shows titles alone.
+
+**The spend-a-key list** (built 28 November 2026, `/keys`, `src/features/groups/key-list.ts`). It lists
+`openableParts`: the next part of each group, opened with a free pick while one is left and the part can be picked, else
+with a key (a group whose next part neither can open is left out). A free pick picks a group, so it never opens a second
+part of a group a free pick already opened (`pickablePartIds`); that part takes a key. One is **recommended** (`recommendedPart`, in
+`src/core/keys`), kept simple:
+
+1. a free pick before a key, since a free pick cannot open a later part the way a key can;
+2. among those, the next part of a group whose open parts are all finished (the learner is done with what they had
+   there), in the pack's order;
+3. else the first part of a group not started, in the pack's order;
+4. else the first in the list.
+
+The recommendation is only a mark and the card chosen to begin with; every other card can be chosen. Opening writes
+one unlock through `openPart` (`openChosenPart`), so the rules are checked again in the transaction; if the part can no
+longer be opened (another device, a double tap) the list is read again. The session results know a key was earned by
+comparing the keys held before the session and after it (`PartsSky.keys`, read with the sky the results already
+compare; `SessionSummary.keysEarned`). The group screen's button spends a free pick too while one is left.
 
 The placement test does not open parts yet, so a learner placed high can run out of new words after their checks, and the
 Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in

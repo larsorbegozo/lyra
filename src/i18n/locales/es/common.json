@@ -191,7 +191,11 @@
     "streakDays_other": "Racha: <count>{{days}}</count> días",
     "streakSpoken_one": "Racha de {{count}} día.",
     "streakSpoken_other": "Racha de {{count}} días.",
-    "streakSummary": "{{streak}} Esta semana: {{days}}."
+    "streakSummary": "{{streak}} Esta semana: {{days}}.",
+    "keyEarned_one": "Has ganado una llave",
+    "keyEarned_other": "Has ganado {{count}} llaves",
+    "keyEarnedBody": "Una llave abre la parte siguiente de cualquier grupo.",
+    "useKey": "Elegir qué abrir"
   },
   "wordState": {
     "new": "Nueva",
@@ -318,7 +322,12 @@
       "complete": "Toda aprendida"
     },
     "chapter": "Capítulo {{current}} de {{total}}",
-    "partTitle": "{{group}} · parte {{part}}"
+    "partTitle": "{{group}} · parte {{part}}",
+    "freePicks_one": "Puedes abrir {{count}} parte sin gastar llaves.",
+    "freePicks_other": "Puedes abrir {{count}} partes sin gastar llaves.",
+    "choose": "Elegir qué abrir",
+    "keysButton_one": "{{count}} llave. Elegir qué abrir",
+    "keysButton_other": "{{count}} llaves. Elegir qué abrir"
   },
   "group": {
     "back": "Volver",
@@ -337,7 +346,26 @@
     "remaining_other": "Faltan {{count}} palabras para la llave",
     "keyProgress": "Hacia la llave: {{done}} de {{total}}",
     "openPart": "Abrir parte {{part}} · 1 llave",
-    "openFailed": "No se pudo abrir la parte. Inténtalo otra vez."
+    "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
+    "openPartFree": "Abrir parte {{part}} · gratis"
+  },
+  "keys": {
+    "title": "Abrir una parte",
+    "back": "Volver",
+    "loading": "Mirando el cielo…",
+    "failed": "No se pudo cargar lo que puedes abrir. Cierra la app y ábrela de nuevo.",
+    "intro": "Una llave abre la parte siguiente de cualquier grupo.",
+    "listLabel": "Qué parte abrir",
+    "recommended": "Recomendado",
+    "partKey": "Parte {{part}} · 1 llave",
+    "partFree": "Parte {{part}} · gratis",
+    "openKey": "Abrir con 1 llave",
+    "openFree": "Abrir gratis",
+    "keep": "Guardar la llave para más tarde",
+    "later": "Ahora no",
+    "gone": "Esa parte ya no se puede abrir. Elige otra.",
+    "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
+    "empty": "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
   },
   "account": {
     "title": "Cuenta",

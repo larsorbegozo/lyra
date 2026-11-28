@@ -29,6 +29,8 @@ export interface PartsSky {
   current: number;
   /** The state of every installed word, open part or not, so a session's gains count every word it asked. */
   states: ReadonlyMap<string, WordState>;
+  /** The keys the learner holds, so the results can tell a key was earned. */
+  keys: number;
 }
 
 /** How many stars of a part are lit: the words the learner has started. */
@@ -58,6 +60,7 @@ export interface PartsSkyInput {
   learned: readonly string[];
   /** The same, without the answers that say nothing about where the learner is (quick checks). */
   taught: readonly string[];
+  keys: number;
 }
 
 /**
@@ -71,6 +74,7 @@ export function buildPartsSky({
   entries,
   learned,
   taught,
+  keys,
 }: PartsSkyInput): PartsSky {
   const byId = new Map(entries.map((entry) => [entry.word.id, entry]));
   const parts = groups.flatMap((group) =>
@@ -98,5 +102,5 @@ export function buildPartsSky({
   );
   const latest = [...taught].reverse().find((wordId) => partOfWord.has(wordId));
   const current = latest !== undefined ? (partOfWord.get(latest) ?? -1) : (unfinished[0] ?? parts.length - 1);
-  return { parts, current, states: new Map(entries.map(({ word, state }) => [word.id, state])) };
+  return { parts, current, states: new Map(entries.map(({ word, state }) => [word.id, state])), keys };
 }

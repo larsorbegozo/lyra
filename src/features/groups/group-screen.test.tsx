@@ -6,7 +6,7 @@ import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-han
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { loadKeyState } from '@/data/part-unlock-repository';
+import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { getWords } from '@/data/word-repository';
@@ -127,11 +127,25 @@ describe('GroupScreen', () => {
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
   });
 
-  it('offers a key earned elsewhere to a group not started', async () => {
+  it('offers a group not started a free pick while one is left, else a key earned elsewhere', async () => {
     const db = await database(other.id);
     await learn(db, first!.wordIds.slice(0, needed));
     await renderThemed(<GroupScreen />);
+    expect(await screen.findByRole('button', { name: 'Abrir parte 1 · gratis' })).toBeOnTheScreen();
+
+    const starterIds = pack.starterGroupIds.map((groupId) => `${packId}/${groupId}`);
+    await openStarterParts(db, { packId, packVersion: pack.version, groupIds: starterIds }, new Date('2025-12-31'));
+    await renderThemed(<GroupScreen />);
     expect(await screen.findByRole('button', { name: 'Abrir parte 1 · 1 llave' })).toBeOnTheScreen();
+  });
+
+  it('shows the part named by the key list first', async () => {
+    await database();
+    jest
+      .mocked(useLocalSearchParams)
+      .mockReturnValue({ id: `${packId}/${suggested.id}`, part: `${packId}/${second!.id}` });
+    await renderThemed(<GroupScreen />);
+    expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
   });
 
   it('changes part by sliding the stars, and stays put at the ends and on a short slide', async () => {

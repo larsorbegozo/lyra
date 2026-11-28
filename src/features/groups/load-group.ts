@@ -2,7 +2,8 @@
 // from earning a key, and the part a key could open now.
 
 import { constellationLines, learningOrder } from '@/core/constellation';
-import type { PartProgress } from '@/core/keys';
+import { openableParts } from '@/core/keys';
+import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
@@ -37,8 +38,11 @@ export interface Group {
   parts: GroupPart[];
   /** The part being studied: the first open one not finished, else the last open one, else the first. */
   studying: number;
-  /** The part a key can open now, as an index into `parts`, or null with no key or nothing left to open here. */
-  openable: number | null;
+  /**
+   * The part that can be opened now, as an index into `parts`, and what opening it spends (a key, or a free pick for a
+   * learner who has one); null when nothing here can be opened.
+   */
+  openable: { index: number; source: OpenablePart['source'] } | null;
 }
 
 /** The group as it is in the database right now, or null when no installed pack has it. */
@@ -82,13 +86,14 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
 
   const unfinished = parts.findIndex((part) => part.open && !part.finished);
   const lastOpen = parts.map((part) => part.open).lastIndexOf(true);
-  const next = parts.findIndex((part) => state.nextPartIds.includes(part.id));
+  const next = openableParts(state).find(({ partId }) => parts.some((part) => part.id === partId));
+  const nextIndex = parts.findIndex((part) => part.id === next?.partId);
   return {
     title: info.title,
     packId: info.packId,
     packVersion: info.packVersion,
     parts,
     studying: unfinished >= 0 ? unfinished : Math.max(0, lastOpen),
-    openable: state.keys > 0 && next >= 0 ? next : null,
+    openable: next === undefined ? null : { index: nextIndex, source: next.source },
   };
 }

@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { hasLanguageName } from '@/i18n/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
+import { Button } from '@/ui/button';
 import { GroupStar, groupStarColorsOf } from '@/ui/group-star';
 import { KeyChip } from '@/ui/key-chip';
 import { NightScreen } from '@/ui/night-screen';
@@ -62,7 +63,8 @@ function SkyContent() {
           keys > 0 ? (
             <KeyChip
               count={new Intl.NumberFormat(i18n.language).format(keys)}
-              accessibilityLabel={t('sky.keys', { count: keys })}
+              accessibilityLabel={t('sky.keysButton', { count: keys })}
+              onPress={() => router.push('/keys')}
             />
           ) : undefined
         }
@@ -75,8 +77,24 @@ function SkyContent() {
         )}
         {loaded.status === 'failed' && <ThemedText variant="body">{t('sky.failed')}</ThemedText>}
         {loaded.status === 'ready' && sky === null && <ThemedText variant="body">{t('sky.empty')}</ThemedText>}
+        {sky !== null && sky.freePicks > 0 && <FreePicksOffer count={sky.freePicks} />}
         {sky !== null && <GroupStars groups={sky.groups} />}
       </ScrollView>
+    </View>
+  );
+}
+
+/**
+ * For a learner who never chose where to start (they finished onboarding before the chooser): the free picks they still
+ * have, and the way to the list that spends them.
+ */
+function FreePicksOffer({ count }: { count: number }) {
+  const { t } = useTranslation();
+  const { colors, radius } = useTheme();
+  return (
+    <View style={[styles.offer, { backgroundColor: colors.surface, borderRadius: radius.lg }]}>
+      <ThemedText variant="body">{t('sky.freePicks', { count })}</ThemedText>
+      <Button variant="secondary" label={t('sky.choose')} onPress={() => router.push('/keys')} />
     </View>
   );
 }
@@ -151,6 +169,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: screenGutter,
     paddingTop: space.s4,
   },
+  offer: { gap: space.s3, padding: space.s4 },
   canvas: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   name: { position: 'absolute', left: space.s1, right: space.s1 },
   centered: { textAlign: 'center' },

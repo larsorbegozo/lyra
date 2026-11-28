@@ -157,13 +157,15 @@ export async function getWordGroup(
   return row === null ? null : { id: row.id, title: row.title, packId: row.pack_id, packVersion: row.version };
 }
 
-/** Every installed pack and the language it teaches (BCP 47), in pack order. */
-export async function listPackLanguages(db: SqlDatabase): Promise<{ packId: string; targetLanguage: string }[]> {
-  const rows = await db.getAllAsync<{ id: string; target_language: string }>(
-    'SELECT id, target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
+/** Every installed pack, its version and the language it teaches (BCP 47), in pack order. */
+export async function listPackLanguages(
+  db: SqlDatabase,
+): Promise<{ packId: string; packVersion: number; targetLanguage: string }[]> {
+  const rows = await db.getAllAsync<{ id: string; version: number; target_language: string }>(
+    'SELECT id, version, target_language FROM word_packs WHERE deleted_at IS NULL ORDER BY id',
     [],
   );
-  return rows.map((row) => ({ packId: row.id, targetLanguage: row.target_language }));
+  return rows.map((row) => ({ packId: row.id, packVersion: row.version, targetLanguage: row.target_language }));
 }
 
 /** A group as the learner sees it when choosing where to start. */

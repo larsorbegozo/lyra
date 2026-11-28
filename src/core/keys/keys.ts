@@ -47,7 +47,10 @@ export interface KeyState {
   finishedPartIds: ReadonlySet<string>;
   /** The next locked part of each group that has one: what a key can open. */
   nextPartIds: readonly string[];
-  /** The next part of each group with nothing stored: what a free pick or the placement test can open. */
+  /**
+   * What a free pick or the placement test can open: the next part with nothing stored of each group no free pick has
+   * opened a part of. A free pick picks a group, so it never opens a second part of one.
+   */
   pickablePartIds: readonly string[];
   freePicks: number;
   /** Whether the learner has chosen where to start (a free pick or the placement test); until then nothing is stored. */
@@ -57,10 +60,18 @@ export interface KeyState {
   canEarnKey: boolean;
 }
 
+/** What the learner's answers in a pack say for the keys. */
+export interface PackHistory {
+  /** The words learned: answered right on LEARNED_DATES local dates. */
+  learned: ReadonlySet<string>;
+  /** When the pack's first rated answer was given (UTC, ISO 8601), or null before any. */
+  firstAnsweredAt: string | null;
+}
+
 export function keyState(
   groups: readonly GroupParts[],
   unlocks: readonly PartUnlock[],
-  learned: ReadonlySet<string>,
+  { learned, firstAnsweredAt }: PackHistory,
 ): KeyState {
   // Two offline devices may open the same part: it counts once, as its earliest unlock says.
   const openedBy = new Map<string, UnlockSource>();
@@ -68,10 +79,14 @@ export function keyState(
   for (const { partId, source } of oldestFirst) if (!openedBy.has(partId)) openedBy.set(partId, source);
 
   // Until the learner has chosen where to start (free picks, or the placement test), the first part of each suggested
-  // group is open, so there is something to learn. A key does not choose, so spending one closes none of these.
-  const chosen = unlocks.some(({ source }) => source !== 'key');
+  // group is open, so there is something to learn. A key does not choose, so spending one closes none of these. Once
+  // they choose, these stay open only for a learner who studied before choosing (one who finished onboarding before the
+  // chooser existed), so a free pick never closes what they were studying.
+  const chosenAt = oldestFirst.find(({ source }) => source !== 'key')?.unlockedAt ?? null;
+  const chosen = chosenAt !== null;
+  const studiedFirst = firstAnsweredAt !== null && chosenAt !== null && firstAnsweredAt < chosenAt;
   const suggestedPartIds = new Set(
-    chosen
+    chosen && !studiedFirst
       ? []
       : groups.flatMap((group) => {
           const first = group.parts[0]?.id;
@@ -91,9 +106,10 @@ export function keyState(
   const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
   const opened = (source: UnlockSource) => open.filter((part) => openedBy.get(part.id) === source).length;
   const locked = parts.length - open.length;
-  const firstOfEachGroup = (wanted: (id: string) => boolean) =>
-    groups.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
-  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id));
+  const firstOfEachGroup = (wanted: (id: string) => boolean, from = groups) =>
+    from.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
+  const notPicked = groups.filter((group) => !group.parts.some((part) => openedBy.get(part.id) === 'starter'));
+  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id), notPicked);
 
   // No spare keys: never more than there are parts left to open.
   const keys = Math.max(0, Math.min(finished.length - opened('key'), locked));
@@ -120,6 +136,48 @@ export function starterPartIds(groups: readonly GroupParts[], state: KeyState, g
   return groupIds
     .flatMap((groupId) => groups.find((group) => group.id === groupId)?.parts.find((part) => pickable.has(part.id))?.id ?? [])
     .slice(0, state.freePicks);
+}
+
+/** A part the learner can open now, and what opening it spends: a free pick (`starter`) or a key. */
+export interface OpenablePart {
+  partId: string;
+  source: 'starter' | 'key';
+}
+
+/**
+ * What can be opened now, in the pack's order: the next part of each group, with a free pick while one is left and the
+ * part can be picked (`pickablePartIds`), else with a key. A group whose next part neither can open is left out.
+ */
+export function openableParts(state: KeyState): OpenablePart[] {
+  const pickable = new Set(state.pickablePartIds);
+  return state.nextPartIds.flatMap((partId): OpenablePart[] => {
+    if (state.freePicks > 0 && pickable.has(partId)) return [{ partId, source: 'starter' }];
+    return state.keys > 0 ? [{ partId, source: 'key' }] : [];
+  });
+}
+
+/** The free picks something can still use: never more than the parts a free pick can open now. */
+export const usableFreePicks = (state: KeyState): number =>
+  Math.min(state.freePicks, openableParts(state).filter(({ source }) => source === 'starter').length);
+
+/**
+ * The one openable part marked "Recomendado" (design/DESIGN.md §9), or null when nothing can be opened. A free pick
+ * comes before a key, since it costs nothing that could open a later part. Among those, the next part of a group whose
+ * open parts are all finished (the learner is done with what they had there), else the first part of a group not
+ * started, else the first in the pack's order. It only marks a choice; every other one stays as open to pick.
+ */
+export function recommendedPart(groups: readonly GroupParts[], state: KeyState): OpenablePart | null {
+  const openable = openableParts(state);
+  const free = openable.filter(({ source }) => source === 'starter');
+  const candidates = free.length > 0 ? free : openable;
+  const groupOf = (partId: string) => groups.find((group) => group.parts.some((part) => part.id === partId));
+  const openIn = (partId: string) =>
+    (groupOf(partId)?.parts ?? []).filter((part) => state.openPartIds.has(part.id)).map((part) => part.id);
+  const caughtUp = candidates.find(({ partId }) => {
+    const open = openIn(partId);
+    return open.length > 0 && open.every((id) => state.finishedPartIds.has(id));
+  });
+  return caughtUp ?? candidates.find(({ partId }) => openIn(partId).length === 0) ?? candidates[0] ?? null;
 }
 
 /** Whether this part may be opened this way now. The placement test needs no key, only the order of the parts. */
