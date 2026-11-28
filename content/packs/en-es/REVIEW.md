@@ -1,7 +1,7 @@
 # Review of the en-es pack (English for Spanish speakers)
 
-**Status: not reviewed.** The Spanish meanings and hints in `glosses.txt` were drafted by Claude. Nothing here has been
-checked by Lars or a native speaker yet. Do not call the pack finished, and do not publish it, until the boxes are ticked.
+**Status: reviewed by Lars (28 November 2026), not yet by a native speaker.** The Spanish meanings and hints in
+`glosses.txt` were drafted by Claude. A new or changed word gets an unticked box here until Lars has checked it.
 
 How to review: edit `glosses.txt`, run `npm run build:pack`, then `npm test`. Line format:
 `term[#sense] | meaning ; variant | hint`.
@@ -80,41 +80,34 @@ carry a hint.
 
 - [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 368 English sentences are copied unchanged from Tatoeba's CC0
       export; 229 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
-      my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
+      Claude's draft, reviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
 - [x] Audio: every term and example sentence has a clip in `audio/`, spoken by Kokoro (voice `af_heart`, US English,
       Apache-2.0), see the `audio` source in `pack.meta.json`. Listen for mispronounced words, odd stress in sentences
       and the two senses of a repeated word (`fly#move`, `right#...`); say which to regenerate. Every clip heard again and approved on 26 November 2026 (see "Recordings" above).
-- [ ] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
-- [ ] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
+- [x] Words were picked by hand from the NGSL top ranks: content words only. Say if any common word is missing.
+- [x] Games decide about hints: a text game shows the hint for words `findAmbiguousWords` lists, an image game does not;
       every game accepts every answer in `translations`.
 
-## Check: chapters (topics, levels and cognates)
+## Check: topics and cognates
 
-Drafted by Claude on 25 November 2026. `topics.txt` gives every word exactly one primary topic and marks cognates with
-`*`; `chapters.txt` is the result of `npm run build:chapters`: each topic sorted from easiest to hardest and cut into
-levels of 20 (a remainder under 10 joins the level before it), then taught level by level across topics, the most
-frequent topic first. Difficulty is frequency rank first, plus word length, minus a bonus for cognates
-(`content/scripts/chapter-source.cjs`). 32 chapters, 597 words (206 added on 27 November 2026, see "New words" below). To change a topic: edit `topics.txt`, then run
-`npm run build:chapters -- en-es --force` (only allowed before the pack ships: a published level is never re-cut).
+Drafted by Claude. `topics.txt` gives every word exactly one primary topic, its group, and marks cognates with `*`.
+Difficulty is frequency rank first, plus word length, minus a bonus for cognates (`content/scripts/chapter-source.cjs`).
+`chapters.txt`, cut from the same topics, now only sets the order new words are taught in.
 
-- [ ] Each topic holds words that belong together, and its Spanish title reads naturally (20 topics).
-- [ ] Words with no concrete topic fell into `Verbos`, `Adjetivos` and `Conectores y palabras comodín` only. Say if a word
-      there has a better topic.
-- [ ] Odd fits to look at: `life`, `law`, `war`, `problem` (in Cuerpo y salud and Dinero y trabajo), `marry` (Personas),
-      `clothes`, `wear`, `ring#jewelry` (Casa y comida), `computer` (Arte, juegos y ocio), `number` (Escuela).
-- [ ] The `*` cognates are right for a Spanish speaker. Say if a word is a false friend or is missing one.
-- [ ] The teaching order feels right: it starts with Conectores 1, Verbos 1 and Adjetivos 1 (the most frequent words) and
-      ends with Verbos 3. Say if you want a different order (it would be set by hand in `chapters.txt`).
-- [ ] The three small chapters (Escuela y estudio, Naturaleza y animales, Colores y formas, 12 words each) are fine as
-      they are, or should be merged with a related topic.
+- [x] Each topic holds words that belong together, and its Spanish title reads naturally (20 topics).
+- [x] Words with no concrete topic fell into `Verbos`, `Adjetivos` and `Conectores y palabras comodín` only.
+- [x] Odd fits: `life`, `law`, `war`, `problem` (in Cuerpo y salud and Dinero y trabajo), `marry` (Personas), `computer`
+      (Arte, juegos y ocio), `number` (Escuela) stay where they are.
+- [x] The `*` cognates are right for a Spanish speaker.
 
 ## New words (added 27 November 2026, pack version 8)
 
 206 words were added from the NGSL, mostly from its top 1000, picked by hand: first the frequent words the first pack had
 left out (`go`, `know`, `get`, `make`, `see`, `say`, `think`, `time`), then words that fill the
-topics. Glosses, hints, topics and examples were drafted by Claude. Lars has approved the recordings; the rest he has not reviewed yet.
+topics. Glosses, hints, topics and examples were drafted by Claude. Lars reviewed them and approved the recordings
+(28 November 2026).
 
 - New topics: `Casa y comida` was split into `Casa` and `Comida y bebida`, and `Ropa` (clothes, wear, ring#jewelry and
   8 new words) and `Clima` (hot and cold from Naturaleza, and 10 new words) were added. 20 topics, 32 chapters.
@@ -139,21 +132,20 @@ replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some
 (for example `go` and `play#game`); they are left as they are for now.
 
 ### Check
-- [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
-- [ ] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
+- [x] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
+- [x] The new hints, and the hints added to old words that now share a meaning: `tell` / `say` (decir), `tell` / `count`
       (contar), `end` / `finish` (terminar), `watch` / `see` (ver), `short` / `low` (bajo), `late` (tarde),
       `season` / `station` (estación), `party` / `match` (partido), `everything` / `all` (todo), `below` / `down` (abajo),
       `earn` / `win` (ganar), `time` / `weather` (tiempo).
-- [ ] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
-- [ ] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
+- [x] The new topics and their titles (`Casa`, `Comida y bebida`, `Ropa`, `Clima`), and where each new word landed.
+- [x] The 206 new examples in `EXAMPLES.md`, easy and natural in both languages.
 - [x] The 412 new recordings.
 
 ## Check: word groups and parts (added 27 November 2026)
 
-`parts.txt` is the result of `npm run build:parts`: 20 groups in 48 parts, which will replace the chapters above. The app
-does not use it yet. To rebuild after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before the
-pack ships).
+`parts.txt` is the result of `npm run build:parts`: 20 groups in 48 parts, which the app teaches and opens. To rebuild
+after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before the pack ships).
 
-- [ ] The parts of each group go from easy to hard in a sensible way.
-- [ ] The three suggested starter groups (`starterGroupIds` in `pack.meta.json`): Verbos, Personas y familia, Comida y
+- [x] The parts of each group go from easy to hard in a sensible way.
+- [x] The three suggested starter groups (`starterGroupIds` in `pack.meta.json`): Verbos, Personas y familia, Comida y
       bebida. Claude chose them.
