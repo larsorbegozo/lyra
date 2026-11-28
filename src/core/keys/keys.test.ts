@@ -1,0 +1,86 @@
+import { canOpen, keyState } from './keys';
+import type { PartUnlock, UnlockSource } from './keys';
+
+const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
+
+const groups = [
+  { id: 'a', parts: [{ id: 'a.1', wordIds: words('a1', 10) }, { id: 'a.2', wordIds: words('a2', 10) }] },
+  { id: 'b', parts: [{ id: 'b.1', wordIds: words('b1', 15) }] },
+  { id: 'c', parts: [{ id: 'c.1', wordIds: words('c1', 10) }] },
+  { id: 'd', parts: [{ id: 'd.1', wordIds: words('d1', 10) }] },
+];
+
+const unlock = (partId: string, source: UnlockSource, hour = 10): PartUnlock => ({
+  id: `${partId}-${source}-${hour}`,
+  packId: 'p',
+  packVersion: 1,
+  partId,
+  source,
+  unlockedAt: `2026-01-01T${hour}:00:00.000Z`,
+  localDate: '2026-01-01',
+  deviceId: 'device-a',
+});
+
+const starters = [unlock('a.1', 'starter'), unlock('b.1', 'starter'), unlock('c.1', 'starter')];
+
+describe('keyState', () => {
+  it('gives a new learner three free picks, no keys and the first part of every group to choose from', () => {
+    const state = keyState(groups, [], new Set());
+    expect(state.freePicks).toBe(3);
+    expect(state.keys).toBe(0);
+    expect(state.nextPartIds).toEqual(['a.1', 'b.1', 'c.1', 'd.1']);
+  });
+
+  it('finishes a part at four fifths of its words, rounded up', () => {
+    const learnedOf = (count: number) => keyState(groups, starters, new Set(words('a1', count))).finishedPartIds.has('a.1');
+    expect(learnedOf(7)).toBe(false);
+    expect(learnedOf(8)).toBe(true);
+    // 4/5 of 15 is exactly 12.
+    expect(keyState(groups, starters, new Set(words('b1', 11))).keys).toBe(0);
+    expect(keyState(groups, starters, new Set(words('b1', 12))).keys).toBe(1);
+  });
+
+  it('only finishes open parts', () => {
+    expect(keyState(groups, [], new Set(words('a1', 10))).finishedPartIds.size).toBe(0);
+  });
+
+  it('spends one key per part opened with a key', () => {
+    const learned = new Set([...words('a1', 8), ...words('c1', 8)]);
+    expect(keyState(groups, starters, learned).keys).toBe(2);
+    expect(keyState(groups, [...starters, unlock('a.2', 'key')], learned).keys).toBe(1);
+  });
+
+  it('lets parts opened by the placement test earn keys', () => {
+    expect(keyState(groups, [unlock('a.1', 'placement')], new Set(words('a1', 8))).keys).toBe(1);
+  });
+
+  it('never holds more keys than there are locked parts', () => {
+    const everything = new Set(groups.flatMap((group) => group.parts.flatMap((part) => part.wordIds)));
+    expect(keyState(groups, starters, everything).keys).toBe(2);
+    const all = [...starters, unlock('a.2', 'key'), unlock('d.1', 'key')];
+    expect(keyState(groups, all, everything)).toMatchObject({ keys: 0, freePicks: 0, nextPartIds: [] });
+  });
+
+  it('counts a part two devices opened once, by its earliest unlock', () => {
+    const learned = new Set([...words('a1', 8), ...words('c1', 8)]);
+    const twice = [...starters, unlock('a.2', 'key', 11), unlock('a.2', 'key', 12)];
+    expect(keyState(groups, twice, learned).keys).toBe(1);
+  });
+
+  it('never goes below zero when two devices spent the same key on different parts', () => {
+    const spent = [...starters, unlock('a.2', 'key', 11), unlock('d.1', 'key', 12)];
+    expect(keyState(groups, spent, new Set(words('a1', 8))).keys).toBe(0);
+  });
+});
+
+describe('canOpen', () => {
+  const state = keyState(groups, starters, new Set(words('a1', 8)));
+
+  it('allows only the next part of a group, with what the source needs', () => {
+    expect(canOpen(state, 'a.2', 'key')).toBe(true);
+    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
+    expect(canOpen(state, 'a.1', 'key')).toBe(false);
+    expect(canOpen(keyState(groups, [], new Set()), 'a.2', 'placement')).toBe(false);
+    expect(canOpen(keyState(groups, [], new Set()), 'a.1', 'placement')).toBe(true);
+  });
+});

@@ -25,6 +25,8 @@ async function studiedDatabase(): Promise<SqlDatabase> {
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
     INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id, uploaded_at)
       VALUES ('pl1', 'p', 1, 'p/c1', 'test', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
+    INSERT INTO part_unlocks (id, pack_id, pack_version, part_id, source, unlocked_at, local_date, device_id, uploaded_at)
+      VALUES ('u1', 'p', 1, 'p/a.1', 'starter', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
   `);
   return db;
 }
@@ -45,6 +47,7 @@ describe('forgetAccountSync', () => {
     // The placement stays and waits to go up to the next account.
     expect(await db.getAllAsync('SELECT uploaded_at FROM placements', [])).toEqual([{ uploaded_at: null }]);
     expect(await db.getAllAsync('SELECT uploaded_at FROM study_sessions', [])).toEqual([{ uploaded_at: null }]);
+    expect(await db.getAllAsync('SELECT uploaded_at FROM part_unlocks', [])).toEqual([{ uploaded_at: null }]);
   });
 });
 
@@ -52,7 +55,7 @@ describe('erasePhoneProgress', () => {
   it('erases events, cards and sync marks, and keeps words, packs and the device id', async () => {
     const db = await studiedDatabase();
     await erasePhoneProgress(db);
-    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors', 'placements', 'study_sessions']) {
+    for (const table of ['review_events', 'cards', 'event_uploads', 'download_cursors', 'placements', 'study_sessions', 'part_unlocks']) {
       expect(await count(db, table)).toBe(0);
     }
     expect(await count(db, 'words')).toBe(1);
@@ -78,6 +81,14 @@ describe('erasePhoneProgress', () => {
         VALUES ('s2', '2026-01-03T10:00:00.000Z', '2026-01-03T10:05:00.000Z', '2026-01-03', 1, 'device-a', 'en', 'es');
     `);
     await expect(db.runAsync("DELETE FROM study_sessions WHERE id = 's2'", [])).rejects.toThrow(/append-only/);
+    await db.execAsync(`
+      INSERT INTO part_unlocks (id, pack_id, pack_version, part_id, source, unlocked_at, local_date, device_id)
+        VALUES ('u2', 'p', 1, 'p/a.1', 'key', '2026-01-03T10:00:00.000Z', '2026-01-03', 'device-a');
+    `);
+    await expect(db.runAsync("DELETE FROM part_unlocks WHERE id = 'u2'", [])).rejects.toThrow(/append-only/);
+    await expect(db.runAsync("UPDATE part_unlocks SET source = 'starter' WHERE id = 'u2'", [])).rejects.toThrow(
+      /append-only/,
+    );
     await expect(db.runAsync("UPDATE study_sessions SET local_date = '2026-01-01' WHERE id = 's2'", [])).rejects.toThrow(
       /append-only/,
     );

@@ -10,7 +10,7 @@ import { withWriteTransaction } from './write-transaction';
 export const DOWNLOAD_PAGE_SIZE = 500;
 
 /** The server tables a phone reads with a cursor. */
-export type DownloadStream = 'review_events' | 'study_sessions';
+export type DownloadStream = 'review_events' | 'study_sessions' | 'part_unlocks';
 
 /** The last row read: the server's own timestamp for it, kept exactly as sent, and its id to break ties. */
 export interface DownloadCursor {

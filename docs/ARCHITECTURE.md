@@ -47,8 +47,9 @@ as versioned files from Supabase Storage.
 
 ## Word groups and keys (decided by Lars, 27 November 2026; being built)
 
-This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack). Until
-the rest is built, the app works as "Data" and "Placement test" describe. What the
+This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
+storage, the key rules (`src/core/keys`), `part_unlocks` and its sync. Nothing in the app opens a part yet: until the
+rest is built, it works as "Data" and "Placement test" describe. What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
 
 **Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
@@ -64,6 +65,12 @@ the size and count limits above do not apply to.
 `npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`), and
 `starterGroupIds`, the groups suggested to a new learner. `parsePack` requires every word in exactly one part. The size
 rules are not checked there, so that later words can have a part of their own.
+
+**In the code.** `keyState` (`src/core/keys`) derives what is open, finished, free to pick and the key balance;
+`openPart` (`src/data`) checks the rules and writes in one transaction. Installing a pack stores `word_groups`,
+`word_parts` and each word's `part_id` (SQLite migration 15). Unlocks name a part by its row id
+(`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` must be applied before a build with this
+is used signed in; unlocks sync last in each pass, so a missing table holds nothing else back.
 
 **Opening and keys.**
 

@@ -14,18 +14,19 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
       DELETE FROM download_cursors;
       UPDATE placements SET uploaded_at = NULL;
       UPDATE study_sessions SET uploaded_at = NULL;
+      UPDATE part_unlocks SET uploaded_at = NULL;
     `);
   });
 }
 
 /**
- * Erases everything the learner did on this phone: every review event, card, finished session and placement, and the sync
- * marks. Words and packs stay (they are content), and so does the device id.
+ * Erases everything the learner did on this phone: every review event, card, finished session, placement and opened part,
+ * and the sync marks. Words and packs stay (they are content), and so does the device id.
  *
- * This is the one place the app deletes review events and finished sessions, and it is the learner's own request (deleting
+ * This is the one place the app deletes review events, finished sessions and opened parts, and it is the learner's own request (deleting
  * their account and choosing to erase this phone too). The append-only triggers are dropped and put back in the same
  * transaction, so a failure leaves everything as it was, and nothing else can delete a row. The trigger texts must stay the
- * same as in migrations 1, 12 and 14; a test proves deleting is blocked again afterwards.
+ * same as in migrations 1, 12, 14 and 15; a test proves deleting is blocked again afterwards.
  */
 export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
   return withWriteTransaction(db, async () => {
@@ -36,6 +37,10 @@ export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
       DELETE FROM cards;
       DELETE FROM review_events;
       DELETE FROM placements;
+      DROP TRIGGER part_unlocks_no_delete;
+      DELETE FROM part_unlocks;
+      CREATE TRIGGER part_unlocks_no_delete BEFORE DELETE ON part_unlocks
+      BEGIN SELECT RAISE(ABORT, 'part_unlocks is append-only'); END;
       DROP TRIGGER study_sessions_no_delete;
       DELETE FROM study_sessions;
       CREATE TRIGGER study_sessions_no_delete BEFORE DELETE ON study_sessions

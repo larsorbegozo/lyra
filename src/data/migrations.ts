@@ -297,4 +297,49 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE download_cursors_v14 RENAME TO download_cursors;
     `,
   },
+  {
+    version: 15,
+    sql: `
+      -- Word groups and the parts they open in (docs/ARCHITECTURE.md, Word groups and keys). Content, filled when a pack
+      -- with groups is installed.
+      CREATE TABLE word_groups (
+        id TEXT PRIMARY KEY NOT NULL,
+        pack_id TEXT NOT NULL REFERENCES word_packs (id),
+        title TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        -- 1 for the groups the pack suggests to a new learner.
+        suggested INTEGER NOT NULL CHECK (suggested IN (0, 1)),
+        deleted_at TEXT
+      );
+      CREATE TABLE word_parts (
+        id TEXT PRIMARY KEY NOT NULL,
+        group_id TEXT NOT NULL REFERENCES word_groups (id),
+        pack_id TEXT NOT NULL REFERENCES word_packs (id),
+        position INTEGER NOT NULL,
+        deleted_at TEXT
+      );
+      ALTER TABLE words ADD COLUMN part_id TEXT REFERENCES word_parts (id);
+      CREATE INDEX words_part_id ON words (part_id);
+
+      -- Each part the learner opened. A decision, so it cannot be derived from events. A row is added and never changed
+      -- except 'uploaded_at', and never deleted. No foreign keys: a restored row may be about a pack not installed here.
+      CREATE TABLE part_unlocks (
+        id TEXT PRIMARY KEY NOT NULL,
+        pack_id TEXT NOT NULL,
+        pack_version INTEGER NOT NULL,
+        part_id TEXT NOT NULL,
+        source TEXT NOT NULL CHECK (source IN ('starter', 'key', 'placement')),
+        unlocked_at TEXT NOT NULL,
+        local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        device_id TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+      CREATE INDEX part_unlocks_pack ON part_unlocks (pack_id);
+      CREATE TRIGGER part_unlocks_no_update BEFORE UPDATE OF id, pack_id, pack_version, part_id, source, unlocked_at,
+        local_date, device_id ON part_unlocks
+      BEGIN SELECT RAISE(ABORT, 'part_unlocks is append-only'); END;
+      CREATE TRIGGER part_unlocks_no_delete BEFORE DELETE ON part_unlocks
+      BEGIN SELECT RAISE(ABORT, 'part_unlocks is append-only'); END;
+    `,
+  },
 ];

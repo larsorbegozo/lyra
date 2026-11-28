@@ -132,7 +132,7 @@ describe('migrate', () => {
     const db = createTestDatabase();
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
-    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'placements', 'review_events', 'study_sessions', 'terms_acceptances', 'word_packs', 'words']);
+    expect(await tables(db)).toEqual(['cards', 'chapters', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'part_unlocks', 'placements', 'review_events', 'study_sessions', 'terms_acceptances', 'word_groups', 'word_packs', 'word_parts', 'words']);
   });
 
   it('is safe to run again on every app start', async () => {

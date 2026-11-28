@@ -30,7 +30,6 @@ function pack(overrides: Record<string, unknown> = {}): Pack {
     ],
     words: STARTER_WORDS,
     chapters: [{ id: 'all', title: 'Todo', wordIds: words.map((word) => word.id) }],
-    // Not stored yet: parsePack only needs them to cover the words.
     groups: [{ id: 'all', title: 'Todo', parts: [{ id: 'all.1', wordIds: words.map((word) => word.id) }] }],
     starterGroupIds: ['all'],
     ...overrides,
