@@ -78,8 +78,8 @@ carry a hint.
 
 ## Also open
 
-- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 371 English sentences are copied unchanged from Tatoeba's CC0
-      export; 226 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
+- [x] Example sentences (table of all in `EXAMPLES.md`, reviewed by Lars): every word has one (`examples.txt`). 368 English sentences are copied unchanged from Tatoeba's CC0
+      export; 229 were written for Lyra (source id `lyra`). Tatoeba has no CC0 English-Spanish pairs, so the Spanish is
       my draft, unreviewed like the glosses. Rule decided by Lars: the Spanish always spells out the subject pronoun
       (yo, tú, él, ella, nosotros, ellos) wherever the English has one. Check the sentences read naturally and show the
       right sense; some Tatoeba sentences are informal or odd (internet slang, names). Say which to swap.
@@ -126,6 +126,12 @@ topics. Glosses, hints, topics and examples were drafted by Claude; none of it i
 - Left out on purpose: `do`, `have`, `be` and the other
   function words, `movie` (same as `film`), `photo` (same as `picture`), `difficult` (same as `hard`), `begin` (same as
   `start`), `choose` (same as `pick`), `through` (same as `across`).
+
+Proofread by Claude (28 November 2026, pack version 10): "coger" removed from `catch` (vulgar in much of Latin
+America); `happen` accepts "pasar" and `all` accepts "todos ; todas", with hints on `pass` and `everyone`; `up` accepts
+"hacia arriba"; `return` is only "devolver"; four Spanish example translations made more natural. Nine examples were
+replaced because they were idiomatic, gloomy or odd (`customer`, `lesson`, `some`, `blood`, `hit`, `hospital`, `science`,
+`cat`) or the very sentence `game` uses (`fun`); their 9 new sentence recordings still need to be heard.
 
 ### Check
 - [ ] The Spanish meanings of the new words, in `glosses.txt` from `go` to `busy` (the end of the file).
