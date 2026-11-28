@@ -411,7 +411,7 @@ en-es.check | 10017978 | Give me some time to check. | Dame un poco de tiempo pa
 en-es.finish | 11627115 | Let's finish the first season. | Terminemos la primera temporada.
 en-es.notice | 11591775 | Did you notice? | ¿Lo notaste tú?
 en-es.catch | lyra | Can you catch the ball? | ¿Puedes tú atrapar la pelota?
-en-es.hit | 12421910 | Why did you hit him again? | ¿Por qué lo golpeaste tú otra vez?
+en-es.hit | lyra | Hit the ball hard! | ¡Golpea la pelota con fuerza!
 en-es.fail | 12773219 | To fail is to learn. | Fallar es aprender.
 en-es.enter | lyra | Please enter the room. | Por favor, entra en la habitación.
 en-es.pull | lyra | Pull the door to open it. | Jala la puerta para abrirla.
@@ -465,10 +465,10 @@ en-es.grandmother | 11699404 | My grandmother is a beautiful woman. | Mi abuela 
 en-es.kiss | lyra | Give me a kiss. | Dame un beso.
 en-es.face | lyra | Wash your face. | Lávate la cara.
 en-es.leg | lyra | My leg hurts. | Me duele la pierna.
-en-es.blood | lyra | There is blood on your shirt. | Hay sangre en tu camisa.
+en-es.blood | 11585911 | Blood is mostly water. | La sangre es casi toda agua.
 en-es.health | 9165928 | Your own health is also important. | Tu propia salud también es importante.
 en-es.patient | 12128439 | Be patient with people. | Sé paciente con la gente.
-en-es.hospital | 11006477 | Don't take me to the hospital. | No me lleves al hospital.
+en-es.hospital | lyra | My mother works at a hospital. | Mi madre trabaja en un hospital.
 en-es.pain | 10830068 | I'm still in pain. | Yo todavía tengo dolor.
 en-es.mouth | lyra | Open your mouth, please. | Abre la boca, por favor.
 en-es.nose | lyra | My nose is cold. | Mi nariz está fría.
@@ -517,7 +517,7 @@ en-es.river | 12391106 | How deep does the river get? | ¿Qué tan profundo es e
 en-es.mountain | lyra | We can see the mountain from here. | Nosotros podemos ver la montaña desde aquí.
 en-es.forest | lyra | There are many trees in the forest. | Hay muchos árboles en el bosque.
 en-es.bird | 11559369 | Do you hear a bird? | ¿Oyes tú un pájaro?
-en-es.cat | 6813819 | You're a good cat. | Tú eres un buen gato.
+en-es.cat | 8415576 | The cat's asleep. | El gato está dormido.
 en-es.horse | lyra | She has a white horse. | Ella tiene un caballo blanco.
 en-es.flower | lyra | This flower is beautiful. | Esta flor es hermosa.
 en-es.beach | lyra | Let's go to the beach. | Vamos a la playa.
@@ -537,7 +537,7 @@ en-es.business | lyra | My father has a small business. | Mi padre tiene un pequ
 en-es.market | 12765433 | Is the market open this weekend? | ¿Está abierto el mercado este fin de semana?
 en-es.cost | 10741557 | Why does it cost so much? | ¿Por qué cuesta tanto?
 en-es.sale | lyra | The house is for sale. | La casa está en venta.
-en-es.customer | lyra | The customer is always right. | El cliente siempre tiene la razón.
+en-es.customer | lyra | The customer wants a new table. | El cliente quiere una mesa nueva.
 en-es.worker | 10152300 | You're a hard worker. | Tú eres muy trabajador.
 en-es.boss | 10142269 | I never see my boss. | Yo nunca veo a mi jefe.
 en-es.dollar | lyra | It costs one dollar. | Cuesta un dólar.
@@ -548,11 +548,11 @@ en-es.test | lyra | I have a test tomorrow. | Yo tengo un examen mañana.
 en-es.example | lyra | Can you give me an example? | ¿Puedes tú darme un ejemplo?
 en-es.language | 11191640 | Let's learn a language together. | Aprendamos un idioma juntos.
 en-es.information | lyra | I need more information. | Yo necesito más información.
-en-es.science | 9373219 | Science is real. | La ciencia es real.
+en-es.science | lyra | I love science class. | A mí me encanta la clase de ciencias.
 en-es.university | lyra | My sister goes to university. | Mi hermana va a la universidad.
 en-es.page | lyra | Read the first page. | Lee la primera página.
 en-es.list | 10082567 | Let's make a list. | Hagamos una lista.
-en-es.lesson | 8573070 | Did you learn your lesson? | ¿Aprendiste tú la lección?
+en-es.lesson | 10092550 | I've only got one lesson today. | Yo solo tengo una lección hoy.
 en-es.count | lyra | Can you count to ten? | ¿Sabes tú contar hasta diez?
 en-es.video | lyra | Watch this video. | Mira este video.
 en-es.radio | lyra | I listen to the radio in the car. | Yo escucho la radio en el coche.
@@ -560,7 +560,7 @@ en-es.band | 8805555 | I love that band, too. | A mí también me encanta esa ba
 en-es.match | lyra | We won the match. | Nosotros ganamos el partido.
 en-es.win | 9938080 | You can't win if you don't play. | Tú no puedes ganar si no juegas.
 en-es.player | lyra | He is a good player. | Él es un buen jugador.
-en-es.fun | 11862816 | The game was a lot of fun. | El juego fue una gran diversión.
+en-es.fun | 10279395 | Dogs are fun. | Los perros son divertidos.
 en-es.gift | lyra | This gift is for you. | Este regalo es para ti.
 en-es.yellow | lyra | The sun is yellow. | El sol es amarillo.
 en-es.brown | lyra | She has brown eyes. | Ella tiene los ojos marrones.
@@ -586,7 +586,7 @@ en-es.all | lyra | I ate all the bread. | Yo me comí todo el pan.
 en-es.if | 10320577 | What if you fall? | ¿Y si tú te caes?
 en-es.about | 10141852 | You were right about me. | Tú tenías razón sobre mí.
 en-es.something | 12774686 | Does Mary need something? | ¿Necesita Mary algo?
-en-es.some | 8507645 | Some people fight back. | Algunas personas se defienden.
+en-es.some | lyra | Some friends are coming tonight. | Algunos amigos vienen esta noche.
 en-es.probably | 11282043 | You're probably fine. | Tú probablemente estás bien.
 en-es.actually | 9802561 | I'm not actually from here. | En realidad, yo no soy de aquí.
 en-es.except | lyra | Everyone came except Tom. | Todos vinieron excepto Tom.

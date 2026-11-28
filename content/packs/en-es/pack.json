@@ -32,7 +32,7 @@
     },
     {
       "kind": "example",
-      "description": "226 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
+      "description": "229 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
       "license": "CC BY-SA 4.0",
       "attribution": "The Lyra authors"
     },
@@ -240,8 +240,8 @@
         "algunos",
         "algunas"
       ],
-      "example": "Some people fight back.",
-      "exampleTranslation": "Algunas personas se defienden.",
+      "example": "Some friends are coming tonight.",
+      "exampleTranslation": "Algunos amigos vienen esta noche.",
       "audio": "audio/some.word.m4a",
       "exampleAudio": "audio/some.sentence.m4a"
     },
@@ -3623,8 +3623,8 @@
       "translations": [
         "cliente"
       ],
-      "example": "The customer is always right.",
-      "exampleTranslation": "El cliente siempre tiene la razón.",
+      "example": "The customer wants a new table.",
+      "exampleTranslation": "El cliente quiere una mesa nueva.",
       "audio": "audio/customer.word.m4a",
       "exampleAudio": "audio/customer.sentence.m4a"
     },
@@ -4537,8 +4537,8 @@
         "golpear",
         "pegar"
       ],
-      "example": "Why did you hit him again?",
-      "exampleTranslation": "¿Por qué lo golpeaste tú otra vez?",
+      "example": "Hit the ball hard!",
+      "exampleTranslation": "¡Golpea la pelota con fuerza!",
       "audio": "audio/hit.word.m4a",
       "exampleAudio": "audio/hit.sentence.m4a"
     },
@@ -4812,8 +4812,8 @@
       "translations": [
         "hospital"
       ],
-      "example": "Don't take me to the hospital.",
-      "exampleTranslation": "No me lleves al hospital.",
+      "example": "My mother works at a hospital.",
+      "exampleTranslation": "Mi madre trabaja en un hospital.",
       "audio": "audio/hospital.word.m4a",
       "exampleAudio": "audio/hospital.sentence.m4a"
     },
@@ -5276,8 +5276,8 @@
       "translations": [
         "diversión"
       ],
-      "example": "The game was a lot of fun.",
-      "exampleTranslation": "El juego fue una gran diversión.",
+      "example": "Dogs are fun.",
+      "exampleTranslation": "Los perros son divertidos.",
       "audio": "audio/fun.word.m4a",
       "exampleAudio": "audio/fun.sentence.m4a"
     },
@@ -5287,8 +5287,8 @@
       "translations": [
         "ciencia"
       ],
-      "example": "Science is real.",
-      "exampleTranslation": "La ciencia es real.",
+      "example": "I love science class.",
+      "exampleTranslation": "A mí me encanta la clase de ciencias.",
       "audio": "audio/science.word.m4a",
       "exampleAudio": "audio/science.sentence.m4a"
     },
@@ -5752,8 +5752,8 @@
       "translations": [
         "sangre"
       ],
-      "example": "There is blood on your shirt.",
-      "exampleTranslation": "Hay sangre en tu camisa.",
+      "example": "Blood is mostly water.",
+      "exampleTranslation": "La sangre es casi toda agua.",
       "audio": "audio/blood.word.m4a",
       "exampleAudio": "audio/blood.sentence.m4a"
     },
@@ -6106,8 +6106,8 @@
       "translations": [
         "lección"
       ],
-      "example": "Did you learn your lesson?",
-      "exampleTranslation": "¿Aprendiste tú la lección?",
+      "example": "I've only got one lesson today.",
+      "exampleTranslation": "Yo solo tengo una lección hoy.",
       "audio": "audio/lesson.word.m4a",
       "exampleAudio": "audio/lesson.sentence.m4a"
     },
@@ -6443,8 +6443,8 @@
       "translations": [
         "gato"
       ],
-      "example": "You're a good cat.",
-      "exampleTranslation": "Tú eres un buen gato.",
+      "example": "The cat's asleep.",
+      "exampleTranslation": "El gato está dormido.",
       "audio": "audio/cat.word.m4a",
       "exampleAudio": "audio/cat.sentence.m4a"
     },

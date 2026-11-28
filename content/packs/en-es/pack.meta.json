@@ -30,7 +30,7 @@
       },
       {
         "kind": "example",
-        "description": "226 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
+        "description": "229 example sentences (source id \"lyra\" in examples.txt) written for Lyra with Claude (Anthropic), for words with no fitting CC0 sentence.",
         "license": "CC BY-SA 4.0",
         "attribution": "The Lyra authors"
       },
