@@ -1,10 +1,10 @@
 # Parts of speech of the first Lyra pack (en-es): what kind of word each one is, so a game offers wrong answers of the
 # same kind. Drafted by Claude, to be reviewed by Lars.
 # - A word is tagged by the sense of its FIRST translation, the one the learner sees (`end=final` is a noun).
-# - Format: a "## kind" line, then one word per line, written as in glosses.txt: term[#sense]. Every word is listed once.
+# - Format: a "## kind | Title" line, then one word per line, written as in glosses.txt: term[#sense]. Every word is listed once.
 # - Kinds: noun, verb, adjective, adverb, other (pronouns, determiners, prepositions, conjunctions, set phrases).
 
-## noun
+## noun | Nouns
 people
 year
 way
@@ -275,7 +275,7 @@ size
 front
 time
 
-## verb
+## verb | Verbs
 take
 come
 work
@@ -421,7 +421,7 @@ study
 count
 win
 
-## adjective
+## adjective | Adjectives
 good
 new
 right#correct
@@ -509,7 +509,7 @@ favorite
 necessary
 busy
 
-## adverb
+## adverb | Adverbs
 right#side
 back#return
 early
@@ -564,7 +564,7 @@ late
 probably
 actually
 
-## other
+## other | Other
 against
 without
 until

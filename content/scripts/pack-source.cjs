@@ -4,7 +4,7 @@
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 
-const { readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
+const { keyOf, readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
 
 /** Word -> frequency rank (1 = most frequent), from a CSV whose first column is the word. */
 function readWordRanks(csvPath) {
@@ -93,26 +93,19 @@ function readSoundalikes(soundalikesPath, terms) {
 }
 
 /**
- * Sections "## kind", then one word per line written as in glosses.txt. The file is optional; when present it lists
- * every word of the pack once. Returns word key (`term[#sense]`) -> kind.
+ * "## kind | Title" blocks, one word per line written as in glosses.txt. The file is optional; when present it lists
+ * every word of the pack once. Returns word key (`term[#sense]`) -> kind; the pack validator checks the kinds.
  */
 function readPartsOfSpeech(path, keys) {
   const kinds = new Map();
   if (!existsSync(path)) return kinds;
-  let kind;
-  readFileSync(path, 'utf8')
-    .split(/\r?\n/)
-    .forEach((line, index) => {
-      const where = `parts-of-speech.txt line ${index + 1}`;
-      const text = line.trim();
-      if (text.startsWith('## ')) kind = text.slice(3).trim();
-      else if (text !== '' && !text.startsWith('#')) {
-        if (!kind) throw new Error(`${where}: a word needs a "## kind" line before it`);
-        if (!keys.has(text)) throw new Error(`${where}: "${text}" is not a word of this pack`);
-        if (kinds.has(text)) throw new Error(`${where}: "${text}" is listed twice`);
-        kinds.set(text, kind);
-      }
-    });
+  for (const { id: kind, lines } of readBlocks(path, 'kind | Title')) {
+    for (const key of lines) {
+      if (!keys.has(key)) throw new Error(`parts-of-speech.txt: "${key}" is not a word of this pack`);
+      if (kinds.has(key)) throw new Error(`parts-of-speech.txt: "${key}" is listed twice`);
+      kinds.set(key, kind);
+    }
+  }
   const missing = [...keys].filter((key) => !kinds.has(key));
   if (missing.length > 0) throw new Error(`parts-of-speech.txt: missing ${missing.slice(0, 5).join(', ')}`);
   return kinds;
@@ -148,7 +141,6 @@ function buildPack(packDir) {
   }
 
   const soundsLike = readSoundalikes(join(packDir, 'soundalikes.txt'), new Set(entries.map((entry) => entry.term)));
-  const keyOf = ({ term, sense }) => [term, sense].filter(Boolean).join('#');
   const partsOfSpeech = readPartsOfSpeech(join(packDir, 'parts-of-speech.txt'), new Set(entries.map(keyOf)));
   const idPrefix = `${header.targetLanguage}-${header.learnerLanguage}`;
   const words = entries
