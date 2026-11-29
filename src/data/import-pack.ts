@@ -128,14 +128,16 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
       if (!place) throw new Error(`Word "${word.id}" is in no chapter.`);
       await db.runAsync(
         `INSERT INTO words (id, pack_id, term, translations, hint, example, example_translation, audio_uri,
-           example_audio_uri, image_uri, chapter_id, position, sounds_like, part_id, part_of_speech)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           example_audio_uri, image_uri, chapter_id, position, sounds_like, part_id, part_of_speech,
+           citation_form)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET
            term = excluded.term, translations = excluded.translations, hint = excluded.hint, example = excluded.example,
            example_translation = excluded.example_translation, audio_uri = excluded.audio_uri,
            example_audio_uri = excluded.example_audio_uri, image_uri = excluded.image_uri,
            chapter_id = excluded.chapter_id, position = excluded.position, sounds_like = excluded.sounds_like,
            part_id = excluded.part_id, part_of_speech = excluded.part_of_speech,
+           citation_form = excluded.citation_form,
            deleted_at = NULL`,
         [
           word.id,
@@ -153,6 +155,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
           word.soundsLike ? JSON.stringify(word.soundsLike) : null,
           partOf.get(word.id) ?? null,
           word.partOfSpeech ?? null,
+          word.citationForm ?? null,
         ],
       );
     }

@@ -11,6 +11,8 @@ export interface StoredWord {
   translations: readonly string[];
   /** What kind of word it is, or null in a pack that does not say. */
   partOfSpeech: PartOfSpeech | null;
+  /** How the word is named on its own ("to eat"), or null when that is the term. */
+  citationForm: string | null;
   hint: string | null;
   example: string | null;
   exampleTranslation: string | null;
@@ -34,6 +36,7 @@ interface WordRow {
   term: string;
   translations: string;
   part_of_speech: string | null;
+  citation_form: string | null;
   hint: string | null;
   example: string | null;
   example_translation: string | null;
@@ -89,7 +92,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -104,6 +107,7 @@ function wordFromRow(row: WordRow): StoredWord {
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
     soundsLike: row.sounds_like === null ? [] : parseTextList(row.sounds_like, row.id, 'sound-alikes'),
+    citationForm: row.citation_form,
     packId: row.pack_id,
     chapterId: row.chapter_id,
   };

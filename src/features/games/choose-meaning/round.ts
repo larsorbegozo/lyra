@@ -2,7 +2,7 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTranslation } from '../../vocabulary/word-text';
 import { planChoiceOptions } from '../choice/choice';
 import type { ChoiceOption } from '../choice/choice';
 

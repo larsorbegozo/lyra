@@ -21,6 +21,7 @@ import { StudySessionScreen } from './study-session-screen';
 import { FIRST_LESSON_PART, firstTaughtWord } from './test-first-lesson';
 import type { SessionPlan } from './session-runner';
 import type { GuidedSession } from './study-session-screen';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 const mockPlayer = { replace: jest.fn(), play: jest.fn() };
@@ -66,7 +67,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
       continue;
     }
     if (screen.queryByText('¿Qué significa?')) {
-      const asked = words.find((word) => screen.queryByRole('header', { name: word.term }));
+      const asked = words.find((word) => screen.queryByRole('header', { name: shownTerm(word) }));
       if (!asked) throw new Error('Elige el significado shows no known word.');
       await fireEvent.press(screen.getByRole('button', { name: asked.translations[0]! }));
       continue;
@@ -86,7 +87,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
       continue;
     }
     for (const word of words) {
-      const termName = word.hint === null ? word.term : `${word.term} (${word.hint})`;
+      const termName = word.hint === null ? shownTerm(word) : `${shownTerm(word)} (${word.hint})`;
       const term = screen.queryByRole('button', { name: termName });
       const translation = screen.queryByRole('button', { name: word.translations[0]! });
       if (term && translation && !term.props.accessibilityState?.disabled) {
@@ -163,7 +164,7 @@ describe('StudySessionScreen', () => {
     expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
     expect(screen.queryByText('Palabra nueva')).toBeNull();
     const words = await listWords(db, 1000);
-    const asked = words.find((word) => screen.queryByRole('header', { name: word.term }))!;
+    const asked = words.find((word) => screen.queryByRole('header', { name: shownTerm(word) }))!;
     // The first check comes from the part just before the start.
     expect((await loadPlacementPack(db)).parts[2]!.wordIds).toContain(asked.id);
     const wrong = words.find((word) => {

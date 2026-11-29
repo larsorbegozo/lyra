@@ -1,4 +1,5 @@
-"""Generates the recordings of a pack with Kokoro, a local text-to-speech model: one clip of each term and one of each
+"""Generates the recordings of a pack with Kokoro, a local text-to-speech model: one clip of each term (its citation form
+when it has one) and one of each
 example sentence, written to `content/packs/<pair>/audio/` as AAC in an .m4a container.
 
 `npm run build:pack` then finds the files on disk and puts their paths into pack.json. The voice and model used are
@@ -140,7 +141,7 @@ def main() -> None:
     jobs = []
     for word in pack["words"]:
         name = slug(word["id"], prefix)
-        jobs.append((word["term"], out / f"{name}.word.m4a"))
+        jobs.append((word.get("citationForm", word["term"]), out / f"{name}.word.m4a"))
         if "example" in word:
             jobs.append((word["example"], out / f"{name}.sentence.m4a"))
 

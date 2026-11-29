@@ -11,7 +11,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { useWordClips } from '@/features/audio/use-word-clips';
 import { ReminderOffer } from '@/features/reminders/reminder-offer';
 import { useDatabase } from '@/features/startup/database-provider';
-import { otherTranslations, shownTranslation } from '@/features/vocabulary/translations';
+import { otherTranslations, shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
 import { NightScreen } from '@/ui/night-screen';
@@ -143,7 +143,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
             </ThemedText>
             <GameCard
               key={phase.card.id}
-              term={phase.card.term}
+              term={shownTerm(phase.card)}
               translation={shownTranslation(phase.card)}
               otherTranslations={otherTranslations(phase.card)}
               hint={phase.card.hint}

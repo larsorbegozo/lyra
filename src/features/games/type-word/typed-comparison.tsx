@@ -5,6 +5,8 @@ import { FitText } from '@/ui/fit-text';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { citationPrefix, shownTerm } from '../../vocabulary/word-text';
+import { withoutPrefix } from './answer-check';
 import { markMisses } from './mark-misses';
 import type { TypingRound, TypingState } from './round';
 
@@ -16,12 +18,17 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { word, targetLanguage } = round;
+  // The word is shown as it is named ("to eat"); the letters missed are looked for in the word itself.
+  const prefix = citationPrefix(word);
   const segments =
-    state.miss === null ? [{ text: word.term, missed: false }] : markMisses(word.term, state.miss, targetLanguage);
+    state.miss === null
+      ? [{ text: word.term, missed: false }]
+      : markMisses(word.term, withoutPrefix(state.miss, prefix, targetLanguage), targetLanguage);
 
   return (
     <View style={styles.comparison}>
-      <FitText variant="wordHero" accessibilityLabel={word.term}>
+      <FitText variant="wordHero" accessibilityLabel={shownTerm(word)}>
+        {prefix}
         {segments.map((segment, index) => (
           // Plain nested text, so it takes the size the whole word shrinks to.
           <Text key={index} style={segment.missed ? [styles.missed, { color: colors.wrong }] : undefined}>

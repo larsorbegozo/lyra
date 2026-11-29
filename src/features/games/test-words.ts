@@ -13,6 +13,7 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   exampleAudio: null,
   soundsLike: [],
   partOfSpeech: null,
+  citationForm: null,
   packId: 'en:es',
   chapterId: null,
 });

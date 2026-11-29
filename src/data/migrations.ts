@@ -359,4 +359,12 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN part_of_speech TEXT;
     `,
   },
+  {
+    version: 18,
+    sql: `
+      -- How a word is named on its own when that differs from its term ('to eat'). Content: filled when a pack is
+      -- installed.
+      ALTER TABLE words ADD COLUMN citation_form TEXT;
+    `,
+  },
 ];

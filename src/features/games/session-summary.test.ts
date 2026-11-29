@@ -15,6 +15,7 @@ const word = (id: string): StoredWord => ({
   exampleAudio: null,
   soundsLike: [],
   partOfSpeech: null,
+  citationForm: null,
   packId: 'en:es',
   chapterId: 'c',
 });

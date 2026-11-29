@@ -610,6 +610,10 @@ every state with real pack words, in light and dark.
   gives it, so tiles side by side are always the same height.
 - **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
   row. A thin category-colored accent along the top.
+- **Verbs are named "to eat" (Lars, 29 November 2026):** a pack may give a word a citation form, shown wherever the word
+  stands on its own (cards, prompts, tiles, the feedback sheet, the Palabras list) and said by its recording. Completa
+  la frase keeps the bare word, which goes inside the sentence. Escribe la palabra accepts it with or without the
+  prefix. It is pack data (`citationForms` in `pack.meta.json`), so a pair with no such form shows the term.
 - **One translation on screen (Lars, 29 November 2026, after a tester found "word1 / word2" confusing):** games, the
   feedback sheet and the Palabras list show only a word's **first** translation. The GameCard (new word, word detail)
   adds the others under it in `textMuted`: "También: empezar". The others stay in the pack, so no game offers a second

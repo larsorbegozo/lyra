@@ -11,6 +11,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { WordDetailScreen } from './word-detail-screen';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-audio', () => ({
@@ -51,7 +52,7 @@ async function open(answerFirst: 'none' | 'right' | 'wrong', wordId?: string) {
 describe('WordDetailScreen', () => {
   it('shows a word never studied: its translation, no next review and an empty history', async () => {
     const word = await open('none');
-    expect(await screen.findByText(word.term)).toBeOnTheScreen();
+    expect(await screen.findByText(shownTerm(word))).toBeOnTheScreen();
     expect(screen.getByText('Nueva')).toBeOnTheScreen();
     expect(screen.getByText('Aún no la has estudiado.')).toBeOnTheScreen();
     expect(screen.getByText('Sin respuestas todavía.')).toBeOnTheScreen();

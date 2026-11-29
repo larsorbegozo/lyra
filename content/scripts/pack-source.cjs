@@ -131,7 +131,7 @@ function recordingsOf(packDir, id, idPrefix, hasExample) {
 /** Builds the pack for one folder. Deterministic: the same inputs always give the same pack. */
 function buildPack(packDir) {
   const contentDir = resolve(packDir, '..', '..');
-  const { wordList, pack: header } = JSON.parse(readFileSync(join(packDir, 'pack.meta.json'), 'utf8'));
+  const { wordList, citationForms = {}, pack: header } = JSON.parse(readFileSync(join(packDir, 'pack.meta.json'), 'utf8'));
   const ranks = readWordRanks(join(contentDir, wordList));
   const entries = readEntries(join(packDir, 'glosses.txt'));
   const examples = readExamples(join(packDir, 'examples.txt'));
@@ -149,12 +149,16 @@ function buildPack(packDir) {
     .map(({ entry: { term, sense, translations, hint } }) => {
       const id = [idPrefix, term, sense].filter(Boolean).join('.');
       const example = examples.get(id);
+      const partOfSpeech = partsOfSpeech.get(keyOf({ term, sense }));
+      // How the word is named on its own, from a template per part of speech in pack.meta.json ("to {term}").
+      const citationForm = citationForms[partOfSpeech]?.replace('{term}', term);
       return {
         id,
         term,
         translations,
         ...(hint ? { hint } : {}),
-        ...(partsOfSpeech.size > 0 ? { partOfSpeech: partsOfSpeech.get(keyOf({ term, sense })) } : {}),
+        ...(partOfSpeech ? { partOfSpeech } : {}),
+        ...(citationForm ? { citationForm } : {}),
         ...example,
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
         ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),

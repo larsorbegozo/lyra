@@ -17,7 +17,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { exerciseNameKey } from './exercise-names';
 import { formatDay, parseLocalDate } from './format-date';
-import { otherTranslations, shownTranslation } from './translations';
+import { otherTranslations, shownTerm, shownTranslation } from './word-text';
 import { useWordDetail } from './use-word-detail';
 import type { WordDetail } from './use-word-detail';
 
@@ -84,7 +84,7 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
           <>
             <GameCard
               key={detail.word.id}
-              term={detail.word.term}
+              term={shownTerm(detail.word)}
               translation={shownTranslation(detail.word)}
               otherTranslations={otherTranslations(detail.word)}
               hint={detail.word.hint}

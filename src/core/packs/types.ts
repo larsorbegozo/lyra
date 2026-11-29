@@ -40,6 +40,11 @@ export interface PackWord {
    */
   hint?: string;
   partOfSpeech?: PartOfSpeech;
+  /**
+   * How the word is named on its own, when that differs from `term` (an English verb as `to eat`). `term` stays the form
+   * used inside sentences.
+   */
+  citationForm?: string;
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;

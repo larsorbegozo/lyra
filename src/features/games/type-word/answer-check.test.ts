@@ -1,5 +1,5 @@
 import { testWord as word } from '../test-words';
-import { alternativeTerms, checkAnswer } from './answer-check';
+import { alternativeTerms, checkAnswer, withoutPrefix } from './answer-check';
 
 const check = (typed: string, term: string, language = 'en', alternatives: string[] = []) =>
   checkAnswer(typed, term, alternatives, language);
@@ -60,6 +60,28 @@ describe('checkAnswer', () => {
   it('recognizes another word with the asked meaning, even one letter away', () => {
     expect(check('Carry', 'take', 'en', ['carry'])).toBe('other-word');
     expect(check('begin', 'begun', 'en', ['begin'])).toBe('other-word');
+  });
+});
+
+describe('a citation prefix such as "to "', () => {
+  const check = (typed: string, term: string, alternatives: string[] = []) =>
+    checkAnswer(withoutPrefix(typed, 'to ', 'en'), term, alternatives, 'en');
+
+  it('is optional: the word counts with or without it', () => {
+    expect(check('eat', 'eat')).toBe('exact');
+    expect(check('To  Eat', 'eat')).toBe('exact');
+    expect(check('to start', 'begin', ['start'])).toBe('other-word');
+  });
+
+  it('does not make a short word forgive a typo', () => {
+    expect(check('to do', 'go')).toBe('wrong');
+    expect(check('to understnad', 'understand')).toBe('close');
+  });
+
+  it('is only removed when a word follows it', () => {
+    expect(withoutPrefix('today', 'to ', 'en')).toBe('today');
+    expect(withoutPrefix('to', 'to ', 'en')).toBe('to');
+    expect(withoutPrefix('to eat', '', 'en')).toBe('to eat');
   });
 });
 

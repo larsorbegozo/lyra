@@ -4,7 +4,8 @@
 import { targetLanguageOf } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 
-import { alternativeTerms, checkAnswer } from './answer-check';
+import { citationPrefix } from '../../vocabulary/word-text';
+import { alternativeTerms, checkAnswer, withoutPrefix } from './answer-check';
 
 export interface TypingRound {
   word: StoredWord;
@@ -34,7 +35,8 @@ export function planTypingRound(word: StoredWord, allWords: readonly StoredWord[
 
 export function submitTyped(round: TypingRound, state: TypingState, typed: string): TypingState {
   if (state.outcome !== null || typed.trim() === '') return state;
-  const verdict = checkAnswer(typed, round.word.term, round.alternatives, round.targetLanguage);
+  const bare = withoutPrefix(typed, citationPrefix(round.word), round.targetLanguage);
+  const verdict = checkAnswer(bare, round.word.term, round.alternatives, round.targetLanguage);
   if (verdict === 'exact') return { ...state, notice: null, outcome: 'correct' };
   if (verdict === 'other-word') return { ...state, notice: 'other-word' };
   const missed = { ...state, miss: typed.trim() };

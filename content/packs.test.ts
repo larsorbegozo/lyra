@@ -110,6 +110,12 @@ describe('en-es pack', () => {
     }
   });
 
+  it('names every verb, and only verbs, as "to ..."', () => {
+    for (const word of loadPack('en-es').words) {
+      expect(word.citationForm).toBe(word.partOfSpeech === 'verb' ? `to ${word.term}` : undefined);
+    }
+  });
+
   it('says the part of speech of every word', () => {
     expect(loadPack('en-es').words.filter((word) => word.partOfSpeech === undefined)).toEqual([]);
   });

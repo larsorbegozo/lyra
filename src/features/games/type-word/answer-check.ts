@@ -3,7 +3,7 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTranslation } from '../../vocabulary/word-text';
 import { meaningKey } from '../meaning-key';
 
 export type AnswerVerdict =
@@ -54,6 +54,16 @@ function isOneTypoApart(a: string, b: string): boolean {
 export function alternativeTerms(word: StoredWord, pool: readonly StoredWord[]): string[] {
   const asked = meaningKey(shownTranslation(word));
   return pool.filter((other) => other.translations.some((text) => meaningKey(text) === asked)).map((other) => other.term);
+}
+
+/**
+ * What was typed without the citation prefix ("to ") the learner may or may not write: both count. The other rules then
+ * judge the word itself, so the prefix never earns a typo allowance. Call it on the typed text before `checkAnswer`.
+ */
+export function withoutPrefix(typed: string, prefix: string, targetLanguage: string): string {
+  const lead = normalized(prefix, targetLanguage);
+  const text = typed.trim().replace(/\s+/g, ' ');
+  return lead !== '' && normalized(text, targetLanguage).startsWith(`${lead} `) ? text.slice(lead.length + 1) : text;
 }
 
 export function checkAnswer(

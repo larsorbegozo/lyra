@@ -13,6 +13,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { WordsScreen } from './words-screen';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-router', () => {
@@ -70,7 +71,7 @@ describe('WordsScreen', () => {
     await screen.findByText(`${packSize} palabras`);
     await fireEvent.press(screen.getByRole('radio', { name: 'Aprendiendo' }));
     expect(learned).toBe(word.id);
-    expect(screen.getByText(word.term)).toBeOnTheScreen();
+    expect(screen.getByText(shownTerm(word))).toBeOnTheScreen();
     expect(screen.queryAllByText('Nueva')).toHaveLength(0);
     await fireEvent.press(screen.getByRole('radio', { name: 'Dominadas' }));
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
@@ -91,7 +92,7 @@ describe('WordsScreen', () => {
     const { db } = await database(true);
     const [word] = await listWords(db, 1);
     await show(db);
-    await fireEvent.press(await screen.findByRole('button', { name: new RegExp(`^${word.term},`) }));
+    await fireEvent.press(await screen.findByRole('button', { name: new RegExp(`^${shownTerm(word)},`) }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/words/[id]', params: { id: word.id } });
   });
 

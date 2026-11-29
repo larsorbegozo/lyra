@@ -156,3 +156,8 @@ after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before
 Drafted by Claude; **not yet reviewed by Lars**. A wrong tag only changes which wrong answers a game offers.
 Worth a look: words that could be two kinds (`end` = final and `plan` are nouns, `open` = abrir a verb, `own` an
 adjective, `sorry`, `yes` and `please` other, `before` and `after` adverbs, `during`, `until` and `since` other).
+
+## Check: verb recordings as "to ..." (added 29 November 2026, pack version 12)
+
+The 144 verb word clips were rendered again saying the citation form ("to eat"). **Reviewed by Lars (29 November
+2026): all 144 marked ok** in `npm run review:audio`, after six samples (eat, go, live, use, close, read).

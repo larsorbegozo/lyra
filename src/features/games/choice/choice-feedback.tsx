@@ -2,7 +2,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
 
 import { SheetDock } from '../sheet-dock';
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
 import type { Choice } from './use-choice';
 
 interface ChoiceFeedbackProps {
@@ -18,7 +18,7 @@ export function ChoiceFeedback({ word, choice, onContinue }: ChoiceFeedbackProps
     <SheetDock>
       <FeedbackSheet
         outcome={choice.outcome}
-        term={word.term}
+        term={shownTerm(word)}
         translation={shownTranslation(word)}
         audio={choice.clipFor(word.audio)}
         onContinue={onContinue}
