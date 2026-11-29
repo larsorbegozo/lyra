@@ -101,6 +101,13 @@ const loadUnlearned = (db: SqlDatabase): Promise<UnlearnedWord[]> =>
     [LEARNED_DATES],
   );
 
+/**
+ * The words not yet learned and last answered before `today`: Aprender asks them from the next day on, due or not
+ * (docs/ARCHITECTURE.md, Word groups and keys), and Repaso rates them for the same reason.
+ */
+const loadNextDayWords = async (db: SqlDatabase, today: string): Promise<UnlearnedWord[]> =>
+  (await loadUnlearned(db)).filter((word) => word.last_date < today);
+
 /** The words still to be checked, for screens that name them apart. */
 export const loadCheckWordIds = async (db: SqlDatabase): Promise<Set<string>> =>
   new Set((await loadUnanswered(db)).checkWordIds);
@@ -130,20 +137,20 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
  * `limit` of each. Words dropped from their pack are left out.
  */
 export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
-  const [due, unlearned, { checkWordIds, newWords }] = await Promise.all([
+  const [due, nextDay, { checkWordIds, newWords }] = await Promise.all([
     db.getAllAsync<{ word_id: string }>(
       `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
        WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
       [now.toISOString(), limit],
     ),
-    loadUnlearned(db),
+    loadNextDayWords(db, localDateOf(now)),
     loadUnanswered(db),
   ]);
-  const today = localDateOf(now);
   return {
     dueWordIds: due.map((row) => row.word_id),
-    nextDayWordIds: unlearned
-      .filter((word) => word.last_date < today && word.due_at > now.toISOString())
+    // Those already due are among the due words.
+    nextDayWordIds: nextDay
+      .filter((word) => word.due_at > now.toISOString())
       .slice(0, limit)
       .map((word) => word.word_id),
     newWords: newWords.slice(0, limit),
@@ -164,7 +171,7 @@ export interface TaughtWord {
  * pack order. Words dropped from their pack are left out.
  */
 export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: string | null): Promise<TaughtWord[]> {
-  const [rows, cards, unlearned] = await Promise.all([
+  const [rows, cards, nextDay] = await Promise.all([
     db.getAllAsync<{ id: string }>(
       `SELECT w.id FROM words w
        LEFT JOIN word_parts p ON p.id = w.part_id
@@ -173,12 +180,11 @@ export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: strin
       [groupId, groupId],
     ),
     listCards(db),
-    loadUnlearned(db),
+    loadNextDayWords(db, localDateOf(now)),
   ]);
-  const today = localDateOf(now);
-  const nextDay = new Set(unlearned.filter((word) => word.last_date < today).map((word) => word.word_id));
+  const nextDayIds = new Set(nextDay.map((word) => word.word_id));
   return rows.flatMap(({ id }) => {
     const card = cards.get(id);
-    return card === undefined ? [] : [{ wordId: id, card, waiting: isDue(card, now) || nextDay.has(id) }];
+    return card === undefined ? [] : [{ wordId: id, card, waiting: isDue(card, now) || nextDayIds.has(id) }];
   });
 }

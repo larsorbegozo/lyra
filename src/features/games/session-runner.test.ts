@@ -231,6 +231,14 @@ describe('session runner: Repaso', () => {
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([expect.objectContaining({ answers: 2 })]);
   });
 
+  it('rates a learned word once it is due again', async () => {
+    const { runner, clock } = await taughtWords(2);
+    clock.at = new Date('2026-02-02T09:00:00.000Z');
+    await play(runner, clock, await runner.beginRepaso(null));
+    clock.at = new Date('2027-02-01T09:00:00.000Z');
+    expect((await runner.beginRepaso(null)).queue.map((item) => item.purpose)).toEqual(['study', 'study']);
+  });
+
   it('asks only the taught words of the group asked for', async () => {
     const { runner, db, taught } = await taughtWords();
     const groupId = await groupOf(db, taught[0]!);

@@ -54,22 +54,21 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
+  /** Starts the session `plan` picks right now. */
+  const start = async (plan: (at: Date) => Promise<SessionItem[]>): Promise<SessionState> => {
+    const at = now();
+    startedAt = at;
+    return startSession(await plan(at));
+  };
   return {
-    async begin(size) {
-      const at = now();
-      startedAt = at;
-      return startSession(await planNextSession(db, at, size));
-    },
-    async beginRepaso(groupId) {
-      const at = now();
-      startedAt = at;
-      const taught = await loadTaughtWords(db, at, groupId);
-      return startSession(
-        planRepaso(
+    begin: (size) => start((at) => planNextSession(db, at, size)),
+    beginRepaso: (groupId) =>
+      start(async (at) => {
+        const taught = await loadTaughtWords(db, at, groupId);
+        return planRepaso(
           taught.map(({ wordId, card, waiting }) => ({ wordId, waiting, retrievability: scheduler.retrievability(card, at) })),
-        ),
-      );
-    },
+        );
+      }),
     async finish(state) {
       const [wordId] = state.firstAnswered;
       const began = startedAt;
