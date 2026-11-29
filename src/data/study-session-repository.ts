@@ -38,7 +38,8 @@ const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
 
 /** Adds a session. An id already stored is left as it is, so reading the same one from the server twice is harmless. */
 export async function insertStudySession(db: SqlDatabase, session: FinishedSession): Promise<void> {
-  await db.runAsync(`INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`, [
+  const sql = `INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`;
+  await db.runAsync(sql, [
     session.id,
     session.startedAt,
     session.completedAt,

@@ -32,7 +32,8 @@ interface ServerStudySession {
 }
 
 const SERVER_COLUMNS =
-  'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language, timed_clock, timed_format, timed_seed, received_at';
+  'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language, ' +
+  'timed_clock, timed_format, timed_seed, received_at';
 
 const toServerStudySession = (session: FinishedSession): ServerStudySession => ({
   id: session.id,

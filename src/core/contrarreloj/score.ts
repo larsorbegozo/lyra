@@ -1,26 +1,22 @@
+import type { ReviewEvent } from '../learning';
+
 import type { TimedClock } from './clock';
 
 // Scores and personal records, derived from stored rows and never cached (docs/ARCHITECTURE.md, Contrarreloj).
 
-/** What a score needs of a stored answer (a `ReviewEvent` fits). `runId` is absent outside a timed run. */
-export interface RunAnswer {
-  runId?: string;
-  correct: boolean;
-}
+/** What a score needs of a stored answer. */
+export type RunAnswer = Pick<ReviewEvent, 'runId' | 'correct'>;
 
 /** What a run was, besides being a study session: stored on its row when it reaches the end of its clock. */
 export interface TimedRun {
   clock: TimedClock;
-  /** The format's exercise type. */
+  /** The format's exercise type, compared and never branched on. */
   format: string;
   seed: string;
 }
 
 /** The choices that make two runs comparable: the same clock, format and language pair. */
-export interface RunCategory {
-  clock: TimedClock;
-  /** The format's exercise type, compared and never branched on. */
-  format: string;
+export interface RunCategory extends Pick<TimedRun, 'clock' | 'format'> {
   targetLanguage: string;
   learnerLanguage: string;
 }
