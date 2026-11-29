@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PORT = 4321;
-const CLIP_NAME = /^[a-z0-9_]+\.(word|sentence)\.m4a$/;
+const CLIP_NAME = /^[a-z0-9_]+\.(word|sentence|slow)\.m4a$/;
 const MAX_NOTE_LENGTH = 300;
 
 const args = process.argv.slice(2);
