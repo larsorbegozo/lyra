@@ -27,7 +27,7 @@ describe('ContrarrelojSetupScreen', () => {
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
     await renderThemed(<ContrarrelojSetupScreen />);
 
-    expect(await screen.findByRole('radio', { name: /^Elige entre 4\..*Sin récord$/, checked: true })).toBeOnTheScreen();
+    expect(await screen.findByRole('radio', { name: /^Elige entre 4\.[\s\S]*Sin récord$/, checked: true })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('radio', { name: /^Une las parejas\./ }));
     await fireEvent.press(screen.getByRole('button', { name: 'Jugar' }));
 

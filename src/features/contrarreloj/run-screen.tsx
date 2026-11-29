@@ -160,7 +160,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.s2, paddingStart: space.s2, paddingEnd: screenGutter },
   score: { alignItems: 'flex-end' },
-  content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  // The bottom padding keeps the last tile's shadow from being clipped.
+  content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingTop: space.s4, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
   count: { flexGrow: 1, justifyContent: 'center', gap: space.s3 },
   round: { flexGrow: 1 },
