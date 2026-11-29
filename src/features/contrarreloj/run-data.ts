@@ -15,7 +15,8 @@ import { listFinishedRuns, saveStudySession } from '@/data/study-session-reposit
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 
-import { MIN_RUN_WORDS, YES_NO_RUN } from './formats';
+import { MIN_RUN_WORDS, RUN_CLOCK } from './formats';
+import type { RunFormat } from './formats';
 
 export interface RunWords {
   /** The taught words the run asks. */
@@ -48,9 +49,9 @@ export async function loadRunWords(db: SqlDatabase, now: Date): Promise<RunWords
 }
 
 /** What a run of these words is compared with: the same clock, format and language pair. */
-export const runCategory = ({ targetLanguage, learnerLanguage }: RunWords): RunCategory => ({
-  clock: YES_NO_RUN.clock,
-  format: YES_NO_RUN.exerciseType,
+export const runCategory = ({ exerciseType }: RunFormat, { targetLanguage, learnerLanguage }: RunWords): RunCategory => ({
+  clock: RUN_CLOCK.clock,
+  format: exerciseType,
   targetLanguage,
   learnerLanguage,
 });

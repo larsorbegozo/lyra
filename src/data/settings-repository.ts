@@ -21,6 +21,7 @@ const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
 const STARTING_GROUPS_KEY = 'starting_group_ids';
 const KEYS_SEEN_KEY = 'keys_seen_earned';
 const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
+const CONTRARRELOJ_FORMAT_KEY = 'contrarreloj_format';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
 const ONBOARDING_KEY = 'onboarding_completed_at';
 
@@ -195,3 +196,9 @@ export const saveKeysSeen = (db: SqlDatabase, earned: number, now: Date): Promis
 
 export const saveKeyNoticeHidden = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
   write(db, KEY_NOTICE_KEY, String(earned), now);
+
+/** The Contrarreloj format played last, as the feature wrote it, or undefined before the first run. */
+export const loadRunFormatChoice = (db: SqlDatabase): Promise<string | undefined> => read(db, CONTRARRELOJ_FORMAT_KEY);
+
+export const saveRunFormatChoice = (db: SqlDatabase, format: string, now: Date): Promise<void> =>
+  write(db, CONTRARRELOJ_FORMAT_KEY, format, now);

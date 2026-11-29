@@ -292,7 +292,7 @@ rules, from the whole pack.
 - `src/data` (built): the migration (`review_events.run_id`, the `study_sessions` columns), saving them (an answer's
   `runId` and a session's `run`), reading finished runs, and carrying the new fields through sync and restore. The server
   migration must be applied before an app with this code syncs, since it sends and reads the new columns.
-- `src/features/contrarreloj` (built for Sí o no on the 60-second clock): the card on Home, the setup screen, the run screen with its three boards, and the results.
+- `src/features/contrarreloj` (built for the three formats on the 60-second clock): the card on Home, the setup screen, the run screen with its three boards, and the results.
   `src/app/contrarreloj` holds its route files only.
 
 **Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/contrarreloj` with its tests;

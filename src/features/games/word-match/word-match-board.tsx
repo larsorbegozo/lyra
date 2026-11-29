@@ -28,7 +28,11 @@ function statusOf(round: RoundState, flash: Flash, side: MatchSide, wordId: stri
 }
 
 /** Word Match: terms on the start side, shuffled translations on the end side. Tap one, then its pair. */
-export function WordMatchBoard({ round: { pairs }, onAnswer, onComplete }: BoardProps<WordMatchRound>) {
+export function WordMatchBoard({
+  round: { pairs },
+  onAnswer,
+  onComplete,
+}: Pick<BoardProps<WordMatchRound>, 'round' | 'onAnswer' | 'onComplete'>) {
   const { t } = useTranslation();
   const [round, setRound] = useState(() => startRound(pairs, clock()));
   const [flash, setFlash] = useState<Flash>(null);

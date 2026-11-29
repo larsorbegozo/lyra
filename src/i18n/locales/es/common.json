@@ -260,7 +260,9 @@
     "listenChoose": "Escucha y elige",
     "placementTest": "Prueba de nivel",
     "quickCheck": "Comprobación",
-    "contrarrelojYesNo": "Contrarreloj · Sí o no"
+    "contrarrelojYesNo": "Contrarreloj · Sí o no",
+    "contrarrelojChoose": "Contrarreloj · Elige entre 4",
+    "contrarrelojMatch": "Contrarreloj · Une las parejas"
   },
   "placement": {
     "title": "Prueba de nivel",
@@ -576,7 +578,6 @@
     "pitch": "¿Cuántas palabras sabes en 60 segundos?",
     "locked": "Aprende {{total}} palabras para jugar.",
     "back": "Cerrar",
-    "clockMinute": "60 segundos",
     "yesNo": "Sí o no",
     "yesNoLine": "¿Es la traducción correcta?",
     "record": "Récord: {{score}}",
@@ -599,6 +600,12 @@
     "newRecord": "Nuevo récord",
     "unfinished": "Partida sin terminar: no cuenta para el récord ni la racha.",
     "done": "Listo",
-    "again": "Otra vez"
+    "again": "Otra vez",
+    "choose": "Elige entre 4",
+    "chooseLine": "Una palabra, cuatro significados.",
+    "match": "Une las parejas",
+    "matchLine": "Palabras con sus traducciones.",
+    "format": "Formato",
+    "described": "{{line}} {{record}}"
   }
 }

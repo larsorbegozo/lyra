@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,11 +13,10 @@ import { duration, screenGutter, space, tabularNumbers, useTheme } from '@/ui/th
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
-import { MIN_RUN_WORDS, YES_NO_RUN } from './formats';
+import { formatOf, MIN_RUN_WORDS, RUN_CLOCK } from './formats';
 import { RunClock } from './run-clock';
 import { RunResults } from './run-results';
 import { useTimedRun } from './use-timed-run';
-import { YesNoCard } from './yes-no-card';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 const cardEnter = FadeIn.duration(duration.instant).reduceMotion(ReduceMotion.Never);
@@ -72,7 +71,8 @@ export function ContrarrelojRunScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const { phase, answer, stop, restart } = useTimedRun(db);
+  const { format } = useLocalSearchParams<{ format?: string }>();
+  const { phase, answer, next, stop, restart } = useTimedRun(db, formatOf(format));
   const running = phase.kind === 'countdown' || phase.kind === 'playing';
 
   // Android's back ends the run like the close button, instead of leaving it half way.
@@ -118,7 +118,7 @@ export function ContrarrelojRunScreen() {
           <IconButton icon="close" accessibilityLabel={t('contrarreloj.finish')} onPress={stop} />
           {phase.kind === 'playing' && (
             <>
-              <RunClock endsAtMs={phase.endsAtMs} totalMs={YES_NO_RUN.rules.capMs} />
+              <RunClock endsAtMs={phase.endsAtMs} totalMs={RUN_CLOCK.rules.capMs} />
               <Score score={phase.score} combo={phase.combo} />
             </>
           )}
@@ -139,8 +139,8 @@ export function ContrarrelojRunScreen() {
           </View>
         )}
         {phase.kind === 'playing' && (
-          <Animated.View key={phase.question.index} entering={cardEnter} style={styles.round}>
-            <YesNoCard question={phase.question} said={phase.said} onAnswer={answer} />
+          <Animated.View key={phase.number} entering={cardEnter} style={styles.round}>
+            {phase.card.render({ onAnswer: answer, onComplete: next })}
           </Animated.View>
         )}
         {(phase.kind === 'locked' || phase.kind === 'failed') && (

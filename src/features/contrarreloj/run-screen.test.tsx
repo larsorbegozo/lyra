@@ -4,21 +4,29 @@ import { router } from 'expo-router';
 import { listReviewEvents } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
+import { listAllWords } from '@/data/word-repository';
 import { useDatabase } from '@/features/startup/database-provider';
+import { shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { renderThemed } from '@/ui/render-themed';
 
 import { ContrarrelojRunScreen } from './run-screen';
 import { databaseWithTaughtWords } from './test-taught';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
-jest.mock('expo-audio', () => ({ createAudioPlayer: () => ({ seekTo: () => Promise.resolve(), play: jest.fn() }) }));
+jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn(), useAudioPlayerStatus: jest.fn(), createAudioPlayer: () => ({ seekTo: () => Promise.resolve(), play: jest.fn() }) }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(() => Promise.resolve()),
   notificationAsync: jest.fn(() => Promise.resolve()),
   ImpactFeedbackStyle: { Light: 'light', Medium: 'medium' },
   NotificationFeedbackType: { Success: 'success' },
 }));
-jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: () => null }, useIsFocused: () => true }));
+let mockFormat: string | undefined;
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn() },
+  Stack: { Screen: () => null },
+  useIsFocused: () => true,
+  useLocalSearchParams: () => ({ format: mockFormat }),
+}));
 
 jest.setTimeout(30_000);
 
@@ -36,7 +44,54 @@ const yes = () => screen.getByRole('button', { name: 'Sí' });
 const playing = () => screen.findByRole('button', { name: 'Sí' }, { timeout: 5000 });
 
 describe('ContrarrelojRunScreen', () => {
+  beforeEach(() => {
+    mockFormat = undefined;
+  });
   afterEach(() => jest.restoreAllMocks());
+
+  it('plays Elige entre 4: the first tap answers and the next card follows by itself', async () => {
+    mockFormat = 'choose';
+    const db = await open(12);
+    await screen.findByRole('header', {}, { timeout: 5000 });
+    const first = screen.getByRole('header').props.children as string;
+    const words = await listAllWords(db);
+    const word = words.find((candidate) => shownTerm(candidate) === first)!;
+
+    await fireEvent.press(screen.getByRole('button', { name: shownTranslation(word) }));
+
+    await waitFor(async () => expect(await runAnswers(db)).toHaveLength(1));
+    expect((await runAnswers(db))[0]).toMatchObject({
+      wordId: word.id,
+      correct: true,
+      rating: null,
+      exerciseType: 'contrarreloj-choose',
+    });
+    await waitFor(() => expect(screen.getByRole('header').props.children).not.toBe(first));
+    await screen.unmount();
+  });
+
+  it('plays Une las parejas: each matched pair is an answer, and a cleared board brings the next', async () => {
+    mockFormat = 'match';
+    const db = await open(12);
+    await screen.findByText('Une cada palabra con su traducción.', {}, { timeout: 5000 });
+    const words = await listAllWords(db);
+    // A tile that could be confused with another carries its hint.
+    const tile = (word: (typeof words)[number]) => (word.hint === null ? shownTerm(word) : `${shownTerm(word)} (${word.hint})`);
+    const onBoard = words.filter((word) => screen.queryByRole('button', { name: tile(word) }) !== null);
+    expect(onBoard.length).toBeGreaterThanOrEqual(3);
+
+    for (const word of onBoard) {
+      await fireEvent.press(screen.getByRole('button', { name: tile(word) }));
+      await fireEvent.press(screen.getByRole('button', { name: shownTranslation(word) }));
+    }
+
+    await waitFor(async () => expect(await runAnswers(db)).toHaveLength(onBoard.length));
+    expect((await runAnswers(db)).every((event) => event.correct && event.exerciseType === 'contrarreloj-match')).toBe(true);
+    await waitFor(() => expect(screen.queryByRole('button', { name: tile(onBoard[0]!) })).toBeNull(), {
+      timeout: 3000,
+    });
+    await screen.unmount();
+  });
 
   it('stays locked with fewer than 10 taught words', async () => {
     await open(9);
