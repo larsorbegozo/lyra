@@ -490,7 +490,8 @@ for one phone and two devices would disagree.
 **First metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
 moved up a state; days studied this week; a part finished; every game played at least once (by exercise type). The
 achievements reuse them over all history (first session, first key, streak of 7 and 30 days, 50, 100 and 250 words
-learned, every word of one part learned, each game played). Which games exist is passed in with the facts, since
+learned, every word of one part learned, five different games played). Every target is a fixed number, never "all there
+are", which would take an achievement away when a game is added. Which games exist is passed in with the facts, since
 `src/core` cannot read the registry; the quick check is not a game here. A whole group is not an achievement: words
 added to it later would take it back. The exact list and numbers are content to retune with closed-test data.
 
@@ -510,8 +511,9 @@ week of the session's `local_date` when it finishes. No "seen" marker is stored 
 
 **In the code.**
 
-- `src/core/quests` (pure, unit-tested): the catalog, `dailyQuests(date, facts)`, `weeklyQuests(monday, facts)` and
-  `achievements(facts)`, each returning target, progress and the `local_date` it was completed or earned. Tests prove the
+- `src/core/quests` (pure, unit-tested, built): the catalog, `questHistory(scheduler, facts)`, which reads the answers
+  once, and `dailyQuests(history, date)`, `weeklyQuests(history, date)` and `achievements(history)`, each returning
+  target, progress and the `local_date` it was completed or earned. Tests prove the
   choice is deterministic, only rated answers count, midnight and Monday boundaries, eligibility judged at the start, and
   achievement dates.
 - `src/data`: `loadQuestFacts`, one read of the rated events, sessions and learned words the functions need, built on the
