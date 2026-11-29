@@ -68,7 +68,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
     if (screen.queryByText('¿Qué significa?')) {
       const asked = words.find((word) => screen.queryByRole('header', { name: word.term }));
       if (!asked) throw new Error('Elige el significado shows no known word.');
-      await fireEvent.press(screen.getByRole('button', { name: asked.translations.join(' / ') }));
+      await fireEvent.press(screen.getByRole('button', { name: asked.translations[0]! }));
       continue;
     }
     if (screen.queryByLabelText('Tu respuesta') && screen.queryByRole('button', { name: 'Comprobar' })) {
@@ -88,7 +88,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
     for (const word of words) {
       const termName = word.hint === null ? word.term : `${word.term} (${word.hint})`;
       const term = screen.queryByRole('button', { name: termName });
-      const translation = screen.queryByRole('button', { name: word.translations.join(' / ') });
+      const translation = screen.queryByRole('button', { name: word.translations[0]! });
       if (term && translation && !term.props.accessibilityState?.disabled) {
         await fireEvent.press(term);
         await fireEvent.press(translation);
@@ -167,10 +167,10 @@ describe('StudySessionScreen', () => {
     // The first check comes from the part just before the start.
     expect((await loadPlacementPack(db)).parts[2]!.wordIds).toContain(asked.id);
     const wrong = words.find((word) => {
-      const name = word.translations.join(' / ');
+      const name = word.translations[0]!;
       return word.id !== asked.id && screen.queryByRole('button', { name }) !== null;
     })!;
-    await fireEvent.press(screen.getByRole('button', { name: wrong.translations.join(' / ') }));
+    await fireEvent.press(screen.getByRole('button', { name: wrong.translations[0]! }));
     await fireEvent.press(await screen.findByRole('button', { name: 'Seguir' }));
 
     // Missed, so now it is taught.

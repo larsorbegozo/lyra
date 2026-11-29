@@ -2,7 +2,8 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
-import { planChoiceOptions, translationOf } from '../choice/choice';
+import { shownTranslation } from '../../vocabulary/translations';
+import { planChoiceOptions } from '../choice/choice';
 import type { ChoiceOption } from '../choice/choice';
 import { meaningKey } from '../meaning-key';
 
@@ -24,5 +25,5 @@ export function planListeningRound(
 ): ListeningRound {
   const heard = new Set([word.term, ...word.soundsLike].map(meaningKey));
   const soundsTheSame = allWords.filter((other) => heard.has(meaningKey(other.term)));
-  return { word, options: planChoiceOptions(word, others, translationOf, random, soundsTheSame) };
+  return { word, options: planChoiceOptions(word, others, shownTranslation, random, soundsTheSame) };
 }

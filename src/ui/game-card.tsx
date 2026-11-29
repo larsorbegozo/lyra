@@ -15,8 +15,10 @@ interface Audio {
 interface GameCardProps {
   /** The word in the target language. */
   term: string;
-  /** Its translations in the learner's language. */
+  /** Its main translation in the learner's language. */
   translation: string;
+  /** Its other translations (synonyms, variants), shown quietly under the main one. */
+  otherTranslations: readonly string[];
   /** Which sense of the word is meant, when the pack has another word that looks the same. */
   hint: string | null;
   example: string | null;
@@ -35,6 +37,7 @@ const ACCENT_HEIGHT = 4;
 export function GameCard({
   term,
   translation,
+  otherTranslations,
   hint,
   example,
   exampleTranslation,
@@ -82,7 +85,14 @@ export function GameCard({
               {hint}
             </ThemedText>
           )}
-          <ThemedText variant="heading">{translation}</ThemedText>
+          <View>
+            <ThemedText variant="heading">{translation}</ThemedText>
+            {otherTranslations.length > 0 && (
+              <ThemedText variant="body" color="textMuted">
+                {t('words.also', { translations: otherTranslations.join(', ') })}
+              </ThemedText>
+            )}
+          </View>
           {example !== null && (
             <View style={[styles.example, { borderTopColor: theme.colors.border }]}>
               <View style={styles.row}>

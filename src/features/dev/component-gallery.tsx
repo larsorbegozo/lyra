@@ -11,6 +11,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { useClipPlayer } from '@/features/audio/use-clip-player';
 import type { DayResult } from '@/features/games/day-result';
 import { StreakBlock } from '@/features/games/streak-block';
+import { shownTranslation } from '@/features/vocabulary/translations';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
@@ -72,7 +73,7 @@ function useSampleWords(): StoredWord[] {
       .then(
         (all) => {
           if (!active || all.length === 0) return;
-          const picks = [all[0], longest(all, (w) => w.term), longest(all, (w) => w.translations.join(' / '))];
+          const picks = [all[0], longest(all, (w) => w.term), longest(all, shownTranslation)];
           setWords([...new Map(picks.map((word) => [word.id, word])).values()]);
         },
         (error: unknown) => console.error('The sample words could not be read.', error),
@@ -217,7 +218,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         </ThemedText>
         {words.map((sample) => (
           <View key={sample.id} style={styles.pair}>
-            {[sample.term, sample.translations.join(' / ')].map((text, side) => {
+            {[sample.term, shownTranslation(sample)].map((text, side) => {
               const key = `${sample.id}:${side}`;
               return (
                 <View key={key} style={styles.half}>
@@ -241,7 +242,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
             key={feedback}
             outcome={feedback}
             term={word.term}
-            translation={word.translations.join(' / ')}
+            translation={shownTranslation(word)}
             audio={clip === null ? null : { onPlay: () => play(clip), playing: isPlaying(clip) }}
             onContinue={() => setFeedback(null)}
           />

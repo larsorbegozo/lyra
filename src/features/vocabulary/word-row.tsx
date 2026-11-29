@@ -7,6 +7,7 @@ import { StateBadge } from '@/ui/state-badge';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { shownTranslation } from './translations';
 import type { WordEntry } from './word-entries';
 
 /** From this system font scale on, the state goes under the words instead of beside them. */
@@ -22,7 +23,7 @@ export function WordRow({ entry }: { entry: WordEntry }) {
   const { word, state, due, toCheck } = entry;
   const stateName = toCheck ? t('wordState.toCheck') : t(`wordState.${state}`);
   const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
-  const translation = word.translations.join(' / ');
+  const translation = shownTranslation(word);
 
   return (
     <PressDown
