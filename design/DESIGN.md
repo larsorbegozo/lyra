@@ -759,7 +759,7 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   `src/ui/icon.tsx` like the others.
 - **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
   12dp lock badge on the icon's top right corner.
-  They can be pressed like any tab. A screen reader hears "Misiones, pronto, pestaña 3 de 5".
+  They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
