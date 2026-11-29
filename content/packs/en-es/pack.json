@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 14,
+  "version": 15,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -3109,7 +3109,7 @@
         "mirar",
         "ver"
       ],
-      "hint": "Observar con atención",
+      "hint": "Como ver una película",
       "partOfSpeech": "verb",
       "citationForm": "to watch",
       "example": "What should I watch?",

@@ -181,3 +181,8 @@ The 29 bad clips were rendered again. **Reviewed by Lars (29 November 2026): all
       end, free, reach, real.
 
 The 8 clips approved without a lead phrase keep that sound through their own entry in `audio-fixes.json`.
+
+## Hint for `watch` (29 November 2026, pack version 15)
+
+Asked by Lars after trying it: the hint "Observar con atención" did not say which "mirar" it is. Now "Como ver una
+película". The word id and recordings are unchanged.
