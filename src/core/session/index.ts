@@ -1,2 +1,2 @@
-export { DEFAULT_SESSION_SIZE, deferItem, estimateSessionMinutes, firstSessionSize, isSessionComplete, planSession, recordAnswer, RETRY_GAP, REVIEW_SHARE, SESSION_SIZES, sessionProgress, START_LEVELS, startSession } from './session';
-export type { FinishedSession, NewWordCandidate, RecordedAnswer, SessionCandidates, SessionItem, SessionItemKind, SessionSize, SessionState, StartLevel } from './session';
+export { DEFAULT_SESSION_SIZE, deferItem, estimateSessionMinutes, firstSessionSize, isSessionComplete, planRepaso, planSession, recordAnswer, REPASO_SIZE, RETRY_GAP, REVIEW_SHARE, SESSION_SIZES, sessionProgress, START_LEVELS, startSession } from './session';
+export type { FinishedSession, NewWordCandidate, RecordedAnswer, RepasoCandidate, SessionCandidates, SessionItem, SessionItemKind, SessionSize, SessionState, StartLevel } from './session';

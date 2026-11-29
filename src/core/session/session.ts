@@ -1,6 +1,8 @@
 // A study session (design/DESIGN.md §14, "Session"): which words, in what order, and what happens after an answer.
 // Pure data in, data out. The runner in src/features/games stores the answers; this file only decides.
 
+import type { AnswerPurpose } from '../learning';
+
 /** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
 export type SessionItemKind = 'review' | 'new' | 'check';
 
@@ -9,6 +11,8 @@ export interface SessionItem {
   kind: SessionItemKind;
   /** True for the second chance after a wrong answer; a game uses it to pick an easier exercise. */
   retry: boolean;
+  /** Whether the first answer schedules the word. Set when the session is planned; a game never sees it. */
+  purpose: AnswerPurpose;
 }
 
 /** The session sizes a learner can pick, in items (design/DESIGN.md §14). */
@@ -69,8 +73,31 @@ export function planSession({ dueWordIds, nextDayWordIds, newWords, checkWordIds
   const fresh = groupWords.slice(0, free - checks.length).map((candidate) => candidate.wordId);
   const due = dueWordIds.slice(0, size - nextDay.length - checks.length - fresh.length);
   const items = (kind: SessionItemKind, wordIds: readonly string[]) =>
-    wordIds.map((wordId) => ({ wordId, kind, retry: false }));
+    wordIds.map((wordId): SessionItem => ({ wordId, kind, retry: false, purpose: 'study' }));
   return [...items('review', [...due, ...nextDay]), ...items('check', checks), ...items('new', fresh)];
+}
+
+/** The most items a Repaso asks (docs/ARCHITECTURE.md, Repaso). */
+export const REPASO_SIZE = 10;
+
+/** A taught word Repaso can ask. */
+export interface RepasoCandidate {
+  wordId: string;
+  /** Whether Aprender would ask it today: it is due, or waits for its second day. */
+  waiting: boolean;
+  /** The chance the learner still recalls it, 0 to 1. */
+  retrievability: number;
+}
+
+/**
+ * Picks a Repaso from the taught words, given in teaching order: the waiting ones first, then the rest, each group the
+ * most likely forgotten first. Only a waiting word's answer schedules it, so practice is never a shortcut.
+ */
+export function planRepaso(candidates: readonly RepasoCandidate[], size = REPASO_SIZE): SessionItem[] {
+  return [...candidates]
+    .sort((a, b) => Number(b.waiting) - Number(a.waiting) || a.retrievability - b.retrievability)
+    .slice(0, size)
+    .map(({ wordId, waiting }) => ({ wordId, kind: 'review', retry: false, purpose: waiting ? 'study' : 'unrated' }));
 }
 
 /**
@@ -85,7 +112,7 @@ export interface FinishedSession {
   completedAt: string;
   /** The device's calendar date when it finished, `YYYY-MM-DD`: the day it counts for. */
   localDate: string;
-  /** First-try answers it stored. */
+  /** First-try answers it stored, rated or not. */
   answers: number;
   deviceId: string;
   /** BCP 47 codes of the pack it studied. */
@@ -98,18 +125,20 @@ export interface SessionState {
   queue: readonly SessionItem[];
   /** Answers given so far, retries included. */
   answered: number;
-  /** Words whose first answer in this session was already stored. */
-  rated: ReadonlySet<string>;
+  /** Words whose first answer in this session was already taken, to be stored once. */
+  firstAnswered: ReadonlySet<string>;
 }
 
 export function startSession(items: readonly SessionItem[]): SessionState {
-  return { queue: items, answered: 0, rated: new Set() };
+  return { queue: items, answered: 0, firstAnswered: new Set() };
 }
 
 export interface RecordedAnswer {
   state: SessionState;
-  /** Only the first attempt at a word in a session is rated and stored (design/DESIGN.md §14). */
+  /** Only the first attempt at a word in a session is stored (design/DESIGN.md §14). */
   firstAttempt: boolean;
+  /** The item's purpose: whether that first attempt is rated. */
+  purpose: AnswerPurpose;
 }
 
 /**
@@ -124,11 +153,9 @@ export function recordAnswer(state: SessionState, wordId: string, correct: boole
   if (!correct && !item.retry) {
     queue.splice(Math.min(index + RETRY_GAP, queue.length), 0, { ...item, retry: true });
   }
-  const firstAttempt = !state.rated.has(wordId);
-  return {
-    state: { queue, answered: state.answered + 1, rated: firstAttempt ? new Set([...state.rated, wordId]) : state.rated },
-    firstAttempt,
-  };
+  const firstAttempt = !state.firstAnswered.has(wordId);
+  const firstAnswered = firstAttempt ? new Set([...state.firstAnswered, wordId]) : state.firstAnswered;
+  return { state: { queue, answered: state.answered + 1, firstAnswered }, firstAttempt, purpose: item.purpose };
 }
 
 /** Share of the session done, 0 to 1. A retry adds an item, so the bar can step back a little after a mistake. */

@@ -29,7 +29,11 @@ const STATES: Record<CardPhase, State> = {
 export interface Scheduler {
   newCard(wordId: string, now: Date): CardState;
   review(card: CardState, rating: Rating, at: Date): CardState;
+  /** The chance, 0 to 1, that the learner still recalls the card's word at `at`; 0 for a card never reviewed. */
+  retrievability(card: CardState, at: Date): number;
 }
+
+const DAY_MS = 86_400_000;
 
 function fromFsrs(wordId: string, card: DefaultSchedulerCard): CardState {
   return {
@@ -80,6 +84,12 @@ export async function createScheduler(): Promise<Scheduler> {
     review(card, rating, at) {
       const result = scheduler.review({ card: toFsrs(card), grade: GRADES[rating], now: at });
       return fromFsrs(card.wordId, result.card);
+    },
+    retrievability(card, at) {
+      if (card.lastReviewAt === null) return 0;
+      const elapsedDays = Math.max(0, at.getTime() - Date.parse(card.lastReviewAt)) / DAY_MS;
+      const { stability, stabilityFast, difficulty } = card.memory;
+      return scheduler.model.forgettingCurve({ stability, stabilityFast, difficulty }, elapsedDays);
     },
   };
 }

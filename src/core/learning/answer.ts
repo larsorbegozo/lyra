@@ -52,9 +52,10 @@ export function answer(scheduler: Scheduler, card: CardState | null, result: Gam
 }
 
 /**
- * Turns a placement test answer into its review event. The rating policy gives it no rating, so it changes no card: it
- * is stored as history and only measures where the learner starts (docs/ARCHITECTURE.md, Placement test).
+ * Turns an answer that must not schedule its word into its review event: a placement test answer, or practice of a word
+ * that was not waiting. The rating policy gives it no rating, so it changes no card: it is stored as history only
+ * (docs/ARCHITECTURE.md, Placement test and Repaso).
  */
-export function placementAnswer(result: GameResult, context: AnswerContext): ReviewEvent {
-  return eventOf(result, rateResult(result, 'placement'), context);
+export function unratedAnswer(result: GameResult, context: AnswerContext): ReviewEvent {
+  return eventOf(result, rateResult(result, 'unrated'), context);
 }

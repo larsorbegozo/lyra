@@ -45,6 +45,18 @@ describe('scheduler wrapper', () => {
     expect(lapsed.lapses).toBe(1);
   });
 
+  it('says how likely a word is still recalled: lower as time passes, higher for a stronger card', () => {
+    const weak = scheduler.review(scheduler.newCard('cat', now), 'again', now);
+    const strong = scheduler.review(scheduler.newCard('dog', now), 'easy', now);
+    const later = new Date('2026-01-04T10:00:00.000Z');
+    const muchLater = new Date('2026-02-01T10:00:00.000Z');
+    expect(scheduler.retrievability(strong, later)).toBeGreaterThan(scheduler.retrievability(weak, later));
+    expect(scheduler.retrievability(strong, later)).toBeGreaterThan(scheduler.retrievability(strong, muchLater));
+    expect(scheduler.retrievability(strong, now)).toBeCloseTo(1);
+    expect(scheduler.retrievability(strong, muchLater)).toBeGreaterThan(0);
+    expect(scheduler.retrievability(scheduler.newCard('cow', now), later)).toBe(0);
+  });
+
   it('is not fuzzed: the same input gives the same due date every time', () => {
     const dues = Array.from({ length: 20 }, () => {
       let card = scheduler.review(scheduler.newCard('cat', now), 'good', now);

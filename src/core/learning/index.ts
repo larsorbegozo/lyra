@@ -1,4 +1,4 @@
-export { answer, placementAnswer } from './answer';
+export { answer, unratedAnswer } from './answer';
 export type { Answer, AnswerContext } from './answer';
 export { isRated, rateResult } from './rating-policy';
 export { replayEvents } from './replay';

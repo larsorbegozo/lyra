@@ -1,12 +1,12 @@
-import { answer, createScheduler } from '@/core/learning';
+import { answer, createScheduler, unratedAnswer } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
-import { isSessionComplete, planSession, recordAnswer, startSession } from '@/core/session';
+import { isSessionComplete, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
 import type { FinishedSession, SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
-import { loadCard, loadWordPackInfo, saveAnswer } from '@/data/review-repository';
-import { loadSessionCandidates } from '@/data/session-candidates';
+import { loadCard, loadWordPackInfo, saveAnswer, saveUnratedAnswer } from '@/data/review-repository';
+import { loadSessionCandidates, loadTaughtWords } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { saveStudySession } from '@/data/study-session-repository';
@@ -15,8 +15,14 @@ export interface SessionRunner {
   /** Plans an Aprender session from what is due and what is new right now, of the learner's session size unless given. */
   begin(size?: number): Promise<SessionState>;
   /**
-   * Takes a game's result for one word. The first attempt at a word in the session becomes a review event and an
-   * updated card, saved together before the session moves on, so an answer the learner saw confirmed is never lost.
+   * Plans a Repaso of the words already taught, of one word group or, with null, of all of them. Empty when none is
+   * taught (docs/ARCHITECTURE.md, Repaso).
+   */
+  beginRepaso(groupId: string | null): Promise<SessionState>;
+  /**
+   * Takes a game's result for one word. The first attempt at a word in the session becomes a review event, saved before
+   * the session moves on, so an answer the learner saw confirmed is never lost. A study answer is saved together with
+   * its updated card; an unrated one changes no card.
    * A retry after a mistake is practice only: it moves the session forward but stores nothing.
    */
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
@@ -48,14 +54,23 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
+  /** Starts the session `plan` picks right now. */
+  const start = async (plan: (at: Date) => Promise<SessionItem[]>): Promise<SessionState> => {
+    const at = now();
+    startedAt = at;
+    return startSession(await plan(at));
+  };
   return {
-    async begin(size) {
-      const at = now();
-      startedAt = at;
-      return startSession(await planNextSession(db, at, size));
-    },
+    begin: (size) => start((at) => planNextSession(db, at, size)),
+    beginRepaso: (groupId) =>
+      start(async (at) => {
+        const taught = await loadTaughtWords(db, at, groupId);
+        return planRepaso(
+          taught.map(({ wordId, card, waiting }) => ({ wordId, waiting, retrievability: scheduler.retrievability(card, at) })),
+        );
+      }),
     async finish(state) {
-      const [wordId] = state.rated;
+      const [wordId] = state.firstAnswered;
       const began = startedAt;
       if (began === null || !isSessionComplete(state) || wordId === undefined) return null;
       startedAt = null;
@@ -66,7 +81,7 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
         startedAt: began.toISOString(),
         completedAt: at.toISOString(),
         localDate: localDateOf(at),
-        answers: state.rated.size,
+        answers: state.firstAnswered.size,
         deviceId,
         targetLanguage: pack.targetLanguage,
         learnerLanguage: pack.learnerLanguage,
@@ -78,13 +93,14 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
       const at = now();
       const recorded = recordAnswer(state, result.wordId, result.correct);
       if (recorded.firstAttempt) {
-        const [card, pack, eventId] = await Promise.all([
-          loadCard(db, result.wordId),
-          loadWordPackInfo(db, result.wordId),
-          newId(db, at),
-        ]);
-        const next = answer(scheduler, card, result, { eventId, at, localDate: localDateOf(at), deviceId, ...pack });
-        await saveAnswer(db, next.event, next.card);
+        const [pack, eventId] = await Promise.all([loadWordPackInfo(db, result.wordId), newId(db, at)]);
+        const context = { eventId, at, localDate: localDateOf(at), deviceId, ...pack };
+        if (recorded.purpose === 'unrated') {
+          await saveUnratedAnswer(db, unratedAnswer(result, context));
+        } else {
+          const next = answer(scheduler, await loadCard(db, result.wordId), result, context);
+          await saveAnswer(db, next.event, next.card);
+        }
       }
       return recorded.state;
     },

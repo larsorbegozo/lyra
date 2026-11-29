@@ -1,13 +1,16 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
+import { isDue } from '@/core/learning';
+import type { CardState } from '@/core/learning';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
 import { RIGHT_DAYS } from './learned-words';
 import { loadPackKeys } from './part-unlock-repository';
+import { listCards } from './review-repository';
 import type { SqlDatabase } from './sql-database';
 
-// What the next study session can draw from, read from cards, words and opened parts.
+// What the next study session or Repaso can draw from, read from cards, words and opened parts.
 
 /** The exercise type of a quick check, stored on its events: how its part's checks are judged. Never renamed. */
 export const QUICK_CHECK_EXERCISE = 'quick-check';
@@ -98,6 +101,13 @@ const loadUnlearned = (db: SqlDatabase): Promise<UnlearnedWord[]> =>
     [LEARNED_DATES],
   );
 
+/**
+ * The words not yet learned and last answered before `today`: Aprender asks them from the next day on, due or not
+ * (docs/ARCHITECTURE.md, Word groups and keys), and Repaso rates them for the same reason.
+ */
+const loadNextDayWords = async (db: SqlDatabase, today: string): Promise<UnlearnedWord[]> =>
+  (await loadUnlearned(db)).filter((word) => word.last_date < today);
+
 /** The words still to be checked, for screens that name them apart. */
 export const loadCheckWordIds = async (db: SqlDatabase): Promise<Set<string>> =>
   new Set((await loadUnanswered(db)).checkWordIds);
@@ -127,23 +137,54 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
  * `limit` of each. Words dropped from their pack are left out.
  */
 export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
-  const [due, unlearned, { checkWordIds, newWords }] = await Promise.all([
+  const [due, nextDay, { checkWordIds, newWords }] = await Promise.all([
     db.getAllAsync<{ word_id: string }>(
       `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
        WHERE w.deleted_at IS NULL AND c.due_at <= ? ORDER BY c.due_at, c.word_id LIMIT ?`,
       [now.toISOString(), limit],
     ),
-    loadUnlearned(db),
+    loadNextDayWords(db, localDateOf(now)),
     loadUnanswered(db),
   ]);
-  const today = localDateOf(now);
   return {
     dueWordIds: due.map((row) => row.word_id),
-    nextDayWordIds: unlearned
-      .filter((word) => word.last_date < today && word.due_at > now.toISOString())
+    // Those already due are among the due words.
+    nextDayWordIds: nextDay
+      .filter((word) => word.due_at > now.toISOString())
       .slice(0, limit)
       .map((word) => word.word_id),
     newWords: newWords.slice(0, limit),
     checkWordIds: checkWordIds.slice(0, limit),
   };
+}
+
+/** A taught word Repaso can ask, with its card. */
+export interface TaughtWord {
+  wordId: string;
+  card: CardState;
+  /** Whether Aprender would ask it today: due, or waiting for its second day. */
+  waiting: boolean;
+}
+
+/**
+ * The words already taught or checked (they have a card), of one word group or, with null, of every installed word, in
+ * pack order. Words dropped from their pack are left out.
+ */
+export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: string | null): Promise<TaughtWord[]> {
+  const [rows, cards, nextDay] = await Promise.all([
+    db.getAllAsync<{ id: string }>(
+      `SELECT w.id FROM words w
+       LEFT JOIN word_parts p ON p.id = w.part_id
+       WHERE w.deleted_at IS NULL AND (? IS NULL OR p.group_id = ?)
+       ORDER BY w.pack_id, w.position`,
+      [groupId, groupId],
+    ),
+    listCards(db),
+    loadNextDayWords(db, localDateOf(now)),
+  ]);
+  const nextDayIds = new Set(nextDay.map((word) => word.word_id));
+  return rows.flatMap(({ id }) => {
+    const card = cards.get(id);
+    return card === undefined ? [] : [{ wordId: id, card, waiting: isDue(card, now) || nextDayIds.has(id) }];
+  });
 }
