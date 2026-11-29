@@ -80,5 +80,5 @@ const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: space.s4, padding: space.s4, borderWidth: 1 },
   badge: { alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1 },
-  star: { position: 'absolute', width: 2, height: 2, borderRadius: 1 },
+  star: { position: 'absolute', width: space.s1 / 2, height: space.s1 / 2, borderRadius: space.s1 / 4 },
 });

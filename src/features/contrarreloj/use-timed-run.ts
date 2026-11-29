@@ -13,10 +13,10 @@ import { duration } from '@/ui/theme';
 import { clock } from '../games/clock';
 import { loadDayResult } from '../games/day-result';
 import type { DayResult } from '../games/day-result';
-import { MIN_RUN_WORDS, YES_NO_RUN } from './formats';
+import { YES_NO_RUN } from './formats';
 import { yesNoQuestion } from './question';
 import type { YesNoQuestion } from './question';
-import { loadRecord, loadRunWords, openRunStore } from './run-data';
+import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
 import type { RunStore, RunWords } from './run-data';
 
 /** The start count: 3, 2, 1. */
@@ -27,8 +27,8 @@ export interface RunResults {
   score: number;
   /** The clock ran out. A run closed or left early sets no record and does not count. */
   finished: boolean;
-  /** The best score before this run, or null when there was none (or the run was not finished). */
-  previousRecord: number | null;
+  /** The best score before this run, null when there was none, undefined when unknown (not finished or unreadable). */
+  previousRecord: number | null | undefined;
   /** Null when the run was not recorded or could not be read back. */
   day: DayResult | null;
   completed: Completed | null;
@@ -88,7 +88,7 @@ export function useTimedRun(db: SqlDatabase) {
     let wanted = true;
     const load = async () => {
       const words = await loadRunWords(db, new Date());
-      if (words === null || words.words.length < MIN_RUN_WORDS) {
+      if (words === null) {
         if (wanted) setPhase({ kind: 'locked' });
         return;
       }
@@ -128,16 +128,18 @@ export function useTimedRun(db: SqlDatabase) {
 
       let session: FinishedSession | null = null;
       let day: DayResult | null = null;
-      let previousRecord: number | null = null;
+      /** Undefined when it could not be read, so no record is claimed. */
+      let previousRecord: number | null | undefined;
       if (finished && run.startedAt !== null) {
         // The answers are saved already; if recording the run fails, the results still show.
+        // Recorded first, so that nothing read back afterwards can keep the run from counting.
         try {
-          const { targetLanguage, learnerLanguage } = run.words;
-          const category = { clock: YES_NO_RUN.clock, format: YES_NO_RUN.exerciseType, targetLanguage, learnerLanguage };
-          previousRecord = await loadRecord(db, category, run.store.id);
           session = await run.store.finish(new Date(run.startedAt));
-          // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
-          if (session !== null) day = { ...(await loadDayResult(db, session)), goalReached: false };
+          if (session !== null) {
+            previousRecord = await loadRecord(db, runCategory(run.words), session.id);
+            // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
+            day = { ...(await loadDayResult(db, session)), goalReached: false };
+          }
         } catch (error) {
           console.error('The finished run could not be recorded or read back.', error);
         }
@@ -235,11 +237,13 @@ export function useTimedRun(db: SqlDatabase) {
     );
   };
 
+  /** Closes the run early. */
+  const stop = useCallback(() => void end(false).catch(fail), [end, fail]);
+
   return {
     phase,
     answer,
-    /** Closes the run early. */
-    stop: () => void end(false).catch(fail),
+    stop,
     restart: () => {
       setPhase({ kind: 'loading' });
       setAttempt((previous) => previous + 1);

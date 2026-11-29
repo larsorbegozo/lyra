@@ -27,7 +27,7 @@ export function RunResults({ results, onDone, onAgain }: RunResultsProps) {
   const { t, i18n } = useTranslation();
   const { style, pop } = usePop();
   const number = new Intl.NumberFormat(i18n.language);
-  const newRecord = finished && score > (previousRecord ?? 0);
+  const newRecord = previousRecord !== undefined && score > (previousRecord ?? 0);
 
   useEffect(() => {
     if (newRecord) pop();
@@ -51,7 +51,7 @@ export function RunResults({ results, onDone, onAgain }: RunResultsProps) {
           <Pill label={t('contrarreloj.newRecord')} color="starText" checked />
         </Animated.View>
       )}
-      {finished && !newRecord && previousRecord !== null && (
+      {!newRecord && previousRecord !== null && previousRecord !== undefined && (
         <View style={styles.pills}>
           <Pill label={t('contrarreloj.record', { score: number.format(previousRecord) })} color="primaryText" />
         </View>

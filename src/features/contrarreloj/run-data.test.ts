@@ -2,7 +2,7 @@ import { listCards, listReviewEvents } from '@/data/review-repository';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 
 import { YES_NO_RUN } from './formats';
-import { loadRecord, loadRunWords, openRunStore } from './run-data';
+import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
 import { databaseWithTaughtWords } from './test-taught';
 
 const NOW = new Date('2026-01-03T10:00:00.000Z');
@@ -14,18 +14,12 @@ async function openRun(taught = 12) {
   // Each reading is a moment later, so two answers are never stored at the same instant.
   let ticks = 0;
   const store = await openRunStore({ db, now: () => new Date(NOW.getTime() + ticks++), run: YES_NO_RUN, words });
-  const category = {
-    clock: YES_NO_RUN.clock,
-    format: YES_NO_RUN.exerciseType,
-    targetLanguage: words.targetLanguage,
-    learnerLanguage: words.learnerLanguage,
-  };
-  return { db, words, store, category };
+  return { db, words, store, category: runCategory(words) };
 }
 
 describe('a timed run on the phone', () => {
-  it('asks only taught words, and none before any is taught', async () => {
-    expect(await loadRunWords(await databaseWithTaughtWords(0), NOW)).toBeNull();
+  it('asks only taught words, once there are enough', async () => {
+    expect(await loadRunWords(await databaseWithTaughtWords(9), NOW)).toBeNull();
     expect((await openRun(11)).words.words).toHaveLength(11);
   });
 

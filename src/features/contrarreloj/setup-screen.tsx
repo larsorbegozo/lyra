@@ -12,8 +12,8 @@ import { ScreenHeader } from '@/ui/screen-header';
 import { screenGutter, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { MIN_RUN_WORDS, YES_NO_RUN } from './formats';
-import { loadRecord, loadRunWords } from './run-data';
+import { MIN_RUN_WORDS } from './formats';
+import { loadRecord, loadRunWords, runCategory } from './run-data';
 
 /**
  * Before a run (design/DESIGN.md §14, Contrarreloj): what will be played, its record and "Jugar". The choice of clock and
@@ -26,10 +26,8 @@ export function ContrarrelojSetupScreen() {
   const { db } = useDatabase();
   const load = useCallback(async () => {
     const words = await loadRunWords(db, new Date());
-    if (words === null || words.words.length < MIN_RUN_WORDS) return { playable: false, record: null };
-    const { targetLanguage, learnerLanguage } = words;
-    const category = { clock: YES_NO_RUN.clock, format: YES_NO_RUN.exerciseType, targetLanguage, learnerLanguage };
-    return { playable: true, record: await loadRecord(db, category) };
+    if (words === null) return { playable: false, record: null };
+    return { playable: true, record: await loadRecord(db, runCategory(words)) };
   }, [db]);
   const loaded = useFocusLoad(load, 'The Contrarreloj setup');
   const data = loaded.status === 'ready' ? loaded.data : null;

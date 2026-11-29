@@ -15,6 +15,8 @@ import { listFinishedRuns, saveStudySession } from '@/data/study-session-reposit
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 
+import { MIN_RUN_WORDS, YES_NO_RUN } from './formats';
+
 export interface RunWords {
   /** The taught words the run asks. */
   words: StoredWord[];
@@ -25,8 +27,8 @@ export interface RunWords {
 }
 
 /**
- * The words a run can ask: the taught ones of one pack, since a record belongs to one language pair. Null before any word
- * is taught.
+ * The words a run can ask: the taught ones of one pack, since a record belongs to one language pair. Null while there are
+ * too few to play.
  */
 export async function loadRunWords(db: SqlDatabase, now: Date): Promise<RunWords | null> {
   const taught = await loadTaughtWords(db, now, null);
@@ -38,12 +40,20 @@ export async function loadRunWords(db: SqlDatabase, now: Date): Promise<RunWords
     listAllWords(db),
   ]);
   const found = taught.flatMap(({ wordId }) => byId.get(wordId) ?? []);
-  const [first] = found;
-  if (first === undefined) return null;
+  const words = found.filter((word) => word.packId === found[0]?.packId);
+  const [first] = words;
+  if (first === undefined || words.length < MIN_RUN_WORDS) return null;
   const { targetLanguage, learnerLanguage } = await loadWordPackInfo(db, first.id);
-  const samePack = (word: StoredWord) => word.packId === first.packId;
-  return { words: found.filter(samePack), others: all.filter(samePack), targetLanguage, learnerLanguage };
+  return { words, others: all.filter((word) => word.packId === first.packId), targetLanguage, learnerLanguage };
 }
+
+/** What a run of these words is compared with: the same clock, format and language pair. */
+export const runCategory = ({ targetLanguage, learnerLanguage }: RunWords): RunCategory => ({
+  clock: YES_NO_RUN.clock,
+  format: YES_NO_RUN.exerciseType,
+  targetLanguage,
+  learnerLanguage,
+});
 
 /** The personal record of a category, or null before its first finished run. `without` leaves one run out. */
 export async function loadRecord(db: SqlDatabase, category: RunCategory, without?: string): Promise<number | null> {
