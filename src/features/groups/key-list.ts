@@ -19,12 +19,45 @@ export interface KeyListItem extends OpenablePart {
   recommended: boolean;
 }
 
+/** The open part closest to earning a key: its learned words, out of those it needs. */
+export interface NextKey {
+  groupId: string;
+  partId: string;
+  groupTitle: string;
+  number: number;
+  done: number;
+  needed: number;
+}
+
 export interface KeyList {
   keys: number;
+  /** Keys ever earned: the finished parts. Never goes down, so it can tell a key not yet looked at. */
+  earned: number;
+  /** Null when no more keys can be earned, or no open part is left to finish. */
+  next: NextKey | null;
   /** Free picks left that something in the list can use. */
   freePicks: number;
   /** The recommended part first, so it is in view, then the rest in the pack's order. */
   items: KeyListItem[];
+}
+
+function nextKeyOf(packs: readonly InstalledPack[]): NextKey | null {
+  const candidates = packs.flatMap(({ groups, state }) =>
+    !state.canEarnKey
+      ? []
+      : groups.flatMap((group) =>
+          group.parts.flatMap((part, index): NextKey[] => {
+            const progress = state.progress.get(part.id);
+            if (progress === undefined || state.finishedPartIds.has(part.id)) return [];
+            return [{ groupId: group.id, partId: part.id, groupTitle: group.title, number: index + 1, ...progress }];
+          }),
+        ),
+  );
+  // Fewest words still to learn; the pack's order breaks a tie.
+  return candidates.reduce<NextKey | null>(
+    (best, part) => (best === null || part.needed - part.done < best.needed - best.done ? part : best),
+    null,
+  );
 }
 
 /** The list over the packs of the sky's language. One part is recommended: the first pack's that has one. */
@@ -50,6 +83,8 @@ export function keyListOf(packs: readonly InstalledPack[]): KeyList {
   );
   return {
     keys: packs.reduce((sum, { state }) => sum + state.keys, 0),
+    earned: packs.reduce((sum, { state }) => sum + state.finishedPartIds.size, 0),
+    next: nextKeyOf(packs),
     freePicks: packs.reduce((sum, { state }) => sum + usableFreePicks(state), 0),
     items: [...items.filter((item) => item.recommended), ...items.filter((item) => !item.recommended)],
   };

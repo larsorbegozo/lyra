@@ -531,7 +531,7 @@ results are on screen, which never wait for it.
 ## Local settings (built 25 November 2026)
 
 The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches, the
-daily goal, the theme) live in the `local_settings` table: one row per key,
+daily goal, the theme, which keys were looked at and when the key notice was hidden) live in the `local_settings` table: one row per key,
 overwritten when the choice changes, read and validated by `src/data/settings-repository.ts`. They are never synced or
 sent anywhere. A missing or nonsensical value means the default, so a preference never blocks studying. There is no
 setting for the language pair yet: with a second pair, sessions, the word list, the sky and stats must start filtering

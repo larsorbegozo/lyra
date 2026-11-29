@@ -29,6 +29,7 @@ const LEARNING: StarLook = { state: 'learning', due: false };
 const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEarned = 0): SessionSummary => ({
   ...gains,
   keysEarned,
+  firstKey: false,
   sky: {
     part: {
       id: 'p',

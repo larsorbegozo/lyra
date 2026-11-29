@@ -429,6 +429,28 @@ keys"); apart from the screen inside a group, the rest of this section describes
   disappear from the screens.
 - No chests, random rewards or prices: one finished part, one key, one part.
 
+**Making keys visible (decided by Lars, 29 November 2026).** Keys were too hidden for a learner to know they need one
+to go on. Four things say so, none of them a price or a prompt to buy (🔒 above):
+
+1. **Aprender says why there is nothing new.** When no open part has a word left to meet, a line under the Aprender
+   card's "Empezar" says what to do: with a key or a free pick, "No quedan palabras nuevas. Usa una llave para abrir otra
+   parte." and a `secondary` "Abrir una parte" (the spend-a-key list); without one, "Para más palabras nuevas, termina
+   Verbos · parte 1: 14 de 16." It shows only while it is true, so it has no close button.
+2. **The `KeyChip` is always on Home** next to the streak, once there is a key to earn or hold (never once everything is
+   open and no key is held). A ring around the key fills toward the next key: the learned words of the open part
+   closest to finishing, out of those it needs. It opens the spend-a-key list. **A key not yet looked at turns the chip
+   gold** (`star` fill, `sky` key and count) and pops once; opening the list turns it back. Pressed with no key, it opens
+   the group of the part closest to a key.
+3. **A notice while a key waits.** Under the Aprender card, a card: "Tienes una llave", "Abre la parte siguiente de
+   cualquier grupo cuando quieras.", a `secondary` "Elegir qué abrir", and an X ("Ocultar hasta la próxima llave"). The
+   X hides it **until the next key is earned**, never for good, so dismissing it once never leaves a learner stuck. It
+   is left out while item 1 already says the same.
+4. **The first key ever is explained once,** on the results that earn it: the key card's line becomes "Tu primera llave.
+   Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
+
+What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
+the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
+
 **The language sky** (a night screen, replaces Constelación's chapter pager)
 
 - The sky is the language: its title is the language's name, and **each star is a group**, named under it. "A word is a
@@ -902,7 +924,7 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 ### Home (Inicio)
 
-From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
+From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), daily goal progress. Nothing else above the fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).

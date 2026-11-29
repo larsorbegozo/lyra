@@ -31,6 +31,8 @@ export interface PartsSky {
   states: ReadonlyMap<string, WordState>;
   /** The keys the learner holds, so the results can tell a key was earned. */
   keys: number;
+  /** Keys ever earned (the finished parts), so the results can tell the first one. */
+  earned: number;
 }
 
 /** How many stars of a part are lit: the words the learner has started. */
@@ -102,5 +104,6 @@ export function buildPartsSky({
   );
   const latest = [...taught].reverse().find((wordId) => partOfWord.has(wordId));
   const current = latest !== undefined ? (partOfWord.get(latest) ?? -1) : (unfinished[0] ?? parts.length - 1);
-  return { parts, current, states: new Map(entries.map(({ word, state }) => [word.id, state])), keys };
+  const states = new Map(entries.map(({ word, state }) => [word.id, state]));
+  return { parts, current, states, keys, earned: finishedPartIds.size };
 }

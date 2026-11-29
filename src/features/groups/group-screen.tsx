@@ -39,7 +39,7 @@ function GroupContent() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  // `part` is a part just opened from the key list, to show first.
+  // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
   const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);

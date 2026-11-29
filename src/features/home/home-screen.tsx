@@ -1,15 +1,14 @@
 import { router, Stack, useScrollToTop } from 'expo-router';
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
-import { loadKeyList } from '@/features/groups/key-list';
 import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
@@ -23,6 +22,10 @@ import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { useHomeKeys } from './home-keys';
+import type { HomeKeys } from './home-keys';
+import { KeyNotice } from './key-notice';
+import { NoNewWords } from './no-new-words';
 import { RepasoRow } from './repaso-row';
 import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
@@ -40,6 +43,19 @@ function summarize(next: Loaded<NextSession>, t: TFunction): string {
   ].filter((part): part is string => part !== null);
   if (parts.length === 0) return t('home.nothingDue');
   return parts.reduce((first, second) => t('home.both', { first, second }));
+}
+
+/** The key chip in words: the keys held, or how close the next one is. */
+function keyChipLabel({ keys, next, fresh }: HomeKeys, t: TFunction): string {
+  if (keys > 0) return t(fresh ? 'home.keysNew' : 'sky.keysButton', { count: keys });
+  if (next === null) return t('sky.keysButton', { count: 0 });
+  return t('home.nextKey', { group: next.groupTitle, part: next.number, done: next.done, needed: next.needed });
+}
+
+/** With a key, the spend-a-key list; without, the group of the part closest to one. */
+function openKeys({ keys, next }: HomeKeys) {
+  if (keys > 0 || next === null) router.push('/keys');
+  else router.push({ pathname: '/group', params: { id: next.groupId, part: next.partId } });
 }
 
 /** Today's goal in words. */
@@ -69,9 +85,8 @@ function HomeContent() {
   const summary = summarize(next, t);
   const today = useToday(db);
   const streak = today.status === 'ready' ? today.data.streak : null;
-  const loadKeys = useCallback(async () => (await loadKeyList(db)).keys, [db]);
-  const keysLoaded = useFocusLoad(loadKeys, 'The key count');
-  const keys = keysLoaded.status === 'ready' ? keysLoaded.data : 0;
+  const [keysLoaded, reloadKeys] = useHomeKeys(db);
+  const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
   const number = new Intl.NumberFormat(i18n.language);
   const clearance = useTabBarClearance();
   const scroll = useRef<ScrollViewInstance>(null);
@@ -88,13 +103,15 @@ function HomeContent() {
           <ThemedText variant="display" accessibilityRole="header">
             {APP_NAME}
           </ThemedText>
-          {/* The keys sit next to the streak while the learner holds one (design/DESIGN.md §9). */}
+          {/* The keys sit next to the streak while there is one to hold or earn (design/DESIGN.md §9). */}
           <View style={styles.chips}>
-            {keys > 0 && (
+            {keys !== null && keys.chip && (
               <KeyChip
-                count={number.format(keys)}
-                accessibilityLabel={t('sky.keysButton', { count: keys })}
-                onPress={() => router.push('/keys')}
+                count={number.format(keys.keys)}
+                progress={keys.next === null ? null : keys.next.done / keys.next.needed}
+                fresh={keys.fresh}
+                accessibilityLabel={keyChipLabel(keys, t)}
+                onPress={() => openKeys(keys)}
               />
             )}
             {streak !== null && (
@@ -136,7 +153,19 @@ function HomeContent() {
           <GoalProgress progress={today.data.answered / today.data.goal} label={goalLabel(today.data, t)} />
         )}
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
+        {keys?.noNewWords != null && <NoNewWords reason={keys.noNewWords} />}
       </View>
+
+      {keys !== null && keys.notice && (
+        <KeyNotice
+          keys={keys.keys}
+          onHide={() => {
+            saveKeyNoticeHidden(db, keys.earned, new Date())
+              .then(reloadKeys)
+              .catch((error: unknown) => console.error('Hiding the key notice could not be saved.', error));
+          }}
+        />
+      )}
 
       <RepasoRow />
 

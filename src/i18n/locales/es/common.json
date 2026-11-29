@@ -66,7 +66,18 @@
     "streakPending_other": "Racha de {{count}} días, hoy todavía no",
     "goal": "Meta de hoy: {{done}} de {{goal}}",
     "goalReached": "Meta de hoy cumplida",
-    "profile": "Tu perfil"
+    "profile": "Tu perfil",
+    "noNewOpen": "No quedan palabras nuevas. Usa una llave para abrir otra parte.",
+    "openPart": "Abrir una parte",
+    "noNewFinish": "Para más palabras nuevas, termina {{group}} · parte {{part}}: {{done}} de {{needed}}.",
+    "keyNoticeTitle_one": "Tienes una llave",
+    "keyNoticeTitle_other": "Tienes {{count}} llaves",
+    "keyNotice": "Abre la parte siguiente de cualquier grupo cuando quieras.",
+    "keyNoticeOpen": "Elegir qué abrir",
+    "keyNoticeHide": "Ocultar hasta la próxima llave",
+    "keysNew_one": "{{count}} llave nueva. Elegir qué abrir",
+    "keysNew_other": "{{count}} llaves, una nueva. Elegir qué abrir",
+    "nextKey": "Sin llaves. Próxima llave: {{done}} de {{needed}} palabras de {{group}} · parte {{part}}"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -198,7 +209,8 @@
     "keyEarned_one": "Has ganado una llave",
     "keyEarned_other": "Has ganado {{count}} llaves",
     "keyEarnedBody": "Una llave abre la parte siguiente de cualquier grupo.",
-    "useKey": "Elegir qué abrir"
+    "useKey": "Elegir qué abrir",
+    "keyFirstBody": "Tu primera llave. Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
   },
   "wordState": {
     "new": "Nueva",

@@ -100,7 +100,7 @@ export function SessionResults(props: SessionResultsProps) {
         <CompletedPills completed={completed} celebrate={day?.streak.kind !== 'milestone'} />
       )}
       {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
-        <KeyEarned count={summary.keysEarned} onSpendKey={onSpendKey} />
+        <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
       )}
       {part !== undefined && (
         <ThemedText variant="caption" color="textMuted" style={styles.centered}>
@@ -115,7 +115,7 @@ export function SessionResults(props: SessionResultsProps) {
 }
 
 /** A key the session earned, and the way to spend it (design/DESIGN.md §9, "Spending a key"). */
-function KeyEarned({ count, onSpendKey }: { count: number; onSpendKey: () => void }) {
+function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean; onSpendKey: () => void }) {
   const { t } = useTranslation();
   const { colors, size } = useTheme();
   return (
@@ -127,7 +127,7 @@ function KeyEarned({ count, onSpendKey }: { count: number; onSpendKey: () => voi
         </ThemedText>
       </View>
       <ThemedText variant="body" color="textMuted">
-        {t('study.keyEarnedBody')}
+        {t(first ? 'study.keyFirstBody' : 'study.keyEarnedBody')}
       </ThemedText>
       <Button variant="secondary" label={t('study.useKey')} onPress={onSpendKey} />
     </View>
