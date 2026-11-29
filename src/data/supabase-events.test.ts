@@ -55,6 +55,7 @@ describe('sendEventsToSupabase', () => {
           target_language: 'en',
           learner_language: 'es',
           pack_version: 3,
+          run_id: null,
         },
       ],
       { onConflict: 'id', ignoreDuplicates: true },

@@ -1,6 +1,7 @@
 // A study session (design/DESIGN.md §14, "Session"): which words, in what order, and what happens after an answer.
 // Pure data in, data out. The runner in src/features/games stores the answers; this file only decides.
 
+import type { TimedRun } from '../contrarreloj';
 import type { AnswerPurpose } from '../learning';
 
 /** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
@@ -123,12 +124,14 @@ export interface FinishedSession {
   completedAt: string;
   /** The device's calendar date when it finished, `YYYY-MM-DD`: the day it counts for. */
   localDate: string;
-  /** First-try answers it stored, rated or not. */
+  /** Answers it stored, rated or not: first tries only, except in a timed run, which stores every one. */
   answers: number;
   deviceId: string;
   /** BCP 47 codes of the pack it studied. */
   targetLanguage: string;
   learnerLanguage: string;
+  /** Set when the session was a timed run that reached the end of its clock. */
+  run?: TimedRun;
 }
 
 export interface SessionState {

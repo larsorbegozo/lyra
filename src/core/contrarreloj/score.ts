@@ -1,18 +1,22 @@
+import type { ReviewEvent } from '../learning';
+
 import type { TimedClock } from './clock';
 
 // Scores and personal records, derived from stored rows and never cached (docs/ARCHITECTURE.md, Contrarreloj).
 
-/** What a score needs of a stored answer. `runId` is null outside a timed run. */
-export interface RunAnswer {
-  runId: string | null;
-  correct: boolean;
-}
+/** What a score needs of a stored answer. */
+export type RunAnswer = Pick<ReviewEvent, 'runId' | 'correct'>;
 
-/** The choices that make two runs comparable: the same clock, format and language pair. */
-export interface RunCategory {
+/** What a run was, besides being a study session: stored on its row when it reaches the end of its clock. */
+export interface TimedRun {
   clock: TimedClock;
   /** The format's exercise type, compared and never branched on. */
   format: string;
+  seed: string;
+}
+
+/** The choices that make two runs comparable: the same clock, format and language pair. */
+export interface RunCategory extends Pick<TimedRun, 'clock' | 'format'> {
   targetLanguage: string;
   learnerLanguage: string;
 }
@@ -26,7 +30,7 @@ export interface FinishedRun extends RunCategory {
 export function runScores(answers: readonly RunAnswer[]): Map<string, number> {
   const scores = new Map<string, number>();
   for (const { runId, correct } of answers) {
-    if (runId !== null) scores.set(runId, (scores.get(runId) ?? 0) + Number(correct));
+    if (runId !== undefined) scores.set(runId, (scores.get(runId) ?? 0) + Number(correct));
   }
   return scores;
 }
