@@ -93,6 +93,32 @@ function readSoundalikes(soundalikesPath, terms) {
 }
 
 /**
+ * Sections "## kind", then one word per line written as in glosses.txt. The file is optional; when present it lists
+ * every word of the pack once. Returns word key (`term[#sense]`) -> kind.
+ */
+function readPartsOfSpeech(path, keys) {
+  const kinds = new Map();
+  if (!existsSync(path)) return kinds;
+  let kind;
+  readFileSync(path, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      const where = `parts-of-speech.txt line ${index + 1}`;
+      const text = line.trim();
+      if (text.startsWith('## ')) kind = text.slice(3).trim();
+      else if (text !== '' && !text.startsWith('#')) {
+        if (!kind) throw new Error(`${where}: a word needs a "## kind" line before it`);
+        if (!keys.has(text)) throw new Error(`${where}: "${text}" is not a word of this pack`);
+        if (kinds.has(text)) throw new Error(`${where}: "${text}" is listed twice`);
+        kinds.set(text, kind);
+      }
+    });
+  const missing = [...keys].filter((key) => !kinds.has(key));
+  if (missing.length > 0) throw new Error(`parts-of-speech.txt: missing ${missing.slice(0, 5).join(', ')}`);
+  return kinds;
+}
+
+/**
  * The file name part of a word's recordings: its id without the pack prefix, dots turned into underscores
  * (`en-es.fly.move` -> `fly_move`). Must match `slug` in generate-audio.py, which writes the files.
  */
@@ -122,6 +148,8 @@ function buildPack(packDir) {
   }
 
   const soundsLike = readSoundalikes(join(packDir, 'soundalikes.txt'), new Set(entries.map((entry) => entry.term)));
+  const keyOf = ({ term, sense }) => [term, sense].filter(Boolean).join('#');
+  const partsOfSpeech = readPartsOfSpeech(join(packDir, 'parts-of-speech.txt'), new Set(entries.map(keyOf)));
   const idPrefix = `${header.targetLanguage}-${header.learnerLanguage}`;
   const words = entries
     .map((entry, position) => ({ entry, position }))
@@ -134,6 +162,7 @@ function buildPack(packDir) {
         term,
         translations,
         ...(hint ? { hint } : {}),
+        ...(partsOfSpeech.size > 0 ? { partOfSpeech: partsOfSpeech.get(keyOf({ term, sense })) } : {}),
         ...example,
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
         ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),

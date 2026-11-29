@@ -17,9 +17,28 @@ export interface ChoiceOption {
 }
 
 /**
+ * The pack words a session offers its games as distractors and fillers: the first `perKind` of each part of speech that
+ * the session is not asking, in pack order, so every kind has enough of its own.
+ */
+export function distractorPool(
+  words: readonly StoredWord[],
+  inSession: ReadonlySet<string>,
+  perKind: number,
+): StoredWord[] {
+  const taken = new Map<StoredWord['partOfSpeech'], number>();
+  return words.filter((word) => {
+    const count = taken.get(word.partOfSpeech) ?? 0;
+    if (inSession.has(word.id) || count >= perKind) return false;
+    taken.set(word.partOfSpeech, count + 1);
+    return true;
+  });
+}
+
+/**
  * Other words to offer next to the right one. A distractor never shares a translation with the answer or with another
  * distractor (a synonym would make two options right), and never has the same term (the options would read the same
- * in a game that shows terms). With too few other words, fewer. `alsoRight` are words whose meaning would be a fair
+ * in a game that shows terms). Words of the same part of speech come first, so the options look alike; others only fill
+ * what is left. With too few other words, fewer. `alsoRight` are words whose meaning would be a fair
  * answer too (for a game that only plays the word, the ones that sound the same): none of theirs is offered either.
  */
 export function pickDistractors(
@@ -32,7 +51,9 @@ export function pickDistractors(
   const translations = new Set(right.flatMap((w) => w.translations).map(meaningKey));
   const terms = new Set(right.map((w) => meaningKey(w.term)));
   const picked: StoredWord[] = [];
-  for (const other of shuffle(others, random)) {
+  // A stable sort, so each side keeps its shuffled order. A word with no kind prefers none.
+  const sameKind = (other: StoredWord) => Number(word.partOfSpeech !== null && other.partOfSpeech === word.partOfSpeech);
+  for (const other of shuffle(others, random).sort((a, b) => sameKind(b) - sameKind(a))) {
     if (picked.length === OPTION_COUNT - 1) break;
     if (other.id === word.id || terms.has(meaningKey(other.term))) continue;
     if (other.translations.some((text) => translations.has(meaningKey(text)))) continue;

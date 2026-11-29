@@ -223,6 +223,11 @@ not, so it counts for the streak (Lars, 28 November 2026). The daily goal still 
 
 ## Data
 
+- **Part of speech** (29 November 2026): each pack word may say what kind it is (`noun`, `verb`, `adjective`, `adverb`,
+  `other`), tagged by the sense of its first translation in the pack folder's `parts-of-speech.txt`. Choice games offer
+  wrong answers of the same kind first and fill with others only when there are too few. Stored in
+  `words.part_of_speech`; content only, so nothing about it is synced.
+
 - **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
   first session works without a connection; other packs download.

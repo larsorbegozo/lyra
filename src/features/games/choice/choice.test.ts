@@ -1,6 +1,6 @@
 import { testWord } from '../test-words';
 import { shownTranslation } from '../../vocabulary/translations';
-import { choiceStatus, pickDistractors, planChoiceOptions } from './choice';
+import { choiceStatus, distractorPool, pickDistractors, planChoiceOptions } from './choice';
 
 const word = testWord('save', 'save', ['guardar', 'ahorrar']);
 const others = [
@@ -39,6 +39,30 @@ describe('pickDistractors', () => {
   it('gives fewer when the pack has too few other words, and none when it has none', () => {
     expect(pickDistractors(word, [others[1]])).toHaveLength(1);
     expect(pickDistractors(word, [])).toEqual([]);
+  });
+});
+
+describe('words of the same kind', () => {
+  const kind = (id: string, partOfSpeech: 'noun' | 'verb' | null) => ({ ...testWord(id), partOfSpeech });
+  const verbs = ['v1', 'v2', 'v3', 'v4'].map((id) => kind(id, 'verb'));
+  const nouns = ['n1', 'n2', 'n3', 'n4'].map((id) => kind(id, 'noun'));
+
+  it('offers wrong answers of the same part of speech', () => {
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const picked = pickDistractors(kind('go', 'verb'), [...nouns, ...verbs], seeded(seed));
+      expect(picked.every((other) => other.partOfSpeech === 'verb')).toBe(true);
+    }
+  });
+
+  it('fills with other kinds when there are too few of the same', () => {
+    const picked = pickDistractors(kind('go', 'verb'), [...nouns, verbs[0]!], seeded(2));
+    expect(picked).toHaveLength(3);
+    expect(picked[0]!.id).toBe('v1');
+  });
+
+  it('keeps some of every kind in a session pool, in pack order, without the words being asked', () => {
+    const pool = distractorPool([...nouns, ...verbs], new Set(['n1']), 2);
+    expect(pool.map((word) => word.id)).toEqual(['n2', 'n3', 'v1', 'v2']);
   });
 });
 

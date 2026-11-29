@@ -16,6 +16,13 @@ export interface PackSource {
   attribution?: string;
 }
 
+/**
+ * What kind of word it is, in the sense of its first translation. Games offer wrong answers of the same kind. `other`
+ * covers pronouns, determiners, prepositions, conjunctions and set phrases.
+ */
+export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb', 'other'] as const;
+export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
+
 export interface PackWord {
   /** Stable across pack versions: review events refer to it forever. Unique across all packs. */
   id: string;
@@ -32,6 +39,7 @@ export interface PackWord {
    * a game that shows an image does not need it.
    */
   hint?: string;
+  partOfSpeech?: PartOfSpeech;
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;

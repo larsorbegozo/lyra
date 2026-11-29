@@ -1,4 +1,4 @@
-import { PACK_FORMAT_VERSION, SOURCE_KINDS } from './types';
+import { PACK_FORMAT_VERSION, PARTS_OF_SPEECH, SOURCE_KINDS } from './types';
 import type { Pack, PackChapter, PackGroup, PackPart, PackSource, PackWord, SourceKind } from './types';
 
 /** Thrown for a pack that breaks the format. `issues` lists every problem found, each with its path. */
@@ -114,6 +114,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'exampleAudio',
     'image',
     'soundsLike',
+    'partOfSpeech',
   ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
@@ -133,8 +134,12 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   const image = c.optionalAsset(o.image, `${path}.image`);
   const soundsLike =
     o.soundsLike === undefined ? undefined : (parseTextList(o.soundsLike, `${path}.soundsLike`, c) ?? undefined);
+  const partOfSpeech = PARTS_OF_SPEECH.find((kind) => kind === o.partOfSpeech);
+  if (o.partOfSpeech !== undefined && partOfSpeech === undefined) {
+    c.fail(`${path}.partOfSpeech`, `must be one of ${PARTS_OF_SPEECH.join(', ')}`);
+  }
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike, partOfSpeech };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {

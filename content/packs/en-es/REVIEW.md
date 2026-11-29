@@ -149,3 +149,10 @@ after changing `topics.txt`: `npm run build:parts -- en-es --force` (only before
 - [x] The parts of each group go from easy to hard in a sensible way.
 - [x] The three suggested starter groups (`starterGroupIds` in `pack.meta.json`): Verbos, Personas y familia, Comida y
       bebida. Claude chose them.
+
+## Check: parts of speech (added 29 November 2026, pack version 11)
+
+`parts-of-speech.txt` tags every word as noun, verb, adjective, adverb or other, by the sense of its first translation.
+Drafted by Claude; **not yet reviewed by Lars**. A wrong tag only changes which wrong answers a game offers.
+Worth a look: words that could be two kinds (`end` = final and `plan` are nouns, `open` = abrir a verb, `own` an
+adjective, `sorry`, `yes` and `please` other, `before` and `after` adverbs, `during`, `until` and `since` other).
