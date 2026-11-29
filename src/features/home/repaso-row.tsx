@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { wordState } from '@/core/learning';
+import { countByState } from '@/core/stats';
 import { loadTaughtWords } from '@/data/session-candidates';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -22,7 +22,12 @@ export function RepasoRow() {
   const { db } = useDatabase();
   const load = useCallback(async () => {
     const taught = await loadTaughtWords(db, new Date(), null);
-    return { taught: taught.length, weak: taught.filter(({ card }) => wordState(card) === 'learning').length };
+    // Counted as Estadísticas counts its states, so the two never disagree.
+    const states = countByState(
+      taught.map(({ wordId }) => wordId),
+      new Map(taught.map(({ wordId, card }) => [wordId, card])),
+    );
+    return { taught: taught.length, weak: states.learning };
   }, [db]);
   const loaded = useFocusLoad(load, 'The Repaso row');
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
