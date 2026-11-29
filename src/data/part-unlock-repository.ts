@@ -90,17 +90,25 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGr
   }));
 }
 
+/** A pack's groups and every unlock stored for it. */
+export async function loadPackParts(
+  db: SqlDatabase,
+  packId: string,
+): Promise<{ groups: TitledGroup[]; unlocks: PartUnlock[] }> {
+  const [rows, groups] = await Promise.all([
+    db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]),
+    loadGroupParts(db, packId),
+  ]);
+  return { groups, unlocks: rows.map(unlockFromRow) };
+}
+
 /** A pack's groups, the key state derived from them, its unlocks and its learned words, and those learned words. */
 export async function loadPackKeys(
   db: SqlDatabase,
   packId: string,
 ): Promise<{ groups: TitledGroup[]; state: KeyState; learned: ReadonlySet<string> }> {
-  const [rows, groups, history] = await Promise.all([
-    db.getAllAsync<PartUnlockRow>(`SELECT ${COLUMNS} FROM part_unlocks WHERE pack_id = ?`, [packId]),
-    loadGroupParts(db, packId),
-    loadPackHistory(db, packId),
-  ]);
-  return { groups, state: keyState(groups, rows.map(unlockFromRow), history), learned: history.learned };
+  const [{ groups, unlocks }, history] = await Promise.all([loadPackParts(db, packId), loadPackHistory(db, packId)]);
+  return { groups, state: keyState(groups, unlocks, history), learned: history.learned };
 }
 
 export const loadKeyState = async (db: SqlDatabase, packId: string): Promise<KeyState> =>

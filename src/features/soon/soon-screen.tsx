@@ -79,7 +79,6 @@ function SoonScreen({ feature }: { feature: SoonFeature }) {
   );
 }
 
-export const QuestsScreen = () => <SoonScreen feature="quests" />;
 export const LeaguesScreen = () => <SoonScreen feature="leagues" />;
 export const CommunityScreen = () => <SoonScreen feature="community" />;
 
