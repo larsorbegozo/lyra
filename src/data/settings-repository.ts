@@ -11,6 +11,7 @@ import type { SqlDatabase } from './sql-database';
 
 const SESSION_SIZE_KEY = 'session_size';
 const DAILY_GOAL_KEY = 'daily_goal';
+const THEME_KEY = 'theme';
 const REMINDER_ENABLED_KEY = 'reminder_enabled';
 const REMINDER_TIME_KEY = 'reminder_time';
 const REMINDER_OFFER_KEY = 'reminder_offer_seen_at';
@@ -55,6 +56,18 @@ export async function loadDailyGoal(db: SqlDatabase): Promise<DailyGoal> {
 
 export const saveDailyGoal = (db: SqlDatabase, goal: DailyGoal, now: Date): Promise<void> =>
   write(db, DAILY_GOAL_KEY, String(goal), now);
+
+/** Light or dark whatever the phone says, or `system` to follow it. */
+export const THEME_CHOICES = ['system', 'light', 'dark'] as const;
+export type ThemeChoice = (typeof THEME_CHOICES)[number];
+
+export async function loadThemeChoice(db: SqlDatabase): Promise<ThemeChoice> {
+  const stored = await read(db, THEME_KEY);
+  return THEME_CHOICES.find((choice) => choice === stored) ?? 'system';
+}
+
+export const saveThemeChoice = (db: SqlDatabase, choice: ThemeChoice, now: Date): Promise<void> =>
+  write(db, THEME_KEY, choice, now);
 
 /** The daily reminder as the learner set it. A null time is the automatic one. */
 export interface ReminderSettings {

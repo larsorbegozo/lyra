@@ -137,7 +137,12 @@
     "goalOption_one": "{{count}} respuesta al día",
     "goalOption_other": "{{count}} respuestas al día",
     "sounds": "Sonidos",
-    "soundsNote": "Al acertar, al fallar y al terminar."
+    "soundsNote": "Al acertar, al fallar y al terminar.",
+    "theme": "Tema",
+    "themeNote": "Inicio y la constelación son siempre de noche.",
+    "themeSystem": "Automático",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro"
   },
   "listenChoose": {
     "prompt": "¿Qué significa lo que oyes?",

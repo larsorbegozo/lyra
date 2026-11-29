@@ -1099,6 +1099,12 @@ Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenH
 Built 26 November 2026. These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
 feature exists; nothing is shown before it does.
 
+**Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
+with one `caption` line ("Inicio y la constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro
+and Oscuro. Automático follows the phone and is chosen until the learner changes it. A change applies at once to the whole
+app, the keyboard and system dialogs included; night screens stay night (§2). It is a choice for this phone only. The
+splash screen and the loading line before the app is ready still follow the phone.
+
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
 line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
 change applies at once, today included: today's answers are compared with the new goal, so lowering it can complete
@@ -1313,7 +1319,6 @@ fixed for them:
 - Profile, to design before it is built (asked by Lars, 29 November 2026; today Perfil is three buttons, §14): a profile
   picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
-- Theme setting in Ajustes (asked by Lars, 29 November 2026): light, dark or the system's. Night screens stay night (§2).
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
   decides what fills it and whether the sky moves to Palabras (§13).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they

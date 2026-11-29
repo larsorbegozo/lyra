@@ -6,8 +6,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DAILY_GOALS } from '@/core/stats';
 import type { DailyGoal } from '@/core/stats';
-import { loadDailyGoal, loadPreferences, saveDailyGoal, savePreference } from '@/data/settings-repository';
-import type { Preferences } from '@/data/settings-repository';
+import {
+  loadDailyGoal,
+  loadPreferences,
+  loadThemeChoice,
+  saveDailyGoal,
+  savePreference,
+  saveThemeChoice,
+  THEME_CHOICES,
+} from '@/data/settings-repository';
+import type { Preferences, ThemeChoice } from '@/data/settings-repository';
 import { ReminderCard } from '@/features/reminders/reminder-card';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -15,7 +23,7 @@ import { setFeedbackEnabled } from '@/ui/feedback';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SwitchRow } from '@/ui/switch-row';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { applyThemeChoice, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 const ROWS = [
@@ -25,7 +33,13 @@ const ROWS = [
   { name: 'newWordAudio', title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
 ] as const;
 
-/** Ajustes (design/DESIGN.md §14): the daily goal, this phone's switches, the placement test and the way to the credits. */
+const THEME_LABELS = {
+  system: 'settings.themeSystem',
+  light: 'settings.themeLight',
+  dark: 'settings.themeDark',
+} as const;
+
+/** Ajustes (design/DESIGN.md §14): the daily goal, the theme, this phone's switches, the placement test and the way to the credits. */
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { colors, elevation, radius } = useTheme();
@@ -35,9 +49,12 @@ export function SettingsScreen() {
   const [failed, setFailed] = useState(false);
   const [goal, setGoal] = useState<DailyGoal | null>(null);
 
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice | null>(null);
+
   useEffect(() => {
-    Promise.all([loadPreferences(db), loadDailyGoal(db)]).then(
-      ([loadedPreferences, loadedGoal]) => {
+    Promise.all([loadPreferences(db), loadDailyGoal(db), loadThemeChoice(db)]).then(
+      ([loadedPreferences, loadedGoal, loadedTheme]) => {
+        setThemeChoice(loadedTheme);
         setPreferences(loadedPreferences);
         setGoal(loadedGoal);
       },
@@ -58,6 +75,12 @@ export function SettingsScreen() {
   const changeGoal = (next: DailyGoal) => {
     setGoal(next);
     reportSaving(saveDailyGoal(db, next, new Date()));
+  };
+
+  const changeTheme = (next: ThemeChoice) => {
+    setThemeChoice(next);
+    applyThemeChoice(next);
+    reportSaving(saveThemeChoice(db, next, new Date()));
   };
 
   const change = (name: keyof Preferences, on: boolean) => {
@@ -93,6 +116,20 @@ export function SettingsScreen() {
           </View>
         )}
         <ReminderCard db={db} />
+        {themeChoice !== null && (
+          <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
+            <ThemedText variant="title">{t('settings.theme')}</ThemedText>
+            <ThemedText variant="caption" color="textMuted">
+              {t('settings.themeNote')}
+            </ThemedText>
+            <SegmentedControl
+              options={THEME_CHOICES.map((value) => ({ value, label: t(THEME_LABELS[value]) }))}
+              value={themeChoice}
+              onChange={changeTheme}
+              accessibilityLabel={t('settings.theme')}
+            />
+          </View>
+        )}
         {preferences !== null && (
           <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
             {ROWS.map(({ name, title, note }) => (
