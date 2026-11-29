@@ -4,8 +4,6 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { TabBar } from './tab-bar';
 
-jest.mock('@/ui/feedback', () => ({ giveSelectionTick: jest.fn() }));
-
 describe('TabBar', () => {
   it('names each tab with its place, and says which are not built yet', async () => {
     await renderThemed(<TabBar current="index" onPress={jest.fn()} bottomInset={0} />);

@@ -3,7 +3,6 @@ import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { giveSelectionTick } from '@/ui/feedback';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
@@ -31,7 +30,7 @@ interface TabBarProps {
 }
 
 /**
- * The floating pill (design/DESIGN.md §13). On Inicio, a night screen, it takes the dark palette like everything on it.
+ * The floating pill (design/DESIGN.md §13). Over a night screen it takes the dark palette like everything on it.
  * It steps out of the way while the keyboard is up.
  */
 export function TabBar(props: TabBarProps) {
@@ -47,7 +46,8 @@ export function TabBar(props: TabBarProps) {
   if (typing) return null;
 
   const pill = <Pill {...props} />;
-  return props.current === 'index' ? <ThemeProvider scheme="dark">{pill}</ThemeProvider> : pill;
+  const night = TABS.some((tab) => tab.route === props.current && tab.night);
+  return night ? <ThemeProvider scheme="dark">{pill}</ThemeProvider> : pill;
 }
 
 function Pill({ current, onPress, bottomInset }: TabBarProps) {
@@ -72,10 +72,7 @@ function Pill({ current, onPress, bottomInset }: TabBarProps) {
           tab={tab}
           position={index + 1}
           active={tab.route === current}
-          onPress={() => {
-            if (tab.route !== current) giveSelectionTick();
-            onPress(tab.route);
-          }}
+          onPress={() => onPress(tab.route)}
         />
       ))}
     </Animated.View>
@@ -127,7 +124,7 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
         <Icon name={tab.icon} color={icon} size={size.iconMd} filled={active} />
         {tab.soon && (
           <View style={styles.lock}>
-            <Icon name="lock" color={icon} size={space.s3} filled />
+            <Icon name="lock" color={icon} size={size.iconBadge} filled />
           </View>
         )}
       </Animated.View>

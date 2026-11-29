@@ -202,6 +202,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
 | `progressBarHeight` | 8 | Track of `ProgressBar` |
 | `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
+| `iconBadge` | 12 | A mark on another icon's corner (a "Pronto" tab's lock) |
 
 ### Elevation ("soft rounded + subtle depth")
 
@@ -1084,7 +1085,7 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 
 ### Ajustes (settings)
 
-Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `ScreenHeader` ("Ajustes"), one card of
+Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenHeader` ("Ajustes"), one card of
 `SwitchRow`s, all on until changed, then "Nivel" (§14, Prueba de nivel) and the `ghost` "Créditos" button under it:
 
 - **Juegos de escucha:** whether sessions use games that need to hear a recording.
@@ -1174,7 +1175,7 @@ state, search), and the word detail: word, translation, audio, example with audi
 answers (date, exercise type, right or wrong).
 
 **Phase 5 Learn ("Palabras", built 25 November 2026; the sky and the pack and chapter view join it with the
-constellation):** reached from a "Palabras" button on Home until there are three destinations (§13). A title with the
+constellation):** the Palabras tab (§13; until 29 November 2026, a button on Home). A title with the
 word count, a `SearchField`, the `FilterChips` (Todas, Nuevas, Aprendiendo, Familiares, Dominadas) and the virtualized
 list: each row (`ListRow`) shows the term, its translations and a `StateBadge`, with "Para repasar" under it when a
 review is waiting. Searching matches the term and every translation, ignoring case and accents. Empty states: no words
@@ -1190,7 +1191,7 @@ after two reviews and Dominada after four. A forgotten word falls back to Aprend
 the days until the chance of recalling the word falls to 90%.
 
 **Phase 5 Stats (built 25 November 2026; the Home avatar, settings and account join the Profile later):** reached from an
-"Estadísticas" button on Home. Cards, top to bottom, each derived from review events and cards (never stored):
+"Estadísticas" button in Perfil, or the streak on Home (§13). Cards, top to bottom, each derived from review events and cards (never stored):
 
 - **Palabras:** how many words are in each state (§9), with the `StateBadge`.
 - **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
@@ -1224,7 +1225,7 @@ license, "Ver fuente" and "Ver licencia" in the in-app browser, and a share-alik
 a "La app" card (fonts and icons; the mascot joins when its art exists). Attributions are legal text and are not
 translated. It works offline; only the links need a connection.
 
-### Cuenta (built 25 November 2026, from Home's "Cuenta" button)
+### Cuenta (built 25 November 2026, reached from Perfil)
 
 Signing in is optional and never needed to study. It uses an emailed code, never a password. A `ScreenHeader`
 ("Cuenta") over one `surface` card whose content follows the state:

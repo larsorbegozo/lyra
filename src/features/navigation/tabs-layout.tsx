@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 
 import { StartGate } from '@/features/onboarding/start-gate';
+import { giveSelectionTick } from '@/ui/feedback';
 import { duration } from '@/ui/theme';
 
 import { TabBar } from './tab-bar';
@@ -18,7 +19,9 @@ function renderTabBar({ state, emitter, navigateToTab, insets }: BottomTabBarPro
         const route = state.routes.find((candidate) => candidate.name === name);
         if (route === undefined) return;
         const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-        if (name !== current && !event.defaultPrevented) navigateToTab(route.key);
+        if (name === current || event.defaultPrevented) return;
+        giveSelectionTick();
+        navigateToTab(route.key);
       }}
     />
   );

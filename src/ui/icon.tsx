@@ -150,7 +150,9 @@ export function Icon({ name, color, size = sizes.iconMd, filled = false }: IconP
       importantForAccessibility="no-hide-descendants"
     >
       <Group transform={[{ scale: size / GRID }]}>
-        {shape.fill !== undefined && <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />}
+        {shape.fill !== undefined && (
+          <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />
+        )}
         {shape.strokes.map((path) => (
           <Path
             key={path}

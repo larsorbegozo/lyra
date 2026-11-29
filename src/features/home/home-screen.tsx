@@ -49,8 +49,7 @@ const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
  * card as the one primary action and the quiet Repaso row under it, with the streak and the profile beside the brand and
- * the daily goal in the card. Gems join it when
- * they exist (no empty placeholders).
+ * the daily goal in the card. Gems join it when they exist (no empty placeholders).
  */
 export function HomeScreen() {
   return (
