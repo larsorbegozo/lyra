@@ -171,12 +171,13 @@ hand-written phonemes).
 
 ## Check: re-made slow recordings (added 29 November 2026, pack version 14)
 
-The 29 bad clips were rendered again; **not yet reviewed by Lars** (they show as "changed" in `npm run review:audio`):
+The 29 bad clips were rendered again. **Reviewed by Lars (29 November 2026): all 29 marked ok** in
+`npm run review:audio`.
 
-- [ ] 23 now use the lead phrase too, cut at the lead's own pause: band, break_pause, brother, build, cousin, egg, farm,
+- [x] 23 now use the lead phrase too, cut at the lead's own pause: band, break_pause, brother, build, cousin, egg, farm,
       here, hospital, however, listen, minute, mouth, possible, promise, right_side, sorry, therefore, understand,
       village, whole, worry, yes.
-- [ ] 6 sounded wrong with that lead, so they say "Now listen to this..." instead (`audio-fixes.json`): center, country,
+- [x] 6 sounded wrong with that lead, so they say "Now listen to this..." instead (`audio-fixes.json`): center, country,
       end, free, reach, real.
 
 The 8 clips approved without a lead phrase keep that sound through their own entry in `audio-fixes.json`.
