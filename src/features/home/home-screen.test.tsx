@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -50,13 +50,15 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
-  it('shows the keys next to the streak while the learner holds one, and opens the key list', async () => {
+  it('shows how close the next key is, gold once one is earned, and opens the key list', async () => {
     const db = await database(true);
     const pack = BUNDLED_PACKS[0]!;
     const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
     await screen.findByText('20 nuevas');
-    expect(screen.queryByRole('button', { name: /llaves?\. / })).toBeNull();
+    // Before any key, the chip says how close the next one is and opens that part's group.
+    await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining('/'), part: expect.any(String) } });
     // Finishing a part (80% of its words learned on two days) earns a key.
     for (const wordId of part.wordIds) {
       for (const day of ['2026-01-01', '2026-01-02']) {
@@ -77,8 +79,15 @@ describe('HomeScreen', () => {
       }
     }
     await show(db);
-    await fireEvent.press(await screen.findByRole('button', { name: '1 llave. Elegir qué abrir' }));
+    // A key not looked at yet: the chip says so, and a notice offers to use it until it is hidden.
+    await fireEvent.press(await screen.findByRole('button', { name: '1 llave nueva. Elegir qué abrir' }));
     expect(router.push).toHaveBeenCalledWith('/keys');
+    expect(screen.getByText('Tienes una llave')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ocultar hasta la próxima llave' }));
+    await waitFor(() => expect(screen.queryByText('Tienes una llave')).toBeNull());
+    await show(db);
+    expect(await screen.findByRole('button', { name: '1 llave nueva. Elegir qué abrir' })).toBeOnTheScreen();
+    expect(screen.queryByText('Tienes una llave')).toBeNull();
   });
 
   it('opens the profile from beside the brand', async () => {

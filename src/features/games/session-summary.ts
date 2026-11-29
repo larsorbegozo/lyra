@@ -13,6 +13,8 @@ export interface SessionSummary extends SessionGains {
   sky: ResultsSky | null;
   /** Keys the session earned: the learner holds this many more than before it. */
   keysEarned: number;
+  /** The session earned the learner's first key ever. */
+  firstKey: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export function summarizeSession(before: PartsSky, after: PartsSky, answered: re
     ...gains,
     sky: shown === undefined ? null : { part: shown, steps },
     keysEarned: Math.max(0, after.keys - before.keys),
+    firstKey: before.earned === 0 && after.earned > 0,
   };
 }
 

@@ -28,6 +28,7 @@ function skyOf(
   lines: [string, string][][] = [],
   extra: [string, WordState][] = [],
   keys = 0,
+  earned = keys,
 ): PartsSky {
   return {
     current: parts.length === 0 ? -1 : current,
@@ -42,13 +43,14 @@ function skyOf(
     })),
     states: new Map([...parts.flat(), ...extra]),
     keys,
+    earned,
   };
 }
 
 describe('summarizeSession', () => {
   it('counts a word of a closed part (a quick check) in the gains', () => {
     const summary = summarizeSession(skyOf([], 0, [], [['z', 'new']]), skyOf([], 0, [], [['z', 'learning']]), ['z']);
-    expect(summary).toEqual({ newWords: 1, movedUp: 0, sky: null, keysEarned: 0 });
+    expect(summary).toEqual({ newWords: 1, movedUp: 0, sky: null, keysEarned: 0, firstKey: false });
   });
 
   it('lights every star of a part opened since the session began', () => {
@@ -95,13 +97,20 @@ describe('summarizeSession', () => {
   });
 
   it('has no sky when no part is open', () => {
-    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null, keysEarned: 0 });
+    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null, keysEarned: 0, firstKey: false });
   });
 
   it('counts the keys the session earned, and none when it earned none', () => {
     const sky = (keys: number) => skyOf([[['a', 'learning']]], 0, [], [], keys);
     expect(summarizeSession(sky(0), sky(1), ['a']).keysEarned).toBe(1);
     expect(summarizeSession(sky(2), sky(2), ['a']).keysEarned).toBe(0);
+  });
+
+  it("tells the learner's first key ever from a later one", () => {
+    const sky = (keys: number, earned: number) => skyOf([[['a', 'learning']]], 0, [], [], keys, earned);
+    expect(summarizeSession(sky(0, 0), sky(1, 1), ['a']).firstKey).toBe(true);
+    // A key spent earlier still counts as earned.
+    expect(summarizeSession(sky(0, 1), sky(1, 2), ['a']).firstKey).toBe(false);
   });
 
   it('can show the part of a word asked when nothing brightened, as a Repaso does', () => {

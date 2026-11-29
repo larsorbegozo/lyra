@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { saveKeysSeen } from '@/data/settings-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
 import { Button } from '@/ui/button';
@@ -43,6 +44,14 @@ function KeyListContent() {
   const [loaded, reload] = useReloadableFocusLoad(load, 'The key list');
   const list = loaded.status === 'ready' ? loaded.data : null;
   const keys = list?.keys ?? 0;
+  const earned = list?.earned ?? null;
+  // Looking at the list is what turns Home's gold key chip back (design/DESIGN.md §9, Making keys visible).
+  useEffect(() => {
+    if (earned === null) return;
+    saveKeysSeen(db, earned, new Date()).catch((error: unknown) =>
+      console.error('The keys looked at could not be saved.', error),
+    );
+  }, [db, earned]);
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>

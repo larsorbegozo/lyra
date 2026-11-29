@@ -204,6 +204,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starLearning', 'sky', 'nonText'),
   textOn('starFamiliar', 'sky', 'nonText'),
   textOn('star', 'sky', 'nonText'),
+  // The gold key chip on Home (design/DESIGN.md §9): its key and count on the star fill.
+  textOn('sky', 'star'),
   textOn('starlight', 'sky', 'nonText'),
   // Answer feedback: text and icons on their soft background, and icons and borders on cards.
   textOn('correct', 'correctSoft'),
