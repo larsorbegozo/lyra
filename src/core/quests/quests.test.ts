@@ -6,7 +6,7 @@ import { addDays } from '../time/local-date';
 import { DAILY_TIERS, WEEKLY_QUESTS } from './catalog';
 import { questHistory } from './history';
 import type { QuestFacts } from './history';
-import { achievements, dailyQuests, weeklyQuests } from './quests';
+import { achievements, dailyQuests, newlyCompleted, weeklyQuests } from './quests';
 
 let scheduler: Scheduler;
 beforeAll(async () => {
@@ -198,5 +198,14 @@ describe('achievements', () => {
   it('counts a word as learned only after two different days right', () => {
     const events = [event('a1-0', '2026-11-01'), event('a1-0', '2026-11-01'), event('a1-1', '2026-11-01'), event('a1-1', '2026-11-02')];
     expect(earned({ events }, 'wordsLearned.50')?.progress).toBe(1);
+  });
+});
+
+describe('what a session completed', () => {
+  it('is what is done after it and was not before', () => {
+    const first = history({ sessionDates: [MONDAY] });
+    expect(newlyCompleted(history(), first, MONDAY).achievements.map(({ id }) => id)).toEqual(['achievement.sessions.1']);
+    const second = history({ sessionDates: [MONDAY, MONDAY] });
+    expect(newlyCompleted(first, second, MONDAY).achievements).toEqual([]);
   });
 });

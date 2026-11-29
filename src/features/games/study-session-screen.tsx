@@ -99,6 +99,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
               total={phase.total}
               summary={phase.summary}
               day={phase.day}
+              completed={phase.completed}
               offer={phase.day !== null && <ReminderOffer db={db} />}
               // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
               onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}

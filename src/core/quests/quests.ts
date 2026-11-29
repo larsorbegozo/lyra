@@ -130,3 +130,22 @@ export function achievements(history: QuestHistory): Achievement[] {
   const always = { from: '0000-00-00', to: '9999-99-99' };
   return ACHIEVEMENTS.map((template) => ({ ...template, ...measure(history[template.metric], template.target, always) }));
 }
+
+export interface Completed {
+  quests: Quest[];
+  achievements: Achievement[];
+}
+
+/** What is done in `after` and was not in `before`: the quests of `date`'s day and week, and achievements. */
+export function newlyCompleted(before: QuestHistory, after: QuestHistory, date: string): Completed {
+  const done = (items: readonly QuestProgress[]) =>
+    new Set(items.filter(({ completedOn }) => completedOn !== null).map(({ id }) => id));
+  const added = <T extends QuestProgress>(of: (history: QuestHistory) => T[]): T[] => {
+    const had = done(of(before));
+    return of(after).filter(({ id, completedOn }) => completedOn !== null && !had.has(id));
+  };
+  return {
+    quests: added((history) => [...dailyQuests(history, date), ...weeklyQuests(history, date)]),
+    achievements: added(achievements),
+  };
+}

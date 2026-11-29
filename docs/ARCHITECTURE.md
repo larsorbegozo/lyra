@@ -455,7 +455,7 @@ notification icon (a white 96×96 PNG, set through the library's config plugin) 
 needs the art and a new binary, and Expo Go shows its own icon. The privacy policy names the notification permission and
 says reminders are made on the phone.
 
-## Misiones (decided by Lars, 29 November 2026; logic and screen built; results pending)
+## Misiones (decided by Lars, 29 November 2026; built; phone checks pending)
 
 Brought forward from phase 8, like the streak, so the closed test measures retention with it. What it looks like is in
 `design/DESIGN.md` §14 (Misiones); this is where its data comes from. **The first version has no currency:** a quest
@@ -507,7 +507,8 @@ added to it later would take it back. The exact list and numbers are content to 
 
 **The moment on the results.** A quest is completed by the answer or session that crossed its target, so the results can
 tell which quests this session completed by deriving progress before its first answer and after its end, for the day and
-week of the session's `local_date` when it finishes. No "seen" marker is stored for this.
+week of the session's `local_date` when it finishes. No "seen" marker is stored for this. It is worked out after the
+results are on screen, which never wait for it.
 
 **In the code.**
 

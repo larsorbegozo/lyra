@@ -14,6 +14,7 @@ import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { QuestCard } from './quest-card';
+import { achievementTitle, questTitle } from './titles';
 import { useQuests } from './use-quests';
 
 function SectionTitle({ children }: { children: string }) {
@@ -34,7 +35,7 @@ function QuestSection({ title, quests, renewal }: { title: string; quests: Quest
         <QuestCard
           key={quest.id}
           metric={quest.metric}
-          title={t(`quests.title.${quest.metric}`, { count: quest.target })}
+          title={questTitle(t, quest)}
           progress={quest.progress}
           target={quest.target}
           done={quest.completedOn === null ? null : t('quests.done')}
@@ -78,7 +79,7 @@ export function QuestsScreen() {
                 <QuestCard
                   key={achievement.id}
                   metric={achievement.metric}
-                  title={t(`quests.achievement.${achievement.metric}`, { count: achievement.target })}
+                  title={achievementTitle(t, achievement)}
                   progress={achievement.progress}
                   target={achievement.target}
                   done={
