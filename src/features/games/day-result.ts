@@ -22,9 +22,19 @@ export async function loadDayResult(db: SqlDatabase, session: FinishedSession): 
     loadDailyGoal(db),
   ]);
   const answered = studyAnswersOn(events, session.localDate);
+  // What this session added to that count, read from its events: `session.answers` also counts unrated practice.
+  const own = studyAnswersOn(
+    events.filter(
+      (event) =>
+        event.deviceId === session.deviceId &&
+        event.answeredAt >= session.startedAt &&
+        event.answeredAt <= session.completedAt,
+    ),
+    session.localDate,
+  );
   return {
     streak: streakMoment(datesBefore, session.localDate),
     week: weekOf(new Set([...datesBefore, session.localDate]), session.localDate),
-    goalReached: answered >= goal && answered - session.answers < goal,
+    goalReached: answered >= goal && answered - own < goal,
   };
 }
