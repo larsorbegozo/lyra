@@ -15,9 +15,9 @@ import { StateBadge } from '@/ui/state-badge';
 import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { otherTranslations, shownTranslation } from './translations';
 import { exerciseNameKey } from './exercise-names';
 import { formatDay, parseLocalDate } from './format-date';
+import { otherTranslations, shownTranslation } from './translations';
 import { useWordDetail } from './use-word-detail';
 import type { WordDetail } from './use-word-detail';
 

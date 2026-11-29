@@ -1,10 +1,9 @@
 import type { StoredWord } from '@/data/word-repository';
 
 import { shownTranslation } from '../../vocabulary/translations';
-
 import { defineGame } from '../game';
-import { meaningKey } from '../meaning-key';
 import type { RoundContext } from '../game';
+import { meaningKey } from '../meaning-key';
 import { MIN_PAIRS, pairsPerRound } from './round';
 import type { MatchPair } from './round';
 import { WordMatchBoard } from './word-match-board';
@@ -13,19 +12,9 @@ export interface WordMatchRound {
   pairs: readonly MatchPair[];
 }
 
-/**
- * The words in order, leaving out any whose tile would read like an earlier one's: two identical translation tiles could
- * not be told apart.
- */
-function distinctTiles(words: readonly StoredWord[]): StoredWord[] {
-  const seen = new Set<string>();
-  return words.filter((word) => {
-    const key = meaningKey(shownTranslation(word));
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
+/** Whether an earlier word's tile would read like this one's: two identical translation tiles cannot be told apart. */
+const repeatsTile = (word: StoredWord, earlier: readonly StoredWord[]): boolean =>
+  earlier.some((other) => meaningKey(shownTranslation(other)) === meaningKey(shownTranslation(word)));
 
 const toPair = (word: StoredWord, rated: boolean): MatchPair => ({
   wordId: word.id,
@@ -42,13 +31,17 @@ const toPair = (word: StoredWord, rated: boolean): MatchPair => ({
 export function wordMatchRoundSize(candidates: readonly StoredWord[], { fontScale }: RoundContext): number {
   const head = candidates.slice(0, pairsPerRound(fontScale, 0));
   const longest = Math.max(0, ...head.map((word) => Math.max(word.term.length, shownTranslation(word).length)));
-  const repeat = candidates.findIndex((word, index) => distinctTiles(candidates.slice(0, index + 1)).length <= index);
+  const repeat = candidates.findIndex((word, index) => repeatsTile(word, candidates.slice(0, index)));
   return Math.min(pairsPerRound(fontScale, longest), repeat === -1 ? candidates.length : repeat);
 }
 
 /** One pair per word, plus unrated filler pairs from `others` when fewer than MIN_PAIRS words are left. */
 export function planWordMatchRound(words: readonly StoredWord[], others: readonly StoredWord[]): WordMatchRound {
-  const fill = distinctTiles([...words, ...others]).slice(words.length, Math.max(words.length, MIN_PAIRS));
+  const fill: StoredWord[] = [];
+  for (const other of others) {
+    if (words.length + fill.length >= MIN_PAIRS) break;
+    if (!repeatsTile(other, [...words, ...fill])) fill.push(other);
+  }
   return { pairs: [...words.map((word) => toPair(word, true)), ...fill.map((word) => toPair(word, false))] };
 }
 
