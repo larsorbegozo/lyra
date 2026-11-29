@@ -751,8 +751,8 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 
 | Tab | Route | Holds | Ships |
 | --- | --- | --- | --- |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
-| **Palabras** (Learn) | `/words` | Contrarreloj (§14), word list with filters by state, word detail | Built (Contrarreloj not yet) |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14, not built yet), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
@@ -926,7 +926,8 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), daily goal progress. Nothing else above the fold. The Repaso row starts a Repaso of the whole pack's taught
+words, quiet), the **Contrarreloj** card (below, "Contrarreloj"; not built), daily goal progress. Nothing else above the
+fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
 **The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
@@ -1116,12 +1117,13 @@ it is practice only: **no answer in it ever schedules a word** (`docs/ARCHITECTU
 base of competitive play (league points, gems, friendly matches, bosses, §14 Later), so a run is designed now to be
 scored the same way on any device and on the server.
 
-**Way in.** A button at the top of the Palabras tab (§13), above the search: a full-width card that stands apart from
-the list, drawn in the night palette (§2 Night screens: `sky` with a few still `starlight` points and a soft `primary`
-glow, whatever the theme), with a stopwatch icon (a new path in `src/ui/icon.tsx`), "Contrarreloj" in `title` and one
-`body` line, "¿Cuántas palabras sabes en 60 segundos?". At least 48dp tall, one tap target, read as "Contrarreloj, botón".
-With fewer than 10 taught words (words with at least one rated answer in the current pack) the card stays but is muted,
-its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
+**Way in.** A card on Inicio (§14 Home), under the Aprender card and the Repaso row, that stands apart from both: a
+`primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
+`src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
+en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action. At least 48dp
+tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
+fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
+`textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
 
 **Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
 
@@ -1454,8 +1456,8 @@ gems are above). Rules already fixed for them:
 ## 16. Open in this file
 
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
-  at one answer a second is not tiring (if it is, a quieter variant for this mode); check the night card on Palabras in
-  light mode.
+  at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
+  apart without competing with Aprender (and in light mode once Home has it).
 
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.

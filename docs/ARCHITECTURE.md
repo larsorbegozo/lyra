@@ -279,7 +279,7 @@ November 2026). Its answers are unrated, so they count for nothing else in Misio
 the registry's games, and Contrarreloj's formats are not among them.
 
 **Which words.** The taught words of the current pack (at least one rated answer), all groups, as Repaso's pack-wide way
-in. With fewer than 10 the mode is locked (its entry says how many are missing). Distractors follow the choice games'
+in. With fewer than 10 the mode is locked (its entry says how many it needs). Distractors follow the choice games'
 rules, from the whole pack.
 
 **In the code.**
@@ -289,11 +289,11 @@ rules, from the whole pack.
   ends where its replay says, and a record is the best score of its clock, format and pair.
 - `src/data`: the migration (`timed_runs`, `review_events.run_id`), saving a run, `loadTimedRuns`, and sync and restore of
   the new table.
-- `src/features/contrarreloj`: the Palabras card, the setup screen, the run screen with its three boards, and the results.
+- `src/features/contrarreloj`: the card on Home, the setup screen, the run screen with its three boards, and the results.
   `src/app/contrarreloj` holds its route files only.
 
 **Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/contrarreloj` with its tests;
-3. the data (migration, run saving, sync, restore, privacy policy); 4. the Palabras card, the setup screen, Sí o no on
+3. the data (migration, run saving, sync, restore, privacy policy); 4. the card on Home, the setup screen, Sí o no on
 the 60-second clock and the results (the first playable version, tried on the A22); 5. Elige entre 4 and Une las
 parejas; 6. the Recarga clock; 7. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
 motion, the A22 5G at 60 fps).
