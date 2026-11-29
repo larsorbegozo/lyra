@@ -3,9 +3,11 @@ import {
   loadPreferences,
   loadSessionSize,
   loadStartingGroupIds,
+  loadThemeChoice,
   savePreference,
   saveSessionSize,
   saveStartingGroupIds,
+  saveThemeChoice,
 } from './settings-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
@@ -36,6 +38,24 @@ describe('session size setting', () => {
       `INSERT INTO local_settings (key, value, updated_at) VALUES ('session_size', '25', '2026-01-01T00:00:00.000Z')`,
     );
     expect(await loadSessionSize(db)).toBe(20);
+  });
+});
+
+describe('theme choice', () => {
+  it('follows the phone until the learner picks one, and keeps the latest', async () => {
+    const db = await database();
+    expect(await loadThemeChoice(db)).toBe('system');
+    await saveThemeChoice(db, 'dark', now);
+    await saveThemeChoice(db, 'light', now);
+    expect(await loadThemeChoice(db)).toBe('light');
+  });
+
+  it('follows the phone for a value that is not offered', async () => {
+    const db = await database();
+    await db.execAsync(
+      `INSERT INTO local_settings (key, value, updated_at) VALUES ('theme', 'sepia', '2026-01-01T00:00:00.000Z')`,
+    );
+    expect(await loadThemeChoice(db)).toBe('system');
   });
 });
 

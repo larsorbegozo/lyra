@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 
 import { prepareAppDatabase } from '@/data/database';
 import type { AppDatabase } from '@/data/database';
-import { loadPreferences } from '@/data/settings-repository';
+import { loadPreferences, loadThemeChoice } from '@/data/settings-repository';
 import { prepareFeedback, setFeedbackEnabled } from '@/ui/feedback';
+import { applyThemeChoice } from '@/ui/theme';
 
 type StartupState = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; app: AppDatabase };
 
@@ -28,11 +29,17 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     let active = true;
     const prepare = async () => {
       const app = await prepareAppDatabase();
-      // A switch that cannot be read stays on: a preference never stops the app from starting.
-      await loadPreferences(app.db).then(
-        ({ haptics, sounds }) => setFeedbackEnabled({ haptics, sounds }),
-        (error: unknown) => console.error('The vibration and sound settings could not be read.', error),
-      );
+      // A setting that cannot be read keeps its default (switches on, the phone's theme): a preference never stops the
+      // app from starting.
+      await Promise.all([
+        loadPreferences(app.db).then(
+          ({ haptics, sounds }) => setFeedbackEnabled({ haptics, sounds }),
+          (error: unknown) => console.error('The vibration and sound settings could not be read.', error),
+        ),
+        loadThemeChoice(app.db).then(applyThemeChoice, (error: unknown) =>
+          console.error('The theme setting could not be read.', error),
+        ),
+      ]);
       prepareFeedback();
       return app;
     };

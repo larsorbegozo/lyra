@@ -1,3 +1,4 @@
+export * from './apply-theme-choice';
 export * from './colors';
 export * from './layout';
 export * from './motion';

@@ -1,6 +1,7 @@
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -40,6 +41,9 @@ function ThemedStack() {
   };
   return (
     <NavigationThemeProvider value={navigationTheme}>
+      {/* Status bar icons follow the app's theme, which may not be the phone's. Mounted before the screens, so a night
+          screen's own light bar wins while it is in view. */}
+      <StatusBar style="auto" />
       <Stack
         screenOptions={{
           // A screen opens over the one below instead of replacing it, so that one stays attached and painted. With
