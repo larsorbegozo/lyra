@@ -12,7 +12,15 @@ require('react-native-gesture-handler/jestSetup');
 jest.mock('@shopify/react-native-skia', () => {
   const { View } = require('react-native');
   const Passthrough = ({ children }: { children?: unknown }) => children ?? null;
-  return { Canvas: View, Group: Passthrough, Path: () => null, Circle: () => null, BlurMask: () => null };
+  return {
+    Canvas: View,
+    Group: Passthrough,
+    Path: () => null,
+    Circle: () => null,
+    RoundedRect: () => null,
+    Blur: () => null,
+    BlurMask: () => null,
+  };
 });
 
 // Notifications are native. By default nothing is permitted, so nothing is scheduled; a suite that tests reminders sets

@@ -7,7 +7,8 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
-import { duration, invisible, space, tileFontScaleCaps, useTheme } from './theme';
+import { splitsAWord } from './splits-a-word';
+import { duration, invisible, space, splitWordFontScaleCaps, useTheme } from './theme';
 import type { Theme } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -28,22 +29,12 @@ const fitSteps = (fontScale: number) => [
   { variant: 'bodyStrong' as const },
   { variant: 'body' as const },
   { variant: 'label' as const },
-  ...tileFontScaleCaps
+  ...splitWordFontScaleCaps
     .filter((cap) => cap < fontScale)
     .map((cap) => ({ variant: 'label' as const, maxFontSizeMultiplier: cap })),
 ];
 /** More lines than this do not fit. */
 const MAX_LINES = 3;
-/** A line may end or start here without splitting a word. Chinese and Japanese break between any two characters. */
-const BREAKABLE = /[\s/\-()\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
-
-/** Whether the layout split a word across two lines, which happens when a word is wider than the tile. */
-const splitsAWord = (lines: readonly { text: string }[]): boolean =>
-  lines.slice(1).some((next, index) => {
-    const end = lines[index].text.slice(-1);
-    const start = next.text.slice(0, 1);
-    return end !== '' && start !== '' && !BREAKABLE.test(end) && !BREAKABLE.test(start);
-  });
 const DIMMED_CONTENT_OPACITY = 0.5;
 
 interface Look {

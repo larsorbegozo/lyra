@@ -21,6 +21,7 @@ jest.mock('expo-router', () => {
   return {
     router: { push: jest.fn(), back: jest.fn() },
     Stack: { Screen: () => null },
+    useScrollToTop: jest.fn(),
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };
 });

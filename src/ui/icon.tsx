@@ -23,6 +23,50 @@ const shapes = {
     fill: 'M8 11.5 A3.5 3.5 0 1 1 7.99 11.5 Z',
     strokes: ['M8 11.5 A3.5 3.5 0 1 1 7.99 11.5', 'M10.5 13 L19 4.5', 'M16 7.5 L18.5 10', 'M13.5 10 L15.5 12'],
   },
+  // The tab bar's five destinations; `filled` draws the active one (design/DESIGN.md §13).
+  home: {
+    fill: 'M4 10.5 L12 4 L20 10.5 V19.5 H4 Z',
+    strokes: ['M4 10.5 L12 4 L20 10.5 V19.5 H4 Z'],
+  },
+  book: {
+    fill: 'M12 6.5 C10 5 7 4.8 4 5.5 V18.5 C7 17.8 10 18 12 19.5 C14 18 17 17.8 20 18.5 V5.5 C17 4.8 14 5 12 6.5 Z',
+    strokes: [
+      'M12 6.5 C10 5 7 4.8 4 5.5 V18.5 C7 17.8 10 18 12 19.5 C14 18 17 17.8 20 18.5 V5.5 C17 4.8 14 5 12 6.5 Z',
+      'M12 6.5 V19.5',
+    ],
+  },
+  target: {
+    // The second circle runs the other way, so it cuts a gap and the filled icon keeps its rings.
+    fill: 'M12 4 A8 8 0 1 1 11.99 4 Z M12 5.2 A6.8 6.8 0 1 0 12.01 5.2 Z M12 8.5 A3.5 3.5 0 1 1 11.99 8.5 Z',
+    strokes: ['M12 4 A8 8 0 1 1 11.99 4', 'M12 8.5 A3.5 3.5 0 1 1 11.99 8.5'],
+  },
+  trophy: {
+    fill: 'M7.5 4.5 H16.5 V10 A4.5 4.5 0 0 1 7.5 10 Z',
+    strokes: [
+      'M7.5 4.5 H16.5 V10 A4.5 4.5 0 0 1 7.5 10 Z',
+      'M7.5 6.5 H4.5 C4.5 9.5 6 11 8 11',
+      'M16.5 6.5 H19.5 C19.5 9.5 18 11 16 11',
+      'M12 14.5 V19.5',
+      'M8.5 19.5 H15.5',
+    ],
+  },
+  people: {
+    fill: 'M9 5 A3.5 3.5 0 1 1 8.99 5 Z M3 19.5 C3 15.5 5.5 14 9 14 C12.5 14 15 15.5 15 19.5 Z',
+    strokes: [
+      'M9 5 A3.5 3.5 0 1 1 8.99 5',
+      'M3 19.5 C3 15.5 5.5 14 9 14 C12.5 14 15 15.5 15 19.5',
+      'M16 5.5 A3 3 0 0 1 16 11.5',
+      'M17.5 14.5 C19.8 15.2 21 16.8 21 19.5',
+    ],
+  },
+  person: {
+    fill: 'M12 4.5 A3.8 3.8 0 1 1 11.99 4.5 Z M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5 Z',
+    strokes: ['M12 4.5 A3.8 3.8 0 1 1 11.99 4.5', 'M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5'],
+  },
+  lock: {
+    fill: 'M5.5 10.5 H18.5 V20 H5.5 Z',
+    strokes: ['M5.5 10.5 H18.5 V20 H5.5 Z', 'M8.5 10.5 V8 A3.5 3.5 0 0 1 15.5 8 V10.5'],
+  },
   speaker: {
     fill: 'M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z',
     strokes: [
@@ -67,6 +111,8 @@ interface IconProps {
   name: IconName;
   color: string;
   size?: number;
+  /** Draws the soft fill at full strength: a tab's active icon. */
+  filled?: boolean;
 }
 
 /** Lit and unlit differ in shape (filled or outline) as well as color. Decorative, like `Icon`. */
@@ -94,7 +140,7 @@ export function Flame({ lit, size = sizes.iconMd }: { lit: boolean; size?: numbe
 }
 
 /** A decorative duotone icon. Hidden from screen readers: the control around it carries the label. */
-export function Icon({ name, color, size = sizes.iconMd }: IconProps) {
+export function Icon({ name, color, size = sizes.iconMd, filled = false }: IconProps) {
   const shape: IconShape = shapes[name];
   return (
     <Canvas
@@ -104,7 +150,9 @@ export function Icon({ name, color, size = sizes.iconMd }: IconProps) {
       importantForAccessibility="no-hide-descendants"
     >
       <Group transform={[{ scale: size / GRID }]}>
-        {shape.fill !== undefined && <Path path={shape.fill} color={color} opacity={shape.solid ? 1 : FILL_OPACITY} />}
+        {shape.fill !== undefined && (
+          <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />
+        )}
         {shape.strokes.map((path) => (
           <Path
             key={path}

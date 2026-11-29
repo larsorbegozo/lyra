@@ -6,19 +6,25 @@ import { IconButton } from './icon-button';
 import { screenGutter, space } from './theme';
 import { ThemedText } from './themed-text';
 
-interface ScreenHeaderProps {
+/** A screen that opens over another closes; a tab screen has nothing to close. */
+type Closing =
+  | {
+      /** 🔒 What a screen reader calls the close button. */
+      closeLabel: string;
+      onClose: () => void;
+    }
+  | { closeLabel?: undefined; onClose?: undefined };
+
+type ScreenHeaderProps = Closing & {
   /** The screen's name in `display` type. Without it only the close button shows, at the end. */
   title?: string;
   /** A line under the title, for example how many things are listed. */
   subtitle?: string;
-  /** 🔒 What a screen reader calls the close button. */
-  closeLabel: string;
   /** Something small before the close button, for example the keys the learner holds. */
   accessory?: ReactNode;
-  onClose: () => void;
-}
+};
 
-/** The top of a screen that opens over another: its title and a close button (design/DESIGN.md §11). */
+/** The top of a screen: its title and, for one that opens over another, a close button (design/DESIGN.md §11). */
 export function ScreenHeader({ title, subtitle, closeLabel, accessory, onClose }: ScreenHeaderProps) {
   return (
     <View style={styles.header}>
@@ -36,7 +42,7 @@ export function ScreenHeader({ title, subtitle, closeLabel, accessory, onClose }
         )}
       </View>
       {accessory}
-      <IconButton icon="close" accessibilityLabel={closeLabel} onPress={onClose} />
+      {onClose !== undefined && <IconButton icon="close" accessibilityLabel={closeLabel} onPress={onClose} />}
     </View>
   );
 }

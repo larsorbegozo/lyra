@@ -51,7 +51,10 @@ function ThemedStack() {
           animation: 'slide_from_bottom',
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        {/* The tabs are the bottom of the stack: there is nothing under them to open over. */}
+        <Stack.Screen name="(tabs)" options={{ presentation: 'card' }} />
+      </Stack>
     </NavigationThemeProvider>
   );
 }

@@ -158,8 +158,9 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 | `heading` | Figtree 700 | 20 / 26 | Section headings, card titles |
 | `body` | Figtree 400 | 16 / 24 | Body text, example sentences |
 | `bodyStrong` | Figtree 600 | 16 / 24 | Answer tiles, emphasized body |
-| `label` | Figtree 600 | 14 / 20 | Buttons, chips, tab labels |
+| `label` | Figtree 600 | 14 / 20 | Buttons, chips |
 | `caption` | Figtree 400 | 12 / 16 | Metadata. 12sp is the smallest text in the app |
+| `tabLabel` | Figtree 600 | 12 / 16 | Tab bar labels only (§13) |
 
 - **Long words never truncate.** `wordHero` shrinks step by step down to 28sp, then wraps (hyphenation off: a word is
   broken only where the language allows). Answer tiles wrap to 3 lines; while the text needs more, or a word is wider
@@ -167,7 +168,9 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
   `space.s2` and the gap to its icon slots `space.s1`, so two tiles in a row still hold a long word (changed 26 November
   2026: with the wider padding "preocupación" split at normal text size). A word still wider than the tile at
   `label` makes that tile alone follow the system font size less: up to 1.6, then 1.35, then 1.15, stopping at the first
-  that keeps the word whole (decided by Lars, 26 November 2026); every other text follows it fully.
+  that keeps the word whole (decided by Lars, 26 November 2026). A screen title with a word still wider than the screen
+  at its smallest size does the same, with the same steps (decided by Lars, 29 November 2026). Every other text follows
+  the system font size fully, except the tab labels (§13).
 - **Numbers** use tabular figures where they count or change (timers, scores, stats).
 - **Other scripts:** Bricolage and Figtree cover Latin and extended Latin. When a pack's target or learner's language uses
   another script, that text uses the system font for the script (font chosen from the language data, never from a
@@ -201,6 +204,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
 | `progressBarHeight` | 8 | Track of `ProgressBar` |
 | `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
+| `iconBadge` | 12 | A mark on another icon's corner (a "Pronto" tab's lock) |
 
 ### Elevation ("soft rounded + subtle depth")
 
@@ -697,8 +701,8 @@ every state with real pack words, in light and dark.
 - **GoalProgress (27 November 2026):** today's daily goal: a `ProgressBar` (fill `primary`, full width) with one
   `caption` line over it ("Meta de hoy: 14 de 20"). Reached, the bar is full and the line becomes "Meta de hoy
   cumplida" in `starText` with a 16dp check (`size.iconXs`) in `star` before it (decorative). A screen reader reads the line only.
-- **TabBar:** up to five tabs (§13), duotone icons with labels always visible, active tab filled `primary`. Shown only for
-  destinations that exist.
+- **TabBar:** a floating pill with the five tabs of §13, duotone icons with labels always visible, active tab filled
+  `primary`. A tab whose feature is not built yet shows as "Pronto" (§13).
 - **Sheet and Dialog:** sheets from the bottom with `radiusXl` top corners, `springSoft`, `scrim` behind; dialogs only for
   destructive confirmations.
 - **EmptyState:** mascot pose, one line of copy (humor allowed), one action.
@@ -719,18 +723,68 @@ every state with real pack words, in light and dark.
 
 ## 13. Navigation
 
-Five destinations, each added to the tab bar only when its feature is built (🔒 no empty "coming soon" tabs):
+Five destinations, all in the tab bar from the start. A tab whose feature is not built yet is a **"Pronto" tab** until
+it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no tab bar under three destinations and no
+"coming soon" tabs, because Lars wants to see the whole app together now):
 
-| Tab | Holds | Ships |
-| --- | --- | --- |
-| **Inicio** (Home) | Today: Aprender, Repaso, current constellation, daily goal, streak. Header: target language switch, profile (avatar) with stats and settings | Phase 4–5 |
-| **Palabras** (Learn) | The sky (all packs), pack and chapter view, word list with filters by state, word detail | Phase 5 |
-| **Misiones** (Quests) | Goals and challenges that reward gems, themes and powerups | After validation |
-| **Ligas** (Leagues) | Weekly leagues and divisions | After validation |
-| **Comunidad** (Community) | Friends, clans, private matches. No free-text chat: presets and emotes only | After validation |
+| Tab | Route | Holds | Ships |
+| --- | --- | --- | --- |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
+| **Misiones** (Quests) | `/quests` | Goals and challenges that reward gems, themes and powerups | "Pronto" until after validation |
+| **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
+| **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
-Until there are at least three destinations, there is no tab bar: Home links to Learn. The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender
-session mode. Tab labels are final when the copy is reviewed; the routes are in English, the labels come from i18n.
+The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender session mode. Tab labels are final
+when the copy is reviewed; the routes are in English, the labels come from i18n.
+
+**Profile lives in the avatar, not the bar.** The five slots go to the five destinations, so Perfil (Estadísticas, Ajustes,
+Cuenta, Créditos) opens from the avatar in Inicio's header, as §14 Profile already says. The Palabras, Estadísticas, Cuenta
+and Ajustes buttons at the bottom of Home leave when the bar arrives: Palabras becomes its tab, the others move into Perfil.
+
+**The sky stays on Inicio for now** (Lars, 29 November 2026): pressing the constellation opens it, as today. Inicio gets a
+redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as §14 Learn first planned.
+
+### The bar (decided with Lars, 29 November 2026)
+
+- **Floating pill.** `tabBarHeight` (64) tall, `radiusPill`, 16dp (`s4`) from each side of the screen and 12dp (`s3`) above
+  the system navigation inset. Light: `surface` at `elevation2`. Dark and night screens: `surfaceRaised` with a 1dp
+  `border` (§2 Dark mode: no shadows). The pill is opaque; there is no blur behind it, so it costs nothing while content
+  scrolls under it.
+- **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
+  the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
+- **Each tab:** a 24dp icon over its label, the whole tab at least 48dp tall and as wide as a fifth of the pill. Active: the
+  filled icon in `primary` and the label in `primaryText`, over a `primarySoft` pill behind the icon. Inactive: the
+  duotone icon and the label in `textMuted`. Until the duotone set exists (§16), the five icons are simple paths in
+  `src/ui/icon.tsx` like the others.
+- **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
+  12dp lock badge on the icon's top right corner.
+  They can be pressed like any tab. A screen reader hears "Misiones, pronto, pestaña 3 de 5".
+- **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
+  Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
+- **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
+  small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. Reduce motion keeps
+  the fade and drops the pop.
+- **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
+- **Night screens:** on Inicio the pill takes the dark palette like everything else on a night screen (§2).
+- **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
+  truncates: it shrinks if it must, and for now follows the system font size up to 1.15 only (open, §16).
+- **Keyboard:** the pill leaves while the keyboard is up (the search field on Palabras).
+
+### "Pronto" screens
+
+What a Pronto tab opens, the same for all three:
+
+- The tab's `ScreenHeader` title (the tab name), then a **sketch of the future screen**: plain shapes standing for it
+  (Misiones: three challenge cards with progress bars; Ligas: a division badge and a ranking of ten rows; Comunidad: a
+  friends row and two match cards). It holds no text, reads no data and is never interactive.
+- The sketch is drawn in Skia and **blurred** there (§12; no new library; Skia cannot blur ordinary views, so it is
+  drawn, not built from components). It is drawn once: nothing on the screen animates.
+- Over it, centered: a `surface` card at `elevation2` with the lock icon, "Pronto" in `title` and one `body` line saying
+  what the tab will hold, in Lyra's voice (§8). No button and no date (a promise we might break).
+- Screen readers skip the sketch and read the header, "Pronto" and the line.
+- 🔒 Still binding from §14 Later: no gem, store or purchase prompt on these screens.
+- When a feature is built, its tab simply stops being Pronto; nothing else about the bar changes.
 
 ## 14. Screens
 
@@ -1033,7 +1087,7 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 
 ### Ajustes (settings)
 
-Reached from a `ghost` "Ajustes" button on Home, where "Créditos" was. A `ScreenHeader` ("Ajustes"), one card of
+Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenHeader` ("Ajustes"), one card of
 `SwitchRow`s, all on until changed, then "Nivel" (§14, Prueba de nivel) and the `ghost` "Créditos" button under it:
 
 - **Juegos de escucha:** whether sessions use games that need to hear a recording.
@@ -1123,7 +1177,7 @@ state, search), and the word detail: word, translation, audio, example with audi
 answers (date, exercise type, right or wrong).
 
 **Phase 5 Learn ("Palabras", built 25 November 2026; the sky and the pack and chapter view join it with the
-constellation):** reached from a "Palabras" button on Home until there are three destinations (§13). A title with the
+constellation):** the Palabras tab (§13; until 29 November 2026, a button on Home). A title with the
 word count, a `SearchField`, the `FilterChips` (Todas, Nuevas, Aprendiendo, Familiares, Dominadas) and the virtualized
 list: each row (`ListRow`) shows the term, its translations and a `StateBadge`, with "Para repasar" under it when a
 review is waiting. Searching matches the term and every translation, ignoring case and accents. Empty states: no words
@@ -1139,7 +1193,7 @@ after two reviews and Dominada after four. A forgotten word falls back to Aprend
 the days until the chance of recalling the word falls to 90%.
 
 **Phase 5 Stats (built 25 November 2026; the Home avatar, settings and account join the Profile later):** reached from an
-"Estadísticas" button on Home. Cards, top to bottom, each derived from review events and cards (never stored):
+"Estadísticas" button in Perfil, or the streak on Home (§13). Cards, top to bottom, each derived from review events and cards (never stored):
 
 - **Palabras:** how many words are in each state (§9), with the `StateBadge`.
 - **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
@@ -1159,6 +1213,9 @@ With no answers yet, only the word counts and an invitation to start a session s
 Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
 
+**Built with the tab bar (29 November 2026):** Perfil opens from the avatar beside Home's brand: a `ScreenHeader` and
+three `secondary` buttons, Estadísticas, Cuenta and Ajustes (Créditos stays inside Ajustes).
+
 **Credits:** a screen that lists every dataset and recording the app ships with its source, license and required
 attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when a CC BY
 sentence is used, audio, icons, fonts, mascot).
@@ -1170,7 +1227,7 @@ license, "Ver fuente" and "Ver licencia" in the in-app browser, and a share-alik
 a "La app" card (fonts and icons; the mascot joins when its art exists). Attributions are legal text and are not
 translated. It works offline; only the links need a connection.
 
-### Cuenta (built 25 November 2026, from Home's "Cuenta" button)
+### Cuenta (built 25 November 2026, reached from Perfil)
 
 Signing in is optional and never needed to study. It uses an emailed code, never a password. A `ScreenHeader`
 ("Cuenta") over one `surface` card whose content follows the state:
@@ -1250,6 +1307,15 @@ fixed for them:
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
+- Tab labels at the largest system font size (§13 The bar): five labels in a 360dp pill do not fit at a font scale of 2.
+  Options: let only the tab labels follow the system font up to a cap (as answer tiles already may, §3), or show the
+  label of the active tab only from a large font scale on. Decide on the phone with the bar built.
+- Profile, to design before it is built (asked by Lars, 29 November 2026; today Perfil is three buttons, §14): a profile
+  picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
+  before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
+- Theme setting in Ajustes (asked by Lars, 29 November 2026): light, dark or the system's. Night screens stay night (§2).
+- Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
+  decides what fills it and whether the sky moves to Palabras (§13).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
