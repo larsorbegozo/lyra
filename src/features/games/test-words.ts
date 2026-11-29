@@ -11,6 +11,7 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   exampleTranslation: null,
   audio: null,
   exampleAudio: null,
+  exampleSlowAudio: null,
   soundsLike: [],
   partOfSpeech: null,
   citationForm: null,

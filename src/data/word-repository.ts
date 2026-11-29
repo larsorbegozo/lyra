@@ -20,6 +20,8 @@ export interface StoredWord {
   audio: string | null;
   /** Recording of the example sentence, relative to the word's pack, or null. */
   exampleAudio: string | null;
+  /** The example said slowly, or null. */
+  exampleSlowAudio: string | null;
   /** Terms of the target language that sound the same as this one. Usually none. */
   soundsLike: readonly string[];
   /** The pack the word belongs to: `<target language>:<learner's language>`. */
@@ -42,6 +44,7 @@ interface WordRow {
   example_translation: string | null;
   audio_uri: string | null;
   example_audio_uri: string | null;
+  example_slow_audio_uri: string | null;
   sounds_like: string | null;
   pack_id: string;
   chapter_id: string | null;
@@ -92,7 +95,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form, example_slow_audio_uri';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -106,6 +109,7 @@ function wordFromRow(row: WordRow): StoredWord {
     exampleTranslation: row.example_translation,
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
+    exampleSlowAudio: row.example_slow_audio_uri,
     soundsLike: row.sounds_like === null ? [] : parseTextList(row.sounds_like, row.id, 'sound-alikes'),
     citationForm: row.citation_form,
     packId: row.pack_id,

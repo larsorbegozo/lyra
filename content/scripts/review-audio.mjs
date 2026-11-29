@@ -80,6 +80,7 @@ function clips() {
       // The word's recording says its citation form ("to eat") when it has one.
       ['word', word.audio, word.citationForm ?? word.term, undefined],
       ['sentence', word.exampleAudio, word.example, word.exampleTranslation],
+      ['slow', word.exampleSlowAudio, word.example, word.exampleTranslation],
     ]) {
       if (typeof path !== 'string') continue;
       const file = path.replace(/^audio\//, '');

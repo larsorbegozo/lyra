@@ -31,6 +31,18 @@ const shapes = {
       'M18.5 6.5 A8 8 0 0 1 18.5 17.5',
     ],
   },
+  // A turtle, for the recording said slowly: a domed shell, a head, two legs and a tail.
+  turtle: {
+    fill: 'M4.5 15 C4.5 10 7.5 7 11 7 C14.5 7 17.5 10 17.5 15 Z',
+    strokes: [
+      'M4.5 15 C4.5 10 7.5 7 11 7 C14.5 7 17.5 10 17.5 15 Z',
+      'M17.5 12.5 C17.8 10.8 18.8 10 20 10 C21.2 10 22 10.9 22 12 C22 13.3 21 14 19.5 14 H17.5',
+      'M7.5 15 L6.5 18',
+      'M14.5 15 L15.5 18',
+      'M4.5 14 L2.5 15.5',
+      'M8.5 10 L9.5 12.5 H12.5 L13.5 10',
+    ],
+  },
   // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
   // four-pointed star, and a four-pointed star with four short points between its own.
   stateNew: { strokes: ['M12 7.5 A4.5 4.5 0 1 1 11.99 7.5'] },

@@ -161,3 +161,8 @@ adjective, `sorry`, `yes` and `please` other, `before` and `after` adverbs, `dur
 
 The 144 verb word clips were rendered again saying the citation form ("to eat"). **Reviewed by Lars (29 November
 2026): all 144 marked ok** in `npm run review:audio`, after six samples (eat, go, live, use, close, read).
+
+## Check: slow sentence recordings (added 29 November 2026, pack version 13)
+
+597 `.slow.m4a` clips: each example said at 75% of its speed, with its sentence's fixes. Lars heard five samples (say,
+go, when, village, bank) and approved them; **the rest are not yet reviewed** (`npm run review:audio`, kind `slow`).

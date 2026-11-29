@@ -244,7 +244,8 @@ not, so it counts for the streak (Lars, 28 November 2026). The daily goal still 
   takes its English sentences from Tatoeba's CC0 export and keeps their ids in `examples.txt`. `importPack` (`src/data`) installs a pack or a newer
   version in one transaction: words are upserted by their stable id, words dropped from a newer version are soft-deleted,
   and a word id already used by another pack is refused.
-  **Audio**: a word has `audio` (the term) and `exampleAudio` (the sentence), paths inside the pack folder. The en-es clips are
+  **Audio**: a word has `audio` (the term), `exampleAudio` (the sentence) and `exampleSlowAudio` (the sentence said at 75%
+  of its speed, 29 November 2026), paths inside the pack folder. The en-es clips are
   generated locally with Kokoro by `content/scripts/generate-audio.py` (voice and license recorded in the pack's `audio`
   source); `npm run build:pack` finds them on disk and writes `src/data/bundled-audio.ts`, the static table Metro needs.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a

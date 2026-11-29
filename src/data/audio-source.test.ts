@@ -19,7 +19,7 @@ describe('audioSource', () => {
   it('has no bundled recording that no word uses, so nothing ships in the app for nothing', () => {
     const used = new Set(
       BUNDLED_PACKS.flatMap((pack) =>
-        pack.words.flatMap((word) => [word.audio, word.exampleAudio].flatMap((path) => (path ? [`${packId(pack)}/${path}`] : []))),
+        pack.words.flatMap((word) => [word.audio, word.exampleAudio, word.exampleSlowAudio].flatMap((path) => (path ? [`${packId(pack)}/${path}`] : []))),
       ),
     );
     expect(Object.keys(BUNDLED_AUDIO).sort()).toEqual([...used].sort());

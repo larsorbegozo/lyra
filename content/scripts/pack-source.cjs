@@ -125,7 +125,12 @@ function recordingsOf(packDir, id, idPrefix, hasExample) {
   const found = (kind) => (existsSync(join(packDir, 'audio', `${name}.${kind}.m4a`)) ? `audio/${name}.${kind}.m4a` : undefined);
   const audio = found('word');
   const exampleAudio = hasExample ? found('sentence') : undefined;
-  return { ...(audio ? { audio } : {}), ...(exampleAudio ? { exampleAudio } : {}) };
+  const exampleSlowAudio = hasExample ? found('slow') : undefined;
+  return {
+    ...(audio ? { audio } : {}),
+    ...(exampleAudio ? { exampleAudio } : {}),
+    ...(exampleSlowAudio ? { exampleSlowAudio } : {}),
+  };
 }
 
 /** Builds the pack for one folder. Deterministic: the same inputs always give the same pack. */

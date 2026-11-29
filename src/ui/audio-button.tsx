@@ -9,10 +9,12 @@ interface AudioButtonProps {
   accessibilityLabel?: string;
   /** The big button of a listening game. */
   large?: boolean;
+  /** The recording said slowly: a turtle instead of the speaker. */
+  slow?: boolean;
 }
 
 /** Plays a word or example recording (design/DESIGN.md §11). */
-export function AudioButton({ onPlay, playing, accessibilityLabel, large }: AudioButtonProps) {
+export function AudioButton({ onPlay, playing, accessibilityLabel, large, slow }: AudioButtonProps) {
   const { t } = useTranslation();
-  return <IconButton icon="speaker" accessibilityLabel={accessibilityLabel ?? t('audio.listen')} onPress={onPlay} active={playing} large={large} />;
+  return <IconButton icon={slow ? 'turtle' : 'speaker'} accessibilityLabel={accessibilityLabel ?? t('audio.listen')} onPress={onPlay} active={playing} large={large} />;
 }

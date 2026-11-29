@@ -25,6 +25,8 @@ interface GameCardProps {
   exampleTranslation: string | null;
   termAudio: Audio | null;
   exampleAudio: Audio | null;
+  /** The example said slowly, played by the turtle beside its speaker. */
+  exampleSlowAudio: Audio | null;
   /** The thin accent along the top: the pack's category color, or `primary` while packs have none. */
   accent: 'primary' | CategoryColorKey;
 }
@@ -43,6 +45,7 @@ export function GameCard({
   exampleTranslation,
   termAudio,
   exampleAudio,
+  exampleSlowAudio,
   accent,
 }: GameCardProps) {
   const { t } = useTranslation();
@@ -99,13 +102,23 @@ export function GameCard({
                 <ThemedText variant="body" style={styles.flex}>
                   {example}
                 </ThemedText>
-                {exampleAudio !== null && (
-                  <AudioButton
-                    onPlay={exampleAudio.onPlay}
-                    playing={exampleAudio.playing}
-                    accessibilityLabel={t('audio.listenExample')}
-                  />
-                )}
+                <View style={styles.sentenceAudio}>
+                  {exampleAudio !== null && (
+                    <AudioButton
+                      onPlay={exampleAudio.onPlay}
+                      playing={exampleAudio.playing}
+                      accessibilityLabel={t('audio.listenExample')}
+                    />
+                  )}
+                  {exampleSlowAudio !== null && (
+                    <AudioButton
+                      slow
+                      onPlay={exampleSlowAudio.onPlay}
+                      playing={exampleSlowAudio.playing}
+                      accessibilityLabel={t('audio.listenExampleSlow')}
+                    />
+                  )}
+                </View>
               </View>
               {exampleTranslation !== null && (
                 <ThemedText variant="body" color="textMuted">
@@ -125,6 +138,8 @@ const styles = StyleSheet.create({
   body: { padding: space.s6, gap: space.s3 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   flex: { flex: 1 },
+  // The two buttons sit close, as one control for the sentence.
+  sentenceAudio: { flexDirection: 'row', gap: space.s1 },
   example: {
     marginTop: space.s2,
     paddingTop: space.s4,
