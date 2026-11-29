@@ -23,6 +23,9 @@ instead. Every render uses these. The keys:
 - `phonemes`: the exact sounds to say, instead of `text`, for a word the converter reads wrongly (for example "lives" in
   "my family lives" read as the plural of "life"). Start from `Kokoro.tokenizer.phonemize` and correct it by hand.
 
+A slow clip (`.slow.m4a`) without an entry follows `slow_fix`. An entry replaces all of it, lead phrase and slow speed
+included, so give its `speed` (and `text` with `keepLastPart` for another lead).
+
 After changing a fix, pass --only with the clips' file names to render them again.
 """
 
