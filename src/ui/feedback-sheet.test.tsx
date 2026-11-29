@@ -39,7 +39,7 @@ describe('FeedbackSheet', () => {
       <FeedbackSheet outcome="wrong" term="jacket" translation="chaqueta" audio={null} onContinue={jest.fn()} />,
     );
     expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
-    expect(screen.getByText('Era jacket: chaqueta.', { exact: false })).toBeOnTheScreen();
+    expect(screen.getByText('Respuesta correcta: jacket (chaqueta)', { exact: false })).toBeOnTheScreen();
   });
 
   it('plays the recording and continues', async () => {

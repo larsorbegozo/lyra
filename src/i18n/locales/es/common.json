@@ -79,7 +79,7 @@
     "correct": "Correcto",
     "wrong": "Incorrecto",
     "correctAnswer": "<strong>{{term}}</strong>: {{translation}}",
-    "wrongAnswer": "Era <strong>{{term}}</strong>: {{translation}}.",
+    "wrongAnswer": "Respuesta correcta: <strong>{{term}}</strong> ({{translation}})",
     "continue": "Seguir"
   },
   "audio": {

@@ -333,7 +333,7 @@ and doesn't take itself too seriously.
 Examples (es):
 
 - Nothing to study: "No hay repasos pendientes ni palabras nuevas. Tu memoria está presumiendo."
-- Wrong answer: "Era **jacket**: chaqueta." (no joke)
+- Wrong answer: "Respuesta correcta: **jacket** (chaqueta)" (no joke; "Era …" read as unfinished to a tester, 29 November 2026)
 - Results, high accuracy: "18 de 20. Ya casi das miedo."
 - Streak lost: "Racha a cero. Tu mejor marca, 23 días, sigue ahí."
 - Streak lines on the session results (drafts for the native-speaker review, §16); each is the one line under the
@@ -617,7 +617,7 @@ every state with real pack words, in light and dark.
 - **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a 160 ms fade with reduce motion; leaves
   with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
   `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
-  icon, "Incorrecto", "Era **jacket**: chaqueta.", audio, "Seguir". Never covers the answer the learner gave.
+  icon, "Incorrecto", "Respuesta correcta: **jacket** (chaqueta)", audio, "Seguir". Never covers the answer the learner gave.
 - **AudioButton:** an IconButton with the speaker icon and the label "Escuchar"; plays word or example audio; the on
   state shows while it plays.
 - **SwitchRow:** a setting that is on or off: its name (`body`) with one `caption` line in `textMuted` under it, and a
