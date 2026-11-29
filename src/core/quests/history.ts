@@ -2,6 +2,7 @@ import { keyState, learnedDates } from '../keys';
 import type { GroupParts, PartUnlock } from '../keys';
 import { compareEvents, isRated, replayEvents, WORD_STATES, wordState } from '../learning';
 import type { CardState, ReviewEvent, Scheduler } from '../learning';
+import { addDays } from '../time/local-date';
 
 // The learner's history as quests read it: for each thing a quest counts, the local date of every time it happened.
 // Learned words, word states, finished parts and cards keep their one definition in `keys` and `learning`.
@@ -34,6 +35,8 @@ export interface QuestHistory {
   partsFinished: Gain[];
   wordsLearned: Gain[];
   wholeParts: Gain[];
+  /** One gain per day with a session, keyed by how long the run was that day: n different keys is a best run of n. */
+  streak: Gain[];
   /** Each answered word's first rated answer. */
   firstAnswers: ReadonlyMap<string, ReviewEvent>;
   /** The date each word was learned. */
@@ -85,6 +88,15 @@ function finishedParts(
   return { partsFinished, wholeParts };
 }
 
+function streakGains(sessionDates: readonly string[]): Gain[] {
+  const runs = new Map<string, number>();
+  return [...new Set(sessionDates)].sort().map((date) => {
+    const run = (runs.get(addDays(date, -1)) ?? 0) + 1;
+    runs.set(date, run);
+    return { key: String(run), date };
+  });
+}
+
 export function questHistory(scheduler: Scheduler, facts: QuestFacts): QuestHistory {
   const rated = facts.events.filter(isRated).sort(compareEvents);
   const games = new Set(facts.games);
@@ -120,6 +132,7 @@ export function questHistory(scheduler: Scheduler, facts: QuestFacts): QuestHist
       .map((event) => ({ key: event.exerciseType, date: event.localDate })),
     wordsLearned: [...learnedOn].map(([key, date]) => ({ key, date })),
     ...finishedParts(facts, firstAnswers, learnedOn),
+    streak: streakGains(facts.sessionDates),
     firstAnswers,
     learnedOn,
     cards,

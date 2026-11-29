@@ -1,6 +1,5 @@
 import { keyState } from '../keys';
 import { wordState } from '../learning';
-import { streaks } from '../stats';
 import { addDays, localDateOf, weekdayOf } from '../time/local-date';
 
 import { ACHIEVEMENTS, DAILY_TIERS, WEEKLY_COUNT, WEEKLY_QUESTS } from './catalog';
@@ -126,32 +125,8 @@ export function weeklyQuests(history: QuestHistory, date: string): Quest[] {
   return picked.map(withProgress(history, period));
 }
 
-/** The best run of days with a session, and the first day a run reached `target`. */
-function measureStreak(sessionDates: readonly string[], target: number) {
-  const dates = new Set(sessionDates);
-  let run = 0;
-  let previous = '';
-  let completedOn: string | null = null;
-  for (const date of [...dates].sort()) {
-    run = previous !== '' && addDays(previous, 1) === date ? run + 1 : 1;
-    previous = date;
-    if (run === target) {
-      completedOn = date;
-      break;
-    }
-  }
-  // `best` does not depend on today, which is only needed to be a date.
-  const best = previous === '' ? 0 : streaks(dates, previous).best;
-  return { progress: Math.min(best, target), completedOn };
-}
-
 /** Every achievement over all history, in the catalog's order. */
 export function achievements(history: QuestHistory): Achievement[] {
   const always = { from: '0000-00-00', to: '9999-99-99' };
-  return ACHIEVEMENTS.map((template) => ({
-    ...template,
-    ...(template.metric === 'streak'
-      ? measureStreak(history.facts.sessionDates, template.target)
-      : measure(history[template.metric], template.target, always)),
-  }));
+  return ACHIEVEMENTS.map((template) => ({ ...template, ...measure(history[template.metric], template.target, always) }));
 }
