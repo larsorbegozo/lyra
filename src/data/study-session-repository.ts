@@ -57,6 +57,12 @@ export async function listStudyDates(db: SqlDatabase, without: string | null = n
   return new Set(rows.map((row) => row.local_date));
 }
 
+/** The local date of every finished session, one entry per session. */
+export async function listSessionDates(db: SqlDatabase): Promise<string[]> {
+  const rows = await db.getAllAsync<{ local_date: string }>('SELECT local_date FROM study_sessions', []);
+  return rows.map((row) => row.local_date);
+}
+
 /** When the most recent sessions finished (UTC) and the local date of each, newest first. */
 export async function listRecentSessionEnds(
   db: SqlDatabase,

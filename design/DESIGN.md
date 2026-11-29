@@ -731,7 +731,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | --- | --- | --- | --- |
 | **Inicio** (Home) | `/` | Today: Aprender, Repaso, current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
-| **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Before the closed test (Lars, 29 November 2026); "Pronto" until built |
+| **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
@@ -759,7 +759,7 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   `src/ui/icon.tsx` like the others.
 - **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
   12dp lock badge on the icon's top right corner.
-  They can be pressed like any tab. A screen reader hears "Misiones, pronto, pestaña 3 de 5".
+  They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
@@ -773,10 +773,10 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
 
 ### "Pronto" screens
 
-What a Pronto tab opens, the same for all three:
+What a Pronto tab opens, the same for each:
 
 - The tab's `ScreenHeader` title (the tab name), then a **sketch of the future screen**: plain shapes standing for it
-  (Misiones: three challenge cards with progress bars; Ligas: a division badge and a ranking of ten rows; Comunidad: a
+  (Ligas: a division badge and a ranking of ten rows; Comunidad: a
   friends row and two match cards). It holds no text, reads no data and is never interactive.
 - The sketch is drawn in Skia and **blurred** there (§12; no new library; Skia cannot blur ordinary views, so it is
   drawn, not built from components). It is drawn once: nothing on the screen animates.
@@ -1286,7 +1286,7 @@ Order of events: the code is checked, the server deletes the account (the server
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 
-### Misiones (decided by Lars, 29 November 2026; to build before the closed test)
+### Misiones (decided by Lars, 29 November 2026; screen built, results pending)
 
 Short goals that are all learning, so there is a reason to open the app beyond the streak. The data and the rules behind
 it are in `docs/ARCHITECTURE.md` (Misiones). The first version rewards nothing but the quest itself: no gems, no prices,
@@ -1312,11 +1312,11 @@ milestone on the same results, only the streak pops and the achievement is a pla
 and nothing is remembered to show later.
 
 **Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"); progress never
-rests on the bar or a color alone (numbers and the check carry it); from a large font scale the numbers go under the
-title; titles are checked with long text and in every interface language.
+rests on the bar or a color alone (numbers and the check carry it); the numbers sit beside the bar, under the title, so
+a title wraps freely at large font scales; titles are checked with long text and in every interface language.
 
-**Open, to decide in the design pass:** the card's colors and icons (from the existing tokens, no new ones without a
-reason here), whether the Misiones tab shows a dot after a completion, whether Home shows today's quests (the Inicio
+**Icons** are ones the app already draws (the flame for streaks and days, the state stars, the key, the trophy), in
+`primary`, and `starText` once done. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's quests (the Inicio
 redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
 
 ### Later (designed here before they are built)

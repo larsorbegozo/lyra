@@ -455,7 +455,7 @@ notification icon (a white 96×96 PNG, set through the library's config plugin) 
 needs the art and a new binary, and Expo Go shows its own icon. The privacy policy names the notification permission and
 says reminders are made on the phone.
 
-## Misiones (decided by Lars, 29 November 2026; being designed, to build before the closed test)
+## Misiones (decided by Lars, 29 November 2026; logic and screen built; results pending)
 
 Brought forward from phase 8, like the streak, so the closed test measures retention with it. What it looks like is in
 `design/DESIGN.md` §14 (Misiones); this is where its data comes from. **The first version has no currency:** a quest
@@ -519,7 +519,7 @@ week of the session's `local_date` when it finishes. No "seen" marker is stored 
 - `src/data`: `loadQuestFacts`, one read of the rated events, sessions and learned words the functions need, built on the
   existing readers (`loadPackHistory`, `loadPackKeys`). Learned words, word states and streak days keep their one
   definition in `src/core`; quests never restate them.
-- `src/features/quests`: the Misiones screen and the results pills. The tab stops being "Pronto" when it ships.
+- `src/features/quests`: the Misiones screen and the results pills. The tab is no longer "Pronto".
 - Derived on focus, never per frame; measured on the A22 5G with a large history (at least 10,000 events) before the pull
   request claims it is fast.
 

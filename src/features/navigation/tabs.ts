@@ -8,7 +8,7 @@ import type { IconName } from '@/ui/icon';
 export const TABS = [
   { route: 'index', label: 'tabs.home', icon: 'home', soon: false, night: true },
   { route: 'words', label: 'tabs.words', icon: 'book', soon: false, night: false },
-  { route: 'quests', label: 'tabs.quests', icon: 'target', soon: true, night: false },
+  { route: 'quests', label: 'tabs.quests', icon: 'target', soon: false, night: false },
   { route: 'leagues', label: 'tabs.leagues', icon: 'trophy', soon: true, night: false },
   { route: 'community', label: 'tabs.community', icon: 'people', soon: true, night: false },
 ] as const satisfies readonly { route: string; label: string; icon: IconName; soon: boolean; night: boolean }[];

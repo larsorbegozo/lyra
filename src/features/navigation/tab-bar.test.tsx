@@ -9,7 +9,7 @@ describe('TabBar', () => {
     await renderThemed(<TabBar current="index" onPress={jest.fn()} bottomInset={0} />);
     expect(screen.getByRole('tab', { name: 'Inicio, pestaña 1 de 5' })).toBeSelected();
     expect(screen.getByRole('tab', { name: 'Palabras, pestaña 2 de 5' })).not.toBeSelected();
-    expect(screen.getByRole('tab', { name: 'Misiones, pronto, pestaña 3 de 5' })).toBeOnTheScreen();
+    expect(screen.getByRole('tab', { name: 'Misiones, pestaña 3 de 5' })).toBeOnTheScreen();
   });
 
   it('opens a tab that is not built yet like any other', async () => {
