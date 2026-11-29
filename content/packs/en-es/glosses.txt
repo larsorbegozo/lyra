@@ -109,7 +109,7 @@ fall | caer ; caída
 water | agua
 send | enviar
 allow | permitir
-watch | mirar ; ver | Observar con atención
+watch | mirar ; ver | Como ver una película
 visit | visitar
 grow | crecer
 walk | caminar
