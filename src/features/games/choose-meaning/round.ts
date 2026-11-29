@@ -2,7 +2,8 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
-import { planChoiceOptions, translationOf } from '../choice/choice';
+import { shownTranslation } from '../../vocabulary/translations';
+import { planChoiceOptions } from '../choice/choice';
 import type { ChoiceOption } from '../choice/choice';
 
 export interface MeaningRound {
@@ -17,5 +18,5 @@ export interface MeaningRound {
 }
 
 export function planMeaningRound(word: StoredWord, others: readonly StoredWord[], random?: () => number): MeaningRound {
-  return { word, options: planChoiceOptions(word, others, translationOf, random), playsWordOnStart: false };
+  return { word, options: planChoiceOptions(word, others, shownTranslation, random), playsWordOnStart: false };
 }

@@ -225,7 +225,8 @@
     "failed": "No se pudieron cargar las palabras. Cierra la app y ábrela de nuevo.",
     "none": "Aún no hay palabras.",
     "noMatch": "Ninguna palabra coincide.",
-    "clear": "Quitar filtros"
+    "clear": "Quitar filtros",
+    "also": "También: {{translations}}"
   },
   "wordDetail": {
     "neverStudied": "Aún no la has estudiado.",

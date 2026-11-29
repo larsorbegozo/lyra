@@ -16,8 +16,6 @@ export interface ChoiceOption {
   text: string;
 }
 
-export const translationOf = (word: StoredWord): string => word.translations.join(' / ');
-
 /**
  * Other words to offer next to the right one. A distractor never shares a translation with the answer or with another
  * distractor (a synonym would make two options right), and never has the same term (the options would read the same

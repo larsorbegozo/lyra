@@ -9,7 +9,7 @@ import { space } from '@/ui/theme';
 import { TextField } from '@/ui/text-field';
 import { ThemedText } from '@/ui/themed-text';
 
-import { translationOf } from '../choice/choice';
+import { shownTranslation } from '../../vocabulary/translations';
 import { clock } from '../clock';
 import type { BoardProps } from '../game';
 import { SheetDock } from '../sheet-dock';
@@ -55,7 +55,7 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
       <View style={styles.prompt}>
         <ThemedText variant="heading">{t('typeWord.prompt')}</ThemedText>
         <ThemedText variant="title" accessibilityRole="header">
-          {word.translations[0]}
+          {shownTranslation(word)}
         </ThemedText>
         {word.hint !== null && (
           <ThemedText variant="body" color="textMuted">
@@ -102,7 +102,7 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
               playsWord={audio !== null}
               outcome={state.outcome}
               term={word.term}
-              translation={translationOf(word)}
+              translation={shownTranslation(word)}
               audio={audio}
               onContinue={onComplete}
             />

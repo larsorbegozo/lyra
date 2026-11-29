@@ -31,10 +31,15 @@ describe('Word Match rounds', () => {
     expect(planWordMatchRound(words.slice(0, 3), others).pairs.every((pair) => pair.rated)).toBe(true);
   });
 
-  it('shows all translations of a word on its tile', () => {
-    expect(planWordMatchRound([testWord('x', 'save', ['guardar', 'ahorrar'])], others).pairs[0].translation).toBe(
-      'guardar / ahorrar',
-    );
+  it('shows only the first translation of a word on its tile', () => {
+    expect(planWordMatchRound([testWord('x', 'save', ['guardar', 'ahorrar'])], others).pairs[0].translation).toBe('guardar');
+  });
+
+  it('never puts two tiles that read the same in a round, nor as fillers', () => {
+    const make = testWord('make', 'make', ['hacer', 'fabricar']);
+    const repeated = testWord('do', 'do', ['Hacer']);
+    expect(wordMatchRoundSize([words[0], make, repeated, words[1]], { fontScale: 1, allWords: [] })).toBe(2);
+    expect(planWordMatchRound([make], [repeated, ...others]).pairs.map((pair) => pair.wordId)).toEqual(['make', 'f1', 'f2']);
   });
 
   it('plans a session round of five words through the registry contract, rating only session words', () => {

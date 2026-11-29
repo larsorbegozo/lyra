@@ -3,6 +3,7 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
+import { shownTranslation } from '../../vocabulary/translations';
 import { meaningKey } from '../meaning-key';
 
 export type AnswerVerdict =
@@ -51,9 +52,7 @@ function isOneTypoApart(a: string, b: string): boolean {
 
 /** The terms of the words in `pool` that also answer the prompt for `word`, which shows its first translation. */
 export function alternativeTerms(word: StoredWord, pool: readonly StoredWord[]): string[] {
-  const [shown] = word.translations;
-  if (shown === undefined) return [];
-  const asked = meaningKey(shown);
+  const asked = meaningKey(shownTranslation(word));
   return pool.filter((other) => other.translations.some((text) => meaningKey(text) === asked)).map((other) => other.term);
 }
 

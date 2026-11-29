@@ -1,5 +1,6 @@
 import { testWord } from '../test-words';
-import { choiceStatus, pickDistractors, planChoiceOptions, translationOf } from './choice';
+import { shownTranslation } from '../../vocabulary/translations';
+import { choiceStatus, pickDistractors, planChoiceOptions } from './choice';
 
 const word = testWord('save', 'save', ['guardar', 'ahorrar']);
 const others = [
@@ -43,10 +44,10 @@ describe('pickDistractors', () => {
 
 describe('planChoiceOptions', () => {
   it('shows the right option once among up to three others, with the text the game asks for', () => {
-    const options = planChoiceOptions(word, others, translationOf, seeded(3));
+    const options = planChoiceOptions(word, others, shownTranslation, seeded(3));
     expect(options).toHaveLength(4);
     expect(options.filter((option) => option.wordId === 'save')).toEqual([
-      { wordId: 'save', text: 'guardar / ahorrar' },
+      { wordId: 'save', text: 'guardar' },
     ]);
     const texts = options.map((option) => option.text.trim().toLowerCase());
     expect(new Set(texts).size).toBe(texts.length);
@@ -58,7 +59,7 @@ describe('planChoiceOptions', () => {
 });
 
 describe('choiceStatus', () => {
-  const options = planChoiceOptions(word, others, translationOf, seeded(3));
+  const options = planChoiceOptions(word, others, shownTranslation, seeded(3));
   const right = options.find((option) => option.wordId === 'save');
   const [wrong, other] = options.filter((option) => option.wordId !== 'save');
 

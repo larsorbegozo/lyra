@@ -610,6 +610,10 @@ every state with real pack words, in light and dark.
   gives it, so tiles side by side are always the same height.
 - **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
   row. A thin category-colored accent along the top.
+- **One translation on screen (Lars, 29 November 2026, after a tester found "word1 / word2" confusing):** games, the
+  feedback sheet and the Palabras list show only a word's **first** translation. The GameCard (new word, word detail)
+  adds the others under it in `textMuted`: "También: empezar". The others stay in the pack, so no game offers a second
+  right option and search finds every one. Word Match never puts two tiles that would read the same in one round.
 - **SessionHeader:** close button (left, labeled "Salir de la sesión"), progress bar of items done / session size, no
   timer. Closing asks for confirmation only when answers would otherwise be unsaved; answers already given are kept.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
