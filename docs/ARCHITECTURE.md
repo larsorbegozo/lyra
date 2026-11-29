@@ -455,6 +455,70 @@ notification icon (a white 96×96 PNG, set through the library's config plugin) 
 needs the art and a new binary, and Expo Go shows its own icon. The privacy policy names the notification permission and
 says reminders are made on the phone.
 
+## Misiones (decided by Lars, 29 November 2026; being designed, to build before the closed test)
+
+Brought forward from phase 8, like the streak, so the closed test measures retention with it. What it looks like is in
+`design/DESIGN.md` §14 (Misiones); this is where its data comes from. **The first version has no currency:** a quest
+gives nothing but itself (progress and a moment on the results). Gems, themes and powerups stay in phase 8 and are
+designed on top of this, so nothing here may assume them.
+
+**Three kinds:**
+
+- **Daily:** three a day, renewed at the learner's local midnight.
+- **Weekly:** two a week, Monday to Sunday in the learner's local calendar.
+- **Achievements (logros):** one-time milestones that never reset.
+
+**Everything is derived; nothing new is stored.** Which quests are on, their progress, when one was completed and when an
+achievement was earned all come from data the phone already has and syncs: rated `review_events`, `study_sessions`,
+the learned words and finished parts (`keyState`, `src/core/keys`) and `streaks()` (`src/core/stats`). So there is no new
+table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone or a second
+device shows the same quests, progress and achievement dates.
+
+**The catalog is data in `src/core/quests`:** each template has a stable id, a kind, a metric, a target and, for daily
+ones, a tier (easy, medium, hard). Titles are i18n keys in `src/features/quests`, never stored text. Templates are
+language-agnostic: no metric names a language, and the counts span every pair the learner studies, as the streak does.
+
+**Choosing without syncing a choice.** The day's three daily quests are one per tier, picked from the catalog by a
+deterministic hash of the `local_date`; the week's two by a hash of the week's Monday. Every device therefore shows the
+same quests on the same day. A template that cannot progress (for example "meet new words" when no open part has a new
+word) is skipped, judged on the state at the **start** of that day or week (events before it), so the set never changes
+halfway through. Targets are fixed numbers in the catalog, not scaled from the daily goal, because the goal is a setting
+for one phone and two devices would disagree.
+
+**First metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
+moved up a state; days studied this week; a part finished; every game played at least once (by exercise type). The
+achievements reuse them over all history (first session, first key, streak of 7 and 30 days, 50, 100 and 250 words
+learned, a whole group learned, each game played). The exact list and numbers are content to retune with closed-test data.
+
+**Counting rules:**
+
+- Only **rated** answers count. Placement answers and unrated Repaso answers never do, for the reason they do not light
+  stars or earn keys: practice is never a shortcut.
+- A finished session counts exactly as it does for the streak (any `study_sessions` row, a Repaso included).
+- Quests never change answers, ratings, what is due or what a session holds. The session planner and `src/core/learning`
+  do not know quests exist, and `src/core/quests` only reads their outputs.
+- Nothing can be bought, rerolled or skipped. A daily or weekly quest left unfinished simply goes away: no penalty and no
+  message about it.
+
+**The moment on the results.** A quest is completed by the answer or session that crossed its target, so the results can
+tell which quests this session completed by deriving progress before its first answer and after its end. No "seen" marker
+is stored for this.
+
+**In the code.**
+
+- `src/core/quests` (pure, unit-tested): the catalog, `dailyQuests(date, facts)`, `weeklyQuests(monday, facts)` and
+  `achievements(facts)`, each returning target, progress and the `local_date` it was completed or earned. Tests prove the
+  choice is deterministic, only rated answers count, midnight and Monday boundaries, eligibility judged at the start, and
+  achievement dates.
+- `src/data`: `loadQuestFacts`, one read of the rated events, sessions and learned words the functions need.
+- `src/features/quests`: the Misiones screen and the results pills. The tab stops being "Pronto" when it ships.
+- Derived on focus, never per frame; measured on the A22 5G with a large history (at least 10,000 events) before the pull
+  request claims it is fast.
+
+**Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/quests` with its tests;
+3. `loadQuestFacts` and the Misiones screen (the tab leaves "Pronto"); 4. quests completed on the session results;
+5. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, the A22 5G at 60 fps).
+
 ## Local settings (built 25 November 2026)
 
 The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches, the
@@ -571,7 +635,9 @@ Each phase finishes (its "done when" checked on the phone) before the next start
 **Status:** phases 1–6 are done. Lars checked phase 5 on the A22 5G, and phase 6 (sign-in with an emailed code, upload,
 restore on a second device, study in airplane mode) on the A22 5G and the iOS Simulator, on 25 November 2026. Before phase 7
 the app needs account deletion and the terms and privacy notice (Google Play requires both). The streak and the daily
-goal move from phase 8 to before the closed test (Lars, 27 November 2026; Streak and daily goal above).
+goal move from phase 8 to before the closed test (Lars, 27 November 2026; Streak and daily goal above), and so do
+quests without gems (Lars, 29 November 2026; Misiones above). The closed test then measures the app with them, not the
+learning loop alone.
 
 | # | Phase | Scope | Done when |
 | --- | --- | --- | --- |
@@ -581,8 +647,8 @@ goal move from phase 8 to before the closed test (Lars, 27 November 2026; Streak
 | 4 | Design and first game | Design session (DESIGN.md filled in), the shared session runner and the first game (Word Match), saving review events | A 20-item session saves events and schedules next reviews, with touch at 60 fps on the A22 5G |
 | 5 | More games and real screens | Two more games on the same runner, then Home, Learn and Stats from real data | Adding a game needs no change to `src/core` |
 | 6 | Auth and sync | Supabase Auth, RLS, the sync-events function, restore on a fresh install | Study in airplane mode, reconnect, events appear exactly once; a second device matches |
-| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above), the streak, daily goal and daily reminder | Day-7 retention and session counts say whether to continue |
-| 8 | After validation | XP, more goals; then Quests, gems and the store; leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
+| 7 | Closed test | Create the Play developer account and recruit testers (deferred until the app is near 1.0.0); Google Play closed test, 12+ testers for 14 continuous days, basic analytics (built: Analytics above), the streak, daily goal, daily reminder and quests (Misiones above) | Day-7 retention and session counts say whether to continue |
+| 8 | After validation | XP, more goals; then gems and the store (quests already built); leagues and async PvP; Community (friends, clans, private matches, no free-text chat); then iOS, web, subscriptions | Each ships only after the previous one proves its value |
 
 ## Not now
 
