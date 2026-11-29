@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { placementAnswer } from '@/core/learning';
+import { unratedAnswer } from '@/core/learning';
 import { placementStep } from '@/core/placement';
 import type { PlacementProbe } from '@/core/placement';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
-import { loadWordPackInfo, savePlacementAnswer } from '@/data/review-repository';
+import { loadWordPackInfo, saveUnratedAnswer } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { clock } from '@/features/games/clock';
@@ -112,7 +112,7 @@ export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): Placeme
       hintsUsed: 0,
       responseTimeMs: clock() - shownAt,
     };
-    await savePlacementAnswer(db, placementAnswer(result, { eventId, at, localDate: localDateOf(at), deviceId, ...info }));
+    await saveUnratedAnswer(db, unratedAnswer(result, { eventId, at, localDate: localDateOf(at), deviceId, ...info }));
     probes.push({ wordId, correct, optionCount: item.options.length });
 
     const step = placementStep(pack.parts, probes);

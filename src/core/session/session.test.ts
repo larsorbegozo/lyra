@@ -1,4 +1,4 @@
-import { deferItem, isSessionComplete, planSession as plan, recordAnswer, RETRY_GAP, sessionProgress, startSession } from './session';
+import { deferItem, isSessionComplete, planRepaso, planSession as plan, recordAnswer, REPASO_SIZE, RETRY_GAP, sessionProgress, startSession } from './session';
 import type { SessionCandidates, SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
@@ -109,7 +109,7 @@ describe('session queue', () => {
 
   it('brings a wrong word back once, a few items later, as a retry that is not rated again', () => {
     const wrong = recordAnswer(startSession(plan), 'w1', false).state;
-    expect(wrong.queue[RETRY_GAP]).toEqual({ wordId: 'w1', kind: 'new', retry: true });
+    expect(wrong.queue[RETRY_GAP]).toEqual({ wordId: 'w1', kind: 'new', retry: true, purpose: 'study' });
     expect(wrong.queue).toHaveLength(6);
 
     let state = wrong;
@@ -123,7 +123,7 @@ describe('session queue', () => {
     let state = startSession(plan);
     for (const id of ['w1', 'w2', 'w3', 'w4', 'w5']) state = recordAnswer(state, id, true).state;
     state = recordAnswer(state, 'w6', false).state;
-    expect(state.queue).toEqual([{ wordId: 'w6', kind: 'new', retry: true }]);
+    expect(state.queue).toEqual([{ wordId: 'w6', kind: 'new', retry: true, purpose: 'study' }]);
     expect(isSessionComplete(state)).toBe(false);
     expect(isSessionComplete(recordAnswer(state, 'w6', true).state)).toBe(true);
   });
@@ -139,15 +139,44 @@ describe('session queue', () => {
 });
 
 describe('deferItem', () => {
-  const items = ['a', 'b', 'c'].map((wordId) => ({ wordId, kind: 'review' as const, retry: false }));
+  const items: SessionItem[] = ['a', 'b', 'c'].map((wordId) => ({ wordId, kind: 'review', retry: false, purpose: 'study' }));
 
   it('moves the word to the end without counting an answer or rating it', () => {
     const state = deferItem(startSession(items), 'a');
     expect(state.queue.map((item) => item.wordId)).toEqual(['b', 'c', 'a']);
-    expect([state.answered, state.rated.size]).toEqual([0, 0]);
+    expect([state.answered, state.firstAnswered.size]).toEqual([0, 0]);
   });
 
   it('refuses a word that is not queued', () => {
     expect(() => deferItem(startSession(items), 'z')).toThrow('not waiting');
+  });
+});
+
+describe('planRepaso', () => {
+  const taught = (wordId: string, retrievability: number, waiting = false) => ({ wordId, retrievability, waiting });
+
+  it('asks the waiting words first, then the rest, each the most likely forgotten first', () => {
+    const items = planRepaso([taught('fresh', 0.99), taught('weak', 0.4), taught('due', 0.9, true), taught('overdue', 0.5, true)]);
+    expect(words(items)).toEqual(['overdue', 'due', 'weak', 'fresh']);
+  });
+
+  it('rates only the waiting words, and asks every word as a review', () => {
+    const items = planRepaso([taught('due', 0.9, true), taught('fresh', 0.99)]);
+    expect(items.map((item) => [item.kind, item.purpose, item.retry])).toEqual([
+      ['review', 'study', false],
+      ['review', 'unrated', false],
+    ]);
+  });
+
+  it('keeps teaching order between equals and stops at its size', () => {
+    const many = ids('w', REPASO_SIZE + 5).map((wordId) => taught(wordId, 0.8));
+    expect(words(planRepaso(many))).toEqual(ids('w', REPASO_SIZE));
+    expect(planRepaso([])).toEqual([]);
+  });
+
+  it('brings a missed practice word back with the same purpose', () => {
+    const recorded = recordAnswer(startSession(planRepaso([taught('fresh', 0.99)])), 'fresh', false);
+    expect(recorded.purpose).toBe('unrated');
+    expect(recorded.state.queue).toEqual([{ wordId: 'fresh', kind: 'review', retry: true, purpose: 'unrated' }]);
   });
 });

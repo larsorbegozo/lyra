@@ -5,7 +5,8 @@ import type { SessionState } from '@/core/session';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { openStarterParts } from '@/data/part-unlock-repository';
+import { loadPackHistory } from '@/data/learned-words';
+import { loadPackKeys, openStarterParts } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { saveSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -165,5 +166,76 @@ describe('session runner', () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
     await runner.finish(await runner.begin(0));
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([]);
+  });
+});
+
+describe('session runner: Repaso', () => {
+  /** Teaches `size` words, all answered right, and leaves the clock a minute after. */
+  async function taughtWords(size = 6) {
+    const context = await setUp('2026-02-01T09:00:00.000Z');
+    let state = await context.runner.begin(size);
+    while (!isSessionComplete(state)) state = await context.runner.submit(state, result(state.queue[0].wordId, true));
+    context.clock.at = new Date('2026-02-01T09:01:00.000Z');
+    return { ...context, taught: [...state.firstAnswered] };
+  }
+
+  /** What a shortcut would move: cards, learned words and keys. */
+  async function progress(db: SqlDatabase) {
+    const packId = (await loadPlacementPack(db)).packId;
+    return {
+      cards: await listCards(db),
+      history: await loadPackHistory(db, packId),
+      keys: (await loadPackKeys(db, packId)).state,
+    };
+  }
+
+  const groupOf = async (db: SqlDatabase, wordId: string) =>
+    (await db.getFirstAsync<{ group_id: string }>(
+      'SELECT p.group_id FROM words w JOIN word_parts p ON p.id = w.part_id WHERE w.id = ?',
+      [wordId],
+    ))!.group_id;
+
+  it('is empty before any word is taught', async () => {
+    const { runner } = await setUp('2026-02-01T09:00:00.000Z');
+    expect((await runner.beginRepaso(null)).queue).toEqual([]);
+  });
+
+  it('moves no card, learned word or key with practice, and still counts the session', async () => {
+    const { runner, db, clock, taught } = await taughtWords();
+    const before = await progress(db);
+
+    for (let round = 0; round < 3; round += 1) {
+      const state = await runner.beginRepaso(null);
+      expect(state.queue.map((item) => item.purpose)).toEqual(taught.map(() => 'unrated'));
+      await play(runner, clock, state);
+    }
+
+    expect(await progress(db)).toEqual(before);
+    const practised = (await listReviewEvents(db)).slice(taught.length);
+    expect(practised).toHaveLength(taught.length * 3);
+    expect(practised.every((event) => event.rating === null)).toBe(true);
+    expect(replayEvents(scheduler, await listReviewEvents(db))).toEqual(before.cards);
+  });
+
+  it('rates a word that is waiting, as Aprender would', async () => {
+    const { runner, db, clock, taught } = await taughtWords(2);
+    clock.at = new Date('2026-02-02T09:00:00.000Z');
+    let state = await runner.beginRepaso(null);
+    expect(state.queue.map((item) => item.purpose)).toEqual(['study', 'study']);
+    while (!isSessionComplete(state)) state = await runner.submit(state, result(state.queue[0].wordId, true));
+    await runner.finish(state);
+
+    expect((await listReviewEvents(db)).slice(2).map((event) => event.rating)).toEqual(['good', 'good']);
+    expect((await progress(db)).history.learned).toEqual(new Set(taught));
+    expect(await listCards(db)).toEqual(replayEvents(scheduler, await listReviewEvents(db)));
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([expect.objectContaining({ answers: 2 })]);
+  });
+
+  it('asks only the taught words of the group asked for', async () => {
+    const { runner, db, taught } = await taughtWords();
+    const groupId = await groupOf(db, taught[0]!);
+    const state = await runner.beginRepaso(groupId);
+    expect(new Set(state.queue.map((item) => item.wordId))).toEqual(new Set(taught));
+    expect((await runner.beginRepaso('no-such-group')).queue).toEqual([]);
   });
 });

@@ -33,9 +33,9 @@ describe('rateResult', () => {
   });
 
   it('gives a placement answer no rating, right or wrong, whatever the exercise', () => {
-    expect(rateResult(result({}), 'placement')).toBeNull();
-    expect(rateResult(result({ correct: false }), 'placement')).toBeNull();
-    expect(rateResult(result({ recallKind: 'production', hintsUsed: 1 }), 'placement')).toBeNull();
+    expect(rateResult(result({}), 'unrated')).toBeNull();
+    expect(rateResult(result({ correct: false }), 'unrated')).toBeNull();
+    expect(rateResult(result({ recallKind: 'production', hintsUsed: 1 }), 'unrated')).toBeNull();
   });
 
   it('does not depend on the exercise type', () => {

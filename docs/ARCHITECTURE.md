@@ -180,7 +180,7 @@ today is answered there without a rating, so it is never a shortcut to keys or t
   (the OS secure source), so no crypto library is needed. The device id is made once and kept in `device_meta`.
   `local_date` is the device's calendar date at the moment of the answer.
 
-## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; not built)
+## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; core built, no screen yet)
 
 What the learner sees is in `design/DESIGN.md` §14 ("Session (Aprender and Repaso)") and §9 ("Inside a group"). Repaso
 is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Home's Repaso row
@@ -198,8 +198,8 @@ answer). New words still come only from open parts through Aprender, so keys kee
   `rating` null, changes no card, does not count as learned (keys), cannot raise a word to Familiar, and is left out of
   accuracy and the daily goal. Replay, the sky, the stats and the goal already read only rated events (`isRated`).
 - **No new kind of answer.** An unrated practice answer is exactly what a placement answer already is (an event with no
-  rating, no card change), so the two share one path: `AnswerPurpose` becomes `'study' | 'unrated'` and
-  `placementAnswer` becomes `unratedAnswer`, used by the placement test and by Repaso. Which purpose an item has is
+  rating, no card change), so the two share one path: `AnswerPurpose` is `'study' | 'unrated'` and
+  `unratedAnswer` is used by the placement test and by Repaso. Which purpose an item has is
   decided when the session is planned, from the same candidates Aprender reads, and carried on every `SessionItem` as
   its `purpose` (Aprender's are all `'study'`); the runner hands it to the answer in one place, and a board never knows.
   Repaso items keep the kind `review`, so the game registry and the games do not change. A test proves that no run of
@@ -324,9 +324,9 @@ The cost is about 20 words asked twice (once in the test, once later as a check 
 - **Every test answer is a `review_events` row**, append-only, with its own exercise type (`placement-test`) and the
   usual fields. It uploads and restores like any event.
 - **Its rating is null**, and only the rating policy decides that: `rateResult(result, purpose)` takes an
-  `AnswerPurpose` (`'study' | 'placement'`), chosen by the screen asking and never by a board, and returns `null` for
-  `placement`. `answer` is for study answers (event and next card); `placementAnswer` makes the event only, and
-  `savePlacementAnswer` (`src/data`) stores it without a card and refuses a rated event. `src/core` still never branches
+  `AnswerPurpose` (`'study' | 'unrated'`), chosen by whoever asks and never by a board, and returns `null` for
+  `unrated`. `answer` is for study answers (event and next card); `unratedAnswer` makes the event only, and
+  `saveUnratedAnswer` (`src/data`) stores it without a card and refuses a rated event. `src/core` still never branches
   on an exercise type. FSRS parameters are not touched.
 - **Replay skips events with no rating**: no card is created or changed. Replay determinism holds (skipping is
   deterministic); the replay, answer and rating policy tests cover it. The sky's learning order, accuracy and retention

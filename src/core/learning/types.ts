@@ -21,11 +21,11 @@ export interface GameResult {
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
 /**
- * Why an answer was given. A study answer (a session's) schedules its word. A placement answer (the placement test) only
- * measures where the learner starts: it is stored like any answer but never rated, so it creates and changes no card.
- * Decided by the screen asking, never by a game board.
+ * Why an answer was given. A study answer schedules its word. An unrated one is stored like any answer but never rated,
+ * so it creates and changes no card: the placement test, which only measures where the learner starts, and practice of a
+ * word that was not waiting (Repaso). Decided by whoever asks, never by a game board.
  */
-export type AnswerPurpose = 'study' | 'placement';
+export type AnswerPurpose = 'study' | 'unrated';
 
 /**
  * An immutable review event. Card state is always derived by replaying these; the app never updates or deletes one.
@@ -37,7 +37,7 @@ export interface ReviewEvent {
   id: string;
   wordId: string;
   exerciseType: string;
-  /** Null for an answer that does not schedule its word (a placement answer). Replay skips it. */
+  /** Null for an answer that does not schedule its word (`AnswerPurpose`). Replay skips it. */
   rating: Rating | null;
   correct: boolean;
   hintsUsed: number;

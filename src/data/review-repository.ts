@@ -171,10 +171,10 @@ export async function saveAnswer(db: SqlDatabase, event: ReviewEvent, card: Card
 }
 
 /**
- * Appends a placement test answer: an event with no rating, which changes no card, so there is no card to save with it.
+ * Appends an unrated answer (placement or practice only): it changes no card, so there is no card to save with it.
  * A rated event is refused here, so a card can never fall behind its events.
  */
-export async function savePlacementAnswer(db: SqlDatabase, event: ReviewEvent): Promise<void> {
+export async function saveUnratedAnswer(db: SqlDatabase, event: ReviewEvent): Promise<void> {
   if (event.rating !== null) throw new Error('Only an answer with no rating is saved without its card.');
   await withWriteTransaction(db, () => insertEvent(db, event));
 }

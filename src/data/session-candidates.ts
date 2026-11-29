@@ -1,13 +1,16 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
+import { isDue } from '@/core/learning';
+import type { CardState } from '@/core/learning';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
 import { RIGHT_DAYS } from './learned-words';
 import { loadPackKeys } from './part-unlock-repository';
+import { listCards } from './review-repository';
 import type { SqlDatabase } from './sql-database';
 
-// What the next study session can draw from, read from cards, words and opened parts.
+// What the next study session or Repaso can draw from, read from cards, words and opened parts.
 
 /** The exercise type of a quick check, stored on its events: how its part's checks are judged. Never renamed. */
 export const QUICK_CHECK_EXERCISE = 'quick-check';
@@ -146,4 +149,36 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
     newWords: newWords.slice(0, limit),
     checkWordIds: checkWordIds.slice(0, limit),
   };
+}
+
+/** A taught word Repaso can ask, with its card. */
+export interface TaughtWord {
+  wordId: string;
+  card: CardState;
+  /** Whether Aprender would ask it today: due, or waiting for its second day. */
+  waiting: boolean;
+}
+
+/**
+ * The words already taught or checked (they have a card), of one word group or, with null, of every installed word, in
+ * pack order. Words dropped from their pack are left out.
+ */
+export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: string | null): Promise<TaughtWord[]> {
+  const [rows, cards, unlearned] = await Promise.all([
+    db.getAllAsync<{ id: string }>(
+      `SELECT w.id FROM words w
+       LEFT JOIN word_parts p ON p.id = w.part_id
+       WHERE w.deleted_at IS NULL AND (? IS NULL OR p.group_id = ?)
+       ORDER BY w.pack_id, w.position`,
+      [groupId, groupId],
+    ),
+    listCards(db),
+    loadUnlearned(db),
+  ]);
+  const today = localDateOf(now);
+  const nextDay = new Set(unlearned.filter((word) => word.last_date < today).map((word) => word.word_id));
+  return rows.flatMap(({ id }) => {
+    const card = cards.get(id);
+    return card === undefined ? [] : [{ wordId: id, card, waiting: isDue(card, now) || nextDay.has(id) }];
+  });
 }

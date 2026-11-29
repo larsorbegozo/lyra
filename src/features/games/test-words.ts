@@ -20,6 +20,7 @@ export const testItem = (wordId: string, kind: SessionItem['kind'] = 'new', retr
   wordId,
   kind,
   retry,
+  purpose: 'study',
 });
 
 export const dictionary = (list: readonly StoredWord[]): Map<string, StoredWord> => new Map(list.map((w) => [w.id, w]));
