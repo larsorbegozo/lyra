@@ -25,6 +25,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
+import { NoNewWords } from './no-new-words';
 import { RepasoRow } from './repaso-row';
 import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
@@ -151,25 +152,8 @@ function HomeContent() {
         {today.status === 'ready' && (
           <GoalProgress progress={today.data.answered / today.data.goal} label={goalLabel(today.data, t)} />
         )}
-        {keys?.noNewWords?.kind === 'finish' && (
-          <ThemedText variant="caption" color="starText">
-            {t('home.noNewFinish', {
-              group: keys.noNewWords.next.groupTitle,
-              part: keys.noNewWords.next.number,
-              done: keys.noNewWords.next.done,
-              needed: keys.noNewWords.next.needed,
-            })}
-          </ThemedText>
-        )}
-        {keys?.noNewWords?.kind === 'open' && (
-          <ThemedText variant="caption" color="starText">
-            {t('home.noNewOpen')}
-          </ThemedText>
-        )}
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
-        {keys?.noNewWords?.kind === 'open' && (
-          <Button variant="secondary" label={t('home.openPart')} onPress={() => router.push('/keys')} />
-        )}
+        {keys?.noNewWords != null && <NoNewWords reason={keys.noNewWords} />}
       </View>
 
       {keys !== null && keys.notice && (

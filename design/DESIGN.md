@@ -433,7 +433,7 @@ keys"); apart from the screen inside a group, the rest of this section describes
 to go on. Four things say so, none of them a price or a prompt to buy (🔒 above):
 
 1. **Aprender says why there is nothing new.** When no open part has a word left to meet, a line under the Aprender
-   card's summary says what to do: with a key or a free pick, "No quedan palabras nuevas. Usa una llave para abrir otra
+   card's "Empezar" says what to do: with a key or a free pick, "No quedan palabras nuevas. Usa una llave para abrir otra
    parte." and a `secondary` "Abrir una parte" (the spend-a-key list); without one, "Para más palabras nuevas, termina
    Verbos · parte 1: 14 de 16." It shows only while it is true, so it has no close button.
 2. **The `KeyChip` is always on Home** next to the streak, once there is a key to earn or hold (never once everything is
