@@ -471,16 +471,18 @@ designed on top of this, so nothing here may assume them.
 **Everything is derived; nothing new is stored.** Which quests are on, their progress, when one was completed and when an
 achievement was earned all come from data the phone already has and syncs: rated `review_events`, `study_sessions`,
 the learned words and finished parts (`keyState`, `src/core/keys`) and `streaks()` (`src/core/stats`). So there is no new
-table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone or a second
-device shows the same quests, progress and achievement dates.
+table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone, or a second
+device on the same app and pack versions once synced, shows the same quests, progress and achievement dates. Because
+nothing is stored, an achievement may only count things that never shrink (rated answers, sessions, learned words, the
+words of a published part), so an update never takes one away. An app update that changes the catalog may change the
+quests of the current day and week, which is accepted.
 
 **The catalog is data in `src/core/quests`:** each template has a stable id, a kind, a metric, a target and, for daily
 ones, a tier (easy, medium, hard). Titles are i18n keys in `src/features/quests`, never stored text. Templates are
 language-agnostic: no metric names a language, and the counts span every pair the learner studies, as the streak does.
 
 **Choosing without syncing a choice.** The day's three daily quests are one per tier, picked from the catalog by a
-deterministic hash of the `local_date`; the week's two by a hash of the week's Monday. Every device therefore shows the
-same quests on the same day. A template that cannot progress (for example "meet new words" when no open part has a new
+deterministic hash of the `local_date`; the week's two by a hash of the week's Monday, so no choice has to be stored. A template that cannot progress (for example "meet new words" when no open part has a new
 word) is skipped, judged on the state at the **start** of that day or week (events before it), so the set never changes
 halfway through. Targets are fixed numbers in the catalog, not scaled from the daily goal, because the goal is a setting
 for one phone and two devices would disagree.
@@ -488,7 +490,9 @@ for one phone and two devices would disagree.
 **First metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
 moved up a state; days studied this week; a part finished; every game played at least once (by exercise type). The
 achievements reuse them over all history (first session, first key, streak of 7 and 30 days, 50, 100 and 250 words
-learned, a whole group learned, each game played). The exact list and numbers are content to retune with closed-test data.
+learned, every word of one part learned, each game played). Which games exist is passed in with the facts, since
+`src/core` cannot read the registry; the quick check is not a game here. A whole group is not an achievement: words
+added to it later would take it back. The exact list and numbers are content to retune with closed-test data.
 
 **Counting rules:**
 
@@ -501,8 +505,8 @@ learned, a whole group learned, each game played). The exact list and numbers ar
   message about it.
 
 **The moment on the results.** A quest is completed by the answer or session that crossed its target, so the results can
-tell which quests this session completed by deriving progress before its first answer and after its end. No "seen" marker
-is stored for this.
+tell which quests this session completed by deriving progress before its first answer and after its end, for the day and
+week of the session's `local_date` when it finishes. No "seen" marker is stored for this.
 
 **In the code.**
 
@@ -510,7 +514,9 @@ is stored for this.
   `achievements(facts)`, each returning target, progress and the `local_date` it was completed or earned. Tests prove the
   choice is deterministic, only rated answers count, midnight and Monday boundaries, eligibility judged at the start, and
   achievement dates.
-- `src/data`: `loadQuestFacts`, one read of the rated events, sessions and learned words the functions need.
+- `src/data`: `loadQuestFacts`, one read of the rated events, sessions and learned words the functions need, built on the
+  existing readers (`loadPackHistory`, `loadPackKeys`). Learned words, word states and streak days keep their one
+  definition in `src/core`; quests never restate them.
 - `src/features/quests`: the Misiones screen and the results pills. The tab stops being "Pronto" when it ships.
 - Derived on focus, never per frame; measured on the A22 5G with a large history (at least 10,000 events) before the pull
   request claims it is fast.

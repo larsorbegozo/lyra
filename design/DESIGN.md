@@ -1303,13 +1303,13 @@ no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guil
   palabras"). Earned ones come first, newest first.
 - The screen pads its bottom for the floating bar (§13). States: loading as other tabs load; if the data cannot be read, one
   line saying so (studying is not affected); offline it works fully, since everything is on the phone.
-- Nothing on it is a button except what opens a session, if the design pass adds one; a card is not tappable in the
-  first version.
+- The cards are not tappable and the screen has no buttons of its own in the first version.
 
 **On the session results:** a quest this session completed adds one gain pill: "Misión cumplida: Acierta 15 palabras", or
 "2 misiones cumplidas" when there are more. An achievement earned here is a milestone like the streak's: its line pops in
 (`springPop`, at once with reduce motion) and the haptic stays the one "session complete" haptic (§7). With a streak
-milestone on the same results, the achievement waits for the next screen it fits on: never two milestones at once.
+milestone on the same results, only the streak pops and the achievement is a plain pill: never two milestones at once,
+and nothing is remembered to show later.
 
 **Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"); progress never
 rests on the bar or a color alone (numbers and the check carry it); from a large font scale the numbers go under the
