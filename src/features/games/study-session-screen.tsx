@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
@@ -120,9 +120,11 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   }
 
   return (
-    // The keyboard of a typing game takes room from the screen instead of covering it (Android is edge-to-edge).
+    // The keyboard of a typing game takes room from the screen instead of covering it. Android may already have shrunk
+    // the window when the keyboard event arrives (it does in Expo Go on the A22): padding then took the same room twice
+    // for a few frames, a visible jump. A height is absolute, so it is right whether or not the window shrank.
     <KeyboardAvoidingView
-      behavior="padding"
+      behavior={Platform.OS === 'android' ? 'height' : 'padding'}
       style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}
     >
       <Stack.Screen options={{ headerShown: false }} />
