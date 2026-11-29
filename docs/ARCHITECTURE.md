@@ -221,6 +221,84 @@ empty state instead).
 **Streak.** A finished Repaso writes its `study_sessions` row like any session that stored at least one answer, rated or
 not, so it counts for the streak (Lars, 28 November 2026). The daily goal still counts only rated answers.
 
+## Contrarreloj: timed practice (decided by Lars, 29 November 2026; not built)
+
+What the learner sees is in `design/DESIGN.md` §14 (Contrarreloj). It is the one timed mode: the learner picks a clock
+(60 seconds, or Recarga, which gains and loses time with each answer) and a format (Sí o no, Elige entre 4, Une las
+parejas), then answers as many taught words as they can. Later it is the base of league points, gems, friendly matches
+(the best score wins) and bosses, so a run must be scored the same way on every device and on the server.
+
+**It never schedules a word.** Every answer is stored as an unrated event (`AnswerPurpose` `'unrated'`, the path the
+placement test and Repaso already use): `rating` null, no card change, nothing toward keys, Familiar, accuracy or the
+daily goal. A wrong answer given in a hurry must never reset a word the learner knows, and Sí o no can be guessed half
+the time, so neither tells FSRS anything true. The rating policy, the scheduler wrapper and replay do not change.
+
+**Unlike a session, every answer is stored**, repeats included: a run asks every taught word once before asking any
+again, and the score is the count of right answers, so each one must be an event. The Actividad calendar counts them
+(it shows effort); nothing rated does.
+
+**It is not in the game registry.** The session runner must never choose a timed format, so Contrarreloj keeps its own
+list of formats in `src/features/contrarreloj`. Each format has its own stable exercise type (`contrarreloj-yes-no`,
+`contrarreloj-choose`, `contrarreloj-match`; never renamed once shipped), is a recognition exercise, and reuses the
+shared choice and Word Match pieces. Its boards return the same `GameResult` shape as every game.
+
+**A run is a study session, and its score is derived.** Events alone cannot say which run they belong to or whether it
+ended, and a league score must be recomputed from synced data. A run that reaches the end of its clock is a finished
+session, so it is stored where finished sessions already are, with no second table, sync or restore path:
+
+- **`study_sessions`** gains three nullable columns, set only for a run: `timed_clock` (`fixed-60` or `refill`),
+  `timed_format` (the format's exercise type) and `timed_seed`. They join the table's append-only trigger. The row is
+  written once, when the results appear, and its `answers` is every answer the run stored (a session's counts first
+  tries only). A run that was closed or left early, or stored no answer, writes no row, like a session left halfway.
+- **`review_events.run_id`**, a new nullable column: the id of the run an answer belongs to, which is the id its
+  `study_sessions` row takes if the run finishes. Null for every other answer. There is no foreign key: answers are stored
+  and uploaded before the row exists, and a run left early never gets one. It is set in `src/data` when the answer is
+  saved; `ReviewEvent` in `src/core/learning` gains the optional field and nothing there reads it.
+- **Derived, never stored:** a run's score is the number of right events with its `run_id`; the personal record of a
+  clock, format and language pair is the best score among its finished runs. A pure function in `src/core/contrarreloj`
+  computes both from rows. No record is cached; if one ever is, it is rebuilt from the rows.
+- **The clock is not stored, it is replayed.** The seconds left at each moment follow from `started_at`, the clock's
+  rules and the answers' `answered_at` and `correct`. **Time changes only when an answer is stored**, so nothing the
+  clock did is missing from the events. `src/core/contrarreloj` takes the rules as values (start, cap, gain, loss) and
+  never branches on an exercise type: the feature says which values each format uses. A server can later check that no
+  answer came after the clock reached 0. Until then nothing validates a run, and nothing depends on it.
+- **The seed** plans the run's word order, the side of each Sí o no card and the options, so the same seed over the same
+  words gives the same run. Friendly matches will need both players to share a seed and a word set; that is designed
+  with them, not now.
+- **Syncs with what exists:** one additive server migration adds `run_id` to `review_events` and the three columns to
+  `study_sessions`, whose RLS policies already cover them, and the server's trigger already refuses any update. Upload
+  and restore carry the new fields. This is new synced data, so `legal/pages/privacy.html` changes in the same pull
+  request.
+
+**A run is never paused.** Closing it or leaving the app (Expo's `AppState` going to the background) ends it at that
+moment, so a score always means "this much in this clock" and a paused run can never be used to look answers up. The
+clock is measured from wall-clock time at each answer, never by counting frames, and drawn on the UI thread.
+
+**Streak and quests.** A finished run is a `study_sessions` row, so it counts for the streak and for the "finished
+sessions" quests with no new rule (Lars, 29 November 2026). As with any session, one left halfway does not count. Its
+answers are unrated, so they count for nothing else in Misiones; the "every game" metrics are about the registry's games,
+and Contrarreloj's formats are not among them.
+
+**Which words.** The taught words of the current pack (at least one rated answer), all groups, as Repaso's pack-wide way
+in. With fewer than 10 the mode is locked (its entry says how many it needs). Distractors follow the choice games'
+rules, from the whole pack.
+
+**In the code.**
+
+- `src/core/contrarreloj` (pure, unit-tested): the clock replay, run scores and records from rows, and the
+  seeded planner of the word order and Sí o no cards. Tests prove the same seed gives the same run, the Recarga clock
+  ends where its replay says, and a record is the best score of its clock, format and pair.
+- `src/data`: the migration (`review_events.run_id`, the `study_sessions` columns), saving them, reading finished runs, and
+  carrying the new fields through sync and restore.
+- `src/features/contrarreloj`: the card on Home, the setup screen, the run screen with its three boards, and the results.
+  `src/app/contrarreloj` holds its route files only.
+
+**Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/contrarreloj` with its tests;
+3. the data (migrations, saving, sync, restore, privacy policy); 4. the card on Home, the setup screen, Sí o no on
+the 60-second clock and the results (the first playable version, tried on the A22); 5. Elige entre 4 and Une las
+parejas; 6. the Recarga clock; 7. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
+motion, the A22 5G at 60 fps).
+
 ## Data
 
 - **Part of speech** (29 November 2026): each pack word may say what kind it is (`noun`, `verb`, `adjective`, `adverb`,
@@ -279,7 +357,8 @@ not, so it counts for the streak (Lars, 28 November 2026). The daily goal still 
 - **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating (null for a placement
   test answer, which schedules nothing), correct, hints,
-  response time, `answered_at`, local date, device id, pack version.
+  response time, `answered_at`, local date, device id, pack version, and (once Contrarreloj is built) the nullable
+  `run_id` of the timed run it belongs to.
 
 ## Placement test (decided by Lars; built 27 November 2026, on word groups since 28 November 2026)
 

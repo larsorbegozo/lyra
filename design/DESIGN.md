@@ -751,7 +751,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 
 | Tab | Route | Holds | Ships |
 | --- | --- | --- | --- |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14, not built yet), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
@@ -926,7 +926,8 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), daily goal progress. Nothing else above the fold. The Repaso row starts a Repaso of the whole pack's taught
+words, quiet), the **Contrarreloj** card (below, "Contrarreloj"; not built), daily goal progress. Nothing else above the
+fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
 **The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
@@ -996,7 +997,8 @@ when their features exist; until then they are left out, not shown empty.
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
   game. Only the first attempt is rated.
-- No timer, ever visible during a session. Speed never costs points.
+- No timer, ever visible during an Aprender or Repaso session. Speed never costs points there. The one timed mode is
+  Contrarreloj (below), which the learner chooses and which never schedules a word (decided by Lars, 29 November 2026).
 - Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
   `FeedbackSheet` after each answer.
 
@@ -1106,6 +1108,95 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
   heard is not written straight back.
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
+
+### Contrarreloj (timed practice; decided by Lars, 29 November 2026; not built)
+
+The one place in Lyra with a clock: short, intense runs where the learner answers as many words as they can, as fast as
+they can. It is a **mode the learner chooses**, never part of Aprender or Repaso (§14 Session keeps "no timer" there), and
+it is practice only: **no answer in it ever schedules a word** (`docs/ARCHITECTURE.md`, Contrarreloj). Later it is the
+base of competitive play (league points, gems, friendly matches, bosses, §14 Later), so a run is designed now to be
+scored the same way on any device and on the server.
+
+**Way in.** A card on Inicio (§14 Home), under the Aprender card and the Repaso row, that stands apart from both: a
+`primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
+`src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
+en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action. At least 48dp
+tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
+fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
+`textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
+
+**Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
+
+- **Reloj:** "60 segundos" or "Recarga" (a `SegmentedControl`, §11).
+- **Formato:** "Sí o no", "Elige entre 4" or "Une las parejas", each a row with a one-line description and the personal
+  record for that clock and format ("Récord: 34" in tabular figures, or "Sin récord" before the first run).
+- "Jugar" (`primary`). The last clock and format chosen are remembered on the phone (a local setting, not synced).
+
+**The run.** A paper or dark screen like any game (it follows the theme), with:
+
+- **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a 160 ms fade with reduce
+  motion). The words are planned during it, so the first one appears with no wait.
+- **The clock:** a thin bar across the top that drains on the UI thread, with the seconds left beside it in tabular
+  figures, both in `primary`. In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
+  soft pulse a second (none with reduce motion). No new color: `correct`, `wrong` and `hint` stay reserved for answers
+  (§2). No ticking sound and no vibration per second. On the Recarga clock, time won or lost shows as a small "+2" or "−3" that
+  floats from the bar and fades (`durationFast`; shown at once and faded with reduce motion).
+- **The score:** right answers so far, top right in `title` with tabular figures. A run of right answers shows a small
+  combo count under it ("×5") that pops at 5, 10 and 20; it is a feeling only and never changes the score.
+- **A close button** (top left, labelled "Terminar"): ends the run at once and shows its results. Leaving the app (the
+  home button, a call, the screen going off) also ends the run at that moment; coming back shows its results. A run is
+  never paused, so a score always means the same thing. **A run ended early is not finished:** it sets no record, does
+  not count for the streak or quests, and its results say so (decided when writing this; the same rule as a session left
+  halfway).
+- **Answers:** a right answer gets the usual correct feedback (§7 sound and haptic, check icon, `springPop`), kept to
+  300 ms so the next word comes at once. A wrong answer shows the right one plainly (X on the chosen option, check on the
+  right one) for 800 ms before moving on; that pause is the only cost of a guess. No `FeedbackSheet`, no audio playing by
+  itself, no GameCard, and no hint.
+- **Words** come from the taught words of the current pack (all groups), shuffled by the run's seed; every word is asked
+  once before any word is asked again. Distractors follow the rules of Elige el significado (same part of speech first,
+  never a translation that is also right, no two options that read the same).
+
+**Formats** (all recognition; more may come later, each with its own exercise type):
+
+- **Sí o no** (`contrarreloj-yes-no`): a word in `wordHero` and one translation under it; is it right? Swipe the card
+  right for "Sí" or left for "No" (it follows the finger and flies off; at 60 fps, Gesture Handler and Reanimated), or tap
+  one of two large buttons at the bottom ("No" with the X icon, "Sí" with the check; each at least 48dp and half the
+  width). Half the cards, by the seed, show a right translation; a wrong one is a distractor as above.
+- **Elige entre 4** (`contrarreloj-choose`): Elige el significado against the clock: the word and four `AnswerTile`s,
+  the first tap is the answer.
+- **Une las parejas** (`contrarreloj-match`): Word Match against the clock: 5 pairs (fewer with long text or a large font,
+  as in Word Match); when the board is cleared the next one slides in. Each word counts once: right if it was matched
+  without being part of a wrong pair first. Words still on the board when time runs out store nothing.
+
+**Clocks:**
+
+- **60 segundos:** a fixed minute. The score is the right answers in it.
+- **Recarga:** starts at 30 seconds and never holds more than 60. A right answer adds time, a wrong one takes some away,
+  and the run ends at 0; the score is the right answers. First values, to tune on the A22: Sí o no +1 s / −3 s; Elige
+  entre 4 +2 s / −3 s; Une las parejas +2 s per word matched cleanly / −1 s per word matched after being in a wrong pair
+  (so one wrong pair costs up to 2 s). The time changes when the answer is stored, which in Une las parejas is when the
+  word is matched.
+
+**Results.** A night screen (§2) with one centered block, like the session results but with no constellation (nothing
+brightens): "Contrarreloj" as a `label` in `starText`, the score as a big number ("34" in `wordHero`, "palabras" under it,
+read as one sentence), then one pill: "Nuevo récord" (`starText`, `springPop`) when it beats the record for that clock and
+format, or "Récord: 41" otherwise. Under it, the streak block of the session results (a finished run counts for the
+streak) and any quest it completed. A run ended early shows its score with no record pill and no streak block, and one
+`caption`: "Partida sin terminar: no cuenta para el récord ni la racha.". Buttons: "Listo" and "Otra vez" (same clock and format, a new seed). Milestone
+haptics follow §7: one "session complete" haptic, and a new record never adds a second one.
+
+**Copy (es, first version, reviewed with the rest before the closed test):** card "Contrarreloj" / "¿Cuántas palabras
+sabes en 60 segundos?" / locked "Aprende 10 palabras para jugar."; setup "Reloj", "60 segundos", "Recarga", "Formato",
+"Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro significados."), "Une las parejas"
+("Cinco palabras con sus traducciones."), "Récord: {{count}}", "Sin récord", "Jugar"; run "Terminar", "Sí", "No";
+results "Contrarreloj", "palabras", "Partida sin terminar: no cuenta para el récord ni la racha.", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
+names the formats "Contrarreloj · Sí o no" and so on.
+
+**Accessibility.** The clock is the point of the mode, so it cannot be turned off (an essential time limit); Aprender and
+Repaso stay untimed for anyone who needs that. Everything else holds: 48dp targets, the system font (fewer pairs, tiles
+that keep their size), reduce motion (no fly-off, no float, fades instead), the two buttons always there beside the swipe,
+and every answer seen as well as heard and felt. With a screen reader on, the seconds left are announced every 10
+seconds and in the last 5, never every second.
 
 ### Ajustes (settings)
 
@@ -1352,6 +1443,9 @@ gems are above). Rules already fixed for them:
 - 🔒 No purchase prompt, store link or gem offer during a session or on its feedback.
 - 🔒 Offline study is never behind a paywall.
 - Community has no free-text chat until a moderation plan is designed and approved.
+- Contrarreloj (above) is the base of the competitive modes (league points, gems, friendly matches where the best score
+  wins, bosses; Lars, 29 November 2026). 🔒 Any score other people see is computed on the server from the run's synced
+  events, never sent by the app, and Contrarreloj answers never schedule a word, whatever they earn.
 
 ## 15. Accessibility (🔒)
 
@@ -1366,6 +1460,9 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
+- Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
+  at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
+  apart without competing with Aprender (and in light mode once Home has it).
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
