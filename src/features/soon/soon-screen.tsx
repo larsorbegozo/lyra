@@ -1,6 +1,6 @@
 import { Blur, Canvas, Group, RoundedRect } from '@shopify/react-native-skia';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -64,13 +64,16 @@ function SoonScreen({ feature }: { feature: SoonFeature }) {
       <ScreenHeader title={t(`tabs.${feature}`)} />
       <View style={[styles.body, { marginBottom: clearance }]}>
         <Sketch feature={feature} />
-        <View style={[styles.card, { backgroundColor: colors.surface }, elevation[2], { borderRadius: radius.xl }]}>
-          <Icon name="lock" color={colors.primary} size={size.iconLg} />
-          <ThemedText variant="title">{t('soon.title')}</ThemedText>
-          <ThemedText variant="body" color="textMuted" style={styles.line}>
-            {t(`soon.${feature}`)}
-          </ThemedText>
-        </View>
+        {/* At large system fonts the card is taller than the room for it, so it scrolls. */}
+        <ScrollView contentContainerStyle={styles.centered}>
+          <View style={[styles.card, { backgroundColor: colors.surface }, elevation[2], { borderRadius: radius.xl }]}>
+            <Icon name="lock" color={colors.primary} size={size.iconLg} />
+            <ThemedText variant="title">{t('soon.title')}</ThemedText>
+            <ThemedText variant="body" color="textMuted" style={styles.line}>
+              {t(`soon.${feature}`)}
+            </ThemedText>
+          </View>
+        </ScrollView>
       </View>
     </View>
   );
@@ -82,7 +85,8 @@ export const CommunityScreen = () => <SoonScreen feature="community" />;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  body: { flex: 1, justifyContent: 'center', overflow: 'hidden' },
+  body: { flex: 1, overflow: 'hidden' },
+  centered: { flexGrow: 1, justifyContent: 'center' },
   sketch: StyleSheet.absoluteFill,
   canvas: { flex: 1 },
   card: { alignItems: 'center', gap: space.s2, margin: space.s7, padding: space.s6 },
