@@ -197,14 +197,17 @@ answer). New words still come only from open parts through Aprender, so keys kee
 - **Any other word is answered without a rating**, like a placement answer: it is stored in `review_events` with
   `rating` null, changes no card, does not count as learned (keys), cannot raise a word to Familiar, and is left out of
   accuracy and the daily goal. Replay, the sky, the stats and the goal already read only rated events (`isRated`).
-- Which of the two an item is gets decided when the session is planned, from the same candidates Aprender reads, and is
-  carried on the item; a board never knows. `AnswerPurpose` gains `'practice'`, and `rateResult(result, 'practice')`
-  returns null; a rated Repaso item is answered with `'study'`. A test proves that no run of unrated practice answers
-  changes a card, a learned date or a key.
+- **No new kind of answer.** An unrated practice answer is exactly what a placement answer already is (an event with no
+  rating, no card change), so the two share one path: `AnswerPurpose` becomes `'study' | 'unrated'` and
+  `placementAnswer` becomes `unratedAnswer`, used by the placement test and by Repaso. Which purpose an item has is
+  decided when the session is planned, from the same candidates Aprender reads, and carried on every `SessionItem` as
+  its `purpose` (Aprender's are all `'study'`); the runner hands it to the answer in one place, and a board never knows.
+  Repaso items keep the kind `review`, so the game registry and the games do not change. A test proves that no run of
+  unrated answers changes a card, a learned date or a key.
 - **The cost, accepted:** a word that was not due and is missed tells FSRS nothing. Letting such a miss bring the review
   forward is a later decision of its own.
-- An unrated practice answer is told apart from a placement answer by its exercise type (the game's own id, never
-  `placement-test`). Nothing new is stored or synced, so neither a migration nor the privacy policy changes.
+- An unrated Repaso answer is told apart from a placement answer only by its exercise type (the game's own id, never
+  `placement-test`); nothing in `src/core` needs to tell them apart. Nothing new is stored or synced, so neither a migration nor the privacy policy changes.
 
 **Planning** (pure, in `src/core/session`, beside `planSession`): from the eligible words of the group (or the pack), at
 most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, then the rest
