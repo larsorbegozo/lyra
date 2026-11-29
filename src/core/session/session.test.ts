@@ -153,7 +153,12 @@ describe('deferItem', () => {
 });
 
 describe('planRepaso', () => {
-  const taught = (wordId: string, retrievability: number, waiting = false) => ({ wordId, retrievability, waiting });
+  const taught = (wordId: string, retrievability: number, waiting = false, lastAnsweredAt = '2026-01-01T10:00:00.000Z') => ({
+    wordId,
+    retrievability,
+    waiting,
+    lastAnsweredAt,
+  });
 
   it('asks the waiting words first, then the rest, each the most likely forgotten first', () => {
     const items = planRepaso([taught('fresh', 0.99), taught('weak', 0.4), taught('due', 0.9, true), taught('overdue', 0.5, true)]);
@@ -166,6 +171,12 @@ describe('planRepaso', () => {
       ['review', 'study', false],
       ['review', 'unrated', false],
     ]);
+  });
+
+  it('asks the longest unseen words first after the waiting ones, so another round brings other words', () => {
+    const later = '2026-01-02T10:00:00.000Z';
+    const items = planRepaso([taught('practised', 0.3, false, later), taught('rested', 0.9), taught('due', 0.95, true, later)]);
+    expect(words(items)).toEqual(['due', 'rested', 'practised']);
   });
 
   it('keeps teaching order between equals and stops at its size', () => {

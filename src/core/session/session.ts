@@ -87,15 +87,26 @@ export interface RepasoCandidate {
   waiting: boolean;
   /** The chance the learner still recalls it, 0 to 1. */
   retrievability: number;
+  /**
+   * When it was last answered, rated or not (UTC, ISO 8601). A practice answer moves no card, so without this "Repasar
+   * otra vez" would ask the same words again.
+   */
+  lastAnsweredAt: string;
 }
 
 /**
- * Picks a Repaso from the taught words, given in teaching order: the waiting ones first, then the rest, each group the
- * most likely forgotten first. Only a waiting word's answer schedules it, so practice is never a shortcut.
+ * Picks a Repaso from the taught words, given in teaching order: the waiting ones first, most likely forgotten first;
+ * then the rest, the longest unseen first (most likely forgotten between equals), so each round brings other words.
+ * Only a waiting word's answer schedules it, so practice is never a shortcut.
  */
 export function planRepaso(candidates: readonly RepasoCandidate[], size = REPASO_SIZE): SessionItem[] {
   return [...candidates]
-    .sort((a, b) => Number(b.waiting) - Number(a.waiting) || a.retrievability - b.retrievability)
+    .sort(
+      (a, b) =>
+        Number(b.waiting) - Number(a.waiting) ||
+        (a.waiting ? 0 : a.lastAnsweredAt.localeCompare(b.lastAnsweredAt)) ||
+        a.retrievability - b.retrievability,
+    )
     .slice(0, size)
     .map(({ wordId, waiting }) => ({ wordId, kind: 'review', retry: false, purpose: waiting ? 'study' : 'unrated' }));
 }

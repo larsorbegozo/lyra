@@ -164,6 +164,8 @@ export interface TaughtWord {
   card: CardState;
   /** Whether Aprender would ask it today: due, or waiting for its second day. */
   waiting: boolean;
+  /** When it was last answered, rated or not. */
+  lastAnsweredAt: string;
 }
 
 /**
@@ -172,10 +174,14 @@ export interface TaughtWord {
  */
 export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: string | null): Promise<TaughtWord[]> {
   const [rows, cards, nextDay] = await Promise.all([
-    db.getAllAsync<{ id: string }>(
-      `SELECT w.id FROM words w
+    // Only words with an answer; those with a card are the taught ones.
+    db.getAllAsync<{ id: string; last_answered_at: string }>(
+      `SELECT w.id, MAX(e.answered_at) AS last_answered_at
+       FROM words w
+       JOIN review_events e ON e.word_id = w.id
        LEFT JOIN word_parts p ON p.id = w.part_id
        WHERE w.deleted_at IS NULL AND (? IS NULL OR p.group_id = ?)
+       GROUP BY w.id
        ORDER BY w.pack_id, w.position`,
       [groupId, groupId],
     ),
@@ -183,8 +189,9 @@ export async function loadTaughtWords(db: SqlDatabase, now: Date, groupId: strin
     loadNextDayWords(db, localDateOf(now)),
   ]);
   const nextDayIds = new Set(nextDay.map((word) => word.word_id));
-  return rows.flatMap(({ id }) => {
+  return rows.flatMap(({ id, last_answered_at: lastAnsweredAt }) => {
     const card = cards.get(id);
-    return card === undefined ? [] : [{ wordId: id, card, waiting: isDue(card, now) || nextDayIds.has(id) }];
+    if (card === undefined) return [];
+    return [{ wordId: id, card, waiting: isDue(card, now) || nextDayIds.has(id), lastAnsweredAt }];
   });
 }

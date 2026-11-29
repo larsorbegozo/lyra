@@ -880,8 +880,8 @@ when their features exist; until then they are left out, not shown empty.
   - Two ways in, one mode: "Repasar este grupo" on a group's screen (§9, built first) and Home's Repaso row (all the
     pack's taught words, built after).
   - Only words already taught or checked; Repaso never introduces a word, so it has no GameCard introductions.
-  - Up to 10 items: the words Aprender would ask today first, then those most likely to be forgotten. Games are chosen
-    as for reviews; mistakes come back as retries, as in Aprender.
+  - Up to 10 items: the words Aprender would ask today first, then the longest unseen, so "Repasar otra vez" brings
+    other words. Games are chosen as for reviews; mistakes come back as retries, as in Aprender.
   - A word Aprender would not ask today is practice only: it moves no star, earns nothing toward a key and does not
     count for today's goal. The learner is told this once, on the results, never during the session: the session itself
     looks and feels exactly like Aprender's reviews (same header, games, feedback and haptics).

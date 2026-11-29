@@ -239,6 +239,16 @@ describe('session runner: Repaso', () => {
     expect((await runner.begin({ kind: 'repaso', groupId: null })).queue.map((item) => item.purpose)).toEqual(['study', 'study']);
   });
 
+  it('brings other words in the next round of the day, once practice has asked some', async () => {
+    const { runner, clock, taught } = await taughtWords(12);
+    clock.at = new Date('2026-02-01T18:00:00.000Z');
+    const first = await runner.begin({ kind: 'repaso', groupId: null });
+    await play(runner, clock, first);
+    const second = await runner.begin({ kind: 'repaso', groupId: null });
+    const asked = new Set(first.queue.map((item) => item.wordId));
+    expect(second.queue.slice(0, taught.length - asked.size).every((item) => !asked.has(item.wordId))).toBe(true);
+  });
+
   it('asks only the taught words of the group asked for', async () => {
     const { runner, db, taught } = await taughtWords();
     const groupId = await groupOf(db, taught[0]!);

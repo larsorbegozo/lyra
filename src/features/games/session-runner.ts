@@ -60,7 +60,7 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
     if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
     const taught = await loadTaughtWords(db, at, plan.groupId);
     return planRepaso(
-      taught.map(({ wordId, card, waiting }) => ({ wordId, waiting, retrievability: scheduler.retrievability(card, at) })),
+      taught.map(({ card, ...word }) => ({ ...word, retrievability: scheduler.retrievability(card, at) })),
     );
   };
   return {
