@@ -1,3 +1,4 @@
+import type { RunAnswer } from '@/core/contrarreloj';
 import type { CardPhase, CardState, Rating, ReviewEvent, SchedulerMemory } from '@/core/learning';
 
 import type { SqlDatabase } from './sql-database';
@@ -27,6 +28,7 @@ interface EventRow {
   target_language: string;
   learner_language: string;
   pack_version: number;
+  run_id: string | null;
 }
 
 const PHASES: readonly CardPhase[] = ['new', 'learning', 'review', 'relearning'];
@@ -59,7 +61,7 @@ function parseMemory(raw: string, wordId: string): SchedulerMemory {
 }
 
 const EVENT_COLUMNS = `id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date,
-  device_id, target_language, learner_language, pack_version`;
+  device_id, target_language, learner_language, pack_version, run_id`;
 
 function cardFromRow(row: CardRow): CardState {
   return {
@@ -88,6 +90,7 @@ function eventFromRow(row: EventRow): ReviewEvent {
     targetLanguage: row.target_language,
     learnerLanguage: row.learner_language,
     packVersion: row.pack_version,
+    ...(row.run_id === null ? {} : { runId: row.run_id }),
   };
 }
 
@@ -182,7 +185,7 @@ export async function saveUnratedAnswer(db: SqlDatabase, event: ReviewEvent): Pr
 /** Appends one review event. Callers wrap it in a transaction together with the card it changes. */
 export async function insertEvent(db: SqlDatabase, event: ReviewEvent): Promise<void> {
   await db.runAsync(
-    `INSERT INTO review_events (${EVENT_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO review_events (${EVENT_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       event.id,
       event.wordId,
@@ -197,6 +200,7 @@ export async function insertEvent(db: SqlDatabase, event: ReviewEvent): Promise<
       event.targetLanguage,
       event.learnerLanguage,
       event.packVersion,
+      event.runId ?? null,
     ],
   );
 }
@@ -227,6 +231,15 @@ export async function listEventsOfDate(db: SqlDatabase, localDate: string): Prom
     localDate,
   ]);
   return rows.map(eventFromRow);
+}
+
+/** Every answer given in a timed run, finished or not: what scores and records are derived from. */
+export async function listRunAnswers(db: SqlDatabase): Promise<RunAnswer[]> {
+  const rows = await db.getAllAsync<{ run_id: string; correct: number }>(
+    'SELECT run_id, correct FROM review_events WHERE run_id IS NOT NULL',
+    [],
+  );
+  return rows.map((row) => ({ runId: row.run_id, correct: row.correct === 1 }));
 }
 
 /** Every cached card, keyed by word id. */

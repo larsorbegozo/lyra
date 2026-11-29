@@ -26,10 +26,13 @@ interface ServerStudySession {
   device_id: string;
   target_language: string;
   learner_language: string;
+  timed_clock: string | null;
+  timed_format: string | null;
+  timed_seed: string | null;
 }
 
 const SERVER_COLUMNS =
-  'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language, received_at';
+  'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language, timed_clock, timed_format, timed_seed, received_at';
 
 const toServerStudySession = (session: FinishedSession): ServerStudySession => ({
   id: session.id,
@@ -40,6 +43,9 @@ const toServerStudySession = (session: FinishedSession): ServerStudySession => (
   device_id: session.deviceId,
   target_language: session.targetLanguage,
   learner_language: session.learnerLanguage,
+  timed_clock: session.run?.clock ?? null,
+  timed_format: session.run?.format ?? null,
+  timed_seed: session.run?.seed ?? null,
 });
 
 export function sendStudySessionsToSupabase(client: StudySessionsClient): SendStudySessions {

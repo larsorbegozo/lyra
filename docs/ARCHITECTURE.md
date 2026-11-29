@@ -252,8 +252,8 @@ session, so it is stored where finished sessions already are, with no second tab
   tries only). A run that was closed or left early, or stored no answer, writes no row, like a session left halfway.
 - **`review_events.run_id`**, a new nullable column: the id of the run an answer belongs to, which is the id its
   `study_sessions` row takes if the run finishes. Null for every other answer. There is no foreign key: answers are stored
-  and uploaded before the row exists, and a run left early never gets one. It is set in `src/data` when the answer is
-  saved; `ReviewEvent` in `src/core/learning` gains the optional field and nothing there reads it.
+  and uploaded before the row exists, and a run left early never gets one. Whoever runs the clock puts it on the event
+  it saves; `ReviewEvent` in `src/core/learning` has the optional field and nothing there reads it.
 - **Derived, never stored:** a run's score is the number of right events with its `run_id`; the personal record of a
   clock, format and language pair is the best score among its finished runs. A pure function in `src/core/contrarreloj`
   computes both from rows. No record is cached; if one ever is, it is rebuilt from the rows.
@@ -289,8 +289,9 @@ rules, from the whole pack.
   seeded planner of the word order and Sí o no cards, on the repeatable randomness of `src/core/random` (also used by the
   constellations and quests). Tests prove the same seed gives the same run, the Recarga clock
   ends where its replay says, and a record is the best score of its clock, format and pair.
-- `src/data`: the migration (`review_events.run_id`, the `study_sessions` columns), saving them, reading finished runs, and
-  carrying the new fields through sync and restore.
+- `src/data` (built): the migration (`review_events.run_id`, the `study_sessions` columns), saving them (an answer's
+  `runId` and a session's `run`), reading finished runs, and carrying the new fields through sync and restore. The server
+  migration must be applied before an app with this code syncs, since it sends and reads the new columns.
 - `src/features/contrarreloj`: the card on Home, the setup screen, the run screen with its three boards, and the results.
   `src/app/contrarreloj` holds its route files only.
 
@@ -358,8 +359,8 @@ motion, the A22 5G at 60 fps).
 - **cards**: one per word the learner studies, holding derived FSRS state (rebuildable from events).
 - **review_events**, append-only: id (UUIDv7 from the device), card/word id, exercise type, rating (null for a placement
   test answer, which schedules nothing), correct, hints,
-  response time, `answered_at`, local date, device id, pack version, and (once Contrarreloj is built) the nullable
-  `run_id` of the timed run it belongs to.
+  response time, `answered_at`, local date, device id, pack version, and the nullable `run_id` of the timed run it belongs
+  to (Contrarreloj).
 
 ## Placement test (decided by Lars; built 27 November 2026, on word groups since 28 November 2026)
 

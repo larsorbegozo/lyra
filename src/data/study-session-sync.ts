@@ -6,6 +6,7 @@ import { UPLOAD_BATCH_SIZE, uploadInBatches } from './event-upload';
 import { serverRow } from './server-row';
 import type { SqlDatabase } from './sql-database';
 import { insertStudySession, listUnuploadedStudySessions, markStudySessionsUploaded } from './study-session-repository';
+import { timedRun } from './timed-run';
 
 /** Hands finished sessions to the server and resolves once the server has them. Rejects when it could not. */
 export type SendStudySessions = (sessions: readonly FinishedSession[]) => Promise<void>;
@@ -27,7 +28,7 @@ export function uploadPendingStudySessions(
 
 /** Checks a finished session from the server before it is trusted. Throws when anything is off. */
 export function parseServerStudySession(row: unknown): FinishedSession {
-  const { text, whole, timestamp, localDate } = serverRow(row, 'a study session');
+  const { field, text, whole, timestamp, localDate } = serverRow(row, 'a study session');
   return {
     id: text('id'),
     startedAt: timestamp('started_at'),
@@ -37,6 +38,7 @@ export function parseServerStudySession(row: unknown): FinishedSession {
     deviceId: text('device_id'),
     targetLanguage: text('target_language'),
     learnerLanguage: text('learner_language'),
+    ...timedRun(field('timed_clock'), field('timed_format'), field('timed_seed')),
   };
 }
 

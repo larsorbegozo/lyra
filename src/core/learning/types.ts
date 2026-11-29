@@ -53,6 +53,8 @@ export interface ReviewEvent {
   learnerLanguage: string;
   /** Version of the word's pack when the answer was given. Word ids are stable across versions. */
   packVersion: number;
+  /** The timed run the answer belongs to (Contrarreloj), absent for every other answer. Nothing here reads it. */
+  runId?: string;
 }
 
 export type CardPhase = 'new' | 'learning' | 'review' | 'relearning';

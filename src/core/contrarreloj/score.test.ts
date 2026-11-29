@@ -3,12 +3,12 @@ import type { FinishedRun, RunAnswer, RunCategory } from './score';
 
 const category: RunCategory = { clock: 'fixed-60', format: 'format-a', targetLanguage: 'de', learnerLanguage: 'fr' };
 const run = (id: string, changes: Partial<RunCategory> = {}): FinishedRun => ({ ...category, ...changes, id });
-const answers = (runId: string | null, right: number, wrong = 0): RunAnswer[] =>
+const answers = (runId: string | undefined, right: number, wrong = 0): RunAnswer[] =>
   Array.from({ length: right + wrong }, (_, i) => ({ runId, correct: i < right }));
 
 describe('scores and records', () => {
   it('scores a run as its right answers', () => {
-    const rows = [...answers('r1', 3, 2), ...answers('r2', 5), ...answers(null, 9)];
+    const rows = [...answers('r1', 3, 2), ...answers('r2', 5), ...answers(undefined, 9)];
     expect(runScores(rows)).toEqual(new Map([['r1', 3], ['r2', 5]]));
   });
 
@@ -27,7 +27,7 @@ describe('scores and records', () => {
       ...['clock', 'format', 'target', 'learner'].flatMap((id) => answers(id, 20)),
       // A run left early has answers and no row in `runs`.
       ...answers('left-early', 30),
-      ...answers(null, 40),
+      ...answers(undefined, 40),
     ];
     expect(personalRecord(runs, rows, category)).toBe(7);
   });

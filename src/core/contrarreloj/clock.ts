@@ -1,8 +1,9 @@
 // The clock of a timed run (docs/ARCHITECTURE.md, Contrarreloj). It is never stored: it follows from when the run
 // started, its rules and its answers, and time changes only when an answer is stored.
 
-/** Which clock the learner chose. Stored on a finished run, so never renamed once shipped. */
-export type TimedClock = 'fixed-60' | 'refill';
+/** The clocks a learner can choose. Stored on a finished run, so never renamed once shipped. */
+export const TIMED_CLOCKS = ['fixed-60', 'refill'] as const;
+export type TimedClock = (typeof TIMED_CLOCKS)[number];
 
 /** A clock as numbers. The feature says which values each clock and format use; nothing here knows a format. */
 export interface ClockRules {

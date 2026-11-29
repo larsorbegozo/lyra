@@ -28,6 +28,7 @@ export function parseServerEvent(row: unknown): ReviewEvent {
   if (rating === undefined) throw new Error('Event field "rating" is not a known rating.');
   if (typeof field('correct') !== 'boolean') throw new Error('Event field "correct" is not true or false.');
   return {
+    ...(field('run_id') == null ? {} : { runId: text('run_id') }),
     id: text('id'),
     wordId: text('word_id'),
     exerciseType: text('exercise_type'),

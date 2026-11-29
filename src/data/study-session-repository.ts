@@ -1,6 +1,8 @@
+import type { FinishedRun } from '@/core/contrarreloj';
 import type { FinishedSession } from '@/core/session';
 
 import type { SqlDatabase } from './sql-database';
+import { timedRun } from './timed-run';
 import { withWriteTransaction } from './write-transaction';
 
 // The sessions the learner finished (`study_sessions`). Rows are only added; `uploaded_at` is set once the server has one.
@@ -14,9 +16,13 @@ interface StudySessionRow {
   device_id: string;
   target_language: string;
   learner_language: string;
+  timed_clock: string | null;
+  timed_format: string | null;
+  timed_seed: string | null;
 }
 
-const COLUMNS = 'id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language';
+const COLUMNS = `id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language,
+  timed_clock, timed_format, timed_seed`;
 
 const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
   id: row.id,
@@ -27,11 +33,12 @@ const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
   deviceId: row.device_id,
   targetLanguage: row.target_language,
   learnerLanguage: row.learner_language,
+  ...timedRun(row.timed_clock, row.timed_format, row.timed_seed),
 });
 
 /** Adds a session. An id already stored is left as it is, so reading the same one from the server twice is harmless. */
 export async function insertStudySession(db: SqlDatabase, session: FinishedSession): Promise<void> {
-  await db.runAsync(`INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`, [
+  await db.runAsync(`INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`, [
     session.id,
     session.startedAt,
     session.completedAt,
@@ -40,6 +47,9 @@ export async function insertStudySession(db: SqlDatabase, session: FinishedSessi
     session.deviceId,
     session.targetLanguage,
     session.learnerLanguage,
+    session.run?.clock ?? null,
+    session.run?.format ?? null,
+    session.run?.seed ?? null,
   ]);
 }
 
@@ -73,6 +83,17 @@ export async function listRecentSessionEnds(
     [limit],
   );
   return rows.map((row) => ({ localDate: row.local_date, completedAt: row.completed_at }));
+}
+
+/** Every finished timed run: what personal records are taken from (`personalRecord`). */
+export async function listFinishedRuns(db: SqlDatabase): Promise<FinishedRun[]> {
+  const rows = await db.getAllAsync<StudySessionRow>(
+    `SELECT ${COLUMNS} FROM study_sessions WHERE timed_clock IS NOT NULL`,
+    [],
+  );
+  return rows.map(sessionFromRow).flatMap(({ id, run, targetLanguage, learnerLanguage }) =>
+    run ? [{ id, clock: run.clock, format: run.format, targetLanguage, learnerLanguage }] : [],
+  );
 }
 
 /** The oldest sessions the server has not received, at most `limit`. */

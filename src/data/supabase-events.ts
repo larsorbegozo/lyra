@@ -31,6 +31,7 @@ interface ServerEvent {
   target_language: string;
   learner_language: string;
   pack_version: number;
+  run_id: string | null;
 }
 
 function toServerEvent(event: ReviewEvent): ServerEvent {
@@ -48,6 +49,7 @@ function toServerEvent(event: ReviewEvent): ServerEvent {
     target_language: event.targetLanguage,
     learner_language: event.learnerLanguage,
     pack_version: event.packVersion,
+    run_id: event.runId ?? null,
   };
 }
 
@@ -65,7 +67,7 @@ export function sendEventsToSupabase(client: EventsClient): SendEvents {
 }
 
 const SERVER_COLUMNS =
-  'id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date, device_id, target_language, learner_language, pack_version, received_at';
+  'id, word_id, exercise_type, rating, correct, hints_used, response_time_ms, answered_at, local_date, device_id, target_language, learner_language, pack_version, run_id, received_at';
 
 /** Reads the signed-in account's events after a cursor (`selectAfter`). */
 export function fetchEventsFromSupabase(client: EventsClient): FetchPage {

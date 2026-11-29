@@ -374,4 +374,21 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN example_slow_audio_uri TEXT;
     `,
   },
+  {
+    version: 20,
+    sql: `
+      -- Contrarreloj (docs/ARCHITECTURE.md): the timed run an answer belongs to, null for every other answer. There is no
+      -- foreign key: a run left early has answers and no row.
+      ALTER TABLE review_events ADD COLUMN run_id TEXT;
+
+      -- A finished run is a study session with these set, all three or none. They are as unchangeable as the rest.
+      ALTER TABLE study_sessions ADD COLUMN timed_clock TEXT CHECK (timed_clock IN ('fixed-60', 'refill'));
+      ALTER TABLE study_sessions ADD COLUMN timed_format TEXT;
+      ALTER TABLE study_sessions ADD COLUMN timed_seed TEXT;
+      DROP TRIGGER study_sessions_no_update;
+      CREATE TRIGGER study_sessions_no_update BEFORE UPDATE OF id, started_at, completed_at, local_date, answers,
+        device_id, target_language, learner_language, timed_clock, timed_format, timed_seed ON study_sessions
+      BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
+    `,
+  },
 ];
