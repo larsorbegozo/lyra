@@ -469,6 +469,16 @@ keys"); apart from the screen inside a group, the rest of this section describes
   star or a word opens it. A closed part's words are in neither the screen nor its labels.
 - **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
 
+**Repasar este grupo** (decided by Lars, 28 November 2026; not built; Repaso in §14):
+
+- A `secondary` button under the key progress, "Repasar este grupo", shown once any word of the group has been taught
+  or checked; before that it is left out, not shown disabled. It sits under "Abrir parte N · 1 llave" when both show,
+  so the screen keeps one primary action.
+- It practises the group's taught words of every open part, not only the part in view (the parts are pages of one
+  group, and a 10-item session would often not fill from one part).
+- Its results show the group's part the session brightened most, as Aprender's do (§14, Session results); practice-only
+  answers brighten nothing, so a Repaso of only those shows the part with no reveal.
+
 **Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
 28 November 2026)
 
@@ -827,7 +837,8 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), daily goal progress. Nothing else above the fold.
+words, quiet), daily goal progress. Nothing else above the fold. The Repaso row starts a Repaso of the whole pack's taught
+words (§14, Session; decided 28 November 2026, built after a group's "Repasar este grupo").
 
 **Night (27 November 2026):** Home is a night screen (§2): the constellation floats on the screen's star field with no card.
 
@@ -864,6 +875,18 @@ when their features exist; until then they are left out, not shown empty.
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
   (10 / 20 / 30). After the last item, "Otra sesión" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
+  **Decided by Lars (28 November 2026; not built; rules in `docs/ARCHITECTURE.md`, "Repaso"):**
+  - Two ways in, one mode: "Repasar este grupo" on a group's screen (§9, built first) and Home's Repaso row (all the
+    pack's taught words, built after).
+  - Only words already taught or checked; Repaso never introduces a word, so it has no GameCard introductions.
+  - Up to 10 items: the words Aprender would ask today first, then those most likely to be forgotten. Games are chosen
+    as for reviews; mistakes come back as retries, as in Aprender.
+  - A word Aprender would not ask today is practice only: it moves no star, earns nothing toward a key and does not
+    count for today's goal. The learner is told this once, on the results, never during the session: the session itself
+    looks and feels exactly like Aprender's reviews (same header, games, feedback and haptics).
+  - Copy (es): the session header's title "Repaso"; the results' title "Repaso completo"; when any answer was practice
+    only, one caption under the score, "Las palabras que aún no tocaban se practican sin contar para la meta ni las
+    llaves."; the second button "Repasar otra vez" (instead of "Otra sesión"), shown while words qualify.
 - Each item is shown through a game chosen by the session runner from the word's state; the learner doesn't pick games.
   The game registry (`src/features/games/registry.ts`) lists games in order of preference; each item gets the first game that serves
   its role (new, review or retry) and can show the word, and a round takes the following items that get the same game.
