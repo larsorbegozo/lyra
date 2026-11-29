@@ -26,9 +26,15 @@ jest.mock('@/features/auth/use-supabase-client', () => ({ useSupabaseClient: () 
 jest.mock('@/features/games/study-session-screen', () => {
   const { Pressable, Text } = jest.requireActual<typeof import('react-native')>('react-native');
   return {
-    StudySessionScreen: ({ guided }: { guided: import('@/features/games/study-session-screen').GuidedSession }) => (
+    StudySessionScreen: ({
+      plan,
+      guided,
+    }: {
+      plan: import('@/features/games/session-runner').SessionPlan;
+      guided: import('@/features/games/study-session-screen').GuidedSession;
+    }) => (
       <>
-        <Text>{`session of ${guided.size}`}</Text>
+        <Text>{`session of ${plan.kind === 'aprender' ? plan.size : 'repaso'}`}</Text>
         {(['onClose', 'onResults', 'onContinue'] as const).map((name) => (
           <Pressable key={name} accessibilityRole="button" accessibilityLabel={name} onPress={guided[name]}>
             <Text>{name}</Text>

@@ -102,7 +102,7 @@ describe('HomeScreen', () => {
     const db = await database(true);
     const past = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
     const runner = await openSessionRunner({ db, now: () => past });
-    let session = await runner.begin(3);
+    let session = await runner.begin({ kind: 'aprender', size: 3 });
     for (const item of [...session.queue]) {
       session = await runner.submit(session, {
         wordId: item.wordId,
@@ -127,7 +127,7 @@ describe('HomeScreen', () => {
   /** Answers `count` words today in a session of `size`, finishing it when all were answered. */
   async function studyToday(db: SqlDatabase, size: number, count: number) {
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    let session = await runner.begin(size);
+    let session = await runner.begin({ kind: 'aprender', size: size });
     for (const item of session.queue.slice(0, count)) {
       session = await runner.submit(session, {
         wordId: item.wordId,

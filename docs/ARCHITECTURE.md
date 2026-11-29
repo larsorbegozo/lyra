@@ -180,7 +180,7 @@ today is answered there without a rating, so it is never a shortcut to keys or t
   (the OS secure source), so no crypto library is needed. The device id is made once and kept in `device_meta`.
   `local_date` is the device's calendar date at the moment of the answer.
 
-## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; core built, no screen yet)
+## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; built from a group 29 November 2026)
 
 What the learner sees is in `design/DESIGN.md` §14 ("Session (Aprender and Repaso)") and §9 ("Inside a group"). Repaso
 is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Home's Repaso row
@@ -210,9 +210,11 @@ answer). New words still come only from open parts through Aprender, so keys kee
   `placement-test`); nothing in `src/core` needs to tell them apart. Nothing new is stored or synced, so neither a migration nor the privacy policy changes.
 
 **Planning** (pure, in `src/core/session`, beside `planSession`): from the eligible words of the group (or the pack), at
-most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, then the rest
-ranked by how likely they are to be forgotten now (lowest retrievability first, computed in the scheduler wrapper,
-which stays the only place that reads the scheduler's numbers), ties in teaching order. A wrong first try comes back
+most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, the most likely
+forgotten first (lowest retrievability, computed in the scheduler wrapper, which stays the only place that reads the
+scheduler's numbers). The rest follow, the longest unseen first (last answer of any kind), then the most likely
+forgotten, then teaching order: a practice answer moves no card, so without this every round of the day would ask the
+same words (found on the simulator, 29 November 2026). A wrong first try comes back
 once as a retry, as in Aprender; retries store nothing. With no eligible word there is no session (the entry shows its
 empty state instead).
 

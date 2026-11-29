@@ -114,6 +114,14 @@ function GroupContent() {
               />
             )}
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
+            {/* The whole group's taught words, not only this part's (design/DESIGN.md §9, "Repasar este grupo"). */}
+            {group.parts.some((candidate) => candidate.lit > 0) && (
+              <Button
+                variant="secondary"
+                label={t('group.repaso')}
+                onPress={() => router.push({ pathname: '/repaso', params: { group: id } })}
+              />
+            )}
             <View style={styles.words}>
               {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
               {part.entries.map((entry, place) => (

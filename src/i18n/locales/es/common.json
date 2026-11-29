@@ -340,7 +340,8 @@
     "keyProgress": "Hacia la llave: {{done}} de {{total}}",
     "openPart": "Abrir parte {{part}} · 1 llave",
     "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
-    "openPartFree": "Abrir parte {{part}} · gratis"
+    "openPartFree": "Abrir parte {{part}} · gratis",
+    "repaso": "Repasar este grupo"
   },
   "keys": {
     "title": "Abrir una parte",
@@ -472,5 +473,12 @@
     "offerNote": "Un aviso a la hora en que sueles estudiar. Puedes cambiarlo en Ajustes.",
     "offerYes": "Sí, recuérdame",
     "offerNo": "Ahora no"
+  },
+  "repaso": {
+    "complete": "Repaso completo",
+    "again": "Repasar otra vez",
+    "practiceNote": "Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.",
+    "emptyTitle": "Nada que repasar",
+    "empty": "Cuando aprendas palabras, podrás repasarlas aquí."
   }
 }

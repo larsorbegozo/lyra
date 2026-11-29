@@ -22,8 +22,8 @@ import type { GameRound } from './game';
 import { planRound } from './plan-round';
 import { GAMES } from './registry';
 import { openSessionRunner } from './session-runner';
-import type { SessionRunner } from './session-runner';
-import { summarizeSession } from './session-summary';
+import type { SessionPlan, SessionRunner } from './session-runner';
+import { focusOnWord, summarizeSession } from './session-summary';
 import type { SessionSummary } from './session-summary';
 
 /** Pack words outside the session that games can use as distractors or unrated fillers. */
@@ -37,9 +37,16 @@ export type StudyPhase =
   | { kind: 'play'; round: GameRound; roundNumber: number }
   /**
    * `summary` is null when the sky could not be read, and `day` when the session could not be recorded or read back: the
-   * results then leave that part out.
+   * results then leave that part out. `practiceOnly` is true when an answer was stored without a rating (Repaso).
    */
-  | { kind: 'results'; correct: number; total: number; summary: SessionSummary | null; day: DayResult | null };
+  | {
+      kind: 'results';
+      correct: number;
+      total: number;
+      summary: SessionSummary | null;
+      day: DayResult | null;
+      practiceOnly: boolean;
+    };
 
 export interface StudySession {
   phase: StudyPhase;
@@ -53,7 +60,7 @@ export interface StudySession {
   onCannotListen: () => void;
   /** Whether a new word's recording plays by itself on its card (Ajustes). */
   newWordAudio: boolean;
-  /** Starts another session (the results screen's "Seguir"). */
+  /** Starts another session of the same plan (the results screen's second button). */
   restart: () => void;
 }
 
@@ -71,6 +78,8 @@ interface Live {
   listening: boolean;
   /** The first answer to each word, for the results screen. */
   firstAnswers: Map<string, boolean>;
+  /** The words whose answer is practice only: stored without a rating, so it moves nothing (Repaso). */
+  practiceOnly: Set<string>;
   /** The open parts as the session found them, for the results screen to show what the session changed. */
   skyBefore: PartsSky | null;
   /** Answers are saved one after another, in the order they were given. */
@@ -89,15 +98,16 @@ async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
 }
 
 /**
- * Runs an Aprender session (design/DESIGN.md §14): plans rounds from the session queue, introduces new words, saves
- * each first attempt through the session runner and ends on the results. The screen only renders the phase.
- * `size` is the number of items to plan, instead of the learner's session size.
+ * Runs an Aprender session or a Repaso (design/DESIGN.md §14): plans rounds from the session queue, introduces new
+ * words, saves each first attempt through the session runner and ends on the results. The screen only renders the phase.
+ * `initialPlan` is read once: changing it later starts nothing.
  */
-export function useStudySession(db: SqlDatabase, size?: number): StudySession {
+export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): StudySession {
   const { fontScale } = useWindowDimensions();
   const [phase, setPhase] = useState<StudyPhase>({ kind: 'loading' });
   const [session, setSession] = useState<SessionState>(() => startSession([]));
   const [newWordAudio, setNewWordAudio] = useState(true);
+  const [plan] = useState(initialPlan);
   const live = useRef<Live>({
     runner: null,
     session: startSession([]),
@@ -108,6 +118,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     introduced: new Set(),
     listening: true,
     firstAnswers: new Map(),
+    practiceOnly: new Set(),
     skyBefore: null,
     saving: Promise.resolve(),
     roundNumber: 0,
@@ -130,18 +141,26 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
       console.error('The finished session could not be recorded or read back.', error);
     }
     const answers = [...state.firstAnswers.values()];
-    const skyAfter = state.skyBefore === null ? null : await readSky(db);
+    const asked = [...state.firstAnswers.keys()];
+    const read = state.skyBefore === null ? null : await readSky(db);
+    // A Repaso has no part being studied: with nothing brightened, it shows the part of the first word it asked.
+    const skyAfter = read !== null && plan.kind === 'repaso' ? focusOnWord(read, asked[0]) : read;
     const summary =
-      state.skyBefore === null || skyAfter === null
-        ? null
-        : summarizeSession(state.skyBefore, skyAfter, [...state.firstAnswers.keys()]);
-    setPhase({ kind: 'results', correct: answers.filter(Boolean).length, total: answers.length, summary, day });
+      state.skyBefore === null || skyAfter === null ? null : summarizeSession(state.skyBefore, skyAfter, asked);
+    setPhase({
+      kind: 'results',
+      correct: answers.filter(Boolean).length,
+      total: answers.length,
+      summary,
+      day,
+      practiceOnly: asked.some((wordId) => state.practiceOnly.has(wordId)),
+    });
     // A streak milestone has its own, brighter phrase; either way there is one haptic.
     giveFeedback(day?.streak.kind === 'milestone' ? 'milestone' : 'sessionComplete');
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();
-  }, [db]);
+  }, [db, plan]);
 
   const advance = useCallback(() => {
     const state = live.current;
@@ -169,7 +188,7 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
   const start = useCallback(async () => {
     const state = live.current;
     state.runner ??= await openSessionRunner({ db, now: () => new Date() });
-    const next = await state.runner.begin(size);
+    const next = await state.runner.begin(plan);
     if (next.queue.length === 0) {
       setPhase({ kind: 'empty' });
       return;
@@ -187,12 +206,13 @@ export function useStudySession(db: SqlDatabase, size?: number): StudySession {
     state.allWords = allWords;
     state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
     state.firstAnswers = new Map();
+    state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated').map((item) => item.wordId));
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
     state.skyBefore = await readSky(db);
     setSession(next);
     advance();
-  }, [db, size, advance]);
+  }, [db, plan, advance]);
 
   useEffect(() => {
     start().catch(fail);

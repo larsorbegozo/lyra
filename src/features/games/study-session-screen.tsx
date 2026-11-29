@@ -19,6 +19,7 @@ import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { SessionResults } from './session-results';
+import type { SessionPlan } from './session-runner';
 import { RevealSheetContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
 
@@ -26,8 +27,6 @@ const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 
 /** A session that is a step of something else, such as onboarding's first one. */
 export interface GuidedSession {
-  /** Items to plan, instead of the learner's session size. */
-  size: number;
   onClose: () => void;
   /** Called when the results appear. Must be stable. */
   onResults: () => void;
@@ -35,17 +34,26 @@ export interface GuidedSession {
   onContinue: () => void;
 }
 
+const APRENDER: SessionPlan = { kind: 'aprender' };
+
+/** The words that differ between an Aprender session and a Repaso (design/DESIGN.md §14). */
+const COPY = {
+  aprender: { complete: 'study.complete', more: 'study.more', emptyTitle: 'study.emptyTitle', empty: 'study.empty' },
+  repaso: { complete: 'repaso.complete', more: 'repaso.again', emptyTitle: 'repaso.emptyTitle', empty: 'repaso.empty' },
+} as const;
+
 /**
- * An Aprender session (design/DESIGN.md §14). `useStudySession` runs it; this screen renders each phase. Every answer
- * is saved as it is given, so closing never loses one and needs no confirmation.
+ * An Aprender session or a Repaso (design/DESIGN.md §14). `useStudySession` runs it; this screen renders each phase.
+ * Every answer is saved as it is given, so closing never loses one and needs no confirmation.
  */
-export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
+export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: SessionPlan; guided?: GuidedSession }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const clips = useWordClips();
-  const study = useStudySession(db, guided?.size);
+  const study = useStudySession(db, plan);
+  const copy = COPY[plan.kind];
   const { phase } = study;
   const onResults = guided?.onResults;
   useEffect(() => {
@@ -84,6 +92,8 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         >
           <Animated.View entering={enter} style={styles.results}>
             <SessionResults
+              title={t(copy.complete)}
+              note={phase.practiceOnly ? t('repaso.practiceNote') : null}
               correct={phase.correct}
               total={phase.total}
               summary={phase.summary}
@@ -97,7 +107,7 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
                 ) : (
                   <>
                     <Button variant="primary" label={t('study.done')} onPress={close} />
-                    <Button variant="secondary" label={t('study.more')} onPress={study.restart} />
+                    <Button variant="secondary" label={t(copy.more)} onPress={study.restart} />
                   </>
                 )
               }
@@ -160,10 +170,10 @@ export function StudySessionScreen({ guided }: { guided?: GuidedSession }) {
         {phase.kind === 'empty' && (
           <View style={styles.stack}>
             <ThemedText variant="title" accessibilityRole="header">
-              {t('study.emptyTitle')}
+              {t(copy.emptyTitle)}
             </ThemedText>
             <ThemedText variant="body" color="textMuted">
-              {t('study.empty')}
+              {t(copy.empty)}
             </ThemedText>
           </View>
         )}
