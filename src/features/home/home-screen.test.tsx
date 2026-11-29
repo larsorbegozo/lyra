@@ -164,4 +164,41 @@ describe('HomeScreen', () => {
     await show(db);
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
   });
+
+  it('leaves the Repaso row out until a word is taught', async () => {
+    await show(await database(true));
+    await screen.findByText('20 nuevas');
+    expect(screen.queryByRole('button', { name: /Repaso/ })).toBeNull();
+  });
+
+  it('counts the weak words on the Repaso row, and opens a Repaso of every word', async () => {
+    const db = await database(true);
+    // Answered wrong, so both words stay Aprendiendo.
+    const runner = await openSessionRunner({ db, now: () => new Date() });
+    let session = await runner.begin({ kind: 'aprender', size: 2 });
+    for (const item of [...session.queue]) {
+      session = await runner.submit(session, {
+        wordId: item.wordId,
+        exerciseType: 'word-match',
+        recallKind: 'recognition',
+        correct: false,
+        hintsUsed: 0,
+        responseTimeMs: 1000,
+      });
+    }
+
+    await show(db);
+    expect(await screen.findByText('2 palabras flojas')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: /Repaso/ }));
+    expect(router.push).toHaveBeenCalledWith('/repaso');
+  });
+
+  it('keeps the Repaso row when no word is weak', async () => {
+    const db = await database(true);
+    await studyToday(db, 2, 2);
+    await db.runAsync(`UPDATE cards SET phase = 'review', memory = json_set(memory, '$.stability', 30)`, []);
+
+    await show(db);
+    expect(await screen.findByText('Repasa tus palabras')).toBeOnTheScreen();
+  });
 });

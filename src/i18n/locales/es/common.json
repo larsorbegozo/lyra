@@ -479,6 +479,10 @@
     "again": "Repasar otra vez",
     "practiceNote": "Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.",
     "emptyTitle": "Nada que repasar",
-    "empty": "Cuando aprendas palabras, podrás repasarlas aquí."
+    "empty": "Cuando aprendas palabras, podrás repasarlas aquí.",
+    "row": "Repaso",
+    "weak_one": "{{count}} palabra floja",
+    "weak_other": "{{count}} palabras flojas",
+    "anytime": "Repasa tus palabras"
   }
 }

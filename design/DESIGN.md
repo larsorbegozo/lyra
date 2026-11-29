@@ -332,7 +332,7 @@ and doesn't take itself too seriously.
 
 Examples (es):
 
-- Empty Repaso: "Nada que repasar. Tu memoria está presumiendo."
+- Nothing to study: "No hay repasos pendientes ni palabras nuevas. Tu memoria está presumiendo."
 - Wrong answer: "Era **jacket**: chaqueta." (no joke)
 - Results, high accuracy: "18 de 20. Ya casi das miedo."
 - Streak lost: "Racha a cero. Tu mejor marca, 23 días, sigue ahí."
@@ -839,7 +839,13 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 From top: header (language switch, `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), daily goal progress. Nothing else above the fold. The Repaso row starts a Repaso of the whole pack's taught
-words (§14, Session; decided 28 November 2026, built after a group's "Repasar este grupo").
+words (§14, Session; decided 28 November 2026, built 29 November 2026).
+
+**The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
+`surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
+Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
+the session: a Repaso still asks in its own order (waiting words first, then the longest unseen). The row is left out
+until a word is taught.
 
 **Night (27 November 2026):** Home is a night screen (§2): the constellation floats on the screen's star field with no card.
 
@@ -876,9 +882,9 @@ when their features exist; until then they are left out, not shown empty.
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
   (10 / 20 / 30). After the last item, "Otra sesión" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
-  **Decided by Lars (28 November 2026; the group's way in built 29 November 2026; rules in `docs/ARCHITECTURE.md`, "Repaso"):**
+  **Decided by Lars (28 November 2026; built 29 November 2026; rules in `docs/ARCHITECTURE.md`, "Repaso"):**
   - Two ways in, one mode: "Repasar este grupo" on a group's screen (§9, built first) and Home's Repaso row (all the
-    pack's taught words, built after).
+    pack's taught words, built second; Home).
   - Only words already taught or checked; Repaso never introduces a word, so it has no GameCard introductions.
   - Up to 10 items: the words Aprender would ask today first, then the longest unseen, so "Repasar otra vez" brings
     other words. Games are chosen as for reviews; mistakes come back as retries, as in Aprender.
