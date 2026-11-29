@@ -22,6 +22,7 @@ import { Button } from '@/ui/button';
 import { setFeedbackEnabled } from '@/ui/feedback';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SegmentedControl } from '@/ui/segmented-control';
+import { SettingsCard } from '@/ui/settings-card';
 import { SwitchRow } from '@/ui/switch-row';
 import { applyThemeChoice, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -39,25 +40,24 @@ const THEME_LABELS = {
   dark: 'settings.themeDark',
 } as const;
 
+interface Choices {
+  preferences: Preferences;
+  goal: DailyGoal;
+  theme: ThemeChoice;
+}
+
 /** Ajustes (design/DESIGN.md §14): the daily goal, the theme, this phone's switches, the placement test and the way to the credits. */
 export function SettingsScreen() {
   const { t } = useTranslation();
-  const { colors, elevation, radius } = useTheme();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const [preferences, setPreferences] = useState<Preferences | null>(null);
+  const [choices, setChoices] = useState<Choices | null>(null);
   const [failed, setFailed] = useState(false);
-  const [goal, setGoal] = useState<DailyGoal | null>(null);
-
-  const [themeChoice, setThemeChoice] = useState<ThemeChoice | null>(null);
 
   useEffect(() => {
     Promise.all([loadPreferences(db), loadDailyGoal(db), loadThemeChoice(db)]).then(
-      ([loadedPreferences, loadedGoal, loadedTheme]) => {
-        setThemeChoice(loadedTheme);
-        setPreferences(loadedPreferences);
-        setGoal(loadedGoal);
-      },
+      ([preferences, goal, theme]) => setChoices({ preferences, goal, theme }),
       (error: unknown) => {
         console.error('The settings could not be read.', error);
         setFailed(true);
@@ -65,30 +65,26 @@ export function SettingsScreen() {
     );
   }, [db]);
 
-  const reportSaving = (saving: Promise<void>) => {
+  /** Shows the choice at once and saves it behind. */
+  const choose = (changed: Partial<Choices>, saving: Promise<void>) => {
+    setChoices((current) => current && { ...current, ...changed });
     saving.catch((error: unknown) => {
       console.error('The setting could not be saved.', error);
       setFailed(true);
     });
   };
 
-  const changeGoal = (next: DailyGoal) => {
-    setGoal(next);
-    reportSaving(saveDailyGoal(db, next, new Date()));
+  const changeGoal = (goal: DailyGoal) => choose({ goal }, saveDailyGoal(db, goal, new Date()));
+
+  const changeTheme = (theme: ThemeChoice) => {
+    applyThemeChoice(theme);
+    choose({ theme }, saveThemeChoice(db, theme, new Date()));
   };
 
-  const changeTheme = (next: ThemeChoice) => {
-    setThemeChoice(next);
-    applyThemeChoice(next);
-    reportSaving(saveThemeChoice(db, next, new Date()));
-  };
-
-  const change = (name: keyof Preferences, on: boolean) => {
-    if (preferences === null) return;
-    const next = { ...preferences, [name]: on };
-    setPreferences(next);
-    setFeedbackEnabled(next);
-    reportSaving(savePreference(db, name, on, new Date()));
+  const changeSwitch = (current: Preferences, name: keyof Preferences, on: boolean) => {
+    const preferences = { ...current, [name]: on };
+    setFeedbackEnabled(preferences);
+    choose({ preferences }, savePreference(db, name, on, new Date()));
   };
 
   return (
@@ -97,51 +93,43 @@ export function SettingsScreen() {
       <ScreenHeader title={t('settings.title')} closeLabel={t('settings.back')} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
-        {goal !== null && (
-          <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
-            <ThemedText variant="title">{t('settings.goal')}</ThemedText>
-            <ThemedText variant="caption" color="textMuted">
-              {t('settings.goalNote')}
-            </ThemedText>
+        {choices !== null && (
+          <SettingsCard title={t('settings.goal')} note={t('settings.goalNote')}>
             <SegmentedControl
               options={DAILY_GOALS.map((value) => ({
                 value,
                 label: String(value),
                 accessibilityLabel: t('settings.goalOption', { count: value }),
               }))}
-              value={goal}
+              value={choices.goal}
               onChange={changeGoal}
               accessibilityLabel={t('settings.goal')}
             />
-          </View>
+          </SettingsCard>
         )}
         <ReminderCard db={db} />
-        {themeChoice !== null && (
-          <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
-            <ThemedText variant="title">{t('settings.theme')}</ThemedText>
-            <ThemedText variant="caption" color="textMuted">
-              {t('settings.themeNote')}
-            </ThemedText>
-            <SegmentedControl
-              options={THEME_CHOICES.map((value) => ({ value, label: t(THEME_LABELS[value]) }))}
-              value={themeChoice}
-              onChange={changeTheme}
-              accessibilityLabel={t('settings.theme')}
-            />
-          </View>
-        )}
-        {preferences !== null && (
-          <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
-            {ROWS.map(({ name, title, note }) => (
-              <SwitchRow
-                key={name}
-                title={t(title)}
-                note={t(note)}
-                on={preferences[name]}
-                onChange={(on) => change(name, on)}
+        {choices !== null && (
+          <>
+            <SettingsCard title={t('settings.theme')} note={t('settings.themeNote')}>
+              <SegmentedControl
+                options={THEME_CHOICES.map((value) => ({ value, label: t(THEME_LABELS[value]) }))}
+                value={choices.theme}
+                onChange={changeTheme}
+                accessibilityLabel={t('settings.theme')}
               />
-            ))}
-          </View>
+            </SettingsCard>
+            <SettingsCard>
+              {ROWS.map(({ name, title, note }) => (
+                <SwitchRow
+                  key={name}
+                  title={t(title)}
+                  note={t(note)}
+                  on={choices.preferences[name]}
+                  onChange={(on) => changeSwitch(choices.preferences, name, on)}
+                />
+              ))}
+            </SettingsCard>
+          </>
         )}
         <Button variant="secondary" label={t('level.title')} onPress={() => router.push('/level')} />
         <Button variant="ghost" label={t('settings.credits')} onPress={() => router.push('/credits')} />
@@ -153,5 +141,4 @@ export function SettingsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
-  card: { gap: space.s2, padding: space.s4 },
 });

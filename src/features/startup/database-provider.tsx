@@ -29,15 +29,17 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     let active = true;
     const prepare = async () => {
       const app = await prepareAppDatabase();
-      // A switch that cannot be read stays on: a preference never stops the app from starting.
-      await loadPreferences(app.db).then(
-        ({ haptics, sounds }) => setFeedbackEnabled({ haptics, sounds }),
-        (error: unknown) => console.error('The vibration and sound settings could not be read.', error),
-      );
-      // A theme that cannot be read leaves the phone's.
-      await loadThemeChoice(app.db).then(applyThemeChoice, (error: unknown) =>
-        console.error('The theme setting could not be read.', error),
-      );
+      // A setting that cannot be read keeps its default (switches on, the phone's theme): a preference never stops the
+      // app from starting.
+      await Promise.all([
+        loadPreferences(app.db).then(
+          ({ haptics, sounds }) => setFeedbackEnabled({ haptics, sounds }),
+          (error: unknown) => console.error('The vibration and sound settings could not be read.', error),
+        ),
+        loadThemeChoice(app.db).then(applyThemeChoice, (error: unknown) =>
+          console.error('The theme setting could not be read.', error),
+        ),
+      ]);
       prepareFeedback();
       return app;
     };
