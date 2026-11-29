@@ -46,7 +46,10 @@ interface Choices {
   theme: ThemeChoice;
 }
 
-/** Ajustes (design/DESIGN.md §14): the daily goal, the theme, this phone's switches, the placement test and the way to the credits. */
+/**
+ * Ajustes (design/DESIGN.md §14): the daily goal, the theme, this phone's switches, the placement test and the way to
+ * the credits.
+ */
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
