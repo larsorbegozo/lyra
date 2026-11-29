@@ -751,7 +751,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 
 | Tab | Route | Holds | Ships |
 | --- | --- | --- | --- |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14, not built yet), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
@@ -926,7 +926,7 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), the **Contrarreloj** card (below, "Contrarreloj"; not built), daily goal progress. Nothing else above the
+words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
 fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
@@ -1109,7 +1109,7 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
 
-### Contrarreloj (timed practice; decided by Lars, 29 November 2026; not built)
+### Contrarreloj (timed practice; decided by Lars, 29 November 2026; Sí o no on the 60-second clock built)
 
 The one place in Lyra with a clock: short, intense runs where the learner answers as many words as they can, as fast as
 they can. It is a **mode the learner chooses**, never part of Aprender or Repaso (§14 Session keeps "no timer" there), and
@@ -1125,7 +1125,8 @@ tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is 
 fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
 `textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
 
-**Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
+**Before a run (`/contrarreloj`).** One screen, two choices and one primary action (until Recarga and the other formats
+exist, there is nothing to choose: the screen shows Sí o no, its clock and its record):
 
 - **Reloj:** "60 segundos" or "Recarga" (a `SegmentedControl`, §11).
 - **Formato:** "Sí o no", "Elige entre 4" or "Une las parejas", each a row with a one-line description and the personal

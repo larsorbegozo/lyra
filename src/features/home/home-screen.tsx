@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
+import { ContrarrelojCard } from '@/features/contrarreloj/home-card';
 import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
@@ -64,7 +65,7 @@ const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
 
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
- * card as the one primary action and the quiet Repaso row under it, with the streak and the profile beside the brand and
+ * card as the one primary action, the quiet Repaso row and the Contrarreloj card under it, with the streak and the profile beside the brand and
  * the daily goal in the card. Gems join it when they exist (no empty placeholders).
  */
 export function HomeScreen() {
@@ -168,6 +169,8 @@ function HomeContent() {
       )}
 
       <RepasoRow />
+
+      <ContrarrelojCard />
 
       <PlacementOffer />
 

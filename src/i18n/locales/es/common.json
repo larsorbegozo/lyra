@@ -259,7 +259,8 @@
     "typeWord": "Escribe la palabra",
     "listenChoose": "Escucha y elige",
     "placementTest": "Prueba de nivel",
-    "quickCheck": "Comprobación"
+    "quickCheck": "Comprobación",
+    "contrarrelojYesNo": "Contrarreloj · Sí o no"
   },
   "placement": {
     "title": "Prueba de nivel",
@@ -569,5 +570,35 @@
     "completed_other": "{{count}} misiones cumplidas",
     "unlocked_one": "Logro: {{title}}",
     "unlocked_other": "{{count}} logros nuevos"
+  },
+  "contrarreloj": {
+    "title": "Contrarreloj",
+    "pitch": "¿Cuántas palabras sabes en 60 segundos?",
+    "locked": "Aprende {{total}} palabras para jugar.",
+    "back": "Cerrar",
+    "clockMinute": "60 segundos",
+    "yesNo": "Sí o no",
+    "yesNoLine": "¿Es la traducción correcta?",
+    "record": "Récord: {{score}}",
+    "noRecord": "Sin récord",
+    "play": "Jugar",
+    "loading": "Preparando la partida…",
+    "countdown": "Prepárate",
+    "finish": "Terminar",
+    "secondsLeft_one": "Queda {{count}} segundo",
+    "secondsLeft_other": "Quedan {{count}} segundos",
+    "score_one": "{{count}} acierto",
+    "score_other": "{{count}} aciertos",
+    "combo": "×{{count}}",
+    "yes": "Sí",
+    "no": "No",
+    "right": "Correcto",
+    "answerWas": "La traducción es «{{translation}}»",
+    "words_one": "palabra",
+    "words_other": "palabras",
+    "newRecord": "Nuevo récord",
+    "unfinished": "Partida sin terminar: no cuenta para el récord ni la racha.",
+    "done": "Listo",
+    "again": "Otra vez"
   }
 }

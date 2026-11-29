@@ -1,0 +1,63 @@
+import { listCards, listReviewEvents } from '@/data/review-repository';
+import { listUnuploadedStudySessions } from '@/data/study-session-repository';
+
+import { YES_NO_RUN } from './formats';
+import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
+import { databaseWithTaughtWords } from './test-taught';
+
+const NOW = new Date('2026-01-03T10:00:00.000Z');
+
+async function openRun(taught = 12) {
+  const db = await databaseWithTaughtWords(taught);
+  const words = await loadRunWords(db, NOW);
+  if (words === null) throw new Error('No taught words.');
+  // Each reading is a moment later, so two answers are never stored at the same instant.
+  let ticks = 0;
+  const store = await openRunStore({ db, now: () => new Date(NOW.getTime() + ticks++), run: YES_NO_RUN, words });
+  return { db, words, store, category: runCategory(words) };
+}
+
+describe('a timed run on the phone', () => {
+  it('asks only taught words, once there are enough', async () => {
+    expect(await loadRunWords(await databaseWithTaughtWords(9), NOW)).toBeNull();
+    expect((await openRun(11)).words.words).toHaveLength(11);
+  });
+
+  it('stores every answer without a rating, with its run, and moves no card', async () => {
+    const { db, words, store } = await openRun();
+    const before = await listCards(db);
+    const wordId = words.words[0]!.id;
+    await store.submit({ wordId, correct: false, responseTimeMs: 700 });
+    await store.submit({ wordId, correct: true, responseTimeMs: 500 });
+
+    const stored = (await listReviewEvents(db)).filter((event) => event.runId === store.id);
+    expect(stored.map(({ rating, correct, exerciseType }) => ({ rating, correct, exerciseType }))).toEqual([
+      { rating: null, correct: false, exerciseType: 'contrarreloj-yes-no' },
+      { rating: null, correct: true, exerciseType: 'contrarreloj-yes-no' },
+    ]);
+    expect(await listCards(db)).toEqual(before);
+  });
+
+  it('becomes a study session and a record only when it is finished', async () => {
+    const { db, words, store, category } = await openRun();
+    await store.submit({ wordId: words.words[0]!.id, correct: true, responseTimeMs: 500 });
+    expect(await loadRecord(db, category)).toBeNull();
+
+    const session = await store.finish(new Date(NOW.getTime() - 60_000));
+
+    expect(session).toMatchObject({
+      id: store.id,
+      answers: 1,
+      run: { clock: 'fixed-60', format: 'contrarreloj-yes-no', seed: store.id },
+    });
+    expect((await listUnuploadedStudySessions(db, 10)).map((each) => each.id)).toContain(store.id);
+    expect(await loadRecord(db, category)).toBe(1);
+    expect(await loadRecord(db, category, store.id)).toBeNull();
+  });
+
+  it('records nothing for a finished run with no answer', async () => {
+    const { db, store } = await openRun();
+    expect(await store.finish(NOW)).toBeNull();
+    expect((await listUnuploadedStudySessions(db, 10)).map((each) => each.id)).not.toContain(store.id);
+  });
+});
