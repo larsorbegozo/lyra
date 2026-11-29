@@ -1321,6 +1321,8 @@ fixed for them:
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
   decides what fills it and whether the sky moves to Palabras (§13).
+  **Home needs a light theme** (Lars, 29 November 2026): design it as part of this redesign. Until then it stays a
+  night screen (§2); whether Constelación and the results change too is decided then.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
