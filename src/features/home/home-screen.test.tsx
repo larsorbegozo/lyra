@@ -19,6 +19,7 @@ jest.mock('expo-router', () => {
   return {
     router: { push: jest.fn() },
     Stack: { Screen: () => null },
+    useScrollToTop: jest.fn(),
     // Focus is the first render in a test; the app re-runs it every time Home comes back into view.
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
     useIsFocused: () => true,
@@ -80,22 +81,10 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/keys');
   });
 
-  it('links to the list of words', async () => {
+  it('opens the profile from beside the brand', async () => {
     await show(await database(true));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Palabras' }));
-    expect(router.push).toHaveBeenCalledWith('/words');
-  });
-
-  it('links to the settings', async () => {
-    await show(await database(true));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Ajustes' }));
-    expect(router.push).toHaveBeenCalledWith('/settings');
-  });
-
-  it('links to the stats', async () => {
-    await show(await database(true));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Estadísticas' }));
-    expect(router.push).toHaveBeenCalledWith('/stats');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Tu perfil' }));
+    expect(router.push).toHaveBeenCalledWith('/profile');
   });
 
   it('counts the reviews that are due next to the new words', async () => {

@@ -60,16 +60,13 @@
     "packSize_one": "{{count}} palabra en tu paquete",
     "packSize_other": "{{count}} palabras en tu paquete",
     "startedIn": "Lista en {{ms}} ms",
-    "words": "Palabras",
-    "stats": "Estadísticas",
-    "account": "Cuenta",
-    "settings": "Ajustes",
     "streakCounted_one": "Racha de {{count}} día, hoy cuenta",
     "streakCounted_other": "Racha de {{count}} días, hoy cuenta",
     "streakPending_one": "Racha de {{count}} día, hoy todavía no",
     "streakPending_other": "Racha de {{count}} días, hoy todavía no",
     "goal": "Meta de hoy: {{done}} de {{goal}}",
-    "goalReached": "Meta de hoy cumplida"
+    "goalReached": "Meta de hoy cumplida",
+    "profile": "Tu perfil"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -207,7 +204,6 @@
   },
   "words": {
     "title": "Palabras",
-    "back": "Volver",
     "backToList": "Volver a la lista",
     "count_one": "{{count}} palabra",
     "count_other": "{{count}} palabras",
@@ -486,5 +482,28 @@
     "weak_one": "{{count}} palabra floja",
     "weak_other": "{{count}} palabras flojas",
     "anytime": "Repasa tus palabras"
+  },
+  "tabs": {
+    "label": "Secciones",
+    "home": "Inicio",
+    "words": "Palabras",
+    "quests": "Misiones",
+    "leagues": "Ligas",
+    "community": "Comunidad",
+    "position": "{{name}}, pestaña {{position}} de {{total}}",
+    "positionSoon": "{{name}}, pronto, pestaña {{position}} de {{total}}"
+  },
+  "soon": {
+    "title": "Pronto",
+    "quests": "Aquí habrá retos que te dan gemas y temas para tu cielo.",
+    "leagues": "Aquí habrá ligas semanales para medirte con otras personas.",
+    "community": "Aquí habrá amistades, clanes y partidas privadas."
+  },
+  "profile": {
+    "title": "Perfil",
+    "back": "Cerrar",
+    "stats": "Estadísticas",
+    "account": "Cuenta",
+    "settings": "Ajustes"
   }
 }

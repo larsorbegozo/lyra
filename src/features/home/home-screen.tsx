@@ -1,6 +1,7 @@
-import { router, Stack } from 'expo-router';
-import { useCallback } from 'react';
+import { router, Stack, useScrollToTop } from 'expo-router';
+import { useCallback, useRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,9 +15,11 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
+import { IconButton } from '@/ui/icon-button';
 import { KeyChip } from '@/ui/key-chip';
 import { NightScreen } from '@/ui/night-screen';
 import { StreakChip } from '@/ui/streak-chip';
+import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -45,7 +48,8 @@ const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
 
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
- * card as the one primary action and the quiet Repaso row under it, with the streak beside the brand and the daily goal in the card. Gems join it when
+ * card as the one primary action and the quiet Repaso row under it, with the streak and the profile beside the brand and
+ * the daily goal in the card. Gems join it when
  * they exist (no empty placeholders).
  */
 export function HomeScreen() {
@@ -70,13 +74,14 @@ function HomeContent() {
   const keysLoaded = useFocusLoad(loadKeys, 'The key count');
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : 0;
   const number = new Intl.NumberFormat(i18n.language);
+  const clearance = useTabBarClearance();
+  const scroll = useRef<ScrollViewInstance>(null);
+  useScrollToTop(scroll);
 
   return (
     <ScrollView
-      contentContainerStyle={[
-        styles.content,
-        { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
-      ]}
+      ref={scroll}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s6, paddingBottom: clearance }]}
     >
       <Stack.Screen options={{ headerShown: false }} />
       <View style={styles.brand}>
@@ -103,6 +108,11 @@ function HomeContent() {
                 onPress={() => router.push('/stats')}
               />
             )}
+            <IconButton
+              icon="person"
+              accessibilityLabel={t('home.profile')}
+              onPress={() => router.push('/profile')}
+            />
           </View>
         </View>
         <ThemedText variant="body" color="textMuted">
@@ -133,19 +143,11 @@ function HomeContent() {
 
       <PlacementOffer />
 
-      <View style={styles.links}>
-        <Button variant="secondary" label={t('home.words')} onPress={() => router.push('/words')} />
-        <Button variant="secondary" label={t('home.stats')} onPress={() => router.push('/stats')} />
-        <Button variant="secondary" label={t('home.account')} onPress={() => router.push('/account')} />
-      </View>
-
       {next.status === 'ready' && next.data.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">
           {t('home.packSize', { count: next.data.totalWords })}
         </ThemedText>
       )}
-
-      <Button variant="ghost" label={t('home.settings')} onPress={() => router.push('/settings')} />
 
       {__DEV__ && (
         <View style={styles.dev}>
@@ -172,6 +174,5 @@ const styles = StyleSheet.create({
     gap: space.s3,
   },
   card: { gap: space.s3, padding: space.s6 },
-  links: { gap: space.s3 },
   dev: { alignItems: 'center', gap: space.s1 },
 });

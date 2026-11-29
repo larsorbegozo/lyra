@@ -62,3 +62,8 @@ export function giveFeedback(moment: FeedbackMoment, { sound = true }: { sound?:
   if (enabled.haptics) moments[moment].haptic().catch(() => undefined);
   if (enabled.sounds && sound) playSound(moment).catch(() => undefined);
 }
+
+/** The tick of moving between tabs: haptic only, no sound. */
+export function giveSelectionTick(): void {
+  if (enabled.haptics) Haptics.selectionAsync().catch(() => undefined);
+}

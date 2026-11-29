@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useScrollToTop } from 'expo-router';
+import { useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SearchField } from '@/ui/search-field';
+import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -32,6 +33,9 @@ export function WordsScreen() {
   const vocabulary = useVocabulary(db);
   const [filter, setFilter] = useState<StateFilter>('all');
   const [search, setSearch] = useState('');
+  const clearance = useTabBarClearance();
+  const list = useRef<FlatList>(null);
+  useScrollToTop(list);
 
   const entries = vocabulary.status === 'ready' ? vocabulary.data : null;
   const shown = useMemo(
@@ -49,8 +53,6 @@ export function WordsScreen() {
       <ScreenHeader
         title={t('words.title')}
         subtitle={entries === null ? undefined : t('words.count', { count: entries.length })}
-        closeLabel={t('words.back')}
-        onClose={() => router.back()}
       />
       <View style={styles.controls}>
         <SearchField value={search} onChangeText={setSearch} placeholder={t('words.search')} />
@@ -69,13 +71,14 @@ export function WordsScreen() {
       )}
       {entries !== null && (
         <FlatList
+          ref={list}
           data={shown}
           keyExtractor={(entry) => entry.word.id}
           renderItem={({ item }) => <WordRow entry={item} />}
           ItemSeparatorComponent={Separator}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + space.s6 }]}
+          contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
           ListEmptyComponent={
             <View style={styles.empty}>
               <ThemedText variant="body" color="textMuted">
@@ -94,14 +97,6 @@ const Separator = () => <View style={styles.separator} />;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.s3,
-    paddingHorizontal: screenGutter,
-    paddingTop: space.s4,
-  },
-  title: { flex: 1 },
   controls: { gap: space.s3, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
   message: { paddingHorizontal: screenGutter },
   list: { flexGrow: 1, paddingHorizontal: screenGutter },

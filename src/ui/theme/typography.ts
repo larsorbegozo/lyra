@@ -25,6 +25,7 @@ export const textStyleNames = [
   'bodyStrong',
   'label',
   'caption',
+  'tabLabel',
 ] as const;
 export type TextStyleName = (typeof textStyleNames)[number];
 
@@ -43,6 +44,7 @@ export const textStyles: Record<TextStyleName, TextStyle> = {
   bodyStrong: style('Figtree-SemiBold', 16, 24),
   label: style('Figtree-SemiBold', 14, 20),
   caption: style('Figtree-Regular', 12, 16),
+  tabLabel: style('Figtree-SemiBold', 12, 16),
 };
 
 /** Numbers that count or change (timers, scores, stats) use tabular figures so they don't jitter. */
