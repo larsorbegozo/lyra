@@ -63,6 +63,11 @@ const shapes = {
     fill: 'M12 4.5 A3.8 3.8 0 1 1 11.99 4.5 Z M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5 Z',
     strokes: ['M12 4.5 A3.8 3.8 0 1 1 11.99 4.5', 'M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5'],
   },
+  // A stopwatch, for Contrarreloj: its face, the hand, the button on top and one at the side.
+  stopwatch: {
+    fill: 'M12 6.5 A7 7 0 1 1 11.99 6.5 Z',
+    strokes: ['M12 6.5 A7 7 0 1 1 11.99 6.5', 'M12 13.5 V9.5', 'M10 3.5 H14', 'M12 3.5 V6.5', 'M17.5 7.5 L19 6'],
+  },
   lock: {
     fill: 'M5.5 10.5 H18.5 V20 H5.5 Z',
     strokes: ['M5.5 10.5 H18.5 V20 H5.5 Z', 'M8.5 10.5 V8 A3.5 3.5 0 0 1 15.5 8 V10.5'],

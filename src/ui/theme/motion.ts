@@ -13,6 +13,10 @@ export const duration = {
   celebrateMin: 600,
   celebrateMax: 1200,
   celebrateSequenceMax: 2500,
+  /** Contrarreloj (§14): one number of the start count, and how long an answer stays before the next card. */
+  countStep: 700,
+  answerRight: 300,
+  answerWrong: 800,
 } as const;
 
 /** Cubic-bezier control points [x1, y1, x2, y2], for `Easing.bezier(...)`. */

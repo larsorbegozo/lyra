@@ -221,7 +221,7 @@ empty state instead).
 **Streak.** A finished Repaso writes its `study_sessions` row like any session that stored at least one answer, rated or
 not, so it counts for the streak (Lars, 28 November 2026). The daily goal still counts only rated answers.
 
-## Contrarreloj: timed practice (decided by Lars, 29 November 2026; not built)
+## Contrarreloj: timed practice (decided by Lars, 29 November 2026; being built)
 
 What the learner sees is in `design/DESIGN.md` §14 (Contrarreloj). It is the one timed mode: the learner picks a clock
 (60 seconds, or Recarga, which gains and loses time with each answer) and a format (Sí o no, Elige entre 4, Une las
@@ -292,7 +292,7 @@ rules, from the whole pack.
 - `src/data` (built): the migration (`review_events.run_id`, the `study_sessions` columns), saving them (an answer's
   `runId` and a session's `run`), reading finished runs, and carrying the new fields through sync and restore. The server
   migration must be applied before an app with this code syncs, since it sends and reads the new columns.
-- `src/features/contrarreloj`: the card on Home, the setup screen, the run screen with its three boards, and the results.
+- `src/features/contrarreloj` (built for Sí o no on the 60-second clock): the card on Home, the setup screen, the run screen with its three boards, and the results.
   `src/app/contrarreloj` holds its route files only.
 
 **Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/contrarreloj` with its tests;
