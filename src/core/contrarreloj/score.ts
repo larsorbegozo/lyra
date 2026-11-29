@@ -22,9 +22,14 @@ export interface FinishedRun extends RunCategory {
   id: string;
 }
 
-/** Right answers of one run. */
-export const runScore = (runId: string, answers: readonly RunAnswer[]): number =>
-  answers.filter((answer) => answer.runId === runId && answer.correct).length;
+/** The score of every run with a stored answer: its right answers. */
+export function runScores(answers: readonly RunAnswer[]): Map<string, number> {
+  const scores = new Map<string, number>();
+  for (const { runId, correct } of answers) {
+    if (runId !== null) scores.set(runId, (scores.get(runId) ?? 0) + Number(correct));
+  }
+  return scores;
+}
 
 /**
  * The best score among the finished runs of a category, or null before the first one. To tell whether a run set a new
@@ -35,21 +40,14 @@ export function personalRecord(
   answers: readonly RunAnswer[],
   { clock, format, targetLanguage, learnerLanguage }: RunCategory,
 ): number | null {
-  const scores = new Map(
-    runs
-      .filter(
-        (run) =>
-          run.clock === clock &&
-          run.format === format &&
-          run.targetLanguage === targetLanguage &&
-          run.learnerLanguage === learnerLanguage,
-      )
-      .map((run) => [run.id, 0]),
+  const comparable = runs.filter(
+    (run) =>
+      run.clock === clock &&
+      run.format === format &&
+      run.targetLanguage === targetLanguage &&
+      run.learnerLanguage === learnerLanguage,
   );
-  if (scores.size === 0) return null;
-  for (const { runId, correct } of answers) {
-    const score = runId === null ? undefined : scores.get(runId);
-    if (runId !== null && score !== undefined && correct) scores.set(runId, score + 1);
-  }
-  return Math.max(...scores.values());
+  if (comparable.length === 0) return null;
+  const scores = runScores(answers);
+  return Math.max(...comparable.map((run) => scores.get(run.id) ?? 0));
 }

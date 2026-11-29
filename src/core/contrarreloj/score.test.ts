@@ -1,4 +1,4 @@
-import { personalRecord, runScore } from './score';
+import { personalRecord, runScores } from './score';
 import type { FinishedRun, RunAnswer, RunCategory } from './score';
 
 const category: RunCategory = { clock: 'fixed-60', format: 'format-a', targetLanguage: 'de', learnerLanguage: 'fr' };
@@ -9,8 +9,7 @@ const answers = (runId: string | null, right: number, wrong = 0): RunAnswer[] =>
 describe('scores and records', () => {
   it('scores a run as its right answers', () => {
     const rows = [...answers('r1', 3, 2), ...answers('r2', 5), ...answers(null, 9)];
-    expect(runScore('r1', rows)).toBe(3);
-    expect(runScore('none', rows)).toBe(0);
+    expect(runScores(rows)).toEqual(new Map([['r1', 3], ['r2', 5]]));
   });
 
   it('takes the best finished run of the same clock, format and language pair', () => {
