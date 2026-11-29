@@ -1,5 +1,6 @@
 import { keyState } from '../keys';
 import { wordState } from '../learning';
+import { hash } from '../random';
 import { addDays, localDateOf, weekdayOf } from '../time/local-date';
 
 import { ACHIEVEMENTS, DAILY_TIERS, WEEKLY_COUNT, WEEKLY_QUESTS } from './catalog';
@@ -78,13 +79,6 @@ function canProgress({ metric, target }: QuestTemplate, history: QuestHistory, p
     default:
       return true;
   }
-}
-
-/** FNV-1a: a small, stable number from a string, the same in every JavaScript engine. */
-function hash(text: string): number {
-  let value = 0x811c9dc5;
-  for (let i = 0; i < text.length; i += 1) value = Math.imul(value ^ text.charCodeAt(i), 0x01000193) >>> 0;
-  return value;
 }
 
 /** One quest of `templates` for the period, preferring a metric not already picked. */

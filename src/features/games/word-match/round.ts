@@ -1,7 +1,7 @@
 // Word Match (design/DESIGN.md §14): the rules of one round, as plain data. The board renders this state; it decides
 // nothing itself. Kept free of React so every rule is unit-tested.
 
-import { shuffle } from '../shuffle';
+import { shuffle } from '@/core/random';
 
 export interface MatchPair {
   wordId: string;

@@ -1,11 +1,11 @@
 // Rules shared by the games where the learner picks one of a few options for a word (Elige el significado, Completa la
 // frase). Plain data, free of React, so every rule is unit-tested.
 
+import { shuffle } from '@/core/random';
 import type { StoredWord } from '@/data/word-repository';
 import type { AnswerTileState } from '@/ui/answer-tile';
 
 import { meaningKey } from '../meaning-key';
-import { shuffle } from '../shuffle';
 
 /** Tiles on screen: the right option and up to three others. */
 export const OPTION_COUNT = 4;
