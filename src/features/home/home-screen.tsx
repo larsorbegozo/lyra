@@ -20,6 +20,7 @@ import { StreakChip } from '@/ui/streak-chip';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { RepasoRow } from './repaso-row';
 import { useNextSession } from './use-next-session';
 import type { NextSession } from './use-next-session';
 import { useToday } from './use-today';
@@ -43,8 +44,8 @@ const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
   answered >= goal ? t('home.goalReached') : t('home.goal', { done: answered, goal });
 
 /**
- * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, and the Aprender
- * card as the one primary action, with the streak beside the brand and the daily goal in the card. Gems join it when
+ * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
+ * card as the one primary action and the quiet Repaso row under it, with the streak beside the brand and the daily goal in the card. Gems join it when
  * they exist (no empty placeholders).
  */
 export function HomeScreen() {
@@ -127,6 +128,8 @@ function HomeContent() {
         )}
         <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
       </View>
+
+      <RepasoRow />
 
       <PlacementOffer />
 
