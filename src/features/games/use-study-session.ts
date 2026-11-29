@@ -16,6 +16,7 @@ import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { giveFeedback } from '@/ui/feedback';
 
+import { distractorPool } from './choice/choice';
 import { loadDayResult } from './day-result';
 import type { DayResult } from './day-result';
 import type { GameRound } from './game';
@@ -27,7 +28,7 @@ import { focusOnWord, summarizeSession } from './session-summary';
 import type { SessionSummary } from './session-summary';
 
 /** Pack words outside the session that games can use as distractors or unrated fillers. */
-const OTHERS_POOL = 40;
+const OTHERS_PER_KIND = 40;
 
 export type StudyPhase =
   | { kind: 'loading' }
@@ -204,7 +205,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     state.words = words;
     state.wordProgress = wordProgress;
     state.allWords = allWords;
-    state.others = allWords.slice(0, OTHERS_POOL + ids.length).filter((word) => !words.has(word.id));
+    state.others = distractorPool(allWords, new Set(ids), OTHERS_PER_KIND);
     state.firstAnswers = new Map();
     state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated').map((item) => item.wordId));
     state.listening = preferences.listeningGames;

@@ -1,3 +1,5 @@
+import { PARTS_OF_SPEECH } from '@/core/packs/types';
+import type { PartOfSpeech } from '@/core/packs/types';
 import { parseSources } from '@/core/packs';
 import type { PackSource } from '@/core/packs';
 
@@ -7,6 +9,8 @@ export interface StoredWord {
   id: string;
   term: string;
   translations: readonly string[];
+  /** What kind of word it is, or null in a pack that does not say. */
+  partOfSpeech: PartOfSpeech | null;
   hint: string | null;
   example: string | null;
   exampleTranslation: string | null;
@@ -29,6 +33,7 @@ interface WordRow {
   id: string;
   term: string;
   translations: string;
+  part_of_speech: string | null;
   hint: string | null;
   example: string | null;
   example_translation: string | null;
@@ -84,13 +89,15 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
     id: row.id,
     term: row.term,
     translations: parseTextList(row.translations, row.id, 'translations'),
+    // A kind this version does not know reads as none: it only orders wrong answers.
+    partOfSpeech: PARTS_OF_SPEECH.find((kind) => kind === row.part_of_speech) ?? null,
     hint: row.hint,
     example: row.example,
     exampleTranslation: row.example_translation,

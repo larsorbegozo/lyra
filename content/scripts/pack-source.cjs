@@ -4,7 +4,7 @@
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 
-const { readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
+const { keyOf, readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
 
 /** Word -> frequency rank (1 = most frequent), from a CSV whose first column is the word. */
 function readWordRanks(csvPath) {
@@ -93,6 +93,25 @@ function readSoundalikes(soundalikesPath, terms) {
 }
 
 /**
+ * "## kind | Title" blocks, one word per line written as in glosses.txt. The file is optional; when present it lists
+ * every word of the pack once. Returns word key (`term[#sense]`) -> kind; the pack validator checks the kinds.
+ */
+function readPartsOfSpeech(path, keys) {
+  const kinds = new Map();
+  if (!existsSync(path)) return kinds;
+  for (const { id: kind, lines } of readBlocks(path, 'kind | Title')) {
+    for (const key of lines) {
+      if (!keys.has(key)) throw new Error(`parts-of-speech.txt: "${key}" is not a word of this pack`);
+      if (kinds.has(key)) throw new Error(`parts-of-speech.txt: "${key}" is listed twice`);
+      kinds.set(key, kind);
+    }
+  }
+  const missing = [...keys].filter((key) => !kinds.has(key));
+  if (missing.length > 0) throw new Error(`parts-of-speech.txt: missing ${missing.slice(0, 5).join(', ')}`);
+  return kinds;
+}
+
+/**
  * The file name part of a word's recordings: its id without the pack prefix, dots turned into underscores
  * (`en-es.fly.move` -> `fly_move`). Must match `slug` in generate-audio.py, which writes the files.
  */
@@ -122,6 +141,7 @@ function buildPack(packDir) {
   }
 
   const soundsLike = readSoundalikes(join(packDir, 'soundalikes.txt'), new Set(entries.map((entry) => entry.term)));
+  const partsOfSpeech = readPartsOfSpeech(join(packDir, 'parts-of-speech.txt'), new Set(entries.map(keyOf)));
   const idPrefix = `${header.targetLanguage}-${header.learnerLanguage}`;
   const words = entries
     .map((entry, position) => ({ entry, position }))
@@ -134,6 +154,7 @@ function buildPack(packDir) {
         term,
         translations,
         ...(hint ? { hint } : {}),
+        ...(partsOfSpeech.size > 0 ? { partOfSpeech: partsOfSpeech.get(keyOf({ term, sense })) } : {}),
         ...example,
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
         ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),

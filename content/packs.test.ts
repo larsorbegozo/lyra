@@ -110,6 +110,10 @@ describe('en-es pack', () => {
     }
   });
 
+  it('says the part of speech of every word', () => {
+    expect(loadPack('en-es').words.filter((word) => word.partOfSpeech === undefined)).toEqual([]);
+  });
+
   it('writes every hint with a capital first letter', () => {
     for (const word of pack.words) {
       if (word.hint !== undefined) expect(word.hint).toMatch(/^\p{Lu}/u);

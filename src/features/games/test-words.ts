@@ -12,6 +12,7 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   audio: null,
   exampleAudio: null,
   soundsLike: [],
+  partOfSpeech: null,
   packId: 'en:es',
   chapterId: null,
 });

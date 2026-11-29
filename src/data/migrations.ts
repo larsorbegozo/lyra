@@ -351,4 +351,12 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE word_groups ADD COLUMN subtitle TEXT;
     `,
   },
+  {
+    version: 17,
+    sql: `
+      -- What kind of word it is ('noun', 'verb' ...), so games offer wrong answers of the same kind. Content: filled when
+      -- a pack is installed; a pack installed before this version has none until its next version.
+      ALTER TABLE words ADD COLUMN part_of_speech TEXT;
+    `,
+  },
 ];
