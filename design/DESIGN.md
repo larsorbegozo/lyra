@@ -1307,6 +1307,10 @@ fixed for them:
 - Tab labels at the largest system font size (§13 The bar): five labels in a 360dp pill do not fit at a font scale of 2.
   Options: let only the tab labels follow the system font up to a cap (as answer tiles already may, §3), or show the
   label of the active tab only from a large font scale on. Decide on the phone with the bar built.
+- Profile, to design before it is built (asked by Lars, 29 November 2026; today Perfil is three buttons, §14): a profile
+  picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
+  before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
+- Theme setting in Ajustes (asked by Lars, 29 November 2026): light, dark or the system's. Night screens stay night (§2).
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
   decides what fills it and whether the sky moves to Palabras (§13).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
