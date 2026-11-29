@@ -17,10 +17,10 @@ import { Icon } from '@/ui/icon';
 import { duration, spring, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import type { BoardProps } from '../games/game';
 import { shownTerm, shownTranslation } from '../vocabulary/word-text';
 import type { YesNoQuestion } from './question';
 import { useCardAnswer } from './use-card-answer';
+import type { CardProps } from './use-card-answer';
 
 /** A swipe answers past this share of the screen's width, or when flicked faster than this (dp per second). */
 const ANSWER_SHARE = 0.25;
@@ -28,7 +28,7 @@ const ANSWER_VELOCITY = 600;
 /** How far a finger goes sideways before the swipe starts. */
 const START_X = 12;
 
-type YesNoCardProps = { question: YesNoQuestion } & Pick<BoardProps<unknown>, 'onAnswer' | 'onComplete'>;
+type YesNoCardProps = { question: YesNoQuestion } & CardProps;
 
 /**
  * One Sí o no card (design/DESIGN.md §14, Contrarreloj): swipe it right for yes or left for no, or tap the buttons, which

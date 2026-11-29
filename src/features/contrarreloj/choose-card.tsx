@@ -4,12 +4,12 @@ import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { ChoiceOptions } from '../games/choice/choice-options';
-import type { BoardProps } from '../games/game';
 import { shownTerm } from '../vocabulary/word-text';
 import type { ChooseQuestion } from './question';
 import { useCardAnswer } from './use-card-answer';
+import type { CardProps } from './use-card-answer';
 
-type ChooseCardProps = { question: ChooseQuestion } & Pick<BoardProps<unknown>, 'onAnswer' | 'onComplete'>;
+type ChooseCardProps = { question: ChooseQuestion } & CardProps;
 
 /** Elige entre 4: Elige el significado against the clock, with no sheet and no recording. The first tap answers. */
 export function ChooseCard({ question: { word, options }, onAnswer, onComplete }: ChooseCardProps) {

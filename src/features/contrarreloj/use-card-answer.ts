@@ -6,7 +6,8 @@ import { duration } from '@/ui/theme';
 import { clock } from '../games/clock';
 import type { BoardProps } from '../games/game';
 
-type CardProps = Pick<BoardProps<unknown>, 'onAnswer' | 'onComplete'>;
+/** What every card of a run is given: where to report answers and how to ask for the next card. */
+export type CardProps = Pick<BoardProps<unknown>, 'onAnswer' | 'onComplete'>;
 
 /**
  * The state of a one-word card of a run: the first answer counts, it is felt and heard, and the next card follows by

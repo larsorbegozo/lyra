@@ -2,7 +2,6 @@
 
 import type { ReactElement } from 'react';
 
-import type { BoardProps } from '../games/game';
 import { planWordMatchRound, wordMatchRoundSize } from '../games/word-match/game';
 import { pairsPerRound } from '../games/word-match/round';
 import { WordMatchBoard } from '../games/word-match/word-match-board';
@@ -10,12 +9,13 @@ import { ChooseCard } from './choose-card';
 import type { RunFormatId } from './formats';
 import { chooseQuestion, wordAt, yesNoQuestion } from './question';
 import type { RunWords } from './run-data';
+import type { CardProps } from './use-card-answer';
 import { YesNoCard } from './yes-no-card';
 
 export interface Card {
   /** The words it takes from the run's order. */
   size: number;
-  render: (props: Pick<BoardProps<unknown>, 'onAnswer' | 'onComplete'>) => ReactElement;
+  render: (props: CardProps) => ReactElement;
 }
 
 interface CardContext {

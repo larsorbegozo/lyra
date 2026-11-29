@@ -29,8 +29,10 @@ export function ContrarrelojSetupScreen() {
   const load = useCallback(async () => {
     const [words, last] = await Promise.all([loadRunWords(db, new Date()), loadRunFormatChoice(db)]);
     if (words === null) return { playable: false as const };
-    const records = await Promise.all(
-      RUN_FORMAT_IDS.map((id) => loadRecord(db, runCategory(RUN_FORMATS[id], words))),
+    const records = new Map(
+      await Promise.all(
+        RUN_FORMAT_IDS.map(async (id) => [id, await loadRecord(db, runCategory(RUN_FORMATS[id], words))] as const),
+      ),
     );
     return { playable: true as const, records, last: formatOf(last).id };
   }, [db]);
@@ -41,8 +43,8 @@ export function ContrarrelojSetupScreen() {
   const number = new Intl.NumberFormat(i18n.language);
 
   const options = data?.playable
-    ? RUN_FORMAT_IDS.map((id, index) => {
-        const record = data.records[index];
+    ? RUN_FORMAT_IDS.map((id) => {
+        const record = data.records.get(id) ?? null;
         return {
           value: id,
           label: t(RUN_FORMATS[id].title),
