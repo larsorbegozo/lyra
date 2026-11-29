@@ -51,10 +51,10 @@ export const textStyles: Record<TextStyleName, TextStyle> = {
 export const tabularNumbers: TextStyle = { fontVariant: ['tabular-nums'] };
 
 /**
- * How far an answer tile follows the system font size once even its smallest style would split a word, tried in order.
- * The last one should fit the longest word of a two-column tile on a 384dp-wide phone.
+ * How far an answer tile or a screen title follows the system font size once even its smallest size would split a word,
+ * tried in order. The last one should fit the longest word of a two-column tile on a 384dp-wide phone.
  */
-export const tileFontScaleCaps = [1.6, 1.35, 1.15] as const;
+export const splitWordFontScaleCaps = [1.6, 1.35, 1.15] as const;
 
 /** The styles of big text that shrinks instead of splitting a word, with the smallest size each gets before it wraps (sp). */
 export const fitMinSize = {
