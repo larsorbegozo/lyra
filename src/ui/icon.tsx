@@ -33,14 +33,13 @@ const shapes = {
   },
   // A turtle, for the recording said slowly: a domed shell, a head, two legs and a tail.
   turtle: {
-    fill: 'M4.5 15 C4.5 10 7.5 7 11 7 C14.5 7 17.5 10 17.5 15 Z',
+    fill: 'M4 15.5 C4 9.5 7 6 11 6 C15 6 18 9.5 18 15.5 Z',
     strokes: [
-      'M4.5 15 C4.5 10 7.5 7 11 7 C14.5 7 17.5 10 17.5 15 Z',
-      'M17.5 12.5 C17.8 10.8 18.8 10 20 10 C21.2 10 22 10.9 22 12 C22 13.3 21 14 19.5 14 H17.5',
-      'M7.5 15 L6.5 18',
-      'M14.5 15 L15.5 18',
-      'M4.5 14 L2.5 15.5',
-      'M8.5 10 L9.5 12.5 H12.5 L13.5 10',
+      'M4 15.5 C4 9.5 7 6 11 6 C15 6 18 9.5 18 15.5 Z',
+      'M18 12.5 C18.3 11 19.2 10.3 20.2 10.3 C21.4 10.3 22.2 11.2 22.2 12.4 C22.2 13.8 21.2 14.8 19.8 14.8 H18',
+      'M7.5 15.5 L6.5 19',
+      'M14.5 15.5 L15.5 19',
+      'M4 14.5 L2 16',
     ],
   },
   // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
