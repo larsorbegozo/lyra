@@ -134,6 +134,8 @@ describe('StudySessionScreen', () => {
     // The day now counts: the first line of the streak, and the goal of 20 answers is met.
     expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
     expect(screen.getByLabelText(/^Día 1\. Todo empieza en algún sitio\. Esta semana: /)).toBeOnTheScreen();
+    // The first finished session is an achievement, said once it is worked out.
+    expect(await screen.findByText(/^Logro: Primera sesión$|logros nuevos$/)).toBeOnTheScreen();
     // The finished session is recorded, which is what counts the day.
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([
       expect.objectContaining({ answers: DEFAULT_SESSION_SIZE }),

@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 
 import type { GameResult } from '@/core/learning';
+import type { Completed } from '@/core/quests';
 import { deferItem, isSessionComplete, startSession } from '@/core/session';
-import type { SessionState } from '@/core/session';
+import type { FinishedSession, SessionState } from '@/core/session';
 import { loadWordProgress } from '@/data/review-repository';
 import type { WordProgress } from '@/data/review-repository';
 import { loadPreferences } from '@/data/settings-repository';
@@ -12,6 +13,7 @@ import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadPartsSky } from '@/features/constellation/load-parts-sky';
 import type { PartsSky } from '@/features/constellation/parts-sky';
+import { loadCompleted } from '@/features/quests/load-completed';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { giveFeedback } from '@/ui/feedback';
@@ -47,6 +49,8 @@ export type StudyPhase =
       summary: SessionSummary | null;
       day: DayResult | null;
       practiceOnly: boolean;
+      /** The quests and achievements the session completed. Null until worked out, or when it could not be. */
+      completed: Completed | null;
     };
 
 export interface StudySession {
@@ -135,8 +139,9 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     // Recorded before the results appear, since they say what it did for the day. Every answer is already saved by now;
     // if this fails the results still show.
     let day: DayResult | null = null;
+    let recorded: FinishedSession | null = null;
     try {
-      const recorded = await state.runner?.finish(state.session);
+      recorded = (await state.runner?.finish(state.session)) ?? null;
       if (recorded) day = await loadDayResult(db, recorded);
     } catch (error) {
       console.error('The finished session could not be recorded or read back.', error);
@@ -148,19 +153,30 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     const skyAfter = read !== null && plan.kind === 'repaso' ? focusOnWord(read, asked[0]) : read;
     const summary =
       state.skyBefore === null || skyAfter === null ? null : summarizeSession(state.skyBefore, skyAfter, asked);
-    setPhase({
+    const results: StudyPhase = {
       kind: 'results',
       correct: answers.filter(Boolean).length,
       total: answers.length,
       summary,
       day,
       practiceOnly: asked.some((wordId) => state.practiceOnly.has(wordId)),
-    });
+      completed: null,
+    };
+    setPhase(results);
     // A streak milestone has its own, brighter phrase; either way there is one haptic.
     giveFeedback(day?.streak.kind === 'milestone' ? 'milestone' : 'sessionComplete');
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();
+    // After the results are up: working this out reads every answer, and they must not wait for it. Only the results
+    // it was worked out for take it, not those of a session started meanwhile.
+    if (recorded === null) return;
+    try {
+      const completed = await loadCompleted(db, recorded);
+      setPhase((now) => (now === results ? { ...results, completed } : now));
+    } catch (error) {
+      console.error('The quests the session completed could not be worked out.', error);
+    }
   }, [db, plan]);
 
   const advance = useCallback(() => {

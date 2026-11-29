@@ -1286,7 +1286,7 @@ Order of events: the code is checked, the server deletes the account (the server
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 
-### Misiones (decided by Lars, 29 November 2026; screen built, results pending)
+### Misiones (decided by Lars, 29 November 2026; built; phone checks pending)
 
 Short goals that are all learning, so there is a reason to open the app beyond the streak. The data and the rules behind
 it are in `docs/ARCHITECTURE.md` (Misiones). The first version rewards nothing but the quest itself: no gems, no prices,
@@ -1306,7 +1306,8 @@ no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guil
 - The cards are not tappable and the screen has no buttons of its own in the first version.
 
 **On the session results:** a quest this session completed adds one gain pill: "Misión cumplida: Acierta 15 palabras", or
-"2 misiones cumplidas" when there are more. An achievement earned here is a milestone like the streak's: its line pops in
+"2 misiones cumplidas" when there are more, in its own row under the other pills, which appears as soon as it is
+worked out. An achievement earned here is a milestone like the streak's: its line pops in
 (`springPop`, at once with reduce motion) and the haptic stays the one "session complete" haptic (§7). With a streak
 milestone on the same results, only the streak pops and the achievement is a plain pill: never two milestones at once,
 and nothing is remembered to show later.

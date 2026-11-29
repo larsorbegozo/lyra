@@ -552,6 +552,10 @@
       "wholeParts_other": "{{count}} partes enteras aprendidas",
       "games_one": "{{count}} juego probado",
       "games_other": "{{count}} juegos distintos"
-    }
+    },
+    "completed_one": "Misión cumplida: {{title}}",
+    "completed_other": "{{count}} misiones cumplidas",
+    "unlocked_one": "Logro: {{title}}",
+    "unlocked_other": "{{count}} logros nuevos"
   }
 }
