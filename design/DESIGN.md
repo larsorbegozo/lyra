@@ -753,7 +753,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | --- | --- | --- | --- |
 | **Inicio** (Home) | `/` | Today: Aprender, Repaso, current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
-| **Misiones** (Quests) | `/quests` | Goals and challenges that reward gems, themes and powerups | "Pronto" until after validation |
+| **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
@@ -781,7 +781,7 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   `src/ui/icon.tsx` like the others.
 - **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
   12dp lock badge on the icon's top right corner.
-  They can be pressed like any tab. A screen reader hears "Misiones, pronto, pestaña 3 de 5".
+  They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
@@ -795,10 +795,10 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
 
 ### "Pronto" screens
 
-What a Pronto tab opens, the same for all three:
+What a Pronto tab opens, the same for each:
 
 - The tab's `ScreenHeader` title (the tab name), then a **sketch of the future screen**: plain shapes standing for it
-  (Misiones: three challenge cards with progress bars; Ligas: a division badge and a ranking of ten rows; Comunidad: a
+  (Ligas: a division badge and a ranking of ten rows; Comunidad: a
   friends row and two match cards). It holds no text, reads no data and is never interactive.
 - The sketch is drawn in Skia and **blurred** there (§12; no new library; Skia cannot blur ordinary views, so it is
   drawn, not built from components). It is drawn once: nothing on the screen animates.
@@ -1308,10 +1308,44 @@ Order of events: the code is checked, the server deletes the account (the server
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 
+### Misiones (decided by Lars, 29 November 2026; built; phone checks pending)
+
+Short goals that are all learning, so there is a reason to open the app beyond the streak. The data and the rules behind
+it are in `docs/ARCHITECTURE.md` (Misiones). The first version rewards nothing but the quest itself: no gems, no prices,
+no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guilt, no ticking countdown, no "you missed it".
+
+**The screen** (the Misiones tab, a day screen, not a night one), top to bottom:
+
+- `ScreenHeader` "Misiones".
+- **Hoy:** a section title and the three daily quests as cards. Each card: the metric's icon, the title ("Acierta 15
+  palabras"), a progress bar and "9 / 15" in tabular numbers. A completed card shows the check icon and "Cumplida", its
+  bar full. Under the section, one `caption`: "Nuevas mañana". No timer.
+- **Esta semana:** the two weekly quests, the same cards, with "Nuevas el lunes".
+- **Logros:** every achievement, none hidden. Earned: its icon and the date ("3 dic"); not yet: its progress ("63 / 100
+  palabras"). Earned ones come first, newest first.
+- The screen pads its bottom for the floating bar (§13). States: loading as other tabs load; if the data cannot be read, one
+  line saying so (studying is not affected); offline it works fully, since everything is on the phone.
+- The cards are not tappable and the screen has no buttons of its own in the first version.
+
+**On the session results:** a quest this session completed adds one gain pill: "Misión cumplida: Acierta 15 palabras", or
+"2 misiones cumplidas" when there are more, in its own row under the other pills, which appears as soon as it is
+worked out. An achievement earned here is a milestone like the streak's: its line pops in
+(`springPop`, at once with reduce motion) and the haptic stays the one "session complete" haptic (§7). With a streak
+milestone on the same results, only the streak pops and the achievement is a plain pill: never two milestones at once,
+and nothing is remembered to show later.
+
+**Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"); progress never
+rests on the bar or a color alone (numbers and the check carry it); the numbers sit beside the bar, under the title, so
+a title wraps freely at large font scales; titles are checked with long text and in every interface language.
+
+**Icons** are ones the app already draws (the flame for streaks and days, the state stars, the key, the trophy), in
+`primary`, and `starText` once done. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's quests (the Inicio
+redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
+
 ### Later (designed here before they are built)
 
-Quests, Leagues, Community and the Store each get their section in this file before their phase starts. Rules already
-fixed for them:
+Gems, the Store, Leagues and Community each get their section in this file before their phase starts (quests without
+gems are above). Rules already fixed for them:
 
 - 🔒 Gems and powerups never change answers, ratings or which words are due. A hint powerup is recorded as a hint.
 - 🔒 League XP multipliers are capped (at most ×2, once a day), count only accurate answers, and are applied on the server.

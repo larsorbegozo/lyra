@@ -512,7 +512,6 @@
   },
   "soon": {
     "title": "Pronto",
-    "quests": "Aquí habrá retos que te dan gemas y temas para tu cielo.",
     "leagues": "Aquí habrá ligas semanales para medirte con otras personas.",
     "community": "Aquí habrá amistades, clanes y partidas privadas."
   },
@@ -522,5 +521,53 @@
     "stats": "Estadísticas",
     "account": "Cuenta",
     "settings": "Ajustes"
+  },
+  "quests": {
+    "loading": "Cargando tus misiones…",
+    "failed": "No se pudieron cargar las misiones. Puedes seguir estudiando como siempre.",
+    "today": "Hoy",
+    "week": "Esta semana",
+    "achievements": "Logros",
+    "newTomorrow": "Nuevas mañana",
+    "newMonday": "Nuevas el lunes",
+    "count": "{{progress}} / {{target}}",
+    "done": "Cumplida",
+    "earned": "Conseguido el {{date}}",
+    "readProgress": "{{title}}, {{progress}} de {{target}}",
+    "readDone": "{{title}}, {{status}}",
+    "title": {
+      "rightAnswers_one": "Acierta {{count}} respuesta",
+      "rightAnswers_other": "Acierta {{count}} respuestas",
+      "sessions_one": "Termina {{count}} sesión",
+      "sessions_other": "Termina {{count}} sesiones",
+      "studyDays_one": "Estudia {{count}} día",
+      "studyDays_other": "Estudia {{count}} días",
+      "newWords_one": "Conoce {{count}} palabra nueva",
+      "newWords_other": "Conoce {{count}} palabras nuevas",
+      "statesUp_one": "Sube {{count}} palabra de estado",
+      "statesUp_other": "Sube {{count}} palabras de estado",
+      "games_one": "Juega a {{count}} juego distinto",
+      "games_other": "Juega a {{count}} juegos distintos",
+      "partsFinished_one": "Completa {{count}} parte",
+      "partsFinished_other": "Completa {{count}} partes"
+    },
+    "achievement": {
+      "sessions_one": "Primera sesión",
+      "sessions_other": "{{count}} sesiones",
+      "partsFinished_one": "Primera llave",
+      "partsFinished_other": "{{count}} partes completadas",
+      "streak_one": "Racha de {{count}} día",
+      "streak_other": "Racha de {{count}} días",
+      "wordsLearned_one": "{{count}} palabra aprendida",
+      "wordsLearned_other": "{{count}} palabras aprendidas",
+      "wholeParts_one": "Una parte entera aprendida",
+      "wholeParts_other": "{{count}} partes enteras aprendidas",
+      "games_one": "{{count}} juego probado",
+      "games_other": "{{count}} juegos distintos"
+    },
+    "completed_one": "Misión cumplida: {{title}}",
+    "completed_other": "{{count}} misiones cumplidas",
+    "unlocked_one": "Logro: {{title}}",
+    "unlocked_other": "{{count}} logros nuevos"
   }
 }

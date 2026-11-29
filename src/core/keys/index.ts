@@ -4,6 +4,7 @@ export {
   UNLOCK_SOURCES,
   canOpen,
   keyState,
+  learnedDates,
   openableParts,
   partsInTeachingOrder,
   recommendedPart,

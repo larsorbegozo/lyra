@@ -1,7 +1,7 @@
 export { answer, unratedAnswer } from './answer';
 export type { Answer, AnswerContext } from './answer';
 export { isRated, rateResult } from './rating-policy';
-export { replayEvents } from './replay';
+export { compareEvents, replayEvents } from './replay';
 export { createScheduler } from './scheduler';
 export type { Scheduler } from './scheduler';
 export { FAMILIAR_STABILITY_DAYS, isDue, MASTERED_STABILITY_DAYS, WORD_STATES, wordState } from './word-state';

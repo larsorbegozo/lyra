@@ -2,11 +2,10 @@ import { screen } from '@testing-library/react-native';
 
 import { renderThemed } from '@/ui/render-themed';
 
-import { CommunityScreen, LeaguesScreen, QuestsScreen } from './soon-screen';
+import { CommunityScreen, LeaguesScreen } from './soon-screen';
 
 describe('"Pronto" screens', () => {
   it.each([
-    ['Misiones', QuestsScreen],
     ['Ligas', LeaguesScreen],
     ['Comunidad', CommunityScreen],
   ])('%s says it is coming, with nothing to press', async (title, Screen) => {

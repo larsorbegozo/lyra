@@ -151,4 +151,28 @@ describe('SessionResults', () => {
     expect(screen.getByRole('header', { name: 'Repaso completo' })).toBeOnTheScreen();
     expect(screen.getByText('Una nota.')).toBeOnTheScreen();
   });
+
+  it('names the one quest completed and counts several achievements', async () => {
+    const done = { progress: 1, target: 1, completedOn: '2026-01-06' };
+    await renderThemed(
+      <SessionResults
+        title="Sesión completa"
+        note={null}
+        correct={1}
+        total={1}
+        summary={null}
+        day={null}
+        completed={{
+          quests: [{ id: 'q', metric: 'sessions', ...done }],
+          achievements: [
+            { id: 'a', metric: 'sessions', ...done },
+            { id: 'b', metric: 'partsFinished', ...done },
+          ],
+        }}
+        actions={null}
+      />,
+    );
+    expect(screen.getByText('Misión cumplida: Termina 1 sesión')).toBeOnTheScreen();
+    expect(screen.getByText('2 logros nuevos')).toBeOnTheScreen();
+  });
 });

@@ -1,14 +1,19 @@
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated from 'react-native-reanimated';
 
+import type { Completed } from '@/core/quests';
 import { partLabel, partTitle } from '@/features/constellation/part-label';
+import { achievementTitle, questTitle } from '@/features/quests/titles';
 import { Button } from '@/ui/button';
 import { Constellation } from '@/ui/constellation';
 import { Icon } from '@/ui/icon';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+import { usePop } from '@/ui/use-pop';
 import { useReveal } from '@/ui/use-reveal';
 
 import type { DayResult } from './day-result';
@@ -26,6 +31,8 @@ interface SessionResultsProps {
   summary: SessionSummary | null;
   /** Null when the session was not recorded: the results then say nothing about the streak or the goal. */
   day: DayResult | null;
+  /** The quests and achievements the session completed, once known. */
+  completed?: Completed | null;
   /** Something to offer under the streak, such as the daily reminder. */
   offer?: ReactNode;
   /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
@@ -39,7 +46,8 @@ interface SessionResultsProps {
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
  * session gained, the week's streak, and the buttons.
  */
-export function SessionResults({ title, note, correct, total, summary, day, offer, onSpendKey, actions }: SessionResultsProps) {
+export function SessionResults(props: SessionResultsProps) {
+  const { title, note, correct, total, summary, day, completed = null, offer, onSpendKey, actions } = props;
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const part = summary?.sky?.part;
@@ -87,6 +95,10 @@ export function SessionResults({ title, note, correct, total, summary, day, offe
         )}
       </View>
       {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
+      {completed !== null && (
+        // Never two milestones at once: the streak's is the one that moves.
+        <CompletedPills completed={completed} celebrate={day?.streak.kind !== 'milestone'} />
+      )}
       {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
         <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
       )}
@@ -118,6 +130,36 @@ function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean
         {t(first ? 'study.keyFirstBody' : 'study.keyEarnedBody')}
       </ThemedText>
       <Button variant="secondary" label={t('study.useKey')} onPress={onSpendKey} />
+    </View>
+  );
+}
+
+/** The quests and achievements the session completed (design/DESIGN.md §14, Misiones). */
+function CompletedPills({ completed, celebrate }: { completed: Completed; celebrate: boolean }) {
+  const { t } = useTranslation();
+  const { style, pop } = usePop();
+  const { quests, achievements } = completed;
+  const achieved = achievements.length > 0;
+
+  useEffect(() => {
+    if (achieved && celebrate) pop();
+  }, [achieved, celebrate, pop]);
+
+  if (quests.length === 0 && !achieved) return null;
+  return (
+    <View style={styles.pills}>
+      {quests.length > 0 && (
+        <Pill label={t('quests.completed', { count: quests.length, title: questTitle(t, quests[0]) })} color="starText" checked />
+      )}
+      {achieved && (
+        <Animated.View style={style}>
+          <Pill
+            label={t('quests.unlocked', { count: achievements.length, title: achievementTitle(t, achievements[0]) })}
+            color="starText"
+            checked
+          />
+        </Animated.View>
+      )}
     </View>
   );
 }

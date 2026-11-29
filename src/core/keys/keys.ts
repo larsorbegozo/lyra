@@ -62,6 +62,24 @@ export interface KeyState {
   canEarnKey: boolean;
 }
 
+/**
+ * The local date each learned word was learned: the one that made LEARNED_DATES days it was answered right. `rated` are
+ * rated answers, oldest first. The same rule as `loadPackHistory`'s query, with the date kept.
+ */
+export function learnedDates(
+  rated: readonly { wordId: string; correct: boolean; localDate: string }[],
+): Map<string, string> {
+  const rightOn = new Map<string, Set<string>>();
+  const learnedOn = new Map<string, string>();
+  for (const { wordId, correct, localDate } of rated) {
+    if (!correct || learnedOn.has(wordId)) continue;
+    const days = (rightOn.get(wordId) ?? new Set<string>()).add(localDate);
+    rightOn.set(wordId, days);
+    if (days.size >= LEARNED_DATES) learnedOn.set(wordId, localDate);
+  }
+  return learnedOn;
+}
+
 /** What the learner's answers in a pack say for the keys. */
 export interface PackHistory {
   /** The words learned: answered right on LEARNED_DATES local dates. */
