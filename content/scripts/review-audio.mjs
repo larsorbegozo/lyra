@@ -77,7 +77,8 @@ function clips() {
       translations: word.translations,
     };
     for (const [kind, path, text, translation] of [
-      ['word', word.audio, word.term, undefined],
+      // The word's recording says its citation form ("to eat") when it has one.
+      ['word', word.audio, word.citationForm ?? word.term, undefined],
       ['sentence', word.exampleAudio, word.example, word.exampleTranslation],
     ]) {
       if (typeof path !== 'string') continue;

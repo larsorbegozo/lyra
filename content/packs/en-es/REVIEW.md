@@ -159,6 +159,5 @@ adjective, `sorry`, `yes` and `please` other, `before` and `after` adverbs, `dur
 
 ## Check: verb recordings as "to ..." (added 29 November 2026, pack version 12)
 
-The 144 verb word clips were rendered again saying the citation form ("to eat"). Lars heard six samples (eat, go,
-live, use, close, read) and approved them; **the rest are not yet reviewed** (`npm run review:audio` lists them as
-changed). Shortest against the old clip, worth hearing first: live, fall, meet, visit, sell.
+The 144 verb word clips were rendered again saying the citation form ("to eat"). **Reviewed by Lars (29 November
+2026): all 144 marked ok** in `npm run review:audio`, after six samples (eat, go, live, use, close, read).
