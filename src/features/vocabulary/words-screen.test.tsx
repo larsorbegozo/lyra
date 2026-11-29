@@ -33,7 +33,7 @@ async function database(install: boolean): Promise<{ db: SqlDatabase; learned: s
   if (!install) return { db, learned: '' };
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   const runner = await openSessionRunner({ db, now: () => new Date() });
-  const state = await runner.begin(1);
+  const state = await runner.begin({ kind: 'aprender', size: 1 });
   const [item] = state.queue;
   await runner.submit(state, {
     wordId: item.wordId,

@@ -19,6 +19,7 @@ import { renderThemed } from '@/ui/render-themed';
 import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
 import { FIRST_LESSON_PART, firstTaughtWord } from './test-first-lesson';
+import type { SessionPlan } from './session-runner';
 import type { GuidedSession } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -38,7 +39,7 @@ jest.mock('expo-router', () => ({ router: { back: jest.fn() }, Stack: { Screen: 
 jest.setTimeout(30_000);
 
 /** `startsAt` places the learner at that part (its index in the teaching order). */
-async function openWith(install: boolean, guided?: GuidedSession, startsAt?: number): Promise<SqlDatabase> {
+async function openWith(install: boolean, guided?: GuidedSession, startsAt?: number, plan?: SessionPlan): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
   if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
@@ -47,15 +48,18 @@ async function openWith(install: boolean, guided?: GuidedSession, startsAt?: num
     await recordPlacement(db, pack, startsAt, new Date());
   }
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-  await renderThemed(<StudySessionScreen guided={guided} />);
+  await renderThemed(<StudySessionScreen plan={plan} guided={guided} />);
   return db;
 }
 
-/** Plays the whole session: reads every intro card, then answers each game (picks the translation, matches pairs). */
-async function playThrough(db: SqlDatabase) {
+/**
+ * Plays the whole session: reads every intro card, then answers each game right (picks the translation, writes the word,
+ * matches pairs), until `done` titles the results.
+ */
+async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
   const words = await listWords(db, 1000);
   for (let step = 0; step < 200; step += 1) {
-    if (screen.queryByText('Sesión completa')) return;
+    if (screen.queryByText(done)) return;
     const next = screen.queryByRole('button', { name: 'Seguir' });
     if (next) {
       await fireEvent.press(next);
@@ -67,10 +71,17 @@ async function playThrough(db: SqlDatabase) {
       await fireEvent.press(screen.getByRole('button', { name: asked.translations.join(' / ') }));
       continue;
     }
+    if (screen.queryByLabelText('Tu respuesta') && screen.queryByRole('button', { name: 'Comprobar' })) {
+      const asked = words.find((word) => screen.queryByRole('header', { name: word.translations[0] }));
+      if (!asked) throw new Error('Escribe la palabra shows no known meaning.');
+      await fireEvent.changeText(screen.getByLabelText('Tu respuesta'), asked.term);
+      await fireEvent.press(screen.getByRole('button', { name: 'Comprobar' }));
+      continue;
+    }
     const prompt = screen.queryByText('Une cada palabra con su traducción.');
     if (!prompt) {
       await waitFor(() =>
-        expect(screen.queryByText(/Seguir|¿Qué significa|Une cada palabra|Sesión completa/)).toBeTruthy(),
+        expect(screen.queryByText(new RegExp(`Seguir|¿Qué significa|Une cada palabra|Escribe la palabra|${done}`))).toBeTruthy(),
       );
       continue;
     }
@@ -132,8 +143,8 @@ describe('StudySessionScreen', () => {
   });
 
   it('plans the size it is given and ends with one button when it is a step of something else', async () => {
-    const guided = { size: 3, onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() };
-    const db = await openWith(true, guided);
+    const guided = { onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() };
+    const db = await openWith(true, guided, undefined, { kind: 'aprender', size: 3 });
     await screen.findByText('Palabra nueva');
     await fireEvent.press(screen.getByRole('button', { name: 'Salir de la sesión' }));
     expect(guided.onClose).toHaveBeenCalled();
@@ -181,6 +192,54 @@ describe('StudySessionScreen', () => {
   });
 });
 
+describe('Repaso', () => {
+  /** Teaches `size` words right now, as an Aprender session would, with listening games off. */
+  async function taught(size: number): Promise<SqlDatabase> {
+    const db = createTestDatabase();
+    await migrate(db);
+    await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+    await savePreference(db, 'listeningGames', false, new Date());
+    const runner = await openSessionRunner({ db, now: () => new Date() });
+    let session = await runner.begin({ kind: 'aprender', size });
+    for (const item of session.queue) {
+      session = await runner.submit(session, {
+        wordId: item.wordId,
+        exerciseType: 'choose-meaning',
+        recallKind: 'recognition',
+        correct: true,
+        hintsUsed: 0,
+        responseTimeMs: 900,
+      });
+    }
+    return db;
+  }
+
+  it('practises taught words without rating them, says so on its results, and offers another round', async () => {
+    const db = await taught(2);
+    jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
+    await renderThemed(<StudySessionScreen plan={{ kind: 'repaso', groupId: null }} />);
+    await playThrough(db, 'Repaso completo');
+
+    expect(screen.queryByText('Palabra nueva')).toBeNull();
+    expect(screen.getByLabelText('2 de 2 a la primera.')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.'),
+    ).toBeOnTheScreen();
+    const events = await listReviewEvents(db);
+    expect(events.slice(2).map((event) => event.rating)).toEqual([null, null]);
+    // It still counts the day.
+    expect(await listUnuploadedStudySessions(db, 10)).toEqual([expect.objectContaining({ answers: 2 })]);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Repasar otra vez' }));
+    expect(await screen.findByRole('button', { name: 'Salir de la sesión' })).toBeOnTheScreen();
+  });
+
+  it('says there is nothing to practise before any word is taught', async () => {
+    await openWith(true, undefined, undefined, { kind: 'repaso', groupId: null });
+    expect(await screen.findByText('Nada que repasar')).toBeOnTheScreen();
+  });
+});
+
 describe('listening in a session', () => {
   /** A session whose one review is a word last written correctly, so it is heard. */
   async function openOnListening(listeningGames = true) {
@@ -189,7 +248,7 @@ describe('listening in a session', () => {
     await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
     const past = new Date(Date.now() - 400 * 24 * 60 * 60 * 1000);
     const runner = await openSessionRunner({ db, now: () => past });
-    const session = await runner.begin(1);
+    const session = await runner.begin({ kind: 'aprender', size: 1 });
     await runner.submit(session, {
       wordId: session.queue[0]!.wordId,
       exerciseType: 'type-word',
@@ -200,7 +259,7 @@ describe('listening in a session', () => {
     });
     if (!listeningGames) await savePreference(db, 'listeningGames', false, new Date());
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-    await renderThemed(<StudySessionScreen guided={{ size: 2, onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() }} />);
+    await renderThemed(<StudySessionScreen plan={{ kind: 'aprender', size: 2 }} guided={{ onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() }} />);
     return db;
   }
 

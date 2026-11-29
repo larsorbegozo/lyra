@@ -3,10 +3,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
+import { createScheduler } from '@/core/learning';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
+import { saveCard } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { getWords } from '@/data/word-repository';
@@ -175,5 +177,20 @@ describe('GroupScreen', () => {
     await database('gone');
     await renderThemed(<GroupScreen />);
     expect(await screen.findByText('Este grupo ya no está en tu paquete.')).toBeOnTheScreen();
+  });
+  it('offers a Repaso of the group once one of its words is taught, and not before', async () => {
+    const db = await database();
+    await openStarterParts(db, { packId, packVersion: pack.version, groupIds: [`${packId}/${suggested.id}`] }, new Date());
+    await renderThemed(<GroupScreen />);
+    expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
+
+    const scheduler = await createScheduler();
+    const at = new Date('2026-01-02T10:00:00.000Z');
+    await saveCard(db, scheduler.review(scheduler.newCard(first!.wordIds[0]!, at), 'good', at));
+    screen.unmount();
+    await renderThemed(<GroupScreen />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Repasar este grupo' }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/repaso', params: { group: `${packId}/${suggested.id}` } });
   });
 });

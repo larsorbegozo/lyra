@@ -37,3 +37,12 @@ export function summarizeSession(before: PartsSky, after: PartsSky, answered: re
     keysEarned: Math.max(0, after.keys - before.keys),
   };
 }
+
+/**
+ * The sky with the part holding `wordId` as the part being studied, which the results fall back on when the session
+ * brightened nothing. Unchanged when no open part holds it.
+ */
+export function focusOnWord(sky: PartsSky, wordId: string | undefined): PartsSky {
+  const index = sky.parts.findIndex((part) => part.entries.some((entry) => entry.word.id === wordId));
+  return index === -1 ? sky : { ...sky, current: index };
+}

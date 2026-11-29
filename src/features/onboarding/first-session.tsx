@@ -43,8 +43,8 @@ export function FirstSession({ level, client, onClose, onResults, onLeave }: Fir
   if (offer !== null) return <SaveProgress client={offer} onLeave={onLeave} />;
   return (
     <StudySessionScreen
+      plan={{ kind: 'aprender', size: firstSessionSize(level) }}
       guided={{
-        size: firstSessionSize(level),
         onClose,
         onResults,
         onContinue: client === null ? onLeave : () => setOffer(client),

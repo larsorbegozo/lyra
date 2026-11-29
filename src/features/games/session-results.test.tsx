@@ -52,6 +52,8 @@ describe('SessionResults', () => {
   it("shows the answers, the part's sky as it ends, its title and what the session gained", async () => {
     await renderThemed(
       <SessionResults
+        title="Sesión completa"
+        note={null}
         correct={7}
         total={10}
         summary={summary({ newWords: 5, movedUp: 1 })}
@@ -71,6 +73,8 @@ describe('SessionResults', () => {
     const onSpendKey = jest.fn();
     const results = (keys: number) => (
       <SessionResults
+        title="Sesión completa"
+        note={null}
         correct={3}
         total={3}
         summary={summary({ newWords: 0, movedUp: 1 }, 1, keys)}
@@ -90,6 +94,8 @@ describe('SessionResults', () => {
   it('says nothing about a gain of zero', async () => {
     await renderThemed(
       <SessionResults
+        title="Sesión completa"
+        note={null}
         correct={3}
         total={3}
         summary={summary({ newWords: 0, movedUp: 0 }, 0)}
@@ -101,7 +107,7 @@ describe('SessionResults', () => {
   });
 
   it('shows only the answers when the sky could not be read', async () => {
-    await renderThemed(<SessionResults correct={2} total={4} summary={null} day={null} actions={null} />);
+    await renderThemed(<SessionResults title="Sesión completa" note={null} correct={2} total={4} summary={null} day={null} actions={null} />);
     expect(screen.getByLabelText('2 de 4 a la primera.')).toBeOnTheScreen();
     expect(screen.queryByRole('image')).toBeNull();
   });
@@ -116,7 +122,7 @@ describe('SessionResults', () => {
     })),
   });
   const show = (result: DayResult) =>
-    renderThemed(<SessionResults correct={1} total={1} summary={null} day={result} actions={null} />);
+    renderThemed(<SessionResults title="Sesión completa" note={null} correct={1} total={1} summary={null} day={result} actions={null} />);
 
   it('says the streak and the week in one sentence, and that the goal was met', async () => {
     await show(day({ kind: 'ongoing', days: 2 }, true));
@@ -135,5 +141,12 @@ describe('SessionResults', () => {
     expect(
       screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true }),
     ).toBeTruthy();
+  });
+  it('shows the title it is given and its note under the score', async () => {
+    await renderThemed(
+      <SessionResults title="Repaso completo" note="Una nota." correct={2} total={2} summary={null} day={null} actions={null} />,
+    );
+    expect(screen.getByRole('header', { name: 'Repaso completo' })).toBeOnTheScreen();
+    expect(screen.getByText('Una nota.')).toBeOnTheScreen();
   });
 });

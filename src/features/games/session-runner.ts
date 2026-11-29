@@ -11,14 +11,16 @@ import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { saveStudySession } from '@/data/study-session-repository';
 
+/**
+ * What a session studies. Aprender: what is due and what is new right now, of the learner's session size unless given.
+ * Repaso: the words already taught, of one word group or, with null, of all of them; empty when none is taught
+ * (docs/ARCHITECTURE.md, Repaso).
+ */
+export type SessionPlan = { kind: 'aprender'; size?: number } | { kind: 'repaso'; groupId: string | null };
+
 export interface SessionRunner {
-  /** Plans an Aprender session from what is due and what is new right now, of the learner's session size unless given. */
-  begin(size?: number): Promise<SessionState>;
-  /**
-   * Plans a Repaso of the words already taught, of one word group or, with null, of all of them. Empty when none is
-   * taught (docs/ARCHITECTURE.md, Repaso).
-   */
-  beginRepaso(groupId: string | null): Promise<SessionState>;
+  /** Plans the session right now. */
+  begin(plan: SessionPlan): Promise<SessionState>;
   /**
    * Takes a game's result for one word. The first attempt at a word in the session becomes a review event, saved before
    * the session moves on, so an answer the learner saw confirmed is never lost. A study answer is saved together with
@@ -54,21 +56,19 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
-  /** Starts the session `plan` picks right now. */
-  const start = async (plan: (at: Date) => Promise<SessionItem[]>): Promise<SessionState> => {
-    const at = now();
-    startedAt = at;
-    return startSession(await plan(at));
+  const planItems = async (plan: SessionPlan, at: Date): Promise<SessionItem[]> => {
+    if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
+    const taught = await loadTaughtWords(db, at, plan.groupId);
+    return planRepaso(
+      taught.map(({ wordId, card, waiting }) => ({ wordId, waiting, retrievability: scheduler.retrievability(card, at) })),
+    );
   };
   return {
-    begin: (size) => start((at) => planNextSession(db, at, size)),
-    beginRepaso: (groupId) =>
-      start(async (at) => {
-        const taught = await loadTaughtWords(db, at, groupId);
-        return planRepaso(
-          taught.map(({ wordId, card, waiting }) => ({ wordId, waiting, retrievability: scheduler.retrievability(card, at) })),
-        );
-      }),
+    async begin(plan) {
+      const at = now();
+      startedAt = at;
+      return startSession(await planItems(plan, at));
+    },
     async finish(state) {
       const [wordId] = state.firstAnswered;
       const began = startedAt;

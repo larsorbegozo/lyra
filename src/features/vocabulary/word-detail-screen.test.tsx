@@ -33,7 +33,7 @@ async function open(answerFirst: 'none' | 'right' | 'wrong', wordId?: string) {
   const word = await firstTaughtWord(db);
   if (answerFirst !== 'none') {
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    const state = await runner.begin(1);
+    const state = await runner.begin({ kind: 'aprender', size: 1 });
     await runner.submit(state, {
       wordId: word.id,
       exerciseType: 'choose-meaning',

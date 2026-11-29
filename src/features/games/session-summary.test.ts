@@ -2,7 +2,7 @@ import type { WordState } from '@/core/learning';
 import type { StoredWord } from '@/data/word-repository';
 import type { PartsSky } from '@/features/constellation/parts-sky';
 
-import { summarizeSession } from './session-summary';
+import { focusOnWord, summarizeSession } from './session-summary';
 
 const word = (id: string): StoredWord => ({
   id,
@@ -99,5 +99,13 @@ describe('summarizeSession', () => {
     const sky = (keys: number) => skyOf([[['a', 'learning']]], 0, [], [], keys);
     expect(summarizeSession(sky(0), sky(1), ['a']).keysEarned).toBe(1);
     expect(summarizeSession(sky(2), sky(2), ['a']).keysEarned).toBe(0);
+  });
+
+  it('can show the part of a word asked when nothing brightened, as a Repaso does', () => {
+    const sky = skyOf([[['a', 'learning']], [['b', 'learning']]]);
+    const focused = focusOnWord(sky, 'b');
+    expect(summarizeSession(focused, focused, ['b']).sky?.part.number).toBe(2);
+    expect(focusOnWord(sky, 'not-open')).toBe(sky);
+    expect(focusOnWord(sky, undefined)).toBe(sky);
   });
 });

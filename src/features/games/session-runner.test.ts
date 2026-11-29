@@ -58,7 +58,7 @@ async function play(runner: SessionRunner, clock: { at: Date }, state: SessionSt
 describe('session runner', () => {
   it('runs a 20-item session: one event per word, retries unrated, and every word scheduled', async () => {
     const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
-    const state = await runner.begin();
+    const state = await runner.begin({ kind: 'aprender' });
     expect(state.queue).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(state.queue.every((item) => item.kind === 'new')).toBe(true);
 
@@ -85,16 +85,16 @@ describe('session runner', () => {
   it("plans the learner's session size unless one is asked for", async () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
     await saveSessionSize(db, 10, new Date('2026-02-01T08:00:00.000Z'));
-    expect((await runner.begin()).queue).toHaveLength(10);
-    expect((await runner.begin(6)).queue).toHaveLength(6);
+    expect((await runner.begin({ kind: 'aprender' })).queue).toHaveLength(10);
+    expect((await runner.begin({ kind: 'aprender', size: 6 })).queue).toHaveLength(6);
   });
 
   it('puts the words that are due first in the next session', async () => {
     const { runner, clock } = await setUp('2026-02-01T09:00:00.000Z');
-    await play(runner, clock, await runner.begin());
+    await play(runner, clock, await runner.begin({ kind: 'aprender' }));
 
     clock.at = new Date('2026-03-01T09:00:00.000Z');
-    const next = await runner.begin();
+    const next = await runner.begin({ kind: 'aprender' });
     const reviews = next.queue.filter((item) => item.kind === 'review');
     expect(reviews).toHaveLength(Math.floor(DEFAULT_SESSION_SIZE * 0.6));
     expect(next.queue.slice(0, reviews.length).every((item) => item.kind === 'review')).toBe(true);
@@ -103,7 +103,7 @@ describe('session runner', () => {
   it('stamps the local calendar date, not the UTC one', async () => {
     const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
     const localEvening = new Date(2026, 1, 1, 23, 30);
-    const state = await runner.begin(1);
+    const state = await runner.begin({ kind: 'aprender', size: 1 });
     clock.at = localEvening;
     await runner.submit(state, result(state.queue[0].wordId, true));
     const [event] = await listReviewEvents(db);
@@ -112,7 +112,7 @@ describe('session runner', () => {
 
   it('stores nothing for a word that is not in the session', async () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
-    const state = await runner.begin(3);
+    const state = await runner.begin({ kind: 'aprender', size: 3 });
     await expect(runner.submit(state, result('not-in-session', true))).rejects.toThrow('not waiting');
     expect(await listReviewEvents(db)).toEqual([]);
   });
@@ -124,7 +124,7 @@ describe('session runner', () => {
     await recordPlacement(db, pack, 5, clock.at);
     await openStarterParts(db, { ...pack, groupIds: BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack.packId}/${id}`) }, clock.at);
 
-    const state = await runner.begin(8);
+    const state = await runner.begin({ kind: 'aprender', size: 8 });
     expect(state.queue.map((item) => item.kind)).toEqual(['check', 'check', 'check', 'check', 'new', 'new', 'new', 'new']);
     await play(runner, clock, state);
 
@@ -133,12 +133,12 @@ describe('session runner', () => {
     expect(await listCards(db)).toEqual(replayEvents(scheduler, events));
     // What was checked is no longer offered as a check.
     const answered = new Set(events.map((event) => event.wordId));
-    expect((await runner.begin(8)).queue.filter((item) => item.kind === 'check' && answered.has(item.wordId))).toEqual([]);
+    expect((await runner.begin({ kind: 'aprender', size: 8 })).queue.filter((item) => item.kind === 'check' && answered.has(item.wordId))).toEqual([]);
   });
 
   it('records a finished session once its last item is answered, dated by when it ended', async () => {
     const { runner, db, clock } = await setUp(new Date(2026, 1, 1, 23, 58).toISOString());
-    let state = await runner.begin(2);
+    let state = await runner.begin({ kind: 'aprender', size: 2 });
     const startedAt = clock.at.toISOString();
     state = await runner.submit(state, result(state.queue[0].wordId, true));
     await runner.finish(state);
@@ -164,7 +164,7 @@ describe('session runner', () => {
 
   it('records nothing for a session with no answers', async () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
-    await runner.finish(await runner.begin(0));
+    await runner.finish(await runner.begin({ kind: 'aprender', size: 0 }));
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([]);
   });
 });
@@ -173,7 +173,7 @@ describe('session runner: Repaso', () => {
   /** Teaches `size` words, all answered right, and leaves the clock a minute after. */
   async function taughtWords(size = 6) {
     const context = await setUp('2026-02-01T09:00:00.000Z');
-    let state = await context.runner.begin(size);
+    let state = await context.runner.begin({ kind: 'aprender', size: size });
     while (!isSessionComplete(state)) state = await context.runner.submit(state, result(state.queue[0].wordId, true));
     context.clock.at = new Date('2026-02-01T09:01:00.000Z');
     return { ...context, taught: [...state.firstAnswered] };
@@ -197,7 +197,7 @@ describe('session runner: Repaso', () => {
 
   it('is empty before any word is taught', async () => {
     const { runner } = await setUp('2026-02-01T09:00:00.000Z');
-    expect((await runner.beginRepaso(null)).queue).toEqual([]);
+    expect((await runner.begin({ kind: 'repaso', groupId: null })).queue).toEqual([]);
   });
 
   it('moves no card, learned word or key with practice, and still counts the session', async () => {
@@ -205,7 +205,7 @@ describe('session runner: Repaso', () => {
     const before = await progress(db);
 
     for (let round = 0; round < 3; round += 1) {
-      const state = await runner.beginRepaso(null);
+      const state = await runner.begin({ kind: 'repaso', groupId: null });
       expect(state.queue.map((item) => item.purpose)).toEqual(taught.map(() => 'unrated'));
       await play(runner, clock, state);
     }
@@ -220,7 +220,7 @@ describe('session runner: Repaso', () => {
   it('rates a word that is waiting, as Aprender would', async () => {
     const { runner, db, clock, taught } = await taughtWords(2);
     clock.at = new Date('2026-02-02T09:00:00.000Z');
-    let state = await runner.beginRepaso(null);
+    let state = await runner.begin({ kind: 'repaso', groupId: null });
     expect(state.queue.map((item) => item.purpose)).toEqual(['study', 'study']);
     while (!isSessionComplete(state)) state = await runner.submit(state, result(state.queue[0].wordId, true));
     await runner.finish(state);
@@ -234,16 +234,16 @@ describe('session runner: Repaso', () => {
   it('rates a learned word once it is due again', async () => {
     const { runner, clock } = await taughtWords(2);
     clock.at = new Date('2026-02-02T09:00:00.000Z');
-    await play(runner, clock, await runner.beginRepaso(null));
+    await play(runner, clock, await runner.begin({ kind: 'repaso', groupId: null }));
     clock.at = new Date('2027-02-01T09:00:00.000Z');
-    expect((await runner.beginRepaso(null)).queue.map((item) => item.purpose)).toEqual(['study', 'study']);
+    expect((await runner.begin({ kind: 'repaso', groupId: null })).queue.map((item) => item.purpose)).toEqual(['study', 'study']);
   });
 
   it('asks only the taught words of the group asked for', async () => {
     const { runner, db, taught } = await taughtWords();
     const groupId = await groupOf(db, taught[0]!);
-    const state = await runner.beginRepaso(groupId);
+    const state = await runner.begin({ kind: 'repaso', groupId: groupId });
     expect(new Set(state.queue.map((item) => item.wordId))).toEqual(new Set(taught));
-    expect((await runner.beginRepaso('no-such-group')).queue).toEqual([]);
+    expect((await runner.begin({ kind: 'repaso', groupId: 'no-such-group' })).queue).toEqual([]);
   });
 });

@@ -16,6 +16,10 @@ import type { SessionSummary } from './session-summary';
 import { StreakBlock } from './streak-block';
 
 interface SessionResultsProps {
+  /** "Sesión completa" or "Repaso completo". */
+  title: string;
+  /** One caption under the score, or null for none: what the session's answers did not count for. */
+  note: string | null;
   correct: number;
   total: number;
   /** Null when the sky could not be read: the results then show no constellation or gains from it. */
@@ -35,7 +39,7 @@ interface SessionResultsProps {
  * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
  * session gained, the week's streak, and the buttons.
  */
-export function SessionResults({ correct, total, summary, day, offer, onSpendKey, actions }: SessionResultsProps) {
+export function SessionResults({ title, note, correct, total, summary, day, offer, onSpendKey, actions }: SessionResultsProps) {
   const { t, i18n } = useTranslation();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const part = summary?.sky?.part;
@@ -53,7 +57,7 @@ export function SessionResults({ correct, total, summary, day, offer, onSpendKey
   return (
     <View style={styles.block}>
       <ThemedText variant="label" color="starText" accessibilityRole="header" style={styles.centered}>
-        {t('study.complete')}
+        {title}
       </ThemedText>
       {part !== undefined && (
         // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
@@ -76,6 +80,11 @@ export function SessionResults({ correct, total, summary, day, offer, onSpendKey
         <ThemedText variant="body" color="textMuted" style={styles.centered}>
           {t('study.scoreLabel')}
         </ThemedText>
+        {note !== null && (
+          <ThemedText variant="caption" color="textMuted" style={[styles.centered, styles.note]}>
+            {note}
+          </ThemedText>
+        )}
       </View>
       {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
       {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
@@ -131,6 +140,7 @@ const styles = StyleSheet.create({
   centered: { textAlign: 'center' },
   hero: { marginVertical: space.s4 },
   score: { alignItems: 'center' },
+  note: { marginTop: space.s2 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s2 },
   pillLabel: { flexShrink: 1 },
   pill: {

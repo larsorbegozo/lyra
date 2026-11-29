@@ -180,7 +180,7 @@ today is answered there without a rating, so it is never a shortcut to keys or t
   (the OS secure source), so no crypto library is needed. The device id is made once and kept in `device_meta`.
   `local_date` is the device's calendar date at the moment of the answer.
 
-## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; core built, no screen yet)
+## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; built from a group 29 November 2026)
 
 What the learner sees is in `design/DESIGN.md` §14 ("Session (Aprender and Repaso)") and §9 ("Inside a group"). Repaso
 is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Home's Repaso row

@@ -29,7 +29,7 @@ async function database(answers: boolean[], finish = true): Promise<SqlDatabase>
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   const runner = await openSessionRunner({ db, now: () => new Date() });
-  let state = await runner.begin(answers.length);
+  let state = await runner.begin({ kind: 'aprender', size: answers.length });
   for (const [index, item] of [...state.queue].entries()) {
     state = await runner.submit(state, {
       wordId: item.wordId,
