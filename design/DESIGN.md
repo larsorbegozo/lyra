@@ -1145,7 +1145,9 @@ fewer than 10 taught words (words with at least one rated answer in the current 
   combo count under it ("×5") that pops at 5, 10 and 20; it is a feeling only and never changes the score.
 - **A close button** (top left, labelled "Terminar"): ends the run at once and shows its results. Leaving the app (the
   home button, a call, the screen going off) also ends the run at that moment; coming back shows its results. A run is
-  never paused, so a score always means the same thing.
+  never paused, so a score always means the same thing. **A run ended early is not finished:** it sets no record, does
+  not count for the streak or quests, and its results say so (decided when writing this; the same rule as a session left
+  halfway).
 - **Answers:** a right answer gets the usual correct feedback (§7 sound and haptic, check icon, `springPop`), kept to
   300 ms so the next word comes at once. A wrong answer shows the right one plainly (X on the chosen option, check on the
   right one) for 800 ms before moving on; that pause is the only cost of a guess. No `FeedbackSheet`, no audio playing by
@@ -1171,20 +1173,23 @@ fewer than 10 taught words (words with at least one rated answer in the current 
 - **60 segundos:** a fixed minute. The score is the right answers in it.
 - **Recarga:** starts at 30 seconds and never holds more than 60. A right answer adds time, a wrong one takes some away,
   and the run ends at 0; the score is the right answers. First values, to tune on the A22: Sí o no +1 s / −3 s; Elige
-  entre 4 +2 s / −3 s; Une las parejas +2 s per right pair / −3 s per wrong pair.
+  entre 4 +2 s / −3 s; Une las parejas +2 s per word matched cleanly / −1 s per word matched after being in a wrong pair
+  (so one wrong pair costs up to 2 s). The time changes when the answer is stored, which in Une las parejas is when the
+  word is matched.
 
 **Results.** A night screen (§2) with one centered block, like the session results but with no constellation (nothing
 brightens): "Contrarreloj" as a `label` in `starText`, the score as a big number ("34" in `wordHero`, "palabras" under it,
 read as one sentence), then one pill: "Nuevo récord" (`starText`, `springPop`) when it beats the record for that clock and
 format, or "Récord: 41" otherwise. Under it, the streak block of the session results (a finished run counts for the
-streak) and any quest it completed. Buttons: "Listo" and "Otra vez" (same clock and format, a new seed). Milestone
+streak) and any quest it completed. A run ended early shows its score with no record pill and no streak block, and one
+`caption`: "Partida sin terminar: no cuenta para el récord ni la racha.". Buttons: "Listo" and "Otra vez" (same clock and format, a new seed). Milestone
 haptics follow §7: one "session complete" haptic, and a new record never adds a second one.
 
 **Copy (es, first version, reviewed with the rest before the closed test):** card "Contrarreloj" / "¿Cuántas palabras
 sabes en 60 segundos?" / locked "Aprende 10 palabras para jugar."; setup "Reloj", "60 segundos", "Recarga", "Formato",
 "Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro significados."), "Une las parejas"
 ("Cinco palabras con sus traducciones."), "Récord: {{count}}", "Sin récord", "Jugar"; run "Terminar", "Sí", "No";
-results "Contrarreloj", "palabras", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
+results "Contrarreloj", "palabras", "Partida sin terminar: no cuenta para el récord ni la racha.", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
 names the formats "Contrarreloj · Sí o no" and so on.
 
 **Accessibility.** The clock is the point of the mode, so it cannot be turned off (an essential time limit); Aprender and
@@ -1458,7 +1463,6 @@ gems are above). Rules already fixed for them:
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
   apart without competing with Aprender (and in light mode once Home has it).
-
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.

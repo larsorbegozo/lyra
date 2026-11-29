@@ -79,7 +79,7 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   shortcut to keys or to Familiar (`docs/ARCHITECTURE.md`, Repaso; decided by Lars, 28 November 2026).
 - **Contrarreloj** (the one timed mode, chosen by the learner) never rates: every answer is stored with **no rating** and
   its run's `run_id`. Aprender and Repaso never show a clock. Its formats are not in the game registry, scores and records
-  are derived from events and the append-only `timed_runs` table, and any score others see is computed on the server
+  are derived from events and finished runs (rows of `study_sessions`), and any score others see is computed on the server
   (`docs/ARCHITECTURE.md`, Contrarreloj; decided by Lars, 29 November 2026).
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
