@@ -64,7 +64,8 @@ describe('checkAnswer', () => {
 });
 
 describe('a citation prefix such as "to "', () => {
-  const check = (typed: string, term: string, alternatives: string[] = []) => checkAnswer(typed, term, alternatives, 'en', 'to ');
+  const check = (typed: string, term: string, alternatives: string[] = []) =>
+    checkAnswer(withoutPrefix(typed, 'to ', 'en'), term, alternatives, 'en');
 
   it('is optional: the word counts with or without it', () => {
     expect(check('eat', 'eat')).toBe('exact');

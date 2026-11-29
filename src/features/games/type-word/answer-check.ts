@@ -58,7 +58,7 @@ export function alternativeTerms(word: StoredWord, pool: readonly StoredWord[]):
 
 /**
  * What was typed without the citation prefix ("to ") the learner may or may not write: both count. The other rules then
- * judge the word itself, so the prefix never earns a typo allowance.
+ * judge the word itself, so the prefix never earns a typo allowance. Call it on the typed text before `checkAnswer`.
  */
 export function withoutPrefix(typed: string, prefix: string, targetLanguage: string): string {
   const lead = normalized(prefix, targetLanguage);
@@ -71,9 +71,8 @@ export function checkAnswer(
   term: string,
   alternatives: readonly string[],
   targetLanguage: string,
-  prefix = '',
 ): AnswerVerdict {
-  const answer = normalized(withoutPrefix(typed, prefix, targetLanguage), targetLanguage);
+  const answer = normalized(typed, targetLanguage);
   const expected = normalized(term, targetLanguage);
   if (answer === expected) return 'exact';
   if (alternatives.some((other) => normalized(other, targetLanguage) === answer)) return 'other-word';

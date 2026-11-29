@@ -20,16 +20,15 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
   const { word, targetLanguage } = round;
   // The word is shown as it is named ("to eat"); the letters missed are looked for in the word itself.
   const prefix = citationPrefix(word);
-  const segments = [
-    { text: prefix, missed: false },
-    ...(state.miss === null
+  const segments =
+    state.miss === null
       ? [{ text: word.term, missed: false }]
-      : markMisses(word.term, withoutPrefix(state.miss, prefix, targetLanguage), targetLanguage)),
-  ].filter((segment) => segment.text !== '');
+      : markMisses(word.term, withoutPrefix(state.miss, prefix, targetLanguage), targetLanguage);
 
   return (
     <View style={styles.comparison}>
       <FitText variant="wordHero" accessibilityLabel={shownTerm(word)}>
+        {prefix}
         {segments.map((segment, index) => (
           // Plain nested text, so it takes the size the whole word shrinks to.
           <Text key={index} style={segment.missed ? [styles.missed, { color: colors.wrong }] : undefined}>

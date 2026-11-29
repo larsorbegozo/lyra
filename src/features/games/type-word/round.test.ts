@@ -70,3 +70,9 @@ describe('markMisses', () => {
     expect(marked("o'clock", 'o’clok')).toBe("o'clo[c]k");
   });
 });
+
+it('takes a verb typed with or without its "to"', () => {
+  const round = planTypingRound({ ...testWord('eat'), citationForm: 'to eat' }, []);
+  for (const typed of ['eat', 'to eat']) expect(submitTyped(round, startTyping, typed).outcome).toBe('correct');
+});
+
