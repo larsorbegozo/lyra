@@ -10,6 +10,8 @@ const NAME_KEYS: ReadonlyMap<string, ParseKeys> = new Map<string, ParseKeys>([
   ['placement-test', 'exercise.placementTest'],
   ['quick-check', 'exercise.quickCheck'],
   ['contrarreloj-yes-no', 'exercise.contrarrelojYesNo'],
+  ['contrarreloj-choose', 'exercise.contrarrelojChoose'],
+  ['contrarreloj-match', 'exercise.contrarrelojMatch'],
 ]);
 
 /** The translation key of a game's name, or null for an exercise type this version does not know (an old or newer game). */

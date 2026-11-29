@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, PixelRatio } from 'react-native';
 
 import type { Completed } from '@/core/quests';
 import type { FinishedSession } from '@/core/session';
@@ -13,9 +13,11 @@ import { duration } from '@/ui/theme';
 import { clock } from '../games/clock';
 import { loadDayResult } from '../games/day-result';
 import type { DayResult } from '../games/day-result';
-import { YES_NO_RUN } from './formats';
-import { yesNoQuestion } from './question';
-import type { YesNoQuestion } from './question';
+import type { BoardAnswer } from '../games/game';
+import { RUN_CLOCK } from './formats';
+import type { RunFormat } from './formats';
+import { planCard } from './plan-card';
+import type { Card } from './plan-card';
 import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
 import type { RunStore, RunWords } from './run-data';
 
@@ -41,9 +43,9 @@ export type RunPhase =
   | { kind: 'countdown'; count: number }
   | {
       kind: 'playing';
-      question: YesNoQuestion;
-      /** What the learner said about the question shown, or null while it waits. */
-      said: boolean | null;
+      card: Card;
+      /** Counts the cards shown, so each is drawn anew. */
+      number: number;
       score: number;
       /** Right answers in a row: a feeling only, never part of the score. */
       combo: number;
@@ -55,24 +57,24 @@ export type RunPhase =
 interface Live {
   store: RunStore;
   words: RunWords;
-  question: YesNoQuestion;
-  askedAt: number;
-  /** The question shown already has its answer. */
-  answered: boolean;
+  card: Card;
+  /** The words of the run's order used by the cards before this one, and how many cards were shown. */
+  position: number;
+  number: number;
+  combo: number;
   startedAt: number | null;
   endsAtMs: number;
   score: number;
   ended: boolean;
   /** Answers are saved one after another, in the order they were given. */
   saving: Promise<void>;
-  next: ReturnType<typeof setTimeout> | undefined;
 }
 
 /**
  * Runs one Contrarreloj run (design/DESIGN.md §14): the start count, the cards against the clock, and the results. Every
  * answer is saved as it is given. The screen only renders the phase.
  */
-export function useTimedRun(db: SqlDatabase) {
+export function useTimedRun(db: SqlDatabase, format: RunFormat) {
   const [phase, setPhase] = useState<RunPhase>({ kind: 'loading' });
   /** Which run this screen is on: "Otra vez" starts the next. */
   const [attempt, setAttempt] = useState(0);
@@ -92,30 +94,29 @@ export function useTimedRun(db: SqlDatabase) {
         if (wanted) setPhase({ kind: 'locked' });
         return;
       }
-      const store = await openRunStore({ db, now: () => new Date(), run: YES_NO_RUN, words });
+      const store = await openRunStore({ db, now: () => new Date(), run: { ...RUN_CLOCK, ...format }, words });
       if (!wanted) return;
       live.current = {
         store,
         words,
-        question: yesNoQuestion(store.id, words.words, words.others, 0),
-        askedAt: 0,
-        answered: false,
+        card: planCard[format.id]({ seed: store.id, words, position: 0, fontScale: PixelRatio.getFontScale() }),
+        position: 0,
+        number: 0,
+        combo: 0,
         startedAt: null,
         endsAtMs: 0,
         score: 0,
         ended: false,
         saving: Promise.resolve(),
-        next: undefined,
       };
       setPhase({ kind: 'countdown', count: COUNT_FROM });
     };
     load().catch(fail);
     return () => {
       wanted = false;
-      clearTimeout(live.current?.next);
       live.current = null;
     };
-  }, [db, attempt, fail]);
+  }, [db, format, attempt, fail]);
 
   /** Ends the run, once: by the clock (`finished`) or because the learner closed it or left the app. */
   const end = useCallback(
@@ -123,7 +124,6 @@ export function useTimedRun(db: SqlDatabase) {
       const run = live.current;
       if (run === null || run.ended) return;
       run.ended = true;
-      clearTimeout(run.next);
       await run.saving;
 
       let session: FinishedSession | null = null;
@@ -136,7 +136,7 @@ export function useTimedRun(db: SqlDatabase) {
         try {
           session = await run.store.finish(new Date(run.startedAt));
           if (session !== null) {
-            previousRecord = await loadRecord(db, runCategory(run.words), session.id);
+            previousRecord = await loadRecord(db, runCategory(format, run.words), session.id);
             // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
             day = { ...(await loadDayResult(db, session)), goalReached: false };
           }
@@ -165,16 +165,15 @@ export function useTimedRun(db: SqlDatabase) {
         console.error('The quests the run completed could not be worked out.', error);
       }
     },
-    [db],
+    [db, format],
   );
 
-  /** Shows the question waiting in `live`. */
-  const ask = useCallback((combo: number) => {
+  /** Shows the card waiting in `live`. */
+  const show = useCallback(() => {
     const run = live.current;
     if (run === null || run.ended) return;
-    run.askedAt = clock();
-    run.answered = false;
-    setPhase({ kind: 'playing', question: run.question, said: null, score: run.score, combo, endsAtMs: run.endsAtMs });
+    const { card, number, score, combo, endsAtMs } = run;
+    setPhase({ kind: 'playing', card, number, score, combo, endsAtMs });
   }, []);
 
   const count = phase.kind === 'countdown' ? phase.count : null;
@@ -188,11 +187,11 @@ export function useTimedRun(db: SqlDatabase) {
         return;
       }
       run.startedAt = clock();
-      run.endsAtMs = run.startedAt + YES_NO_RUN.rules.startMs;
-      ask(0);
+      run.endsAtMs = run.startedAt + RUN_CLOCK.rules.startMs;
+      show();
     }, duration.countStep);
     return () => clearTimeout(timer);
-  }, [count, ask]);
+  }, [count, show]);
 
   const endsAtMs = phase.kind === 'playing' ? phase.endsAtMs : null;
   useEffect(() => {
@@ -209,32 +208,30 @@ export function useTimedRun(db: SqlDatabase) {
     return () => subscription.remove();
   }, [end, fail]);
 
-  const answer = (saidYes: boolean) => {
+  /** Stores one word's answer. A card gives its own feedback and says when the next one is due. */
+  const answer = (given: BoardAnswer) => {
     const run = live.current;
-    if (phase.kind !== 'playing' || run === null || run.ended || run.answered) return;
-    const now = clock();
+    if (run === null || run.ended) return;
     // The timer may be a moment late: an answer after the clock reached 0 is not stored.
-    if (now >= run.endsAtMs) {
+    if (clock() >= run.endsAtMs) {
       end(true).catch(fail);
       return;
     }
-    run.answered = true;
-    const { question } = run;
-    const correct = saidYes === question.isRight;
-    const stored = { wordId: question.word.id, correct, responseTimeMs: now - run.askedAt };
-    run.saving = run.saving.then(() => run.store.submit(stored));
+    run.saving = run.saving.then(() => run.store.submit(given));
     run.saving.catch(fail);
-    if (correct) run.score += 1;
-    const combo = correct ? phase.combo + 1 : 0;
-    giveFeedback(correct ? 'correct' : 'wrong');
-    setPhase({ ...phase, said: saidYes, score: run.score, combo });
-    run.next = setTimeout(
-      () => {
-        run.question = yesNoQuestion(run.store.id, run.words.words, run.words.others, question.index + 1);
-        ask(combo);
-      },
-      correct ? duration.answerRight : duration.answerWrong,
-    );
+    if (given.correct) run.score += 1;
+    run.combo = given.correct ? run.combo + 1 : 0;
+    const { score, combo } = run;
+    setPhase((now) => (now.kind === 'playing' ? { ...now, score, combo } : now));
+  };
+
+  const next = () => {
+    const run = live.current;
+    if (run === null || run.ended) return;
+    run.position += run.card.size;
+    run.number += 1;
+    run.card = planCard[format.id]({ seed: run.store.id, words: run.words, position: run.position, fontScale: PixelRatio.getFontScale() });
+    show();
   };
 
   /** Closes the run early. */
@@ -243,6 +240,7 @@ export function useTimedRun(db: SqlDatabase) {
   return {
     phase,
     answer,
+    next,
     stop,
     restart: () => {
       setPhase({ kind: 'loading' });

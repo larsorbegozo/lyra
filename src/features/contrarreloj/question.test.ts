@@ -1,6 +1,6 @@
 import type { StoredWord } from '@/data/word-repository';
 
-import { yesNoQuestion } from './question';
+import { chooseQuestion, yesNoQuestion } from './question';
 
 const word = (id: string): StoredWord => ({
   id,
@@ -47,5 +47,16 @@ describe('yesNoQuestion', () => {
     for (let index = 0; index < 8; index += 1) {
       expect(yesNoQuestion('seed', [word('only')], [word('only')], index).isRight).toBe(true);
     }
+  });
+});
+
+describe('chooseQuestion', () => {
+  it('offers the word’s own translation among four, the same ones for the same seed', () => {
+    const question = chooseQuestion('seed', words, words, 3);
+    expect(question.options).toHaveLength(4);
+    expect(question.options.find((option) => option.wordId === question.word.id)?.text).toBe(
+      question.word.translations[0],
+    );
+    expect(chooseQuestion('seed', words, words, 3)).toEqual(question);
   });
 });

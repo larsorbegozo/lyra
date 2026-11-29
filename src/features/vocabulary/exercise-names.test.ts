@@ -1,3 +1,4 @@
+import { RUN_FORMATS } from '../contrarreloj/formats';
 import { GAMES } from '../games/registry';
 import { exerciseNameKey } from './exercise-names';
 
@@ -9,6 +10,10 @@ describe('exerciseNameKey', () => {
     expect(
       GAMES.filter((game) => exerciseNameKey(game.exerciseType) === null).map((game) => game.exerciseType),
     ).toEqual([]);
+  });
+
+  it('names every Contrarreloj format', () => {
+    expect(Object.values(RUN_FORMATS).filter((format) => exerciseNameKey(format.exerciseType) === null)).toEqual([]);
   });
 
   it('has no name for an exercise type it does not know', () => {

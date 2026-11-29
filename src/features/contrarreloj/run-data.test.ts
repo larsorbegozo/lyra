@@ -1,7 +1,7 @@
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 
-import { YES_NO_RUN } from './formats';
+import { RUN_CLOCK, RUN_FORMATS } from './formats';
 import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
 import { databaseWithTaughtWords } from './test-taught';
 
@@ -13,8 +13,8 @@ async function openRun(taught = 12) {
   if (words === null) throw new Error('No taught words.');
   // Each reading is a moment later, so two answers are never stored at the same instant.
   let ticks = 0;
-  const store = await openRunStore({ db, now: () => new Date(NOW.getTime() + ticks++), run: YES_NO_RUN, words });
-  return { db, words, store, category: runCategory(words) };
+  const store = await openRunStore({ db, now: () => new Date(NOW.getTime() + ticks++), run: { ...RUN_CLOCK, ...RUN_FORMATS['yes-no'] }, words });
+  return { db, words, store, category: runCategory(RUN_FORMATS['yes-no'], words) };
 }
 
 describe('a timed run on the phone', () => {

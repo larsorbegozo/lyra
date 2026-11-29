@@ -19,6 +19,8 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { shownTerm, shownTranslation } from '../vocabulary/word-text';
 import type { YesNoQuestion } from './question';
+import { useCardAnswer } from './use-card-answer';
+import type { CardProps } from './use-card-answer';
 
 /** A swipe answers past this share of the screen's width, or when flicked faster than this (dp per second). */
 const ANSWER_SHARE = 0.25;
@@ -26,24 +28,22 @@ const ANSWER_VELOCITY = 600;
 /** How far a finger goes sideways before the swipe starts. */
 const START_X = 12;
 
-interface YesNoCardProps {
-  question: YesNoQuestion;
-  /** What the learner said, or null while the card waits. */
-  said: boolean | null;
-  onAnswer: (saidYes: boolean) => void;
-}
+type YesNoCardProps = { question: YesNoQuestion } & CardProps;
 
 /**
  * One Sí o no card (design/DESIGN.md §14, Contrarreloj): swipe it right for yes or left for no, or tap the buttons, which
  * are always there. A right answer flies the card off; a wrong one keeps it, showing the right translation.
  */
-export function YesNoCard({ question, said, onAnswer }: YesNoCardProps) {
+export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   const { width } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const offset = useSharedValue(0);
-  const outcome = said === null ? null : said === question.isRight ? 'correct' : 'wrong';
+  const { given, answer } = useCardAnswer<boolean>(question.word.id, { onAnswer, onComplete });
+  const said = given?.value ?? null;
+  const outcome = given === null ? null : given.correct ? 'correct' : 'wrong';
+  const say = (saidYes: boolean) => answer(saidYes, saidYes === question.isRight);
 
   useEffect(() => {
     if (outcome !== 'correct' || reduceMotion) return;
@@ -67,7 +67,7 @@ export function YesNoCard({ question, said, onAnswer }: YesNoCardProps) {
       const far =
         Math.abs(translationX) > width * ANSWER_SHARE || velocityX * (saidYes ? 1 : -1) > ANSWER_VELOCITY;
       offset.set(withSpring(0, spring.settle));
-      if (!canceled && far) scheduleOnRN(onAnswer, saidYes);
+      if (!canceled && far) scheduleOnRN(say, saidYes);
     },
   });
 
@@ -106,10 +106,10 @@ export function YesNoCard({ question, said, onAnswer }: YesNoCardProps) {
       </View>
       <View style={styles.buttons}>
         <View style={styles.button}>
-          <Button variant="secondary" icon="close" label={t('contrarreloj.no')} onPress={() => onAnswer(false)} />
+          <Button variant="secondary" icon="close" label={t('contrarreloj.no')} onPress={() => say(false)} />
         </View>
         <View style={styles.button}>
-          <Button variant="secondary" icon="check" label={t('contrarreloj.yes')} onPress={() => onAnswer(true)} />
+          <Button variant="secondary" icon="check" label={t('contrarreloj.yes')} onPress={() => say(true)} />
         </View>
       </View>
     </View>
