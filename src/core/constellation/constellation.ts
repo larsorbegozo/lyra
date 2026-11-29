@@ -1,5 +1,6 @@
 import { isRated } from '../learning';
 import type { ReviewEvent, WordState } from '../learning';
+import { hash, seeded } from '../random';
 
 // The constellation of design/DESIGN.md §9 as plain data: which words share a sky, where their stars sit, how bright
 // each one is and which stars are joined. Pure and deterministic, so a chapter looks the same on every device and after a
@@ -13,27 +14,6 @@ export interface Point {
   x: number;
   /** 0 (top) to 1 (bottom). */
   y: number;
-}
-
-/** FNV-1a: a small, stable hash of a string. */
-function hash(text: string): number {
-  let value = 0x811c9dc5;
-  for (let i = 0; i < text.length; i += 1) {
-    value ^= text.charCodeAt(i);
-    value = Math.imul(value, 0x01000193);
-  }
-  return value >>> 0;
-}
-
-/** mulberry32: a seeded generator of numbers in [0, 1). The same seed always gives the same sequence. */
-function seeded(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 const MARGIN = 0.09;

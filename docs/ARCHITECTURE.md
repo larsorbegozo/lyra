@@ -285,8 +285,9 @@ rules, from the whole pack.
 
 **In the code.**
 
-- `src/core/contrarreloj` (pure, unit-tested): the clock replay, run scores and records from rows, and the
-  seeded planner of the word order and Sí o no cards. Tests prove the same seed gives the same run, the Recarga clock
+- `src/core/contrarreloj` (pure, unit-tested, built): the clock replay, run scores and records from rows, and the
+  seeded planner of the word order and Sí o no cards, on the repeatable randomness of `src/core/random` (also used by the
+  constellations and quests). Tests prove the same seed gives the same run, the Recarga clock
   ends where its replay says, and a record is the best score of its clock, format and pair.
 - `src/data`: the migration (`review_events.run_id`, the `study_sessions` columns), saving them, reading finished runs, and
   carrying the new fields through sync and restore.
