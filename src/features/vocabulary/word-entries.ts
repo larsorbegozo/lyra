@@ -4,6 +4,7 @@
 import { isDue, wordState } from '@/core/learning';
 import type { CardState, WordState } from '@/core/learning';
 import type { StoredWord } from '@/data/word-repository';
+import { shownTerm } from './word-text';
 
 export interface WordEntry {
   word: StoredWord;
@@ -37,6 +38,6 @@ export function filterEntries(entries: readonly WordEntry[], state: StateFilter,
   return entries.filter(({ word, state: entryState }) => {
     if (state !== 'all' && entryState !== state) return false;
     if (needle === '') return true;
-    return [word.term, ...word.translations].some((text) => searchKey(text).includes(needle));
+    return [shownTerm(word), ...word.translations].some((text) => searchKey(text).includes(needle));
   });
 }

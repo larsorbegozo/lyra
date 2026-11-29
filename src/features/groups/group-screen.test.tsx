@@ -16,6 +16,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { GroupScreen } from './group-screen';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('@/features/sync/syncer', () => ({ requestSync: jest.fn() }));
@@ -60,7 +61,7 @@ async function learn(db: SqlDatabase, wordIds: readonly string[]) {
   }
 }
 
-const termsOf = async (db: SqlDatabase, ids: readonly string[]) => [...(await getWords(db, ids)).values()].map((w) => w.term);
+const termsOf = async (db: SqlDatabase, ids: readonly string[]) => [...(await getWords(db, ids)).values()].map(shownTerm);
 const row = (term: string) => screen.queryByRole('button', { name: new RegExp(`^${term},`) });
 const closedPart = (number: number) => screen.getByRole('image', { name: new RegExp(`parte ${number}: cerrada$`) });
 const next = () => fireEvent.press(screen.getByRole('button', { name: 'Parte siguiente' }));

@@ -1,11 +1,12 @@
 {
   "wordList": "ngsl/NGSL_12_stats.csv",
+  "citationForms": { "verb": "to {term}" },
   "pack": {
     "formatVersion": 3,
     "starterGroupIds": ["verbs", "people", "food"],
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 11,
+    "version": 12,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {

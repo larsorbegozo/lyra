@@ -10,6 +10,7 @@ import { ChoiceOptions } from '../choice/choice-options';
 import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { MeaningRound } from './round';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 /**
  * Elige el significado: the word, four translations, one tap. The answer is reported on the tap; the feedback sheet
@@ -29,7 +30,7 @@ export function ChooseMeaningBoard({ round, onAnswer, onComplete, autoplayAudio 
         <View style={styles.word}>
           <View style={styles.wordText}>
             <ThemedText variant="wordHero" accessibilityRole="header">
-              {word.term}
+              {shownTerm(word)}
             </ThemedText>
             {word.hint !== null && (
               <ThemedText variant="body" color="textMuted">
@@ -37,7 +38,7 @@ export function ChooseMeaningBoard({ round, onAnswer, onComplete, autoplayAudio 
               </ThemedText>
             )}
           </View>
-          {audio !== null && <AudioButton {...audio} accessibilityLabel={t('audio.listenTo', { text: word.term })} />}
+          {audio !== null && <AudioButton {...audio} accessibilityLabel={t('audio.listenTo', { text: shownTerm(word) })} />}
         </View>
       </View>
       <ChoiceOptions options={round.options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />

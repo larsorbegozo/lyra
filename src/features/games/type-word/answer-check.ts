@@ -3,7 +3,7 @@
 
 import type { StoredWord } from '@/data/word-repository';
 
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTranslation } from '../../vocabulary/word-text';
 import { meaningKey } from '../meaning-key';
 
 export type AnswerVerdict =
@@ -56,13 +56,24 @@ export function alternativeTerms(word: StoredWord, pool: readonly StoredWord[]):
   return pool.filter((other) => other.translations.some((text) => meaningKey(text) === asked)).map((other) => other.term);
 }
 
+/**
+ * What was typed without the citation prefix ("to ") the learner may or may not write: both count. The other rules then
+ * judge the word itself, so the prefix never earns a typo allowance.
+ */
+export function withoutPrefix(typed: string, prefix: string, targetLanguage: string): string {
+  const lead = normalized(prefix, targetLanguage);
+  const text = typed.trim().replace(/\s+/g, ' ');
+  return lead !== '' && normalized(text, targetLanguage).startsWith(`${lead} `) ? text.slice(lead.length + 1) : text;
+}
+
 export function checkAnswer(
   typed: string,
   term: string,
   alternatives: readonly string[],
   targetLanguage: string,
+  prefix = '',
 ): AnswerVerdict {
-  const answer = normalized(typed, targetLanguage);
+  const answer = normalized(withoutPrefix(typed, prefix, targetLanguage), targetLanguage);
   const expected = normalized(term, targetLanguage);
   if (answer === expected) return 'exact';
   if (alternatives.some((other) => normalized(other, targetLanguage) === answer)) return 'other-word';

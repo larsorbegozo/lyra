@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 11,
+  "version": 12,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -53,6 +53,7 @@
       ],
       "hint": "Expresar con palabras",
       "partOfSpeech": "verb",
+      "citationForm": "to say",
       "example": "Say that again!",
       "exampleTranslation": "¡Dilo otra vez!",
       "audio": "audio/say.word.m4a",
@@ -65,6 +66,7 @@
         "ir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to go",
       "example": "Go play outside.",
       "exampleTranslation": "Ve a jugar afuera.",
       "audio": "audio/go.word.m4a",
@@ -131,6 +133,7 @@
       ],
       "hint": "Tener información sobre algo",
       "partOfSpeech": "verb",
+      "citationForm": "to know",
       "example": "I still don't really know.",
       "exampleTranslation": "Yo todavía no lo sé bien.",
       "audio": "audio/know.word.m4a",
@@ -156,6 +159,7 @@
         "obtener"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to get",
       "example": "I need to get a new phone.",
       "exampleTranslation": "Yo necesito conseguir un teléfono nuevo.",
       "audio": "audio/get.word.m4a",
@@ -168,6 +172,7 @@
         "gustar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to like",
       "example": "I like your advice.",
       "exampleTranslation": "A mí me gusta tu consejo.",
       "audio": "audio/like.word.m4a",
@@ -192,6 +197,7 @@
         "pensar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to think",
       "example": "I think about you.",
       "exampleTranslation": "Yo pienso en ti.",
       "audio": "audio/think.word.m4a",
@@ -205,6 +211,7 @@
         "fabricar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to make",
       "example": "I'll make dinner.",
       "exampleTranslation": "Yo haré la cena.",
       "audio": "audio/make.word.m4a",
@@ -231,6 +238,7 @@
       ],
       "hint": "Percibir con los ojos",
       "partOfSpeech": "verb",
+      "citationForm": "to see",
       "example": "I can see the dog.",
       "exampleTranslation": "Yo puedo ver al perro.",
       "audio": "audio/see.word.m4a",
@@ -320,6 +328,7 @@
         "llevar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to take",
       "example": "Just take a seat right here.",
       "exampleTranslation": "Toma asiento aquí mismo.",
       "audio": "audio/take.word.m4a",
@@ -356,6 +365,7 @@
         "venir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to come",
       "example": "You can come, too.",
       "exampleTranslation": "Tú también puedes venir.",
       "audio": "audio/come.word.m4a",
@@ -369,6 +379,7 @@
         "trabajo"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to work",
       "example": "I work in media.",
       "exampleTranslation": "Yo trabajo en los medios.",
       "audio": "audio/work.word.m4a",
@@ -381,6 +392,7 @@
         "usar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to use",
       "example": "Can I use your phone?",
       "exampleTranslation": "¿Puedo yo usar tu teléfono?",
       "audio": "audio/use.word.m4a",
@@ -443,6 +455,7 @@
       ],
       "hint": "Dirigir la vista",
       "partOfSpeech": "verb",
+      "citationForm": "to look",
       "example": "Look at this picture.",
       "exampleTranslation": "Mira esta foto.",
       "audio": "audio/look.word.m4a",
@@ -455,6 +468,7 @@
         "querer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to want",
       "example": "Where do you want to travel next?",
       "exampleTranslation": "¿Adónde quieres tú viajar la próxima vez?",
       "audio": "audio/want.word.m4a",
@@ -467,6 +481,7 @@
         "dar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to give",
       "example": "Can you give me that?",
       "exampleTranslation": "¿Puedes tú darme eso?",
       "audio": "audio/give.word.m4a",
@@ -516,6 +531,7 @@
         "encontrar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to find",
       "example": "I can't find it anymore.",
       "exampleTranslation": "Yo ya no puedo encontrarlo.",
       "audio": "audio/find.word.m4a",
@@ -591,6 +607,7 @@
         "necesitar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to need",
       "example": "I need a cat.",
       "exampleTranslation": "Yo necesito un gato.",
       "audio": "audio/need.word.m4a",
@@ -688,6 +705,7 @@
         "querer decir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to mean",
       "example": "What does this word mean?",
       "exampleTranslation": "¿Qué significa esta palabra?",
       "audio": "audio/mean.word.m4a",
@@ -766,6 +784,7 @@
       ],
       "hint": "Decirle algo a alguien",
       "partOfSpeech": "verb",
+      "citationForm": "to tell",
       "example": "You have to tell me.",
       "exampleTranslation": "Tú tienes que decírmelo.",
       "audio": "audio/tell.word.m4a",
@@ -790,6 +809,7 @@
         "llamar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to call",
       "example": "I decided to call you.",
       "exampleTranslation": "Yo decidí llamarte.",
       "audio": "audio/call.word.m4a",
@@ -840,6 +860,7 @@
         "mostrar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to show",
       "example": "Can you show your work?",
       "exampleTranslation": "¿Tú puedes mostrar tu trabajo?",
       "audio": "audio/show.word.m4a",
@@ -877,6 +898,7 @@
         "cambio"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to change",
       "example": "You can't change what happened to you.",
       "exampleTranslation": "Tú no puedes cambiar lo que te pasó.",
       "audio": "audio/change.word.m4a",
@@ -925,6 +947,7 @@
         "sentir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to feel",
       "example": "Do you feel safe?",
       "exampleTranslation": "¿Tú te sientes seguro?",
       "audio": "audio/feel.word.m4a",
@@ -973,6 +996,7 @@
         "escribir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to write",
       "example": "They write books.",
       "exampleTranslation": "Ellos escriben libros.",
       "audio": "audio/write.word.m4a",
@@ -1013,6 +1037,7 @@
         "intentar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to try",
       "example": "I'll try to do that next.",
       "exampleTranslation": "Yo intentaré hacer eso después.",
       "audio": "audio/try.word.m4a",
@@ -1026,6 +1051,7 @@
         "marcharse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to leave",
       "example": "Love it or leave it.",
       "exampleTranslation": "Ámalo o vete.",
       "audio": "audio/leave.word.m4a",
@@ -1087,6 +1113,7 @@
         "ayuda"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to help",
       "example": "Help me pick a movie.",
       "exampleTranslation": "Ayúdame a elegir una película.",
       "audio": "audio/help.word.m4a",
@@ -1100,6 +1127,7 @@
         "pedir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to ask",
       "example": "I need to ask my mom.",
       "exampleTranslation": "Yo necesito preguntarle a mi mamá.",
       "audio": "audio/ask.word.m4a",
@@ -1113,6 +1141,7 @@
         "reunirse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to meet",
       "example": "I want you to meet my sister.",
       "exampleTranslation": "Yo quiero que tú conozcas a mi hermana.",
       "audio": "audio/meet.word.m4a",
@@ -1126,6 +1155,7 @@
         "comenzar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to start",
       "example": "Do you want to start?",
       "exampleTranslation": "¿Tú quieres empezar?",
       "audio": "audio/start.word.m4a",
@@ -1139,6 +1169,7 @@
         "conversar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to talk",
       "example": "We can talk here.",
       "exampleTranslation": "Nosotros podemos charlar aquí.",
       "audio": "audio/talk.word.m4a",
@@ -1163,6 +1194,7 @@
         "poner"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to put",
       "example": "Put it in the box.",
       "exampleTranslation": "Ponlo en la caja.",
       "audio": "audio/put.word.m4a",
@@ -1189,6 +1221,7 @@
         "volverse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to become",
       "example": "I'd like to become a teacher.",
       "exampleTranslation": "Yo quisiera convertirme en profesor.",
       "audio": "audio/become.word.m4a",
@@ -1314,6 +1347,7 @@
         "vivir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to live",
       "example": "I live on Mars.",
       "exampleTranslation": "Yo vivo en Marte.",
       "audio": "audio/live.word.m4a",
@@ -1375,6 +1409,7 @@
       ],
       "hint": "Divertirse con un juego",
       "partOfSpeech": "verb",
+      "citationForm": "to play",
       "example": "Go play outside.",
       "exampleTranslation": "Ve a jugar afuera.",
       "audio": "audio/play_game.word.m4a",
@@ -1388,6 +1423,7 @@
       ],
       "hint": "Hacer música con un instrumento",
       "partOfSpeech": "verb",
+      "citationForm": "to play",
       "example": "She learned to play the guitar.",
       "exampleTranslation": "Ella aprendió a tocar la guitarra.",
       "audio": "audio/play_instrument.word.m4a",
@@ -1499,6 +1535,7 @@
         "parecer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to seem",
       "example": "They seem like cool people.",
       "exampleTranslation": "Ellos parecen gente genial.",
       "audio": "audio/seem.word.m4a",
@@ -1511,6 +1548,7 @@
         "dejar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to let",
       "example": "Let me help you.",
       "exampleTranslation": "Déjame ayudarte.",
       "audio": "audio/let.word.m4a",
@@ -1548,6 +1586,7 @@
         "conservar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to keep",
       "example": "Tom can't keep a job.",
       "exampleTranslation": "Tom no puede conservar un trabajo.",
       "audio": "audio/keep.word.m4a",
@@ -1560,6 +1599,7 @@
         "oír"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to hear",
       "example": "Do you hear birds?",
       "exampleTranslation": "¿Tú oyes pájaros?",
       "audio": "audio/hear.word.m4a",
@@ -1635,6 +1675,7 @@
         "estudiar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to study",
       "example": "They need more time to study.",
       "exampleTranslation": "Ellos necesitan más tiempo para estudiar.",
       "audio": "audio/study.word.m4a",
@@ -1647,6 +1688,7 @@
         "seguir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to follow",
       "example": "Would you follow her advice?",
       "exampleTranslation": "¿Seguirías tú su consejo?",
       "audio": "audio/follow.word.m4a",
@@ -1683,6 +1725,7 @@
         "correr"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to run",
       "example": "I run every morning.",
       "exampleTranslation": "Yo corro todas las mañanas.",
       "audio": "audio/run.word.m4a",
@@ -1708,6 +1751,7 @@
         "doblar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to turn",
       "example": "Turn left here.",
       "exampleTranslation": "Gira a la izquierda aquí.",
       "audio": "audio/turn.word.m4a",
@@ -1732,6 +1776,7 @@
         "traer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to bring",
       "example": "Bring a friend.",
       "exampleTranslation": "Trae a un amigo.",
       "audio": "audio/bring.word.m4a",
@@ -1769,6 +1814,7 @@
         "mudarse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to move",
       "example": "I had to move here.",
       "exampleTranslation": "Yo tuve que mudarme aquí.",
       "audio": "audio/move.word.m4a",
@@ -1830,6 +1876,7 @@
         "leer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to read",
       "example": "I read every night.",
       "exampleTranslation": "Yo leo todas las noches.",
       "audio": "audio/read.word.m4a",
@@ -1904,6 +1951,7 @@
         "abierto"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to open",
       "example": "Tom didn't open it.",
       "exampleTranslation": "Tom no lo abrió.",
       "audio": "audio/open.word.m4a",
@@ -1940,6 +1988,7 @@
         "pagar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to pay",
       "example": "Can I pay by card?",
       "exampleTranslation": "¿Puedo yo pagar con tarjeta?",
       "audio": "audio/pay.word.m4a",
@@ -1952,6 +2001,7 @@
         "construir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to build",
       "example": "We should build bridges, not walls.",
       "exampleTranslation": "Nosotros deberíamos construir puentes, no muros.",
       "audio": "audio/build.word.m4a",
@@ -1965,6 +2015,7 @@
         "agarrar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to hold",
       "example": "Could you hold this?",
       "exampleTranslation": "¿Tú podrías sostener esto?",
       "audio": "audio/hold.word.m4a",
@@ -1989,6 +2040,7 @@
         "creer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to believe",
       "example": "Do you believe in second chances?",
       "exampleTranslation": "¿Crees tú en las segundas oportunidades?",
       "audio": "audio/believe.word.m4a",
@@ -2090,6 +2142,7 @@
       ],
       "hint": "Tener lugar",
       "partOfSpeech": "verb",
+      "citationForm": "to happen",
       "example": "It will happen very soon.",
       "exampleTranslation": "Ocurrirá muy pronto.",
       "audio": "audio/happen.word.m4a",
@@ -2102,6 +2155,7 @@
         "ofrecer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to offer",
       "example": "Can I offer you some coffee?",
       "exampleTranslation": "¿Puedo yo ofrecerte un café?",
       "audio": "audio/offer.word.m4a",
@@ -2126,6 +2180,7 @@
         "cerrar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to close",
       "example": "Please close the window.",
       "exampleTranslation": "Por favor, cierra la ventana.",
       "audio": "audio/close.word.m4a",
@@ -2138,6 +2193,7 @@
         "comprar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to buy",
       "example": "I want to buy a new chair.",
       "exampleTranslation": "Yo quiero comprar una silla nueva.",
       "audio": "audio/buy.word.m4a",
@@ -2150,6 +2206,7 @@
         "entender"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to understand",
       "example": "It's fine; I understand.",
       "exampleTranslation": "Está bien; yo entiendo.",
       "audio": "audio/understand.word.m4a",
@@ -2162,6 +2219,7 @@
         "agradecer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to thank",
       "example": "I want to thank you for everything.",
       "exampleTranslation": "Yo quiero agradecerte por todo.",
       "audio": "audio/thank.word.m4a",
@@ -2237,6 +2295,7 @@
       ],
       "hint": "Desear que algo pase",
       "partOfSpeech": "verb",
+      "citationForm": "to hope",
       "example": "I hope for peace.",
       "exampleTranslation": "Yo espero la paz.",
       "audio": "audio/hope.word.m4a",
@@ -2262,6 +2321,7 @@
         "costo"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to cost",
       "example": "Why does it cost so much?",
       "exampleTranslation": "¿Por qué cuesta tanto?",
       "audio": "audio/cost.word.m4a",
@@ -2324,6 +2384,7 @@
         "gastar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to spend",
       "example": "Try not to spend too much.",
       "exampleTranslation": "Intenta no gastar demasiado.",
       "audio": "audio/spend.word.m4a",
@@ -2362,6 +2423,7 @@
         "aprender"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to learn",
       "example": "I can learn this job.",
       "exampleTranslation": "Yo puedo aprender este trabajo.",
       "audio": "audio/learn.word.m4a",
@@ -2472,6 +2534,7 @@
         "apoyo"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to support",
       "example": "He offered his support.",
       "exampleTranslation": "Él ofreció su apoyo.",
       "audio": "audio/support.word.m4a",
@@ -2559,6 +2622,7 @@
         "hablar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to speak",
       "example": "Do you speak English?",
       "exampleTranslation": "¿Hablas tú inglés?",
       "audio": "audio/speak.word.m4a",
@@ -2683,6 +2747,7 @@
         "perder"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to lose",
       "example": "How can I lose weight fast?",
       "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
       "audio": "audio/lose.word.m4a",
@@ -2721,6 +2786,7 @@
         "aguantar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to stand",
       "example": "Please stand here.",
       "exampleTranslation": "Por favor, quédate de pie aquí.",
       "audio": "audio/stand.word.m4a",
@@ -2758,6 +2824,7 @@
         "caída"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to fall",
       "example": "What if you fall?",
       "exampleTranslation": "¿Y si tú te caes?",
       "audio": "audio/fall.word.m4a",
@@ -2782,6 +2849,7 @@
         "enviar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to send",
       "example": "Send it back.",
       "exampleTranslation": "Envíalo de vuelta.",
       "audio": "audio/send.word.m4a",
@@ -2794,6 +2862,7 @@
         "permitir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to allow",
       "example": "I will not allow this to continue.",
       "exampleTranslation": "Yo no voy a permitir que esto continúe.",
       "audio": "audio/allow.word.m4a",
@@ -2820,6 +2889,7 @@
       ],
       "hint": "Observar con atención",
       "partOfSpeech": "verb",
+      "citationForm": "to watch",
       "example": "What should I watch?",
       "exampleTranslation": "¿Qué debería ver yo?",
       "audio": "audio/watch.word.m4a",
@@ -2857,6 +2927,7 @@
         "visitar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to visit",
       "example": "Why would Tom visit Boston?",
       "exampleTranslation": "¿Por qué visitaría Tom Boston?",
       "audio": "audio/visit.word.m4a",
@@ -2881,6 +2952,7 @@
         "crecer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to grow",
       "example": "Did you grow up here?",
       "exampleTranslation": "¿Creciste tú aquí?",
       "audio": "audio/grow.word.m4a",
@@ -2906,6 +2978,7 @@
       ],
       "hint": "Dar algo a quien lo tenía",
       "partOfSpeech": "verb",
+      "citationForm": "to return",
       "example": "I need to return this book.",
       "exampleTranslation": "Yo necesito devolver este libro.",
       "audio": "audio/return.word.m4a",
@@ -2930,6 +3003,7 @@
         "caminar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to walk",
       "example": "I walk to work.",
       "exampleTranslation": "Yo voy caminando al trabajo.",
       "audio": "audio/walk.word.m4a",
@@ -2966,6 +3040,7 @@
         "quedarse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to stay",
       "example": "I always stay up late.",
       "exampleTranslation": "Yo siempre me quedo despierto hasta tarde.",
       "audio": "audio/stay.word.m4a",
@@ -2979,6 +3054,7 @@
         "detener"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to stop",
       "example": "Stop spying on me.",
       "exampleTranslation": "Deja de espiarme.",
       "audio": "audio/stop.word.m4a",
@@ -3030,6 +3106,7 @@
         "recordar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to remember",
       "example": "I remember how it started.",
       "exampleTranslation": "Yo recuerdo cómo empezó.",
       "audio": "audio/remember.word.m4a",
@@ -3068,6 +3145,7 @@
         "sentarse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to sit",
       "example": "You can sit next to me.",
       "exampleTranslation": "Tú puedes sentarte a mi lado.",
       "audio": "audio/sit.word.m4a",
@@ -3093,6 +3171,7 @@
         "decidir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to decide",
       "example": "No one but you can decide.",
       "exampleTranslation": "Nadie más que tú puede decidir.",
       "audio": "audio/decide.word.m4a",
@@ -3179,6 +3258,7 @@
       ],
       "hint": "Partir en pedazos",
       "partOfSpeech": "verb",
+      "citationForm": "to break",
       "example": "I didn't mean to break it.",
       "exampleTranslation": "Yo no quería romperlo.",
       "audio": "audio/break_snap.word.m4a",
@@ -3255,6 +3335,7 @@
       ],
       "hint": "Ser el mejor en un juego",
       "partOfSpeech": "verb",
+      "citationForm": "to win",
       "example": "You can't win if you don't play.",
       "exampleTranslation": "Tú no puedes ganar si no juegas.",
       "audio": "audio/win.word.m4a",
@@ -3280,6 +3361,7 @@
         "alcanzar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to reach",
       "example": "I can't reach the top.",
       "exampleTranslation": "Yo no puedo llegar a la cima.",
       "audio": "audio/reach.word.m4a",
@@ -3317,6 +3399,7 @@
         "manejar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to drive",
       "example": "Tom knows how to drive now.",
       "exampleTranslation": "Tom ya sabe conducir.",
       "audio": "audio/drive.word.m4a",
@@ -3416,6 +3499,7 @@
       ],
       "hint": "Quedarse hasta que algo pase",
       "partOfSpeech": "verb",
+      "citationForm": "to wait",
       "example": "It can wait until tomorrow.",
       "exampleTranslation": "Eso puede esperar hasta mañana.",
       "audio": "audio/wait.word.m4a",
@@ -3505,6 +3589,7 @@
         "agregar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to add",
       "example": "Add some olive oil.",
       "exampleTranslation": "Añade un poco de aceite de oliva.",
       "audio": "audio/add.word.m4a",
@@ -3518,6 +3603,7 @@
       ],
       "hint": "Ir más allá de algo, o dar algo",
       "partOfSpeech": "verb",
+      "citationForm": "to pass",
       "example": "Can you pass the salt?",
       "exampleTranslation": "¿Puedes tú pasar la sal?",
       "audio": "audio/pass.word.m4a",
@@ -3530,6 +3616,7 @@
         "vender"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to sell",
       "example": "I sell cat toys.",
       "exampleTranslation": "Yo vendo juguetes para gatos.",
       "audio": "audio/sell.word.m4a",
@@ -3556,6 +3643,7 @@
         "estar de acuerdo"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to agree",
       "example": "Does she agree with him?",
       "exampleTranslation": "¿Está ella de acuerdo con él?",
       "audio": "audio/agree.word.m4a",
@@ -3751,6 +3839,7 @@
         "morir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to die",
       "example": "No one will die.",
       "exampleTranslation": "Nadie morirá.",
       "audio": "audio/die.word.m4a",
@@ -3763,6 +3852,7 @@
         "cortar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to cut",
       "example": "I never cut your hair.",
       "exampleTranslation": "Yo nunca te corté el pelo.",
       "audio": "audio/cut.word.m4a",
@@ -3775,6 +3865,7 @@
         "describir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to describe",
       "example": "I can't describe it.",
       "exampleTranslation": "Yo no puedo describirlo.",
       "audio": "audio/describe.word.m4a",
@@ -3826,6 +3917,7 @@
         "unirse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to join",
       "example": "Do you want to join us?",
       "exampleTranslation": "¿Quieres tú unirte a nosotros?",
       "audio": "audio/join.word.m4a",
@@ -3862,6 +3954,7 @@
         "comer"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to eat",
       "example": "Can dogs eat bananas?",
       "exampleTranslation": "¿Pueden los perros comer plátanos?",
       "audio": "audio/eat.word.m4a",
@@ -3886,6 +3979,7 @@
         "dibujar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to draw",
       "example": "Can you draw me a map?",
       "exampleTranslation": "¿Puedes tú dibujarme un mapa?",
       "audio": "audio/draw.word.m4a",
@@ -3961,6 +4055,7 @@
         "explicar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to explain",
       "example": "Could you explain it one more time?",
       "exampleTranslation": "¿Podrías tú explicarlo una vez más?",
       "audio": "audio/explain.word.m4a",
@@ -4035,6 +4130,7 @@
         "viajar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to travel",
       "example": "Are you willing to travel?",
       "exampleTranslation": "¿Tú estás dispuesto a viajar?",
       "audio": "audio/travel.word.m4a",
@@ -4047,6 +4143,7 @@
         "disfrutar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to enjoy",
       "example": "Do you enjoy learning?",
       "exampleTranslation": "¿Tú disfrutas aprendiendo?",
       "audio": "audio/enjoy.word.m4a",
@@ -4174,6 +4271,7 @@
         "deseo"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to wish",
       "example": "I wish you were here.",
       "exampleTranslation": "Yo desearía que tú estuvieras aquí.",
       "audio": "audio/wish.word.m4a",
@@ -4199,6 +4297,7 @@
         "vestir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to wear",
       "example": "I don't wear shoes.",
       "exampleTranslation": "Yo no uso zapatos.",
       "audio": "audio/wear.word.m4a",
@@ -4215,6 +4314,7 @@
         "reposar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to rest",
       "example": "You need to rest.",
       "exampleTranslation": "Tú necesitas descansar.",
       "audio": "audio/rest.word.m4a",
@@ -4227,6 +4327,7 @@
         "enseñar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to teach",
       "example": "I teach English.",
       "exampleTranslation": "Yo enseño inglés.",
       "audio": "audio/teach.word.m4a",
@@ -4299,6 +4400,7 @@
         "darse cuenta"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to realize",
       "example": "I didn't realize it was so late.",
       "exampleTranslation": "Yo no me di cuenta de que era tan tarde.",
       "audio": "audio/realize.word.m4a",
@@ -4323,6 +4425,7 @@
         "mencionar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to mention",
       "example": "Did she mention me?",
       "exampleTranslation": "¿Me mencionó ella?",
       "audio": "audio/mention.word.m4a",
@@ -4337,6 +4440,7 @@
         "salvar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to save",
       "example": "I'm trying to save up some money.",
       "exampleTranslation": "Yo estoy intentando ahorrar algo de dinero.",
       "audio": "audio/save.word.m4a",
@@ -4361,6 +4465,7 @@
         "escuchar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to listen",
       "example": "I told you, but you wouldn't listen.",
       "exampleTranslation": "Yo te lo dije, pero tú no querías escuchar.",
       "audio": "audio/listen.word.m4a",
@@ -4399,6 +4504,7 @@
         "comprobar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to check",
       "example": "Give me some time to check.",
       "exampleTranslation": "Dame un poco de tiempo para revisar.",
       "audio": "audio/check.word.m4a",
@@ -4411,6 +4517,7 @@
         "mentir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to lie",
       "example": "Why would you lie about that?",
       "exampleTranslation": "¿Por qué mentirías tú sobre eso?",
       "audio": "audio/lie.word.m4a",
@@ -4424,6 +4531,7 @@
         "recoger"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to pick",
       "example": "Pick up your toys.",
       "exampleTranslation": "Recoge tus juguetes.",
       "audio": "audio/pick.word.m4a",
@@ -4448,6 +4556,7 @@
         "llegar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to arrive",
       "example": "When did she arrive?",
       "exampleTranslation": "¿Cuándo llegó ella?",
       "audio": "audio/arrive.word.m4a",
@@ -4535,6 +4644,7 @@
       ],
       "hint": "Llegar al final de una tarea",
       "partOfSpeech": "verb",
+      "citationForm": "to finish",
       "example": "Let's finish the first season.",
       "exampleTranslation": "Terminemos la primera temporada.",
       "audio": "audio/finish.word.m4a",
@@ -4584,6 +4694,7 @@
         "risa"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to laugh",
       "example": "I like how you make me laugh.",
       "exampleTranslation": "A mí me gusta cómo tú me haces reír.",
       "audio": "audio/laugh.word.m4a",
@@ -4669,6 +4780,7 @@
         "soltar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to drop",
       "example": "Don't drop the glass.",
       "exampleTranslation": "No dejes caer el vaso.",
       "audio": "audio/drop.word.m4a",
@@ -4706,6 +4818,7 @@
         "olvidar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to forget",
       "example": "Did you forget to tell Tom?",
       "exampleTranslation": "¿Olvidaste tú decírselo a Tom?",
       "audio": "audio/forget.word.m4a",
@@ -4731,6 +4844,7 @@
         "preocupación"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to worry",
       "example": "We worry about you, Tom.",
       "exampleTranslation": "Nosotros nos preocupamos por ti, Tom.",
       "audio": "audio/worry.word.m4a",
@@ -4756,6 +4870,7 @@
         "bebida"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to drink",
       "example": "Can I drink the water here?",
       "exampleTranslation": "¿Puedo yo beber el agua de aquí?",
       "audio": "audio/drink.word.m4a",
@@ -4804,6 +4919,7 @@
         "notar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to notice",
       "example": "Did you notice?",
       "exampleTranslation": "¿Lo notaste tú?",
       "audio": "audio/notice.word.m4a",
@@ -4829,6 +4945,7 @@
         "pintura"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to paint",
       "example": "We need to paint the kitchen.",
       "exampleTranslation": "Nosotros tenemos que pintar la cocina.",
       "audio": "audio/paint.word.m4a",
@@ -4880,6 +4997,7 @@
         "atrapar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to catch",
       "example": "Can you catch the ball?",
       "exampleTranslation": "¿Puedes tú atrapar la pelota?",
       "audio": "audio/catch.word.m4a",
@@ -4930,6 +5048,7 @@
         "pegar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to hit",
       "example": "Hit the ball hard!",
       "exampleTranslation": "¡Golpea la pelota con fuerza!",
       "audio": "audio/hit.word.m4a",
@@ -4992,6 +5111,7 @@
         "fallar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to fail",
       "example": "To fail is to learn.",
       "exampleTranslation": "Fallar es aprender.",
       "audio": "audio/fail.word.m4a",
@@ -5017,6 +5137,7 @@
         "entrar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to enter",
       "example": "Please enter the room.",
       "exampleTranslation": "Por favor, entra en la habitación.",
       "audio": "audio/enter.word.m4a",
@@ -5193,6 +5314,7 @@
         "casarse"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to marry",
       "example": "She doesn't want to marry him.",
       "exampleTranslation": "Ella no quiere casarse con él.",
       "audio": "audio/marry.word.m4a",
@@ -5292,6 +5414,7 @@
         "tirar de"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to pull",
       "example": "Pull the door to open it.",
       "exampleTranslation": "Jala la puerta para abrirla.",
       "audio": "audio/pull.word.m4a",
@@ -5389,6 +5512,7 @@
         "dormir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to sleep",
       "example": "Cats sleep a lot.",
       "exampleTranslation": "Los gatos duermen mucho.",
       "audio": "audio/sleep.word.m4a",
@@ -5415,6 +5539,7 @@
         "promesa"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to promise",
       "example": "I'll be there. I promise.",
       "exampleTranslation": "Yo estaré allí. Yo lo prometo.",
       "audio": "audio/promise.word.m4a",
@@ -5428,6 +5553,7 @@
       ],
       "hint": "Uno de los cinco sentidos, con la mano",
       "partOfSpeech": "verb",
+      "citationForm": "to touch",
       "example": "Please don't touch the picture.",
       "exampleTranslation": "Por favor, no toques el cuadro.",
       "audio": "audio/touch.word.m4a",
@@ -5490,6 +5616,7 @@
         "llenar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to fill",
       "example": "Can you fill my glass?",
       "exampleTranslation": "¿Puedes tú llenar mi vaso?",
       "audio": "audio/fill.word.m4a",
@@ -5540,6 +5667,7 @@
         "tirar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to throw",
       "example": "Throw me the ball.",
       "exampleTranslation": "Lánzame la pelota.",
       "audio": "audio/throw.word.m4a",
@@ -5624,6 +5752,7 @@
         "empujar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to push",
       "example": "Don't push me.",
       "exampleTranslation": "No me empujes.",
       "audio": "audio/push.word.m4a",
@@ -5648,6 +5777,7 @@
         "cantar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to sing",
       "example": "Will you sing with me?",
       "exampleTranslation": "¿Vas tú a cantar conmigo?",
       "audio": "audio/sing.word.m4a",
@@ -5661,6 +5791,7 @@
       ],
       "hint": "Moverse por el aire",
       "partOfSpeech": "verb",
+      "citationForm": "to fly",
       "example": "Not all birds fly.",
       "exampleTranslation": "No todos los pájaros vuelan.",
       "audio": "audio/fly_move.word.m4a",
@@ -5722,6 +5853,7 @@
         "adivinar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to guess",
       "example": "Can you guess my age?",
       "exampleTranslation": "¿Puedes tú adivinar mi edad?",
       "audio": "audio/guess.word.m4a",
@@ -5807,6 +5939,7 @@
         "imaginar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to imagine",
       "example": "Imagine a big house by the sea.",
       "exampleTranslation": "Imagina una casa grande junto al mar.",
       "audio": "audio/imagine.word.m4a",
@@ -5820,6 +5953,7 @@
       ],
       "hint": "Recibir dinero por un trabajo",
       "partOfSpeech": "verb",
+      "citationForm": "to earn",
       "example": "She wants to earn more money.",
       "exampleTranslation": "Ella quiere ganar más dinero.",
       "audio": "audio/earn.word.m4a",
@@ -5931,6 +6065,7 @@
       ],
       "hint": "Hacer un sonido, como un timbre",
       "partOfSpeech": "verb",
+      "citationForm": "to ring",
       "example": "I heard the phone ring.",
       "exampleTranslation": "Yo oí sonar el teléfono.",
       "audio": "audio/ring_sound.word.m4a",
@@ -5968,6 +6103,7 @@
         "preferir"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to prefer",
       "example": "Some people prefer that.",
       "exampleTranslation": "Algunas personas prefieren eso.",
       "audio": "audio/prefer.word.m4a",
@@ -5993,6 +6129,7 @@
         "baile"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to dance",
       "example": "Dance however you want.",
       "exampleTranslation": "Baila como tú quieras.",
       "audio": "audio/dance.word.m4a",
@@ -6092,6 +6229,7 @@
         "reparar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to fix",
       "example": "Let's fix it together.",
       "exampleTranslation": "Arreglémoslo juntos.",
       "audio": "audio/fix.word.m4a",
@@ -6180,6 +6318,7 @@
         "sonrisa"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to smile",
       "example": "Whenever I see her, I smile.",
       "exampleTranslation": "Cada vez que yo la veo, yo sonrío.",
       "audio": "audio/smile.word.m4a",
@@ -6278,6 +6417,7 @@
       ],
       "hint": "Decir los números en orden",
       "partOfSpeech": "verb",
+      "citationForm": "to count",
       "example": "Can you count to ten?",
       "exampleTranslation": "¿Sabes tú contar hasta diez?",
       "audio": "audio/count.word.m4a",
@@ -6303,6 +6443,7 @@
         "invitar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to invite",
       "example": "I want to invite you to my party.",
       "exampleTranslation": "Yo quiero invitarte a mi fiesta.",
       "audio": "audio/invite.word.m4a",
@@ -6354,6 +6495,7 @@
       ],
       "hint": "Ir en bici o a caballo",
       "partOfSpeech": "verb",
+      "citationForm": "to ride",
       "example": "Can you ride a bike?",
       "exampleTranslation": "¿Sabes tú montar en bicicleta?",
       "audio": "audio/ride.word.m4a",
@@ -6379,6 +6521,7 @@
         "sacar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to remove",
       "example": "Please remove your shoes.",
       "exampleTranslation": "Por favor, quítate los zapatos.",
       "audio": "audio/remove.word.m4a",
@@ -6587,6 +6730,7 @@
         "cocinar"
       ],
       "partOfSpeech": "verb",
+      "citationForm": "to cook",
       "example": "I love to cook.",
       "exampleTranslation": "A mí me encanta cocinar.",
       "audio": "audio/cook.word.m4a",

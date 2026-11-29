@@ -15,6 +15,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { usePlacementTest } from './use-placement-test';
 import type { PlacementResult, PlacementState } from './use-placement-test';
+import { shownTerm } from '@/features/vocabulary/word-text';
 
 const enter = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never);
 
@@ -97,7 +98,7 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
           <View style={styles.prompt}>
             <ThemedText variant="heading">{t('chooseMeaning.prompt')}</ThemedText>
             <ThemedText variant="wordHero" accessibilityRole="header">
-              {word.term}
+              {shownTerm(word)}
             </ThemedText>
             {word.hint !== null && (
               <ThemedText variant="body" color="textMuted">

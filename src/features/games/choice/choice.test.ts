@@ -1,5 +1,5 @@
 import { testWord } from '../test-words';
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTranslation } from '../../vocabulary/word-text';
 import { choiceStatus, distractorPool, pickDistractors, planChoiceOptions } from './choice';
 
 const word = testWord('save', 'save', ['guardar', 'ahorrar']);

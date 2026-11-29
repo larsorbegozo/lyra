@@ -1,6 +1,6 @@
 import type { StoredWord } from '@/data/word-repository';
 
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
 import { defineGame } from '../game';
 import type { RoundContext } from '../game';
 import { meaningKey } from '../meaning-key';
@@ -18,7 +18,7 @@ const repeatsTile = (word: StoredWord, earlier: readonly StoredWord[]): boolean 
 
 const toPair = (word: StoredWord, rated: boolean): MatchPair => ({
   wordId: word.id,
-  term: word.term,
+  term: shownTerm(word),
   translation: shownTranslation(word),
   hint: word.hint,
   rated,
@@ -30,7 +30,7 @@ const toPair = (word: StoredWord, rated: boolean): MatchPair => ({
  */
 export function wordMatchRoundSize(candidates: readonly StoredWord[], { fontScale }: RoundContext): number {
   const head = candidates.slice(0, pairsPerRound(fontScale, 0));
-  const longest = Math.max(0, ...head.map((word) => Math.max(word.term.length, shownTranslation(word).length)));
+  const longest = Math.max(0, ...head.map((word) => Math.max(shownTerm(word).length, shownTranslation(word).length)));
   const repeat = candidates.findIndex((word, index) => repeatsTile(word, candidates.slice(0, index)));
   return Math.min(pairsPerRound(fontScale, longest), repeat === -1 ? candidates.length : repeat);
 }

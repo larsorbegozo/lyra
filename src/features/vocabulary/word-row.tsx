@@ -7,7 +7,7 @@ import { StateBadge } from '@/ui/state-badge';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { shownTranslation } from './translations';
+import { shownTerm, shownTranslation } from './word-text';
 import type { WordEntry } from './word-entries';
 
 /** From this system font scale on, the state goes under the words instead of beside them. */
@@ -29,7 +29,7 @@ export function WordRow({ entry }: { entry: WordEntry }) {
     <PressDown
       onPress={() => router.push({ pathname: '/words/[id]', params: { id: word.id } })}
       accessibilityRole="button"
-      accessibilityLabel={t('words.rowLabel', { term: word.term, translation, state: stateName })}
+      accessibilityLabel={t('words.rowLabel', { term: shownTerm(word), translation, state: stateName })}
       surfaceStyle={() => [
         styles.row,
         stacked && styles.stacked,
@@ -37,7 +37,7 @@ export function WordRow({ entry }: { entry: WordEntry }) {
       ]}
     >
       <View style={!stacked && styles.words}>
-        <ThemedText variant="bodyStrong">{word.term}</ThemedText>
+        <ThemedText variant="bodyStrong">{shownTerm(word)}</ThemedText>
         <ThemedText variant="body" color="textMuted">
           {translation}
         </ThemedText>

@@ -115,12 +115,14 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'image',
     'soundsLike',
     'partOfSpeech',
+    'citationForm',
   ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
   const term = c.text(o.term, `${path}.term`);
   const translations = parseTextList(o.translations, `${path}.translations`, c);
   const hint = c.optionalText(o.hint, `${path}.hint`);
+  const citationForm = c.optionalText(o.citationForm, `${path}.citationForm`);
   const example = c.optionalText(o.example, `${path}.example`);
   const exampleTranslation = c.optionalText(o.exampleTranslation, `${path}.exampleTranslation`);
   if (exampleTranslation !== undefined && example === undefined) {
@@ -139,7 +141,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.partOfSpeech`, `must be one of ${PARTS_OF_SPEECH.join(', ')}`);
   }
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike, partOfSpeech };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike, partOfSpeech, citationForm };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {

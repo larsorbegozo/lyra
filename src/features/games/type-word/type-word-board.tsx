@@ -9,7 +9,7 @@ import { space } from '@/ui/theme';
 import { TextField } from '@/ui/text-field';
 import { ThemedText } from '@/ui/themed-text';
 
-import { shownTranslation } from '../../vocabulary/translations';
+import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
 import { clock } from '../clock';
 import type { BoardProps } from '../game';
 import { SheetDock } from '../sheet-dock';
@@ -101,7 +101,7 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
             <FeedbackSheet
               playsWord={audio !== null}
               outcome={state.outcome}
-              term={word.term}
+              term={shownTerm(word)}
               translation={shownTranslation(word)}
               audio={audio}
               onContinue={onComplete}

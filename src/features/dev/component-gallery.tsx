@@ -11,7 +11,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { useClipPlayer } from '@/features/audio/use-clip-player';
 import type { DayResult } from '@/features/games/day-result';
 import { StreakBlock } from '@/features/games/streak-block';
-import { shownTranslation } from '@/features/vocabulary/translations';
+import { shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
@@ -218,7 +218,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         </ThemedText>
         {words.map((sample) => (
           <View key={sample.id} style={styles.pair}>
-            {[sample.term, shownTranslation(sample)].map((text, side) => {
+            {[shownTerm(sample), shownTranslation(sample)].map((text, side) => {
               const key = `${sample.id}:${side}`;
               return (
                 <View key={key} style={styles.half}>
@@ -241,7 +241,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
           <FeedbackSheet
             key={feedback}
             outcome={feedback}
-            term={word.term}
+            term={shownTerm(word)}
             translation={shownTranslation(word)}
             audio={clip === null ? null : { onPlay: () => play(clip), playing: isPlaying(clip) }}
             onContinue={() => setFeedback(null)}
