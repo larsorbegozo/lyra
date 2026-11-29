@@ -188,7 +188,7 @@ describe('GroupScreen', () => {
     const scheduler = await createScheduler();
     const at = new Date('2026-01-02T10:00:00.000Z');
     await saveCard(db, scheduler.review(scheduler.newCard(first!.wordIds[0]!, at), 'good', at));
-    screen.unmount();
+    await screen.unmount();
     await renderThemed(<GroupScreen />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Repasar este grupo' }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/repaso', params: { group: `${packId}/${suggested.id}` } });
