@@ -51,6 +51,7 @@ describe('word repository', () => {
       exampleTranslation: expectedFirst!.exampleTranslation ?? null,
       audio: expectedFirst!.audio ?? null,
       exampleAudio: expectedFirst!.exampleAudio ?? null,
+      exampleSlowAudio: expectedFirst!.exampleSlowAudio ?? null,
       soundsLike: [],
       packId: 'en:es',
       chapterId: `en:es/${firstChapter!.id}`,

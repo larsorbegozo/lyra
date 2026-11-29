@@ -367,4 +367,11 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN citation_form TEXT;
     `,
   },
+  {
+    version: 19,
+    sql: `
+      -- The recording of a word's example said slowly. Content: filled when a pack is installed.
+      ALTER TABLE words ADD COLUMN example_slow_audio_uri TEXT;
+    `,
+  },
 ];

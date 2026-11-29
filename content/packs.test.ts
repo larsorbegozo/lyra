@@ -51,7 +51,7 @@ describe('content packs', () => {
   it('has every recording a word points to, so nothing is missing at runtime', () => {
     for (const folder of packFolders(PACKS_DIR)) {
       for (const word of loadPack(folder).words) {
-        for (const path of [word.audio, word.exampleAudio]) {
+        for (const path of [word.audio, word.exampleAudio, word.exampleSlowAudio]) {
           if (path !== undefined) expect(existsSync(`${PACKS_DIR}/${folder}/${path}`)).toBe(true);
         }
       }
@@ -107,6 +107,7 @@ describe('en-es pack', () => {
     for (const word of pack.words) {
       expect(word.audio).toBe(`audio/${word.id.slice('en-es.'.length).replaceAll('.', '_')}.word.m4a`);
       expect(word.exampleAudio).toBe(`audio/${word.id.slice('en-es.'.length).replaceAll('.', '_')}.sentence.m4a`);
+      expect(word.exampleSlowAudio).toBe(`audio/${word.id.slice('en-es.'.length).replaceAll('.', '_')}.slow.m4a`);
     }
   });
 

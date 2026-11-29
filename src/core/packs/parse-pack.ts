@@ -112,6 +112,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'exampleTranslation',
     'audio',
     'exampleAudio',
+    'exampleSlowAudio',
     'image',
     'soundsLike',
     'partOfSpeech',
@@ -133,6 +134,10 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   if (exampleAudio !== undefined && example === undefined) {
     c.fail(`${path}.exampleAudio`, 'needs an "example" to record');
   }
+  const exampleSlowAudio = c.optionalAsset(o.exampleSlowAudio, `${path}.exampleSlowAudio`);
+  if (exampleSlowAudio !== undefined && example === undefined) {
+    c.fail(`${path}.exampleSlowAudio`, 'needs an "example" to record');
+  }
   const image = c.optionalAsset(o.image, `${path}.image`);
   const soundsLike =
     o.soundsLike === undefined ? undefined : (parseTextList(o.soundsLike, `${path}.soundsLike`, c) ?? undefined);
@@ -141,7 +146,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.partOfSpeech`, `must be one of ${PARTS_OF_SPEECH.join(', ')}`);
   }
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, image, soundsLike, partOfSpeech, citationForm };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, exampleSlowAudio, image, soundsLike, partOfSpeech, citationForm };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {
@@ -189,7 +194,7 @@ function parseTextList(raw: unknown, path: string, c: Checker): readonly string[
 function requireSources(sources: readonly PackSource[], words: readonly PackWord[], c: Checker): void {
   const needed: SourceKind[] = ['word-list', 'translation'];
   if (words.some((w) => w.example !== undefined)) needed.push('example');
-  if (words.some((w) => w.audio !== undefined || w.exampleAudio !== undefined)) needed.push('audio');
+  if (words.some((w) => w.audio !== undefined || w.exampleAudio !== undefined || w.exampleSlowAudio !== undefined)) needed.push('audio');
   if (words.some((w) => w.image !== undefined)) needed.push('image');
   for (const kind of needed) {
     if (!sources.some((s) => s.kind === kind)) c.fail('sources', `needs a "${kind}" source with its license`);

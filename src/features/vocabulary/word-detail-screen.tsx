@@ -92,6 +92,7 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
               exampleTranslation={detail.word.exampleTranslation}
               termAudio={clips.clipFor(detail.word.packId, detail.word.audio)}
               exampleAudio={clips.clipFor(detail.word.packId, detail.word.exampleAudio)}
+              exampleSlowAudio={clips.clipFor(detail.word.packId, detail.word.exampleSlowAudio)}
               accent="primary"
             />
             <View style={styles.section}>

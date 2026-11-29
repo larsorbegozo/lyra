@@ -85,7 +85,8 @@
   "audio": {
     "listen": "Escuchar",
     "listenTo": "Escuchar «{{text}}»",
-    "listenExample": "Escuchar el ejemplo"
+    "listenExample": "Escuchar el ejemplo",
+    "listenExampleSlow": "Escuchar la frase despacio"
   },
   "dev": {
     "open": "Ver componentes (solo en desarrollo)",

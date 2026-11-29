@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PORT = 4321;
-const CLIP_NAME = /^[a-z0-9_]+\.(word|sentence)\.m4a$/;
+const CLIP_NAME = /^[a-z0-9_]+\.(word|sentence|slow)\.m4a$/;
 const MAX_NOTE_LENGTH = 300;
 
 const args = process.argv.slice(2);
@@ -80,6 +80,7 @@ function clips() {
       // The word's recording says its citation form ("to eat") when it has one.
       ['word', word.audio, word.citationForm ?? word.term, undefined],
       ['sentence', word.exampleAudio, word.example, word.exampleTranslation],
+      ['slow', word.exampleSlowAudio, word.example, word.exampleTranslation],
     ]) {
       if (typeof path !== 'string') continue;
       const file = path.replace(/^audio\//, '');

@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AudioButton } from './audio-button';
@@ -25,11 +25,15 @@ interface GameCardProps {
   exampleTranslation: string | null;
   termAudio: Audio | null;
   exampleAudio: Audio | null;
+  /** The example said slowly, played by the turtle beside its speaker. */
+  exampleSlowAudio: Audio | null;
   /** The thin accent along the top: the pack's category color, or `primary` while packs have none. */
   accent: 'primary' | CategoryColorKey;
 }
 
 const ACCENT_HEIGHT = 4;
+/** From this system font scale on, the sentence's buttons go under it, so it keeps the card's width. */
+const STACKED_FONT_SCALE = 1.3;
 
 /**
  * The word being studied (design/DESIGN.md §11), as a `FitText`. Mount it with `key={wordId}` so each word starts big.
@@ -43,10 +47,12 @@ export function GameCard({
   exampleTranslation,
   termAudio,
   exampleAudio,
+  exampleSlowAudio,
   accent,
 }: GameCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
 
   return (
     // The shadow lives on the outer view; the inner one clips the accent to the rounded corners (iOS drops shadows
@@ -95,17 +101,27 @@ export function GameCard({
           </View>
           {example !== null && (
             <View style={[styles.example, { borderTopColor: theme.colors.border }]}>
-              <View style={styles.row}>
-                <ThemedText variant="body" style={styles.flex}>
+              <View style={stacked ? styles.stacked : styles.row}>
+                <ThemedText variant="body" style={!stacked && styles.flex}>
                   {example}
                 </ThemedText>
-                {exampleAudio !== null && (
-                  <AudioButton
-                    onPlay={exampleAudio.onPlay}
-                    playing={exampleAudio.playing}
-                    accessibilityLabel={t('audio.listenExample')}
-                  />
-                )}
+                <View style={styles.sentenceAudio}>
+                  {exampleAudio !== null && (
+                    <AudioButton
+                      onPlay={exampleAudio.onPlay}
+                      playing={exampleAudio.playing}
+                      accessibilityLabel={t('audio.listenExample')}
+                    />
+                  )}
+                  {exampleSlowAudio !== null && (
+                    <AudioButton
+                      slow
+                      onPlay={exampleSlowAudio.onPlay}
+                      playing={exampleSlowAudio.playing}
+                      accessibilityLabel={t('audio.listenExampleSlow')}
+                    />
+                  )}
+                </View>
               </View>
               {exampleTranslation !== null && (
                 <ThemedText variant="body" color="textMuted">
@@ -125,6 +141,9 @@ const styles = StyleSheet.create({
   body: { padding: space.s6, gap: space.s3 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   flex: { flex: 1 },
+  stacked: { gap: space.s2 },
+  // The two buttons sit close, as one control for the sentence.
+  sentenceAudio: { flexDirection: 'row', gap: space.s1 },
   example: {
     marginTop: space.s2,
     paddingTop: space.s4,

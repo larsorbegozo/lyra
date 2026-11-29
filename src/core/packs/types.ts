@@ -52,6 +52,8 @@ export interface PackWord {
   audio?: string;
   /** Path of a recording of the example sentence inside the pack. Only allowed together with `example`. */
   exampleAudio?: string;
+  /** The example said slowly. Only allowed together with `example`. */
+  exampleSlowAudio?: string;
   /** Path of an image inside the pack, relative to the pack folder. */
   image?: string;
   /**

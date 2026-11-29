@@ -151,6 +151,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
               exampleTranslation={phase.card.exampleTranslation}
               termAudio={clip(phase.card, phase.card.audio)}
               exampleAudio={clip(phase.card, phase.card.exampleAudio)}
+              exampleSlowAudio={clip(phase.card, phase.card.exampleSlowAudio)}
               accent="primary"
             />
           </Animated.View>

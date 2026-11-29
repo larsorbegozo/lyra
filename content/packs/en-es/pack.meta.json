@@ -6,7 +6,7 @@
     "starterGroupIds": ["verbs", "people", "food"],
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 12,
+    "version": 13,
     "title": "English essentials for Spanish speakers",
     "sources": [
       {
@@ -37,7 +37,7 @@
       },
       {
         "kind": "audio",
-        "description": "Recordings of every term and example sentence, spoken in US English by the Kokoro v1.0 text-to-speech model (82M parameters, ONNX fp16 build), voice af_heart, speed 1.0. Every word is said inside the phrase \"Say this word. Word.\" (verbs as \"To word.\") and cut out of it, and a few sentences that came out wrong use another speed or hand-written phonemes; content/packs/en-es/audio-fixes.json lists each clip. Generated locally with content/scripts/generate-audio.py and encoded as AAC (48 kbit/s) in .m4a files. If the voice, the model or the way of generating changes, change this record too.",
+        "description": "Recordings of every term and example sentence, spoken in US English by the Kokoro v1.0 text-to-speech model (82M parameters, ONNX fp16 build), voice af_heart, speed 1.0; each example sentence is also recorded slowly, at speed 0.5, said after \"Say this sentence...\" and cut out of it (those with a pause of their own or hand-written phonemes only slow down). Every word is said inside the phrase \"Say this word. Word.\" (verbs as \"To word.\") and cut out of it, and a few sentences that came out wrong use another speed or hand-written phonemes; content/packs/en-es/audio-fixes.json lists each clip. Generated locally with content/scripts/generate-audio.py and encoded as AAC (48 kbit/s) in .m4a files. If the voice, the model or the way of generating changes, change this record too.",
         "license": "Apache-2.0",
         "url": "https://huggingface.co/hexgrad/Kokoro-82M",
         "attribution": "Kokoro by hexgrad (Apache-2.0 weights; the model card says it is trained on permissive or non-copyrighted audio). ONNX runtime package kokoro-onnx by thewh1teagle (MIT)."

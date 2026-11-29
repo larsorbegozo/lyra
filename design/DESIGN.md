@@ -628,6 +628,10 @@ every state with real pack words, in light and dark.
   icon, "Incorrecto", "Respuesta correcta: **jacket** (chaqueta)", audio, "Seguir". Never covers the answer the learner gave.
 - **AudioButton:** an IconButton with the speaker icon and the label "Escuchar"; plays word or example audio; the on
   state shows while it plays.
+  **Slow sentence (Lars, 29 November 2026, from a tester):** where the example sentence can be played (the GameCard: new
+  word and word detail), a second AudioButton with a **turtle** icon sits beside the speaker, labelled "Escuchar la frase
+  despacio". The word itself has no slow button. The turtle is drawn for Lyra like the other icons. From a
+  system font scale of 1.3 the two buttons sit under the sentence, which keeps the card's width.
 - **SwitchRow:** a setting that is on or off: its name (`body`) with one `caption` line in `textMuted` under it, and a
   switch at the end (`primary` when on). The whole row (56dp min) toggles it, and a screen reader reads it as one switch.
 - **StateBadge:** learning state icon + label (§5), shape and color from the state, matching its star: Nueva `textMuted`,

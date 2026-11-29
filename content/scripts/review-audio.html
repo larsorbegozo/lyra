@@ -358,7 +358,7 @@
             const kind = document.createElement('span');
             kind.className = 'muted';
             const sense = clip.wordId.split('.').slice(2).join('.');
-            kind.textContent = clip.kind === 'word' ? (sense === '' ? '' : `#${sense}`) : 'sentence';
+            kind.textContent = clip.kind === 'word' ? (sense === '' ? '' : `#${sense}`) : clip.kind;
             item.append(dot, text, kind);
             item.onclick = () => open(clip.file, true);
             return item;
@@ -371,9 +371,9 @@
         if (clip === undefined) return;
         store('current', clip.file);
         const mark = marks[clip.file];
-        $('kind').textContent = clip.kind === 'word' ? `Word · ${clip.wordId}` : `Example sentence · ${clip.term}`;
+        $('kind').textContent = clip.kind === 'word' ? `Word · ${clip.wordId}` : `Example ${clip.kind === 'slow' ? 'said slowly' : 'sentence'} · ${clip.term}`;
         $('text').textContent = clip.text;
-        $('text').className = `text ${clip.kind}`;
+        $('text').className = `text ${clip.kind === 'word' ? 'word' : 'sentence'}`;
         $('meta').textContent = clip.kind === 'word' ? clip.translations.join(' ; ') : (clip.translation ?? '');
         const warnings = [];
         if (state(clip) === 'changed')
