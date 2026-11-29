@@ -603,5 +603,19 @@
   "cousin.sentence.m4a": { "phonemes": "maɪ kˈʌzən lˈɪvz ɪn ɐnˈʌðɚ sˈɪɾi." },
   "farm.sentence.m4a": { "phonemes": "maɪ ˈʌŋkəl lˈɪvz ˌɔn ɐ fˈɑːɹm." },
   "egg.sentence.m4a": { "phonemes": "aɪ ˈiːt ə nˈɛɡ ˈɛvɹi mˈɔːɹnɪŋ." },
-  "hospital.sentence.m4a": { "phonemes": "maɪ mˈʌðɚ wˈɜːks æt ə hˈɑːspɪɾəl." }
+  "hospital.sentence.m4a": { "phonemes": "maɪ mˈʌðɚ wˈɜːks æt ə hˈɑːspɪɾəl." },
+  "so.slow.m4a": { "speed": 0.5 },
+  "come.slow.m4a": { "speed": 0.5 },
+  "then.slow.m4a": { "speed": 0.5 },
+  "right_correct.slow.m4a": { "speed": 0.5 },
+  "country.slow.m4a": { "text": "Now listen to this... Germany is a big country.", "keepLastPart": true, "speed": 0.5 },
+  "end.slow.m4a": { "text": "Now listen to this... Death is the end.", "keepLastPart": true, "speed": 0.5 },
+  "though.slow.m4a": { "speed": 0.5 },
+  "center.slow.m4a": { "text": "Now listen to this... The hotel is in the center.", "keepLastPart": true, "speed": 0.5 },
+  "real.slow.m4a": { "text": "Now listen to this... Nothing is real.", "keepLastPart": true, "speed": 0.5 },
+  "reach.slow.m4a": { "text": "Now listen to this... I can't reach the top.", "keepLastPart": true, "speed": 0.5 },
+  "free.slow.m4a": { "text": "Now listen to this... This website is free.", "keepLastPart": true, "speed": 0.5 },
+  "smile.slow.m4a": { "speed": 0.5 },
+  "coat.slow.m4a": { "speed": 0.5 },
+  "bread.slow.m4a": { "speed": 0.5 }
 }

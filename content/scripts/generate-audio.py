@@ -28,7 +28,6 @@ After changing a fix, pass --only with the clips' file names to render them agai
 
 import argparse
 import json
-import re
 import subprocess
 from pathlib import Path
 
@@ -42,11 +41,13 @@ VOICES = {"en": ("af_heart", "en-us")}
 SPEED = 1.0
 # Each example sentence is also recorded slowly, in a `.slow.m4a` clip, at the slowest speed the model takes. A slow
 # sentence comes out best said after a lead phrase in the target language and cut out of it (one row per language, like
-# VOICES), except where the cut would not be safe: `slow_fix`.
+# VOICES); said alone at this speed, many sound wrong.
 SLOW_SPEED = 0.5
 SLOW_LEADS = {"en": "Say this sentence..."}
-# A pause inside a sentence: the cut keeps what follows the longest pause, so it could drop the first half.
-INNER_PAUSE = re.compile(r"[.,;:!?\u2026\u2014\u2013]\s")
+# The cut after a lead is its first pause at least this long, so a sentence's own pauses are kept. Lead phrases are a few
+# words with no such pause inside; a first pause that starts later than the limit is not the lead's.
+LEAD_PAUSE_SECONDS = 0.3
+MAX_LEAD_SECONDS = 3.0
 MODEL_FILE = "kokoro-v1.0.fp16.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 AAC_BITS_PER_SECOND = "48000"
@@ -85,29 +86,36 @@ def read_fixes(pack_dir: Path, clips: set[str]) -> dict[str, dict]:
     return fixes
 
 
-def slow_fix(sentence: str, sentence_fix: dict, language: str) -> dict:
-    """How to say a sentence slowly. Hand-written phonemes and sentences with a pause of their own only slow down; any
-    other is said after the language's lead phrase and cut out of it."""
+def slow_fix(sentence_fix: dict, language: str) -> dict:
+    """How to say a sentence slowly: after the language's lead phrase, which is cut out. A sentence with hand-written
+    phonemes keeps them."""
+    fix = {"speed": SLOW_SPEED}
     if "phonemes" in sentence_fix:
-        return {"phonemes": sentence_fix["phonemes"], "speed": SLOW_SPEED}
-    if language not in SLOW_LEADS or INNER_PAUSE.search(sentence):
-        return {"speed": SLOW_SPEED}
-    return {"text": f"{SLOW_LEADS[language]} {sentence}", "keepLastPart": True, "speed": SLOW_SPEED}
+        fix["phonemes"] = sentence_fix["phonemes"]
+    if language in SLOW_LEADS:
+        fix["lead"] = SLOW_LEADS[language]
+    return fix
 
 
-def last_part(samples: numpy.ndarray, rate: int, clip: str) -> numpy.ndarray:
-    """What follows the longest pause of a recording, faded at both ends."""
+def cut_phrase(samples: numpy.ndarray, rate: int, clip: str, after_lead: bool) -> numpy.ndarray:
+    """What follows one pause of a recording, faded at both ends: the lead phrase's pause, or else the longest one."""
     frame = rate // 100
     levels = numpy.array(
         [numpy.sqrt(numpy.mean(samples[i : i + frame] ** 2)) for i in range(0, len(samples) - frame, frame)]
     )
     loud = numpy.flatnonzero(levels > SILENCE_LEVEL * levels.max())
     gaps = numpy.diff(loud)
-    longest = int(numpy.argmax(gaps))
-    if gaps[longest] * frame < MIN_PAUSE_SECONDS * rate:
-        raise SystemExit(f"{clip}: the phrase has no pause to cut at. Try another phrase.")
+    if after_lead:
+        long_pauses = numpy.flatnonzero(gaps * frame >= LEAD_PAUSE_SECONDS * rate)
+        if not long_pauses.size or loud[long_pauses[0]] * frame > MAX_LEAD_SECONDS * rate:
+            raise SystemExit(f"{clip}: no pause after the lead phrase. Give the clip a fix of its own.")
+        pause = int(long_pauses[0])
+    else:
+        pause = int(numpy.argmax(gaps))
+        if gaps[pause] * frame < MIN_PAUSE_SECONDS * rate:
+            raise SystemExit(f"{clip}: the phrase has no pause to cut at. Try another phrase.")
     margin = int(CUT_MARGIN_SECONDS * rate)
-    part = samples[max(0, loud[longest + 1] * frame - margin) : (loud[-1] + 1) * frame + margin].copy()
+    part = samples[max(0, loud[pause + 1] * frame - margin) : (loud[-1] + 1) * frame + margin].copy()
     fade = int(CUT_FADE_SECONDS * rate)
     part[:fade] *= numpy.linspace(0, 1, fade)
     part[-fade:] *= numpy.linspace(1, 0, fade)
@@ -115,16 +123,25 @@ def last_part(samples: numpy.ndarray, rate: int, clip: str) -> numpy.ndarray:
 
 
 def render(kokoro: Kokoro, text: str, voice: tuple[str, str], destination: Path, fix: dict) -> None:
+    """Writes one clip. `fix` takes the keys of `audio-fixes.json` and, for a slow clip, `lead`."""
     name, language = voice
     text = fix.get("text", text)
     speed = fix.get("speed", SPEED)
     keep_last_part = fix.get("keepLastPart", False)
-    pause = {"sentence_pause": PHRASE_SENTENCE_PAUSE} if keep_last_part else {}
+    lead = fix.get("lead")
+    cut = keep_last_part or lead is not None
+    pause = {"sentence_pause": PHRASE_SENTENCE_PAUSE} if cut else {}
+    phonemes = fix.get("phonemes")
+    if lead is not None:
+        if phonemes is None:
+            text = f"{lead} {text}"
+        else:
+            phonemes = f"{kokoro.tokenizer.phonemize(lead, language)} {phonemes}"
     samples, rate = kokoro.create(
-        fix.get("phonemes", text), voice=name, speed=speed, lang=language, is_phonemes="phonemes" in fix, **pause
+        phonemes or text, voice=name, speed=speed, lang=language, is_phonemes=phonemes is not None, **pause
     )
-    if keep_last_part:
-        samples = last_part(samples, rate, destination.name)
+    if cut:
+        samples = cut_phrase(samples, rate, destination.name, after_lead=lead is not None)
     wav = destination.with_suffix(".wav")
     soundfile.write(wav, samples, rate)
     try:
@@ -164,7 +181,7 @@ def main() -> None:
         if "example" in word:
             jobs.append((word["example"], out / f"{name}.sentence.m4a"))
             jobs.append((word["example"], out / f"{name}.slow.m4a"))
-            slow_sentences[f"{name}.slow.m4a"] = (word["example"], f"{name}.sentence.m4a")
+            slow_sentences[f"{name}.slow.m4a"] = f"{name}.sentence.m4a"
 
     clips = {destination.name for _, destination in jobs}
     fixes = read_fixes(pack_dir, clips)
@@ -179,8 +196,8 @@ def main() -> None:
         fix = fixes.get(destination.name, {})
         # A fix of its own replaces how a slow clip is said; without one it follows its sentence.
         if not fix and destination.name in slow_sentences:
-            sentence, sentence_clip = slow_sentences[destination.name]
-            fix = slow_fix(sentence, fixes.get(sentence_clip, {}), pack["targetLanguage"])
+            sentence_fix = fixes.get(slow_sentences[destination.name], {})
+            fix = slow_fix(sentence_fix, pack["targetLanguage"])
         render(kokoro, text, voice, destination, fix)
         if done % 50 == 0:
             print(f"{done}/{len(jobs)}", flush=True)

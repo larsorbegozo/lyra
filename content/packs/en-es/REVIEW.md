@@ -165,6 +165,18 @@ The 144 verb word clips were rendered again saying the citation form ("to eat").
 ## Check: slow sentence recordings (added 29 November 2026, pack version 13)
 
 597 `.slow.m4a` clips: each example at speed 0.5, the slowest the model takes (Lars's choice, 29 November 2026, after
-75% clips and a wrong "if"). Most are said after "Say this sentence..." and cut out of it; the 25 with a pause of their
-own and the 6 with hand-written phonemes only slow down. Lars heard "if", "go", "say", "bank" and "village" at this
-speed; **the rest are not yet reviewed** (`npm run review:audio`, kind `slow`).
+75% clips and a wrong "if"), said after "Say this sentence..." and cut out of it. **Lars heard all 597 (29 November
+2026): 568 ok, 29 bad.** 23 of the bad ones were the clips said without the lead phrase (a pause of their own, or
+hand-written phonemes).
+
+## Check: re-made slow recordings (added 29 November 2026, pack version 14)
+
+The 29 bad clips were rendered again; **not yet reviewed by Lars** (they show as "changed" in `npm run review:audio`):
+
+- [ ] 23 now use the lead phrase too, cut at the lead's own pause: band, break_pause, brother, build, cousin, egg, farm,
+      here, hospital, however, listen, minute, mouth, possible, promise, right_side, sorry, therefore, understand,
+      village, whole, worry, yes.
+- [ ] 6 sounded wrong with that lead, so they say "Now listen to this..." instead (`audio-fixes.json`): center, country,
+      end, free, reach, real.
+
+The 8 clips approved without a lead phrase keep that sound through their own entry in `audio-fixes.json`.
