@@ -1109,7 +1109,7 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
 
-### Contrarreloj (timed practice; decided by Lars, 29 November 2026; the three formats on the 60-second clock built)
+### Contrarreloj (timed practice; decided by Lars, 29 November 2026; built; the Recarga values are first guesses)
 
 The one place in Lyra with a clock: short, intense runs where the learner answers as many words as they can, as fast as
 they can. It is a **mode the learner chooses**, never part of Aprender or Repaso (§14 Session keeps "no timer" there), and
@@ -1125,8 +1125,7 @@ tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is 
 fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
 `textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
 
-**Before a run (`/contrarreloj`).** One screen, two choices and one primary action (the clock choice joins with
-Recarga; until then the screen offers the format):
+**Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
 
 - **Reloj:** "60 segundos" or "Recarga" (a `SegmentedControl`, §11).
 - **Formato:** "Sí o no", "Elige entre 4" or "Une las parejas", each a row with a one-line description and the personal
@@ -1189,7 +1188,7 @@ haptics follow §7: one "session complete" haptic, and a new record never adds a
 **Copy (es, first version, reviewed with the rest before the closed test):** card "Contrarreloj" / "¿Cuántas palabras
 sabes en 60 segundos?" / locked "Aprende 10 palabras para jugar."; setup "Reloj", "60 segundos", "Recarga", "Formato",
 "Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro significados."), "Une las parejas"
-("Palabras con sus traducciones."), "Récord: {{count}}", "Sin récord", "Jugar"; run "Terminar", "Sí", "No";
+("Palabras con sus traducciones."), "Récord: {{count}}", "Sin récord", "Jugar", for the Recarga clock "Acierta para ganar tiempo. ¿Cuánto aguantas?"; run "Terminar", "Sí", "No";
 results "Contrarreloj", "palabras", "Partida sin terminar: no cuenta para el récord ni la racha.", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
 names the formats "Contrarreloj · Sí o no" and so on.
 

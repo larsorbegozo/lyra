@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, PixelRatio } from 'react-native';
 
+import { endAfterAnswer } from '@/core/contrarreloj';
+import type { TimedClock } from '@/core/contrarreloj';
 import type { Completed } from '@/core/quests';
 import type { FinishedSession } from '@/core/session';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -14,7 +16,7 @@ import { clock } from '../games/clock';
 import { loadDayResult } from '../games/day-result';
 import type { DayResult } from '../games/day-result';
 import type { BoardAnswer } from '../games/game';
-import { RUN_CLOCK } from './formats';
+import { clockRules } from './formats';
 import type { RunFormat } from './formats';
 import { planCard } from './plan-card';
 import type { Card } from './plan-card';
@@ -50,6 +52,8 @@ export type RunPhase =
       /** Right answers in a row: a feeling only, never part of the score. */
       combo: number;
       endsAtMs: number;
+      /** What the last answer did to the clock, in whole seconds, and which answer it was. Null when nothing. */
+      change: { seconds: number; answer: number } | null;
     }
   | RunResults;
 
@@ -62,6 +66,8 @@ interface Live {
   position: number;
   number: number;
   combo: number;
+  answers: number;
+  change: { seconds: number; answer: number } | null;
   startedAt: number | null;
   endsAtMs: number;
   score: number;
@@ -74,7 +80,7 @@ interface Live {
  * Runs one Contrarreloj run (design/DESIGN.md §14): the start count, the cards against the clock, and the results. Every
  * answer is saved as it is given. The screen only renders the phase.
  */
-export function useTimedRun(db: SqlDatabase, format: RunFormat) {
+export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedClock) {
   const [phase, setPhase] = useState<RunPhase>({ kind: 'loading' });
   /** Which run this screen is on: "Otra vez" starts the next. */
   const [attempt, setAttempt] = useState(0);
@@ -94,7 +100,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
         if (wanted) setPhase({ kind: 'locked' });
         return;
       }
-      const store = await openRunStore({ db, now: () => new Date(), run: { ...RUN_CLOCK, ...format }, words });
+      const store = await openRunStore({ db, now: () => new Date(), run: { clock: timed, exerciseType: format.exerciseType }, words });
       if (!wanted) return;
       live.current = {
         store,
@@ -103,6 +109,8 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
         position: 0,
         number: 0,
         combo: 0,
+        answers: 0,
+        change: null,
         startedAt: null,
         endsAtMs: 0,
         score: 0,
@@ -116,7 +124,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
       wanted = false;
       live.current = null;
     };
-  }, [db, format, attempt, fail]);
+  }, [db, format, timed, attempt, fail]);
 
   /** Ends the run, once: by the clock (`finished`) or because the learner closed it or left the app. */
   const end = useCallback(
@@ -136,7 +144,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
         try {
           session = await run.store.finish(new Date(run.startedAt));
           if (session !== null) {
-            previousRecord = await loadRecord(db, runCategory(format, run.words), session.id);
+            previousRecord = await loadRecord(db, runCategory(timed, format, run.words), session.id);
             // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
             day = { ...(await loadDayResult(db, session)), goalReached: false };
           }
@@ -165,15 +173,15 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
         console.error('The quests the run completed could not be worked out.', error);
       }
     },
-    [db, format],
+    [db, format, timed],
   );
 
   /** Shows the card waiting in `live`. */
   const show = useCallback(() => {
     const run = live.current;
     if (run === null || run.ended) return;
-    const { card, number, score, combo, endsAtMs } = run;
-    setPhase({ kind: 'playing', card, number, score, combo, endsAtMs });
+    const { card, number, score, combo, endsAtMs, change } = run;
+    setPhase({ kind: 'playing', card, number, score, combo, endsAtMs, change });
   }, []);
 
   const count = phase.kind === 'countdown' ? phase.count : null;
@@ -187,11 +195,11 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
         return;
       }
       run.startedAt = clock();
-      run.endsAtMs = run.startedAt + RUN_CLOCK.rules.startMs;
+      run.endsAtMs = run.startedAt + clockRules(timed, format).startMs;
       show();
     }, duration.countStep);
     return () => clearTimeout(timer);
-  }, [count, show]);
+  }, [count, show, timed, format]);
 
   const endsAtMs = phase.kind === 'playing' ? phase.endsAtMs : null;
   useEffect(() => {
@@ -212,17 +220,23 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat) {
   const answer = (given: BoardAnswer) => {
     const run = live.current;
     if (run === null || run.ended) return;
+    const now = clock();
     // The timer may be a moment late: an answer after the clock reached 0 is not stored.
-    if (clock() >= run.endsAtMs) {
+    if (now >= run.endsAtMs) {
       end(true).catch(fail);
       return;
     }
-    run.saving = run.saving.then(() => run.store.submit(given));
+    run.saving = run.saving.then(() => run.store.submit(given, new Date(now)));
     run.saving.catch(fail);
     if (given.correct) run.score += 1;
     run.combo = given.correct ? run.combo + 1 : 0;
-    const { score, combo } = run;
-    setPhase((now) => (now.kind === 'playing' ? { ...now, score, combo } : now));
+    run.answers += 1;
+    const endsBefore = run.endsAtMs;
+    run.endsAtMs = endAfterAnswer(clockRules(timed, format), endsBefore, { answeredAtMs: now, correct: given.correct });
+    const seconds = Math.round((run.endsAtMs - endsBefore) / 1000);
+    run.change = seconds === 0 ? null : { seconds, answer: run.answers };
+    const { score, combo, endsAtMs, change } = run;
+    setPhase((shown) => (shown.kind === 'playing' ? { ...shown, score, combo, endsAtMs, change } : shown));
   };
 
   const next = () => {

@@ -13,7 +13,7 @@ import { duration, screenGutter, space, tabularNumbers, useTheme } from '@/ui/th
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
-import { formatOf, MIN_RUN_WORDS, RUN_CLOCK } from './formats';
+import { clockOf, clockRules, formatOf, MIN_RUN_WORDS } from './formats';
 import { RunClock } from './run-clock';
 import { RunResults } from './run-results';
 import { useTimedRun } from './use-timed-run';
@@ -71,8 +71,10 @@ export function ContrarrelojRunScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  const { format } = useLocalSearchParams<{ format?: string }>();
-  const { phase, answer, next, stop, restart } = useTimedRun(db, formatOf(format));
+  const params = useLocalSearchParams<{ format?: string; clock?: string }>();
+  const format = formatOf(params.format);
+  const timed = clockOf(params.clock);
+  const { phase, answer, next, stop, restart } = useTimedRun(db, format, timed);
   const running = phase.kind === 'countdown' || phase.kind === 'playing';
 
   // Android's back ends the run like the close button, instead of leaving it half way.
@@ -118,7 +120,7 @@ export function ContrarrelojRunScreen() {
           <IconButton icon="close" accessibilityLabel={t('contrarreloj.finish')} onPress={stop} />
           {phase.kind === 'playing' && (
             <>
-              <RunClock endsAtMs={phase.endsAtMs} totalMs={RUN_CLOCK.rules.capMs} />
+              <RunClock endsAtMs={phase.endsAtMs} totalMs={clockRules(timed, format).capMs} change={phase.change} />
               <Score score={phase.score} combo={phase.combo} />
             </>
           )}

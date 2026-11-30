@@ -22,6 +22,7 @@ const STARTING_GROUPS_KEY = 'starting_group_ids';
 const KEYS_SEEN_KEY = 'keys_seen_earned';
 const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
 const CONTRARRELOJ_FORMAT_KEY = 'contrarreloj_format';
+const CONTRARRELOJ_CLOCK_KEY = 'contrarreloj_clock';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
 const ONBOARDING_KEY = 'onboarding_completed_at';
 
@@ -197,8 +198,17 @@ export const saveKeysSeen = (db: SqlDatabase, earned: number, now: Date): Promis
 export const saveKeyNoticeHidden = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
   write(db, KEY_NOTICE_KEY, String(earned), now);
 
-/** The Contrarreloj format played last, as the feature wrote it, or undefined before the first run. */
-export const loadRunFormatChoice = (db: SqlDatabase): Promise<string | undefined> => read(db, CONTRARRELOJ_FORMAT_KEY);
+/** The Contrarreloj choices played last, as the feature wrote them; undefined before the first run. */
+export async function loadRunChoice(db: SqlDatabase): Promise<{ format?: string; clock?: string }> {
+  const [format, clock] = await Promise.all([read(db, CONTRARRELOJ_FORMAT_KEY), read(db, CONTRARRELOJ_CLOCK_KEY)]);
+  return { format, clock };
+}
 
-export const saveRunFormatChoice = (db: SqlDatabase, format: string, now: Date): Promise<void> =>
-  write(db, CONTRARRELOJ_FORMAT_KEY, format, now);
+export async function saveRunChoice(
+  db: SqlDatabase,
+  { format, clock }: { format: string; clock: string },
+  now: Date,
+): Promise<void> {
+  await write(db, CONTRARRELOJ_FORMAT_KEY, format, now);
+  await write(db, CONTRARRELOJ_CLOCK_KEY, clock, now);
+}

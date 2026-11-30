@@ -1,7 +1,8 @@
+import { clockEndsAt } from '@/core/contrarreloj';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 
-import { RUN_CLOCK, RUN_FORMATS } from './formats';
+import { clockRules, RUN_FORMATS } from './formats';
 import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
 import { databaseWithTaughtWords } from './test-taught';
 
@@ -11,10 +12,8 @@ async function openRun(taught = 12) {
   const db = await databaseWithTaughtWords(taught);
   const words = await loadRunWords(db, NOW);
   if (words === null) throw new Error('No taught words.');
-  // Each reading is a moment later, so two answers are never stored at the same instant.
-  let ticks = 0;
-  const store = await openRunStore({ db, now: () => new Date(NOW.getTime() + ticks++), run: { ...RUN_CLOCK, ...RUN_FORMATS['yes-no'] }, words });
-  return { db, words, store, category: runCategory(RUN_FORMATS['yes-no'], words) };
+  const store = await openRunStore({ db, now: () => NOW, run: { clock: 'fixed-60', exerciseType: RUN_FORMATS['yes-no'].exerciseType }, words });
+  return { db, words, store, category: runCategory('fixed-60', RUN_FORMATS['yes-no'], words) };
 }
 
 describe('a timed run on the phone', () => {
@@ -27,8 +26,8 @@ describe('a timed run on the phone', () => {
     const { db, words, store } = await openRun();
     const before = await listCards(db);
     const wordId = words.words[0]!.id;
-    await store.submit({ wordId, correct: false, responseTimeMs: 700 });
-    await store.submit({ wordId, correct: true, responseTimeMs: 500 });
+    await store.submit({ wordId, correct: false, responseTimeMs: 700 }, NOW);
+    await store.submit({ wordId, correct: true, responseTimeMs: 500 }, new Date(NOW.getTime() + 1));
 
     const stored = (await listReviewEvents(db)).filter((event) => event.runId === store.id);
     expect(stored.map(({ rating, correct, exerciseType }) => ({ rating, correct, exerciseType }))).toEqual([
@@ -40,7 +39,7 @@ describe('a timed run on the phone', () => {
 
   it('becomes a study session and a record only when it is finished', async () => {
     const { db, words, store, category } = await openRun();
-    await store.submit({ wordId: words.words[0]!.id, correct: true, responseTimeMs: 500 });
+    await store.submit({ wordId: words.words[0]!.id, correct: true, responseTimeMs: 500 }, NOW);
     expect(await loadRecord(db, category)).toBeNull();
 
     const session = await store.finish(new Date(NOW.getTime() - 60_000));
@@ -59,5 +58,26 @@ describe('a timed run on the phone', () => {
     const { db, store } = await openRun();
     expect(await store.finish(NOW)).toBeNull();
     expect((await listUnuploadedStudySessions(db, 10)).map((each) => each.id)).not.toContain(store.id);
+  });
+
+  it('stores answers at the moment the clock counted them, so the clock can be replayed', async () => {
+    const { db, words, store } = await openRun();
+    const startedAt = NOW.getTime();
+    const given = [
+      { correct: true, at: startedAt + 5_000 },
+      { correct: false, at: startedAt + 9_000 },
+    ];
+    for (const { correct, at } of given) {
+      await store.submit({ wordId: words.words[0]!.id, correct, responseTimeMs: 400 }, new Date(at));
+    }
+
+    const stored = (await listReviewEvents(db)).filter((event) => event.runId === store.id);
+    const replayed = clockEndsAt(
+      clockRules('refill', RUN_FORMATS.choose),
+      startedAt,
+      stored.map((event) => ({ answeredAtMs: Date.parse(event.answeredAt), correct: event.correct })),
+    );
+    // 30 s, 2 more for the right answer, 3 fewer for the wrong one.
+    expect(replayed).toBe(startedAt + 29_000);
   });
 });

@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
-import { loadRunFormatChoice, saveRunFormatChoice } from '@/data/settings-repository';
+import { loadRunChoice, saveRunChoice } from '@/data/settings-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -23,15 +23,17 @@ jest.setTimeout(30_000);
 describe('ContrarrelojSetupScreen', () => {
   it('offers the three formats with their records, starting on the one played last', async () => {
     const db = await databaseWithTaughtWords(12);
-    await saveRunFormatChoice(db, 'choose', new Date());
+    await saveRunChoice(db, { format: 'choose', clock: 'fixed-60' }, new Date());
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
     await renderThemed(<ContrarrelojSetupScreen />);
 
     expect(await screen.findByRole('radio', { name: /^Elige entre 4\.[\s\S]*Sin récord$/, checked: true })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('radio', { name: /^Une las parejas\./ }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Recarga' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Jugar' }));
 
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/contrarreloj/run', params: { format: 'match' } });
-    expect(await loadRunFormatChoice(db)).toBe('match');
+    const chosen = { format: 'match', clock: 'refill' };
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/contrarreloj/run', params: chosen });
+    expect(await loadRunChoice(db)).toEqual(chosen);
   });
 });

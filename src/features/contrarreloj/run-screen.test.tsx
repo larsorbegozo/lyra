@@ -21,11 +21,12 @@ jest.mock('expo-haptics', () => ({
   NotificationFeedbackType: { Success: 'success' },
 }));
 let mockFormat: string | undefined;
+let mockClock: string | undefined;
 jest.mock('expo-router', () => ({
   router: { back: jest.fn() },
   Stack: { Screen: () => null },
   useIsFocused: () => true,
-  useLocalSearchParams: () => ({ format: mockFormat }),
+  useLocalSearchParams: () => ({ format: mockFormat, clock: mockClock }),
 }));
 
 jest.setTimeout(30_000);
@@ -46,6 +47,7 @@ const playing = () => screen.findByRole('button', { name: 'Sí' }, { timeout: 50
 describe('ContrarrelojRunScreen', () => {
   beforeEach(() => {
     mockFormat = undefined;
+    mockClock = undefined;
   });
   afterEach(() => jest.restoreAllMocks());
 
@@ -90,6 +92,19 @@ describe('ContrarrelojRunScreen', () => {
     await waitFor(() => expect(screen.queryByRole('button', { name: tile(onBoard[0]!) })).toBeNull(), {
       timeout: 3000,
     });
+    await screen.unmount();
+  });
+
+  it('moves the Recarga clock with each answer and says by how much', async () => {
+    mockClock = 'refill';
+    await open(12);
+    await playing();
+    expect(screen.getByRole('timer', { name: /^Quedan (30|29) segundos$/ })).toBeOnTheScreen();
+
+    await fireEvent.press(yes());
+
+    // Sí o no: a right answer wins 1 second, a wrong one costs 3. The card's seed decides which this was.
+    expect(await screen.findByText(/^(\+1|-3)$/)).toBeOnTheScreen();
     await screen.unmount();
   });
 
