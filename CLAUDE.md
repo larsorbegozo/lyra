@@ -24,6 +24,8 @@ Exact versions live in `package.json`; these are the ones that matter when readi
 - Installed: expo-haptics (answer and session haptics, `src/ui/feedback.ts`, which also plays the interface sounds with expo-audio; approved by Lars on 24 November 2026), i18next + react-i18next + expo-localization (interface text, `src/i18n`), `intl-pluralrules` (Hermes has no
   `Intl.PluralRules`; imported only in `src/i18n/create-i18n.ts`), `@shopify/react-native-skia` (all custom drawing:
   constellation, icons, mascot animation; replaces react-native-svg and Lottie, `design/DESIGN.md` §12),
+  react-native-pager-view + react-native-tab-view (swipe between tabs, through Expo Router's swipeable tabs; approved by
+  Lars on 30 November 2026),
   expo-notifications (local daily reminder only, no push; approved by Lars on 27 November 2026, `src/features/reminders`),
   expo-audio + expo-asset (playback of the clips in word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`)
 - Tests: Jest 30 with `jest-expo`. Lint: ESLint 9 with `eslint-config-expo` plus Lyra's rules in `eslint.config.js`

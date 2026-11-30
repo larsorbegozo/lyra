@@ -1,7 +1,7 @@
-import { ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { PressDown } from './press-down';
-import { screenGutter, space, useTheme } from './theme';
+import { space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface FilterChipsProps<Value extends string> {
@@ -13,8 +13,8 @@ interface FilterChipsProps<Value extends string> {
 }
 
 /**
- * A row of pill chips to filter a list by one choice (design/DESIGN.md §11). It scrolls sideways when the labels do not
- * fit, and runs edge to edge so the first chip lines up with the screen's gutter.
+ * A row of pill chips to filter a list by one choice (design/DESIGN.md §11). It wraps onto more lines when the labels do
+ * not fit: tab screens have no sideways scrolling, so a swipe there always changes tab (§13).
  */
 export function FilterChips<Value extends string>({
   options,
@@ -24,14 +24,7 @@ export function FilterChips<Value extends string>({
 }: FilterChipsProps<Value>) {
   const { colors, radius, size } = useTheme();
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      accessibilityRole="radiogroup"
-      accessibilityLabel={accessibilityLabel}
-      contentContainerStyle={styles.row}
-      style={styles.scroll}
-    >
+    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={styles.row}>
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -57,13 +50,11 @@ export function FilterChips<Value extends string>({
           </PressDown>
         );
       })}
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Cancels the screen's side padding, so chips can scroll under the edge; the row pads itself with the same gutter.
-  scroll: { marginHorizontal: -screenGutter, flexGrow: 0 },
-  row: { gap: space.s2, paddingHorizontal: screenGutter },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   chip: { justifyContent: 'center', paddingHorizontal: space.s4, borderWidth: 1 },
 });
