@@ -130,7 +130,7 @@ horizon below):
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
-- **Home in light mode: the horizon** (sketch "L3 Horizonte", chosen by Lars, 30 November 2026). In dark mode Home stays a
+- **Home in light mode: the horizon** (sketch "L3 Horizonte", chosen by Lars, 30 November 2026; **not built yet**). In dark mode Home stays a
   night screen as above. In light mode only its top is night: a **night band** behind the header and the constellation,
   and the rest of the screen is paper in the light palette.
   - The band is the screen's top, as tall as the header and the constellation plus about 100dp, and it **scrolls with
@@ -1318,11 +1318,11 @@ Built 26 November 2026. These are choices for this phone only. The rest of the P
 feature exists; nothing is shown before it does.
 
 **Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
-with one `caption` line ("La constelación y los resultados son siempre de noche."; until Home followed the theme, "Inicio y la
-constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro
-and Oscuro. Automático follows the phone and is chosen until the learner changes it. A change applies at once to the whole
-app, the keyboard and system dialogs included; night screens stay night, and Home in light mode shows its horizon (§2). It is a choice for this phone only. The
-splash screen and the loading line before the app is ready still follow the phone.
+with one `caption` line ("La constelación y los resultados son siempre de noche."; until Home follows the theme,
+"Inicio y la constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
+follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
+system dialogs included; night screens stay night, and Home in light mode shows its horizon (§2). It is a choice for this
+phone only. The splash screen and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
 line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
