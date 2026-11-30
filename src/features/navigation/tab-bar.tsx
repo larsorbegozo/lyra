@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { giveSelectionTick } from '@/ui/feedback';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
@@ -35,6 +36,13 @@ interface TabBarProps {
  */
 export function TabBar(props: TabBarProps) {
   const [typing, setTyping] = useState(false);
+  // A tick for each change of tab, however it came: a press or a swipe.
+  const { current } = props;
+  const shown = useRef(current);
+  useEffect(() => {
+    if (shown.current !== current) giveSelectionTick();
+    shown.current = current;
+  }, [current]);
   useEffect(() => {
     const shown = Keyboard.addListener('keyboardDidShow', () => setTyping(true));
     const hidden = Keyboard.addListener('keyboardDidHide', () => setTyping(false));
@@ -46,7 +54,7 @@ export function TabBar(props: TabBarProps) {
   if (typing) return null;
 
   const pill = <Pill {...props} />;
-  const night = TABS.some((tab) => tab.route === props.current && tab.night);
+  const night = TABS.some((tab) => tab.route === current && tab.night);
   return night ? <ThemeProvider scheme="dark">{pill}</ThemeProvider> : pill;
 }
 

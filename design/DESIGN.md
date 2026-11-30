@@ -671,8 +671,8 @@ every state with real pack words, in light and dark.
   shrinks, down to the `heading` size, before it would break; then it wraps) with
   an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
-  chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
-  fit (once the tab pager is built, wraps onto more lines instead, §13) and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
+  chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, wraps onto more lines when the labels do not
+  fit (§13: no sideways scrolling on a tab screen). A radio group for screen readers, so it says which chip is chosen.
 - **SearchField:** a one-line box for searching a list: `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type,
   the placeholder in `textMuted` (also its screen reader label). No auto-correct or auto-capitals; it clears with the
   keyboard's own button.
@@ -760,8 +760,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
-**Inicio is in the middle** (decided by Lars, 30 November 2026; sketch "Navegación: Inicio en el medio"; the order is built,
-the swipe is not):
+**Inicio is in the middle** (decided by Lars, 30 November 2026; sketch "Navegación: Inicio en el medio"; built):
 the tabs run Palabras, Misiones, **Inicio**, Ligas, Comunidad, in the bar and on screen. The app opens on Inicio; the
 learner swipes left for Palabras and Misiones and right for Ligas and Comunidad (The bar, below).
 
@@ -795,24 +794,22 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   `primary` glow, the label in `primaryText`. Inactive: `primarySoft` fill with a 1dp `border`, the icon and label in
   `textMuted`. Its touch target covers the raised circle and the label.
   Tab screens' bottom padding and toasts clear the raised circle, not only the pill.
-- **Swiping between tabs** (decided by Lars, 30 November 2026): the five tab screens sit side by side in a pager. A
-  horizontal swipe on a tab screen moves to the neighbouring one, the screen following the finger; on release it goes on
-  if the swipe passed a third of the width or was fast, and otherwise comes back, settling with `springSettle`. No
-  wrap-around at the ends. "Pronto" screens are in the row like any other. The bar shows the screen under the finger
-  as it changes. Swipes that start in the system's back-gesture zone at the screen edges are the system's.
-  🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete or
-  horizontal drags), so the swipe always means "next tab". `FilterChips` on Palabras wraps onto more lines instead of
-  scrolling sideways. Screens opened over the bar (sessions, games, the sky) are not in the pager and keep their own
-  gestures. If a tab screen ever needs a sideways gesture, it is weighed against the swipe then (§16).
-  The pager holds 60 fps on the A22 (§6): neighbours are mounted lazily, and Inicio's ambient animation pauses while it
-  is not the screen in view. Screen readers move between tabs with the bar, not the swipe.
+- **Swiping between tabs** (decided by Lars, 30 November 2026; built with Expo Router's swipeable tabs, which use the
+  native pager `react-native-pager-view` through `react-native-tab-view`, approved by Lars the same day): the five tab
+  screens sit side by side. A horizontal swipe on a tab screen moves to the neighbouring one, the screen following the
+  finger; how far or fast it must go, and how it settles, are the system pager's. No wrap-around at the ends. "Pronto"
+  screens are in the row like any other. The bar changes when the screen it moves to is chosen, with the selection
+  haptic. 🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete
+  or horizontal drags), so the swipe always means "next tab". `FilterChips` wraps onto more lines. Screens opened over
+  the bar (sessions, games, the sky) are not in the pager and keep their own gestures. If a tab screen ever needs a
+  sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
+  come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the
+  A22 (§6). Screen readers move between tabs with the bar.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
-- **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
-  small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. Reduce motion keeps
-  the fade and drops the pop. Once the pager is built (above), pressing a tab slides the row to it (`durationBase`,
-  `easeStandard`) instead of fading, so pressing and swiping move the same way; with reduce motion pressing still
-  fades, and a swipe still follows the finger but settles with a `durationFast` ease, no spring.
+- **Switching tabs:** pressing a tab slides the row to it, so pressing and swiping move the same way; the newly active
+  icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
+  reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
 - **Night screens:** on Inicio the pill takes the dark palette like everything else on a night screen (§2).
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
@@ -1564,8 +1561,8 @@ gems are above). Rules already fixed for them:
   identity (`primarySoft`, stopwatch) at half width. Measure the pulse with the constellation, and the swipe between
   tabs (§13), on the A22 in a release-like build before they ship.
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
-  own; if one is ever needed, weigh it against the swipe then. Before building it: find out whether the installed
-  libraries can page the tabs; a new package needs Lars's approval first.
+  own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which loads once chosen, does not
+  flash.
   **Home needs a light theme** (Lars, 29 November 2026): design it as part of this redesign. Until then it stays a
   night screen (§2); whether Constelación and the results change too is decided then.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
