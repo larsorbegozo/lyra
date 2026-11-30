@@ -9,11 +9,12 @@ import { TabBar } from './tab-bar';
 import { TABS } from './tabs';
 
 /** Connects the pill to the navigator: a press is announced first, so a screen in view can scroll to its top. */
-function renderTabBar({ state, emitter, navigateToTab, insets }: MaterialTopTabBarProps) {
+function renderTabBar({ state, position, emitter, navigateToTab, insets }: MaterialTopTabBarProps) {
   const current = state.routes[state.index].name;
   return (
     <TabBar
       current={current}
+      position={position}
       bottomInset={insets.bottom}
       onPress={(name) => {
         const route = state.routes.find((candidate) => candidate.name === name);
