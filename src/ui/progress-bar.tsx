@@ -12,12 +12,14 @@ interface ProgressBarProps {
   tone: 'primary' | CategoryColorKey;
   /** What the bar measures, read by screen readers with the value (for example "3 de 20"). */
   accessibilityLabel: string;
+  /** The bar sits straight on the screen's sky, where the usual sunken track cannot be seen. */
+  onSky?: boolean;
 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Pill progress bar (design/DESIGN.md §11). The fill moves with `springSettle` on the UI thread. */
-export function ProgressBar({ progress, tone, accessibilityLabel }: ProgressBarProps) {
+export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false }: ProgressBarProps) {
   const { colors, category, radius, size } = useTheme();
   const target = clamp(progress);
   const shown = useSharedValue(target);
@@ -34,7 +36,7 @@ export function ProgressBar({ progress, tone, accessibilityLabel }: ProgressBarP
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(target * 100) }}
-      style={[styles.track, { height: size.progressBarHeight, borderRadius: radius.pill, backgroundColor: colors.surfaceSunken }]}
+      style={[styles.track, { height: size.progressBarHeight, borderRadius: radius.pill, backgroundColor: onSky ? colors.surfaceRaised : colors.surfaceSunken }]}
     >
       <Animated.View
         style={[

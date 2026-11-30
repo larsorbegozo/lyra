@@ -18,6 +18,8 @@ export const size = {
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
   listRowMin: 56,
+  /** Home's Aprender card. */
+  learnCardMinHeight: 100,
   tabBarHeight: 64,
   progressBarHeight: 8,
   /** A mark on the corner of another icon: the lock of a "Pronto" tab. */

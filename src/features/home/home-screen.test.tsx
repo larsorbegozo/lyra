@@ -38,15 +38,21 @@ async function show(db: SqlDatabase) {
   await renderThemed(<HomeScreen />);
 }
 
+/** The rings of the lit card's pulse. */
+const rings = () => screen.queryAllByTestId('pulse-ring', { includeHiddenElements: true });
+
 const packSize = BUNDLED_PACKS[0]!.words.length;
 
 describe('HomeScreen', () => {
   it('offers a first session of new words and opens it', async () => {
     await show(await database(true));
-    expect(await screen.findByText('20 nuevas')).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Empezar, 20 nuevas' })).toBeOnTheScreen();
+    // The number is drawn large, apart from its words.
+    expect(screen.getByText('20', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(rings()).toHaveLength(2);
     expect(screen.getByText(`${packSize} palabras en tu paquete`)).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 20 nuevas' }));
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
@@ -55,7 +61,7 @@ describe('HomeScreen', () => {
     const pack = BUNDLED_PACKS[0]!;
     const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
-    await screen.findByText('20 nuevas');
+    await screen.findByRole('button', { name: /^Empezar, 20 nuevas/ });
     // Before any key, the chip says how close the next one is and opens that part's group.
     await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining('/'), part: expect.any(String) } });
@@ -113,7 +119,7 @@ describe('HomeScreen', () => {
     }
 
     await show(db);
-    expect(await screen.findByText('17 nuevas · 3 repasos')).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Empezar, 17 nuevas · 3 repasos' })).toBeOnTheScreen();
   });
 
   it('says there is nothing pending when no words are installed, and hides the pack size', async () => {
@@ -143,7 +149,7 @@ describe('HomeScreen', () => {
     const db = await database(true);
     await studyToday(db, 3, 2);
     await show(db);
-    expect(await screen.findByText('Meta de hoy: 2 de 20')).toBeOnTheScreen();
+    expect(await screen.findByText('Meta: 2 de 20')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Racha/ })).toBeNull();
   });
 
@@ -160,16 +166,37 @@ describe('HomeScreen', () => {
     await saveDailyGoal(db, 10, new Date());
     await studyToday(db, 10, 10);
     await show(db);
+    // The calm card says it, so the goal line gives the count.
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
+    expect(screen.getByText('Meta: 10 de 10')).toBeOnTheScreen();
+    // Only the lit card pulses.
+    expect(rings()).toHaveLength(0);
+    await fireEvent.press(screen.getByRole('button', { name: /^Otra sesión, Quedan \d+ / }));
+    expect(router.push).toHaveBeenCalledWith('/session');
   });
 
-  it('leaves the Repaso row out until a word is taught', async () => {
+  it('puts the card out when nothing is due, saying when the reviews come back', async () => {
+    const db = await database(true);
+    await studyToday(db, 20, 20);
+    // Every other word is left out, so the taught ones are all there is and none is due today.
+    await db.runAsync('UPDATE words SET deleted_at = ? WHERE id NOT IN (SELECT word_id FROM cards)', [
+      new Date().toISOString(),
+    ]);
+
+    await show(db);
+    expect(await screen.findByText('Nada pendiente por ahora.')).toBeOnTheScreen();
+    expect(screen.getByText(/vuelven? \d+ repasos?$/)).toBeOnTheScreen();
+    expect(rings()).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: /^(Empezar|Otra sesión)/ })).toBeNull();
+  });
+
+  it('leaves the Repaso tile out until a word is taught', async () => {
     await show(await database(true));
-    await screen.findByText('20 nuevas');
+    await screen.findByRole('button', { name: /^Empezar, 20 nuevas/ });
     expect(screen.queryByRole('button', { name: /Repaso/ })).toBeNull();
   });
 
-  it('counts the weak words on the Repaso row, and opens a Repaso of every word', async () => {
+  it('counts the weak words on the Repaso tile, and opens a Repaso of every word', async () => {
     const db = await database(true);
     // Answered wrong, so both words stay Aprendiendo.
     const runner = await openSessionRunner({ db, now: () => new Date() });
@@ -186,12 +213,12 @@ describe('HomeScreen', () => {
     }
 
     await show(db);
-    expect(await screen.findByText('2 palabras flojas')).toBeOnTheScreen();
+    expect(await screen.findByText('2 flojas')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: /Repaso/ }));
     expect(router.push).toHaveBeenCalledWith('/repaso');
   });
 
-  it('keeps the Repaso row when no word is weak', async () => {
+  it('keeps the Repaso tile when no word is weak', async () => {
     const db = await database(true);
     await studyToday(db, 2, 2);
     await db.runAsync(`UPDATE cards SET phase = 'review', memory = json_set(memory, '$.stability', 30)`, []);

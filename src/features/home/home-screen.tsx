@@ -7,11 +7,11 @@ import type { TFunction } from 'i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
-import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { SkyCard } from '@/features/constellation/sky-card';
-import { ContrarrelojCard } from '@/features/contrarreloj/home-card';
+import { ContrarrelojTile } from '@/features/contrarreloj/home-tile';
 import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
+import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
@@ -20,31 +20,19 @@ import { KeyChip } from '@/ui/key-chip';
 import { NightScreen } from '@/ui/night-screen';
 import { StreakChip } from '@/ui/streak-chip';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { AprenderCard } from './aprender-card';
+import { homeDay } from './home-day';
 import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
 import { NoNewWords } from './no-new-words';
-import { RepasoRow } from './repaso-row';
+import { RepasoTile } from './repaso-tile';
 import { useNextSession } from './use-next-session';
-import type { NextSession } from './use-next-session';
 import { useToday } from './use-today';
 import type { Today } from './use-today';
-
-/** The line under "Aprender": what the next session holds, in words a learner reads at a glance. */
-function summarize(next: Loaded<NextSession>, t: TFunction): string {
-  if (next.status === 'loading') return t('home.counting');
-  if (next.status === 'failed') return t('home.countFailed');
-  const parts = [
-    next.data.newWords > 0 ? t('home.newWords', { count: next.data.newWords }) : null,
-    next.data.checks > 0 ? t('home.checks', { count: next.data.checks }) : null,
-    next.data.reviews > 0 ? t('home.reviews', { count: next.data.reviews }) : null,
-  ].filter((part): part is string => part !== null);
-  if (parts.length === 0) return t('home.nothingDue');
-  return parts.reduce((first, second) => t('home.both', { first, second }));
-}
 
 /** The key chip in words: the keys held, or how close the next one is. */
 function keyChipLabel({ keys, next, fresh }: HomeKeys, t: TFunction): string {
@@ -59,19 +47,26 @@ function openKeys({ keys, next }: HomeKeys) {
   else router.push({ pathname: '/group', params: { id: next.groupId, part: next.partId } });
 }
 
-/** Today's goal in words. */
-const goalLabel = ({ answered, goal }: Today, t: TFunction): string =>
-  answered >= goal ? t('home.goalReached') : t('home.goal', { done: answered, goal });
+/**
+ * Today's goal in words. Under the calm card, which already says the goal is met, the line gives the count instead.
+ */
+function goalLabel({ answered, goal }: Today, saidByCard: boolean, t: TFunction): string {
+  if (answered < goal) return t('home.goalShort', { done: answered, goal });
+  return saidByCard ? t('home.goalShort', { done: goal, goal }) : t('home.goalReached');
+}
 
 /**
  * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
- * card as the one primary action, the quiet Repaso row and the Contrarreloj card under it, with the streak and the profile beside the brand and
- * the daily goal in the card. Gems join it when they exist (no empty placeholders).
+ * card as the one lit thing, today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the
+ * profile beside the brand. Gems join it when they exist (no empty placeholders).
  */
 export function HomeScreen() {
   return (
     <NightScreen seed="home">
-      <HomeContent />
+      {/* The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14). */}
+      <AmbientScope>
+        <HomeContent />
+      </AmbientScope>
     </NightScreen>
   );
 }
@@ -79,12 +74,11 @@ export function HomeScreen() {
 /** Home's content, inside the night screen so it reads the night palette. */
 function HomeContent() {
   const { t, i18n } = useTranslation();
-  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { db, startupMs } = useDatabase();
   const next = useNextSession(db);
-  const summary = summarize(next, t);
   const today = useToday(db);
+  const day = homeDay(next, today);
   const streak = today.status === 'ready' ? today.data.streak : null;
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
@@ -108,6 +102,7 @@ function HomeContent() {
           <View style={styles.chips}>
             {keys !== null && keys.chip && (
               <KeyChip
+                quiet
                 count={number.format(keys.keys)}
                 progress={keys.next === null ? null : keys.next.done / keys.next.needed}
                 fresh={keys.fresh}
@@ -117,6 +112,7 @@ function HomeContent() {
             )}
             {streak !== null && (
               <StreakChip
+                quiet
                 count={number.format(streak.days)}
                 lit={streak.countsToday}
                 accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', {
@@ -139,22 +135,22 @@ function HomeContent() {
 
       <SkyCard />
 
-      <View
-        style={[
-          styles.card,
-          theme.elevation[1],
-          { backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl },
-        ]}
-      >
-        <ThemedText variant="title">{t('home.learnTitle')}</ThemedText>
-        <ThemedText variant="body" color="textMuted">
-          {summary}
-        </ThemedText>
-        {today.status === 'ready' && (
-          <GoalProgress progress={today.data.answered / today.data.goal} label={goalLabel(today.data, t)} />
-        )}
-        <Button variant="primary" label={t('home.start')} onPress={() => router.push('/session')} />
+      <View style={styles.learn}>
+        <AprenderCard day={day} />
         {keys?.noNewWords != null && <NoNewWords reason={keys.noNewWords} />}
+      </View>
+
+      {today.status === 'ready' && (
+        <GoalProgress
+          inline
+          progress={today.data.answered / today.data.goal}
+          label={goalLabel(today.data, day.kind === 'reached', t)}
+        />
+      )}
+
+      <View style={styles.tiles}>
+        <RepasoTile lit={day.kind === 'clear'} />
+        <ContrarrelojTile invite={day.kind === 'reached'} />
       </View>
 
       {keys !== null && keys.notice && (
@@ -167,10 +163,6 @@ function HomeContent() {
           }}
         />
       )}
-
-      <RepasoRow />
-
-      <ContrarrelojCard />
 
       <PlacementOffer />
 
@@ -204,6 +196,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: space.s3,
   },
-  card: { gap: space.s3, padding: space.s6 },
+  learn: { gap: space.s3 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   dev: { alignItems: 'center', gap: space.s1 },
 });

@@ -119,7 +119,7 @@ the whole screen is the sky, in light mode too, instead of a sky card on paper:
 - A **star field** covers the screen behind the content: up to 80 `starlight` points of three sizes at 15–50% opacity, at
   places seeded per screen so they never move between visits. It stays put while the content scrolls. In this first version
   it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6). The one
-  exception, once built: the pulse of Home's Aprender card (§14 Home), which shares the constellation pulse's
+  exception: the pulse of Home's Aprender card (§14 Home), which shares the constellation pulse's
   watchdog and stops with it.
 - The **constellation has no card**: no fill, no corners, no border. It is drawn straight onto the screen's sky, with a soft
   glow behind it (12% at its middle, fading into the sky at its edges), so it reads as the brightest part of the sky
@@ -956,9 +956,9 @@ words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal pro
 fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
-**Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; not built
-yet).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the night sky,
-one row tall. When it is built it replaces the layout above with, from top: header, constellation, the **Aprender
+**Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; built except
+the middle tab and the swipe; the pulse not yet measured on the A22).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the night sky,
+one row tall. It replaces the layout above with, from top: header, constellation, the **Aprender
 card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
 Inicio in the middle (§13).
 
@@ -966,9 +966,8 @@ Inicio in the middle (§13).
 - **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
   "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
   sides. What it looks like depends on the day (below).
-  - **Left:** "Aprender" in `label` at `onPrimary` 85%, then the count: the number in the `heroNumber` type token (§3)
-    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` at `onPrimary`
-    85% ("y 8 repasos"). The big number counts the first kind the session holds, in the
+  - **Left:** "Aprender" in `label` (on the lit card all text is full `onPrimary`: white at 85% on `primary` misses 4.5:1), then the count: the number in the `heroNumber` type token (§3)
+    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` ("y 8 repasos"). The big number counts the first kind the session holds, in the
     order new words, checks, reviews; the line under it lists the other kinds with the existing summary strings. Each
     kind's label is one translated string with the count as a placeholder (`"{{count}} nuevas"`), and the layout sets
     the number large wherever the placeholder falls, so a language that puts the number after the noun still works
@@ -976,7 +975,7 @@ Inicio in the middle (§13).
   - **Right:** "Empezar" and the arrow icon in a 48dp `radiusPill` pill. It is a mark, not a second button: the card
     is the target.
   - **Press:** the press-down (§4: scale 0.97) and the primary `Button`'s feedback. A screen reader hears one button:
-    "Empezar, 12 palabras nuevas y 8 repasos". The rings and the glow are decoration.
+    "Empezar, 12 nuevas · 8 repasos". The rings and the glow are decoration.
   - **Large text:** the pill moves under the count, full width, when the two no longer fit side by side; the card grows
     in height. Nothing truncates.
 - **The card through the day.** The emphasis follows what is true today and never pushes (principle 7). The first state
@@ -990,7 +989,7 @@ Inicio in the middle (§13).
   2. **Daily goal reached, something still due:** the card calms down. `surface` with a 1dp `border`, no glow, no
      pulse: a `star` check and "Meta de hoy cumplida" in `label` `starText`, what is left in `heading` ("Quedan 6
      nuevas"; the first kind left, in the big count's order), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
-     is the button, read as "Otra sesión, quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
+     is the button, read as "Otra sesión, Quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
   3. **Something due, goal not reached:** the card is lit. `primary` fill, a 1dp inner line of `onPrimary` at 12%, a
      soft `primary` glow around it like the constellation's (a light, not an elevation, so it is allowed on the night
      palette), the pill in `onPrimary` with `primaryPressed` text, and **the pulse** (below).
@@ -1000,14 +999,14 @@ Inicio in the middle (§13).
   (another tab, a screen over it, the app in the background), and it shares the constellation pulse's frame-time
   watchdog, so if the frame time goes over budget both stop and show their still state. With reduce motion: one still
   ring at 50%.
-- **Contrast:** `onPrimary` at 85% on `primary` (night palette) and `starText` on `surface` are pairs for
-  `contrastPairs`.
+
 - **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
   20", then the bar); at large text the bar goes under the label. Once the goal is reached it reads "Meta de hoy
   cumplida" as today, except under the calm card, which already says so: there it shows the count ("Meta: 20 de 20").
 - **The tiles:** the Repaso row and the Contrarreloj card become two half-width `surface` tiles in one row (at least
   56dp tall, `radiusMd`, a title in `bodyStrong` and one `label` line in `textMuted`): "Repaso / 7 flojas" and
-  "Contrarreloj / Récord: 23" (its pitch while there is no record). Each keeps its rules (left out until a word is
+  "Contrarreloj / Récord: 23" (the record of the clock and format played
+  last; its pitch while there is none). Each keeps its rules (left out until a word is
   taught; Contrarreloj muted under 10 taught words). At large text they stack.
 - **Header:** the chips lose their pill background on Inicio (icon and count in `textMuted`, the flame and key keep
   their colors), so only the card is lit. Their 48dp targets stay.
@@ -1015,7 +1014,8 @@ Inicio in the middle (§13).
   `NoNewWords` line stays under the Aprender card.
 
 
-**The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
+**The Repaso row (decided with Lars, 29 November 2026; a tile since 30 November 2026, above; the counting rule
+stands):** under the Aprender card (the goal is inside that card), a
 `surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
 Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
 the session: a Repaso still asks in its own order (waiting words first, then the longest unseen). The row is left out
@@ -1045,7 +1045,7 @@ when their features exist; until then they are left out, not shown empty.
   The goal and the streak are independent: one short session keeps the streak, the goal asks for more if the learner
   wants it.
 - **On Home:** the `StreakChip` sits at the end of the brand row, across from "Lyra", and opens Estadísticas. It appears
-  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card's summary,
+  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card,
   a `GoalProgress` shows today's answers against the goal ("Meta de hoy: 14 de 20"); once reached it reads "Meta de hoy
   cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
 - **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
@@ -1202,15 +1202,12 @@ it is practice only: **no answer in it ever schedules a word** (`docs/ARCHITECTU
 base of competitive play (league points, gems, friendly matches, bosses, §14 Later), so a run is designed now to be
 scored the same way on any device and on the server.
 
-**Way in.** A card on Inicio (§14 Home; once the new Aprender card is built, a half-width tile beside the Repaso one,
-same section), under the Aprender card and the Repaso row, that stands apart from both: a
-`primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
-`src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
-en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action (Repaso takes that place when
-nothing is due, §14 Home, once built). At least 48dp
-tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
-fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
-`textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
+**Way in.** A half-width tile on Inicio beside the Repaso one (§14 Home, "The tiles"; until 30 November 2026, a card of
+its own with a stopwatch and a glow): "Contrarreloj" and one line, the record of the clock and format played last, or
+"¿Cuántas palabras sabes en 60 segundos?" while there is none. It is never the screen's primary action. Like the Repaso
+tile it is left out until a word is taught; with fewer than 10 taught words (words with at least one rated answer in the
+current pack) it is muted, its line reads "Aprende 10 palabras para jugar.", and it opens nothing. Whether the tile gets
+its own identity back is open (§16).
 
 **Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
 

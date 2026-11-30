@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 
 import { Flame } from './icon';
 import { PressDown } from './press-down';
-import { space, tabularNumbers, useTheme } from './theme';
+import { invisible, space, tabularNumbers, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 import { usePop } from './use-pop';
 
@@ -15,11 +15,13 @@ interface StreakChipProps {
   lit: boolean;
   /** The whole chip in words, for example "Racha de 4 días, hoy cuenta". */
   accessibilityLabel: string;
+  /** No pill behind it, so it does not compete with a lit card (Home). */
+  quiet?: boolean;
   onPress: () => void;
 }
 
 /** The streak: a flame and the days in a row (design/DESIGN.md §11, StreakChip). */
-export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakChipProps) {
+export function StreakChip({ count, lit, accessibilityLabel, quiet = false, onPress }: StreakChipProps) {
   const { colors, radius, size } = useTheme();
   const { style, pop } = usePop();
   const shownCount = useRef(count);
@@ -42,13 +44,13 @@ export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakCh
             minHeight: size.touchMin,
             minWidth: size.touchMin,
             borderRadius: radius.pill,
-            backgroundColor: colors.surface,
-            borderColor: colors.border,
+            backgroundColor: quiet ? invisible(colors.surface) : colors.surface,
+            borderColor: quiet ? invisible(colors.border) : colors.border,
           },
         ]}
       >
         <Flame lit={lit} />
-        <ThemedText variant="label" color={lit ? 'starText' : 'textMuted'} style={tabularNumbers}>
+        <ThemedText variant="label" color={lit && !quiet ? 'starText' : 'textMuted'} style={tabularNumbers}>
           {count}
         </ThemedText>
       </PressDown>
