@@ -51,11 +51,16 @@ export function TabBar(props: TabBarProps) {
       hidden.remove();
     };
   }, []);
+  const { scheme } = useTheme();
   if (typing) return null;
 
-  const pill = <Pill {...props} />;
   const night = TABS.some((tab) => tab.route === current && tab.night);
-  return night ? <ThemeProvider scheme="dark">{pill}</ThemeProvider> : pill;
+  // Always inside a provider: adding or removing one would remount the bar, which then fades out and in again.
+  return (
+    <ThemeProvider scheme={night ? 'dark' : scheme}>
+      <Pill {...props} />
+    </ThemeProvider>
+  );
 }
 
 /**
