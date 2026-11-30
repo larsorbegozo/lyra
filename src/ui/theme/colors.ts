@@ -73,6 +73,15 @@ export const lightPalette: Palette = {
   familiarText: '#1A6E9A',
 };
 
+/**
+ * The light Home's horizon (design/DESIGN.md §2), from the top: the light palette's `sky` turning through violet into
+ * its `background`. Dark mode has none: there Home is night all the way down.
+ */
+export const horizon = {
+  colors: [lightPalette.sky, '#2C2566', '#5446B0', '#A59BE6', '#E6E1F7', lightPalette.background],
+  positions: [0.66, 0.73, 0.8, 0.88, 0.95, 1],
+} as const;
+
 export const darkPalette: Palette = {
   background: '#121027',
   surface: '#1C1A36',
@@ -229,6 +238,21 @@ export const contrastPairs: readonly ContrastPair[] = [
       () => darkPalette[key],
       () => darkPalette.sky,
     ),
+  ),
+  // The light Home's horizon: night words down to where the band's content ends, and the lit card's edge near paper.
+  ...(['text', 'textMuted'] as const).map((key) =>
+    pair(
+      `night ${key} on the horizon`,
+      'text',
+      () => darkPalette[key],
+      () => horizon.colors[1],
+    ),
+  ),
+  pair(
+    'primary on the horizon near paper',
+    'nonText',
+    () => lightPalette.primary,
+    () => horizon.colors[4],
   ),
   // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).
   ...categoryColorKeys.flatMap((key) => [

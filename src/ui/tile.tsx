@@ -19,7 +19,7 @@ interface TileProps {
  * the other when large text leaves them no room side by side.
  */
 export function Tile({ title, line, tone = 'plain', onPress }: TileProps) {
-  const { colors, radius, size } = useTheme();
+  const { colors, elevation, radius, size } = useTheme();
   const { fontScale } = useWindowDimensions();
   const lit = tone === 'lit';
   const muted = tone === 'muted';
@@ -33,6 +33,8 @@ export function Tile({ title, line, tone = 'plain', onPress }: TileProps) {
       style={[styles.slot, { flexBasis: space.s10 * 2 * fontScale }]}
       surfaceStyle={() => [
         styles.surface,
+        // A plain tile is a card: lifted on paper (in dark mode the level is its own surface and border).
+        tone === 'plain' && elevation[1],
         {
           minHeight: size.listRowMin,
           borderRadius: radius.md,

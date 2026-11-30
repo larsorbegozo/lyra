@@ -7,7 +7,7 @@ import { giveSelectionTick } from '@/ui/feedback';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
-import { duration, space, ThemeProvider, useTheme } from '@/ui/theme';
+import { duration, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
@@ -52,24 +52,12 @@ function useKeyboardUp(): boolean {
   return up;
 }
 
-/**
- * The floating pill (design/DESIGN.md §13). Over a night screen it takes the dark palette like everything on it.
- * It steps out of the way while the keyboard is up.
- */
+/** The floating pill (design/DESIGN.md §13), in the theme's palette. It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {
-  const { current } = props;
-  useTickOnChange(current);
+  useTickOnChange(props.current);
   const typing = useKeyboardUp();
-  const { scheme } = useTheme();
   if (typing) return null;
-
-  const night = TABS.some((tab) => tab.route === current && tab.night);
-  // Always inside a provider: adding or removing one would remount the bar, which then fades out and in again.
-  return (
-    <ThemeProvider scheme={night ? 'dark' : scheme}>
-      <Pill {...props} />
-    </ThemeProvider>
-  );
+  return <Pill {...props} />;
 }
 
 /**

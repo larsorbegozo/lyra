@@ -18,17 +18,17 @@ const OPACITIES = [0.15, 0.25, 0.35, 0.5] as const;
  * between visits. It fills its parent behind the content and stays put while the content scrolls. A still image: nothing
  * in it animates. Decoration, so screen readers skip it.
  */
-export function StarField({ seed }: { seed: string }) {
+export function StarField({ seed, count = COUNT }: { seed: string; count?: number }) {
   const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const stars = useMemo(
     () =>
-      scatterStars(COUNT, seed).map((point, index) => ({
+      scatterStars(count, seed).map((point, index) => ({
         ...point,
         r: RADII[index % RADII.length],
         opacity: OPACITIES[index % OPACITIES.length],
       })),
-    [seed],
+    [seed, count],
   );
 
   return (

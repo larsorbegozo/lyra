@@ -10,13 +10,13 @@ interface GoalProgressProps {
   progress: number;
   /** The goal in words ("Meta de hoy: 14 de 20", or that it is met). */
   label: string;
-  /** Straight on the night sky: label and bar side by side, the bar under the label when they do not fit. */
+  /** Straight on the screen: label and bar side by side, the bar under the label when they do not fit. */
   inline?: boolean;
 }
 
 /** Today's daily goal: a line and a bar (design/DESIGN.md §11, GoalProgress). A screen reader reads the line. */
 export function GoalProgress({ progress, label, inline = false }: GoalProgressProps) {
-  const { colors, size } = useTheme();
+  const { colors, scheme, size } = useTheme();
   const reached = progress >= 1;
   return (
     <View accessible accessibilityLabel={label} style={inline ? styles.row : styles.block}>
@@ -27,7 +27,7 @@ export function GoalProgress({ progress, label, inline = false }: GoalProgressPr
         </ThemedText>
       </View>
       <View style={[styles.bar, inline && styles.rest]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <ProgressBar progress={progress} tone="primary" accessibilityLabel={label} onSky={inline} />
+        <ProgressBar progress={progress} tone="primary" accessibilityLabel={label} onSky={inline && scheme === 'dark'} />
       </View>
     </View>
   );
