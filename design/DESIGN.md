@@ -70,6 +70,7 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
 | `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
+| `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#5446B0` 80%, `#A59BE6` 88%, `#E6E1F7` 95%, `#FAF8F3` 100% | (not used) | Stops of the light Home's horizon (§2, Night screens), from the top: `sky` turning through violet into `background` |
 | `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
 | `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
 | `starLearning` | `#B7A9FF` | `#B7A9FF` | Star of an Aprendiendo word, drawn on `sky` |
@@ -111,7 +112,8 @@ never replaces `primary` on buttons and never carries meaning on its own (the pa
 ### Night screens (decided with Lars, 27 November 2026)
 
 The screens where the learner's sky is the point are **night screens**: Home, Constelación and the session results. On them
-the whole screen is the sky, in light mode too, instead of a sky card on paper:
+the whole screen is the sky, in light mode too, instead of a sky card on paper (Home in light mode is the one exception, the
+horizon below):
 
 - The screen renders with the **dark palette whatever the theme** (a theme scope around the screen), on `sky` instead of
   `background`, with light status bar content while it is the screen in view (`NightScreen` in `src/ui`). Cards, rows and
@@ -128,6 +130,25 @@ the whole screen is the sky, in light mode too, instead of a sky card on paper:
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
+- **Home in light mode: the horizon** (sketch "L3 Horizonte", chosen by Lars, 30 November 2026). In dark mode Home stays a
+  night screen as above. In light mode only its top is night: a **night band** behind the header and the constellation,
+  and the rest of the screen is paper in the light palette.
+  - The band is the screen's top, as tall as the header and the constellation plus about 100dp, and it **scrolls with
+    the content** (decided by Lars): it is the top of the page, not a fixed backdrop.
+  - Its lower edge is **not a line**: the night turns into paper through the `horizon` stops (night, indigo, violet,
+    lavender, paper), drawn as an ellipse centered at the top (125% of the screen's width, 100% of the band's height), so
+    the change reads as a soft curved horizon. One Skia canvas, with the star field (§2 above) inside the dark part only;
+    no star sits in the gradient. Check on the A22 that the gradient shows no banding; if it does, add a fine noise.
+  - Everything in the band (header, chips, constellation, its caption) uses the dark palette, as on a night screen, and
+    the status bar content is light while the band is under it (it scrolls away; then it turns dark over paper).
+  - Everything under it (the Aprender card in its three states, the goal line, the tiles, what else Home shows) uses the
+    **light palette**: `surface` cards with `elevation1`, the lit card `primary` with its glow and its pulse in `primary`
+    (on paper `primaryText` and `primary` are the same), the calm card `surface` with a 1dp `border` and the goal check in
+    `star` beside `starText`, the out card `surfaceSunken`. The rules of the card through the day (§14 Home) do not change.
+  - The Aprender card starts at least 36dp under the constellation's caption, so it sits on the near-paper end of the
+    gradient: a `primary` card on the violet part would lose its edge (non-text 3:1).
+  - The tab bar on Home follows the theme (§13): the light pill in light mode.
+  - Leaving Home for a session in light mode is paper to paper; only the band scrolls away with Home.
 - **Built 27 November 2026:** Home, Constelación and the session results. The results are a phase of the study screen,
   which is paper in light mode, so when they appear the night sky fades in over it (`duration.base`, an opacity fade that
   reduce motion keeps) as the results fade in.
@@ -811,7 +832,8 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
   reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
-- **Night screens:** on Inicio the pill takes the dark palette like everything else on a night screen (§2).
+- **Night screens:** on Inicio the pill follows the theme: the dark pill in dark mode, the light pill in light mode (Home's
+  horizon, §2). On other night screens it is not shown.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
   truncates: it shrinks if it must, and for now follows the system font size up to 1.15 only (open, §16).
 - **Keyboard:** the pill leaves while the keyboard is up (the search field on Palabras).
@@ -1019,6 +1041,7 @@ the session: a Repaso still asks in its own order (waiting words first, then the
 until a word is taught.
 
 **Night (27 November 2026):** Home is a night screen (§2): the constellation floats on the screen's star field with no card.
+In light mode (30 November 2026) only its top is night: the horizon of §2, with the cards on paper.
 
 **Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
 live, "Capítulo 3 de 20" under it; pressing it opens the sky; since 28 November 2026 the part being studied, §9), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
@@ -1203,8 +1226,8 @@ scored the same way on any device and on the server.
 its own with a stopwatch and a glow): "Contrarreloj" and one line, the record of the clock and format played last, or
 "¿Cuántas palabras sabes en 60 segundos?" while there is none. It is never the screen's primary action. Like the Repaso
 tile it is left out until a word is taught; with fewer than 10 taught words (words with at least one rated answer in the
-current pack) it is muted, its line reads "Aprende 10 palabras para jugar.", and it opens nothing. Whether the tile gets
-its own identity back is open (§16).
+current pack) it is muted, its line reads "Aprende 10 palabras para jugar.", and it opens nothing. It keeps the
+plain tile look, with no identity of its own (decided by Lars, 30 November 2026).
 
 **Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
 
@@ -1295,9 +1318,10 @@ Built 26 November 2026. These are choices for this phone only. The rest of the P
 feature exists; nothing is shown before it does.
 
 **Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
-with one `caption` line ("Inicio y la constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro
+with one `caption` line ("La constelación y los resultados son siempre de noche."; until Home followed the theme, "Inicio y la
+constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro
 and Oscuro. Automático follows the phone and is chosen until the learner changes it. A change applies at once to the whole
-app, the keyboard and system dialogs included; night screens stay night (§2). It is a choice for this phone only. The
+app, the keyboard and system dialogs included; night screens stay night, and Home in light mode shows its horizon (§2). It is a choice for this phone only. The
 splash screen and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
@@ -1544,7 +1568,7 @@ gems are above). Rules already fixed for them:
 
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
-  apart without competing with Aprender (and in light mode once Home has it). Also open: on the Recarga clock, a wrong
+  apart without competing with Aprender, in dark and in light mode. Also open: on the Recarga clock, a wrong
   answer that empties it ends the run at once, so its right translation is never shown.
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
@@ -1557,14 +1581,14 @@ gems are above). Rules already fixed for them:
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
   decides what fills it and whether the sky moves to Palabras (§13).
-  **Aprender card** (§14 Home, decided 30 November 2026): still open is whether the Contrarreloj tile keeps its own
-  identity (`primarySoft`, stopwatch) at half width. Measure the pulse with the constellation, and the swipe between
+  **Aprender card** (§14 Home, decided 30 November 2026): measure the pulse with the constellation, and the swipe between
   tabs (§13), on the A22 in a release-like build before they ship.
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
   own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which loads once chosen, does not
   flash.
-  **Home needs a light theme** (Lars, 29 November 2026): design it as part of this redesign. Until then it stays a
-  night screen (§2); whether Constelación and the results change too is decided then.
+  **Home in light mode** (§2, the horizon; chosen by Lars, 30 November 2026, not built yet): check the gradient for
+  banding and the lit card's edge against it on the A22, at the largest font too. Open: whether Constelación and the
+  session results also get a light version, or stay night (today they stay night).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
