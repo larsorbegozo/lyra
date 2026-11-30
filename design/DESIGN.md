@@ -1195,7 +1195,8 @@ names the formats "Contrarreloj · Sí o no" and so on.
 **Accessibility.** The clock is the point of the mode, so it cannot be turned off (an essential time limit); Aprender and
 Repaso stay untimed for anyone who needs that. Everything else holds: 48dp targets, the system font (fewer pairs, tiles
 that keep their size), reduce motion (no fly-off, no float, fades instead), the two buttons always there beside the swipe,
-and every answer seen as well as heard and felt. With a screen reader on, the seconds left are announced every 10
+and every answer seen as well as heard and felt. With a screen reader on, each new card is announced (the word, and in Sí o no its translation), since focus stays on the
+answers; and the seconds left are announced every 10
 seconds and in the last 5, never every second.
 
 ### Ajustes (settings)
