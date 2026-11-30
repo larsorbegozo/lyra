@@ -672,7 +672,7 @@ every state with real pack words, in light and dark.
   an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
   chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
-  fit and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
+  fit (once the tab pager is built, wraps onto more lines instead, §13) and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
 - **SearchField:** a one-line box for searching a list: `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type,
   the placeholder in `textMuted` (also its screen reader label). No auto-correct or auto-capitals; it clears with the
   keyboard's own button.
@@ -794,6 +794,7 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   the pill's top edge, so the center of the bar reads as home. Active: `primary` fill, the icon in `onPrimary`, a soft
   `primary` glow, the label in `primaryText`. Inactive: `primarySoft` fill with a 1dp `border`, the icon and label in
   `textMuted`. Its touch target covers the raised circle and the label.
+  Tab screens' bottom padding and toasts clear the raised circle, not only the pill.
 - **Swiping between tabs** (decided by Lars, 30 November 2026): the five tab screens sit side by side in a pager. A
   horizontal swipe on a tab screen moves to the neighbouring one, the screen following the finger; on release it goes on
   if the swipe passed a third of the width or was fast, and otherwise comes back, settling with `springSettle`. No
@@ -966,8 +967,8 @@ Inicio in the middle (§13).
   "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
   sides. What it looks like depends on the day (below).
   - **Left:** "Aprender" in `label` at `onPrimary` 85%, then the count: the number in the `heroNumber` type token (§3)
-    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label`
-    weight 400 at `onPrimary` 85% ("y 8 repasos"). The big number counts the first kind the session holds, in the
+    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` at `onPrimary`
+    85% ("y 8 repasos"). The big number counts the first kind the session holds, in the
     order new words, checks, reviews; the line under it lists the other kinds with the existing summary strings. Each
     kind's label is one translated string with the count as a placeholder (`"{{count}} nuevas"`), and the layout sets
     the number large wherever the placeholder falls, so a language that puts the number after the noun still works
@@ -979,7 +980,8 @@ Inicio in the middle (§13).
   - **Large text:** the pill moves under the count, full width, when the two no longer fit side by side; the card grows
     in height. Nothing truncates.
 - **The card through the day.** The emphasis follows what is true today and never pushes (principle 7). The first state
-  that holds wins:
+  that holds wins. While the counts load or if they fail, the card is calm (state 2's surface, no glow, no pulse),
+  shows today's loading or failed line and is still the button.
   1. **Nothing due** (the next session would be empty): the card goes out. `surfaceSunken` with a 1dp `border`, not a
      button, no glow, no pulse: "Aprender" and "Nada pendiente por ahora." in `heading`, `textMuted`, then when the next
      reviews come back ("Mañana vuelven 9 repasos", derived from the cards' due dates, plural keys). The `NoNewWords`
@@ -987,8 +989,8 @@ Inicio in the middle (§13).
      screen's one primary action. With no taught words there is no Repaso tile, and nothing is lit.
   2. **Daily goal reached, something still due:** the card calms down. `surface` with a 1dp `border`, no glow, no
      pulse: a `star` check and "Meta de hoy cumplida" in `label` `starText`, what is left in `heading` ("Quedan 6
-     nuevas"), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
-     is the button. The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
+     nuevas"; the first kind left, in the big count's order), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
+     is the button, read as "Otra sesión, quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
   3. **Something due, goal not reached:** the card is lit. `primary` fill, a 1dp inner line of `onPrimary` at 12%, a
      soft `primary` glow around it like the constellation's (a light, not an elevation, so it is allowed on the night
      palette), the pill in `onPrimary` with `primaryPressed` text, and **the pulse** (below).
@@ -1001,13 +1003,17 @@ Inicio in the middle (§13).
 - **Contrast:** `onPrimary` at 85% on `primary` (night palette) and `starText` on `surface` are pairs for
   `contrastPairs`.
 - **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
-  20", then the bar); at large text the bar goes under the label.
+  20", then the bar); at large text the bar goes under the label. Once the goal is reached it reads "Meta de hoy
+  cumplida" as today, except under the calm card, which already says so: there it shows the count ("Meta: 20 de 20").
 - **The tiles:** the Repaso row and the Contrarreloj card become two half-width `surface` tiles in one row (at least
   56dp tall, `radiusMd`, a title in `bodyStrong` and one `label` line in `textMuted`): "Repaso / 7 flojas" and
   "Contrarreloj / Récord: 23" (its pitch while there is no record). Each keeps its rules (left out until a word is
   taught; Contrarreloj muted under 10 taught words). At large text they stack.
 - **Header:** the chips lose their pill background on Inicio (icon and count in `textMuted`, the flame and key keep
   their colors), so only the card is lit. Their 48dp targets stay.
+- **What else Home shows** (the key notice, the placement offer, the pack size) moves under the tiles; the
+  `NoNewWords` line stays under the Aprender card.
+
 
 **The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
 `surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
@@ -1200,7 +1206,8 @@ scored the same way on any device and on the server.
 same section), under the Aprender card and the Repaso row, that stands apart from both: a
 `primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
 `src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
-en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action. At least 48dp
+en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action (Repaso takes that place when
+nothing is due, §14 Home, once built). At least 48dp
 tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
 fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
 `textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
@@ -1560,7 +1567,8 @@ gems are above). Rules already fixed for them:
   identity (`primarySoft`, stopwatch) at half width. Measure the pulse with the constellation, and the swipe between
   tabs (§13), on the A22 in a release-like build before they ship.
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
-  own; if one is ever needed, weigh it against the swipe then.
+  own; if one is ever needed, weigh it against the swipe then. Before building it: find out whether the installed
+  libraries can page the tabs; a new package needs Lars's approval first.
   **Home needs a light theme** (Lars, 29 November 2026): design it as part of this redesign. Until then it stays a
   night screen (§2); whether Constelación and the results change too is decided then.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
