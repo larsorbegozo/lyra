@@ -1547,6 +1547,11 @@ and nothing is remembered to show later.
 rests on the bar or a color alone (numbers and the check carry it); the numbers sit beside the bar, under the title, so
 a title wraps freely at large font scales; titles are checked with long text and in every interface language.
 
+**Later, with rewards** (Lars's idea, 30 November 2026; not built): when completed quests have rewards to claim, the
+Misiones tab shows how many are waiting (1, 2, 3) as a count at the top right of its icon. It waits for rewards to be
+designed, since the first version has nothing to claim; its look, what claiming is and what a screen reader hears are
+decided then.
+
 **Icons** are ones the app already draws (the flame for streaks and days, the state stars, the key, the trophy), in
 `primary`, and `starText` once done. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's quests (the Inicio
 redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
