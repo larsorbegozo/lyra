@@ -53,9 +53,8 @@ function goalLabel({ answered, goal }: Today, saidByCard: boolean, t: TFunction)
 
 /**
  * Home (design/DESIGN.md §14): the brand, the constellation being worked on, the Aprender card as the one lit thing,
- * today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the profile beside the brand. It is
- * a night screen, or in light mode paper under a night horizon (`HomeFrame`). Gems join it when they exist (no empty
- * placeholders).
+ * today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the profile beside the brand, the
+ * top of it on a night horizon (`HomeFrame`). Gems join it when they exist (no empty placeholders).
  */
 export function HomeScreen() {
   // The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14).

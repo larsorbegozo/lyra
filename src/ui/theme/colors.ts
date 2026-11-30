@@ -73,21 +73,6 @@ export const lightPalette: Palette = {
   familiarText: '#1A6E9A',
 };
 
-/**
- * The light Home's horizon (design/DESIGN.md §2), from the top: the light palette's `sky` turning through violet into
- * its `background`. Dark mode has none: there Home is night all the way down.
- */
-export const horizon = {
-  colors: [lightPalette.sky, '#2C2566', '#5446B0', '#A59BE6', '#E6E1F7', lightPalette.background],
-  positions: [0.66, 0.73, 0.8, 0.88, 0.95, 1],
-} as const;
-
-/**
- * The half width of the horizon's ellipse, in screen widths. Wide, so it curves gently: a tighter curve brings the light
- * up under the words at the screen's sides (`contrast.test.ts` checks them).
- */
-export const horizonHalfWidth = 2.5;
-
 export const darkPalette: Palette = {
   background: '#121027',
   surface: '#1C1A36',
@@ -118,6 +103,28 @@ export const darkPalette: Palette = {
   starFamiliar: '#8FD8FF',
   familiarText: '#8FD8FF',
 };
+
+/**
+ * Home's horizon (design/DESIGN.md §2) in each theme, from the top. The first stop is where plain night ends and the
+ * second where what is on the band does. Light turns through violet into paper; dark lights up in violet and fades into
+ * its `background`.
+ */
+export const horizon = {
+  light: {
+    colors: [lightPalette.sky, '#2C2566', '#5446B0', '#A59BE6', '#E6E1F7', lightPalette.background],
+    positions: [0.66, 0.73, 0.8, 0.88, 0.95, 1],
+  },
+  dark: {
+    colors: [darkPalette.sky, '#1B1648', '#3D2F94', '#2A2268', darkPalette.background],
+    positions: [0.66, 0.74, 0.83, 0.91, 1],
+  },
+} as const satisfies Record<ColorScheme, { colors: readonly string[]; positions: readonly number[] }>;
+
+/**
+ * The half width of the horizon's ellipse, in screen widths. Wide, so it curves gently: a tighter curve brings the light
+ * up under the words at the screen's sides (`contrast.test.ts` checks them).
+ */
+export const horizonHalfWidth = 2.5;
 
 /** The fixed list of category color keys. A pack stores one of these keys, never a hex value. */
 export const categoryColorKeys = ['coral', 'amber', 'lime', 'teal', 'sky', 'violet', 'magenta', 'cocoa'] as const;
@@ -245,13 +252,15 @@ export const contrastPairs: readonly ContrastPair[] = [
       () => darkPalette.sky,
     ),
   ),
-  // The light Home's horizon: night words down to where the band's content ends.
-  ...(['text', 'textMuted'] as const).map((key) =>
-    pair(
-      `night ${key} on the horizon`,
-      'text',
-      () => darkPalette[key],
-      () => horizon.colors[1],
+  // Home's horizon: night words down to where the band's content ends, in either theme.
+  ...(['light', 'dark'] as const).flatMap((scheme) =>
+    (['text', 'textMuted'] as const).map((key) =>
+      pair(
+        `night ${key} on the ${scheme} horizon`,
+        'text',
+        () => darkPalette[key],
+        () => horizon[scheme].colors[1],
+      ),
     ),
   ),
   // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).

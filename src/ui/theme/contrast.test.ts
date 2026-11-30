@@ -63,11 +63,12 @@ describe("words at the horizon's sides", () => {
   // The band's content ends at the second stop in the middle. A line starting at the gutter is further from the ellipse's
   // center, so more of the light is behind it. 360dp is a narrow phone.
   const NARROW = 360;
-  const [, end, next] = horizon.positions;
-  const radius = Math.hypot((0.5 - screenGutter / NARROW) / horizonHalfWidth, end);
+  const across = (0.5 - screenGutter / NARROW) / horizonHalfWidth;
 
-  it('keeps muted night text readable', () => {
-    const behind = mix(horizon.colors[1], horizon.colors[2], (radius - end) / (next - end));
+  it.each(['light', 'dark'] as const)('keeps muted night text readable (%s)', (scheme) => {
+    const { colors, positions } = horizon[scheme];
+    const [, end, next] = positions;
+    const behind = mix(colors[1], colors[2], (Math.hypot(across, end) - end) / (next - end));
     expect(contrastRatio(darkPalette.textMuted, behind)).toBeGreaterThanOrEqual(contrastMinimum.text);
   });
 });
