@@ -60,14 +60,18 @@ export const runCategory = (
   learnerLanguage,
 });
 
-/** The personal record of a category, or null before its first finished run. `without` leaves one run out. */
-export async function loadRecord(db: SqlDatabase, category: RunCategory, without?: string): Promise<number | null> {
+/**
+ * The personal record of each category, null before its first finished run. `without` leaves one run out. The rows are
+ * read once, however many categories are asked for.
+ */
+export async function loadRecords(
+  db: SqlDatabase,
+  categories: readonly RunCategory[],
+  without?: string,
+): Promise<(number | null)[]> {
   const [runs, answers] = await Promise.all([listFinishedRuns(db), listRunAnswers(db)]);
-  return personalRecord(
-    runs.filter((run) => run.id !== without),
-    answers,
-    category,
-  );
+  const counted = runs.filter((run) => run.id !== without);
+  return categories.map((category) => personalRecord(counted, answers, category));
 }
 
 export interface RunStore {

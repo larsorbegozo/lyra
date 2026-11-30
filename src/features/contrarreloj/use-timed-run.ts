@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, PixelRatio } from 'react-native';
 
 import { endAfterAnswer } from '@/core/contrarreloj';
-import type { TimedClock } from '@/core/contrarreloj';
+import type { ClockRules, TimedClock } from '@/core/contrarreloj';
 import type { Completed } from '@/core/quests';
 import type { FinishedSession } from '@/core/session';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -20,7 +20,7 @@ import { clockRules } from './formats';
 import type { RunFormat } from './formats';
 import { planCard } from './plan-card';
 import type { Card } from './plan-card';
-import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
+import { loadRecords, loadRunWords, openRunStore, runCategory } from './run-data';
 import type { RunStore, RunWords } from './run-data';
 
 /** The start count: 3, 2, 1. */
@@ -61,6 +61,7 @@ export type RunPhase =
 interface Live {
   store: RunStore;
   words: RunWords;
+  rules: ClockRules;
   card: Card;
   /** The words of the run's order used by the cards before this one, and how many cards were shown. */
   position: number;
@@ -105,6 +106,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
       live.current = {
         store,
         words,
+        rules: clockRules(timed, format),
         card: planCard[format.id]({ seed: store.id, words, position: 0, fontScale: PixelRatio.getFontScale() }),
         position: 0,
         number: 0,
@@ -144,7 +146,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
         try {
           session = await run.store.finish(new Date(run.startedAt));
           if (session !== null) {
-            previousRecord = await loadRecord(db, runCategory(timed, format, run.words), session.id);
+            [previousRecord] = await loadRecords(db, [runCategory(timed, format, run.words)], session.id);
             // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
             day = { ...(await loadDayResult(db, session)), goalReached: false };
           }
@@ -195,11 +197,11 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
         return;
       }
       run.startedAt = clock();
-      run.endsAtMs = run.startedAt + clockRules(timed, format).startMs;
+      run.endsAtMs = run.startedAt + run.rules.startMs;
       show();
     }, duration.countStep);
     return () => clearTimeout(timer);
-  }, [count, show, timed, format]);
+  }, [count, show]);
 
   const endsAtMs = phase.kind === 'playing' ? phase.endsAtMs : null;
   useEffect(() => {
@@ -232,7 +234,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
     run.combo = given.correct ? run.combo + 1 : 0;
     run.answers += 1;
     const endsBefore = run.endsAtMs;
-    run.endsAtMs = endAfterAnswer(clockRules(timed, format), endsBefore, { answeredAtMs: now, correct: given.correct });
+    run.endsAtMs = endAfterAnswer(run.rules, endsBefore, { answeredAtMs: now, correct: given.correct });
     const seconds = Math.round((run.endsAtMs - endsBefore) / 1000);
     run.change = seconds === 0 ? null : { seconds, answer: run.answers };
     const { score, combo, endsAtMs, change } = run;

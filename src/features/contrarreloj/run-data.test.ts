@@ -3,7 +3,7 @@ import { listCards, listReviewEvents } from '@/data/review-repository';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 
 import { clockRules, RUN_FORMATS } from './formats';
-import { loadRecord, loadRunWords, openRunStore, runCategory } from './run-data';
+import { loadRecords, loadRunWords, openRunStore, runCategory } from './run-data';
 import { databaseWithTaughtWords } from './test-taught';
 
 const NOW = new Date('2026-01-03T10:00:00.000Z');
@@ -40,7 +40,7 @@ describe('a timed run on the phone', () => {
   it('becomes a study session and a record only when it is finished', async () => {
     const { db, words, store, category } = await openRun();
     await store.submit({ wordId: words.words[0]!.id, correct: true, responseTimeMs: 500 }, NOW);
-    expect(await loadRecord(db, category)).toBeNull();
+    expect(await loadRecords(db, [category])).toEqual([null]);
 
     const session = await store.finish(new Date(NOW.getTime() - 60_000));
 
@@ -50,8 +50,8 @@ describe('a timed run on the phone', () => {
       run: { clock: 'fixed-60', format: 'contrarreloj-yes-no', seed: store.id },
     });
     expect((await listUnuploadedStudySessions(db, 10)).map((each) => each.id)).toContain(store.id);
-    expect(await loadRecord(db, category)).toBe(1);
-    expect(await loadRecord(db, category, store.id)).toBeNull();
+    expect(await loadRecords(db, [category])).toEqual([1]);
+    expect(await loadRecords(db, [category], store.id)).toEqual([null]);
   });
 
   it('records nothing for a finished run with no answer', async () => {
