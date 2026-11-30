@@ -5,7 +5,7 @@ import Animated from 'react-native-reanimated';
 
 import { Icon } from './icon';
 import { PressDown } from './press-down';
-import { size as sizes, space, tabularNumbers, useTheme } from './theme';
+import { invisible, size as sizes, space, tabularNumbers, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 import { usePop } from './use-pop';
 
@@ -14,6 +14,8 @@ interface KeyChipProps {
   count: string;
   /** The whole chip in words, for example "2 llaves. Elegir qué abrir". */
   accessibilityLabel: string;
+  /** No pill behind it, so it does not compete with a lit card (Home). */
+  quiet?: boolean;
   /** Share of the way to the next key, 0 to 1, drawn as a ring around the key; null draws none. */
   progress?: number | null;
   /** A key not looked at yet: the chip is gold (design/DESIGN.md §9, Making keys visible). */
@@ -52,7 +54,7 @@ function KeyMark({ progress, color, track }: { progress: number | null; color: s
 }
 
 /** The keys the learner holds (design/DESIGN.md §9): a key and a count, which opens the spend-a-key list. */
-export function KeyChip({ count, accessibilityLabel, progress = null, fresh = false, onPress }: KeyChipProps) {
+export function KeyChip({ count, accessibilityLabel, quiet = false, progress = null, fresh = false, onPress }: KeyChipProps) {
   const { colors, radius, size } = useTheme();
   const { style, pop } = usePop();
   const wasFresh = useRef(fresh);
@@ -69,15 +71,15 @@ export function KeyChip({ count, accessibilityLabel, progress = null, fresh = fa
       minHeight: size.touchMin,
       minWidth: size.touchMin,
       borderRadius: radius.pill,
-      backgroundColor: fresh ? colors.star : colors.surface,
-      borderColor: fresh ? colors.star : colors.border,
+      backgroundColor: fresh ? colors.star : quiet ? invisible(colors.surface) : colors.surface,
+      borderColor: fresh ? colors.star : quiet ? invisible(colors.border) : colors.border,
     },
   ];
   const content = (
     <>
       <KeyMark progress={progress} color={fresh ? colors.sky : colors.star} track={fresh ? colors.star : colors.border} />
       {/* Capped, so at the largest system text the count does not take the title's room. */}
-      <ThemedText variant="label" color={fresh ? 'sky' : 'starText'} maxFontSizeMultiplier={1.3} style={tabularNumbers}>
+      <ThemedText variant="label" color={fresh ? 'sky' : quiet ? 'textMuted' : 'starText'} maxFontSizeMultiplier={1.3} style={tabularNumbers}>
         {count}
       </ThemedText>
     </>

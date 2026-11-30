@@ -17,6 +17,7 @@ export const fontAssets = {
 export type FontFamily = keyof typeof fontAssets;
 
 export const textStyleNames = [
+  'heroNumber',
   'wordHero',
   'display',
   'title',
@@ -36,6 +37,7 @@ const style = (fontFamily: FontFamily, fontSize: number, lineHeight: number): Te
 });
 
 export const textStyles: Record<TextStyleName, TextStyle> = {
+  heroNumber: style('BricolageGrotesque-Bold', 40, 44),
   wordHero: style('BricolageGrotesque-Bold', 48, 54),
   display: style('BricolageGrotesque-Bold', 34, 40),
   title: style('BricolageGrotesque-Bold', 24, 30),

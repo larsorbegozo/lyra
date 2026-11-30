@@ -252,3 +252,6 @@ export const contrastPairs: readonly ContrastPair[] = [
  * transitions interpolate channels, and `transparent` is black at 0%, so the fade passes through a gray in light mode.
  */
 export const invisible = (color: string): string => `${color}00`;
+
+/** The same color at 12% opacity: a faint inner line on a filled surface. */
+export const faint = (color: string): string => `${color}1F`;

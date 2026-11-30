@@ -77,7 +77,19 @@
     "keyNoticeHide": "Ocultar hasta la próxima llave",
     "keysNew_one": "{{count}} llave nueva. Elegir qué abrir",
     "keysNew_other": "{{count}} llaves, una nueva. Elegir qué abrir",
-    "nextKey": "Sin llaves. Próxima llave: {{done}} de {{needed}} palabras de {{group}} · parte {{part}}"
+    "nextKey": "Sin llaves. Próxima llave: {{done}} de {{needed}} palabras de {{group}} · parte {{part}}",
+    "startLabel": "Empezar, {{summary}}",
+    "andRest": "y {{rest}}",
+    "goalShort": "Meta: {{done}} de {{goal}}",
+    "left_one": "Queda {{what}}",
+    "left_other": "Quedan {{what}}",
+    "ifYouLike": "Si te apetece seguir",
+    "again": "Otra sesión",
+    "againLabel": "Otra sesión, {{summary}}",
+    "returnsTomorrow_one": "Mañana vuelve {{count}} repaso",
+    "returnsTomorrow_other": "Mañana vuelven {{count}} repasos",
+    "returnsOn_one": "El {{date}} vuelve {{count}} repaso",
+    "returnsOn_other": "El {{date}} vuelven {{count}} repasos"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -499,9 +511,9 @@
     "emptyTitle": "Nada que repasar",
     "empty": "Cuando aprendas palabras, podrás repasarlas aquí.",
     "row": "Repaso",
-    "weak_one": "{{count}} palabra floja",
-    "weak_other": "{{count}} palabras flojas",
-    "anytime": "Repasa tus palabras"
+    "anytime": "Repasa tus palabras",
+    "weakShort_one": "{{count}} floja",
+    "weakShort_other": "{{count}} flojas"
   },
   "tabs": {
     "label": "Secciones",
