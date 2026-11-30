@@ -14,9 +14,8 @@ const RADII = [0.6, 1, 1.4] as const;
 const OPACITIES = [0.15, 0.25, 0.35, 0.5] as const;
 
 /**
- * The night screens' sky (design/DESIGN.md §2, Night screens): faint stars at places seeded per screen, so they never move
- * between visits. It fills its parent behind the content and stays put while the content scrolls. A still image: nothing
- * in it animates. Decoration, so screen readers skip it.
+ * The stars of the night screens and of Home's horizon (design/DESIGN.md §2): faint points at places seeded per screen, so
+ * they never move between visits. It fills its parent behind the content. A still image: nothing in it animates. Decoration, so screen readers skip it.
  */
 export function StarField({ seed, count = COUNT }: { seed: string; count?: number }) {
   const { colors } = useTheme();

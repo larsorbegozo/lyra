@@ -6,58 +6,64 @@ import type { LayoutChangeEvent } from 'react-native';
 
 import { StarField } from '@/ui/star-field';
 import { horizon, horizonHalfWidth, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
+import type { ColorScheme } from '@/ui/theme';
 
-/** Where the gradient stops being plain night: what is on the band ends here, so its words stay on a dark sky. */
-const NIGHT_END = horizon.positions[1];
-/** From here down the violet is too light for light status bar icons. */
-const TOO_LIGHT = horizon.positions[3];
-/** The band's whole height: night ends where the content does, and the rest is the way into paper. */
-const bandHeight = (above: number, content: number) => (above + content) / NIGHT_END;
+/** Where the light gradient turns too light for light status bar icons. The dark one never does. */
+const TOO_LIGHT = horizon.light.positions[3];
+type Stops = (typeof horizon)[ColorScheme];
+/**
+ * The band's whole height. What is on it ends at the second stop, so its words stay on a dark sky, and the rest is the
+ * way into the page under it.
+ */
+const bandHeight = (stops: Stops, above: number, content: number) => (above + content) / stops.positions[1];
 /** Fewer than a whole night screen's stars: they share only the top of one. */
 const STARS = 32;
 
 interface HorizonProps {
   /** How far the band reaches above its content: the status bar and the screen's top padding. */
   above: number;
-  /** Told how far down the screen's content the band stays too dark for dark status bar icons. */
+  /** Told how far down the screen's content the light band stays too dark for dark status bar icons. */
   onDepth: (depth: number) => void;
   children: ReactNode;
 }
 
 /**
- * The top of Home in light mode (design/DESIGN.md §2, the horizon): the header and the constellation on a night band
- * that turns into paper through violet. It scrolls with them, and everything in it takes the dark palette.
+ * The top of Home (design/DESIGN.md §2, the horizon): the header and the constellation on a night band that turns into
+ * the page under it through violet. It scrolls with them, and everything in it takes the dark palette.
  */
-export function Horizon({ above, onDepth, children }: HorizonProps) {
+export function Horizon(props: HorizonProps) {
+  // Read outside the dark scope: the band's stops follow the theme of the page under it.
+  const { scheme } = useTheme();
   return (
     <ThemeProvider scheme="dark">
-      <Band above={above} onDepth={onDepth}>
-        {children}
-      </Band>
+      <Band {...props} stops={horizon[scheme]} />
     </ThemeProvider>
   );
 }
 
-function Band({ above, onDepth, children }: HorizonProps) {
+function Band({ above, onDepth, stops, children }: HorizonProps & { stops: Stops }) {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const height = bandHeight(above, size.height);
+  const height = bandHeight(stops, above, size.height);
   const width = size.width + screenGutter * 2;
 
   const onLayout = (event: LayoutChangeEvent) => {
     const layout = event.nativeEvent.layout;
     setSize({ width: layout.width, height: layout.height });
-    onDepth(bandHeight(above, layout.height) * TOO_LIGHT);
+    onDepth(bandHeight(horizon.light, above, layout.height) * TOO_LIGHT);
   };
 
   return (
     <View testID="horizon-content" onLayout={onLayout} style={styles.content}>
-      {size.height > 0 && <Backdrop top={above} width={width} height={height} night={above + size.height} />}
+      {size.height > 0 && (
+        <Backdrop stops={stops} top={above} width={width} height={height} night={above + size.height} />
+      )}
       {children}
     </View>
   );
 }
 
 interface BackdropProps {
+  stops: Stops;
   top: number;
   width: number;
   height: number;
@@ -66,7 +72,7 @@ interface BackdropProps {
 }
 
 /** The gradient and its stars, behind the content and past its edges. Decoration, so it takes no touches. */
-function Backdrop({ top, width, height, night }: BackdropProps) {
+function Backdrop({ stops, top, width, height, night }: BackdropProps) {
   const { colors } = useTheme();
   return (
     <View
@@ -80,7 +86,7 @@ function Backdrop({ top, width, height, night }: BackdropProps) {
         {/* A circle of radius 1 stretched to the ellipse, centered on the top edge. */}
         <Group transform={[{ translateX: width / 2 }, { scaleX: width * horizonHalfWidth }, { scaleY: height }]}>
           <Rect x={-0.5 / horizonHalfWidth} y={0} width={1 / horizonHalfWidth} height={1} color={colors.sky} dither>
-            <RadialGradient c={{ x: 0, y: 0 }} r={1} colors={[...horizon.colors]} positions={[...horizon.positions]} />
+            <RadialGradient c={{ x: 0, y: 0 }} r={1} colors={[...stops.colors]} positions={[...stops.positions]} />
           </Rect>
         </Group>
       </Canvas>
@@ -92,7 +98,7 @@ function Backdrop({ top, width, height, night }: BackdropProps) {
 }
 
 const styles = StyleSheet.create({
-  // The margin keeps the lit card under the band's content clear of the dark violet.
+  // The margin sets the lit card lower on the gradient: clear of the dark violet in light mode, on the glow in dark.
   content: { gap: space.s6, marginBottom: space.s9 },
   backdrop: { position: 'absolute', left: -screenGutter },
 });
