@@ -27,6 +27,8 @@ Exact versions live in `package.json`; these are the ones that matter when readi
   react-native-pager-view + react-native-tab-view (swipe between tabs, through Expo Router's swipeable tabs; approved by
   Lars on 30 November 2026),
   expo-notifications (local daily reminder only, no push; approved by Lars on 27 November 2026, `src/features/reminders`),
+  react-native-keyboard-controller (study sessions follow the keyboard frame by frame; approved by Lars on
+  30 November 2026),
   expo-audio + expo-asset (playback of the clips in word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`)
 - Tests: Jest 30 with `jest-expo`. Lint: ESLint 9 with `eslint-config-expo` plus Lyra's rules in `eslint.config.js`
 - Node 22.13 or newer (`.node-version` pins 24 for CI). npm is the package manager (`package-lock.json`).
