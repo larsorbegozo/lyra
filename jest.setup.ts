@@ -44,3 +44,6 @@ jest.mock('expo-audio', () => ({
   useAudioPlayer: jest.fn(() => ({ replace: jest.fn(), play: jest.fn() })),
   useAudioPlayerStatus: jest.fn(() => ({ playing: false })),
 }));
+
+// The keyboard library is native; its own mock renders its views as plain ones.
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));

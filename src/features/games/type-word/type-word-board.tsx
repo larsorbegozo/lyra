@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useWordClips } from '@/features/audio/use-word-clips';
@@ -16,13 +16,12 @@ import { SheetDock } from '../sheet-dock';
 import { giveUp, hintsUsed, startTyping, submitTyped } from './round';
 import type { TypingRound, TypingState } from './round';
 import { TypedComparison } from './typed-comparison';
-import { useKeyboardClose } from './use-keyboard-close';
 
 const NOTICES = { almost: 'typeWord.almost', 'other-word': 'typeWord.otherWord' } as const;
 
 /**
  * Escribe la palabra: the meaning, and a field for the word. The answer is reported once, when the round is decided;
- * then the word's recording plays and, once the keyboard has gone, the feedback sheet's "Seguir" ends the round.
+ * then the word's recording plays and the feedback sheet's "Seguir" ends the round.
  */
 export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<TypingRound>) {
   const { t } = useTranslation();
@@ -32,7 +31,6 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
   const [typed, setTyped] = useState('');
   const [state, setState] = useState<TypingState>(startTyping);
   const audio = clips.clipFor(word.packId, word.audio);
-  const keyboard = useKeyboardClose();
 
   const apply = (next: TypingState) => {
     setState(next);
@@ -43,7 +41,7 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
       hintsUsed: hintsUsed(next),
       responseTimeMs: clock() - shownAt,
     });
-    keyboard.close();
+    Keyboard.dismiss();
     audio?.onPlay();
   };
   const submit = () => apply(submitTyped(round, state, typed));
@@ -99,18 +97,16 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
       ) : (
         <>
           <TypedComparison round={round} state={state} />
-          {!keyboard.closing && (
-            <SheetDock>
-              <FeedbackSheet
-                playsWord={audio !== null}
-                outcome={state.outcome}
-                term={shownTerm(word)}
-                translation={shownTranslation(word)}
-                audio={audio}
-                onContinue={onComplete}
-              />
-            </SheetDock>
-          )}
+          <SheetDock>
+            <FeedbackSheet
+              playsWord={audio !== null}
+              outcome={state.outcome}
+              term={shownTerm(word)}
+              translation={shownTranslation(word)}
+              audio={audio}
+              onContinue={onComplete}
+            />
+          </SheetDock>
         </>
       )}
     </View>

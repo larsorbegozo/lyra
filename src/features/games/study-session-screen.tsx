@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
@@ -19,6 +19,7 @@ import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { KeyboardScreen } from './keyboard-screen';
 import { SessionResults } from './session-results';
 import type { SessionPlan } from './session-runner';
 import { RevealSheetContext } from './sheet-dock';
@@ -121,13 +122,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   }
 
   return (
-    // The keyboard of a typing game takes room from the screen instead of covering it. Android may already have shrunk
-    // the window when the keyboard event arrives (it does in Expo Go on the A22): padding then took the same room twice
-    // for a few frames, a visible jump. A height is absolute, so it is right whether or not the window shrank.
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'android' ? 'height' : 'padding'}
-      style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}
-    >
+    <KeyboardScreen style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
@@ -205,7 +200,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           )}
         </View>
       )}
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 }
 
