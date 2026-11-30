@@ -760,10 +760,10 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
-**Inicio is in the middle** (decided by Lars, 30 November 2026; sketch "Navegación: Inicio en el medio"; not built yet):
+**Inicio is in the middle** (decided by Lars, 30 November 2026; sketch "Navegación: Inicio en el medio"; the order is built,
+the swipe is not):
 the tabs run Palabras, Misiones, **Inicio**, Ligas, Comunidad, in the bar and on screen. The app opens on Inicio; the
-learner swipes left for Palabras and Misiones and right for Ligas and Comunidad (The bar, below). Until it is built the
-bar keeps Inicio first.
+learner swipes left for Palabras and Misiones and right for Ligas and Comunidad (The bar, below).
 
 The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender session mode. Tab labels are final
 when the copy is reviewed; the routes are in English, the labels come from i18n.
@@ -790,7 +790,7 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
 - **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
   12dp lock badge on the icon's top right corner.
   They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
-- **Inicio, the middle tab** (30 November 2026, with the order above): its icon sits in a 48dp circle raised 22dp above
+- **Inicio, the middle tab** (30 November 2026, with the order above): its icon sits in a 48dp circle raised 20dp (`s5`) above
   the pill's top edge, so the center of the bar reads as home. Active: `primary` fill, the icon in `onPrimary`, a soft
   `primary` glow, the label in `primaryText`. Inactive: `primarySoft` fill with a 1dp `border`, the icon and label in
   `textMuted`. Its touch target covers the raised circle and the label.

@@ -5,7 +5,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
-import { TAB_BAR_GAP, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
+import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
 import { duration, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
@@ -50,6 +50,10 @@ export function TabBar(props: TabBarProps) {
   return night ? <ThemeProvider scheme="dark">{pill}</ThemeProvider> : pill;
 }
 
+/**
+ * The pill and its tabs. The tabs are drawn beside the pill, not inside it, in a box tall enough for the raised circle:
+ * Android gives no touches to what sticks out of its parent.
+ */
 function Pill({ current, onPress, bottomInset }: TabBarProps) {
   const { t } = useTranslation();
   const { colors, elevation, radius, size } = useTheme();
@@ -57,24 +61,34 @@ function Pill({ current, onPress, bottomInset }: TabBarProps) {
     <Animated.View
       entering={FadeIn.duration(duration.fast)}
       exiting={FadeOut.duration(duration.instant)}
-      accessibilityRole="tablist"
-      accessibilityLabel={t('tabs.label')}
-      style={[
-        styles.pill,
-        { backgroundColor: colors.surface },
-        elevation[2],
-        { minHeight: size.tabBarHeight, borderRadius: radius.pill, bottom: bottomInset + TAB_BAR_GAP },
-      ]}
+      pointerEvents="box-none"
+      style={[styles.bar, { bottom: bottomInset + TAB_BAR_GAP }]}
     >
-      {TABS.map((tab, index) => (
-        <TabButton
-          key={tab.route}
-          tab={tab}
-          position={index + 1}
-          active={tab.route === current}
-          onPress={() => onPress(tab.route)}
-        />
-      ))}
+      <View
+        style={[
+          styles.pill,
+          { backgroundColor: colors.surface },
+          elevation[2],
+          { height: size.tabBarHeight, borderRadius: radius.pill },
+        ]}
+      />
+      <View
+        accessibilityRole="tablist"
+        accessibilityLabel={t('tabs.label')}
+        pointerEvents="box-none"
+        // As high as the pill under it, or Android draws the pill's shadow layer over the tabs.
+        style={[styles.tabs, { minHeight: size.tabBarHeight + TAB_BAR_RAISE, elevation: elevation[2].elevation }]}
+      >
+        {TABS.map((tab, index) => (
+          <TabButton
+            key={tab.route}
+            tab={tab}
+            position={index + 1}
+            active={tab.route === current}
+            onPress={() => onPress(tab.route)}
+          />
+        ))}
+      </View>
     </Animated.View>
   );
 }
@@ -97,7 +111,8 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
   const name = t(tab.label);
   // A "Pronto" tab looks locked until it is the one in view.
   const locked = tab.soon && !active;
-  const icon = active ? colors.primary : locked ? colors.textDisabled : colors.textMuted;
+  const resting = locked ? colors.textDisabled : colors.textMuted;
+  const icon = active ? (tab.raised ? colors.onPrimary : colors.primary) : resting;
   const text = active ? 'primaryText' : locked ? 'textDisabled' : 'textMuted';
 
   return (
@@ -110,15 +125,25 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
         position,
         total: TABS.length,
       })}
-      style={styles.tab}
-      surfaceStyle={() => [styles.surface, { minHeight: size.touchMin }]}
+      style={[styles.tab, !tab.raised && { height: size.tabBarHeight }]}
+      surfaceStyle={() => [styles.surface, tab.raised ? styles.raisedSurface : styles.flatSurface]}
     >
       <Animated.View
         style={[
-          styles.icon,
+          tab.raised ? styles.circle : styles.icon,
           popStyle,
           { borderRadius: radius.pill },
-          active && { backgroundColor: colors.primarySoft },
+          tab.raised
+            ? {
+                width: size.touchMin,
+                height: size.touchMin,
+                backgroundColor: active ? colors.primary : colors.primarySoft,
+                borderColor: active ? colors.primary : colors.border,
+                boxShadow: active
+                  ? [{ offsetX: 0, offsetY: space.s1, blurRadius: space.s4, color: colors.primary }]
+                  : undefined,
+              }
+            : active && { backgroundColor: colors.primarySoft },
         ]}
       >
         <Icon name={tab.icon} color={icon} size={size.iconMd} filled={active} />
@@ -142,16 +167,15 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  pill: {
-    position: 'absolute',
-    left: TAB_BAR_SIDE,
-    right: TAB_BAR_SIDE,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space.s1,
-  },
+  bar: { position: 'absolute', left: TAB_BAR_SIDE, right: TAB_BAR_SIDE },
+  pill: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  tabs: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: space.s1 },
   tab: { flex: 1 },
-  surface: { alignItems: 'center', justifyContent: 'center', paddingVertical: space.s1 },
+  surface: { alignItems: 'center' },
+  flatSurface: { flex: 1, justifyContent: 'center' },
+  // Its label sits where the others' do, under the circle that stands out of the pill.
+  raisedSurface: { justifyContent: 'flex-end', gap: space.s3, paddingBottom: space.s2 },
   icon: { paddingHorizontal: space.s3, paddingVertical: space.s1 },
+  circle: { alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   lock: { position: 'absolute', top: 0, right: space.s1 },
 });

@@ -27,13 +27,14 @@ function renderTabBar({ state, emitter, navigateToTab, insets }: BottomTabBarPro
   );
 }
 
-/** The five tabs (design/DESIGN.md §13). Android back on any of them goes to Inicio first. */
+/** The five tabs (design/DESIGN.md §13). Android back on any other goes to Inicio first. */
 export function TabsLayout() {
   return (
     <StartGate>
       <Tabs
         tabBar={renderTabBar}
-        backBehavior="firstRoute"
+        // Inicio is in the middle of the bar, so "initial" is the route file's anchor, not the first tab.
+        backBehavior="initialRoute"
         // Leave detachInactiveScreens at its default: with it off, a tab's Skia drawings stay blank on coming back (iOS).
         screenOptions={{
           headerShown: false,
