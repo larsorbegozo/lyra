@@ -30,27 +30,36 @@ interface TabBarProps {
   bottomInset: number;
 }
 
-/**
- * The floating pill (design/DESIGN.md §13). Over a night screen it takes the dark palette like everything on it.
- * It steps out of the way while the keyboard is up.
- */
-export function TabBar(props: TabBarProps) {
-  const [typing, setTyping] = useState(false);
-  // A tick for each change of tab, however it came: a press or a swipe.
-  const { current } = props;
-  const shown = useRef(current);
+/** A tick for each change of tab, however it came: a press or a swipe. */
+function useTickOnChange(current: string) {
+  const last = useRef(current);
   useEffect(() => {
-    if (shown.current !== current) giveSelectionTick();
-    shown.current = current;
+    if (last.current !== current) giveSelectionTick();
+    last.current = current;
   }, [current]);
+}
+
+function useKeyboardUp(): boolean {
+  const [up, setUp] = useState(false);
   useEffect(() => {
-    const shown = Keyboard.addListener('keyboardDidShow', () => setTyping(true));
-    const hidden = Keyboard.addListener('keyboardDidHide', () => setTyping(false));
+    const shown = Keyboard.addListener('keyboardDidShow', () => setUp(true));
+    const hidden = Keyboard.addListener('keyboardDidHide', () => setUp(false));
     return () => {
       shown.remove();
       hidden.remove();
     };
   }, []);
+  return up;
+}
+
+/**
+ * The floating pill (design/DESIGN.md §13). Over a night screen it takes the dark palette like everything on it.
+ * It steps out of the way while the keyboard is up.
+ */
+export function TabBar(props: TabBarProps) {
+  const { current } = props;
+  useTickOnChange(current);
+  const typing = useKeyboardUp();
   const { scheme } = useTheme();
   if (typing) return null;
 
@@ -115,7 +124,7 @@ interface TabButtonProps {
 
 function TabButton({ tab, position, active, onPress }: TabButtonProps) {
   const { t } = useTranslation();
-  const { colors, radius, size } = useTheme();
+  const { colors, size } = useTheme();
   const { style: popStyle, pop } = usePop();
   useEffect(() => {
     if (active) pop();
@@ -124,9 +133,8 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
   const name = t(tab.label);
   // A "Pronto" tab looks locked until it is the one in view.
   const locked = tab.soon && !active;
-  const resting = locked ? colors.textDisabled : colors.textMuted;
-  const icon = active ? (tab.raised ? colors.onPrimary : colors.primary) : resting;
   const text = active ? 'primaryText' : locked ? 'textDisabled' : 'textMuted';
+  const Mark = tab.raised ? RaisedMark : FlatMark;
 
   return (
     <PressDown
@@ -138,33 +146,12 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
         position,
         total: TABS.length,
       })}
+      // The raised tab takes the box's whole height; the others only the pill's.
       style={[styles.tab, !tab.raised && { height: size.tabBarHeight }]}
       surfaceStyle={() => [styles.surface, tab.raised ? styles.raisedSurface : styles.flatSurface]}
     >
-      <Animated.View
-        style={[
-          tab.raised ? styles.circle : styles.icon,
-          popStyle,
-          { borderRadius: radius.pill },
-          tab.raised
-            ? {
-                width: size.touchMin,
-                height: size.touchMin,
-                backgroundColor: active ? colors.primary : colors.primarySoft,
-                borderColor: active ? colors.primary : colors.border,
-                boxShadow: active
-                  ? [{ offsetX: 0, offsetY: space.s1, blurRadius: space.s4, color: colors.primary }]
-                  : undefined,
-              }
-            : active && { backgroundColor: colors.primarySoft },
-        ]}
-      >
-        <Icon name={tab.icon} color={icon} size={size.iconMd} filled={active} />
-        {tab.soon && (
-          <View style={styles.lock}>
-            <Icon name="lock" color={icon} size={size.iconBadge} filled />
-          </View>
-        )}
+      <Animated.View style={popStyle}>
+        <Mark tab={tab} active={active} resting={locked ? colors.textDisabled : colors.textMuted} />
       </Animated.View>
       <ThemedText
         variant="tabLabel"
@@ -176,6 +163,51 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
         {name}
       </ThemedText>
     </PressDown>
+  );
+}
+
+interface MarkProps {
+  tab: Tab;
+  active: boolean;
+  /** The icon's color while the tab is not the one in view. */
+  resting: string;
+}
+
+/** A tab's icon over a soft pill when it is the one in view, with a lock while its feature is not built. */
+function FlatMark({ tab, active, resting }: MarkProps) {
+  const { colors, radius, size } = useTheme();
+  const color = active ? colors.primary : resting;
+  return (
+    <View style={[styles.icon, { borderRadius: radius.pill }, active && { backgroundColor: colors.primarySoft }]}>
+      <Icon name={tab.icon} color={color} size={size.iconMd} filled={active} />
+      {tab.soon && (
+        <View style={styles.lock}>
+          <Icon name="lock" color={color} size={size.iconBadge} filled />
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** The middle tab's icon, in a circle that stands out of the pill and lights up when it is the one in view. */
+function RaisedMark({ tab, active, resting }: MarkProps) {
+  const { colors, radius, size } = useTheme();
+  return (
+    <View
+      style={[
+        styles.circle,
+        {
+          width: size.touchMin,
+          height: size.touchMin,
+          borderRadius: radius.pill,
+          backgroundColor: active ? colors.primary : colors.primarySoft,
+          borderColor: active ? colors.primary : colors.border,
+          boxShadow: active ? [{ offsetX: 0, offsetY: space.s1, blurRadius: space.s4, color: colors.primary }] : undefined,
+        },
+      ]}
+    >
+      <Icon name={tab.icon} color={active ? colors.onPrimary : resting} size={size.iconMd} filled={active} />
+    </View>
   );
 }
 
