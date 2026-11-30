@@ -52,8 +52,8 @@ const GLOW_OPACITY = 0.12;
 
 /**
  * A chapter's constellation (design/DESIGN.md §9): a star per word brighter the better it is known, lines in the order the
- * words were learned. It has no card: it draws on the night screen's own sky, over a soft glow that fades into it
- * (§2, Night screens). One Skia canvas; the stars that are due pulse together on the UI thread.
+ * words were learned. It has no card: it draws on the sky of a night screen or of Home's horizon, over a soft glow that
+ * fades into it (§2). One Skia canvas; the stars that are due pulse together on the UI thread.
  */
 export function Constellation({
   stars,

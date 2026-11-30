@@ -30,6 +30,8 @@ export function HomeFrame({ sky, children }: HomeFrameProps) {
   // A screen covered by another stays mounted, so the status bar is only asked for while this one is in view.
   const focused = useIsFocused();
   const depth = useRef(Infinity);
+  // The screen's top padding, which the band reaches back over.
+  const top = insets.top + space.s6;
   // State changes only when the scroll crosses the horizon.
   const [belowHorizon, setBelowHorizon] = useState(false);
   const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) =>
@@ -41,12 +43,12 @@ export function HomeFrame({ sky, children }: HomeFrameProps) {
       {focused && <StatusBar style={scheme === 'light' && belowHorizon ? 'dark' : 'light'} />}
       <ScrollView
         ref={scroll}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s6, paddingBottom: clearance }]}
+        contentContainerStyle={[styles.content, { paddingTop: top, paddingBottom: clearance }]}
         onScroll={onScroll}
         scrollEventThrottle={16}
       >
         <Horizon
-          above={insets.top + space.s6}
+          above={top}
           onDepth={(value) => {
             depth.current = value;
           }}

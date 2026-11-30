@@ -98,7 +98,7 @@ function Backdrop({ stops, top, width, height, night }: BackdropProps) {
 }
 
 const styles = StyleSheet.create({
-  // The margin keeps the lit card under the band's content clear of the dark violet.
+  // The margin sets the lit card lower on the gradient: clear of the dark violet in light mode, on the glow in dark.
   content: { gap: space.s6, marginBottom: space.s9 },
   backdrop: { position: 'absolute', left: -screenGutter },
 });
