@@ -46,10 +46,9 @@ const packSize = BUNDLED_PACKS[0]!.words.length;
 
 /** The night band of light mode. It is drawn once its content is measured. */
 async function horizonAfterLayout() {
-  const title = await screen.findByRole('header', { name: 'Lyra' });
-  let node = title.parent;
-  while (node !== null && node.props.onLayout === undefined) node = node.parent;
-  await fireEvent(node!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 350, height: 300 } } });
+  await fireEvent(await screen.findByTestId('horizon-content'), 'layout', {
+    nativeEvent: { layout: { x: 0, y: 0, width: 350, height: 300 } },
+  });
   return screen.queryByTestId('horizon', { includeHiddenElements: true });
 }
 

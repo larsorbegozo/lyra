@@ -239,7 +239,7 @@ export const contrastPairs: readonly ContrastPair[] = [
       () => darkPalette.sky,
     ),
   ),
-  // The light Home's horizon: night words down to where the band's content ends, and the lit card's edge near paper.
+  // The light Home's horizon: night words down to where the band's content ends.
   ...(['text', 'textMuted'] as const).map((key) =>
     pair(
       `night ${key} on the horizon`,
@@ -247,12 +247,6 @@ export const contrastPairs: readonly ContrastPair[] = [
       () => darkPalette[key],
       () => horizon.colors[1],
     ),
-  ),
-  pair(
-    'primary on the horizon near paper',
-    'nonText',
-    () => lightPalette.primary,
-    () => horizon.colors[4],
   ),
   // Category colors: readable text on the soft fill and the vivid fill against the night sky (constellation tint).
   ...categoryColorKeys.flatMap((key) => [

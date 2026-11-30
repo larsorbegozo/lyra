@@ -14,6 +14,10 @@ import { horizon, screenGutter, space, ThemeProvider, useTheme } from '@/ui/them
 const ELLIPSE_WIDTH = 2;
 /** Where the gradient stops being plain night: what is on the band ends here, so its words stay on a dark sky. */
 const NIGHT_END = horizon.positions[1];
+/** From here down the violet is too light for light status bar icons. */
+const TOO_LIGHT = horizon.positions[3];
+/** The band's whole height: night ends where the content does, and the rest is the way into paper. */
+const bandHeight = (above: number, content: number) => (above + content) / NIGHT_END;
 /** Fewer than a whole night screen's stars: they share only the top of one. */
 const STARS = 32;
 
@@ -41,19 +45,17 @@ export function Horizon({ above, onDepth, children }: HorizonProps) {
 
 function Band({ above, onDepth, children }: HorizonProps) {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  // The night ends where the content does; the rest of the band is the way into paper.
-  const height = (above + size.height) / NIGHT_END;
+  const height = bandHeight(above, size.height);
   const width = size.width + screenGutter * 2;
 
   const onLayout = (event: LayoutChangeEvent) => {
     const layout = event.nativeEvent.layout;
     setSize({ width: layout.width, height: layout.height });
-    // Halfway down the gradient the violet is too light for light status bar icons.
-    onDepth(((above + layout.height) / NIGHT_END) * horizon.positions[3]);
+    onDepth(bandHeight(above, layout.height) * TOO_LIGHT);
   };
 
   return (
-    <View onLayout={onLayout} style={styles.content}>
+    <View testID="horizon-content" onLayout={onLayout} style={styles.content}>
       {size.height > 0 && <Backdrop top={above} width={width} height={height} night={above + size.height} />}
       {children}
     </View>
