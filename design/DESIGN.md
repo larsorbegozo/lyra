@@ -118,7 +118,9 @@ the whole screen is the sky, in light mode too, instead of a sky card on paper:
   buttons on it are the dark palette's, opaque; the contrast test checks the dark palette's text on `sky` too.
 - A **star field** covers the screen behind the content: up to 80 `starlight` points of three sizes at 15–50% opacity, at
   places seeded per screen so they never move between visits. It stays put while the content scrolls. In this first version
-  it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6).
+  it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6). The one
+  exception, once built: the pulse of Home's Aprender card (§14 Home), which shares the constellation pulse's
+  watchdog and stops with it.
 - The **constellation has no card**: no fill, no corners, no border. It is drawn straight onto the screen's sky, with a soft
   glow behind it (12% at its middle, fading into the sky at its edges), so it reads as the brightest part of the sky
   rather than a box. The glow takes its pack's category color once packs carry one; until then it is `primary`. Its tap
@@ -152,6 +154,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 
 | Token | Family / weight | Size / line height | Use |
 | --- | --- | --- | --- |
+| `heroNumber` | Bricolage 700 | 40 / 44 | The count on Home's Aprender card (§14 Home), tabular figures |
 | `wordHero` | Bricolage 700 | 48 / 54 | The word being studied on a game card |
 | `display` | Bricolage 700 | 34 / 40 | Results headline, onboarding titles, big stats |
 | `title` | Bricolage 700 | 24 / 30 | Screen titles, pack names |
@@ -669,7 +672,7 @@ every state with real pack words, in light and dark.
   an optional `caption` line under it, and a close `IconButton` (labeled) at the end. Without a title, only the button.
 - **FilterChips:** a horizontal row of pill chips that filters a list by one choice. Idle: `surface` with a 1dp `border`;
   chosen: `primarySoft` with a `primary` border. At least 48dp tall, `label` type, scrolls sideways when the labels do not
-  fit and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
+  fit (once the tab pager is built, wraps onto more lines instead, §13) and runs edge to edge. A radio group for screen readers, so it says which chip is chosen.
 - **SearchField:** a one-line box for searching a list: `surface`, 1dp `border`, `radiusLg`, at least 48dp tall, `body` type,
   the placeholder in `textMuted` (also its screen reader label). No auto-correct or auto-capitals; it clears with the
   keyboard's own button.
@@ -751,11 +754,16 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 
 | Tab | Route | Holds | Ships |
 | --- | --- | --- | --- |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
+
+**Inicio is in the middle** (decided by Lars, 30 November 2026; sketch "Navegación: Inicio en el medio"; not built yet):
+the tabs run Palabras, Misiones, **Inicio**, Ligas, Comunidad, in the bar and on screen. The app opens on Inicio; the
+learner swipes left for Palabras and Misiones and right for Ligas and Comunidad (The bar, below). Until it is built the
+bar keeps Inicio first.
 
 The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender session mode. Tab labels are final
 when the copy is reviewed; the routes are in English, the labels come from i18n.
@@ -782,11 +790,29 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
 - **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
   12dp lock badge on the icon's top right corner.
   They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
+- **Inicio, the middle tab** (30 November 2026, with the order above): its icon sits in a 48dp circle raised 22dp above
+  the pill's top edge, so the center of the bar reads as home. Active: `primary` fill, the icon in `onPrimary`, a soft
+  `primary` glow, the label in `primaryText`. Inactive: `primarySoft` fill with a 1dp `border`, the icon and label in
+  `textMuted`. Its touch target covers the raised circle and the label.
+  Tab screens' bottom padding and toasts clear the raised circle, not only the pill.
+- **Swiping between tabs** (decided by Lars, 30 November 2026): the five tab screens sit side by side in a pager. A
+  horizontal swipe on a tab screen moves to the neighbouring one, the screen following the finger; on release it goes on
+  if the swipe passed a third of the width or was fast, and otherwise comes back, settling with `springSettle`. No
+  wrap-around at the ends. "Pronto" screens are in the row like any other. The bar shows the screen under the finger
+  as it changes. Swipes that start in the system's back-gesture zone at the screen edges are the system's.
+  🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete or
+  horizontal drags), so the swipe always means "next tab". `FilterChips` on Palabras wraps onto more lines instead of
+  scrolling sideways. Screens opened over the bar (sessions, games, the sky) are not in the pager and keep their own
+  gestures. If a tab screen ever needs a sideways gesture, it is weighed against the swipe then (§16).
+  The pager holds 60 fps on the A22 (§6): neighbours are mounted lazily, and Inicio's ambient animation pauses while it
+  is not the screen in view. Screen readers move between tabs with the bar, not the swipe.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** the new screen fades in (`durationFast`, no slide, the bar stays put); the newly active icon does a
   small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. Reduce motion keeps
-  the fade and drops the pop.
+  the fade and drops the pop. Once the pager is built (above), pressing a tab slides the row to it (`durationBase`,
+  `easeStandard`) instead of fading, so pressing and swiping move the same way; with reduce motion pressing still
+  fades, and a swipe still follows the finger but settles with a `durationFast` ease, no spring.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
 - **Night screens:** on Inicio the pill takes the dark palette like everything else on a night screen (§2).
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
@@ -929,6 +955,65 @@ the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 rep
 words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
 fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
+
+**Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; not built
+yet).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the night sky,
+one row tall. When it is built it replaces the layout above with, from top: header, constellation, the **Aprender
+card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
+Inicio in the middle (§13).
+
+- **The constellation** takes the full content width (still 2.2:1, §9), with its soft glow (§2).
+- **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
+  "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
+  sides. What it looks like depends on the day (below).
+  - **Left:** "Aprender" in `label` at `onPrimary` 85%, then the count: the number in the `heroNumber` type token (§3)
+    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` at `onPrimary`
+    85% ("y 8 repasos"). The big number counts the first kind the session holds, in the
+    order new words, checks, reviews; the line under it lists the other kinds with the existing summary strings. Each
+    kind's label is one translated string with the count as a placeholder (`"{{count}} nuevas"`), and the layout sets
+    the number large wherever the placeholder falls, so a language that puts the number after the noun still works
+    (principle 8).
+  - **Right:** "Empezar" and the arrow icon in a 48dp `radiusPill` pill. It is a mark, not a second button: the card
+    is the target.
+  - **Press:** the press-down (§4: scale 0.97) and the primary `Button`'s feedback. A screen reader hears one button:
+    "Empezar, 12 palabras nuevas y 8 repasos". The rings and the glow are decoration.
+  - **Large text:** the pill moves under the count, full width, when the two no longer fit side by side; the card grows
+    in height. Nothing truncates.
+- **The card through the day.** The emphasis follows what is true today and never pushes (principle 7). The first state
+  that holds wins. While the counts load or if they fail, the card is calm (state 2's surface, no glow, no pulse),
+  shows today's loading or failed line and is still the button.
+  1. **Nothing due** (the next session would be empty): the card goes out. `surfaceSunken` with a 1dp `border`, not a
+     button, no glow, no pulse: "Aprender" and "Nada pendiente por ahora." in `heading`, `textMuted`, then when the next
+     reviews come back ("Mañana vuelven 9 repasos", derived from the cards' due dates, plural keys). The `NoNewWords`
+     reason still shows under it when that is why. The **Repaso tile takes the light**: `primary` fill and glow, as the
+     screen's one primary action. With no taught words there is no Repaso tile, and nothing is lit.
+  2. **Daily goal reached, something still due:** the card calms down. `surface` with a 1dp `border`, no glow, no
+     pulse: a `star` check and "Meta de hoy cumplida" in `label` `starText`, what is left in `heading` ("Quedan 6
+     nuevas"; the first kind left, in the big count's order), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
+     is the button, read as "Otra sesión, quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
+  3. **Something due, goal not reached:** the card is lit. `primary` fill, a 1dp inner line of `onPrimary` at 12%, a
+     soft `primary` glow around it like the constellation's (a light, not an elevation, so it is allowed on the night
+     palette), the pill in `onPrimary` with `primaryPressed` text, and **the pulse** (below).
+- **The pulse ("apretable"), lit state only:** two rings of 2dp `primaryText` leave the card's border and fade out, each
+  over 2.4 s (`easeEnter`), half a period apart so one is always on its way: about 9dp outward on every side, 85% to 0%
+  opacity. Reanimated on the UI thread (§6). It is ambient animation: it pauses when Inicio is not the screen in view
+  (another tab, a screen over it, the app in the background), and it shares the constellation pulse's frame-time
+  watchdog, so if the frame time goes over budget both stop and show their still state. With reduce motion: one still
+  ring at 50%.
+- **Contrast:** `onPrimary` at 85% on `primary` (night palette) and `starText` on `surface` are pairs for
+  `contrastPairs`.
+- **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
+  20", then the bar); at large text the bar goes under the label. Once the goal is reached it reads "Meta de hoy
+  cumplida" as today, except under the calm card, which already says so: there it shows the count ("Meta: 20 de 20").
+- **The tiles:** the Repaso row and the Contrarreloj card become two half-width `surface` tiles in one row (at least
+  56dp tall, `radiusMd`, a title in `bodyStrong` and one `label` line in `textMuted`): "Repaso / 7 flojas" and
+  "Contrarreloj / Récord: 23" (its pitch while there is no record). Each keeps its rules (left out until a word is
+  taught; Contrarreloj muted under 10 taught words). At large text they stack.
+- **Header:** the chips lose their pill background on Inicio (icon and count in `textMuted`, the flame and key keep
+  their colors), so only the card is lit. Their 48dp targets stay.
+- **What else Home shows** (the key notice, the placement offer, the pack size) moves under the tiles; the
+  `NoNewWords` line stays under the Aprender card.
+
 
 **The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
 `surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
@@ -1117,10 +1202,12 @@ it is practice only: **no answer in it ever schedules a word** (`docs/ARCHITECTU
 base of competitive play (league points, gems, friendly matches, bosses, §14 Later), so a run is designed now to be
 scored the same way on any device and on the server.
 
-**Way in.** A card on Inicio (§14 Home), under the Aprender card and the Repaso row, that stands apart from both: a
+**Way in.** A card on Inicio (§14 Home; once the new Aprender card is built, a half-width tile beside the Repaso one,
+same section), under the Aprender card and the Repaso row, that stands apart from both: a
 `primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
 `src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
-en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action. At least 48dp
+en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action (Repaso takes that place when
+nothing is due, §14 Home, once built). At least 48dp
 tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
 fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
 `textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
@@ -1476,6 +1563,12 @@ gems are above). Rules already fixed for them:
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
   decides what fills it and whether the sky moves to Palabras (§13).
+  **Aprender card** (§14 Home, decided 30 November 2026): still open is whether the Contrarreloj tile keeps its own
+  identity (`primarySoft`, stopwatch) at half width. Measure the pulse with the constellation, and the swipe between
+  tabs (§13), on the A22 in a release-like build before they ship.
+  **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
+  own; if one is ever needed, weigh it against the swipe then. Before building it: find out whether the installed
+  libraries can page the tabs; a new package needs Lars's approval first.
   **Home needs a light theme** (Lars, 29 November 2026): design it as part of this redesign. Until then it stays a
   night screen (§2); whether Constelación and the results change too is decided then.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
