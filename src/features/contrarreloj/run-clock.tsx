@@ -33,7 +33,9 @@ function Change({ seconds }: { seconds: number }) {
   useEffect(() => {
     // Reduce motion skips the rise by itself; the fade is kept, as it is what takes the number away.
     rise.set(withTiming(-space.s3, { duration: duration.slow }));
-    opacity.set(withDelay(duration.slow, withTiming(0, { duration: duration.fast, reduceMotion: ReduceMotion.Never })));
+    const fade = withTiming(0, { duration: duration.fast, reduceMotion: ReduceMotion.Never });
+    // The wait is kept too: without it reduce motion would take the number away as it appears.
+    opacity.set(withDelay(duration.slow, fade, ReduceMotion.Never));
   }, [rise, opacity]);
 
   const style = useAnimatedStyle(() => ({ opacity: opacity.get(), transform: [{ translateY: rise.get() }] }));

@@ -13,6 +13,7 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Button } from '@/ui/button';
+import { FitText } from '@/ui/fit-text';
 import { Icon } from '@/ui/icon';
 import { duration, spring, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -40,7 +41,10 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
   const { width } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const offset = useSharedValue(0);
-  const { given, answer } = useCardAnswer<boolean>(question.word.id, { onAnswer, onComplete });
+  const { given, answer } = useCardAnswer<boolean>(question.word.id, `${shownTerm(question.word)}. ${question.translation}`, {
+    onAnswer,
+    onComplete,
+  });
   const said = given?.value ?? null;
   const outcome = given === null ? null : given.correct ? 'correct' : 'wrong';
   const say = (saidYes: boolean) => answer(saidYes, saidYes === question.isRight);
@@ -85,9 +89,9 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
               cardStyle,
             ]}
           >
-            <ThemedText variant="wordHero" style={styles.centered}>
+            <FitText variant="wordHero" style={styles.centered}>
               {shownTerm(question.word)}
-            </ThemedText>
+            </FitText>
             <ThemedText variant="title" color="textMuted" style={styles.centered}>
               {question.translation}
             </ThemedText>

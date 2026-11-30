@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { FitText } from '@/ui/fit-text';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -13,14 +14,14 @@ type ChooseCardProps = { question: ChooseQuestion } & CardProps;
 
 /** Elige entre 4: Elige el significado against the clock, with no sheet and no recording. The first tap answers. */
 export function ChooseCard({ question: { word, options }, onAnswer, onComplete }: ChooseCardProps) {
-  const { given, answer } = useCardAnswer<string>(word.id, { onAnswer, onComplete });
+  const { given, answer } = useCardAnswer<string>(word.id, shownTerm(word), { onAnswer, onComplete });
 
   return (
     <View style={styles.block}>
       <View style={styles.word}>
-        <ThemedText variant="wordHero" accessibilityRole="header" style={styles.centered}>
+        <FitText variant="wordHero" accessibilityRole="header" style={styles.centered}>
           {shownTerm(word)}
-        </ThemedText>
+        </FitText>
         {word.hint !== null && (
           <ThemedText variant="body" color="textMuted" style={styles.centered}>
             {word.hint}

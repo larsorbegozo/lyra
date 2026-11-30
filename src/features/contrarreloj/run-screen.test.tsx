@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { AccessibilityInfo } from 'react-native';
 
 import { listReviewEvents } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -113,6 +114,16 @@ describe('ContrarrelojRunScreen', () => {
     expect(await screen.findByText('Aprende 10 palabras para jugar.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Volver' }));
     expect(router.back).toHaveBeenCalled();
+  });
+
+  it('says each card to a screen reader as it appears', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    mockFormat = 'choose';
+    await open(12);
+    const word = (await screen.findByRole('header', {}, { timeout: 5000 })).props.children as string;
+
+    expect(announce).toHaveBeenCalledWith(word);
+    await screen.unmount();
   });
 
   it('stores an answer, and a run closed early counts for nothing', async () => {
