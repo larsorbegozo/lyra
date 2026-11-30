@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
+import type { Animated as PagerAnimated } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
@@ -11,6 +12,7 @@ import { duration, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
+import { Crossfade } from './crossfade';
 import { TABS } from './tabs';
 
 type Tab = (typeof TABS)[number];
@@ -24,6 +26,8 @@ const LABEL_SCALE_CAP = 1.15;
 interface TabBarProps {
   /** The route in view. */
   current: string;
+  /** Where the pager is, in tabs: 1.5 is halfway between the second and the third. The mark follows it. */
+  position: PagerAnimated.AnimatedInterpolation<number>;
   /** Called for every press, also on the tab already in view (which scrolls its screen to the top). */
   onPress: (route: Tab['route']) => void;
   /** The system's bottom inset. */
@@ -64,7 +68,7 @@ export function TabBar(props: TabBarProps) {
  * The pill and its tabs. The tabs are drawn beside the pill, not inside it, in a box tall enough for the raised circle:
  * Android gives no touches to what sticks out of its parent.
  */
-function Pill({ current, onPress, bottomInset }: TabBarProps) {
+function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
   const { t } = useTranslation();
   const { colors, elevation, radius, size } = useTheme();
   return (
@@ -93,7 +97,8 @@ function Pill({ current, onPress, bottomInset }: TabBarProps) {
           <TabButton
             key={tab.route}
             tab={tab}
-            position={index + 1}
+            index={index}
+            position={position}
             active={tab.route === current}
             onPress={() => onPress(tab.route)}
           />
@@ -105,24 +110,33 @@ function Pill({ current, onPress, bottomInset }: TabBarProps) {
 
 interface TabButtonProps {
   tab: Tab;
-  position: number;
+  /** Its place in the row, from 0. */
+  index: number;
+  position: TabBarProps['position'];
   active: boolean;
   onPress: () => void;
 }
 
-function TabButton({ tab, position, active, onPress }: TabButtonProps) {
+function TabButton({ tab, index, position, active, onPress }: TabButtonProps) {
   const { t } = useTranslation();
   const { colors, size } = useTheme();
   const { style: popStyle, pop } = usePop();
   useEffect(() => {
     if (active) pop();
   }, [active, pop]);
+  // How much this is the tab in view: all on its screen, none from a neighbouring one on. The pager's pages are TABS in
+  // order (tabs-layout.tsx), so `index` is this tab's place in both.
+  const shown = useMemo(
+    () =>
+      position.interpolate({ inputRange: [index - 1, index, index + 1], outputRange: [0, 1, 0], extrapolate: 'clamp' }),
+    [position, index],
+  );
 
   const name = t(tab.label);
-  // A "Pronto" tab looks locked until it is the one in view.
-  const locked = tab.soon && !active;
-  const text = active ? 'primaryText' : locked ? 'textDisabled' : 'textMuted';
   const Mark = tab.raised ? RaisedMark : FlatMark;
+  // A "Pronto" tab looks locked until it is the one in view.
+  const restingText = tab.soon ? 'textDisabled' : 'textMuted';
+  const restingIcon = tab.soon ? colors.textDisabled : colors.textMuted;
 
   return (
     <PressDown
@@ -131,7 +145,7 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
       accessibilityState={{ selected: active }}
       accessibilityLabel={t(tab.soon ? 'tabs.positionSoon' : 'tabs.position', {
         name,
-        position,
+        position: index + 1,
         total: TABS.length,
       })}
       // The raised tab takes the box's whole height; the others only the pill's.
@@ -139,17 +153,21 @@ function TabButton({ tab, position, active, onPress }: TabButtonProps) {
       surfaceStyle={() => [styles.surface, tab.raised ? styles.raisedSurface : styles.flatSurface]}
     >
       <Animated.View style={popStyle}>
-        <Mark tab={tab} active={active} resting={locked ? colors.textDisabled : colors.textMuted} />
+        <Crossfade shown={shown}>{(lit) => <Mark tab={tab} active={lit} resting={restingIcon} />}</Crossfade>
       </Animated.View>
-      <ThemedText
-        variant="tabLabel"
-        color={text}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        maxFontSizeMultiplier={LABEL_SCALE_CAP}
-      >
-        {name}
-      </ThemedText>
+      <Crossfade shown={shown} testID={`tab-lit-${tab.route}`}>
+        {(lit) => (
+          <ThemedText
+            variant="tabLabel"
+            color={lit ? 'primaryText' : restingText}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={LABEL_SCALE_CAP}
+          >
+            {name}
+          </ThemedText>
+        )}
+      </Crossfade>
     </PressDown>
   );
 }
