@@ -41,10 +41,8 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
   const { width } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const offset = useSharedValue(0);
-  const { given, answer } = useCardAnswer<boolean>(question.word.id, `${shownTerm(question.word)}. ${question.translation}`, {
-    onAnswer,
-    onComplete,
-  });
+  const spoken = `${shownTerm(question.word)}. ${question.translation}`;
+  const { given, answer } = useCardAnswer<boolean>(question.word.id, spoken, { onAnswer, onComplete });
   const said = given?.value ?? null;
   const outcome = given === null ? null : given.correct ? 'correct' : 'wrong';
   const say = (saidYes: boolean) => answer(saidYes, saidYes === question.isRight);
