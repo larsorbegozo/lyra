@@ -5,13 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
 import { StarField } from '@/ui/star-field';
-import { horizon, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
+import { horizon, horizonHalfWidth, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 
-/**
- * The ellipse's half width, in screen widths. Wide, so the horizon curves gently: a tighter curve brings the light up
- * under the words at the screen's sides.
- */
-const ELLIPSE_WIDTH = 2;
 /** Where the gradient stops being plain night: what is on the band ends here, so its words stay on a dark sky. */
 const NIGHT_END = horizon.positions[1];
 /** From here down the violet is too light for light status bar icons. */
@@ -83,8 +78,8 @@ function Backdrop({ top, width, height, night }: BackdropProps) {
     >
       <Canvas style={StyleSheet.absoluteFill}>
         {/* A circle of radius 1 stretched to the ellipse, centered on the top edge. */}
-        <Group transform={[{ translateX: width / 2 }, { scaleX: width * ELLIPSE_WIDTH }, { scaleY: height }]}>
-          <Rect x={-0.5 / ELLIPSE_WIDTH} y={0} width={1 / ELLIPSE_WIDTH} height={1} color={colors.sky} dither>
+        <Group transform={[{ translateX: width / 2 }, { scaleX: width * horizonHalfWidth }, { scaleY: height }]}>
+          <Rect x={-0.5 / horizonHalfWidth} y={0} width={1 / horizonHalfWidth} height={1} color={colors.sky} dither>
             <RadialGradient c={{ x: 0, y: 0 }} r={1} colors={[...horizon.colors]} positions={[...horizon.positions]} />
           </Rect>
         </Group>

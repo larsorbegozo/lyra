@@ -137,8 +137,9 @@ horizon below):
     measured from its content, so it grows with large text: plain night ends where the constellation's caption does
     (the 73% stop), and the rest of the band is the way into paper.
   - Its lower edge is **not a line**: the night turns into paper through the `horizon` stops (night, indigo, violet,
-    lavender, paper), drawn as an ellipse centered at the top (a half width of two screens, a height of the band's), so
-    the change reads as a soft curved horizon. The curve is gentle so the light does not reach the words at the sides.
+    lavender, paper), drawn as an ellipse centered at the top (a half width of two and a half screens, a height of the
+    band's), so the change reads as a soft curved horizon. The curve is gentle so the light does not reach the words at
+    the sides.
     One Skia canvas, dithered, with a few stars in the dark part only.
   - Everything in the band (header, chips, constellation, its caption) uses the dark palette. The status bar content is
     light until the band has scrolled out from under it, then dark. The constellation's glow fades to nothing, so it

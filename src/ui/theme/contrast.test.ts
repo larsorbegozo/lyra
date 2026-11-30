@@ -4,9 +4,12 @@ import {
   contrastPairs,
   darkCategoryColors,
   darkPalette,
+  horizon,
+  horizonHalfWidth,
   lightCategoryColors,
   lightPalette,
 } from './colors';
+import { screenGutter } from './layout';
 
 /** Parses `#RRGGBB` into 0–255 channels. */
 function parseHex(hex: string): [number, number, number] {
@@ -30,6 +33,13 @@ function contrastRatio(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+/** The color `at` of the way from one color to another. */
+function mix(from: string, to: string, at: number): string {
+  const end = parseHex(to);
+  const channels = parseHex(from).map((channel, i) => Math.round(channel + (end[i]! - channel) * at));
+  return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+}
+
 const schemes = [
   { name: 'light', palette: lightPalette, category: lightCategoryColors },
   { name: 'dark', palette: darkPalette, category: darkCategoryColors },
@@ -46,6 +56,19 @@ describe.each(schemes)('theme contrast ($name)', ({ palette, category }) => {
   it.each(contrastPairs.map((pair) => [pair.name, pair] as const))('%s', (_name, pair) => {
     const ratio = contrastRatio(pair.foreground(palette, category), pair.background(palette, category));
     expect(ratio).toBeGreaterThanOrEqual(contrastMinimum[pair.kind]);
+  });
+});
+
+describe("words at the horizon's sides", () => {
+  // The band's content ends at the second stop in the middle. A line starting at the gutter is further from the ellipse's
+  // center, so more of the light is behind it. 360dp is a narrow phone.
+  const NARROW = 360;
+  const [, end, next] = horizon.positions;
+  const radius = Math.hypot((0.5 - screenGutter / NARROW) / horizonHalfWidth, end);
+
+  it('keeps muted night text readable', () => {
+    const behind = mix(horizon.colors[1], horizon.colors[2], (radius - end) / (next - end));
+    expect(contrastRatio(darkPalette.textMuted, behind)).toBeGreaterThanOrEqual(contrastMinimum.text);
   });
 });
 

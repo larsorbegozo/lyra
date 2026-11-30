@@ -82,6 +82,12 @@ export const horizon = {
   positions: [0.66, 0.73, 0.8, 0.88, 0.95, 1],
 } as const;
 
+/**
+ * The half width of the horizon's ellipse, in screen widths. Wide, so it curves gently: a tighter curve brings the light
+ * up under the words at the screen's sides (`contrast.test.ts` checks them).
+ */
+export const horizonHalfWidth = 2.5;
+
 export const darkPalette: Palette = {
   background: '#121027',
   surface: '#1C1A36',
