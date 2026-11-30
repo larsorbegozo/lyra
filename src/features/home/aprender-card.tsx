@@ -10,6 +10,7 @@ import { PressDown } from '@/ui/press-down';
 import { faint, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { PulseRings } from './pulse-rings';
 import { countsLine, sessionCounts } from './session-counts';
 import type { SessionCount } from './session-counts';
 import type { NextSession } from './use-next-session';
@@ -171,6 +172,7 @@ function Card({ tone, label, pill, children }: CardProps) {
         },
       ]}
     >
+      {lit && <PulseRings radius={radius.xl} color={colors.primaryText} />}
       <View style={styles.info}>{children}</View>
       <View
         style={[

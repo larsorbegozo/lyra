@@ -38,6 +38,9 @@ async function show(db: SqlDatabase) {
   await renderThemed(<HomeScreen />);
 }
 
+/** The rings of the lit card's pulse. */
+const rings = () => screen.queryAllByTestId('pulse-ring', { includeHiddenElements: true });
+
 const packSize = BUNDLED_PACKS[0]!.words.length;
 
 describe('HomeScreen', () => {
@@ -46,6 +49,7 @@ describe('HomeScreen', () => {
     expect(await screen.findByRole('button', { name: 'Empezar, 20 nuevas' })).toBeOnTheScreen();
     // The number is drawn large, apart from its words.
     expect(screen.getByText('20', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(rings()).toHaveLength(2);
     expect(screen.getByText(`${packSize} palabras en tu paquete`)).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 20 nuevas' }));
@@ -165,6 +169,8 @@ describe('HomeScreen', () => {
     // The calm card says it, so the goal line gives the count.
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
     expect(screen.getByText('Meta: 10 de 10')).toBeOnTheScreen();
+    // Only the lit card pulses.
+    expect(rings()).toHaveLength(0);
     await fireEvent.press(screen.getByRole('button', { name: /^Otra sesión, Quedan \d+ / }));
     expect(router.push).toHaveBeenCalledWith('/session');
   });
@@ -180,6 +186,7 @@ describe('HomeScreen', () => {
     await show(db);
     expect(await screen.findByText('Nada pendiente por ahora.')).toBeOnTheScreen();
     expect(screen.getByText(/vuelven? \d+ repasos?$/)).toBeOnTheScreen();
+    expect(rings()).toHaveLength(0);
     expect(screen.queryByRole('button', { name: /^(Empezar|Otra sesión)/ })).toBeNull();
   });
 

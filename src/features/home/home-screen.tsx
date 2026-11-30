@@ -11,6 +11,7 @@ import { SkyCard } from '@/features/constellation/sky-card';
 import { ContrarrelojTile } from '@/features/contrarreloj/home-tile';
 import { PlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
+import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
@@ -62,7 +63,10 @@ function goalLabel({ answered, goal }: Today, saidByCard: boolean, t: TFunction)
 export function HomeScreen() {
   return (
     <NightScreen seed="home">
-      <HomeContent />
+      {/* The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14). */}
+      <AmbientScope>
+        <HomeContent />
+      </AmbientScope>
     </NightScreen>
   );
 }
@@ -110,7 +114,7 @@ function HomeContent() {
             )}
             {streak !== null && (
               <StreakChip
-              quiet
+                quiet
                 count={number.format(streak.days)}
                 lit={streak.countsToday}
                 accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', {

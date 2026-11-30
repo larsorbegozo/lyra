@@ -1,25 +1,39 @@
 import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
+import { useAmbientScope } from './ambient-scope';
+
 /** Animation stops if frames average slower than this over a second: below 45 fps (design/DESIGN.md §6). */
 const SLOW_FRAME_MS = 22;
+/** A gap this long means the app was suspended, not that a frame was slow. */
+const SUSPENDED_MS = 1000;
 
 /**
  * A flag that turns true, and stays true, once frames average slower than 22 ms over one second while `active`. Ambient
- * and celebration animation read it and settle on their final state instead of dropping frames.
+ * and celebration animation read it and settle on their final state instead of dropping frames. Inside an
+ * `AmbientScope` the flag is the screen's shared one, and nothing is measured while the screen is not in view.
  */
 export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
-  const stopped = useSharedValue(false);
+  const scope = useAmbientScope();
+  const own = useSharedValue(false);
+  const stopped = scope?.stopped ?? own;
+  const measuring = active && (scope?.inView ?? true);
   const elapsed = useSharedValue(0);
   const frames = useSharedValue(0);
 
   useFrameCallback((frame) => {
-    if (!active || stopped.value || frame.timeSincePreviousFrame === null) return;
-    elapsed.value += frame.timeSincePreviousFrame;
+    if (!measuring) {
+      elapsed.value = 0;
+      frames.value = 0;
+      return;
+    }
+    const delta = frame.timeSincePreviousFrame;
+    if (stopped.value || delta === null || delta > SUSPENDED_MS) return;
+    elapsed.value += delta;
     frames.value += 1;
     if (elapsed.value < 1000) return;
     if (elapsed.value / frames.value > SLOW_FRAME_MS) {
-      stopped.value = true;
+      stopped.set(true);
     }
     elapsed.value = 0;
     frames.value = 0;

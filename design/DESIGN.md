@@ -119,7 +119,7 @@ the whole screen is the sky, in light mode too, instead of a sky card on paper:
 - A **star field** covers the screen behind the content: up to 80 `starlight` points of three sizes at 15–50% opacity, at
   places seeded per screen so they never move between visits. It stays put while the content scrolls. In this first version
   it is a still image (no twinkle), so the constellation's pulse stays the screen's one ambient animation (§6). The one
-  exception, once built: the pulse of Home's Aprender card (§14 Home), which shares the constellation pulse's
+  exception: the pulse of Home's Aprender card (§14 Home), which shares the constellation pulse's
   watchdog and stops with it.
 - The **constellation has no card**: no fill, no corners, no border. It is drawn straight onto the screen's sky, with a soft
   glow behind it (12% at its middle, fading into the sky at its edges), so it reads as the brightest part of the sky
@@ -957,7 +957,7 @@ fold. The Repaso row starts a Repaso of the whole pack's taught
 words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
 **Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; built except
-the pulse, the middle tab and the swipe).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the night sky,
+the middle tab and the swipe; the pulse not yet measured on the A22).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the night sky,
 one row tall. It replaces the layout above with, from top: header, constellation, the **Aprender
 card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
 Inicio in the middle (§13).
