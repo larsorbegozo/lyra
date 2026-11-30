@@ -1463,7 +1463,8 @@ gems are above). Rules already fixed for them:
 
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
-  apart without competing with Aprender (and in light mode once Home has it).
+  apart without competing with Aprender (and in light mode once Home has it). Also open: on the Recarga clock, a wrong
+  answer that empties it ends the run at once, so its right translation is never shown.
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
