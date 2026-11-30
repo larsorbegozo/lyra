@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { BackHandler } from 'react-native';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -120,6 +121,15 @@ const starterParts = (db: SqlDatabase) =>
   db.getAllAsync<{ part_id: string }>("SELECT part_id FROM part_unlocks WHERE source = 'starter' ORDER BY part_id", []);
 
 describe('OnboardingScreen', () => {
+  it('lets the splash of a cold start go once there is a step to show', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 0 });
+    jest.mocked(SplashScreen.hide).mockClear();
+    await renderThemed(<OnboardingScreen />);
+    await waitFor(() => expect(SplashScreen.hide).toHaveBeenCalled());
+  });
+
   it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
     expect(await screen.findByText('Vocabulario que se queda. Unos minutos al día.')).toBeOnTheScreen();

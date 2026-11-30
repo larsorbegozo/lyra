@@ -4,17 +4,18 @@ import { useTranslation } from 'react-i18next';
 
 import { countByState } from '@/core/stats';
 import { loadTaughtWords } from '@/data/session-candidates';
+import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
-import { useDatabase } from '@/features/startup/database-provider';
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { Tile } from '@/ui/tile';
 
-/**
- * Home's way into a Repaso of every taught word (design/DESIGN.md §14, Home). It counts the weak words, those
- * Aprendiendo, and takes the screen's light when Aprender has nothing due. Left out until a word is taught.
- */
-export function RepasoTile({ lit }: { lit: boolean }) {
-  const { t } = useTranslation();
-  const { db } = useDatabase();
+interface RepasoWords {
+  taught: number;
+  weak: number;
+}
+
+/** What the Repaso tile counts, read each time Home comes into focus. */
+export function useRepasoWords(db: SqlDatabase): Loaded<RepasoWords> {
   const load = useCallback(async () => {
     const taught = await loadTaughtWords(db, new Date(), null);
     // Counted as Estadísticas counts its states, so the two never disagree.
@@ -24,7 +25,15 @@ export function RepasoTile({ lit }: { lit: boolean }) {
     );
     return { taught: taught.length, weak: states.learning };
   }, [db]);
-  const loaded = useFocusLoad(load, 'The Repaso tile');
+  return useFocusLoad(load, 'The Repaso tile');
+}
+
+/**
+ * Home's way into a Repaso of every taught word (design/DESIGN.md §14, Home). It counts the weak words, those
+ * Aprendiendo, and takes the screen's light when Aprender has nothing due. Left out until a word is taught.
+ */
+export function RepasoTile({ lit, loaded }: { lit: boolean; loaded: Loaded<RepasoWords> }) {
+  const { t } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { weak } = loaded.data;
 

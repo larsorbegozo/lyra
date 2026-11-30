@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
-import { SkyCard } from '@/features/constellation/sky-card';
-import { ContrarrelojTile } from '@/features/contrarreloj/home-tile';
-import { PlacementOffer } from '@/features/placement/placement-offer';
+import { SkyCard, useSkyCard } from '@/features/constellation/sky-card';
+import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
+import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
 import { useDatabase } from '@/features/startup/database-provider';
+import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
@@ -25,7 +26,7 @@ import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
 import { NoNewWords } from './no-new-words';
-import { RepasoTile } from './repaso-tile';
+import { RepasoTile, useRepasoWords } from './repaso-tile';
 import { useNextSession } from './use-next-session';
 import { useToday } from './use-today';
 import type { Today } from './use-today';
@@ -74,6 +75,13 @@ function HomeContent() {
   const streak = today.status === 'ready' ? today.data.streak : null;
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
+  const skyCard = useSkyCard(db);
+  const repaso = useRepasoWords(db);
+  const run = useRunRecord(db);
+  const offer = usePlacementOffer(db);
+  // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
+  // else Home comes to load belongs in this list.
+  useRevealApp([next, today, keysLoaded, skyCard, repaso, run, offer].every((piece) => piece.status !== 'loading'));
   const number = new Intl.NumberFormat(i18n.language);
 
   const sky = (
@@ -117,7 +125,7 @@ function HomeContent() {
           {t('app.tagline')}
         </ThemedText>
       </View>
-      <SkyCard />
+      <SkyCard loaded={skyCard} />
     </>
   );
 
@@ -139,8 +147,8 @@ function HomeContent() {
       )}
 
       <View style={styles.tiles}>
-        <RepasoTile lit={day.kind === 'clear'} />
-        <ContrarrelojTile invite={day.kind === 'reached'} />
+        <RepasoTile lit={day.kind === 'clear'} loaded={repaso} />
+        <ContrarrelojTile invite={day.kind === 'reached'} loaded={run} />
       </View>
 
       {keys !== null && keys.notice && (
@@ -154,7 +162,7 @@ function HomeContent() {
         />
       )}
 
-      <PlacementOffer />
+      <PlacementOffer offer={offer} />
 
       {next.status === 'ready' && next.data.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">

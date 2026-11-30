@@ -10,7 +10,8 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
 import { LevelScreen } from './level-screen';
-import { PlacementOffer } from './placement-offer';
+import { PlacementOffer, usePlacementOffer } from './placement-offer';
+
 import { loadPlacementPack, recordPlacement } from './start-point';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -23,6 +24,11 @@ jest.mock('expo-router', () => {
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };
 });
+
+/** The card with its own data, as Home puts them together. */
+function Offer() {
+  return <PlacementOffer offer={usePlacementOffer(useDatabase().db)} />;
+}
 
 async function database() {
   const db = createTestDatabase();
@@ -52,7 +58,7 @@ describe('PlacementOffer', () => {
   it('offers the test once to someone who knew some before it existed', async () => {
     const { db } = await database();
     await saveStartLevel(db, 'know-some', new Date());
-    await renderThemed(<PlacementOffer />);
+    await renderThemed(<Offer />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Hacer la prueba' }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/level', params: { start: 'test' } });
     expect(screen.queryByText('Nueva: prueba de nivel')).toBeNull();
@@ -62,13 +68,13 @@ describe('PlacementOffer', () => {
   it('says nothing to a learner who started from zero or already has a start point', async () => {
     const zero = await database();
     await saveStartLevel(zero.db, 'from-zero', new Date());
-    await renderThemed(<PlacementOffer />);
+    await renderThemed(<Offer />);
     expect(screen.queryByText('Nueva: prueba de nivel')).toBeNull();
 
     const placed = await database();
     await saveStartLevel(placed.db, 'know-some', new Date());
     await recordPlacement(placed.db, placed.pack, 2, new Date());
-    await renderThemed(<PlacementOffer />);
+    await renderThemed(<Offer />);
     await waitFor(() => expect(screen.queryByText('Nueva: prueba de nivel')).toBeNull());
   });
 });

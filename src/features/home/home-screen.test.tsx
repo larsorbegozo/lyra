@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
@@ -53,6 +54,33 @@ async function horizonAfterLayout() {
 }
 
 describe('HomeScreen', () => {
+  it('lets the splash go only once everything on it has loaded', async () => {
+    const db = await database(true);
+    await studyToday(db, 2, 2);
+    jest.mocked(SplashScreen.hide).mockClear();
+    // One read that does not come back: the last piece of Home is still missing.
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+    const slow: SqlDatabase = {
+      ...db,
+      getAllAsync: async (sql, params) => {
+        if (sql.includes('FROM study_sessions')) await held;
+        return db.getAllAsync(sql, params);
+      },
+    };
+
+    await show(slow);
+    await screen.findByRole('button', { name: /^Empezar/ });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(SplashScreen.hide).not.toHaveBeenCalled();
+
+    answer();
+    await waitFor(() => expect(SplashScreen.hide).toHaveBeenCalled());
+    expect(screen.getByText('2 flojas')).toBeOnTheScreen();
+  });
+
   it.each(['light', 'dark'] as const)('puts the brand and the sky on a night horizon in %s mode', async (scheme) => {
     await show(await database(true), scheme);
     expect(await horizonAfterLayout()).not.toBeNull();

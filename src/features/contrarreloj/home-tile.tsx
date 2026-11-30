@@ -4,21 +4,22 @@ import { useTranslation } from 'react-i18next';
 
 import { loadTaughtWords } from '@/data/session-candidates';
 import { loadRunChoice } from '@/data/settings-repository';
+import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
-import { useDatabase } from '@/features/startup/database-provider';
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { Tile } from '@/ui/tile';
 
 import { clockOf, formatOf, MIN_RUN_WORDS, RUN_FORMATS } from './formats';
 import { loadRecords, loadRunWords, runCategory } from './run-data';
 
-/**
- * Home's way into Contrarreloj (design/DESIGN.md §14): a tile showing the record of the clock and format played last.
- * Left out until a word is taught, and muted until enough are.
- */
-export function ContrarrelojTile({ invite }: { invite: boolean }) {
-  const { t, i18n } = useTranslation();
-  const { db } = useDatabase();
-  const load = useCallback(async () => {
+interface RunRecord {
+  taught: number;
+  record: number | null;
+}
+
+/** What the Contrarreloj tile shows, read each time Home comes into focus. */
+export function useRunRecord(db: SqlDatabase): Loaded<RunRecord> {
+  const load = useCallback(async (): Promise<RunRecord> => {
     const now = new Date();
     const taught = (await loadTaughtWords(db, now, null)).length;
     if (taught < MIN_RUN_WORDS) return { taught, record: null };
@@ -29,7 +30,15 @@ export function ContrarrelojTile({ invite }: { invite: boolean }) {
     const [record = null] = await loadRecords(db, [category]);
     return { taught, record };
   }, [db]);
-  const loaded = useFocusLoad(load, 'The Contrarreloj tile');
+  return useFocusLoad(load, 'The Contrarreloj tile');
+}
+
+/**
+ * Home's way into Contrarreloj (design/DESIGN.md §14): a tile showing the record of the clock and format played last.
+ * Left out until a word is taught, and muted until enough are.
+ */
+export function ContrarrelojTile({ invite, loaded }: { invite: boolean; loaded: Loaded<RunRecord> }) {
+  const { t, i18n } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { taught, record } = loaded.data;
   const locked = taught < MIN_RUN_WORDS;

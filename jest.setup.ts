@@ -47,3 +47,6 @@ jest.mock('expo-audio', () => ({
 
 // The keyboard library is native; its own mock renders its views as plain ones.
 jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
+
+// The splash screen is native. Suites check when the app asks for it to be hidden.
+jest.mock('expo-splash-screen', () => ({ preventAutoHideAsync: jest.fn(async () => true), hide: jest.fn() }));

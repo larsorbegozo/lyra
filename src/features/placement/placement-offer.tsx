@@ -5,22 +5,17 @@ import { useTranslation } from 'react-i18next';
 
 import { loadPlacement } from '@/data/placement-repository';
 import { loadPlacementOfferSeen, loadStartLevel, savePlacementOfferSeen } from '@/data/settings-repository';
+import type { SqlDatabase } from '@/data/sql-database';
 import { listWords } from '@/data/word-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-/**
- * Shown once on Home to a learner who said they know some before the test existed: they have no placement yet. Either
- * button answers it for good.
- */
-export function PlacementOffer() {
-  const { t } = useTranslation();
-  const { colors, elevation, radius } = useTheme();
-  const { db } = useDatabase();
-  const [answered, setAnswered] = useState(false);
+/** Whether the offer below is due, read each time Home comes into focus. */
+export function usePlacementOffer(db: SqlDatabase): Loaded<boolean> {
   const load = useCallback(async () => {
     const [level, seen, [word]] = await Promise.all([
       loadStartLevel(db),
@@ -30,8 +25,18 @@ export function PlacementOffer() {
     if (level !== 'know-some' || seen || word === undefined) return false;
     return (await loadPlacement(db, word.packId)) === null;
   }, [db]);
-  const offer = useFocusLoad(load, 'The placement offer');
+  return useFocusLoad(load, 'The placement offer');
+}
 
+/**
+ * Shown once on Home to a learner who said they know some before the test existed: they have no placement yet. Either
+ * button answers it for good.
+ */
+export function PlacementOffer({ offer }: { offer: Loaded<boolean> }) {
+  const { t } = useTranslation();
+  const { colors, elevation, radius } = useTheme();
+  const { db } = useDatabase();
+  const [answered, setAnswered] = useState(false);
   if (answered || offer.status !== 'ready' || !offer.data) return null;
 
   const answer = () => {

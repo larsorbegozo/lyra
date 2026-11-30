@@ -1,6 +1,5 @@
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
@@ -9,11 +8,12 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import '@/i18n';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
+import { holdSplash, useSplashLimit } from '@/features/startup/splash';
 import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
 
-// Keep the splash screen up until the fonts are ready, so no text appears in a fallback font first.
-SplashScreen.preventAutoHideAsync();
+// Keep the splash screen up until the first screen is complete (`useRevealApp`), so nothing is seen being put together.
+holdSplash();
 
 /**
  * The navigator, painted in Lyra's colors. Its own theme is white (light) or near-black, and that shows behind and
@@ -69,8 +69,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (fontError) console.error('The fonts could not be loaded; text uses the system font.', fontError);
-    if (fontsSettled) SplashScreen.hideAsync();
-  }, [fontError, fontsSettled]);
+  }, [fontError]);
+  useSplashLimit(fontsSettled);
 
   if (!fontsSettled) return null;
 
