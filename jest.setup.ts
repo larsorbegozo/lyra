@@ -17,6 +17,8 @@ jest.mock('@shopify/react-native-skia', () => {
     Group: Passthrough,
     Path: () => null,
     Circle: () => null,
+    Rect: () => null,
+    RadialGradient: () => null,
     RoundedRect: () => null,
     Blur: () => null,
     BlurMask: () => null,

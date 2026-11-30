@@ -130,24 +130,26 @@ horizon below):
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
-- **Home in light mode: the horizon** (sketch "L3 Horizonte", chosen by Lars, 30 November 2026; **not built yet**). In dark mode Home stays a
-  night screen as above. In light mode only its top is night: a **night band** behind the header and the constellation,
-  and the rest of the screen is paper in the light palette.
-  - The band is the screen's top, as tall as the header and the constellation plus about 100dp, and it **scrolls with
-    the content** (decided by Lars): it is the top of the page, not a fixed backdrop.
+- **Home in light mode: the horizon** (sketch "L3 Horizonte", chosen by Lars, 30 November 2026; built the same day). In
+  dark mode Home stays a night screen as above. In light mode only its top is night: a **night band** behind the header
+  and the constellation, and the rest of the screen is paper in the light palette.
+  - The band **scrolls with the content** (decided by Lars): it is the top of the page, not a fixed backdrop. It is
+    measured from its content, so it grows with large text: plain night ends where the constellation's caption does
+    (the 73% stop), and the rest of the band is the way into paper.
   - Its lower edge is **not a line**: the night turns into paper through the `horizon` stops (night, indigo, violet,
-    lavender, paper), drawn as an ellipse centered at the top (125% of the screen's width, 100% of the band's height), so
-    the change reads as a soft curved horizon. One Skia canvas, with the star field (§2 above) inside the dark part only;
-    no star sits in the gradient. Check on the A22 that the gradient shows no banding; if it does, add a fine noise.
-  - Everything in the band (header, chips, constellation, its caption) uses the dark palette, as on a night screen, and
-    the status bar content is light while the band is under it (it scrolls away; then it turns dark over paper).
+    lavender, paper), drawn as an ellipse centered at the top (a half width of two and a half screens, a height of the
+    band's), so the change reads as a soft curved horizon. The curve is gentle so the light does not reach the words at
+    the sides.
+    One Skia canvas, dithered, with a few stars in the dark part only.
+  - Everything in the band (header, chips, constellation, its caption) uses the dark palette. The status bar content is
+    light until the band has scrolled out from under it, then dark. The constellation's glow fades to nothing, so it
+    meets any sky without a seam.
   - Everything under it (the Aprender card in its three states, the goal line, the tiles, what else Home shows) uses the
-    **light palette**: `surface` cards with `elevation1`, the lit card `primary` with its glow and its pulse in `primary`
-    (on paper `primaryText` and `primary` are the same), the calm card `surface` with a 1dp `border` and the goal check in
-    `star` beside `starText`, the out card `surfaceSunken`. The rules of the card through the day (§14 Home) do not change.
-  - The Aprender card starts at least 36dp under the constellation's caption, so it sits on the near-paper end of the
-    gradient: a `primary` card on the violet part would lose its edge (non-text 3:1).
-  - The tab bar on Home follows the theme (§13): the light pill in light mode.
+    **light palette**: `surface` cards, the plain tiles with `elevation1`, the lit card `primary` with its glow and pulse,
+    the calm card `surface` with a 1dp `border`, the out card `surfaceSunken`. The card's rules (§14 Home) do not change.
+  - The Aprender card starts about 70dp under the constellation's caption, on the lavender end of the gradient; its glow
+    and its white words set it apart there.
+  - The tab bar follows the theme (§13): the light pill in light mode.
   - Leaving Home for a session in light mode is paper to paper; only the band scrolls away with Home.
 - **Built 27 November 2026:** Home, Constelación and the session results. The results are a phase of the study screen,
   which is paper in light mode, so when they appear the night sky fades in over it (`duration.base`, an opacity fade that
@@ -1318,8 +1320,7 @@ Built 26 November 2026. These are choices for this phone only. The rest of the P
 feature exists; nothing is shown before it does.
 
 **Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
-with one `caption` line ("La constelación y los resultados son siempre de noche."; until Home follows the theme,
-"Inicio y la constelación son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
+with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
 follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
 system dialogs included; night screens stay night, and Home in light mode shows its horizon (§2). It is a choice for this
 phone only. The splash screen and the loading line before the app is ready still follow the phone.
@@ -1586,8 +1587,8 @@ gems are above). Rules already fixed for them:
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
   own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which loads once chosen, does not
   flash.
-  **Home in light mode** (§2, the horizon; chosen by Lars, 30 November 2026, not built yet): check the gradient for
-  banding and the lit card's edge against it on the A22, at the largest font too. Open: whether Constelación and the
+  **Home in light mode** (§2, the horizon; built 30 November 2026): check on the A22 the gradient for banding, the lit
+  card against it, the status bar change while scrolling and the largest font, and the calm and out cards. Open: whether Constelación and the
   session results also get a light version, or stay night (today they stay night).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the

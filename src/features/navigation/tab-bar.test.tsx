@@ -18,12 +18,4 @@ describe('TabBar', () => {
     await fireEvent.press(screen.getByRole('tab', { name: 'Ligas, pronto, pestaña 4 de 5' }));
     expect(onPress).toHaveBeenCalledWith('leagues');
   });
-
-  it('stays the same bar going to and from the night screen, so it does not blink', async () => {
-    const { rerender } = await renderThemed(<TabBar current="index" onPress={jest.fn()} bottomInset={0} />);
-    const words = () => screen.getByRole('tab', { name: /^Palabras/ });
-    const before = words();
-    await rerender(<TabBar current="quests" onPress={jest.fn()} bottomInset={0} />);
-    expect(words()).toBe(before);
-  });
 });

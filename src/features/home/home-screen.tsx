@@ -1,10 +1,7 @@
-import { router, Stack, useScrollToTop } from 'expo-router';
-import { useRef } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import type { ScrollViewInstance } from 'react-native';
+import { router, Stack } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import { SkyCard } from '@/features/constellation/sky-card';
@@ -17,14 +14,13 @@ import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
 import { IconButton } from '@/ui/icon-button';
 import { KeyChip } from '@/ui/key-chip';
-import { NightScreen } from '@/ui/night-screen';
 import { StreakChip } from '@/ui/streak-chip';
-import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space } from '@/ui/theme';
+import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { AprenderCard } from './aprender-card';
 import { homeDay } from './home-day';
+import { HomeFrame } from './home-frame';
 import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
@@ -56,25 +52,22 @@ function goalLabel({ answered, goal }: Today, saidByCard: boolean, t: TFunction)
 }
 
 /**
- * Home (design/DESIGN.md §14): a night screen (§2) with the brand, the constellation being worked on, the Aprender
- * card as the one lit thing, today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the
- * profile beside the brand. Gems join it when they exist (no empty placeholders).
+ * Home (design/DESIGN.md §14): the brand, the constellation being worked on, the Aprender card as the one lit thing,
+ * today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the profile beside the brand. It is
+ * a night screen, or in light mode paper under a night horizon (`HomeFrame`). Gems join it when they exist (no empty
+ * placeholders).
  */
 export function HomeScreen() {
+  // The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14).
   return (
-    <NightScreen seed="home">
-      {/* The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14). */}
-      <AmbientScope>
-        <HomeContent />
-      </AmbientScope>
-    </NightScreen>
+    <AmbientScope>
+      <HomeContent />
+    </AmbientScope>
   );
 }
 
-/** Home's content, inside the night screen so it reads the night palette. */
 function HomeContent() {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
   const { db, startupMs } = useDatabase();
   const next = useNextSession(db);
   const today = useToday(db);
@@ -83,16 +76,9 @@ function HomeContent() {
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
   const number = new Intl.NumberFormat(i18n.language);
-  const clearance = useTabBarClearance();
-  const scroll = useRef<ScrollViewInstance>(null);
-  useScrollToTop(scroll);
 
-  return (
-    <ScrollView
-      ref={scroll}
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s6, paddingBottom: clearance }]}
-    >
-      <Stack.Screen options={{ headerShown: false }} />
+  const sky = (
+    <>
       <View style={styles.brand}>
         <View style={styles.brandRow}>
           <ThemedText variant="display" accessibilityRole="header">
@@ -132,8 +118,13 @@ function HomeContent() {
           {t('app.tagline')}
         </ThemedText>
       </View>
-
       <SkyCard />
+    </>
+  );
+
+  return (
+    <HomeFrame sky={sky}>
+      <Stack.Screen options={{ headerShown: false }} />
 
       <View style={styles.learn}>
         <AprenderCard day={day} />
@@ -180,12 +171,11 @@ function HomeContent() {
           </ThemedText>
         </View>
       )}
-    </ScrollView>
+    </HomeFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter },
   brand: { gap: space.s1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2 },
   // At large text the chips go under the name instead of off the screen.

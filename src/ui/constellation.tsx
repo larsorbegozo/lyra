@@ -9,7 +9,7 @@ import type { StarLook } from '@/core/constellation';
 import { RevealedLines, RevealedStars } from './constellation-reveal';
 import type { Reveal } from './constellation-reveal';
 import { StarMark, starColorsOf } from './star-mark';
-import { useTheme } from './theme';
+import { invisible, useTheme } from './theme';
 import { useAmbientPulse } from './use-ambient-pulse';
 
 export interface SkyStar extends StarLook {
@@ -105,7 +105,7 @@ export function Constellation({
       accessibilityLabel={accessibilityLabel}
     >
       <Canvas style={styles.canvas} pointerEvents="none">
-        <Glow width={size.width} height={size.height} color={colors.primary} sky={colors.sky} />
+        <Glow width={size.width} height={size.height} color={colors.primary} />
         {linePath !== '' && (
           <Path path={linePath} color={starColors.line} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
@@ -138,22 +138,21 @@ interface GlowProps {
   width: number;
   height: number;
   color: string;
-  /** The sky the glow fades into, so its edge meets the screen without a seam. */
-  sky: string;
 }
 
 /**
  * A soft oval of light behind the stars, so the constellation reads as the brightest part of the sky instead of a box. It
- * is a circle stretched to the canvas, fading from `color` at its middle to the sky at its edge, inside the canvas.
+ * is a circle stretched to the canvas, fading from `color` at its middle to nothing at its edge, so it meets whatever sky
+ * is behind it without a seam.
  */
-function Glow({ width, height, color, sky }: GlowProps) {
+function Glow({ width, height, color }: GlowProps) {
   if (width === 0 || height === 0) return null;
   const radius = height / 2;
   const center = { x: width / 2, y: radius };
   return (
     <Group transform={[{ scaleX: width / height }]} origin={center} opacity={GLOW_OPACITY}>
       <Circle c={center} r={radius}>
-        <RadialGradient c={center} r={radius} colors={[color, sky]} />
+        <RadialGradient c={center} r={radius} colors={[color, invisible(color)]} />
       </Circle>
     </Group>
   );

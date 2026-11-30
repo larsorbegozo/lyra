@@ -10,6 +10,7 @@ import { createTestDatabase } from '@/data/test-database';
 import { openSessionRunner } from '@/features/games/session-runner';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
+import type { ColorScheme } from '@/ui/theme';
 
 import { HomeScreen } from './home-screen';
 
@@ -33,9 +34,9 @@ async function database(install: boolean): Promise<SqlDatabase> {
   return db;
 }
 
-async function show(db: SqlDatabase) {
+async function show(db: SqlDatabase, scheme?: ColorScheme) {
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 42 });
-  await renderThemed(<HomeScreen />);
+  await renderThemed(<HomeScreen />, scheme);
 }
 
 /** The rings of the lit card's pulse. */
@@ -43,7 +44,26 @@ const rings = () => screen.queryAllByTestId('pulse-ring', { includeHiddenElement
 
 const packSize = BUNDLED_PACKS[0]!.words.length;
 
+/** The night band of light mode. It is drawn once its content is measured. */
+async function horizonAfterLayout() {
+  await fireEvent(await screen.findByTestId('horizon-content'), 'layout', {
+    nativeEvent: { layout: { x: 0, y: 0, width: 350, height: 300 } },
+  });
+  return screen.queryByTestId('horizon', { includeHiddenElements: true });
+}
+
 describe('HomeScreen', () => {
+  it('puts the brand and the sky on a night horizon in light mode', async () => {
+    await show(await database(true), 'light');
+    expect(await horizonAfterLayout()).not.toBeNull();
+  });
+
+  it('has no horizon in dark mode, where the whole screen is night', async () => {
+    await show(await database(true), 'dark');
+    await screen.findByRole('button', { name: /^Empezar/ });
+    expect(screen.queryByTestId('horizon', { includeHiddenElements: true })).toBeNull();
+  });
+
   it('offers a first session of new words and opens it', async () => {
     await show(await database(true));
     expect(await screen.findByRole('button', { name: 'Empezar, 20 nuevas' })).toBeOnTheScreen();
