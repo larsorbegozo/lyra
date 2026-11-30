@@ -27,7 +27,7 @@ jest.mock('expo-router', () => {
 
 /** The card with its own data, as Home puts them together. */
 function Offer() {
-  return <PlacementOffer offer={usePlacementOffer(useDatabase().db)} />;
+  return <PlacementOffer loaded={usePlacementOffer(useDatabase().db)} />;
 }
 
 async function database() {

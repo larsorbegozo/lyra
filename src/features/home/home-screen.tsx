@@ -162,7 +162,7 @@ function HomeContent() {
         />
       )}
 
-      <PlacementOffer offer={offer} />
+      <PlacementOffer loaded={offer} />
 
       {next.status === 'ready' && next.data.totalWords > 0 && (
         <ThemedText variant="caption" color="textMuted">

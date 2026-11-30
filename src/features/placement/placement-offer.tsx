@@ -32,12 +32,12 @@ export function usePlacementOffer(db: SqlDatabase): Loaded<boolean> {
  * Shown once on Home to a learner who said they know some before the test existed: they have no placement yet. Either
  * button answers it for good.
  */
-export function PlacementOffer({ offer }: { offer: Loaded<boolean> }) {
+export function PlacementOffer({ loaded }: { loaded: Loaded<boolean> }) {
   const { t } = useTranslation();
   const { colors, elevation, radius } = useTheme();
   const { db } = useDatabase();
   const [answered, setAnswered] = useState(false);
-  if (answered || offer.status !== 'ready' || !offer.data) return null;
+  if (answered || loaded.status !== 'ready' || !loaded.data) return null;
 
   const answer = () => {
     setAnswered(true);
