@@ -606,6 +606,10 @@
     "match": "Une las parejas",
     "matchLine": "Palabras con sus traducciones.",
     "format": "Formato",
-    "described": "{{line}}\n{{record}}"
+    "described": "{{line}}\n{{record}}",
+    "clock": "Reloj",
+    "clockMinute": "60 segundos",
+    "clockRefill": "Recarga",
+    "pitchRefill": "Acierta para ganar tiempo. ¿Cuánto aguantas?"
   }
 }

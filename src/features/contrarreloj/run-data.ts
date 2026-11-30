@@ -2,7 +2,7 @@
 // by one without a rating, and, when its clock runs out, the study session it becomes.
 
 import { personalRecord } from '@/core/contrarreloj';
-import type { RunCategory } from '@/core/contrarreloj';
+import type { RunCategory, TimedClock } from '@/core/contrarreloj';
 import { unratedAnswer } from '@/core/learning';
 import type { FinishedSession } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
@@ -15,7 +15,7 @@ import { listFinishedRuns, saveStudySession } from '@/data/study-session-reposit
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 
-import { MIN_RUN_WORDS, RUN_CLOCK } from './formats';
+import { MIN_RUN_WORDS } from './formats';
 import type { RunFormat } from './formats';
 
 export interface RunWords {
@@ -49,28 +49,39 @@ export async function loadRunWords(db: SqlDatabase, now: Date): Promise<RunWords
 }
 
 /** What a run of these words is compared with: the same clock, format and language pair. */
-export const runCategory = ({ exerciseType }: RunFormat, { targetLanguage, learnerLanguage }: RunWords): RunCategory => ({
-  clock: RUN_CLOCK.clock,
+export const runCategory = (
+  clock: TimedClock,
+  { exerciseType }: RunFormat,
+  { targetLanguage, learnerLanguage }: RunWords,
+): RunCategory => ({
+  clock,
   format: exerciseType,
   targetLanguage,
   learnerLanguage,
 });
 
-/** The personal record of a category, or null before its first finished run. `without` leaves one run out. */
-export async function loadRecord(db: SqlDatabase, category: RunCategory, without?: string): Promise<number | null> {
+/**
+ * The personal record of each category, null before its first finished run. `without` leaves one run out. The rows are
+ * read once, however many categories are asked for.
+ */
+export async function loadRecords(
+  db: SqlDatabase,
+  categories: readonly RunCategory[],
+  without?: string,
+): Promise<(number | null)[]> {
   const [runs, answers] = await Promise.all([listFinishedRuns(db), listRunAnswers(db)]);
-  return personalRecord(
-    runs.filter((run) => run.id !== without),
-    answers,
-    category,
-  );
+  const counted = runs.filter((run) => run.id !== without);
+  return categories.map((category) => personalRecord(counted, answers, category));
 }
 
 export interface RunStore {
   /** The run's id, which its answers carry, and the seed that plans it. */
   id: string;
-  /** Stores one answer. It schedules nothing. */
-  submit(answer: { wordId: string; correct: boolean; responseTimeMs: number }): Promise<void>;
+  /**
+   * Stores one answer, given at `at`: the moment the clock counted, so replaying the stored answers gives the same
+   * clock. It schedules nothing.
+   */
+  submit(answer: { wordId: string; correct: boolean; responseTimeMs: number }, at: Date): Promise<void>;
   /**
    * Records that the clock ran out, which makes the run a finished study session (streak, quests, record). Resolves to
    * what was recorded, or null for a run with no answer. Only for a run that reached the end of its clock.
@@ -90,8 +101,7 @@ export async function openRunStore({ db, now, run, words }: RunOptions): Promise
   let answers = 0;
   return {
     id,
-    async submit({ wordId, correct, responseTimeMs }) {
-      const at = now();
+    async submit({ wordId, correct, responseTimeMs }, at) {
       const [pack, eventId] = await Promise.all([loadWordPackInfo(db, wordId), newId(db, at)]);
       const result = {
         wordId,
