@@ -20,11 +20,14 @@ export function ContrarrelojTile({ invite }: { invite: boolean }) {
   const { db } = useDatabase();
   const load = useCallback(async () => {
     const now = new Date();
-    const [taught, words, last] = await Promise.all([loadTaughtWords(db, now, null), loadRunWords(db, now), loadRunChoice(db)]);
-    if (words === null) return { taught: taught.length, record: null };
+    const taught = (await loadTaughtWords(db, now, null)).length;
+    if (taught < MIN_RUN_WORDS) return { taught, record: null };
+    const [words, last] = await Promise.all([loadRunWords(db, now), loadRunChoice(db)]);
+    // Taught words of another pack can leave this one short of a run: there is no record to show then.
+    if (words === null) return { taught, record: null };
     const category = runCategory(clockOf(last.clock), RUN_FORMATS[formatOf(last.format).id], words);
-    const [record] = await loadRecords(db, [category]);
-    return { taught: taught.length, record };
+    const [record = null] = await loadRecords(db, [category]);
+    return { taught, record };
   }, [db]);
   const loaded = useFocusLoad(load, 'The Contrarreloj tile');
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
@@ -32,7 +35,7 @@ export function ContrarrelojTile({ invite }: { invite: boolean }) {
   const locked = taught < MIN_RUN_WORDS;
   const line = locked
     ? t('contrarreloj.locked', { total: MIN_RUN_WORDS })
-    : record === null || record === undefined
+    : record === null
       ? t('contrarreloj.pitch')
       : t('contrarreloj.record', { score: new Intl.NumberFormat(i18n.language).format(record) });
 

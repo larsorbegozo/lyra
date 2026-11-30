@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
-import { useAmbientScope } from '@/ui/ambient-scope';
+import { useAmbientInView } from '@/ui/ambient-scope';
 import { ease } from '@/ui/theme';
 import { useFrameWatchdog } from '@/ui/use-frame-watchdog';
 
@@ -38,7 +38,7 @@ interface PulseRingsProps {
  */
 export function PulseRings({ radius, color }: PulseRingsProps) {
   const reduceMotion = useReducedMotion();
-  const inView = useAmbientScope()?.inView ?? true;
+  const inView = useAmbientInView();
   const stopped = useFrameWatchdog(!reduceMotion);
   const clock = useSharedValue(0);
   const size = useSharedValue({ width: 0, height: 0 });

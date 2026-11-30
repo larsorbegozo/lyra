@@ -9,7 +9,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { useAmbientScope } from './ambient-scope';
+import { useAmbientInView } from './ambient-scope';
 import { useFrameWatchdog } from './use-frame-watchdog';
 
 const PULSE_LOW = 0.45;
@@ -24,7 +24,7 @@ export function useAmbientPulse(active: boolean) {
   const pulse = useSharedValue(1);
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(active);
-  const inView = useAmbientScope()?.inView ?? true;
+  const inView = useAmbientInView();
 
   useEffect(() => {
     if (!active || reduceMotion || !inView) return;

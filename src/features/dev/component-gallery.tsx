@@ -162,7 +162,7 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
             />
           ))}
         </View>
-        <GoalProgress progress={0.7} label={t('home.goal', { done: 14, goal: 20 })} />
+        <GoalProgress progress={0.7} label={t('home.goalShort', { done: 14, goal: 20 })} />
         <GoalProgress progress={1} label={t('home.goalReached')} />
         <StreakBlock day={sampleDay} />
         {/* At its latest, so both the enabled and the disabled arrow are in view. */}

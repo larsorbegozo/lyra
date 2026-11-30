@@ -64,7 +64,6 @@
     "streakCounted_other": "Racha de {{count}} días, hoy cuenta",
     "streakPending_one": "Racha de {{count}} día, hoy todavía no",
     "streakPending_other": "Racha de {{count}} días, hoy todavía no",
-    "goal": "Meta de hoy: {{done}} de {{goal}}",
     "goalReached": "Meta de hoy cumplida",
     "profile": "Tu perfil",
     "noNewOpen": "No quedan palabras nuevas. Usa una llave para abrir otra parte.",

@@ -1014,7 +1014,8 @@ Inicio in the middle (§13).
   `NoNewWords` line stays under the Aprender card.
 
 
-**The Repaso row (decided with Lars, 29 November 2026):** under the Aprender card (the goal is inside that card), a
+**The Repaso row (decided with Lars, 29 November 2026; a tile since 30 November 2026, above; the counting rule
+stands):** under the Aprender card (the goal is inside that card), a
 `surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
 Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
 the session: a Repaso still asks in its own order (waiting words first, then the longest unseen). The row is left out
@@ -1044,7 +1045,7 @@ when their features exist; until then they are left out, not shown empty.
   The goal and the streak are independent: one short session keeps the streak, the goal asks for more if the learner
   wants it.
 - **On Home:** the `StreakChip` sits at the end of the brand row, across from "Lyra", and opens Estadísticas. It appears
-  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card's summary,
+  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card,
   a `GoalProgress` shows today's answers against the goal ("Meta de hoy: 14 de 20"); once reached it reads "Meta de hoy
   cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
 - **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
@@ -1201,15 +1202,12 @@ it is practice only: **no answer in it ever schedules a word** (`docs/ARCHITECTU
 base of competitive play (league points, gems, friendly matches, bosses, §14 Later), so a run is designed now to be
 scored the same way on any device and on the server.
 
-**Way in.** A card on Inicio (§14 Home; once the new Aprender card is built, a half-width tile beside the Repaso one,
-same section), under the Aprender card and the Repaso row, that stands apart from both: a
-`primarySoft` card with a soft `primary` glow and a few still `starlight` points, a stopwatch icon (a new path in
-`src/ui/icon.tsx`) in a filled `primary` circle, "Contrarreloj" in `title` and one `body` line, "¿Cuántas palabras sabes
-en 60 segundos?". It is not a second `primary` button: Aprender stays the screen's one primary action (Repaso takes that place when
-nothing is due, §14 Home, once built). At least 48dp
-tall, one tap target, read as "Contrarreloj, botón". Like the Repaso row it is left out until a word is taught; with
-fewer than 10 taught words (words with at least one rated answer in the current pack) it is muted (no glow, the icon in
-`textMuted`), its line reads "Aprende 10 palabras para jugar.", and it opens nothing.
+**Way in.** A half-width tile on Inicio beside the Repaso one (§14 Home, "The tiles"; until 30 November 2026, a card of
+its own with a stopwatch and a glow): "Contrarreloj" and one line, the record of the clock and format played last, or
+"¿Cuántas palabras sabes en 60 segundos?" while there is none. It is never the screen's primary action. Like the Repaso
+tile it is left out until a word is taught; with fewer than 10 taught words (words with at least one rated answer in the
+current pack) it is muted, its line reads "Aprende 10 palabras para jugar.", and it opens nothing. Whether the tile gets
+its own identity back is open (§16).
 
 **Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
 

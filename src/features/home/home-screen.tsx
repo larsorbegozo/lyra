@@ -24,12 +24,12 @@ import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { AprenderCard } from './aprender-card';
+import { homeDay } from './home-day';
 import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
 import { NoNewWords } from './no-new-words';
 import { RepasoTile } from './repaso-tile';
-import { sessionCounts } from './session-counts';
 import { useNextSession } from './use-next-session';
 import { useToday } from './use-today';
 import type { Today } from './use-today';
@@ -78,9 +78,7 @@ function HomeContent() {
   const { db, startupMs } = useDatabase();
   const next = useNextSession(db);
   const today = useToday(db);
-  const goalReached = today.status === 'ready' && today.data.answered >= today.data.goal;
-  const nothingDue = next.status === 'ready' && sessionCounts(next.data).length === 0;
-  const calm = goalReached && !nothingDue;
+  const day = homeDay(next, today);
   const streak = today.status === 'ready' ? today.data.streak : null;
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
@@ -137,9 +135,8 @@ function HomeContent() {
 
       <SkyCard />
 
-      {/* Until today's answers are counted the card does not know how lit to be. */}
       <View style={styles.learn}>
-        <AprenderCard next={today.status === 'loading' ? today : next} goalReached={goalReached} />
+        <AprenderCard day={day} />
         {keys?.noNewWords != null && <NoNewWords reason={keys.noNewWords} />}
       </View>
 
@@ -147,13 +144,13 @@ function HomeContent() {
         <GoalProgress
           inline
           progress={today.data.answered / today.data.goal}
-          label={goalLabel(today.data, calm, t)}
+          label={goalLabel(today.data, day.kind === 'reached', t)}
         />
       )}
 
       <View style={styles.tiles}>
-        <RepasoTile lit={nothingDue} />
-        <ContrarrelojTile invite={calm} />
+        <RepasoTile lit={day.kind === 'clear'} />
+        <ContrarrelojTile invite={day.kind === 'reached'} />
       </View>
 
       {keys !== null && keys.notice && (

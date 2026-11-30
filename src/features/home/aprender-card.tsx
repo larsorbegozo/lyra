@@ -4,24 +4,16 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
-import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { faint, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import type { HomeDay } from './home-day';
 import { PulseRings } from './pulse-rings';
-import { countsLine, sessionCounts } from './session-counts';
+import type { Returning } from './returning-reviews';
+import { countsLine } from './session-counts';
 import type { SessionCount } from './session-counts';
-import type { NextSession } from './use-next-session';
-
-interface AprenderCardProps {
-  next: Loaded<NextSession>;
-  goalReached: boolean;
-}
-
-/** The card's least height (design/DESIGN.md §14). */
-const MIN_HEIGHT = space.s10 + space.s8 - space.s1;
 
 const open = () => router.push('/session');
 
@@ -29,12 +21,12 @@ const open = () => router.push('/session');
  * Home's way into Aprender (design/DESIGN.md §14): one card, all of it the button, whose emphasis follows the day. Lit
  * while something is due, calm once the daily goal is reached (and while counting), out when nothing is due.
  */
-export function AprenderCard({ next, goalReached }: AprenderCardProps) {
+export function AprenderCard({ day }: { day: HomeDay }) {
   const { t, i18n } = useTranslation();
-  const { colors, radius } = useTheme();
+  const { colors, radius, size } = useTheme();
 
-  if (next.status !== 'ready') {
-    const line = t(next.status === 'loading' ? 'home.counting' : 'home.countFailed');
+  if (day.kind === 'loading' || day.kind === 'failed') {
+    const line = t(day.kind === 'loading' ? 'home.counting' : 'home.countFailed');
     return (
       <Card tone="calm" label={t('home.startLabel', { summary: line })} pill={t('home.start')}>
         <ThemedText variant="label">{t('home.learnTitle')}</ThemedText>
@@ -45,15 +37,17 @@ export function AprenderCard({ next, goalReached }: AprenderCardProps) {
     );
   }
 
-  const counts = sessionCounts(next.data);
-  const [first, ...rest] = counts;
-
-  if (first === undefined) {
+  if (day.kind === 'clear') {
     return (
       <View
         style={[
           styles.card,
-          { borderRadius: radius.xl, backgroundColor: colors.surfaceSunken, borderColor: colors.border },
+          {
+            minHeight: size.learnCardMinHeight,
+            borderRadius: radius.xl,
+            backgroundColor: colors.surfaceSunken,
+            borderColor: colors.border,
+          },
         ]}
       >
         <View style={styles.info}>
@@ -63,9 +57,9 @@ export function AprenderCard({ next, goalReached }: AprenderCardProps) {
           <ThemedText variant="heading" color="textMuted">
             {t('home.nothingDue')}
           </ThemedText>
-          {next.data.returning !== null && (
+          {day.returning !== null && (
             <ThemedText variant="body" color="textMuted">
-              {returningLine(next.data.returning, i18n.language, t)}
+              {returningLine(day.returning, i18n.language, t)}
             </ThemedText>
           )}
         </View>
@@ -73,8 +67,8 @@ export function AprenderCard({ next, goalReached }: AprenderCardProps) {
     );
   }
 
-  if (goalReached) {
-    const left = t('home.left', { count: first.count, what: countsLine([first], t) });
+  if (day.kind === 'reached') {
+    const left = t('home.left', { count: day.first.count, what: countsLine([day.first], t) });
     return (
       <Card tone="calm" label={t('home.againLabel', { summary: left })} pill={t('home.again')}>
         <View style={styles.reached}>
@@ -91,8 +85,9 @@ export function AprenderCard({ next, goalReached }: AprenderCardProps) {
     );
   }
 
+  const { first, rest } = day;
   return (
-    <Card tone="lit" label={t('home.startLabel', { summary: countsLine(counts, t) })} pill={t('home.start')}>
+    <Card tone="lit" label={t('home.startLabel', { summary: countsLine([first, ...rest], t) })} pill={t('home.start')}>
       <ThemedText variant="label" color="onPrimary">
         {t('home.learnTitle')}
       </ThemedText>
@@ -107,7 +102,7 @@ export function AprenderCard({ next, goalReached }: AprenderCardProps) {
 }
 
 /** "Mañana vuelven 9 repasos", or the day itself when it is further off. */
-function returningLine({ date, count }: NonNullable<NextSession['returning']>, language: string, t: TFunction): string {
+function returningLine({ date, count }: Returning, language: string, t: TFunction): string {
   const tomorrow = addDays(localDateOf(new Date()), 1);
   if (date === tomorrow) return t('home.returnsTomorrow', { count });
   const day = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -165,6 +160,7 @@ function Card({ tone, label, pill, children }: CardProps) {
       surfaceStyle={(pressed) => [
         styles.card,
         {
+          minHeight: size.learnCardMinHeight,
           borderRadius: radius.xl,
           backgroundColor: lit ? (pressed ? colors.primaryPressed : colors.primary) : colors.surface,
           borderColor: lit ? faint(colors.onPrimary) : colors.border,
@@ -200,7 +196,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: space.s3,
-    minHeight: MIN_HEIGHT,
     paddingVertical: space.s4,
     paddingRight: space.s4,
     paddingLeft: space.s5,

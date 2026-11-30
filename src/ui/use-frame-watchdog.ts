@@ -1,7 +1,7 @@
 import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
-import { useAmbientScope } from './ambient-scope';
+import { useAmbientInView, useAmbientScope } from './ambient-scope';
 
 /** Animation stops if frames average slower than this over a second: below 45 fps (design/DESIGN.md §6). */
 const SLOW_FRAME_MS = 22;
@@ -17,7 +17,8 @@ export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
   const scope = useAmbientScope();
   const own = useSharedValue(false);
   const stopped = scope?.stopped ?? own;
-  const measuring = active && (scope?.inView ?? true);
+  const inView = useAmbientInView();
+  const measuring = active && inView;
   const elapsed = useSharedValue(0);
   const frames = useSharedValue(0);
 
