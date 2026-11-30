@@ -1198,6 +1198,7 @@ keyboard's done key answers; the screen gives up room to the keyboard instead of
 - **Feedback:** the correct word with the letters the learner missed underlined (never color alone), what they typed,
   and the example sentence when the pack has one. The word's recording plays once by itself (an exception to §7 here:
   hearing it closes the loop from spelling to sound).
+- The `FeedbackSheet` comes up once the keyboard has gone, so it never moves with the screen resizing under it.
 - What the learner types is never stored.
 - The layout must hold with the keyboard open on the A22 5G at the largest font size.
 
