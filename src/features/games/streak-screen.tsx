@@ -18,7 +18,7 @@ import { WeekStrip } from '@/ui/week-strip';
 import type { DayResult } from './day-result';
 import { ownLine } from './streak-block';
 
-const FLAME_SIZE = 176;
+const FLAME_SIZE = 240;
 /** How long the day before shows before today's count pops in. */
 const COUNT_DELAY_MS = 700;
 

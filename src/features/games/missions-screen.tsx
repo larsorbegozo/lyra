@@ -25,7 +25,16 @@ export const hasCompleted = (completed: Completed | null): completed is Complete
  * unlocked achievements, a screen of their own with a medal that draws itself and one card for each. Nothing completed,
  * no screen. A night screen.
  */
-export function MissionsScreen({ completed, onContinue }: { completed: Completed; onContinue: () => void }) {
+export function MissionsScreen(props: { completed: Completed; onContinue: () => void }) {
+  return (
+    <NightScreen seed="missions" fadeIn>
+      <MissionsContent {...props} />
+    </NightScreen>
+  );
+}
+
+// Inside the night screen, so its cards take the dark palette.
+function MissionsContent({ completed, onContinue }: { completed: Completed; onContinue: () => void }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
@@ -51,7 +60,6 @@ export function MissionsScreen({ completed, onContinue }: { completed: Completed
   ];
 
   return (
-    <NightScreen seed="missions" fadeIn>
       <View style={[styles.screen, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.medal}>
@@ -81,7 +89,6 @@ export function MissionsScreen({ completed, onContinue }: { completed: Completed
           <Button variant="primary" label={t('study.streakContinue')} onPress={onContinue} />
         </View>
       </View>
-    </NightScreen>
   );
 }
 

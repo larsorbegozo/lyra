@@ -113,18 +113,24 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}
           actions={
             guided !== undefined ? (
-              <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+              <View style={styles.action}>
+                <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+              </View>
             ) : (
               <>
-                <Button
-                  variant="secondary"
-                  label={t(copy.more)}
-                  onPress={() => {
-                    setSeen({ streak: false, missions: false });
-                    study.restart();
-                  }}
-                />
-                <Button variant="primary" label={t('study.done')} onPress={close} />
+                <View style={styles.action}>
+                  <Button
+                    variant="secondary"
+                    label={t(copy.more)}
+                    onPress={() => {
+                      setSeen({ streak: false, missions: false });
+                      study.restart();
+                    }}
+                  />
+                </View>
+                <View style={styles.action}>
+                  <Button variant="primary" label={t('study.done')} onPress={close} />
+                </View>
               </>
             )
           }
@@ -224,5 +230,6 @@ const styles = StyleSheet.create({
   round: { flex: 1 },
   centerText: { textAlign: 'center' },
   results: { flex: 1 },
+  action: { flex: 1 },
   actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });

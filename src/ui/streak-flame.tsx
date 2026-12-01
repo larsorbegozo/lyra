@@ -30,7 +30,7 @@ const BURST_PARTICLES = 14;
 /** The size of the flame by level: a small one for a first days, full from a month on. */
 const FLAME_SCALE: Record<FlameLevel, number> = { 1: 0.62, 2: 0.82, 3: 1, 4: 1 };
 const FLICKER = 0.035;
-const CENTER = { x: 16, y: 18 };
+const CENTER = { x: 16, y: 16 };
 
 interface StreakFlameProps {
   level: FlameLevel;
@@ -92,8 +92,8 @@ export function StreakFlame({ level, burst, size }: StreakFlameProps) {
   return (
     <Canvas style={{ width: size, height: size }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Group transform={[{ scale: size / GRID }]}>
-        {level >= 3 && <Circle cx={CENTER.x} cy={CENTER.y} r={13} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
-        {level >= 4 && <Circle cx={CENTER.x} cy={CENTER.y} r={15.5} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
+        {level >= 3 && <Circle cx={CENTER.x} cy={CENTER.y} r={12.2} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
+        {level >= 4 && <Circle cx={CENTER.x} cy={CENTER.y} r={14.8} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
         {level >= 4 && (
           <Group transform={[{ translateX: MARGIN + 11 }, { translateY: MARGIN + 3 }, { scale: 0.5 }]}>
             <Path path={FLAME} color={colors.star} opacity={0.75} />
@@ -103,7 +103,7 @@ export function StreakFlame({ level, burst, size }: StreakFlameProps) {
           <Group origin={{ x: 12, y: 24 }} transform={[{ scale }]}>
             <Group origin={{ x: 12, y: 24 }} transform={flameTransform}>
               <Path path={FLAME} color={colors.star} />
-              <Path path={FLAME_CORE} color={colors.starText} />
+              <Path path={FLAME_CORE} color={colors.starlight} opacity={0.9} />
             </Group>
           </Group>
         </Group>
