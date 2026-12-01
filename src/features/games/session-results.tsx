@@ -5,11 +5,9 @@ import { useTranslation } from 'react-i18next';
 import type { Completed } from '@/core/quests';
 import { PartChip } from '@/features/constellation/part-chip';
 import { partLabel } from '@/features/constellation/part-label';
-import { STRIP_STAR_SCALE } from '@/features/constellation/sky-card';
 import { Button } from '@/ui/button';
-import { STRIP_ASPECT } from '@/core/constellation';
-import { Constellation } from '@/ui/constellation';
 import { Icon } from '@/ui/icon';
+import { StripConstellation } from '@/ui/strip-constellation';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
@@ -70,13 +68,11 @@ export function SessionResults(props: SessionResultsProps) {
         // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
         <Pressable onPress={skip} accessible={false} style={styles.hero}>
           <PartChip part={part} />
-          <Constellation
+          <StripConstellation
             stars={part.stars}
             lines={part.lines}
             reveal={reveal}
             accessibilityLabel={partLabel(t, part)}
-            aspectRatio={STRIP_ASPECT}
-            starScale={STRIP_STAR_SCALE}
           />
         </Pressable>
       )}

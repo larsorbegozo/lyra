@@ -45,6 +45,7 @@
     "failed": "No se pudieron preparar tus palabras. Cierra la app y vuelve a abrirla."
   },
   "home": {
+    "skyOpen": "{{label}}. Toca para abrir el grupo.",
     "learnTitle": "Aprender",
     "start": "Empezar",
     "counting": "Contando tus palabras…",
@@ -339,9 +340,6 @@
     "activityNote": "Últimas {{weeks}} semanas. Más oscuro, más respuestas ese día.",
     "calendarLabel_one": "Actividad de las últimas {{weeks}} semanas: {{count}} día con respuestas",
     "calendarLabel_other": "Actividad de las últimas {{weeks}} semanas: {{count}} días con respuestas"
-  },
-  "sky": {
-    "open": "{{label}}. Toca para abrir el grupo."
   },
   "group": {
     "back": "Volver",

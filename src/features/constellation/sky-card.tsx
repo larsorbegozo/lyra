@@ -3,21 +3,17 @@ import { useCallback } from 'react';
 import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { STRIP_ASPECT } from '@/core/constellation';
 import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
-import { Constellation } from '@/ui/constellation';
 import { PressDown } from '@/ui/press-down';
+import { StripConstellation } from '@/ui/strip-constellation';
 import { space } from '@/ui/theme';
 
 import { loadPartsSky } from './load-parts-sky';
 import { partLabel } from './part-label';
 import { PartChip } from './part-chip';
 import type { PartsSky } from './parts-sky';
-
-/** The stars of a strip of small constellations are drawn smaller than a chapter card's. */
-export const STRIP_STAR_SCALE = 0.75;
 
 /** What Home's constellation shows, read again each time Home comes into focus, so a finished session shows at once. */
 export function useSkyCard(db: SqlDatabase): Loaded<PartsSky> {
@@ -42,17 +38,11 @@ export function SkyCard({ loaded }: { loaded: Loaded<PartsSky> }) {
     <PressDown
       onPress={() => router.push({ pathname: '/group', params: { id: part.groupId, part: part.id } })}
       accessibilityRole="button"
-      accessibilityLabel={t('sky.open', { label })}
+      accessibilityLabel={t('home.skyOpen', { label })}
       surfaceStyle={() => styles.card}
     >
       <PartChip part={part} />
-      <Constellation
-        stars={part.stars}
-        lines={part.lines}
-        accessibilityLabel={label}
-        aspectRatio={STRIP_ASPECT}
-        starScale={STRIP_STAR_SCALE}
-      />
+      <StripConstellation stars={part.stars} lines={part.lines} accessibilityLabel={label} />
     </PressDown>
   );
 }

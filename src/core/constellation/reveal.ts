@@ -4,7 +4,8 @@ import { starLevel } from './constellation';
 import type { StarLook } from './constellation';
 
 // The results screen of design/DESIGN.md §9: the stars a session brightened light one by one, and the lines it added are
-// drawn when the last star of their small constellation lights. This file only decides what changes and in which order; the Skia view in src/ui animates it.
+// drawn when the last star of their small constellation lights. This file only decides what changes and in which order;
+// the Skia view in src/ui animates it.
 
 type Line = readonly [string, string];
 
@@ -19,7 +20,10 @@ export interface RevealStep {
   /** How the star looked before the session, and looks now. */
   from: StarLook;
   to: StarLook;
-  /** The lines this session added that are finished by this star (it was the last of its small constellation to light), drawn just before it lights. */
+  /**
+   * The lines this session added that this star finishes (it was the last of its small constellation to light), drawn
+   * just before it lights.
+   */
   lines: Line[];
 }
 
@@ -64,15 +68,13 @@ export function revealSteps(before: ChapterSky | undefined, after: ChapterSky, a
 
 /** Lines grouped by the stars they join into one piece: a small constellation's lines are one group. */
 function connected(lines: readonly Line[]): Line[][] {
-  const groups: { ids: Set<string> }[] = [];
+  let groups: Set<string>[] = [];
   for (const line of lines) {
-    const touching = groups.filter((group) => group.ids.has(line[0]) || group.ids.has(line[1]));
-    const merged = { ids: new Set(line) };
-    for (const group of touching) group.ids.forEach((id) => merged.ids.add(id));
-    groups.splice(0, groups.length, ...groups.filter((group) => !touching.includes(group)), merged);
+    const touching = groups.filter((ids) => ids.has(line[0]) || ids.has(line[1]));
+    groups = [...groups.filter((ids) => !touching.includes(ids)), new Set([...line, ...touching.flatMap((ids) => [...ids])])];
   }
   // In the order the lines were given, whichever order they were joined in.
-  return groups.map((group) => lines.filter((line) => group.ids.has(line[0])));
+  return groups.map((ids) => lines.filter((line) => ids.has(line[0])));
 }
 
 export interface SessionReveal {
