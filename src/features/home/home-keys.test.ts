@@ -2,8 +2,8 @@ import type { KeyList } from '@/features/groups/key-list';
 
 import { homeKeysOf } from './home-keys';
 
-const next = { groupId: 'g', partId: 'g.1', groupTitle: 'Verbos', number: 1, done: 14, needed: 16 };
-const list = (over: Partial<KeyList> = {}): KeyList => ({ keys: 0, earned: 0, next, freePicks: 0, items: [], ...over });
+const next = { groupId: 'g', partId: 'g.1', groupTitle: 'Verbos', color: null, icon: null, number: 1, done: 14, needed: 16, waiting: 0 };
+const list = (over: Partial<KeyList> = {}): KeyList => ({ keys: 0, earned: 0, onTheWay: [next], next, freePicks: 0, items: [], ...over });
 const marks = { seen: 0, hidden: 0 };
 
 describe('homeKeysOf', () => {

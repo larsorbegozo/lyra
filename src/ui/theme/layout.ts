@@ -15,6 +15,8 @@ export const size = {
   /** 🔒 Minimum touch target in both directions. */
   touchMin: 48,
   buttonHeight: 56,
+  /** The buttons that close a screen, such as the results' two. */
+  buttonHeightLarge: 64,
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
   listRowMin: 56,
@@ -31,6 +33,8 @@ export const size = {
   /** A group's icon on its tile, and the dot of one of its parts. */
   groupIcon: 40,
   partDot: 8,
+  /** A tile on the keys screen: tall enough for a two-line group name, so every tile is the same size. */
+  keyTileMin: 176,
   /** The button a listening game is built around. */
   audioHero: 96,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */

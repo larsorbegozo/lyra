@@ -1,110 +1,131 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { Completed } from '@/core/quests';
+import type { PartProgress } from '@/core/keys';
 import { PartChip } from '@/features/constellation/part-chip';
 import { partLabel } from '@/features/constellation/part-label';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
 import { StripConstellation } from '@/ui/strip-constellation';
-import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
+import { radius, screenGutter, space, tabularNumbers, ThemeProvider, useTheme } from '@/ui/theme';
+import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
 
-import type { DayResult } from './day-result';
-import { CompletedPills, Pill, pillRow } from './result-pills';
+import { KeyProgress } from '../groups/key-progress';
+
 import type { SessionSummary } from './session-summary';
-import { StreakBlock } from './streak-block';
 
 interface SessionResultsProps {
   /** "Sesión completa" or "Repaso completo". */
   title: string;
-  /** One caption under the score, or null for none: what the session's answers did not count for. */
+  /** One caption under the heading, or null for none: what the session's answers did not count for. */
   note: string | null;
-  correct: number;
-  total: number;
-  /** Null when the sky could not be read: the results then show no constellation or gains from it. */
+  /** Null when the sky could not be read: the summary then shows no constellation or gains from it. */
   summary: SessionSummary | null;
-  /** Null when the session was not recorded: the results then say nothing about the streak or the goal. */
-  day: DayResult | null;
-  /** The quests and achievements the session completed, once known. */
-  completed?: Completed | null;
-  /** Something to offer under the streak, such as the daily reminder. */
+  /** Something to offer under what was gained, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
   /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
   onSpendKey?: () => void;
-  /** The buttons, right under the results so the whole block sits together in the middle of the screen. */
+  /** The buttons, pinned under the summary. */
   actions: ReactNode;
 }
 
 /**
- * The end of a session (design/DESIGN.md §14, "Session results"), on the night sky: the constellation of the part studied, its stars
- * brightened by this session lighting one by one (a tap skips it), then how many words were right first try, what the
- * session gained, the week's streak, and the buttons.
+ * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: what was gained, the part's
+ * constellation with the stars this session lit, a key if it earned one, and the
+ * buttons pinned under it. What is zero is left out.
  */
-export function SessionResults(props: SessionResultsProps) {
-  const { title, note, correct, total, summary, day, completed = null, offer, onSpendKey, actions } = props;
-  const { t, i18n } = useTranslation();
+export function SessionResults({ title, note, summary, offer, onSpendKey, actions }: SessionResultsProps) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
   const part = summary?.sky?.part;
-  const number = new Intl.NumberFormat(i18n.language);
-  const pills = [
-    summary !== null && summary.newWords > 0 && (
-      <Pill key="new" label={t('study.newWords', { count: summary.newWords })} color="primaryText" />
-    ),
-    summary !== null && summary.movedUp > 0 && (
-      <Pill key="up" label={t('study.movedUp', { count: summary.movedUp })} color="familiarText" />
-    ),
-    day?.goalReached === true && <Pill key="goal" label={t('study.goalReached')} color="starText" checked />,
-  ].filter(Boolean);
+  const gained = summary !== null && (summary.newWords > 0 || summary.movedUp > 0);
 
   return (
-    <View style={styles.block}>
-      <ThemedText variant="label" color="starText" accessibilityRole="header" style={styles.centered}>
-        {title}
-      </ThemedText>
-      {part !== undefined && (
-        // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
-        <Pressable onPress={skip} accessible={false} style={styles.hero}>
-          <PartChip part={part} />
-          <StripConstellation
-            stars={part.stars}
-            lines={part.lines}
-            reveal={reveal}
-            accessibilityLabel={partLabel(t, part)}
-          />
-        </Pressable>
-      )}
-      <View accessible accessibilityLabel={t('study.firstTry', { correct, total })} style={styles.score}>
-        <ThemedText variant="wordHero" style={[styles.centered, tabularNumbers]}>
-          {number.format(correct)}
-          <ThemedText variant="title" color="textMuted">
-            {t('study.scoreTotal', { total: number.format(total) })}
+    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top + space.s6 }]}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View>
+          {gained && (
+            <ThemedText variant="label" color="textMuted">
+              {title}
+            </ThemedText>
+          )}
+          <ThemedText variant="display" accessibilityRole="header">
+            {gained ? t('study.gainedToday') : title}
           </ThemedText>
-        </ThemedText>
-        <ThemedText variant="body" color="textMuted" style={styles.centered}>
-          {t('study.scoreLabel')}
-        </ThemedText>
-        {note !== null && (
-          <ThemedText variant="caption" color="textMuted" style={[styles.centered, styles.note]}>
-            {note}
-          </ThemedText>
+          {note !== null && (
+            <ThemedText variant="caption" color="textMuted" style={styles.note}>
+              {note}
+            </ThemedText>
+          )}
+        </View>
+        {summary !== null && gained && (
+          <View style={styles.tiles}>
+            {summary.newWords > 0 && (
+              <Tile count={summary.newWords} label={t('study.newWordsTile', { count: summary.newWords })} fill="primarySoft" ink="primaryText" />
+            )}
+            {summary.movedUp > 0 && (
+              <Tile count={summary.movedUp} label={t('study.movedUpTile', { count: summary.movedUp })} fill="surfaceSunken" ink="familiarText" />
+            )}
+          </View>
         )}
-      </View>
-      {pills.length > 0 && <View style={styles.pills}>{pills}</View>}
-      {completed !== null && (
-        // Never two milestones at once: the streak's is the one that moves.
-        <CompletedPills completed={completed} celebrate={day?.streak.kind !== 'milestone'} />
-      )}
-      {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
-        <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
-      )}
-      {day !== null && <StreakBlock day={day} />}
-      {offer}
-      <View style={styles.actions}>{actions}</View>
+        {part !== undefined && (
+          // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
+          <Pressable onPress={skip} accessible={false}>
+            {/* The sky is night in both modes. */}
+            <ThemeProvider scheme="dark">
+              <SkyCard>
+                <PartChip part={part} />
+                <StripConstellation large stars={part.stars} lines={part.lines} reveal={reveal} accessibilityLabel={partLabel(t, part)} />
+              </SkyCard>
+            </ThemeProvider>
+          </Pressable>
+        )}
+        {part?.toKey != null && <KeyProgressCard progress={part.toKey} />}
+        {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
+          <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
+        )}
+        {offer}
+      </ScrollView>
+      <View style={[styles.actions, { paddingBottom: insets.bottom + space.s3 }]}>{actions}</View>
     </View>
   );
+}
+
+/** What the session gained, as a number and what it counts. */
+function Tile({ count, label, fill, ink }: { count: number; label: string; fill: keyof Palette; ink: keyof Palette }) {
+  const { colors } = useTheme();
+  return (
+    <View accessible accessibilityLabel={`${count} ${label}`} style={[styles.tile, { backgroundColor: colors[fill] }]}>
+      <ThemedText variant="heroNumber" color={ink} style={tabularNumbers}>
+        {count}
+      </ThemedText>
+      <ThemedText variant="label" color={ink}>
+        {label}
+      </ThemedText>
+    </View>
+  );
+}
+
+/** How near the part just studied is to its key. */
+function KeyProgressCard({ progress }: { progress: PartProgress }) {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.progress, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <KeyProgress progress={progress} heading="bodyStrong" />
+    </View>
+  );
+}
+
+/** The night sky the constellation sits on. */
+function SkyCard({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
+  return <View style={[styles.sky, { backgroundColor: colors.sky }]}>{children}</View>;
 }
 
 /** A key the session earned, and the way to spend it (design/DESIGN.md §9, "Spending a key"). */
@@ -128,13 +149,14 @@ function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean
 }
 
 const styles = StyleSheet.create({
-  block: { gap: space.s4 },
-  centered: { textAlign: 'center' },
-  hero: { gap: space.s2, marginVertical: space.s4 },
-  score: { alignItems: 'center' },
-  note: { marginTop: space.s2 },
-  pills: pillRow,
-  actions: { gap: space.s3, marginTop: space.s4 },
+  screen: { flex: 1 },
+  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingBottom: space.s4 },
+  note: { marginTop: space.s1 },
+  tiles: { flexDirection: 'row', gap: space.s2 },
+  tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
+  progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },
+  actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
   key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   keyTitleText: { flex: 1 },

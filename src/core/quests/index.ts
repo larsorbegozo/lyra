@@ -3,4 +3,4 @@ export type { AchievementMetric, AchievementTemplate, QuestMetric, QuestTemplate
 export { questHistory } from './history';
 export type { QuestFacts, QuestHistory } from './history';
 export { achievements, dailyQuests, newlyCompleted, weeklyQuests } from './quests';
-export type { Achievement, Completed, Quest, QuestProgress } from './quests';
+export type { Achievement, Completed, CompletedQuest, Quest, QuestProgress } from './quests';

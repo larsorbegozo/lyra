@@ -125,8 +125,8 @@ carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts`
 
 ### Night screens (decided with Lars, 27 November 2026)
 
-The screens where the learner's sky is the point are **night screens**: the session results and the full-screen sky of a
-part (§9) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
+The screens where the learner's sky is the point are **night screens**: the streak and missions screens of the session results
+(§14) and the full-screen sky of a part (§9) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
 it took the horizon below). On them the whole screen is the sky, in light mode too, instead of
 a sky card on paper:
 
@@ -144,8 +144,8 @@ a sky card on paper:
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
 - **Built 27 November 2026:** Home (a night screen until the horizon), Constelación (removed 2 December 2026) and the session results. The results
-  are a phase of the study screen, which is paper in light mode, so when they appear the night sky fades in over it
-  (`duration.base`, an opacity fade that reduce motion keeps) as the results fade in.
+  are a phase of the study screen, which is paper in light mode, so when the streak or missions screen appears its night
+  sky fades in over it (`duration.base`, an opacity fade that reduce motion keeps).
 
 ### Home's horizon (30 November 2026)
 
@@ -376,7 +376,9 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
   of the session-complete one; word mastered and pack done have no moment on screen yet. Where a game plays the word as
   its feedback appears (Escribe la palabra), the answer's sound is left out so the word is heard alone.
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/feedback.ts` maps
-  each event above to its sound and haptic; both switches are in Ajustes (§14).
+  each event above to its sound and haptic; both switches are in Ajustes (§14). **On Android the "success notification" is
+  one confirm tick** (`performAndroidHapticsAsync`, a firm tap where that is not available): the system's own success
+  pattern is two pulses and felt like two events (found by Lars on the A22, 2 December 2026).
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -498,13 +500,21 @@ to go on. Four things say so, none of them a price or a prompt to buy (🔒 abov
    open and no key is held). A ring around the key fills toward the next key: the learned words of the open part
    closest to finishing, out of those it needs. It opens the spend-a-key list. **A key not yet looked at turns the chip
    gold** (`star` fill, `sky` key and count) and pops once; opening the list turns it back. Pressed with no key, it opens
-   the group of the part closest to a key.
+   the same screen, which then shows the way to the next key (below, "Why a key has not come").
 3. **A notice while a key waits.** Under the Aprender card, a card: "Tienes una llave", "Abre la parte siguiente de
    cualquier grupo cuando quieras.", a `secondary` "Elegir qué abrir", and an X ("Ocultar hasta la próxima llave"). The
    X hides it **until the next key is earned**, never for good, so dismissing it once never leaves a learner stuck. It
    is left out while item 1 already says the same.
 4. **The first key ever is explained once,** on the results that earn it: the key card's line becomes "Tu primera llave.
    Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
+
+**Why a key has not come (decided by Lars, 2 December 2026).** A word counts for a key once it is right on two different
+days, so a learner who studies a lot in one day can see a part stand still at "faltan 2". Three places say so:
+- **Under the bar** of an open part (the group's header and the session summary, one `KeyProgress` component), a
+  `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
+  cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
+- **The keys screen** (below) shows every open part on its way to a key, the closest first, with the line about today.
+- **The chip** always opens that screen, not a single group, since several groups are usually close to a key.
 
 What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
 the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
@@ -619,21 +629,35 @@ replaces the layout of "Inside a group" above; its key rules stay.
   choice. No word counts. The key can be kept for later.
 - Reached from the key counter and offered on the session results when a key is earned.
 
-**Spending a key, built (28 November 2026; seen in the iOS simulator, not yet on the A22):**
-`src/features/groups/key-list-screen.tsx`, route `/keys`.
-
-- A night screen titled "Abrir una parte", with the `KeyChip` in the header while the learner holds a key. Under it
-  "Una llave abre la parte siguiente de cualquier grupo." (and "Puedes abrir 3 partes sin gastar llaves." for a learner
-  with free picks).
-- A `ChoiceList` (§11), one card per part: the group's name, then "Parte 2 · 1 llave" or "Parte 1 · gratis", and for a
-  group not started its subtitle. The recommended card comes first, carries a small "Recomendado" mark (a `starText`
-  outline pill over the name) and is chosen to begin with; pressing another chooses it instead. What Recomendado picks
-  is in `docs/ARCHITECTURE.md` ("The spend-a-key list"): free picks first, then going on in a group whose open parts are
-  finished, then a group not started.
+**The keys screen (redesigned with Lars, 2 December 2026; sketch "A + B"; not yet seen on the A22).**
+`src/features/groups/key-list-screen.tsx`, route `/keys`. It replaces the plain list of "Spending a key, built". A night
+screen titled "Llaves", top to bottom:
+- **The count:** a large key (`star` with one or more, `textMuted` with none), "1 llave" / "0 llaves" in `display`, and
+  under it "Una llave abre la parte siguiente de cualquier grupo." or, with none, "Termina una parte para ganar una"
+  (and "Puedes abrir 3 partes sin gastar llaves." for a learner with free picks).
+- **Elige qué abrir** (only when something can be opened): the parts as tiles in two columns, in the look of Palabras'
+  group tiles (`KeyTile`: the group's `tile` color and icon, its name, "Parte 2 · 1 llave" or "Parte 1 · gratis", and for
+  a group not started its subtitle). They are a radio group: the chosen one has a `star` outline and a check (never
+  color alone), the recommended one comes first with a "Recomendado" mark and is chosen to begin with. What Recomendado
+  picks is in `docs/ARCHITECTURE.md` ("The spend-a-key list"). One column at large system fonts, as in Palabras.
+- **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1", the icon,
+  "14 de 16 palabras" on its own line (the part's number and the count never share a line, so they are not confused), the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
+  counts from another day, the same fill at 40%; what is left, the empty track), a legend ("12 cuentan · 2 mañana · 2 por
+  aprender") and, when words wait, a card with what the key still needs, counted in the words missing and never in
+  the words waiting: "Para obtener la llave, responde correctamente mañana 2 de las palabras que acertaste hoy." (or,
+  when the words waiting are fewer than those missing, "Las 2 palabras que acertaste hoy se sumarán mañana si las
+  respondes correctamente de nuevo."). The tone of this screen is plain and formal ("responde", never "acierta esas"). It opens the group.
+- **Otras partes en camino** (or **También en camino** under the tiles to open): the other open parts as tiles with
+  their bar and "faltan 5" / "2 cuentan mañana", each opening its group. Every tile is the same size (`keyTileMin`, tall
+  enough for a two-line name; a longer name is cut at two lines): the name and the part above, the count, the bar and the
+  note pinned below, so the bars line up across a row.
+- **¿Cómo se gana una llave?** at the very end: a quiet row with an information icon that opens a sheet from below (a
+  `Modal`, which fades instead of sliding with reduce motion) with the rule in four lines and "Entendido".
+- "Ahora no hay nada que abrir. Termina una parte para ganar una llave." only when no part is on its way either.
+- The buttons below stay pinned.
 - "Abrir con 1 llave" (or "Abrir gratis") is the primary button; "Guardar la llave para más tarde" (or "Ahora no")
   closes the list and spends nothing. Both stay pinned under the list, which scrolls (a pack has about 20 groups). Opening goes to the group, on the part just opened. If it can no longer be opened,
   "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
-- With nothing to open: "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
 - **Ways in:** the `KeyChip` on Home (left of the streak, while the learner holds a key; at the largest text sizes Home's
   chips wrap under the name instead of leaving the screen; it says "1 llave. Elegir qué abrir" to a screen reader); on
   Aprender's "Abrir una parte" button (Making keys visible, above), which also serves a learner with free picks left; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
@@ -698,7 +722,8 @@ every state with real pack words, in light and dark.
 
 - **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
   `ghost` (text only), `danger` (`surface` with a `wrong` border and `wrong` label, `wrongSoft` when pressed). Pill
-  shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary` button per screen.
+  shape, 56dp (`ghost` 48dp; `large`, 64dp with `bodyStrong` type, for the buttons that close a screen), `label` type,
+  optional leading icon. 🔒 At most one `primary` button per screen.
   🔒 `danger` is only for the final tap of an action that cannot be undone (deleting the account), never for a step that
   only leads to one, and it is outlined, not filled, so it never competes with the screen's `primary`. Its label and
   outline are checked for contrast on `background` and `surface` in both schemes (`contrastPairs`). Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
@@ -1359,7 +1384,7 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
   (so one wrong pair costs up to 2 s). The time changes when the answer is stored, which in Une las parejas is when the
   word is matched.
 
-**Results.** A night screen (§2) with one centered block, like the session results but with no constellation (nothing
+**Results.** A night screen (§2) with one centered block, like the session results were before 2 December 2026 but with no constellation (nothing
 brightens): "Contrarreloj" as a `label` in `starText`, the score as a big number ("34" in `wordHero`, "palabras" under it,
 read as one sentence), then one pill: "Nuevo récord" (`starText`, `springPop`) when it beats the record for that clock and
 format, or "Récord: 41" otherwise. Under it, the streak block of the session results (a finished run counts for the
@@ -1426,58 +1451,81 @@ pressing the sky on Home opens the group being studied.
 
 ### Session results
 
-A night screen (§2). The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
-static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
-Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Otra sesión" if more is available).
+**Up to three screens in a row (decided with Lars, 2 December 2026; sketches "1. Racha" and "2. Resumen"):** the streak,
+the missions and the summary. The first two only come when there is something to say; the last always does.
 
-**The constellation of the results, redrawn (2 December 2026, with Home's, §14):** a chip naming the group and the part
-(as on Home) over the part's **preview**, its small constellations from left to right (§9, "Inside a group, redesigned"),
-in place of the chapter's caption under the sky. The stars the session brightened still light one by one, in the order
-the words were first answered. A small constellation's lines are drawn **when its last star lights**, all together (they
-are those the session completed: lines are earned when all of a group's words are Familiar or better, §9); no line is
-drawn for a group the session did not complete.
+**1. The streak screen.** Only on the **first finished session of a local day** (`DayResult.firstOfDay`: no
+`study_sessions` row of that date before it; onboarding's first session included). Later sessions the same day go
+straight on. A night screen (§2) that fades in over the games:
 
-**Built 25 November 2026, as decided with Lars** (since 28 November 2026 a part, not a chapter, §9): the title ("Sesión completa"), the constellation with the chapter's title under
-it, then "N de M a la primera", "N palabras nuevas" and "N palabras avanzaron de estado" (a line with a count of 0 is left out);
-when the next reviews are due and the streak join in a later change. Each star the session brightened takes a step of
-`duration.slow`, whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); in each step the line joining the star to
-the one learned before it draws first, then the star cross-fades from how bright it was to how bright it is. The chapter shown
-is the one the session brightened most (the one being worked on if tied). Tapping the sky jumps to the end; reduce motion
-shows the end at once; the frame-time watchdog (22 ms average over a second, shared with the ambient pulse) ends it early.
-The only haptic is the existing "session complete" one, with no tick per star. If the sky cannot be read, the results show
-only the answers.
+- The streak's **flame** centered, 176dp, drawn in Skia (`StreakFlame`), alive: it flickers (a slow scale of 3.5% on a
+  2.6 s loop). It grows with the streak (`flameLevel`, `FLAME_FROM` in `src/core/stats`): **1 to 6 days** one flame (the
+  first days smaller: 62% on day 1 to 2 and 82% to day 6); **7 to 29** with sparks rising and fading from it; **30 to
+  99** and a halo of two thin rings pulsing; **100 or more** a second small flame beside it and a wider halo. On a
+  **milestone** (7, 30, 100, 365) sparks also burst out from its heart once as the screen appears.
+- Under it the **days**, big (`wordHero`), and "días de racha" in `heading`. The day before shows first and today's count
+  pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count. The week's `WeekStrip` (§11) under that.
+- A line under the week for what has one of its own, as before: a first day, a restart (naming the best streak) or a
+  milestone (copy §8). An ordinary day has none: the number says it. Neutral, never guilt (§1, principle 7): no loss is
+  ever shown here, only a day that counts.
+- **The reminder offer** (below) sits under the week, once. "Seguir" is the one `primary` button, pinned at the bottom.
+- Reduce motion: one still flame, no sparks, the final count at once. The flame and sparks are ambient animation (§6):
+  they stop and show the still flame if frames average over 22 ms (the shared watchdog). The only haptic is the existing
+  "session complete" one, or "milestone" on a milestone day (§7).
+- A screen reader hears one sentence: "Racha de 4 días. Esta semana: lunes, martes, miércoles, jueves".
 
-**Made more rewarding (decided with Lars, 27 November 2026):** a night screen (§2) whose whole block, buttons included,
-sits in the middle of the screen. From the top: "Sesión completa" as a `label` in `starText`; the constellation (its own
-soft glow, as on every night screen; a stronger gold glow with rays and sparkles was tried and dropped as overwhelming);
-the score as a big number ("7" in `wordHero`,
-"/10" in `title` `textMuted`, "a la primera" under it, read as one sentence by a screen reader); one pill per gain that is
-not zero ("5 palabras nuevas" in `primaryText`, "1 palabra subió de estado" in `familiarText`, `surface` with a `border`);
-the chapter's title as a caption; then "Listo" and "Otra sesión". The streak (a flame, the week's days) joins it when
-streaks exist.
+**2. The missions screen.** Whenever the session **completed** a daily or weekly quest or unlocked an achievement (the
+`Completed` of §14 Misiones, worked out with the sky before the results appear, waiting at most 1.5 s), in any session, not
+only the first of the day, since a quest can be completed by a later one. A night screen:
 
-**Streak and goal on the results (decided by Lars, 27 November 2026; rules in Home, "Racha y meta diaria"):** between the
-chapter's caption and the buttons, one streak block, centered:
+- A **medal** 160dp (`CompletionMedal`) draws itself once: a gold ring, then a check for quests or a four-pointed gold star
+  when an achievement was unlocked, then a few sparks. With reduce motion it is the finished medal.
+- A `title` heading by what was completed: "Misión cumplida" / "Misiones cumplidas", "Logro desbloqueado" / "Logros
+  desbloqueados", or "Misiones y logros" when both.
+- One card for each (`surface`, `radiusLg`): its kind in `caption` `starText` ("Misión diaria", "Misión semanal", "Logro")
+  and its title in `bodyStrong`. They come in one after another (140 ms apart, after the medal has drawn). **A day's quest
+  also has its bar** ("15 / 20" with a `ProgressBar`): it shows how far the quest was when the session began and fills to
+  complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
+  achievement have no bar. Progress that did not complete anything is not shown here.
+- "Seguir", pinned. Nothing completed, no screen.
 
-- A `WeekStrip` (§11) of the current week, with today counted, since reaching the results is what counts the day.
-- One line under it, in `body` `textMuted` with the count in `starText`: "Racha: 4 días". On a day the streak grows past a
-  milestone, or starts again after a loss, the line says so instead (copy in §8): never more than one line.
-- If this session is the one that reached today's goal, a pill joins the gains above: "Meta de hoy cumplida" in
-  `starText`, with the check icon. A later session the same day does not repeat it.
-- **Milestones (7, 30, 100 and 365 days):** the streak count pops in (`springPop`; shown at once with reduce motion) and
-  the line names the milestone. The haptic stays the one "session complete" haptic (§7): a milestone never adds a second.
-  Lyra celebrates here when her art exists (§10); until then the line and the flame carry the moment, and no
-  placeholder is added for it.
-- A second session on a day already counted shows the same strip and "Racha: N días", with no animation.
-- The block is part of the results' one centered block and is read by a screen reader as one sentence ("Racha de 4 días.
-  Esta semana: lunes, martes, miércoles, jueves").
+**3. The summary.** On the theme's page (`background`, as Palabras; only the constellation card is night), **always**, with
+the buttons pinned at the bottom. From the top, leaving out what is zero or absent (the day's goal is not repeated here,
+and when reviews come back is not shown: Lars, 2 December 2026):
 
-**The reminder offer (decided by Lars, 27 November 2026):** on the results of the first finished session after the
-reminder exists (onboarding's first session included), a card under the streak block: "¿Te recuerdo cada día?" in
-`bodyStrong`, one `caption` line ("Un aviso a la hora en que sueles estudiar. Puedes cambiarlo en Ajustes."), a
-`secondary` "Sí, recuérdame" and a `ghost` "Ahora no". "Listo" stays the screen's one primary button. Yes asks the
-system's permission and turns the reminder on if it is granted. Either answer, or leaving the results, ends the offer
-for good: it is shown once, never again, and not at all to someone who already turned the reminder on in Ajustes.
+- A `label` with the session's name ("Sesión completa", "Repaso completo") and the heading "Ganaste hoy" in `display`;
+  when nothing was gained, the heading is the session's name and the label is left out. The practice note of a Repaso
+  stays under the heading.
+- **What was gained:** up to two tiles side by side (`radiusLg`): the **new words** (the number in `heroNumber` and "palabras
+  nuevas", on `primarySoft`) and the words that **moved up a state** ("subieron de estado", `familiarText`, on
+  `surfaceSunken`).
+- **The constellation:** a night card (`sky`, `radiusLg`) with the part's chip and its preview (§9, "Inside a group,
+  redesigned"), **bigger than elsewhere (2.5:1, stars a little larger)** since it is the moment the summary is about, and since
+  a session of only new words leaves little else (Lars, 2 December 2026). The stars the session brightened light one by one, in the order the words were first answered, each
+  taking a step of `duration.slow`, the whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); a small
+  constellation's lines are drawn together when its last star lights (lines are earned, §9). Tapping the card jumps to the
+  end; reduce motion shows the end at once; the 22 ms watchdog ends it early. The part shown is the one the session
+  brightened most, or the one being studied when that ties. If the sky cannot be read, the card is left out.
+- **How near the part is to its key** (decided with Lars, 2 December 2026): a card with "Faltan 12 palabras para la
+  llave" and its bar, for the part shown, left out when it is finished or can earn none.
+- **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
+- The reminder offer when no streak screen carried it.
+- **Buttons**, pinned in a row, **large** (64dp, `bodyStrong` type, the colors unchanged): "Otra sesión" (`secondary`;
+  "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a guided session (onboarding's first) has one, "Seguir".
+  Lars found the usual 56dp ones small to hit at the end of a session (2 December 2026).
+- No score ("7 de 10"), no streak block and no week strip: the streak has its screen. The summary scrolls above its
+  buttons at large text.
+
+**Contrarreloj's results** keep the single centered block they had (a night screen, §14 Contrarreloj, with its streak block
+and pills): this redesign does not touch them.
+
+**The reminder offer (decided by Lars, 27 November 2026; placed under the week of the streak screen, 2 December 2026):** on
+the results of the first finished session after the reminder exists (onboarding's first session included), a card:
+"¿Te recuerdo cada día?" in `bodyStrong`, one `caption` line ("Un aviso a la hora en que sueles estudiar. Puedes cambiarlo
+en Ajustes."), a `secondary` "Sí, recuérdame" and a `ghost` "Ahora no". Yes asks the system's permission and turns the
+reminder on if it is granted. Either answer, or leaving the results, ends the offer for good: it is shown once, never
+again, and not at all to someone who already turned the reminder on in Ajustes. It is on the streak screen when there is
+one, else on the summary.
 
 ### Learn
 
@@ -1675,12 +1723,10 @@ no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guil
   line saying so (studying is not affected); offline it works fully, since everything is on the phone.
 - The cards are not tappable and the screen has no buttons of its own in the first version.
 
-**On the session results:** a quest this session completed adds one gain pill: "Misión cumplida: Acierta 15 palabras", or
-"2 misiones cumplidas" when there are more, in its own row under the other pills, which appears as soon as it is
-worked out. An achievement earned here is a milestone like the streak's: its line pops in
-(`springPop`, at once with reduce motion) and the haptic stays the one "session complete" haptic (§7). With a streak
-milestone on the same results, only the streak pops and the achievement is a plain pill: never two milestones at once,
-and nothing is remembered to show later.
+**On the session results (since 2 December 2026):** what a session completed has its own screen, the missions screen (§14,
+Session results). **Contrarreloj's results** keep the pills described here: a quest a run completed is one pill, "Misión
+cumplida: Acierta 15 palabras", or "2 misiones cumplidas" when there are more; an achievement pops like the streak's
+milestone, and never two milestones at once.
 
 **Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"); progress never
 rests on the bar or a color alone (numbers and the check carry it); the numbers sit beside the bar, under the title, so
@@ -1744,7 +1790,7 @@ gems are above). Rules already fixed for them:
   flash.
   **Home's horizon** (§2; built 30 November 2026): check on the A22 both gradients for banding (the dark one is the
   likeliest), the lit card against each, the light mode status bar change while scrolling, the largest font, and the calm
-  and out cards. Open: whether the session results also get a light version, or stay night (today they stay night).
+  and out cards.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.

@@ -25,6 +25,11 @@ export async function loadPartsSky(db: SqlDatabase, now: Date): Promise<PartsSky
     groups: packs.flatMap((pack) => pack.groups),
     openPartIds: new Set(packs.flatMap(({ state }) => [...state.openPartIds])),
     finishedPartIds: new Set(packs.flatMap(({ state }) => [...state.finishedPartIds])),
+    toKey: new Map(
+      packs.flatMap(({ state }) =>
+        state.canEarnKey ? [...state.progress].filter(([partId]) => !state.finishedPartIds.has(partId)) : [],
+      ),
+    ),
     entries: buildEntries(words, cards, now, checks),
     taught: learned.filter((wordId) => !checked.has(wordId)),
     keys: packs.reduce((sum, { state }) => sum + state.keys, 0),

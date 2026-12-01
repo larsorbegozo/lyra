@@ -48,7 +48,11 @@ function openAtStart({ facts, learnedOn, firstAnswers }: QuestHistory, { from }:
   const learned = new Set([...learnedOn].filter(([, date]) => date < from).map(([wordId]) => wordId));
   return facts.packs.flatMap(({ groups, unlocks }) => {
     const before = unlocks.filter((unlock) => unlock.localDate < from);
-    const state = keyState(groups, before, { learned, firstAnsweredAt: firstAnsweredAt(firstAnswers, groups, from) });
+    const state = keyState(groups, before, {
+      learned,
+      waiting: new Set<string>(),
+      firstAnsweredAt: firstAnsweredAt(firstAnswers, groups, from),
+    });
     return groups
       .flatMap((group) => group.parts)
       .filter((part) => state.openPartIds.has(part.id))
@@ -125,8 +129,11 @@ export function achievements(history: QuestHistory): Achievement[] {
   return ACHIEVEMENTS.map((template) => ({ ...template, ...measure(history[template.metric], template.target, always) }));
 }
 
+/** A quest that was completed, whether it was the day's or the week's, and how far it was when the session began. */
+export type CompletedQuest = Quest & { period: 'daily' | 'weekly'; from: number };
+
 export interface Completed {
-  quests: Quest[];
+  quests: CompletedQuest[];
   achievements: Achievement[];
 }
 
@@ -138,8 +145,17 @@ export function newlyCompleted(before: QuestHistory, after: QuestHistory, date: 
     const had = done(of(before));
     return of(after).filter(({ id, completedOn }) => completedOn !== null && !had.has(id));
   };
+  const tagged = (period: CompletedQuest['period'], of: (history: QuestHistory) => Quest[]): CompletedQuest[] =>
+    added(of).map((quest) => ({
+      ...quest,
+      period,
+      from: of(before).find(({ id }) => id === quest.id)?.progress ?? 0,
+    }));
   return {
-    quests: added((history) => [...dailyQuests(history, date), ...weeklyQuests(history, date)]),
+    quests: [
+      ...tagged('daily', (history) => dailyQuests(history, date)),
+      ...tagged('weekly', (history) => weeklyQuests(history, date)),
+    ],
     achievements: added(achievements),
   };
 }

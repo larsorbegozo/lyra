@@ -148,7 +148,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
           if (session !== null) {
             [previousRecord] = await loadRecords(db, [runCategory(timed, format, run.words)], session.id);
             // A run's answers are unrated, so it never reaches the daily goal: only its streak is shown.
-            day = { ...(await loadDayResult(db, session)), goalReached: false };
+            day = await loadDayResult(db, session);
           }
         } catch (error) {
           console.error('The finished run could not be recorded or read back.', error);

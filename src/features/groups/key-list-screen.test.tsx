@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -8,6 +8,7 @@ import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
+import { localDateOf } from '@/core/time/local-date';
 import { renderThemed } from '@/ui/render-themed';
 
 import { KeyListScreen } from './key-list-screen';
@@ -74,6 +75,18 @@ async function learn(db: SqlDatabase, wordIds: readonly string[]) {
   }
 }
 
+/** Answers these words right today, once: not learned, and not until another day. */
+async function answerToday(db: SqlDatabase, wordIds: readonly string[]) {
+  for (const wordId of wordIds) {
+    await db.runAsync(
+      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+         answered_at, local_date, device_id, target_language, learner_language, pack_version)
+       VALUES (?, ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
+      [`today-${wordId}`, wordId, new Date().toISOString(), localDateOf(new Date()), pack.targetLanguage, pack.learnerLanguage, pack.version],
+    );
+  }
+}
+
 const card = (name: RegExp) => screen.getByRole('radio', { name });
 const sources = (db: SqlDatabase) =>
   db.getAllAsync<{ part_id: string; source: string }>(
@@ -97,7 +110,8 @@ describe('KeyListScreen', () => {
     expect(screen.getByLabelText('1 llave')).toBeOnTheScreen();
     expect(screen.getByText('Una llave abre la parte siguiente de cualquier grupo.')).toBeOnTheScreen();
     // No word counts anywhere.
-    expect(screen.queryByText(/\d+ palabras?/)).toBeNull();
+    // The parts to open show no word counts; only the parts on their way do.
+    for (const radio of screen.getAllByRole('radio')) expect(within(radio).queryByText(/\d+ palabras?/)).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir con 1 llave' }));
     const opened = `${packId}/${suggested!.parts[1]!.id}`;
@@ -170,13 +184,67 @@ describe('KeyListScreen', () => {
     expect(open.has(opened)).toBe(true);
   });
 
-  it('says there is nothing to open without a key or a free pick', async () => {
+  it('shows 0 keys and the closest part first, large, with the others as tiles', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    // Two words of the second group's part learned: it is closer to its key than the first group's.
+    await learn(db, secondSuggested!.parts[0]!.wordIds.slice(0, 2));
+    await renderThemed(<KeyListScreen />);
+    expect(await screen.findByText('0 llaves')).toBeOnTheScreen();
+    expect(screen.getByText('Termina una parte para ganar una')).toBeOnTheScreen();
+    expect(screen.getByText('La más cerca')).toBeOnTheScreen();
+    expect(screen.queryByRole('radio')).toBeNull();
+    const parts = screen.getAllByRole('button', { name: /^Ver / });
+    expect(parts.length).toBeGreaterThanOrEqual(2);
+    expect(parts[0]).toHaveAccessibleName(new RegExp(`^Ver ${secondSuggested!.title}, parte 1\\.`));
+    await fireEvent.press(parts[0]!);
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/group',
+      params: { id: `${packId}/${secondSuggested!.id}`, part: expect.any(String) },
+    });
+  });
+
+  it('says what was answered right today counts from another day, and what to do', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    // The part closest to a key (the fewest words needed; the pack's order breaks a tie), every word it needs answered
+    // right today only: all of it waits for tomorrow.
+    const starters = pack.starterGroupIds.map((id) => pack.groups.find((group) => group.id === id)!.parts[0]!);
+    const wordsNeeded = (part: (typeof starters)[number]) => Math.ceil(part.wordIds.length * 0.8);
+    const nearest = starters.reduce((best, part) => (wordsNeeded(part) < wordsNeeded(best) ? part : best));
+    await answerToday(db, nearest.wordIds.slice(0, wordsNeeded(nearest)));
+    await renderThemed(<KeyListScreen />);
+    expect(
+      await screen.findByText(
+        `Para obtener la llave, responde correctamente mañana ${wordsNeeded(nearest)} de las palabras que acertaste hoy.`,
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(`${wordsNeeded(nearest)} mañana`)).toBeOnTheScreen();
+  });
+
+  it('asks only for the words still missing when more than that were answered right today', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
+    const missing = 2;
+    const wordsNeeded = Math.ceil(part.wordIds.length * 0.8);
+    // All but two of the needed words learned, and six more answered right today: two are missing, however many wait.
+    await learn(db, part.wordIds.slice(0, wordsNeeded - missing));
+    await answerToday(db, part.wordIds.slice(wordsNeeded - missing, wordsNeeded - missing + 6));
+    await renderThemed(<KeyListScreen />);
+    expect(
+      await screen.findByText(`Para obtener la llave, responde correctamente mañana ${missing} de las palabras que acertaste hoy.`),
+    ).toBeOnTheScreen();
+  });
+
+  it('explains how a key is earned in a sheet from below', async () => {
     const db = await database();
     await chooseSuggested(db);
     await renderThemed(<KeyListScreen />);
-    expect(
-      await screen.findByText('Ahora no hay nada que abrir. Termina una parte para ganar una llave.'),
-    ).toBeOnTheScreen();
-    expect(screen.queryByRole('radio')).toBeNull();
+    await fireEvent.press(await screen.findByRole('button', { name: '¿Cómo se gana una llave?' }));
+    expect(screen.getByText('Cada parte que terminas te da una llave.')).toBeOnTheScreen();
+    expect(screen.getByText(/dos días distintos/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Entendido' }));
+    await waitFor(() => expect(screen.queryByText('Cada parte que terminas te da una llave.')).toBeNull());
   });
 });

@@ -60,7 +60,8 @@ async function openWith(install: boolean, guided?: GuidedSession, startsAt?: num
 async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
   const words = await listWords(db, 1000);
   for (let step = 0; step < 200; step += 1) {
-    if (screen.queryByText(done)) return;
+    // The streak screen is the first of the results; the summary is titled by `done`.
+    if (screen.queryByText(done) || screen.queryByLabelText(/^(Racha de|Día 1)/)) return;
     const next = screen.queryByRole('button', { name: 'Seguir' });
     if (next) {
       await fireEvent.press(next);
@@ -119,10 +120,15 @@ describe('StudySessionScreen', () => {
 
     await playThrough(db);
 
-    expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} de ${DEFAULT_SESSION_SIZE} a la primera.`)).toBeOnTheScreen();
-    // Every word of this first session was new; the results show the part being studied, its stars lit.
+    // The results come in order. First the streak screen: the day now counts, and it is the first line of the streak.
+    expect(screen.getByLabelText(/^Día 1\. Todo empieza en algún sitio\. Esta semana: /)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    // Then the missions screen: the first finished session is an achievement, and the first quests of the day.
+    expect(await screen.findByLabelText(/^Logro\. /)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    // Then the summary. Every word of this first session was new; it shows the part being studied, its stars lit.
     const firstPart = FIRST_LESSON_PART;
-    expect(screen.getByText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
+    expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
     expect(
       screen.getByRole('image', {
         name: new RegExp(`^${firstPart.groupTitle}, parte ${firstPart.number}: \\d+ de ${firstPart.wordIds.length} estrellas encendidas$`),
@@ -131,11 +137,8 @@ describe('StudySessionScreen', () => {
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
-    // The day now counts: the first line of the streak, and the goal of 20 answers is met.
-    expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
-    expect(screen.getByLabelText(/^Día 1\. Todo empieza en algún sitio\. Esta semana: /)).toBeOnTheScreen();
-    // The first finished session is an achievement, said once it is worked out.
-    expect(await screen.findByText(/^Logro: Primera sesión$|logros nuevos$/)).toBeOnTheScreen();
+    // The day's goal is not repeated on the summary.
+    expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
     // The finished session is recorded, which is what counts the day.
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([
       expect.objectContaining({ answers: DEFAULT_SESSION_SIZE }),
@@ -153,6 +156,8 @@ describe('StudySessionScreen', () => {
     expect(guided.onClose).toHaveBeenCalled();
 
     await playThrough(db);
+    // Past the streak and missions screens, to the summary.
+    while (!screen.queryByText('Sesión completa')) await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(await listReviewEvents(db)).toHaveLength(3);
     expect(guided.onResults).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: 'Listo' })).toBeNull();
@@ -222,9 +227,10 @@ describe('Repaso', () => {
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
     await renderThemed(<StudySessionScreen plan={{ kind: 'repaso', groupId: null }} />);
     await playThrough(db, 'Repaso completo');
+    // It is the first session of the day, so its streak screen comes first, and the summary after it.
+    while (!screen.queryByText('Repaso completo')) await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
 
     expect(screen.queryByText('Palabra nueva')).toBeNull();
-    expect(screen.getByLabelText('2 de 2 a la primera.')).toBeOnTheScreen();
     expect(
       screen.getByText('Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.'),
     ).toBeOnTheScreen();

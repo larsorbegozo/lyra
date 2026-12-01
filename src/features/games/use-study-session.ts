@@ -44,8 +44,6 @@ export type StudyPhase =
    */
   | {
       kind: 'results';
-      correct: number;
-      total: number;
       summary: SessionSummary | null;
       day: DayResult | null;
       practiceOnly: boolean;
@@ -102,6 +100,25 @@ async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
   }
 }
 
+/** How long the results wait for the quests a session completed, before they go on without them. */
+const COMPLETED_WAIT_MS = 1500;
+
+/** The quests and achievements a session completed, or null when working it out fails or takes too long. */
+async function completedWithin(db: SqlDatabase, session: FinishedSession): Promise<Completed | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const late = new Promise<null>((resolve) => {
+      timer = setTimeout(() => resolve(null), COMPLETED_WAIT_MS);
+    });
+    return await Promise.race([loadCompleted(db, session), late]);
+  } catch (error) {
+    console.error('The quests the session completed could not be worked out.', error);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Runs an Aprender session or a Repaso (design/DESIGN.md §14): plans rounds from the session queue, introduces new
  * words, saves each first attempt through the session runner and ends on the results. The screen only renders the phase.
@@ -146,21 +163,22 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     } catch (error) {
       console.error('The finished session could not be recorded or read back.', error);
     }
-    const answers = [...state.firstAnswers.values()];
     const asked = [...state.firstAnswers.keys()];
-    const read = state.skyBefore === null ? null : await readSky(db);
+    // Worked out with the sky, since a screen of its own comes before the summary when a session completed something.
+    const [read, completed] = await Promise.all([
+      state.skyBefore === null ? null : readSky(db),
+      recorded === null ? null : completedWithin(db, recorded),
+    ]);
     // A Repaso has no part being studied: with nothing brightened, it shows the part of the first word it asked.
     const skyAfter = read !== null && plan.kind === 'repaso' ? focusOnWord(read, asked[0]) : read;
     const summary =
       state.skyBefore === null || skyAfter === null ? null : summarizeSession(state.skyBefore, skyAfter, asked);
     const results: StudyPhase = {
       kind: 'results',
-      correct: answers.filter(Boolean).length,
-      total: answers.length,
       summary,
       day,
       practiceOnly: asked.some((wordId) => state.practiceOnly.has(wordId)),
-      completed: null,
+      completed,
     };
     setPhase(results);
     // A streak milestone has its own, brighter phrase; either way there is one haptic.
@@ -168,15 +186,6 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();
-    // After the results are up: working this out reads every answer, and they must not wait for it. Only the results
-    // it was worked out for take it, not those of a session started meanwhile.
-    if (recorded === null) return;
-    try {
-      const completed = await loadCompleted(db, recorded);
-      setPhase((now) => (now === results ? { ...results, completed } : now));
-    } catch (error) {
-      console.error('The quests the session completed could not be worked out.', error);
-    }
   }, [db, plan]);
 
   const advance = useCallback(() => {

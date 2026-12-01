@@ -34,6 +34,8 @@ const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
 export interface PartProgress {
   done: number;
   needed: number;
+  /** Words not yet learned that were answered right today: they count once they are answered right on another day. */
+  waiting: number;
 }
 
 export interface KeyState {
@@ -84,6 +86,8 @@ export function learnedDates(
 export interface PackHistory {
   /** The words learned: answered right on LEARNED_DATES local dates. */
   learned: ReadonlySet<string>;
+  /** The words answered right on one day only, and that day is today: not learned yet, and not until another day. */
+  waiting: ReadonlySet<string>;
   /** When the pack's first rated answer was given (UTC, ISO 8601), or null before any. */
   firstAnsweredAt: string | null;
 }
@@ -91,7 +95,7 @@ export interface PackHistory {
 export function keyState(
   groups: readonly GroupParts[],
   unlocks: readonly PartUnlock[],
-  { learned, firstAnsweredAt }: PackHistory,
+  { learned, waiting, firstAnsweredAt }: PackHistory,
 ): KeyState {
   // Two offline devices may open the same part: it counts once, as its earliest unlock says.
   const openedBy = new Map<string, UnlockSource>();
@@ -120,7 +124,11 @@ export function keyState(
   const progress = new Map(
     open.map((part) => [
       part.id,
-      { done: part.wordIds.filter((id) => learned.has(id)).length, needed: wordsToFinish(part.wordIds.length) },
+      {
+        done: part.wordIds.filter((id) => learned.has(id)).length,
+        needed: wordsToFinish(part.wordIds.length),
+        waiting: part.wordIds.filter((id) => waiting.has(id)).length,
+      },
     ]),
   );
   const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
