@@ -1,13 +1,16 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { prepareAppDatabase } from '@/data/database';
 import type { AppDatabase } from '@/data/database';
 import { loadPreferences, loadThemeChoice } from '@/data/settings-repository';
 import { prepareFeedback, setFeedbackEnabled } from '@/ui/feedback';
-import { applyThemeChoice } from '@/ui/theme';
+import { applyThemeChoice, space, useTheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
+
+import { useRevealApp } from './splash';
 
 type StartupState = { status: 'loading' } | { status: 'failed' } | { status: 'ready'; app: AppDatabase };
 
@@ -23,6 +26,7 @@ export function useDatabase(): AppDatabase {
 /** Prepares the database (schema and bundled packs) before any screen that needs words is shown. */
 export function DatabaseProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const [state, setState] = useState<StartupState>({ status: 'loading' });
 
   useEffect(() => {
@@ -55,16 +59,20 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // There is no screen to wait for: say so at once.
+  useRevealApp(state.status === 'failed');
+
   if (state.status === 'ready') {
     return <DatabaseContext.Provider value={state.app}>{children}</DatabaseContext.Provider>;
   }
   return (
-    <View style={styles.container}>
-      <Text>{t(state.status === 'failed' ? 'startup.failed' : 'startup.loading')}</Text>
+    // The splash covers this, except when the start fails or takes longer than the splash waits.
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ThemedText variant="body">{t(state.status === 'failed' ? 'startup.failed' : 'startup.loading')}</ThemedText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.s6 },
 });

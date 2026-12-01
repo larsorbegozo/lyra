@@ -10,7 +10,7 @@ import { FIRST_LESSON_PART } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
-import { SkyCard } from './sky-card';
+import { SkyCard, useSkyCard } from './sky-card';
 
 jest.mock('@/features/startup/database-provider', () => ({
   useDatabase: jest.fn(),
@@ -24,6 +24,11 @@ jest.mock('expo-router', () => {
     useIsFocused: () => true,
   };
 });
+
+/** The card with its own data, as Home puts them together. */
+function Subject() {
+  return <SkyCard loaded={useSkyCard(useDatabase().db)} />;
+}
 
 const taught = FIRST_LESSON_PART;
 
@@ -54,7 +59,7 @@ describe('SkyCard', () => {
 
   it('shows the part being studied on Home and opens the sky when pressed', async () => {
     await database(2);
-    await renderThemed(<SkyCard />);
+    await renderThemed(<Subject />);
     const card = await screen.findByRole('button', {
       name: `${taught.groupTitle}, parte ${taught.number}: 2 de ${taught.wordIds.length} estrellas encendidas. Toca para abrir tu cielo.`,
     });
@@ -72,7 +77,7 @@ describe('SkyCard', () => {
     const db = createTestDatabase();
     await migrate(db);
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-    await renderThemed(<SkyCard />);
+    await renderThemed(<Subject />);
     expect(screen.queryByRole('button')).toBeNull();
   });
 });

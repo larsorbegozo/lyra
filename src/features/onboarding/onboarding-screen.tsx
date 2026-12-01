@@ -22,6 +22,7 @@ import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { PlacementScreen } from '@/features/placement/placement-screen';
 import { useDatabase } from '@/features/startup/database-provider';
+import { useRevealApp } from '@/features/startup/splash';
 import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -254,6 +255,8 @@ function resumeAt(done: boolean, level: StartLevel | null, size: SessionSize | n
 export function OnboardingScreen() {
   const { db } = useDatabase();
   const [start, setStart] = useState<Start | null>(null);
+  // The first screen of someone who has not started: the splash gives way once there is a step to show.
+  useRevealApp(start !== null);
 
   useEffect(() => {
     let active = true;

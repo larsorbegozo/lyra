@@ -978,6 +978,17 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 6. **No right/wrong during the test**, only the result at the end.
 7. **Learners who already chose "Sé algo"** are offered the test once on Home ("Nueva: prueba de nivel").
 
+### Start-up (cold start; asked by Lars, 30 November 2026)
+
+The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
+has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
+someone who has not started, the onboarding step is known. Nothing is seen popping in or pushing other things down.
+
+It never hangs: 3 s after the fonts are ready the splash goes whatever the state, and what is underneath shows as it
+loads (the loading line on the app's background, then Home's own loading states). If the database cannot be prepared,
+the splash goes at once so the message can be read. Returning to Home is not part of this: it keeps what it showed and
+changes only what is new.
+
 ### Home (Inicio)
 
 From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
