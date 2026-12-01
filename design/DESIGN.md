@@ -629,7 +629,7 @@ is ready, and nothing waits on it.
   longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
-- Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9), the one
+- Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
   of the splash (§14, Start-up) and the app icon (§5), so the app opens on one shape (asked by Lars, 30 November 2026; it
   was a five-pointed star).
 
