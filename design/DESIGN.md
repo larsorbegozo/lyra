@@ -125,8 +125,9 @@ carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts`
 
 ### Night screens (decided with Lars, 27 November 2026)
 
-The screens where the learner's sky is the point are **night screens**: Constelación and the session results (and Home
-until 30 November 2026, when it took the horizon below). On them the whole screen is the sky, in light mode too, instead of
+The screens where the learner's sky is the point are **night screens**: the session results and the full-screen sky of a
+part (§9) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
+it took the horizon below). On them the whole screen is the sky, in light mode too, instead of
 a sky card on paper:
 
 - The screen renders with the **dark palette whatever the theme** (a theme scope around the screen), on `sky` instead of
@@ -142,7 +143,7 @@ a sky card on paper:
 - Every other screen (games, Palabras, Ajustes, Cuenta) keeps following the theme. Leaving a night screen for a game is the
   usual screen transition; in light mode it goes from night to paper, so that transition is checked on the phone.
 - Words on a night screen are content in `text` and `textMuted` of the dark palette; nothing on it uses the light palette.
-- **Built 27 November 2026:** Home (a night screen until the horizon), Constelación and the session results. The results
+- **Built 27 November 2026:** Home (a night screen until the horizon), Constelación (removed 2 December 2026) and the session results. The results
   are a phase of the study screen, which is paper in light mode, so when they appear the night sky fades in over it
   (`duration.base`, an opacity fade that reduce motion keeps) as the results fade in.
 
@@ -508,22 +509,9 @@ to go on. Four things say so, none of them a price or a prompt to buy (🔒 abov
 What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
 the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
 
-**The language sky** (a night screen, replaces Constelación's chapter pager)
-
-- The sky is the language: its title is the language's name, and **each star is a group**, named under it. "A word is a
-  star" holds inside a group.
-- A group's star grows with the share of its words **learned** (right on two different days, as for keys). Shape and size
-  change with color, so no state rests on color alone (§15):
-
-  | Group | Star |
-  | --- | --- |
-  | Not opened | Faint outline, name muted |
-  | Opened | Small lilac point |
-  | At least half learned | Light blue four-pointed star |
-  | At least 80% learned | Large gold star |
-  | All learned | Gold star with an **orbit**: a thin tilted gold ring around it, with a small `starlight` point on the ring |
-
-- Pressing a star opens its group. The learner's key count sits in the header while they hold one.
+**The language sky was taken out (decided by Lars, 2 December 2026).** The screen with one star per group, reached from
+Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now, and Home opens the group being
+studied. The key chip and the spend-a-key list (below) do not depend on it.
 
 **Inside a group**
 
@@ -603,12 +591,9 @@ replaces the layout of "Inside a group" above; its key rules stay.
   una parte abierta para ganar una llave." when it is next in order, or "Cerrada. Las partes se abren en orden."
 - A group with studied words but no open part (only history from before parts existed) therefore has no Repasar here;
   its words still come up in Aprender and Home's Repaso.
-- Home's sky card and the session results keep their constellation and layout (§9).
+- Home's sky card and the session results draw the same preview (§14, Home and Session results).
 - Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
   at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
-
-**Left for later (Lars, 1 December 2026):** Home's sky card and the session results lay the same part out differently from
-this preview; whether they should use the left-to-right order too.
 
 **Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
 28 November 2026)
@@ -649,40 +634,24 @@ this preview; whether they should use the left-to-right order too.
   closes the list and spends nothing. Both stay pinned under the list, which scrolls (a pack has about 20 groups). Opening goes to the group, on the part just opened. If it can no longer be opened,
   "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
 - With nothing to open: "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
-- **Ways in:** the `KeyChip` on the language sky and on Home (left of the streak, while the learner holds a key; at the
-  largest text sizes Home's chips wrap under the name instead of leaving the screen; both say
-  "1 llave. Elegir qué abrir" to a screen reader); on the language sky, a panel with "Elegir qué abrir" while a learner
-  who never chose has free picks; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
+- **Ways in:** the `KeyChip` on Home (left of the streak, while the learner holds a key; at the largest text sizes Home's
+  chips wrap under the name instead of leaving the screen; it says "1 llave. Elegir qué abrir" to a screen reader); on
+  Aprender's "Abrir una parte" button (Making keys visible, above), which also serves a learner with free picks left; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
   session earned one (not in onboarding's first session, which cannot earn one). From the results, the list replaces the
   results, so closing it goes back to Home.
 - The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
 
 **Decided (Lars, 27 November 2026)**
 
-- A group's star never dims. It records words learned, which is never undone, as keys are never taken back. This is the
-  one exception to "dims when the word is forgotten" above: word stars still dim, inside their group.
-- Home's sky card and the session results show the **part being studied**, not the language sky.
+- Home's sky card and the session results show the **part being studied** (the language sky they were once opposed to was
+  taken out, 2 December 2026).
 - The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
 
-**The language sky, built (27 November 2026; seen in the iOS simulator, not yet on the A22):** `src/features/constellation/sky-screen.tsx`.
-
-- The title is the language's name (from `languages.<code>` in the interface text); the key count (`KeyChip`, a key and a
-  number) sits in the header and is left out at zero. Each star is a button with its name under it, two lines at most; a
-  screen reader says the whole name and the stage ("Verbos. Casi toda aprendida"), never a word count.
-- Stars sit on a loose grid of three columns (a seeded nudge keeps it from reading as a table), in the pack's order. At a
-  system text scale above 1.3 it is two columns, above 2 one, so a name is never split inside a word.
-- Stage by share of learned words: faint outline (not opened, name muted); small lilac point (opened: a part is open or
-  a word learned); light blue four-pointed star (at least half); gold star with four long and four short points (at least
-  80%); that star inside a tilted gold orbit with a `starlight` point (all learned). `src/ui/group-star.tsx`.
-- One Skia canvas for every star (20 with the first pack); the names and the 48dp+ buttons are ordinary views over it. Nothing
-  animates.
-- Home's sky card and the session results show the **part being studied** (built 28 November 2026): of the open parts not
-  finished, the one with the word most recently taught, else the first of them, else the last open part. The caption is
-  "Verbos · parte 2 · 3 de 25" on Home and "Verbos · parte 2" on the results; the results show the part the session
-  brightened most, or the part being studied when that ties. Pressing Home's card still opens the language sky.
-
-**To check on the A22:** the orbit star at its real size, and the language sky within the §6 budget.
+**Home's sky card and the results show the part being studied** (built 28 November 2026): of the open parts not finished,
+the one with the word most recently taught, else the first of them, else the last open part. Redrawn on 2 December 2026
+as the preview of the group's screen (§9, "Inside a group, redesigned"): the part's small constellations from left to
+right, with a chip naming the group and the part. See §14, Home and Session results.
 
 ## 10. The mascot: Lyra
 
@@ -804,7 +773,7 @@ every state with real pack words, in light and dark.
   at first. A radio group for screen readers. A card can carry a short mark over its label (`badge`, a `starText`
   outline pill in `label` type, such as "Recomendado"); it is read first by a screen reader and never decides the choice.
 - **KeyChip:** the keys held: a `star` key and the count in a `surface` pill, at least 48dp. Pressable where it opens
-  the spend-a-key list (Home, the language sky); display only inside that list.
+  the spend-a-key list (Home); display only inside that list.
 - **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background and the stars of Home's horizon (§2): one still Skia canvas filling its
   parent behind the content, seeded per screen. Decoration: screen readers skip it.
@@ -1083,7 +1052,12 @@ one row tall. It replaces the layout above with, from top: header, constellation
 card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
 Inicio in the middle (§13).
 
-- **The constellation** takes the full content width (still 2.2:1, §9), with its soft glow (§2).
+- **The constellation** (redesigned with Lars, 2 December 2026; sketch "A. Franja de noche con el grupo"): a **chip** on
+  the night band names the part being studied, the group's icon and name in its tile color (§2, Tile tones) with
+  "Parte 2", and under it the part's **preview**: its small constellations from left to right, 3:1, on the band's own sky
+  with its soft glow (§2), drawn as on the group's screen (§9, "Inside a group, redesigned"). Pressing either opens the
+  group's screen on that part. A screen reader hears one button, "Verbos, parte 1: 2 de 20 estrellas encendidas. Toca
+  para abrir el grupo."; the chip is decoration. The caption with the count is gone: the chip says which part.
 - **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
   "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
   sides. What it looks like depends on the day (below).
@@ -1445,16 +1419,23 @@ phone starts at 20 again. Each segment reads as "20 respuestas al día" to a scr
   is taken away later in the phone's settings: the switch never reads on while nothing can sound.
 - These are choices for this phone only.
 
-### Constelación (the sky, built 25 November 2026)
+### Constelación (removed 2 December 2026)
 
-A night screen (§2). Reached by pressing the constellation on Home. Since 27 November 2026 it is the language sky (§9,
-"The language sky"): one star per group, which opens the group. It replaced a chapter pager.
+It was a night screen with one star per group, reached from Home. Palabras (§14 Learn) is the map of the groups now, and
+pressing the sky on Home opens the group being studied.
 
 ### Session results
 
 A night screen (§2). The chapter's constellation; the stars practiced in this session brighten one by one (`durationCelebrate`, skippable by tap,
 static with reduce motion). Then: accuracy, new words, words that moved up a state, when the next reviews are due, streak.
 Milestones get a bigger moment with Lyra celebrating. One action: "Listo" (and "Otra sesión" if more is available).
+
+**The constellation of the results, redrawn (2 December 2026, with Home's, §14):** a chip naming the group and the part
+(as on Home) over the part's **preview**, its small constellations from left to right (§9, "Inside a group, redesigned"),
+in place of the chapter's caption under the sky. The stars the session brightened still light one by one, in the order
+the words were first answered. A small constellation's lines are drawn **when its last star lights**, all together (they
+are those the session completed: lines are earned when all of a group's words are Familiar or better, §9); no line is
+drawn for a group the session did not complete.
 
 **Built 25 November 2026, as decided with Lars** (since 28 November 2026 a part, not a chapter, §9): the title ("Sesión completa"), the constellation with the chapter's title under
 it, then "N de M a la primera", "N palabras nuevas" and "N palabras avanzaron de estado" (a line with a count of 0 is left out);
@@ -1763,8 +1744,7 @@ gems are above). Rules already fixed for them:
   flash.
   **Home's horizon** (§2; built 30 November 2026): check on the A22 both gradients for banding (the dark one is the
   likeliest), the lit card against each, the light mode status bar change while scrolling, the largest font, and the calm
-  and out cards. Open: whether Constelación and the
-  session results also get a light version, or stay night (today they stay night).
+  and out cards. Open: whether the session results also get a light version, or stay night (today they stay night).
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.

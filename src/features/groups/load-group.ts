@@ -1,7 +1,6 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { STRIP_ASPECT, clusterLines, layoutStrip } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
 import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
@@ -11,7 +10,8 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
-import { buildEntries, knownWordIds } from '../vocabulary/word-entries';
+import { partSky } from '../constellation/part-sky';
+import { buildEntries } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
 export interface GroupPart {
@@ -72,21 +72,13 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       checks,
     );
     // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const clusters = layoutStrip(entries.map(({ word }) => word.id));
-    const places = new Map(clusters.flat().map((place) => [place.id, place]));
-    const stars = entries.map(({ word, state, due }): SkyStar => ({
-      id: word.id,
-      x: places.get(word.id)?.x ?? 0.5,
-      y: places.get(word.id)?.y ?? 0.5,
-      state,
-      due,
-    }));
+    const { stars, lines } = partSky(entries);
     return {
       id,
       open,
       entries: open ? entries : [],
       stars,
-      lines: open ? clusterLines(clusters, knownWordIds(entries), STRIP_ASPECT) : [],
+      lines: open ? lines : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,

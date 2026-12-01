@@ -35,7 +35,7 @@ function skyOf(
     parts: parts.map((part, index) => ({
       id: `p${index}`,
       groupId: 'g',
-      groupTitle: 'Group',
+      groupTitle: 'Group', groupColor: null, groupIcon: null,
       number: index + 1,
       entries: part.map(([id, state]) => ({ word: word(id), state, due: false, toCheck: false })),
       stars: part.map(([id, state], i) => ({ id, x: i / 10, y: 0.5, state, due: false })),

@@ -31,24 +31,29 @@ describe('revealSteps', () => {
     expect(revealSteps(before, after, ['a', 'b', 'elsewhere'])).toEqual([]);
   });
 
-  it('attaches the line the session added that ends at a star', () => {
-    const before = sky({ a: 1, b: 0, c: 0 }, []);
-    const after = sky({ a: 1, b: 1, c: 1 }, [['a', 'b'], ['b', 'c']]);
-    expect(revealSteps(before, after, ['b', 'c']).map((step) => step.line)).toEqual([['a', 'b'], ['b', 'c']]);
+  it('draws the lines of a small constellation the session completed with the last of its stars to light', () => {
+    const before = sky({ a: 1, b: 0, c: 0, d: 0 }, []);
+    const after = sky({ a: 1, b: 1, c: 1, d: 0 }, [['a', 'b'], ['b', 'c']]);
+    expect(revealSteps(before, after, ['c', 'b']).map((step) => [step.id, step.lines])).toEqual([
+      ['c', []],
+      ['b', [['a', 'b'], ['b', 'c']]],
+    ]);
   });
 
-  it('does not redraw a line that was already there, and gives the first star of a chapter no line', () => {
-    const before = sky({ a: 1, b: 1, c: 0 }, [['a', 'b']]);
-    const after = sky({ a: 2, b: 1, c: 1 }, [['a', 'b'], ['b', 'c']]);
-    expect(revealSteps(before, after, ['a', 'c']).map((step) => [step.id, step.line])).toEqual([
-      ['a', null],
-      ['c', ['b', 'c']],
+  it('does not redraw a line that was already there, and keeps two small constellations apart', () => {
+    const before = sky({ a: 1, b: 1, c: 0, d: 0, e: 0 }, [['a', 'b']]);
+    const after = sky({ a: 2, b: 1, c: 1, d: 1, e: 1 }, [['a', 'b'], ['c', 'd'], ['d', 'e']]);
+    expect(revealSteps(before, after, ['a', 'c', 'e', 'd']).map((step) => [step.id, step.lines])).toEqual([
+      ['a', []],
+      ['c', []],
+      ['e', []],
+      ['d', [['c', 'd'], ['d', 'e']]],
     ]);
   });
 
   it('starts every star at level 0 when the chapter had no sky before', () => {
     expect(revealSteps(undefined, sky({ a: 1 }), ['a'])).toEqual([
-      { id: 'a', from: { state: 'new', due: false }, to: { state: 'learning', due: false }, line: null },
+      { id: 'a', from: { state: 'new', due: false }, to: { state: 'learning', due: false }, lines: [] },
     ]);
   });
 
@@ -57,7 +62,7 @@ describe('revealSteps', () => {
     const before = sky({ a: 1 });
     const after: ChapterSky = { stars: [{ id: 'a', state: 'familiar', due: true }], lines: [] };
     expect(revealSteps(before, after, ['a'])).toEqual([
-      { id: 'a', from: { state: 'learning', due: false }, to: { state: 'familiar', due: true }, line: null },
+      { id: 'a', from: { state: 'learning', due: false }, to: { state: 'familiar', due: true }, lines: [] },
     ]);
   });
 

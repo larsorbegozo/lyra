@@ -26,7 +26,7 @@ interface Point {
   y: number;
 }
 
-/** A step with a line spends this share of its slot drawing the line, then lights the star in the rest. */
+/** A step with lines spends this share of its slot drawing them, then lights the star in the rest. */
 const LINE_SHARE = 0.5;
 
 /** How far, from 0 to 1, `value` has got between `from` and `to`. */
@@ -46,7 +46,7 @@ interface RevealedStarProps {
 
 /** A star that cross-fades from how bright it was to how bright it is now, after its line has been drawn. */
 function RevealedStar({ x, y, step, slot, progress, colors }: RevealedStarProps) {
-  const litFrom = slot.start + (step.line === null ? 0 : LINE_SHARE) * (slot.end - slot.start);
+  const litFrom = slot.start + (step.lines.length === 0 ? 0 : LINE_SHARE) * (slot.end - slot.start);
   const lit = useDerivedValue(() => between(progress.value, litFrom, slot.end));
   const dimmer = useDerivedValue(() => 1 - lit.value);
   return (
@@ -62,7 +62,7 @@ function RevealedStar({ x, y, step, slot, progress, colors }: RevealedStarProps)
 }
 
 interface RevealedLineProps {
-  /** An SVG path of the one line, from the star learned before to the one learned now. */
+  /** An SVG path of one line of the small constellation this step finishes. */
   path: string;
   slot: Slot;
   progress: SharedValue<number>;
@@ -71,7 +71,7 @@ interface RevealedLineProps {
   opacity: number;
 }
 
-/** A line that draws itself from the earlier star to the later one, in the first part of its step's slot. */
+/** A line that draws itself in the first part of its step's slot. */
 function RevealedLine({ path, slot, progress, color, width, opacity }: RevealedLineProps) {
   const lineEnd = slot.start + LINE_SHARE * (slot.end - slot.start);
   const drawn = useDerivedValue(() => between(progress.value, slot.start, lineEnd));
@@ -93,22 +93,24 @@ export function RevealedLines({
   width,
   opacity,
 }: RevealLayerProps & { width: number; opacity: number }) {
-  return reveal.steps.map((step, index) => {
-    const from = step.line === null ? undefined : points.get(step.line[0]);
-    const to = step.line === null ? undefined : points.get(step.line[1]);
-    if (from === undefined || to === undefined) return null;
-    return (
-      <RevealedLine
-        key={step.id}
-        path={`M${from.x} ${from.y} L${to.x} ${to.y}`}
-        slot={slotOf(index, reveal.steps.length)}
-        progress={reveal.progress}
-        color={colors.line}
-        width={width}
-        opacity={opacity}
-      />
-    );
-  });
+  return reveal.steps.flatMap((step, index) =>
+    step.lines.map(([fromId, toId]) => {
+      const from = points.get(fromId);
+      const to = points.get(toId);
+      if (from === undefined || to === undefined) return null;
+      return (
+        <RevealedLine
+          key={`${fromId}>${toId}`}
+          path={`M${from.x} ${from.y} L${to.x} ${to.y}`}
+          slot={slotOf(index, reveal.steps.length)}
+          progress={reveal.progress}
+          color={colors.line}
+          width={width}
+          opacity={opacity}
+        />
+      );
+    }),
+  );
 }
 
 /** The stars the session brightened, each lighting in its step. */

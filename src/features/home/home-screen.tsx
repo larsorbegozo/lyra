@@ -33,8 +33,8 @@ import type { Today } from './use-today';
 
 /** The key chip in words: the keys held, or how close the next one is. */
 function keyChipLabel({ keys, next, fresh }: HomeKeys, t: TFunction): string {
-  if (keys > 0) return t(fresh ? 'home.keysNew' : 'sky.keysButton', { count: keys });
-  if (next === null) return t('sky.keysButton', { count: 0 });
+  if (keys > 0) return t(fresh ? 'home.keysNew' : 'keys.chipLabel', { count: keys });
+  if (next === null) return t('keys.chipLabel', { count: 0 });
   return t('home.nextKey', { group: next.groupTitle, part: next.number, done: next.done, needed: next.needed });
 }
 

@@ -63,7 +63,7 @@ function KeyListContent() {
           keys > 0 ? (
             <KeyChip
               count={new Intl.NumberFormat(i18n.language).format(keys)}
-              accessibilityLabel={t('sky.keys', { count: keys })}
+              accessibilityLabel={t('keys.count', { count: keys })}
             />
           ) : undefined
         }
@@ -123,7 +123,7 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.s6 }]}>
         <View style={styles.intro}>
           {list.freePicks > 0 && (
-            <ThemedText variant="body">{t('sky.freePicks', { count: list.freePicks })}</ThemedText>
+            <ThemedText variant="body">{t('keys.freePicks', { count: list.freePicks })}</ThemedText>
           )}
           {list.keys > 0 && (
             <ThemedText variant="body" color="textMuted">

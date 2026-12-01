@@ -26,7 +26,6 @@ export async function loadPartsSky(db: SqlDatabase, now: Date): Promise<PartsSky
     openPartIds: new Set(packs.flatMap(({ state }) => [...state.openPartIds])),
     finishedPartIds: new Set(packs.flatMap(({ state }) => [...state.finishedPartIds])),
     entries: buildEntries(words, cards, now, checks),
-    learned,
     taught: learned.filter((wordId) => !checked.has(wordId)),
     keys: packs.reduce((sum, { state }) => sum + state.keys, 0),
   });

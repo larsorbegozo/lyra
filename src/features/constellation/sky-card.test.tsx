@@ -57,20 +57,20 @@ async function database(learn: number) {
 describe('SkyCard', () => {
   beforeEach(() => jest.mocked(router.push).mockClear());
 
-  it('shows the part being studied on Home and opens the sky when pressed', async () => {
+  it('shows the part being studied on Home as a chip and a strip, and opens the group on that part', async () => {
     await database(2);
     await renderThemed(<Subject />);
     const card = await screen.findByRole('button', {
-      name: `${taught.groupTitle}, parte ${taught.number}: 2 de ${taught.wordIds.length} estrellas encendidas. Toca para abrir tu cielo.`,
+      name: `${taught.groupTitle}, parte ${taught.number}: 2 de ${taught.wordIds.length} estrellas encendidas. Toca para abrir el grupo.`,
     });
-    // The caption repeats what the button's label already says, so a screen reader skips it.
-    expect(
-      screen.getByText(`${taught.groupTitle} · parte ${taught.number} · 2 de ${taught.wordIds.length}`, {
-        includeHiddenElements: true,
-      }),
-    ).toBeOnTheScreen();
+    // The chip repeats what the button's label already says, so a screen reader skips it.
+    expect(screen.getByText(taught.groupTitle, { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText(`Parte ${taught.number}`, { includeHiddenElements: true })).toBeOnTheScreen();
     await fireEvent.press(card);
-    expect(router.push).toHaveBeenCalledWith('/sky');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/group',
+      params: { id: expect.stringMatching(/^en:es\//), part: expect.stringMatching(/^en:es\//) },
+    });
   });
 
   it('shows nothing when no words are installed', async () => {

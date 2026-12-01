@@ -34,7 +34,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
     part: {
       id: 'p',
       groupId: 'g',
-      groupTitle: 'Casa',
+      groupTitle: 'Casa', groupColor: null, groupIcon: null,
       number: 2,
       entries: [
         { word: word('a'), state: 'learning', due: false, toCheck: false },
@@ -46,7 +46,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
       ],
       lines: [],
     },
-    steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, line: null })),
+    steps: Array.from({ length: steps }, () => ({ id: 'a', from: NEW, to: LEARNING, lines: [] })),
   },
 });
 
@@ -67,7 +67,8 @@ describe('SessionResults', () => {
     expect(screen.getByLabelText('7 de 10 a la primera.')).toBeOnTheScreen();
     expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
     expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
-    expect(screen.getByText('Casa · parte 2')).toBeOnTheScreen();
+    expect(screen.getByText('Casa', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText('Parte 2', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByRole('image', { name: 'Casa, parte 2: 1 de 2 estrellas encendida' })).toBeOnTheScreen();
   });
 
