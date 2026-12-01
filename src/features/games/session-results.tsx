@@ -130,7 +130,7 @@ function Notice({ icon, title, tone = 'starText' }: { icon: 'check' | 'stopwatch
   return (
     <View style={[styles.notice, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Icon name={icon} color={tone === 'starText' ? colors.star : colors.textMuted} size={size.iconMd} />
-      <ThemedText variant="bodyStrong" color={tone}>
+      <ThemedText variant="bodyStrong" color={tone} style={styles.noticeText}>
         {title}
       </ThemedText>
     </View>
@@ -184,6 +184,7 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row', gap: space.s2 },
   tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
   notice: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  noticeText: { flex: 1 },
   progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   bar: { flexDirection: 'row' },
   sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },
