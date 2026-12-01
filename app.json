@@ -32,20 +32,12 @@
           "backgroundColor": "#1C1A3A",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 128,
-          "dark": {
-            "backgroundColor": "#0A0918"
-          }
+          "dark": { "backgroundColor": "#0A0918" }
         }
       ],
       "expo-localization",
       "expo-sqlite",
-      [
-        "expo-audio",
-        {
-          "microphonePermission": false,
-          "recordAudioAndroid": false
-        }
-      ],
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }],
       "expo-asset"
     ],
     "experiments": {
