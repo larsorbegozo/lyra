@@ -109,8 +109,8 @@ A pack never stores a hex value. Each key has a vivid fill (cards, constellation
 Category color tints a pack's card, its constellation and the game background accent during a session of that pack. It
 never replaces `primary` on buttons and never carries meaning on its own (the pack name is always shown).
 
-**Tile tones** (group tiles in Palabras, §14 Learn; not built): each key also has a `tile` fill, paler than the vivid one,
-carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts` declares each pair when built.
+**Tile tones** (group tiles in Palabras, §14 Learn): each key also has a `tile` fill, paler than the vivid one,
+carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts` checks each pair.
 
 | Key | `tile` light / dark |
 | --- | --- |
@@ -1467,7 +1467,8 @@ translation, hint, example, both recordings), the `StateBadge` with when the wor
 "Próximo repaso: 12 dic", "Aún no la has estudiado" for a new word), and the history of its latest 30 answers (date, the
 game's name, and "Acierto" or "Fallo" with a check or an X). A game this version does not know shows its stored id. From a system font scale of 1.3 the badge sits under the words instead of beside them, so no word is split.
 
-**Palabras as group tiles (decided with Lars, 1 December 2026; not built).** It replaces the flat list as what Palabras
+**Palabras as group tiles (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
+on the A22).** It replaces the flat list as what Palabras
 opens on, because a list of every word read as generic and hard to find one's way in. The learner comes here mostly to
 look a word up, so search stays first.
 
@@ -1499,7 +1500,7 @@ look a word up, so search stays first.
   icon drawn per tile (one shared canvas if separate ones are slow).
 
 **The data:** each topic has a `color` (a category color key, §2) and an `icon` (a group icon key, §5). Both belong to the
-topic, not to a language pair, so they live in one language-agnostic content file that `npm run build:pack` writes into
+topic, not to a language pair, so they live in one language-agnostic content file (`content/topics.json`) that `npm run build:pack` writes into
 the pack's `groups`. A pack or app version without them, or with an unknown key, uses `cocoa` and a plain circle. A new
 pack version never moves a word or re-cuts a part (§9).
 

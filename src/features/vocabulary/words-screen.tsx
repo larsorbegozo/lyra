@@ -102,49 +102,58 @@ export function WordsScreen() {
           {t('words.failed')}
         </ThemedText>
       )}
-      {grouped && (
-        // Hidden rather than removed while the list shows, so it comes back where it was.
-        <ScrollView
-          ref={grid}
-          style={listing && styles.hidden}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
-          contentContainerStyle={[styles.grid, { paddingBottom: clearance }]}
-        >
-          <Sections tiles={palabras.tiles} />
-        </ScrollView>
-      )}
-      {listing && (
-        <FlatList
-          ref={list}
-          data={shown}
-          keyExtractor={(entry) => entry.word.id}
-          renderItem={({ item }) => <WordRow entry={item} group={palabras.groupOf.get(item.word.id)} />}
-          ItemSeparatorComponent={Separator}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
-          contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
-          ListFooterComponent={
-            closedMatches ? (
-              <ThemedText variant="body" color="textMuted" style={styles.footer}>
-                {t('words.closedMatches')}
-              </ThemedText>
-            ) : undefined
-          }
-          ListEmptyComponent={
-            closedMatches ? undefined : (
-              <View style={styles.empty}>
-                <ThemedText variant="body" color="textMuted">
-                  {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
+      <View style={styles.body}>
+        {grouped && (
+          // The list covers the grid instead of replacing it, so it comes back where it was. Not `display: 'none'`:
+          // the icons' canvases came back blank from it.
+          <View
+            style={styles.body}
+            accessibilityElementsHidden={listing}
+            importantForAccessibility={listing ? 'no-hide-descendants' : 'auto'}
+          >
+            <ScrollView
+              ref={grid}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+              contentContainerStyle={[styles.grid, { paddingBottom: clearance }]}
+            >
+              <Sections tiles={palabras.tiles} />
+            </ScrollView>
+          </View>
+        )}
+        {listing && (
+          <FlatList
+            ref={list}
+            style={[StyleSheet.absoluteFill, { backgroundColor: colors.background }]}
+            data={shown}
+            keyExtractor={(entry) => entry.word.id}
+            renderItem={({ item }) => <WordRow entry={item} group={palabras.groupOf.get(item.word.id)} />}
+            ItemSeparatorComponent={Separator}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+            contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
+            ListFooterComponent={
+              closedMatches ? (
+                <ThemedText variant="body" color="textMuted" style={styles.footer}>
+                  {t('words.closedMatches')}
                 </ThemedText>
-                {palabras.entries.length > 0 && (
-                  <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />
-                )}
-              </View>
-            )
-          }
-        />
-      )}
+              ) : undefined
+            }
+            ListEmptyComponent={
+              closedMatches ? undefined : (
+                <View style={styles.empty}>
+                  <ThemedText variant="body" color="textMuted">
+                    {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
+                  </ThemedText>
+                  {palabras.entries.length > 0 && (
+                    <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />
+                  )}
+                </View>
+              )
+            }
+          />
+        )}
+      </View>
     </View>
   );
 }
@@ -189,7 +198,7 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -space.s1, rowGap: space.s2 },
   halfRow: { width: '50%', paddingHorizontal: space.s1 },
   wholeRow: { width: '100%', paddingHorizontal: space.s1 },
-  hidden: { display: 'none' },
+  body: { flex: 1 },
   list: { flexGrow: 1, paddingHorizontal: screenGutter },
   separator: { height: space.s2 },
   footer: { paddingVertical: space.s4 },
