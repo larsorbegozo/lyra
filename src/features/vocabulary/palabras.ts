@@ -1,5 +1,5 @@
 // What Palabras shows (design/DESIGN.md §14, Learn): a tile per group, and the words a search or a filter may list.
-// A word of a closed part is never listed.
+// A word of a closed part is never listed unless the learner has already studied it: it is still reviewed.
 
 import { openableParts } from '@/core/keys';
 import { listCards } from '@/data/review-repository';
@@ -21,6 +21,8 @@ export interface GroupTile {
   icon: string | null;
   /** One per part, in order: whether it is open. */
   parts: boolean[];
+  /** A part is open, or a word was studied before parts existed: the tile shows its color and counts. */
+  started: boolean;
   /** Learned words, out of every word of the group. */
   learned: number;
   total: number;
@@ -32,7 +34,7 @@ export interface GroupTile {
 export interface Palabras {
   /** Every word, in teaching order. */
   entries: WordEntry[];
-  /** The ids of the words of closed parts. */
+  /** The ids of the words of closed parts never studied: no list shows them. */
   closed: ReadonlySet<string>;
   /** The group title of each word that has a group. */
   groupOf: ReadonlyMap<string, string>;
@@ -42,6 +44,7 @@ export interface Palabras {
 
 export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPack[]): Palabras {
   const due = new Set(entries.filter((entry) => entry.due).map((entry) => entry.word.id));
+  const studied = new Set(entries.filter((entry) => entry.state !== 'new').map((entry) => entry.word.id));
   const closed = new Set<string>();
   const groupOf = new Map<string, string>();
   const tiles = packs.flatMap(({ groups, state, learned }) => {
@@ -49,7 +52,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
     return groups.map((group): GroupTile => {
       const wordIds = group.parts.flatMap((part) => part.wordIds);
       for (const part of group.parts) {
-        if (!state.openPartIds.has(part.id)) for (const id of part.wordIds) closed.add(id);
+        if (!state.openPartIds.has(part.id)) for (const id of part.wordIds) if (!studied.has(id)) closed.add(id);
       }
       for (const id of wordIds) groupOf.set(id, group.title);
       return {
@@ -58,6 +61,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         color: group.color,
         icon: group.icon,
         parts: group.parts.map((part) => state.openPartIds.has(part.id)),
+        started: group.parts.some((part) => state.openPartIds.has(part.id)) || wordIds.some((id) => studied.has(id)),
         learned: wordIds.filter((id) => learned.has(id)).length,
         total: wordIds.length,
         due: wordIds.filter((id) => due.has(id)).length,

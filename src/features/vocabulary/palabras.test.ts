@@ -3,6 +3,7 @@ import type { PartUnlock } from '@/core/keys';
 
 import type { InstalledPack } from '../constellation/load-installed-packs';
 import { buildPalabras } from './palabras';
+import type { WordEntry } from './word-entries';
 
 const groups = [
   {
@@ -47,6 +48,14 @@ describe('buildPalabras', () => {
     const { closed, groupOf } = buildPalabras([], [pack(['p1'], [])]);
     expect([...closed].sort()).toEqual(['c', 'd']);
     expect(groupOf.get('d')).toBe('Ropa');
+  });
+
+  it('lists a studied word of a closed part, and shows its group as started', () => {
+    // A word studied before parts existed is still reviewed, so it can be looked up.
+    const studied = { word: { id: 'd' }, state: 'learning', due: true, toCheck: false } as WordEntry;
+    const { closed, tiles } = buildPalabras([studied], [pack(['p1'], [])]);
+    expect([...closed]).toEqual(['c']);
+    expect(tiles[1]).toMatchObject({ parts: [false], started: true, due: 1 });
   });
 
   it('has no tiles and hides nothing without groups', () => {

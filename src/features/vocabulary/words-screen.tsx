@@ -158,13 +158,13 @@ export function WordsScreen() {
   );
 }
 
-/** The groups with a part open, then the rest. A section with none is left out. */
+/** The groups started, then the rest. A section with none is left out. */
 function Sections({ tiles }: { tiles: readonly GroupTile[] }) {
   const { t } = useTranslation();
   const oneColumn = useWindowDimensions().fontScale >= ONE_COLUMN_FONT_SCALE;
   const sections = [
-    { title: t('words.studying'), tiles: tiles.filter((tile) => tile.parts.some(Boolean)) },
-    { title: t('words.toOpen'), tiles: tiles.filter((tile) => !tile.parts.some(Boolean)) },
+    { title: t('words.studying'), tiles: tiles.filter((tile) => tile.started) },
+    { title: t('words.toOpen'), tiles: tiles.filter((tile) => !tile.started) },
   ];
   return sections
     .filter((section) => section.tiles.length > 0)

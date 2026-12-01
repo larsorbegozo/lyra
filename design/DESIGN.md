@@ -1473,7 +1473,7 @@ opens on, because a list of every word read as generic and hard to find one's wa
 look a word up, so search stays first.
 
 - **Top to bottom:** the title, the `SearchField` with a filter button beside it, then the groups as a **grid of two
-  columns** of square tiles in two sections, *Estudiando* (a part open) and *Por abrir* (none open). A section with no
+  columns** of square tiles in two sections, *Estudiando* (started) and *Por abrir* (not yet). A section with no
   group is left out. Inside a section, groups keep the pack's order. No sideways scrolling: the tab swipe (§13) stays.
 - **A tile:** the group's name at the top left (up to three lines, never cut inside a word), its icon (§5, Group icons)
   at the bottom left, and one dot per part at the bottom right, filled for an open part and hollow for a closed one.
@@ -1481,13 +1481,16 @@ look a word up, so search stays first.
 - **An opened tile** is filled with its category color's `tile` tone (§2), with `onTile` ink. Above the dots it says
   "23 de 40": the group's learned words (right on two different days, as for keys, so the number never goes down) out of
   every word of the group, closed parts included. When words of the group are due, "Para repasar: 3" sits above that.
-- **A tile with no open part** has no fill: `surfaceSunken`, a dashed `border`, the name in `textMuted` and the icon as an
+- **A group with studied words counts as opened** (decided by Lars, 1 December 2026), even with no part open: it takes
+  the color, counts and *Estudiando*, and its dots stay hollow. Only history from before parts existed can do this.
+- **A tile with no open part and no studied word** has no fill: `surfaceSunken`, a dashed `border`, the name in `textMuted` and the icon as an
   outline in the category color. It shows a key and "Abrir" only while the learner holds a key or a free pick.
 - **Word counts (asked for by Lars, 1 December 2026):** an opened tile is the one place that shows a group's size. A tile
-  with no open part shows no number, and §9's rule holds everywhere else.
+  not started shows no number, and §9's rule holds everywhere else.
 - **Searching:** with text in the field, the grid gives way to the word list as built today (virtualized `ListRow`s), each
   row also naming its group. Clearing the field brings the grid back where it was.
-- 🔒 **A word of a closed part is never listed** (decided by Lars, 1 December 2026), neither by a search nor by a filter.
+- 🔒 **A word of a closed part never studied is never listed** (decided by Lars, 1 December 2026), neither by a search nor
+  by a filter. A studied one is always listed, since it is still reviewed.
   When only such words match, or some do, one line says "También hay coincidencias en partes cerradas.", naming none.
 - **Filtering:** the filter button shows and hides the `FilterChips` under the field. Any chip but *Todas* shows the word
   list instead of the grid; the button shows that a filter is on by its filled icon and its screen reader label, not by

@@ -11,24 +11,25 @@ import { ThemedText } from '@/ui/themed-text';
 import type { GroupTile } from './palabras';
 
 /**
- * One group in Palabras (design/DESIGN.md §14, Learn): its name, its icon, a dot per part and, once a part is open, its
- * learned words out of all of them. A group with no open part has no fill and shows no number. Opens the group.
+ * One group in Palabras (design/DESIGN.md §14, Learn): its name, its icon, a dot per part and, once started, its
+ * learned words out of all of them. A group not started has no fill and shows no number. Opens the group.
  */
 export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boolean }) {
   const { t } = useTranslation();
   const { colors, category, radius, size } = useTheme();
-  const open = tile.parts.some(Boolean);
+  const { started } = tile;
   // A color this version does not know reads as the plain one.
   const look = category[categoryColorKeys.find((key) => key === tile.color) ?? 'cocoa'];
-  const ink = open ? 'onTile' : 'textMuted';
+  const ink = started ? 'onTile' : 'textMuted';
   const openParts = tile.parts.filter(Boolean).length;
+  const canOpenFirst = openParts === 0 && tile.openable;
 
   const label = [
     tile.title,
-    open && t('words.tile.learnedLabel', { done: tile.learned, total: tile.total }),
+    started && t('words.tile.learnedLabel', { done: tile.learned, total: tile.total }),
     t('words.tile.parts', { open: openParts, count: tile.parts.length }),
-    open && tile.due > 0 && t('words.tile.dueLabel', { count: tile.due }),
-    !open && tile.openable && t('words.tile.openLabel'),
+    started && tile.due > 0 && t('words.tile.dueLabel', { count: tile.due }),
+    canOpenFirst && t('words.tile.openLabel'),
   ]
     .filter(Boolean)
     .join('. ');
@@ -42,7 +43,7 @@ export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boole
         styles.tile,
         square && styles.square,
         { borderRadius: radius.tile },
-        open
+        started
           ? { backgroundColor: look.tile, borderColor: look.tile }
           : { backgroundColor: colors.surfaceSunken, borderColor: colors.border, borderStyle: 'dashed' },
       ]}
@@ -51,21 +52,21 @@ export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boole
         {tile.title}
       </ThemedText>
       <View style={styles.foot}>
-        <GroupIcon name={tile.icon} color={open ? colors.onTile : look.fill} outline={!open} />
+        <GroupIcon name={tile.icon} color={started ? colors.onTile : look.fill} outline={!started} />
         <View style={styles.facts}>
-          {open && tile.due > 0 && (
+          {started && tile.due > 0 && (
             <ThemedText variant="caption" color={ink} style={styles.right}>
               {t('words.tile.due', { count: tile.due })}
             </ThemedText>
           )}
-          {open && (
+          {started && (
             <ThemedText variant="label" color={ink} style={styles.right}>
               {t('words.tile.learned', { done: tile.learned, total: tile.total })}
             </ThemedText>
           )}
-          {!open && tile.openable && (
+          {canOpenFirst && (
             <View style={styles.openMark}>
-              <Icon name="key" color={colors.textMuted} size={size.iconXs} />
+              <Icon name="key" color={colors[ink]} size={size.iconXs} />
               <ThemedText variant="label" color={ink}>
                 {t('words.tile.open')}
               </ThemedText>
