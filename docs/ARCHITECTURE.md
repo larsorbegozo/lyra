@@ -50,8 +50,7 @@ as versioned files from Supabase Storage.
 
 This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
 storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
-from open parts), the screen inside a group, which can spend a key, and the language sky (`/sky`, one star per group;
-`loadLanguageSky` reads `loadPackKeys` and the learned words). Choosing the starting groups is built too (onboarding; `openStarterParts`), and so is
+from open parts), the screen inside a group, which can spend a key (the language sky, `/sky`, was taken out on 2 December 2026). Choosing the starting groups is built too (onboarding; `openStarterParts`), and so is
 the spend-a-key list (`/keys`, below), and the placement test on parts. The pack still lists chapters, which only order
 the words ("Data"). What the
 learner sees is in `design/DESIGN.md` §9 ("Groups and keys").

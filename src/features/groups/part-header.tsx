@@ -2,17 +2,15 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { STRIP_ASPECT } from '@/core/constellation';
-import { Constellation } from '@/ui/constellation';
 import { GroupIcon } from '@/ui/group-icon';
 import { IconButton } from '@/ui/icon-button';
 import { ProgressBar } from '@/ui/progress-bar';
+import { StripConstellation } from '@/ui/strip-constellation';
 import { categoryKeyOf, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import type { Group, GroupPart } from './load-group';
 
-const PREVIEW_STAR_SCALE = 0.75;
 
 /**
  * The top of a group's screen (design/DESIGN.md §9, "Inside a group, redesigned"): back and the group's icon, its name,
@@ -82,12 +80,10 @@ function Preview({ group, groupId, index, part }: Omit<HeaderContentProps, 'outl
     <View style={[styles.sky, { backgroundColor: colors.sky, borderRadius: radius.lg }]}>
       {/* The sky is night in both modes. */}
       <ThemeProvider scheme="dark">
-        <Constellation
+        <StripConstellation
           faint={!part.open}
           stars={part.stars}
           lines={part.lines}
-          aspectRatio={STRIP_ASPECT}
-          starScale={PREVIEW_STAR_SCALE}
           accessibilityLabel={label}
         />
       </ThemeProvider>

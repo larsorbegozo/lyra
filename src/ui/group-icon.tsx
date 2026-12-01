@@ -40,8 +40,17 @@ const GRID = 48;
 const OUTLINE_WIDTH = 2.5;
 
 /** A group's decorative icon, solid or as an outline. The tile around it carries the label. */
-export function GroupIcon({ name, color, outline = false }: { name: string | null; color: string; outline?: boolean }) {
-  const side = sizes.groupIcon;
+export function GroupIcon({
+  name,
+  color,
+  outline = false,
+  size: side = sizes.groupIcon,
+}: {
+  name: string | null;
+  color: string;
+  outline?: boolean;
+  size?: number;
+}) {
   return (
     <Canvas
       style={{ width: side, height: side }}

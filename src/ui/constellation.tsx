@@ -84,7 +84,7 @@ export function Constellation({
 
   // While revealing, the stars and lines the session changed are animated and every other one is drawn as it is.
   const revealedStars = new Set(reveal?.steps.map((step) => step.id));
-  const revealedLines = new Set(reveal?.steps.flatMap((step) => (step.line === null ? [] : [lineKey(step.line)])));
+  const revealedLines = new Set(reveal?.steps.flatMap((step) => step.lines.map(lineKey)));
   const linePath = pathOf(lines.filter((line) => !revealedLines.has(lineKey(line))));
   const starColors = starColorsOf(colors);
   const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} look={star} colors={starColors} scale={starScale} />;

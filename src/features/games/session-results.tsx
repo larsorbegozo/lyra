@@ -3,10 +3,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Completed } from '@/core/quests';
-import { partLabel, partTitle } from '@/features/constellation/part-label';
+import { PartChip } from '@/features/constellation/part-chip';
+import { partLabel } from '@/features/constellation/part-label';
 import { Button } from '@/ui/button';
-import { Constellation } from '@/ui/constellation';
 import { Icon } from '@/ui/icon';
+import { StripConstellation } from '@/ui/strip-constellation';
 import { radius, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
@@ -66,7 +67,8 @@ export function SessionResults(props: SessionResultsProps) {
       {part !== undefined && (
         // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
         <Pressable onPress={skip} accessible={false} style={styles.hero}>
-          <Constellation
+          <PartChip part={part} />
+          <StripConstellation
             stars={part.stars}
             lines={part.lines}
             reveal={reveal}
@@ -98,11 +100,6 @@ export function SessionResults(props: SessionResultsProps) {
       {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
         <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
       )}
-      {part !== undefined && (
-        <ThemedText variant="caption" color="textMuted" style={styles.centered}>
-          {partTitle(t, part)}
-        </ThemedText>
-      )}
       {day !== null && <StreakBlock day={day} />}
       {offer}
       <View style={styles.actions}>{actions}</View>
@@ -133,7 +130,7 @@ function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean
 const styles = StyleSheet.create({
   block: { gap: space.s4 },
   centered: { textAlign: 'center' },
-  hero: { marginVertical: space.s4 },
+  hero: { gap: space.s2, marginVertical: space.s4 },
   score: { alignItems: 'center' },
   note: { marginTop: space.s2 },
   pills: pillRow,

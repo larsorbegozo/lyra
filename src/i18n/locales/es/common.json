@@ -45,6 +45,7 @@
     "failed": "No se pudieron preparar tus palabras. Cierra la app y vuelve a abrirla."
   },
   "home": {
+    "skyOpen": "{{label}}. Toca para abrir el grupo.",
     "learnTitle": "Aprender",
     "start": "Empezar",
     "counting": "Contando tus palabras…",
@@ -340,30 +341,6 @@
     "calendarLabel_one": "Actividad de las últimas {{weeks}} semanas: {{count}} día con respuestas",
     "calendarLabel_other": "Actividad de las últimas {{weeks}} semanas: {{count}} días con respuestas"
   },
-  "sky": {
-    "title": "Tu cielo",
-    "back": "Volver",
-    "loading": "Mirando el cielo…",
-    "failed": "No se pudo cargar la constelación. Cierra la app y ábrela de nuevo.",
-    "empty": "Aún no hay grupos de palabras en tu cielo.",
-    "progress": "{{title}} · {{count}} de {{total}}",
-    "open": "{{label}}. Toca para abrir tu cielo.",
-    "keys_one": "{{count}} llave",
-    "keys_other": "{{count}} llaves",
-    "stage": {
-      "closed": "Sin abrir",
-      "opened": "Abierto",
-      "half": "Más de la mitad aprendida",
-      "strong": "Casi toda aprendida",
-      "complete": "Toda aprendida"
-    },
-    "partTitle": "{{group}} · parte {{part}}",
-    "freePicks_one": "Puedes abrir {{count}} parte sin gastar llaves.",
-    "freePicks_other": "Puedes abrir {{count}} partes sin gastar llaves.",
-    "choose": "Elegir qué abrir",
-    "keysButton_one": "{{count}} llave. Elegir qué abrir",
-    "keysButton_other": "{{count}} llaves. Elegir qué abrir"
-  },
   "group": {
     "back": "Volver",
     "loading": "Mirando el cielo…",
@@ -393,6 +370,12 @@
     "repaso": "Repasar este grupo"
   },
   "keys": {
+    "count_one": "{{count}} llave",
+    "count_other": "{{count}} llaves",
+    "freePicks_one": "Puedes abrir {{count}} parte sin gastar llaves.",
+    "freePicks_other": "Puedes abrir {{count}} partes sin gastar llaves.",
+    "chipLabel_one": "{{count}} llave. Elegir qué abrir",
+    "chipLabel_other": "{{count}} llaves. Elegir qué abrir",
     "title": "Abrir una parte",
     "back": "Volver",
     "loading": "Mirando el cielo…",
