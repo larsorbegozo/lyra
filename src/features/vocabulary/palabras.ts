@@ -55,13 +55,14 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         if (!state.openPartIds.has(part.id)) for (const id of part.wordIds) if (!studied.has(id)) closed.add(id);
       }
       for (const id of wordIds) groupOf.set(id, group.title);
+      const parts = group.parts.map((part) => state.openPartIds.has(part.id));
       return {
         id: group.id,
         title: group.title,
         color: group.color,
         icon: group.icon,
-        parts: group.parts.map((part) => state.openPartIds.has(part.id)),
-        started: group.parts.some((part) => state.openPartIds.has(part.id)) || wordIds.some((id) => studied.has(id)),
+        parts,
+        started: parts.some(Boolean) || wordIds.some((id) => studied.has(id)),
         learned: wordIds.filter((id) => learned.has(id)).length,
         total: wordIds.length,
         due: wordIds.filter((id) => due.has(id)).length,

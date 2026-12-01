@@ -4,25 +4,22 @@ import { useTranslation } from 'react-i18next';
 
 import { PressDown } from '@/ui/press-down';
 import { StateBadge } from '@/ui/state-badge';
-import { space, useTheme } from '@/ui/theme';
+import { space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { shownTerm, shownTranslation } from './word-text';
 import type { WordEntry } from './word-entries';
 
-/** From this system font scale on, the state goes under the words instead of beside them. */
-const STACKED_FONT_SCALE = 1.3;
-
 /**
- * One word in the list: the term, its meaning and, when given, its group on the left, its state on the right. Opens the word's detail. At large
- * system fonts the state moves under them, so no word is split to make room for it.
+ * One word in the list: the term, its meaning and, when given, its group on the left, its state on the right. Opens the
+ * word's detail. At large system fonts the state moves under them, so no word is split to make room for it.
  */
 export function WordRow({ entry, group }: { entry: WordEntry; group?: string }) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   const { word, state, due, toCheck } = entry;
   const stateName = toCheck ? t('wordState.toCheck') : t(`wordState.${state}`);
-  const stacked = useWindowDimensions().fontScale >= STACKED_FONT_SCALE;
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const translation = shownTranslation(word);
 
   return (

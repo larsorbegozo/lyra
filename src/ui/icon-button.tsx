@@ -21,10 +21,18 @@ interface IconButtonProps {
 }
 
 /** Round icon-only button, 48dp unless `large`. */
-export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false, disabled = false, filled: solid = false }: IconButtonProps) {
+export function IconButton({
+  icon,
+  accessibilityLabel,
+  onPress,
+  active = false,
+  large = false,
+  filled = false,
+  disabled = false,
+}: IconButtonProps) {
   const { colors, radius, size } = useTheme();
   const side = large ? size.audioHero : size.touchMin;
-  const filled = large || active;
+  const onSurface = large || active;
   return (
     <PressDown
       onPress={onPress}
@@ -38,11 +46,11 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
           width: side,
           height: side,
           borderRadius: radius.pill,
-          backgroundColor: filled || pressed ? colors.primarySoft : invisible(colors.primarySoft),
+          backgroundColor: onSurface || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
       ]}
     >
-      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={solid} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={filled} />
     </PressDown>
   );
 }
