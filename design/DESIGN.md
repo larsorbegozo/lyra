@@ -532,7 +532,7 @@ the list was last opened, and when the notice was last hidden), so a restored ph
 - A locked part's words show as very faint dots, with no names and no lines.
 - Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
   learner holds a key.
-- No word counts for the group or its locked parts.
+- No word counts for the group or its locked parts (Palabras' opened tiles are the exception, §14 Learn).
 
 **Built (27 November 2026; not yet tried on the A22):**
 
@@ -1477,17 +1477,21 @@ look a word up, so search stays first.
 - **A tile:** the group's name at the top left (up to three lines, never cut inside a word), its icon (§5, Group icons)
   at the bottom left, and one dot per part at the bottom right, filled for an open part and hollow for a closed one.
   Radius 22dp. Pressing it (`PressDown`) opens the group's screen (§9, Inside a group), open or not.
-- **An opened tile** is filled with its category color's `tile` tone (§2), with `onTile` ink. When words of the group are
-  due, "Para repasar: 3" sits above the dots.
+- **An opened tile** is filled with its category color's `tile` tone (§2), with `onTile` ink. Above the dots it says
+  "23 de 40": the group's learned words (right on two different days, as for keys, so the number never goes down) out of
+  every word of the group, closed parts included. When words of the group are due, "Para repasar: 3" sits above that.
 - **A tile with no open part** has no fill: `surfaceSunken`, a dashed `border`, the name in `textMuted` and the icon as an
   outline in the category color. It shows a key and "Abrir" only while the learner holds a key or a free pick.
-- 🔒 **No word counts** for a group or its closed parts (§9).
+- **Word counts (asked for by Lars, 1 December 2026):** an opened tile is the one place that shows a group's size. A tile
+  with no open part shows no number, and §9's rule holds everywhere else.
 - **Searching:** with text in the field, the grid gives way to the word list as built today (virtualized `ListRow`s), each
   row also naming its group. Clearing the field brings the grid back where it was.
+- 🔒 **A word of a closed part is never listed** (decided by Lars, 1 December 2026), neither by a search nor by a filter.
+  When only such words match, or some do, one line says "También hay coincidencias en partes cerradas.", naming none.
 - **Filtering:** the filter button shows and hides the `FilterChips` under the field. Any chip but *Todas* shows the word
   list instead of the grid; the button shows that a filter is on by its filled icon and its screen reader label, not by
   color alone.
-- **A screen reader** hears one button per tile: "Comida y bebida. 1 de 1 partes abiertas. 3 para repasar". Icon and dots
+- **A screen reader** hears one button per tile: "Comida y bebida. 23 de 40 aprendidas. 1 de 1 partes abiertas. 3 para repasar". Icon and dots
   are hidden from it.
 - **Large text:** from a system font scale of 1.3 the grid is one column and the tiles take the height of their content.
 - A pack without groups keeps the word list as it is today.
@@ -1524,9 +1528,6 @@ pack version never moves a word or re-cuts a part (§9).
 
 **Open, for Lars:**
 
-- A word of a closed part that matches a search. Today the list shows it in full, while a group's screen names nothing of
-  a closed part (§9). Proposed: leave it out of the results and add one line, "También hay coincidencias en partes
-  cerradas."
 - Whether *Estudiando* needs the group being studied first, ahead of the pack's order.
 
 **Word states (🔒 defined once, `src/core/learning/word-state.ts`):** Nueva (never answered); Aprendiendo (a card still in
