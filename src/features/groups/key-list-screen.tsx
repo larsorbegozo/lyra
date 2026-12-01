@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -116,7 +117,7 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
                   tile: (
                     <KeyTile
                       title={item.groupTitle}
-                      line={t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number })}
+                      line={partLine(item, t)}
                       // A group not started yet is described, as when choosing where to start.
                       note={item.number === 1 ? item.subtitle : null}
                       color={item.color}
@@ -126,10 +127,7 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
                       accessibilityLabel={[
                         item.recommended ? t('keys.recommended') : null,
                         item.groupTitle,
-                        [
-                          t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number }),
-                          item.number === 1 ? item.subtitle : null,
-                        ]
+                        [partLine(item, t), item.number === 1 ? item.subtitle : null]
                           .filter((line) => line !== null)
                           .join('\n'),
                       ]
@@ -175,6 +173,10 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
     </>
   );
 }
+
+/** What a part to open costs: "Parte 2 · 1 llave", or "Parte 1 · gratis" with a free pick. */
+const partLine = (item: KeyListItem, t: TFunction) =>
+  t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number });
 
 /** The key, big, and how many are held: gold with one or more, quiet with none. */
 function KeyCount({ keys, freePicks }: { keys: number; freePicks: number }) {

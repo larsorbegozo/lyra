@@ -1,5 +1,5 @@
 import { router, Stack } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
 import { useWordClips } from '@/features/audio/use-word-clips';
-import { ReminderOffer } from '@/features/reminders/reminder-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { otherTranslations, shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { Button } from '@/ui/button';
@@ -19,10 +18,8 @@ import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { KeyboardScreen } from './keyboard-screen';
-import { hasCompleted, MissionsScreen } from './missions-screen';
-import { SessionResults } from './session-results';
+import { ResultsFlow } from './results-flow';
 import type { SessionPlan } from './session-runner';
-import { StreakScreen } from './streak-screen';
 import { RevealSheetContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
 
@@ -56,8 +53,6 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   const { db } = useDatabase();
   const clips = useWordClips();
   const study = useStudySession(db, plan);
-  // Which of the results' first screens were seen, so a session's results come in order and never twice.
-  const [seen, setSeen] = useState({ streak: false, missions: false });
   const copy = COPY[plan.kind];
   const { phase } = study;
   const onResults = guided?.onResults;
@@ -83,59 +78,16 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
     if (source !== null) play(source);
   }, [introCard, play]);
 
-  // The results are up to three screens in a row (design/DESIGN.md §14, Session results): the streak, on the first finished
-  // session of a day; the missions, when the session completed some; then the summary.
   if (phase.kind === 'results') {
-    const { day, completed } = phase;
-    if (day?.firstOfDay === true && !seen.streak) {
-      return (
-        <StreakScreen
-          day={day}
-          offer={<ReminderOffer db={db} />}
-          onContinue={() => setSeen((now) => ({ ...now, streak: true }))}
-        />
-      );
-    }
-    if (hasCompleted(completed) && !seen.missions) {
-      return <MissionsScreen completed={completed} onContinue={() => setSeen((now) => ({ ...now, missions: true }))} />;
-    }
     return (
-      <Animated.View entering={enter} style={styles.results}>
-        <Stack.Screen options={{ headerShown: false }} />
-        <SessionResults
-          title={t(copy.complete)}
-          note={phase.practiceOnly ? t('repaso.practiceNote') : null}
-          summary={phase.summary}
-          // The reminder is offered on the streak screen when there was one.
-          offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}
-          // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
-          onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}
-          actions={
-            guided !== undefined ? (
-              <View style={styles.action}>
-                <Button large variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-              </View>
-            ) : (
-              <>
-                <View style={styles.action}>
-                  <Button
-                    large
-                    variant="secondary"
-                    label={t(copy.more)}
-                    onPress={() => {
-                      setSeen({ streak: false, missions: false });
-                      study.restart();
-                    }}
-                  />
-                </View>
-                <View style={styles.action}>
-                  <Button large variant="primary" label={t('study.done')} onPress={close} />
-                </View>
-              </>
-            )
-          }
-        />
-      </Animated.View>
+      <ResultsFlow
+        phase={phase}
+        title={t(copy.complete)}
+        moreLabel={t(copy.more)}
+        onClose={close}
+        onMore={study.restart}
+        onContinue={guided?.onContinue}
+      />
     );
   }
 
@@ -229,7 +181,5 @@ const styles = StyleSheet.create({
   // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
   round: { flex: 1 },
   centerText: { textAlign: 'center' },
-  results: { flex: 1 },
-  action: { flex: 1 },
   actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });

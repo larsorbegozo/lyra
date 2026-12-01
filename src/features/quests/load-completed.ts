@@ -12,10 +12,12 @@ import { QUEST_GAMES } from './quest-games';
 // replays only its own new answers instead of the whole history again.
 let shared: Promise<Scheduler> | null = null;
 function sharedScheduler(): Promise<Scheduler> {
-  shared ??= createScheduler().then(memoizeScheduler);
-  shared.catch(() => {
-    shared = null;
-  });
+  shared ??= createScheduler()
+    .then(memoizeScheduler)
+    .catch((error: unknown) => {
+      shared = null;
+      throw error;
+    });
   return shared;
 }
 
