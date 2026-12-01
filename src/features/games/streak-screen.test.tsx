@@ -12,7 +12,6 @@ jest.mock('expo-router', () => ({ useIsFocused: () => true }));
 const day = (streak: StreakMoment): DayResult => ({
   streak,
   firstOfDay: true,
-  goalReached: false,
   week: ['05', '06', '07', '08', '09', '10', '11'].map((d, i) => ({
     date: `2026-01-${d}`,
     status: i < 3 ? 'counted' : i === 3 ? 'pending' : 'future',

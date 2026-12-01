@@ -5,7 +5,6 @@ import type { StoredWord } from '@/data/word-repository';
 import { renderThemed } from '@/ui/render-themed';
 
 import { SessionResults } from './session-results';
-import type { DayResult } from './day-result';
 import type { SessionSummary } from './session-summary';
 
 const word = (id: string): StoredWord => ({
@@ -51,7 +50,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
 });
 
 const render = (props: Partial<Parameters<typeof SessionResults>[0]> & { summary: SessionSummary | null }) =>
-  renderThemed(<SessionResults title="Sesión completa" note={null} day={null} returning={null} actions={null} {...props} />);
+  renderThemed(<SessionResults title="Sesión completa" note={null} actions={null} {...props} />);
 
 describe('SessionResults', () => {
   it('leads with what was gained, then shows the part\'s sky as it ends', async () => {
@@ -87,36 +86,19 @@ describe('SessionResults', () => {
     expect(screen.queryByRole('image')).toBeNull();
   });
 
-  it('says that the day\'s goal was reached, only when this session reached it', async () => {
-    const day = (goalReached: boolean): DayResult => ({
-      streak: { kind: 'ongoing', days: 2 },
-      firstOfDay: false,
-      goalReached,
-      week: [],
-    });
-    await render({ summary: null, day: day(true) });
-    expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
-    await render({ summary: null, day: day(false) });
-    expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
-  });
-
   it('shows the title it is given and its note', async () => {
     await render({ title: 'Repaso completo', note: 'Una nota.', summary: null });
     expect(screen.getByRole('header', { name: 'Repaso completo' })).toBeOnTheScreen();
     expect(screen.getByText('Una nota.')).toBeOnTheScreen();
   });
 
-  it('says how near the part is to its key and when reviews come back, when it knows', async () => {
+  it('says how near the part is to its key, when it knows', async () => {
     const withKey = summary({ newWords: 6, movedUp: 0 });
     withKey.sky!.part.toKey = { done: 8, needed: 20 };
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const date = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
-    await render({ summary: withKey, returning: { date, count: 6 } });
+    await render({ summary: withKey });
     expect(screen.getByText('Faltan 12 palabras para la llave')).toBeOnTheScreen();
     expect(screen.getByRole('progressbar', { name: 'Hacia la llave: 8 de 20' })).toBeOnTheScreen();
-    expect(screen.getByText('Mañana vuelven 6 repasos')).toBeOnTheScreen();
     await render({ summary: summary({ newWords: 6, movedUp: 0 }) });
-    expect(screen.queryByText(/Faltan|vuelven/)).toBeNull();
+    expect(screen.queryByText(/Faltan/)).toBeNull();
   });
 });

@@ -15,6 +15,8 @@ interface ButtonProps {
   /** 🔒 At most one `primary` button per screen. */
   variant: ButtonVariant;
   icon?: IconName;
+  /** Taller, with larger type: the main buttons of a screen that ends something. */
+  large?: boolean;
   /** Avoid: keep buttons enabled and explain on tap. When truly disabled, say why next to the button. */
   disabled?: boolean;
   accessibilityHint?: string;
@@ -41,10 +43,14 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): 
 }
 
 /** Pill button (design/DESIGN.md §11). Grows taller when the label wraps at large font sizes; never truncates. */
-export function Button({ label, onPress, variant, icon, disabled = false, accessibilityHint }: ButtonProps) {
+export function Button({ label, onPress, variant, icon, large = false, disabled = false, accessibilityHint }: ButtonProps) {
   const theme = useTheme();
   const look = lookFor(variant, disabled, theme);
-  const minHeight = variant === 'ghost' ? theme.size.buttonHeightCompact : theme.size.buttonHeight;
+  const minHeight = large
+    ? theme.size.buttonHeightLarge
+    : variant === 'ghost'
+      ? theme.size.buttonHeightCompact
+      : theme.size.buttonHeight;
   return (
     <PressDown
       onPress={onPress}
@@ -59,7 +65,7 @@ export function Button({ label, onPress, variant, icon, disabled = false, access
       ]}
     >
       {icon !== undefined && <Icon name={icon} color={theme.colors[look.label]} size={theme.size.iconSm} />}
-      <ThemedText variant="label" color={look.label} style={styles.label}>
+      <ThemedText variant={large ? 'bodyStrong' : 'label'} color={look.label} style={styles.label}>
         {label}
       </ThemedText>
     </PressDown>

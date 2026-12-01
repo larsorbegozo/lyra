@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
+import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { faint, space, tabularNumbers, useTheme } from '@/ui/theme';
@@ -9,7 +11,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import type { HomeDay } from './home-day';
 import { PulseRings } from './pulse-rings';
-import { returningLine } from './returning-reviews';
+import type { Returning } from './returning-reviews';
 import { countsLine } from './session-counts';
 import type { SessionCount } from './session-counts';
 
@@ -97,6 +99,14 @@ export function AprenderCard({ day }: { day: HomeDay }) {
       )}
     </Card>
   );
+}
+
+/** "Mañana vuelven 9 repasos", or the day itself when it is further off. */
+function returningLine({ date, count }: Returning, language: string, t: TFunction): string {
+  const tomorrow = addDays(localDateOf(new Date()), 1);
+  if (date === tomorrow) return t('home.returnsTomorrow', { count });
+  const day = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long' });
+  return t('home.returnsOn', { count, date: day.format(startOfLocalDate(date)) });
 }
 
 /**

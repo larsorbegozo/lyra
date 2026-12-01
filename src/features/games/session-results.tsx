@@ -14,10 +14,6 @@ import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
 
-import { returningLine } from '@/features/home/returning-reviews';
-import type { Returning } from '@/features/home/returning-reviews';
-
-import type { DayResult } from './day-result';
 import type { SessionSummary } from './session-summary';
 
 interface SessionResultsProps {
@@ -27,10 +23,6 @@ interface SessionResultsProps {
   note: string | null;
   /** Null when the sky could not be read: the summary then shows no constellation or gains from it. */
   summary: SessionSummary | null;
-  /** Null when the session was not recorded: the summary then says nothing about the goal. */
-  day: DayResult | null;
-  /** The next day reviews come back, or null when none is waiting on a later day. */
-  returning: Returning | null;
   /** Something to offer under what was gained, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
   /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
@@ -40,12 +32,12 @@ interface SessionResultsProps {
 }
 
 /**
- * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: what was gained, whether the
- * day's goal was reached, the part's constellation with the stars this session lit, a key if it earned one, and the
+ * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: what was gained, the part's
+ * constellation with the stars this session lit, a key if it earned one, and the
  * buttons pinned under it. What is zero is left out.
  */
-export function SessionResults({ title, note, summary, day, returning, offer, onSpendKey, actions }: SessionResultsProps) {
-  const { t, i18n } = useTranslation();
+export function SessionResults({ title, note, summary, offer, onSpendKey, actions }: SessionResultsProps) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
@@ -80,9 +72,6 @@ export function SessionResults({ title, note, summary, day, returning, offer, on
             )}
           </View>
         )}
-        {day?.goalReached === true && (
-          <Notice icon="check" title={t('study.goalReached')} />
-        )}
         {part !== undefined && (
           // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
           <Pressable onPress={skip} accessible={false}>
@@ -96,9 +85,6 @@ export function SessionResults({ title, note, summary, day, returning, offer, on
           </Pressable>
         )}
         {part?.toKey != null && <KeyProgress done={part.toKey.done} total={part.toKey.needed} />}
-        {returning !== null && (
-          <Notice icon="stopwatch" title={returningLine(returning, i18n.language, t)} tone="textMuted" />
-        )}
         {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
           <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
         )}
@@ -119,19 +105,6 @@ function Tile({ count, label, fill, ink }: { count: number; label: string; fill:
       </ThemedText>
       <ThemedText variant="label" color={ink}>
         {label}
-      </ThemedText>
-    </View>
-  );
-}
-
-/** One line on a card: good news, such as the day's goal reached, or when reviews come back. */
-function Notice({ icon, title, tone = 'starText' }: { icon: 'check' | 'stopwatch'; title: string; tone?: 'starText' | 'textMuted' }) {
-  const { colors, size } = useTheme();
-  return (
-    <View style={[styles.notice, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Icon name={icon} color={tone === 'starText' ? colors.star : colors.textMuted} size={size.iconMd} />
-      <ThemedText variant="bodyStrong" color={tone} style={styles.noticeText}>
-        {title}
       </ThemedText>
     </View>
   );
@@ -183,8 +156,6 @@ const styles = StyleSheet.create({
   note: { marginTop: space.s1 },
   tiles: { flexDirection: 'row', gap: space.s2 },
   tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
-  notice: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
-  noticeText: { flex: 1 },
   progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   bar: { flexDirection: 'row' },
   sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },

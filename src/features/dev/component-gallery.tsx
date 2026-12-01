@@ -52,7 +52,6 @@ const sampleLines = sampleStars.slice(1).map((star, i) => [sampleStars[i].id, st
 const sampleDay: DayResult = {
   streak: { kind: 'ongoing', days: 4 },
   firstOfDay: true,
-  goalReached: false,
   week: (['counted', 'missed', 'counted', 'counted', 'pending', 'future', 'future'] as const).map((status, i) => ({
     date: `2026-01-${String(5 + i).padStart(2, '0')}`,
     status,

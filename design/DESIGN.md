@@ -700,7 +700,8 @@ every state with real pack words, in light and dark.
 
 - **Button:** `primary` (filled `primary`, `onPrimary` label), `secondary` (`surface` with `border`, `text` label),
   `ghost` (text only), `danger` (`surface` with a `wrong` border and `wrong` label, `wrongSoft` when pressed). Pill
-  shape, 56dp (`ghost` 48dp), `label` type, optional leading icon. 🔒 At most one `primary` button per screen.
+  shape, 56dp (`ghost` 48dp; `large`, 64dp with `bodyStrong` type, for the buttons that close a screen), `label` type,
+  optional leading icon. 🔒 At most one `primary` button per screen.
   🔒 `danger` is only for the final tap of an action that cannot be undone (deleting the account), never for a step that
   only leads to one, and it is outlined, not filled, so it never competes with the screen's `primary`. Its label and
   outline are checked for contrast on `background` and `surface` in both schemes (`contrastPairs`). Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
@@ -1467,7 +1468,8 @@ only the first of the day, since a quest can be completed by a later one. A nigh
 - "Seguir", pinned. Nothing completed, no screen.
 
 **3. The summary.** On the theme's page (`background`, as Palabras; only the constellation card is night), **always**, with
-the buttons pinned at the bottom. From the top, leaving out what is zero or absent:
+the buttons pinned at the bottom. From the top, leaving out what is zero or absent (the day's goal is not repeated here,
+and when reviews come back is not shown: Lars, 2 December 2026):
 
 - A `label` with the session's name ("Sesión completa", "Repaso completo") and the heading "Ganaste hoy" in `display`;
   when nothing was gained, the heading is the session's name and the label is left out. The practice note of a Repaso
@@ -1475,9 +1477,8 @@ the buttons pinned at the bottom. From the top, leaving out what is zero or abse
 - **What was gained:** up to two tiles side by side (`radiusLg`): the **new words** (the number in `heroNumber` and "palabras
   nuevas", on `primarySoft`) and the words that **moved up a state** ("subieron de estado", `familiarText`, on
   `surfaceSunken`).
-- **"Meta de hoy cumplida"** on a card with the check, when this session reached the day's goal (a later one does not).
 - **The constellation:** a night card (`sky`, `radiusLg`) with the part's chip and its preview (§9, "Inside a group,
-  redesigned"), **bigger than elsewhere (2:1, stars at full size)** since it is the moment the summary is about, and since
+  redesigned"), **bigger than elsewhere (2.5:1, stars a little larger)** since it is the moment the summary is about, and since
   a session of only new words leaves little else (Lars, 2 December 2026). The stars the session brightened light one by one, in the order the words were first answered, each
   taking a step of `duration.slow`, the whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); a small
   constellation's lines are drawn together when its last star lights (lines are earned, §9). Tapping the card jumps to the
@@ -1485,12 +1486,11 @@ the buttons pinned at the bottom. From the top, leaving out what is zero or abse
   brightened most, or the one being studied when that ties. If the sky cannot be read, the card is left out.
 - **How near the part is to its key** (decided with Lars, 2 December 2026): a card with "Faltan 12 palabras para la
   llave" and its bar, for the part shown, left out when it is finished or can earn none.
-- **When reviews come back** (the same line as Inicio's card): "Mañana vuelven 6 repasos" or the day, on a card with the
-  stopwatch, when some are waiting on a later day.
 - **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
 - The reminder offer when no streak screen carried it.
-- **Buttons**, pinned in a row: "Otra sesión" (`secondary`; "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a
-  guided session (onboarding's first) has one, "Seguir".
+- **Buttons**, pinned in a row, **large** (64dp, `bodyStrong` type, the colors unchanged): "Otra sesión" (`secondary`;
+  "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a guided session (onboarding's first) has one, "Seguir".
+  Lars found the usual 56dp ones small to hit at the end of a session (2 December 2026).
 - No score ("7 de 10"), no streak block and no week strip: the streak has its screen. The summary scrolls above its
   buttons at large text.
 

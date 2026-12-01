@@ -7,15 +7,12 @@ import { deferItem, isSessionComplete, startSession } from '@/core/session';
 import type { FinishedSession, SessionState } from '@/core/session';
 import { loadWordProgress } from '@/data/review-repository';
 import type { WordProgress } from '@/data/review-repository';
-import { loadWaitingWork } from '@/data/session-candidates';
 import { loadPreferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadPartsSky } from '@/features/constellation/load-parts-sky';
 import type { PartsSky } from '@/features/constellation/parts-sky';
-import { returningReviews } from '@/features/home/returning-reviews';
-import type { Returning } from '@/features/home/returning-reviews';
 import { loadCompleted } from '@/features/quests/load-completed';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
@@ -52,8 +49,6 @@ export type StudyPhase =
       practiceOnly: boolean;
       /** The quests and achievements the session completed. Null until worked out, or when it could not be. */
       completed: Completed | null;
-      /** The next day reviews come back, or null when none is waiting on a later day. */
-      returning: Returning | null;
     };
 
 export interface StudySession {
@@ -101,16 +96,6 @@ async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
     return await loadPartsSky(db, new Date());
   } catch (error) {
     console.error('The sky could not be read for the results.', error);
-    return null;
-  }
-}
-
-/** When reviews come back, for the summary; it only informs, so a failure costs the line, not the results. */
-async function readReturning(db: SqlDatabase): Promise<Returning | null> {
-  try {
-    return returningReviews((await loadWaitingWork(db)).dueAts, new Date());
-  } catch (error) {
-    console.error('When reviews return could not be read for the results.', error);
     return null;
   }
 }
@@ -180,10 +165,9 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     }
     const asked = [...state.firstAnswers.keys()];
     // Worked out with the sky, since a screen of its own comes before the summary when a session completed something.
-    const [read, completed, returning] = await Promise.all([
+    const [read, completed] = await Promise.all([
       state.skyBefore === null ? null : readSky(db),
       recorded === null ? null : completedWithin(db, recorded),
-      readReturning(db),
     ]);
     // A Repaso has no part being studied: with nothing brightened, it shows the part of the first word it asked.
     const skyAfter = read !== null && plan.kind === 'repaso' ? focusOnWord(read, asked[0]) : read;
@@ -195,7 +179,6 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
       day,
       practiceOnly: asked.some((wordId) => state.practiceOnly.has(wordId)),
       completed,
-      returning,
     };
     setPhase(results);
     // A streak milestone has its own, brighter phrase; either way there is one haptic.

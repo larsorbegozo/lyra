@@ -137,8 +137,8 @@ describe('StudySessionScreen', () => {
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
-    // The goal of 20 answers is met.
-    expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
+    // The day's goal is not repeated on the summary.
+    expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
     // The finished session is recorded, which is what counts the day.
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([
       expect.objectContaining({ answers: DEFAULT_SESSION_SIZE }),

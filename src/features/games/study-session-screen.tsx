@@ -106,8 +106,6 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           title={t(copy.complete)}
           note={phase.practiceOnly ? t('repaso.practiceNote') : null}
           summary={phase.summary}
-          returning={phase.returning}
-          day={day}
           // The reminder is offered on the streak screen when there was one.
           offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}
           // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
@@ -115,12 +113,13 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           actions={
             guided !== undefined ? (
               <View style={styles.action}>
-                <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+                <Button large variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
               </View>
             ) : (
               <>
                 <View style={styles.action}>
                   <Button
+                    large
                     variant="secondary"
                     label={t(copy.more)}
                     onPress={() => {
@@ -130,7 +129,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
                   />
                 </View>
                 <View style={styles.action}>
-                  <Button variant="primary" label={t('study.done')} onPress={close} />
+                  <Button large variant="primary" label={t('study.done')} onPress={close} />
                 </View>
               </>
             )

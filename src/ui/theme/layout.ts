@@ -15,6 +15,8 @@ export const size = {
   /** 🔒 Minimum touch target in both directions. */
   touchMin: 48,
   buttonHeight: 56,
+  /** The buttons that close a screen, such as the results' two. */
+  buttonHeightLarge: 64,
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
   listRowMin: 56,
