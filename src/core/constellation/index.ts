@@ -6,6 +6,7 @@ export {
   layoutRows,
   layoutStars,
   nearestStar,
+  pathLines,
   learningOrder,
   scatterStars,
   starLevel,

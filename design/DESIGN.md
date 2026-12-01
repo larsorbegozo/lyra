@@ -577,11 +577,13 @@ replaces the layout of "Inside a group" above; its key rules stay.
 - **Preview:** each word has a **fixed place from left to right in the order it is taught**, so the stars mostly light
   and grow from the left as the part is learned. Height varies, seeded from the word ids, so it still reads as a
   constellation and is the same on every device. A star's look is its word's state (§9, as everywhere), and lines join
-  the learned words as today. At most 20 stars, scaled to fit; no names. The whole card is one button, "Ver la
+  each word to the next once both are started, as on the full screen. At most 20 stars, scaled to fit; no names. The whole card is one button, "Ver la
   constelación en grande": single stars are too small to press.
-- **Full screen** (a night screen): "Comida y bebida · parte 1" and a close button. The same stars in the same order,
-  **folded into rows** read left to right and then down, four columns, with **each word's term under its star** (up to
-  two lines). Three columns when a term would be split or the system font is large; it scrolls. Pressing a star rings it
+- **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
+  stars in the same order, **folded into rows that turn back** (the first row runs left to right, the next right to left,
+  and so on, so the last star of a row has the next one directly under it), four columns, with **each word's term under
+  its star** (up to two lines). A line joins each word to the next once both are started, so the route lights up as it
+  is learned. Three columns when a term would be split or the system font is large; it scrolls. Pressing a star rings it
   and shows a card at the bottom with the term, its translation and its audio; pressing the card opens the word's detail.
   A screen reader hears one button per star, "water, Familiar".
 - **Parts:** a row of chips, "Parte 1", "Parte 2"…, in place of the arrows, wrapping when they do not fit. A closed part's

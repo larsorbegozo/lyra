@@ -176,18 +176,29 @@ export function layoutPath(ids: readonly string[]): Point[] {
 }
 
 export interface RowPlace {
-  /** The column and row, from 0, read left to right and then down. */
+  /** The column and row, from 0: the first row runs left to right, the next right to left, and so on. */
   column: number;
   row: number;
   /** How far up (-1) or down (1) of the row's middle the star sits, seeded from the id. */
   drift: number;
 }
 
-/** The same path folded into rows, for the full screen. */
+/**
+ * The same path folded into rows, for the full screen. A row turns back where the one above ended, so the last word of a
+ * row has the next one directly under it and the path never jumps across the screen.
+ */
 export function layoutRows(ids: readonly string[], columns: number): RowPlace[] {
   return ids.map((id, index) => ({
-    column: index % columns,
+    column: Math.floor(index / columns) % 2 === 0 ? index % columns : columns - 1 - (index % columns),
     row: Math.floor(index / columns),
     drift: seeded(hash(id))() * 2 - 1,
   }));
+}
+
+/** The path's lines: each word joined to the next once both are started, so the route lights up as it is learned. */
+export function pathLines(stars: readonly { id: string; state: WordState }[]): [string, string][] {
+  return stars.flatMap((star, index): [string, string][] => {
+    const next = stars[index + 1];
+    return next !== undefined && star.state !== 'new' && next.state !== 'new' ? [[star.id, next.id]] : [];
+  });
 }

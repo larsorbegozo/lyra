@@ -377,7 +377,6 @@
     "expand": "Ver la constelación en grande",
     "wordsHidden": "Las palabras aparecen al abrir la parte.",
     "earnKey": "Termina una parte abierta para ganar una llave.",
-    "skyTitle": "{{title}} · parte {{part}}",
     "skyStar": "{{term}}, {{state}}",
     "skyDetail": "Ver detalles",
     "label_one": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendida",

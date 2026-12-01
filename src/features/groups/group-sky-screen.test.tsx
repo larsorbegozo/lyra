@@ -39,7 +39,8 @@ it('names every word of the part, and a pressed star leads to its detail', async
   const first = words.get(part.wordIds[0]!)!;
 
   await renderThemed(<GroupSkyScreen />);
-  expect(await screen.findByRole('header', { name: `${group.title} · parte 1` })).toBeOnTheScreen();
+  expect(await screen.findByRole('header', { name: group.title })).toBeOnTheScreen();
+  expect(screen.getByText('Parte 1')).toBeOnTheScreen();
   // The rows are placed once the width is known.
   await fireEvent(screen.getByTestId('sky-rows'), 'layout', { nativeEvent: { layout: { width: 360, height: 400 } } });
   for (const word of words.values()) {

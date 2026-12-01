@@ -72,7 +72,8 @@ function SkyContent() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <ScreenHeader
-        title={group !== null && part !== undefined ? t('group.skyTitle', { title: group.title, part: index + 1 }) : undefined}
+        title={group !== null && part !== undefined ? group.title : undefined}
+        subtitle={group !== null && part !== undefined ? t('group.partShort', { part: index + 1 }) : undefined}
         closeLabel={t('group.back')}
         onClose={() => router.back()}
       />

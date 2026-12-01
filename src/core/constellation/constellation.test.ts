@@ -10,6 +10,7 @@ import {
   starLevel,
   layoutPath,
   layoutRows,
+  pathLines,
 } from './constellation';
 
 const ids = Array.from({ length: 20 }, (_, i) => `en-es.word${i}`);
@@ -180,9 +181,27 @@ describe('layoutPath', () => {
 });
 
 describe('layoutRows', () => {
-  it('folds the words into rows, read left to right and then down', () => {
-    const places = layoutRows(['a', 'b', 'c', 'd', 'e'], 3);
-    expect(places.map(({ column, row }) => [column, row])).toEqual([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]]);
+  it('folds the words into rows that turn back, so the next row starts under where the last ended', () => {
+    const places = layoutRows(['a', 'b', 'c', 'd', 'e', 'f', 'g'], 3);
+    expect(places.map(({ column, row }) => [column, row])).toEqual([
+      [0, 0], [1, 0], [2, 0],
+      [2, 1], [1, 1], [0, 1],
+      [0, 2],
+    ]);
     for (const { drift } of places) expect(Math.abs(drift)).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('pathLines', () => {
+  it('joins each word to the next once both are started', () => {
+    const state = (value: 'new' | 'learning') => value;
+    const stars = [
+      { id: 'a', state: state('learning') },
+      { id: 'b', state: state('learning') },
+      { id: 'c', state: state('learning') },
+      { id: 'd', state: state('new') },
+      { id: 'e', state: state('learning') },
+    ];
+    expect(pathLines(stars)).toEqual([['a', 'b'], ['b', 'c']]);
   });
 });

@@ -1,11 +1,11 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { constellationLines, layoutPath, learningOrder } from '@/core/constellation';
+import { layoutPath, pathLines } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
 import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
-import { listCards, listReviewEvents } from '@/data/review-repository';
+import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
@@ -21,7 +21,7 @@ export interface GroupPart {
   /** The words with their states, in the order they are taught. Empty while closed, so no name can be shown. */
   entries: WordEntry[];
   stars: SkyStar[];
-  /** Joins the words learned, in the order they were first learned. Empty while closed. */
+  /** Joins each word to the next once both are started. Empty while closed. */
   lines: [string, string][];
   /** How many stars are lit: the words started. */
   lit: number;
@@ -53,16 +53,14 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const [{ groups, state }, cards, events, checks] = await Promise.all([
+  const [{ groups, state }, cards, checks] = await Promise.all([
     loadPackKeys(db, info.packId),
     listCards(db),
-    listReviewEvents(db),
     loadCheckWordIds(db),
   ]);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
-  const order = learningOrder(events);
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);
     const progress = state.progress.get(id);
@@ -81,13 +79,12 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       state,
       due,
     }));
-    const ids = new Set(wordIds);
     return {
       id,
       open,
       entries: open ? entries : [],
       stars,
-      lines: open ? constellationLines(order.filter((wordId) => ids.has(wordId))) : [],
+      lines: open ? pathLines(stars) : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,
