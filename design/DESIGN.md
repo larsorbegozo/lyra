@@ -1353,8 +1353,7 @@ feature exists; nothing is shown before it does.
 with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
 follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
 system dialogs included; night screens stay night, and Home shows its horizon in the theme chosen (§2). It is a choice for this
-phone only. The splash screen (§14, Start-up) and the loading line before the app is
-ready still follow the phone.
+phone only. The splash screen (§14, Start-up) and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
 line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
