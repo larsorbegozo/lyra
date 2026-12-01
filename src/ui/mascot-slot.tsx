@@ -1,21 +1,14 @@
-import { Canvas, Path } from '@shopify/react-native-skia';
+import { Canvas, Group } from '@shopify/react-native-skia';
 
+import { StarMark, starColorsOf } from './star-mark';
 import { useTheme } from './theme';
 
-/** The outline of a five-pointed star filling a square of `side` dp. */
-function starPath(side: number): string {
-  const center = side / 2;
-  const points = Array.from({ length: 10 }, (_, index) => {
-    const reach = index % 2 === 0 ? center : center * 0.45;
-    const angle = (index * Math.PI) / 5 - Math.PI / 2;
-    return `${center + reach * Math.cos(angle)} ${center + reach * Math.sin(angle)}`;
-  });
-  return `M${points.join(' L')} Z`;
-}
+/** The width of a Dominada word's star as `StarMark` draws it, in its own dp (design/DESIGN.md §9). */
+const STAR_WIDTH = 20;
 
 /**
- * The mascot's fixed-size frame (design/DESIGN.md §10, §11). Until Lyra's art is ready it holds a star silhouette of the
- * same size. It is decoration, so a screen reader skips it.
+ * The mascot's fixed-size frame (design/DESIGN.md §10, §11). Until Lyra's art is ready it holds a Dominada word's star,
+ * as on the splash, filling the same size. It is decoration, so a screen reader skips it.
  */
 export function MascotSlot({ size: slot }: { size: 'sm' | 'md' | 'lg' }) {
   const { colors, size } = useTheme();
@@ -26,7 +19,15 @@ export function MascotSlot({ size: slot }: { size: 'sm' | 'md' | 'lg' }) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Path path={starPath(side)} color={colors.star} />
+      <Group transform={[{ scale: side / STAR_WIDTH }]}>
+        <StarMark
+          x={STAR_WIDTH / 2}
+          y={STAR_WIDTH / 2}
+          look={{ state: 'mastered', due: false }}
+          colors={starColorsOf(colors)}
+          flat
+        />
+      </Group>
     </Canvas>
   );
 }

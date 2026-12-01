@@ -629,7 +629,9 @@ is ready, and nothing waits on it.
   longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
-- Until Lars's art is ready, a simple placeholder (a star silhouette in `star`) fills each slot at the same size.
+- Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
+  of the splash (§14, Start-up) and the app icon (§5), so the app opens on one shape (asked by Lars, 30 November 2026; it
+  was a five-pointed star).
 
 ### Art brief (what the art needs, when Lars starts on it)
 
@@ -771,8 +773,8 @@ every state with real pack words, in light and dark.
 - **Constellation:** the Skia view from §9, with no background of its own (it draws on whatever sky it sits on, with its
   category glow), in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
   mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
-- **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a `star`-gold
-  five-pointed star. Decoration: screen readers skip it. It takes a pose once there is art to choose from.
+- **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a Dominada
+  word's star (§10). Decoration: screen readers skip it. It takes a pose once there is art to choose from.
 
 ## 12. Libraries this design needs
 
