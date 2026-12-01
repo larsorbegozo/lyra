@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { STRIP_ASPECT } from '@/core/constellation';
 import { Constellation } from '@/ui/constellation';
 import { GroupIcon } from '@/ui/group-icon';
 import { IconButton } from '@/ui/icon-button';
@@ -11,8 +12,6 @@ import { ThemedText } from '@/ui/themed-text';
 
 import type { Group, GroupPart } from './load-group';
 
-/** Width over height of the preview: a strip, since its stars run from left to right. */
-const PREVIEW_ASPECT = 3;
 const PREVIEW_STAR_SCALE = 0.75;
 
 /**
@@ -87,7 +86,7 @@ function Preview({ group, groupId, index, part }: Omit<HeaderContentProps, 'outl
           faint={!part.open}
           stars={part.stars}
           lines={part.lines}
-          aspectRatio={PREVIEW_ASPECT}
+          aspectRatio={STRIP_ASPECT}
           starScale={PREVIEW_STAR_SCALE}
           accessibilityLabel={label}
         />

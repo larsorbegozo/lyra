@@ -41,7 +41,7 @@ export const litStars = (part: Pick<SkyPart, 'entries'>): number =>
 
 /**
  * A part's stars on Home and the results, placed by its word ids in teaching order. The group screen lays the same part
- * out from left to right instead (`layoutPath`).
+ * out in small constellations from left to right instead (`layoutStrip`).
  */
 function partStars(entries: readonly WordEntry[]): SkyStar[] {
   const points = layoutStars(entries.map(({ word }) => word.id));

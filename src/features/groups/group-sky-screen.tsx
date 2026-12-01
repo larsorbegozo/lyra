@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 're
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layoutRows } from '@/core/constellation';
+import { clusterLines, layoutClusters } from '@/core/constellation';
 import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AudioButton } from '@/ui/audio-button';
@@ -28,7 +28,9 @@ const LONG_WORD = 10;
 const TWO_COLUMN_FONT_SCALE = 2;
 /** Room for the star above its name, and how far a star drifts from the middle of that room. */
 const STAR_AREA = 56;
-const DRIFT = 10;
+const DRIFT = 14;
+/** The room between two small constellations. */
+const CLUSTER_GAP = space.s6;
 /** Above the first row, so the glow of its stars is not cut by the edge of the canvas. */
 const HEADROOM = 16;
 /** A term takes up to two lines. */
@@ -45,8 +47,8 @@ export function skyColumns(terms: readonly string[], fontScale: number): number 
 }
 
 /**
- * A part's constellation full screen (design/DESIGN.md §9, "Inside a group, redesigned"): the preview's path folded into
- * rows, each star with its word. Pressing a star shows the word; pressing that card opens its detail. A night screen.
+ * A part's constellations full screen (design/DESIGN.md §9, "Inside a group, redesigned"): the preview's small
+ * constellations one under the other, each star with its word. Pressing a star shows the word; pressing that card opens its detail. A night screen.
  */
 export function GroupSkyScreen() {
   return (
@@ -102,28 +104,29 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
-  const columns = skyColumns(part.entries.map(({ word }) => shownTerm(word)), fontScale);
-  const places = layoutRows(part.entries.map(({ word }) => word.id), columns);
-  const cell = width / columns;
+  const terms = part.entries.map(({ word }) => shownTerm(word));
+  const columns = skyColumns(terms, fontScale);
   const rowHeight = STAR_AREA + NAME_LINES * (textStyles.label.lineHeight ?? 20) * fontScale + space.s2;
-  const points = new Map(
-    part.entries.map(({ word }, index) => {
-      const { column, row, drift } = places[index]!;
-      return [word.id, { x: (column + 0.5) * cell, y: HEADROOM + row * rowHeight + STAR_AREA / 2 + drift * DRIFT }];
-    }),
+  const { clusters, height } = layoutClusters(
+    part.entries.map(({ word }) => word.id),
+    { width, columns, rowHeight, starArea: STAR_AREA, drift: DRIFT, gap: CLUSTER_GAP },
+  );
+  const points = new Map(clusters.flat().map((star) => [star.id, { x: star.x, y: HEADROOM + star.y }]));
+  const known = new Set(
+    part.entries.filter(({ state }) => state === 'familiar' || state === 'mastered').map(({ word }) => word.id),
   );
   const starColors = starColorsOf(colors);
-  const lines = part.lines
+  const lines = clusterLines(clusters, known)
     .map(([from, to]) => {
       const [a, b] = [points.get(from), points.get(to)];
       return a === undefined || b === undefined ? '' : `M${a.x} ${a.y} L${b.x} ${b.y}`;
     })
     .join(' ');
-  const height = HEADROOM + Math.ceil(part.entries.length / columns) * rowHeight;
+  const cell = width / columns;
   const ringed = chosen === null ? undefined : points.get(chosen);
 
   return (
-    <View testID="sky-rows" style={{ height }} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+    <View testID="sky-rows" style={{ height: HEADROOM + height }} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
       {width > 0 && (
         <>
           <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -137,8 +140,8 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
               <Circle cx={ringed.x} cy={ringed.y} r={RING_RADIUS} color={starColors.line} style="stroke" strokeWidth={1.5} />
             )}
           </Canvas>
-          {part.entries.map(({ word, state }, index) => {
-            const { column, row } = places[index]!;
+          {part.entries.map(({ word, state }) => {
+            const { x, y } = points.get(word.id)!;
             return (
               <Pressable
                 key={word.id}
@@ -146,7 +149,7 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
                 accessibilityLabel={t('group.skyStar', { term: shownTerm(word), state: t(`wordState.${state}`) })}
                 accessibilityState={{ selected: word.id === chosen }}
                 onPress={() => onChoose(word.id)}
-                style={[styles.cell, { left: column * cell, top: HEADROOM + row * rowHeight, width: cell, height: rowHeight }]}
+                style={[styles.cell, { left: Math.min(Math.max(x - cell / 2, 0), width - cell), top: y - STAR_AREA / 2, width: cell, height: rowHeight }]}
               >
                 <ThemedText
                   variant="label"

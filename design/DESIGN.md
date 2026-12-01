@@ -574,18 +574,23 @@ replaces the layout of "Inside a group" above; its key rules stay.
   bar, or "Parte terminada."). The card takes the tile's look (§14 Learn): the category `tile` tone with `onTile` for a
   group started, else `surfaceSunken`, a dashed border and an outline icon. A system font that grows the name or the line
   under the sky grows the card.
-- **Preview:** each word has a **fixed place from left to right in the order it is taught**, so the stars mostly light
-  and grow from the left as the part is learned. Height varies, seeded from the word ids, so it still reads as a
-  constellation and is the same on every device. A star's look is its word's state (§9, as everywhere), and lines join
-  each word to the next once both are started, as on the full screen. At most 20 stars, scaled to fit; no names. The whole card is one button, "Ver la
-  constelación en grande": single stars are too small to press.
+- **Small constellations** (decided with Lars, 1 December 2026): a part's words, in the order they are taught, are cut
+  into groups of **4 to 7** (a part of fewer than 4 is one group; `clusterSizes`). A group is not all of the part
+  joined: it is a small constellation of its own, scattered in a place of its own, and **its lines are drawn only once
+  all its words are Familiar or better**. So a line is something earned, and the words that share one were taught
+  together. Lines form a tree over the group (each star joined to the nearest one already joined), not a chain. No line
+  joins words of two groups, and a group with a word still short of Familiar has none.
+- **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars
+  light and the lines appear from the left as the part is learned. Inside its band a group is scattered (a few cells of
+  a grid left empty, each star a little off its middle), seeded from the word ids so it is the same on every device. A
+  star's look is its word's state (§9, as everywhere). At most 20 stars, scaled to fit; no names. The whole card is one
+  button, "Ver la constelación en grande": single stars are too small to press.
 - **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
-  stars in the same order, **folded into rows that turn back** (the first row runs left to right, the next right to left,
-  and so on, so the last star of a row has the next one directly under it), four columns, with **each word's term under
-  its star** (up to two lines). A line joins each word to the next once both are started, so the route lights up as it
-  is learned. Three columns when a term would be split or the system font is large; it scrolls. Pressing a star rings it
-  and shows a card at the bottom with the term, its translation and its audio; pressing the card opens the word's detail.
-  A screen reader hears one button per star, "water, Familiar".
+  small constellations **one under the other**, each in a few rows of three or four columns (three when a term would be
+  split or the system font is large, two from a font scale above 2), scattered the same way and starting a little to one
+  side, with **each word's term under its star** (up to two lines). It scrolls. Pressing a star rings it and shows a card
+  at the bottom with the term, its translation and its audio; pressing the card opens the word's detail. A screen reader
+  hears one button per star, "water, Familiar".
 - **Parts:** a row of chips, "Parte 1", "Parte 2"…, in place of the arrows, wrapping when they do not fit. A closed part's
   chip shows a lock, or a key when a key or free pick can open it now, so it can be found from an open part. Sliding the
   header sideways still changes part. A screen reader hears the chips as one choice, with open or closed.

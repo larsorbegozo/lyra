@@ -1,7 +1,7 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { layoutPath, pathLines } from '@/core/constellation';
+import { STRIP_ASPECT, clusterLines, layoutStrip } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
 import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
@@ -21,7 +21,7 @@ export interface GroupPart {
   /** The words with their states, in the order they are taught. Empty while closed, so no name can be shown. */
   entries: WordEntry[];
   stars: SkyStar[];
-  /** Joins each word to the next once both are started. Empty while closed. */
+  /** Joins the words of each small constellation whose words are all known. Empty while closed. */
   lines: [string, string][];
   /** How many stars are lit: the words started. */
   lit: number;
@@ -72,19 +72,22 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       checks,
     );
     // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const points = layoutPath(entries.map(({ word }) => word.id));
-    const stars = entries.map(({ word, state, due }, index): SkyStar => ({
+    const clusters = layoutStrip(entries.map(({ word }) => word.id));
+    const places = new Map(clusters.flat().map((place) => [place.id, place]));
+    const stars = entries.map(({ word, state, due }): SkyStar => ({
       id: word.id,
-      ...(points[index] ?? { x: 0.5, y: 0.5 }),
+      x: places.get(word.id)?.x ?? 0.5,
+      y: places.get(word.id)?.y ?? 0.5,
       state,
       due,
     }));
+    const known = new Set(entries.filter(({ state }) => state === 'familiar' || state === 'mastered').map(({ word }) => word.id));
     return {
       id,
       open,
       entries: open ? entries : [],
       stars,
-      lines: open ? pathLines(stars) : [],
+      lines: open ? clusterLines(clusters, known, STRIP_ASPECT) : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,
