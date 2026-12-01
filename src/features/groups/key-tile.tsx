@@ -5,15 +5,17 @@ import type { PartProgress } from '@/core/keys';
 import { GroupIcon } from '@/ui/group-icon';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
-import { categoryKeyOf, space, stackedFontScale, ThemeProvider, useTheme } from '@/ui/theme';
+import { categoryKeyOf, size as sizes, space, stackedFontScale, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { KeyBar } from './key-bar';
 
 interface KeyTileProps {
   title: string;
-  /** What the tile says about the part: "Parte 1 · 14 de 16", or "Parte 2 · 1 llave". */
+  /** What the tile says about the part: "Parte 1", or "Parte 2 · 1 llave". */
   line: string;
+  /** The words counted, "9 de 12 palabras", under the bar and apart from the part's number. */
+  count?: string;
   /** A last small line, such as how many words are missing. */
   note?: string | null;
   /** Keys of the group's look, as its pack names them. */
@@ -36,6 +38,7 @@ interface KeyTileProps {
 export function KeyTile({
   title,
   line,
+  count,
   note,
   color,
   icon,
@@ -62,7 +65,7 @@ export function KeyTile({
     >
       {/* The tile tones are light in both modes, so what sits on one takes the light palette's ink. */}
       <ThemeProvider scheme="light">
-        <TileContent title={title} line={line} note={note} badge={badge} progress={progress}>
+        <TileContent title={title} line={line} count={count} note={note} badge={badge} progress={progress}>
           <View style={styles.top}>
             <GroupIcon name={icon} color={colors.onTile} />
             {chosen && <Icon name="check" color={colors.onTile} size={size.iconSm} />}
@@ -76,11 +79,12 @@ export function KeyTile({
 function TileContent({
   title,
   line,
+  count,
   note,
   badge,
   progress,
   children,
-}: Pick<KeyTileProps, 'title' | 'line' | 'note' | 'badge' | 'progress'> & { children: ReactNode }) {
+}: Pick<KeyTileProps, 'title' | 'line' | 'count' | 'note' | 'badge' | 'progress'> & { children: ReactNode }) {
   // The name above and the bar below, so the tiles of a row are the same height however long a name is, and their bars
   // line up.
   return (
@@ -92,7 +96,7 @@ function TileContent({
             {badge}
           </ThemedText>
         )}
-        <ThemedText variant="bodyStrong" color="onTile">
+        <ThemedText variant="bodyStrong" color="onTile" numberOfLines={2}>
           {title}
         </ThemedText>
         <ThemedText variant="label" color="onTile">
@@ -100,6 +104,11 @@ function TileContent({
         </ThemedText>
       </View>
       <View style={styles.text}>
+        {count !== undefined && (
+          <ThemedText variant="label" color="onTile">
+            {count}
+          </ThemedText>
+        )}
         {progress !== undefined && <KeyBar progress={progress} />}
         {note != null && (
           <ThemedText variant="caption" color="onTile">
@@ -128,7 +137,7 @@ export function KeyTileGrid({ tiles }: { tiles: readonly { key: string; tile: Re
 const styles = StyleSheet.create({
   // Fills its slot, so two tiles of a row are the same height.
   slot: { flexGrow: 1 },
-  tile: { flexGrow: 1, justifyContent: 'space-between', gap: space.s2, padding: space.s3, borderWidth: 2, minHeight: space.s10 * 2 },
+  tile: { flexGrow: 1, justifyContent: 'space-between', gap: space.s2, padding: space.s3, borderWidth: 2, minHeight: sizes.keyTileMin },
   text: { gap: space.s1 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   // Half the gap on each side of a tile, taken back at the edges, so two halves and their gap fill the row exactly.

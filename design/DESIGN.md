@@ -640,15 +640,17 @@ screen titled "Llaves", top to bottom:
   a group not started its subtitle). They are a radio group: the chosen one has a `star` outline and a check (never
   color alone), the recommended one comes first with a "Recomendado" mark and is chosen to begin with. What Recomendado
   picks is in `docs/ARCHITECTURE.md` ("The spend-a-key list"). One column at large system fonts, as in Palabras.
-- **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1 · 14
-  de 16", the icon, the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
+- **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1", the icon,
+  "14 de 16 palabras" on its own line (the part's number and the count never share a line, so they are not confused), the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
   counts from another day, the same fill at 40%; what is left, the empty track), a legend ("12 cuentan · 2 mañana · 2 por
   aprender") and, when words wait, a card with what the key still needs, counted in the words missing and never in
   the words waiting: "Para obtener la llave, responde correctamente mañana 2 de las palabras que acertaste hoy." (or,
   when the words waiting are fewer than those missing, "Las 2 palabras que acertaste hoy se sumarán mañana si las
   respondes correctamente de nuevo."). The tone of this screen is plain and formal ("responde", never "acierta esas"). It opens the group.
 - **Otras partes en camino** (or **También en camino** under the tiles to open): the other open parts as tiles with
-  their bar and "faltan 5" / "2 cuentan mañana", each opening its group.
+  their bar and "faltan 5" / "2 cuentan mañana", each opening its group. Every tile is the same size (`keyTileMin`, tall
+  enough for a two-line name; a longer name is cut at two lines): the name and the part above, the count, the bar and the
+  note pinned below, so the bars line up across a row.
 - **¿Cómo se gana una llave?** at the very end: a quiet row with an information icon that opens a sheet from below (a
   `Modal`, which fades instead of sliding with reduce motion) with the rule in four lines and "Entendido".
 - "Ahora no hay nada que abrir. Termina una parte para ganar una llave." only when no part is on its way either.

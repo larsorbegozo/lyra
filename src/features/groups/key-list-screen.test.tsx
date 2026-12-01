@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -110,7 +110,8 @@ describe('KeyListScreen', () => {
     expect(screen.getByLabelText('1 llave')).toBeOnTheScreen();
     expect(screen.getByText('Una llave abre la parte siguiente de cualquier grupo.')).toBeOnTheScreen();
     // No word counts anywhere.
-    expect(screen.queryByText(/\d+ palabras?/)).toBeNull();
+    // The parts to open show no word counts; only the parts on their way do.
+    for (const radio of screen.getAllByRole('radio')) expect(within(radio).queryByText(/\d+ palabras?/)).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir con 1 llave' }));
     const opened = `${packId}/${suggested!.parts[1]!.id}`;

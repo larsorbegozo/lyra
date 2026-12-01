@@ -33,6 +33,8 @@ export const size = {
   /** A group's icon on its tile, and the dot of one of its parts. */
   groupIcon: 40,
   partDot: 8,
+  /** A tile on the keys screen: tall enough for a two-line group name, so every tile is the same size. */
+  keyTileMin: 176,
   /** The button a listening game is built around. */
   audioHero: 96,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */

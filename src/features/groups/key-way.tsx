@@ -55,7 +55,8 @@ export function KeyWay({ parts, featured }: { parts: readonly NextKey[]; feature
               tile: (
                 <KeyTile
                   title={part.groupTitle}
-                  line={t('keys.tileLine', { part: part.number, done: part.done, needed: part.needed })}
+                  line={t('keys.tilePart', { part: part.number })}
+                  count={t('keys.tileCount', { done: part.done, needed: part.needed })}
                   note={part.waiting > 0 ? t('keys.tileWaiting', { count: part.waiting }) : t('keys.tileMissing', { count: part.needed - part.done })}
                   color={part.color}
                   icon={part.icon}
@@ -104,11 +105,14 @@ function NearestContent({ part, rest }: { part: NextKey; rest: number }) {
             {part.groupTitle}
           </ThemedText>
           <ThemedText variant="label" color="onTile">
-            {t('keys.tileLine', { part: part.number, done: part.done, needed: part.needed })}
+            {t('keys.tilePart', { part: part.number })}
           </ThemedText>
         </View>
         <GroupIcon name={part.icon} color={colors.onTile} />
       </View>
+      <ThemedText variant="bodyStrong" color="onTile">
+        {t('keys.tileCount', { done: part.done, needed: part.needed })}
+      </ThemedText>
       <KeyBar progress={part} />
       <View style={styles.legend}>
         <ThemedText variant="caption" color="onTile">
