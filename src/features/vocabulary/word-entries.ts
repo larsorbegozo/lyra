@@ -41,3 +41,7 @@ export function filterEntries(entries: readonly WordEntry[], state: StateFilter,
     return [shownTerm(word), ...word.translations].some((text) => searchKey(text).includes(needle));
   });
 }
+
+/** The ids of the words known well enough to count: Familiar or better. */
+export const knownWordIds = (entries: readonly WordEntry[]): Set<string> =>
+  new Set(entries.filter(({ state }) => state === 'familiar' || state === 'mastered').map(({ word }) => word.id));

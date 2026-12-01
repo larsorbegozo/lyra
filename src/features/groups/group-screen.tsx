@@ -28,6 +28,7 @@ import { PartHeader } from './part-header';
  */
 export function GroupScreen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
@@ -59,9 +60,6 @@ export function GroupScreen() {
   const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
   const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
-
-
-  const { colors } = useTheme();
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>

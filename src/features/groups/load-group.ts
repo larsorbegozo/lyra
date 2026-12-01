@@ -11,7 +11,7 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
-import { buildEntries } from '../vocabulary/word-entries';
+import { buildEntries, knownWordIds } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
 export interface GroupPart {
@@ -81,13 +81,12 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       state,
       due,
     }));
-    const known = new Set(entries.filter(({ state }) => state === 'familiar' || state === 'mastered').map(({ word }) => word.id));
     return {
       id,
       open,
       entries: open ? entries : [],
       stars,
-      lines: open ? clusterLines(clusters, known, STRIP_ASPECT) : [],
+      lines: open ? clusterLines(clusters, knownWordIds(entries), STRIP_ASPECT) : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,

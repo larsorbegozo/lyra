@@ -65,8 +65,8 @@ const row = (term: string) => screen.queryByRole('button', { name: new RegExp(`^
 const closedPart = (number: number) => screen.getByRole('image', { name: new RegExp(`parte ${number}: cerrada$`) });
 const chip = (name: string) => screen.getByRole('radio', { name });
 const next = () => fireEvent.press(screen.getByRole('radio', { name: /^Parte 2,/ }));
-const shown = (number: number) => expect(chip(chipName(number)).props.accessibilityState.checked).toBe(true);
-const chipName = (number: number) => String(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityLabel);
+const shown = (number: number) =>
+  expect(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityState.checked).toBe(true);
 const loaded = () => screen.findByRole('header', { name: suggested.title });
 
 /** A finger sliding the stars sideways by `x` and lifting. */

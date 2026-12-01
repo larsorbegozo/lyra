@@ -1,6 +1,6 @@
 import { Canvas, Circle, Path } from '@shopify/react-native-skia';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +17,7 @@ import { screenGutter, space, stackedFontScale, textStyles, useTheme } from '@/u
 import { ThemedText } from '@/ui/themed-text';
 
 import { useFocusLoad } from '../data-loading/use-focus-load';
+import { knownWordIds } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 import { shownTerm, shownTranslation } from '../vocabulary/word-text';
 import { loadGroup } from './load-group';
@@ -106,21 +107,22 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
   const terms = part.entries.map(({ word }) => shownTerm(word));
   const columns = skyColumns(terms, fontScale);
   const rowHeight = STAR_AREA + NAME_LINES * (textStyles.label.lineHeight ?? 20) * fontScale + space.s2;
-  const { clusters, height } = layoutClusters(
-    part.entries.map(({ word }) => word.id),
-    { width, columns, rowHeight, starArea: STAR_AREA, gap: CLUSTER_GAP },
-  );
-  const points = new Map(clusters.flat().map((star) => [star.id, { x: star.x, y: HEADROOM + star.y }]));
-  const known = new Set(
-    part.entries.filter(({ state }) => state === 'familiar' || state === 'mastered').map(({ word }) => word.id),
-  );
+  // Worked out again only when the part, the width or the text size changes, not when a star is pressed.
+  const { points, height, lines } = useMemo(() => {
+    const laid = layoutClusters(
+      part.entries.map(({ word }) => word.id),
+      { width, columns, rowHeight, starArea: STAR_AREA, gap: CLUSTER_GAP },
+    );
+    const at = new Map(laid.clusters.flat().map((star) => [star.id, { x: star.x, y: HEADROOM + star.y }]));
+    const path = clusterLines(laid.clusters, knownWordIds(part.entries))
+      .map(([from, to]) => {
+        const [a, b] = [at.get(from), at.get(to)];
+        return a === undefined || b === undefined ? '' : `M${a.x} ${a.y} L${b.x} ${b.y}`;
+      })
+      .join(' ');
+    return { points: at, height: laid.height, lines: path };
+  }, [part.entries, width, columns, rowHeight]);
   const starColors = starColorsOf(colors);
-  const lines = clusterLines(clusters, known)
-    .map(([from, to]) => {
-      const [a, b] = [points.get(from), points.get(to)];
-      return a === undefined || b === undefined ? '' : `M${a.x} ${a.y} L${b.x} ${b.y}`;
-    })
-    .join(' ');
   const cell = width / columns;
   const ringed = chosen === null ? undefined : points.get(chosen);
 
