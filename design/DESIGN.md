@@ -980,6 +980,14 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 ### Start-up (cold start; asked by Lars, 30 November 2026)
 
+**The native splash** (approved by Lars, 30 November 2026): the night sky with one star in the middle, and no text. The
+background is `sky` (`#1C1A3A` with the phone in light mode, `#0A0918` in dark), so it matches the top of Home in both. The
+star is a Dominada word's (§9) without its glow, in the dark palette's `star` and `starlight`, the same image in both
+modes, 128dp wide (inside the circle Android 12 and later keep of a splash icon). The splash is native, so it follows the
+phone's theme and not Tema. Someone who has not started goes from it to onboarding, which in light mode is paper. Colors
+and size live in `app.json`, which cannot read theme tokens: `tooling/splash.test.ts` keeps the colors equal to `sky`.
+Only a release build shows it as it is, not Expo Go or a development build.
+
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
 someone who has not started, the onboarding step is known. Nothing is seen popping in or pushing other things down.
@@ -1345,7 +1353,7 @@ feature exists; nothing is shown before it does.
 with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
 follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
 system dialogs included; night screens stay night, and Home shows its horizon in the theme chosen (§2). It is a choice for this
-phone only. The splash screen and the loading line before the app is ready still follow the phone.
+phone only. The splash screen (§14, Start-up) and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
 line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
@@ -1622,6 +1630,9 @@ gems are above). Rules already fixed for them:
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
+- App icons and favicon (`app.json`): still the Expo template's art, to be designed before a release.
+- Native splash (§14, Start-up): check it in a release build on the A22 (size of the star, the status bar over it, the
+  change to the first screen). The repo has no `eas.json` yet.
 - Duotone icon set: made later. Until then, the few icons the components need (check, close, speaker) are simple paths
   drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`).
 - Asking a signed-in learner to accept: those signed in before the checkbox, and everyone when the terms change. Needed
