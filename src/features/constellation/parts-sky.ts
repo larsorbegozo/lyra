@@ -1,6 +1,7 @@
 // The open parts as constellations (design/DESIGN.md §9), for the screens that show the part being studied: Home's sky
 // card and the session results.
 
+import type { PartProgress } from '@/core/keys';
 import type { WordState } from '@/core/learning';
 import type { SkyStar } from '@/ui/constellation';
 
@@ -23,6 +24,8 @@ export interface SkyPart {
   stars: SkyStar[];
   /** Joins the words of each small constellation whose words are all known. */
   lines: [string, string][];
+  /** How far the part is from earning a key, or null when it is finished or can earn none. */
+  toKey: PartProgress | null;
 }
 
 export interface PartsSky {
@@ -53,6 +56,8 @@ export interface PartsSkyInput {
   }[];
   openPartIds: ReadonlySet<string>;
   finishedPartIds: ReadonlySet<string>;
+  /** How far each open part is from its key; a part that is finished or can earn none is not in it. */
+  toKey: ReadonlyMap<string, PartProgress>;
   /** Every installed word with its state. */
   entries: readonly WordEntry[];
   /** Word ids in the order they were first answered, without the answers that say nothing about where the learner is (quick checks). */
@@ -68,6 +73,7 @@ export function buildPartsSky({
   groups,
   openPartIds,
   finishedPartIds,
+  toKey,
   entries,
   taught,
   keys,
@@ -87,6 +93,7 @@ export function buildPartsSky({
           number: index + 1,
           entries: partEntries,
           ...partSky(partEntries),
+          toKey: toKey.get(part.id) ?? null,
         },
       ];
     }),

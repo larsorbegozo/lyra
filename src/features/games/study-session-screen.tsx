@@ -106,6 +106,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           title={t(copy.complete)}
           note={phase.practiceOnly ? t('repaso.practiceNote') : null}
           summary={phase.summary}
+          returning={phase.returning}
           day={day}
           // The reminder is offered on the streak screen when there was one.
           offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}

@@ -34,7 +34,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
     part: {
       id: 'p',
       groupId: 'g',
-      groupTitle: 'Casa', groupColor: null, groupIcon: null,
+      groupTitle: 'Casa', groupColor: null, groupIcon: null, toKey: null,
       number: 2,
       entries: [
         { word: word('a'), state: 'learning', due: false, toCheck: false },
@@ -51,7 +51,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
 });
 
 const render = (props: Partial<Parameters<typeof SessionResults>[0]> & { summary: SessionSummary | null }) =>
-  renderThemed(<SessionResults title="Sesión completa" note={null} day={null} actions={null} {...props} />);
+  renderThemed(<SessionResults title="Sesión completa" note={null} day={null} returning={null} actions={null} {...props} />);
 
 describe('SessionResults', () => {
   it('leads with what was gained, then shows the part\'s sky as it ends', async () => {
@@ -104,5 +104,19 @@ describe('SessionResults', () => {
     await render({ title: 'Repaso completo', note: 'Una nota.', summary: null });
     expect(screen.getByRole('header', { name: 'Repaso completo' })).toBeOnTheScreen();
     expect(screen.getByText('Una nota.')).toBeOnTheScreen();
+  });
+
+  it('says how near the part is to its key and when reviews come back, when it knows', async () => {
+    const withKey = summary({ newWords: 6, movedUp: 0 });
+    withKey.sky!.part.toKey = { done: 8, needed: 20 };
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const date = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+    await render({ summary: withKey, returning: { date, count: 6 } });
+    expect(screen.getByText('Faltan 12 palabras para la llave')).toBeOnTheScreen();
+    expect(screen.getByRole('progressbar', { name: 'Hacia la llave: 8 de 20' })).toBeOnTheScreen();
+    expect(screen.getByText('Mañana vuelven 6 repasos')).toBeOnTheScreen();
+    await render({ summary: summary({ newWords: 6, movedUp: 0 }) });
+    expect(screen.queryByText(/Faltan|vuelven/)).toBeNull();
   });
 });

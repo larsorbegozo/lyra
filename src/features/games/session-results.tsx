@@ -7,11 +7,15 @@ import { PartChip } from '@/features/constellation/part-chip';
 import { partLabel } from '@/features/constellation/part-label';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
+import { ProgressBar } from '@/ui/progress-bar';
 import { StripConstellation } from '@/ui/strip-constellation';
 import { radius, screenGutter, space, tabularNumbers, ThemeProvider, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
+
+import { returningLine } from '@/features/home/returning-reviews';
+import type { Returning } from '@/features/home/returning-reviews';
 
 import type { DayResult } from './day-result';
 import type { SessionSummary } from './session-summary';
@@ -25,6 +29,8 @@ interface SessionResultsProps {
   summary: SessionSummary | null;
   /** Null when the session was not recorded: the summary then says nothing about the goal. */
   day: DayResult | null;
+  /** The next day reviews come back, or null when none is waiting on a later day. */
+  returning: Returning | null;
   /** Something to offer under what was gained, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
   /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
@@ -38,8 +44,8 @@ interface SessionResultsProps {
  * day's goal was reached, the part's constellation with the stars this session lit, a key if it earned one, and the
  * buttons pinned under it. What is zero is left out.
  */
-export function SessionResults({ title, note, summary, day, offer, onSpendKey, actions }: SessionResultsProps) {
-  const { t } = useTranslation();
+export function SessionResults({ title, note, summary, day, returning, offer, onSpendKey, actions }: SessionResultsProps) {
+  const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
@@ -84,10 +90,14 @@ export function SessionResults({ title, note, summary, day, offer, onSpendKey, a
             <ThemeProvider scheme="dark">
               <SkyCard>
                 <PartChip part={part} />
-                <StripConstellation stars={part.stars} lines={part.lines} reveal={reveal} accessibilityLabel={partLabel(t, part)} />
+                <StripConstellation large stars={part.stars} lines={part.lines} reveal={reveal} accessibilityLabel={partLabel(t, part)} />
               </SkyCard>
             </ThemeProvider>
           </Pressable>
+        )}
+        {part?.toKey != null && <KeyProgress done={part.toKey.done} total={part.toKey.needed} />}
+        {returning !== null && (
+          <Notice icon="stopwatch" title={returningLine(returning, i18n.language, t)} tone="textMuted" />
         )}
         {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
           <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
@@ -114,15 +124,29 @@ function Tile({ count, label, fill, ink }: { count: number; label: string; fill:
   );
 }
 
-/** One line of good news on a card, such as the day's goal reached. */
-function Notice({ icon, title }: { icon: 'check'; title: string }) {
+/** One line on a card: good news, such as the day's goal reached, or when reviews come back. */
+function Notice({ icon, title, tone = 'starText' }: { icon: 'check' | 'stopwatch'; title: string; tone?: 'starText' | 'textMuted' }) {
   const { colors, size } = useTheme();
   return (
     <View style={[styles.notice, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Icon name={icon} color={colors.star} size={size.iconMd} />
-      <ThemedText variant="bodyStrong" color="starText">
+      <Icon name={icon} color={tone === 'starText' ? colors.star : colors.textMuted} size={size.iconMd} />
+      <ThemedText variant="bodyStrong" color={tone}>
         {title}
       </ThemedText>
+    </View>
+  );
+}
+
+/** How near the part just studied is to its key. */
+function KeyProgress({ done, total }: { done: number; total: number }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.progress, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <ThemedText variant="bodyStrong">{t('group.remaining', { count: total - done })}</ThemedText>
+      <View style={styles.bar}>
+        <ProgressBar progress={done / total} tone="primary" accessibilityLabel={t('group.keyProgress', { done, total })} />
+      </View>
     </View>
   );
 }
@@ -160,6 +184,8 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row', gap: space.s2 },
   tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
   notice: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  bar: { flexDirection: 'row' },
   sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
   key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },

@@ -28,6 +28,7 @@ const input = (over: Partial<PartsSkyInput>): PartsSkyInput => ({
   groups,
   openPartIds: new Set(['p1', 'p3']),
   finishedPartIds: new Set(),
+  toKey: new Map(),
   entries: ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => entry(id)),
   taught: [],
   keys: 0,

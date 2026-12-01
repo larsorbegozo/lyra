@@ -1477,11 +1477,16 @@ the buttons pinned at the bottom. From the top, leaving out what is zero or abse
   `surfaceSunken`).
 - **"Meta de hoy cumplida"** on a card with the check, when this session reached the day's goal (a later one does not).
 - **The constellation:** a night card (`sky`, `radiusLg`) with the part's chip and its preview (§9, "Inside a group,
-  redesigned"). The stars the session brightened light one by one, in the order the words were first answered, each
+  redesigned"), **bigger than elsewhere (2:1, stars at full size)** since it is the moment the summary is about, and since
+  a session of only new words leaves little else (Lars, 2 December 2026). The stars the session brightened light one by one, in the order the words were first answered, each
   taking a step of `duration.slow`, the whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); a small
   constellation's lines are drawn together when its last star lights (lines are earned, §9). Tapping the card jumps to the
   end; reduce motion shows the end at once; the 22 ms watchdog ends it early. The part shown is the one the session
   brightened most, or the one being studied when that ties. If the sky cannot be read, the card is left out.
+- **How near the part is to its key** (decided with Lars, 2 December 2026): a card with "Faltan 12 palabras para la
+  llave" and its bar, for the part shown, left out when it is finished or can earn none.
+- **When reviews come back** (the same line as Inicio's card): "Mañana vuelven 6 repasos" or the day, on a card with the
+  stopwatch, when some are waiting on a later day.
 - **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
 - The reminder offer when no streak screen carried it.
 - **Buttons**, pinned in a row: "Otra sesión" (`secondary`; "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a
