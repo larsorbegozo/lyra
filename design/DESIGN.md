@@ -581,14 +581,15 @@ replaces the layout of "Inside a group" above; its key rules stay.
   together. Lines form a tree over the group (each star joined to the nearest one already joined), not a chain. No line
   joins words of two groups, and a group with a word still short of Familiar has none.
 - **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars
-  light and the lines appear from the left as the part is learned. Inside its band a group is scattered (a few cells of
-  a grid left empty, each star a little off its middle), seeded from the word ids so it is the same on every device. A
+  light and the lines appear from the left as the part is learned. Inside its band a group is scattered freely (each star
+  put where it keeps its distance from the others, no grid), its words going from left to right in the order they are
+  taught, seeded from the word ids so it is the same on every device. A
   star's look is its word's state (§9, as everywhere). At most 20 stars, scaled to fit; no names. The whole card is one
   button, "Ver la constelación en grande": single stars are too small to press.
 - **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
-  small constellations **one under the other**, each in a few rows of three or four columns (three when a term would be
-  split or the system font is large, two from a font scale above 2), scattered the same way and starting a little to one
-  side, with **each word's term under its star** (up to two lines). It scrolls. Pressing a star rings it and shows a card
+  small constellations **one under the other**, each scattered freely over a few rows of room (columns of four, three when a term would be split or the system font
+  is large, two from a font scale above 2, so a name is never over another), its words going from top to bottom in the
+  order they are taught, with **each word's term under its star** (up to two lines). It scrolls. Pressing a star rings it and shows a card
   at the bottom with the term, its translation and its audio; pressing the card opens the word's detail. A screen reader
   hears one button per star, "water, Familiar".
 - **Parts:** a row of chips, "Parte 1", "Parte 2"…, in place of the arrows, wrapping when they do not fit. A closed part's

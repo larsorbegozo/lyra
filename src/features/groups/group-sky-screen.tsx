@@ -26,9 +26,8 @@ import type { GroupPart } from './load-group';
 const LONG_WORD = 10;
 /** Above this system font scale even three columns split words. */
 const TWO_COLUMN_FONT_SCALE = 2;
-/** Room for the star above its name, and how far a star drifts from the middle of that room. */
+/** Room for the star above its name. */
 const STAR_AREA = 56;
-const DRIFT = 14;
 /** The room between two small constellations. */
 const CLUSTER_GAP = space.s6;
 /** Above the first row, so the glow of its stars is not cut by the edge of the canvas. */
@@ -109,7 +108,7 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
   const rowHeight = STAR_AREA + NAME_LINES * (textStyles.label.lineHeight ?? 20) * fontScale + space.s2;
   const { clusters, height } = layoutClusters(
     part.entries.map(({ word }) => word.id),
-    { width, columns, rowHeight, starArea: STAR_AREA, drift: DRIFT, gap: CLUSTER_GAP },
+    { width, columns, rowHeight, starArea: STAR_AREA, gap: CLUSTER_GAP },
   );
   const points = new Map(clusters.flat().map((star) => [star.id, { x: star.x, y: HEADROOM + star.y }]));
   const known = new Set(

@@ -44,8 +44,28 @@ describe('layoutStrip', () => {
   });
 });
 
+describe('layoutClusters (names)', () => {
+  it('keeps the names of a group from running into each other, and is not a grid', () => {
+    const layout = { width: 360, columns: 4, rowHeight: 90, starArea: 56, gap: 20 };
+    const parts = [20, 25, 26, 27, 18, 22].flatMap((count, part) => ids(count).map((id) => `${id}.${part}`));
+    const { clusters } = layoutClusters(parts, layout);
+    for (const group of clusters) {
+      for (let a = 0; a < group.length; a += 1) {
+        for (let b = a + 1; b < group.length; b += 1) {
+          const [one, other] = [group[a]!, group[b]!];
+          const apart = Math.abs(one.x - other.x) >= 76 || Math.abs(one.y - other.y) >= 76;
+          expect([one.id, other.id, apart]).toEqual([one.id, other.id, true]);
+        }
+      }
+    }
+    // Stars of a grid share a few columns; scattered ones do not.
+    const columns = new Set(clusters.flat().map((star) => Math.round(star.x / 5)));
+    expect(columns.size).toBeGreaterThan(8);
+  });
+});
+
 describe('layoutClusters', () => {
-  const layout = { width: 360, columns: 4, rowHeight: 90, starArea: 56, drift: 10, gap: 20 };
+  const layout = { width: 360, columns: 4, rowHeight: 90, starArea: 56, gap: 20 };
 
   it('puts the groups one under the other, with no two stars close enough to cover each other', () => {
     const { clusters, height } = layoutClusters(ids(20), layout);
