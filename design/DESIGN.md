@@ -563,7 +563,8 @@ the list was last opened, and when the notice was last hidden), so a restored ph
 - Its results show the group's part the session brightened most, as Aprender's do (§14, Session results); practice-only
   answers brighten nothing, so a Repaso of only those shows the part with no reveal.
 
-**Inside a group, redesigned (decided with Lars, 1 December 2026; not built).** The stars looked random and the screen
+**Inside a group, redesigned (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
+on the A22).** The stars looked random and the screen
 had no order. Of four drafts Lars chose the mix: the tile's color at the top, a small sky inside it, the words below. It
 replaces the layout of "Inside a group" above; its key rules stay.
 
@@ -598,8 +599,8 @@ replaces the layout of "Inside a group" above; its key rules stay.
 - Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
   at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
 
-**Open, for Lars:** Home's sky card and the session results lay the same part out differently from this preview. Whether
-they should use the left-to-right order too.
+**Left for later (Lars, 1 December 2026):** Home's sky card and the session results lay the same part out differently from
+this preview; whether they should use the left-to-right order too.
 
 **Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
 28 November 2026)

@@ -29,6 +29,8 @@ const TWO_COLUMN_FONT_SCALE = 2;
 /** Room for the star above its name, and how far a star drifts from the middle of that room. */
 const STAR_AREA = 56;
 const DRIFT = 10;
+/** Above the first row, so the glow of its stars is not cut by the edge of the canvas. */
+const HEADROOM = 16;
 /** A term takes up to two lines. */
 const NAME_LINES = 2;
 const STAR_SCALE = 1.5;
@@ -106,7 +108,7 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
   const points = new Map(
     part.entries.map(({ word }, index) => {
       const { column, row, drift } = places[index]!;
-      return [word.id, { x: (column + 0.5) * cell, y: row * rowHeight + STAR_AREA / 2 + drift * DRIFT }];
+      return [word.id, { x: (column + 0.5) * cell, y: HEADROOM + row * rowHeight + STAR_AREA / 2 + drift * DRIFT }];
     }),
   );
   const starColors = starColorsOf(colors);
@@ -116,7 +118,7 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
       return a === undefined || b === undefined ? '' : `M${a.x} ${a.y} L${b.x} ${b.y}`;
     })
     .join(' ');
-  const height = Math.ceil(part.entries.length / columns) * rowHeight;
+  const height = HEADROOM + Math.ceil(part.entries.length / columns) * rowHeight;
   const ringed = chosen === null ? undefined : points.get(chosen);
 
   return (
@@ -143,7 +145,7 @@ function Rows({ part, chosen, onChoose }: RowsProps) {
                 accessibilityLabel={t('group.skyStar', { term: shownTerm(word), state: t(`wordState.${state}`) })}
                 accessibilityState={{ selected: word.id === chosen }}
                 onPress={() => onChoose(word.id)}
-                style={[styles.cell, { left: column * cell, top: row * rowHeight, width: cell, height: rowHeight }]}
+                style={[styles.cell, { left: column * cell, top: HEADROOM + row * rowHeight, width: cell, height: rowHeight }]}
               >
                 <ThemedText
                   variant="label"
@@ -195,7 +197,7 @@ function ChosenWord({ entry: { word } }: { entry: WordEntry }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { paddingHorizontal: screenGutter, paddingVertical: space.s4 },
+  content: { paddingHorizontal: screenGutter, paddingBottom: space.s4 },
   footer: { paddingHorizontal: screenGutter },
   cell: { position: 'absolute', paddingTop: STAR_AREA, paddingHorizontal: space.s1 },
   centered: { textAlign: 'center' },
