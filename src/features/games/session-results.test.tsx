@@ -50,130 +50,59 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
   },
 });
 
+const render = (props: Partial<Parameters<typeof SessionResults>[0]> & { summary: SessionSummary | null }) =>
+  renderThemed(<SessionResults title="Sesión completa" note={null} day={null} actions={null} {...props} />);
+
 describe('SessionResults', () => {
-  it("shows the answers, the part's sky as it ends, its title and what the session gained", async () => {
-    await renderThemed(
-      <SessionResults
-        title="Sesión completa"
-        note={null}
-        correct={7}
-        total={10}
-        summary={summary({ newWords: 5, movedUp: 1 })}
-        day={null}
-        actions={null}
-      />,
-    );
-    expect(screen.getByRole('header', { name: 'Sesión completa' })).toBeOnTheScreen();
-    expect(screen.getByLabelText('7 de 10 a la primera.')).toBeOnTheScreen();
-    expect(screen.getByText('5 palabras nuevas')).toBeOnTheScreen();
-    expect(screen.getByText('1 palabra subió de estado')).toBeOnTheScreen();
+  it('leads with what was gained, then shows the part\'s sky as it ends', async () => {
+    await render({ summary: summary({ newWords: 5, movedUp: 1 }) });
+    expect(screen.getByRole('header', { name: 'Ganaste hoy' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('5 palabras nuevas')).toBeOnTheScreen();
+    expect(screen.getByLabelText('1 subió de estado')).toBeOnTheScreen();
     expect(screen.getByText('Casa', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByText('Parte 2', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByRole('image', { name: 'Casa, parte 2: 1 de 2 estrellas encendida' })).toBeOnTheScreen();
   });
 
+  it('says nothing about a gain of zero, and titles the page by the session instead', async () => {
+    await render({ summary: summary({ newWords: 0, movedUp: 0 }, 0) });
+    expect(screen.getByRole('header', { name: 'Sesión completa' })).toBeOnTheScreen();
+    expect(screen.queryByText(/nueva|subi/)).toBeNull();
+    await render({ summary: summary({ newWords: 3, movedUp: 0 }) });
+    expect(screen.queryByLabelText(/subi/)).toBeNull();
+  });
+
   it('offers to spend a key the session earned, and nothing when it earned none', async () => {
     const onSpendKey = jest.fn();
-    const results = (keys: number) => (
-      <SessionResults
-        title="Sesión completa"
-        note={null}
-        correct={3}
-        total={3}
-        summary={summary({ newWords: 0, movedUp: 1 }, 1, keys)}
-        day={null}
-        onSpendKey={onSpendKey}
-        actions={null}
-      />
-    );
-    await renderThemed(results(1));
+    await render({ summary: summary({ newWords: 0, movedUp: 1 }, 1, 1), onSpendKey });
     expect(screen.getByText('Has ganado una llave')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Elegir qué abrir' }));
     expect(onSpendKey).toHaveBeenCalled();
-    await renderThemed(results(0));
+    await render({ summary: summary({ newWords: 0, movedUp: 1 }, 1, 0), onSpendKey });
     expect(screen.queryByText(/llave/)).toBeNull();
   });
 
-  it('says nothing about a gain of zero', async () => {
-    await renderThemed(
-      <SessionResults
-        title="Sesión completa"
-        note={null}
-        correct={3}
-        total={3}
-        summary={summary({ newWords: 0, movedUp: 0 }, 0)}
-        day={null}
-        actions={null}
-      />,
-    );
-    expect(screen.queryByText(/nueva|subi/)).toBeNull();
-  });
-
-  it('shows only the answers when the sky could not be read', async () => {
-    await renderThemed(<SessionResults title="Sesión completa" note={null} correct={2} total={4} summary={null} day={null} actions={null} />);
-    expect(screen.getByLabelText('2 de 4 a la primera.')).toBeOnTheScreen();
+  it('shows no sky when it could not be read', async () => {
+    await render({ summary: null });
     expect(screen.queryByRole('image')).toBeNull();
   });
 
-  const day = (streak: DayResult['streak'], goalReached = false): DayResult => ({
-    streak,
-    goalReached,
-    // Monday 5 to Sunday 11 January 2026, studied Monday and Tuesday.
-    week: ['05', '06', '07', '08', '09', '10', '11'].map((d, i) => ({
-      date: `2026-01-${d}`,
-      status: i < 2 ? 'counted' : 'future',
-    })),
-  });
-  const show = (result: DayResult) =>
-    renderThemed(<SessionResults title="Sesión completa" note={null} correct={1} total={1} summary={null} day={result} actions={null} />);
-
-  it('says the streak and the week in one sentence, and that the goal was met', async () => {
-    await show(day({ kind: 'ongoing', days: 2 }, true));
-    expect(screen.getByLabelText('Racha de 2 días. Esta semana: lunes, martes.')).toBeOnTheScreen();
+  it('says that the day\'s goal was reached, only when this session reached it', async () => {
+    const day = (goalReached: boolean): DayResult => ({
+      streak: { kind: 'ongoing', days: 2 },
+      firstOfDay: false,
+      goalReached,
+      week: [],
+    });
+    await render({ summary: null, day: day(true) });
     expect(screen.getByText('Meta de hoy cumplida')).toBeOnTheScreen();
-  });
-
-  it('gives a milestone and a fresh start a line of their own', async () => {
-    await show(day({ kind: 'milestone', days: 7 }));
-    expect(screen.getByText('7 días seguidos. Esto ya es un hábito.', { includeHiddenElements: true })).toBeTruthy();
+    await render({ summary: null, day: day(false) });
     expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
   });
 
-  it('keeps the best streak in sight after a loss', async () => {
-    await show(day({ kind: 'again', days: 1, best: 23 }));
-    expect(
-      screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true }),
-    ).toBeTruthy();
-  });
-  it('shows the title it is given and its note under the score', async () => {
-    await renderThemed(
-      <SessionResults title="Repaso completo" note="Una nota." correct={2} total={2} summary={null} day={null} actions={null} />,
-    );
+  it('shows the title it is given and its note', async () => {
+    await render({ title: 'Repaso completo', note: 'Una nota.', summary: null });
     expect(screen.getByRole('header', { name: 'Repaso completo' })).toBeOnTheScreen();
     expect(screen.getByText('Una nota.')).toBeOnTheScreen();
-  });
-
-  it('names the one quest completed and counts several achievements', async () => {
-    const done = { progress: 1, target: 1, completedOn: '2026-01-06' };
-    await renderThemed(
-      <SessionResults
-        title="Sesión completa"
-        note={null}
-        correct={1}
-        total={1}
-        summary={null}
-        day={null}
-        completed={{
-          quests: [{ id: 'q', metric: 'sessions', ...done }],
-          achievements: [
-            { id: 'a', metric: 'sessions', ...done },
-            { id: 'b', metric: 'partsFinished', ...done },
-          ],
-        }}
-        actions={null}
-      />,
-    );
-    expect(screen.getByText('Misión cumplida: Termina 1 sesión')).toBeOnTheScreen();
-    expect(screen.getByText('2 logros nuevos')).toBeOnTheScreen();
   });
 });

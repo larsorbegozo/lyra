@@ -102,6 +102,13 @@ export function countByState(
 export const STREAK_MILESTONES = [7, 30, 100, 365] as const;
 export type StreakMilestone = (typeof STREAK_MILESTONES)[number];
 
+/** The streak lengths from which the flame on the streak screen grows: a flame, sparks, a halo, a second flame. */
+export const FLAME_FROM = [1, 7, 30, 100] as const;
+export type FlameLevel = 1 | 2 | 3 | 4;
+
+/** Which flame a streak of `days` gets (design/DESIGN.md §14, Session results). */
+export const flameLevel = (days: number): FlameLevel => Math.max(1, FLAME_FROM.filter((from) => days >= from).length) as FlameLevel;
+
 /** What a finished session did to the streak. */
 export type StreakMoment =
   /** The first day the learner ever counted. */

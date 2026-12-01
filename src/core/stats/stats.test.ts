@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent } from '../learning';
-import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streakMoment, streaks, studyAnswersOn, weekOf } from './stats';
+import { accuracy, activityByDate, activityCalendar, activityLevel, countByState, retention, streakMoment, streaks, studyAnswersOn, weekOf, flameLevel } from './stats';
 
 let counter = 0;
 const event = (
@@ -223,5 +223,11 @@ describe('activityCalendar', () => {
 describe('activityLevel', () => {
   it('has four levels with the boundaries where a session grows', () => {
     expect([0, 1, 9, 10, 19, 20, 80].map(activityLevel)).toEqual([0, 1, 1, 2, 2, 3, 3]);
+  });
+});
+
+describe('flameLevel', () => {
+  it('grows the flame at 7, 30 and 100 days', () => {
+    expect([1, 6, 7, 29, 30, 99, 100, 400].map(flameLevel)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
   });
 });

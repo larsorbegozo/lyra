@@ -113,8 +113,8 @@ export type IconName = keyof typeof shapes;
 
 const GRID = 24;
 // The streak's flame (design/DESIGN.md §5): a rounded teardrop with a smaller flame inside.
-const FLAME = 'M12 2.5 C13 6.5 18.5 9.5 18.5 14.5 A6.5 6.5 0 0 1 5.5 14.5 C5.5 11.5 7 9.5 8.5 8.5 C8.7 10.3 9.4 11.2 10.4 11.5 C9.8 8.2 10.4 5 12 2.5 Z';
-const FLAME_CORE = 'M12 12.5 C12.7 14.2 15 15.2 15 17.2 A3 3 0 0 1 9 17.2 C9 15.4 11 14.6 12 12.5 Z';
+export const FLAME = 'M12 2.5 C13 6.5 18.5 9.5 18.5 14.5 A6.5 6.5 0 0 1 5.5 14.5 C5.5 11.5 7 9.5 8.5 8.5 C8.7 10.3 9.4 11.2 10.4 11.5 C9.8 8.2 10.4 5 12 2.5 Z';
+export const FLAME_CORE = 'M12 12.5 C12.7 14.2 15 15.2 15 17.2 A3 3 0 0 1 9 17.2 C9 15.4 11 14.6 12 12.5 Z';
 const STROKE_WIDTH = 2;
 const FILL_OPACITY = 0.25;
 

@@ -11,6 +11,8 @@ export interface DayResult {
   streak: StreakMoment;
   /** The week of the session's day, that day counted. */
   week: WeekDay[];
+  /** This session is the first of its day to finish: the day was not counted before it. */
+  firstOfDay: boolean;
   /** This session is the one that reached the daily goal. */
   goalReached: boolean;
 }
@@ -34,6 +36,7 @@ export async function loadDayResult(db: SqlDatabase, session: FinishedSession): 
   );
   return {
     streak: streakMoment(datesBefore, session.localDate),
+    firstOfDay: !datesBefore.has(session.localDate),
     week: weekOf(new Set([...datesBefore, session.localDate]), session.localDate),
     goalReached: answered >= goal && answered - own < goal,
   };

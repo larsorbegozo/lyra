@@ -1,5 +1,5 @@
 import { router, Stack } from 'expo-router';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,14 +14,15 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { otherTranslations, shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
-import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { KeyboardScreen } from './keyboard-screen';
+import { hasCompleted, MissionsScreen } from './missions-screen';
 import { SessionResults } from './session-results';
 import type { SessionPlan } from './session-runner';
+import { StreakScreen } from './streak-screen';
 import { RevealSheetContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
 
@@ -55,6 +56,8 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   const { db } = useDatabase();
   const clips = useWordClips();
   const study = useStudySession(db, plan);
+  // Which of the results' first screens were seen, so a session's results come in order and never twice.
+  const [seen, setSeen] = useState({ streak: false, missions: false });
   const copy = COPY[plan.kind];
   const { phase } = study;
   const onResults = guided?.onResults;
@@ -80,44 +83,53 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
     if (source !== null) play(source);
   }, [introCard, play]);
 
-  // The results are a night screen of their own (design/DESIGN.md §2): the sky fades in where the paper of the games
-  // was, and they carry their buttons in the middle of the screen.
+  // The results are up to three screens in a row (design/DESIGN.md §14, Session results): the streak, on the first finished
+  // session of a day; the missions, when the session completed some; then the summary.
   if (phase.kind === 'results') {
+    const { day, completed } = phase;
+    if (day?.firstOfDay === true && !seen.streak) {
+      return (
+        <StreakScreen
+          day={day}
+          offer={<ReminderOffer db={db} />}
+          onContinue={() => setSeen((now) => ({ ...now, streak: true }))}
+        />
+      );
+    }
+    if (hasCompleted(completed) && !seen.missions) {
+      return <MissionsScreen completed={completed} onContinue={() => setSeen((now) => ({ ...now, missions: true }))} />;
+    }
     return (
-      <NightScreen seed="results" fadeIn>
+      <Animated.View entering={enter} style={styles.results}>
         <Stack.Screen options={{ headerShown: false }} />
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s6 },
-          ]}
-        >
-          <Animated.View entering={enter} style={styles.results}>
-            <SessionResults
-              title={t(copy.complete)}
-              note={phase.practiceOnly ? t('repaso.practiceNote') : null}
-              correct={phase.correct}
-              total={phase.total}
-              summary={phase.summary}
-              day={phase.day}
-              completed={phase.completed}
-              offer={phase.day !== null && <ReminderOffer db={db} />}
-              // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
-              onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}
-              actions={
-                guided !== undefined ? (
-                  <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
-                ) : (
-                  <>
-                    <Button variant="primary" label={t('study.done')} onPress={close} />
-                    <Button variant="secondary" label={t(copy.more)} onPress={study.restart} />
-                  </>
-                )
-              }
-            />
-          </Animated.View>
-        </ScrollView>
-      </NightScreen>
+        <SessionResults
+          title={t(copy.complete)}
+          note={phase.practiceOnly ? t('repaso.practiceNote') : null}
+          summary={phase.summary}
+          day={day}
+          // The reminder is offered on the streak screen when there was one.
+          offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}
+          // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
+          onSpendKey={guided === undefined ? () => router.replace('/keys') : undefined}
+          actions={
+            guided !== undefined ? (
+              <Button variant="primary" label={t('study.continue')} onPress={guided.onContinue} />
+            ) : (
+              <>
+                <Button
+                  variant="secondary"
+                  label={t(copy.more)}
+                  onPress={() => {
+                    setSeen({ streak: false, missions: false });
+                    study.restart();
+                  }}
+                />
+                <Button variant="primary" label={t('study.done')} onPress={close} />
+              </>
+            )
+          }
+        />
+      </Animated.View>
     );
   }
 
@@ -211,7 +223,6 @@ const styles = StyleSheet.create({
   // A game fills the screen, so one with a bottom sheet can keep it at the bottom.
   round: { flex: 1 },
   centerText: { textAlign: 'center' },
-  // The results and their buttons sit together in the middle of the screen.
-  results: { flexGrow: 1, justifyContent: 'center' },
+  results: { flex: 1 },
   actions: { gap: space.s3, paddingHorizontal: screenGutter },
 });
