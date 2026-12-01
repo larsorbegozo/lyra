@@ -125,8 +125,8 @@ export function achievements(history: QuestHistory): Achievement[] {
   return ACHIEVEMENTS.map((template) => ({ ...template, ...measure(history[template.metric], template.target, always) }));
 }
 
-/** A quest that was completed, and whether it was the day's or the week's. */
-export type CompletedQuest = Quest & { period: 'daily' | 'weekly' };
+/** A quest that was completed, whether it was the day's or the week's, and how far it was when the session began. */
+export type CompletedQuest = Quest & { period: 'daily' | 'weekly'; from: number };
 
 export interface Completed {
   quests: CompletedQuest[];
@@ -142,7 +142,11 @@ export function newlyCompleted(before: QuestHistory, after: QuestHistory, date: 
     return of(after).filter(({ id, completedOn }) => completedOn !== null && !had.has(id));
   };
   const tagged = (period: CompletedQuest['period'], of: (history: QuestHistory) => Quest[]): CompletedQuest[] =>
-    added(of).map((quest) => ({ ...quest, period }));
+    added(of).map((quest) => ({
+      ...quest,
+      period,
+      from: of(before).find(({ id }) => id === quest.id)?.progress ?? 0,
+    }));
   return {
     quests: [
       ...tagged('daily', (history) => dailyQuests(history, date)),

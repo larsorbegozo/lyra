@@ -376,7 +376,9 @@ On by default, quiet, each switchable in settings. Word audio (pronunciation) is
   of the session-complete one; word mastered and pack done have no moment on screen yet. Where a game plays the word as
   its feedback appears (Escribe la palabra), the answer's sound is left out so the word is heard alone.
 - Haptics use `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go). `src/ui/feedback.ts` maps
-  each event above to its sound and haptic; both switches are in Ajustes (§14).
+  each event above to its sound and haptic; both switches are in Ajustes (§14). **On Android the "success notification" is
+  one confirm tick** (`performAndroidHapticsAsync`, a firm tap where that is not available): the system's own success
+  pattern is two pulses and felt like two events (found by Lars on the A22, 2 December 2026).
 - 🔒 Feedback is never sound- or haptic-only: everything heard or felt is also seen.
 
 ## 8. Voice and copy
@@ -1458,8 +1460,10 @@ only the first of the day, since a quest can be completed by a later one. A nigh
 - A `title` heading by what was completed: "Misión cumplida" / "Misiones cumplidas", "Logro desbloqueado" / "Logros
   desbloqueados", or "Misiones y logros" when both.
 - One card for each (`surface`, `radiusLg`): its kind in `caption` `starText` ("Misión diaria", "Misión semanal", "Logro")
-  and its title in `bodyStrong`. They come in one after another (140 ms apart, after the medal has drawn). Progress that
-  did not complete anything is not shown here.
+  and its title in `bodyStrong`. They come in one after another (140 ms apart, after the medal has drawn). **A day's quest
+  also has its bar** ("15 / 20" with a `ProgressBar`): it shows how far the quest was when the session began and fills to
+  complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
+  achievement have no bar. Progress that did not complete anything is not shown here.
 - "Seguir", pinned. Nothing completed, no screen.
 
 **3. The summary.** On the theme's page (`background`, as Palabras; only the constellation card is night), **always**, with

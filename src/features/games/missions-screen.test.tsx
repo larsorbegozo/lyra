@@ -13,6 +13,7 @@ const completed = (quests: number, achievements: number): Completed => ({
     id: `q${i}`,
     metric: 'sessions' as const,
     period: i === 0 ? ('daily' as const) : ('weekly' as const),
+    from: 0,
     ...done,
   })),
   achievements: Array.from({ length: achievements }, (_, i) => ({ id: `a${i}`, metric: 'sessions' as const, ...done })),
@@ -42,5 +43,10 @@ describe('MissionsScreen', () => {
     expect(screen.getByRole('header', { name: 'Logro desbloqueado' })).toBeOnTheScreen();
     await renderThemed(<MissionsScreen completed={completed(1, 2)} onContinue={jest.fn()} />);
     expect(screen.getByRole('header', { name: 'Misiones y logros' })).toBeOnTheScreen();
+  });
+
+  it('shows a bar filling only for a day\'s quest, not for a week\'s or an achievement', async () => {
+    await renderThemed(<MissionsScreen completed={completed(2, 1)} onContinue={jest.fn()} />);
+    expect(screen.getAllByRole('progressbar', { includeHiddenElements: true })).toHaveLength(1);
   });
 });

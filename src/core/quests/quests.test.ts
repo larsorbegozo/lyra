@@ -208,4 +208,18 @@ describe('what a session completed', () => {
     const second = history({ sessionDates: [MONDAY, MONDAY] });
     expect(newlyCompleted(first, second, MONDAY).achievements).toEqual([]);
   });
+
+  it('says whether a quest was the day\'s or the week\'s, and how far it was before the session', () => {
+    const before = history();
+    const after = history({ sessionDates: [MONDAY, MONDAY, MONDAY] });
+    const { quests } = newlyCompleted(before, after, MONDAY);
+    expect(quests.length).toBeGreaterThan(0);
+    for (const quest of quests) {
+      expect(['daily', 'weekly']).toContain(quest.period);
+      expect(quest.from).toBeLessThan(quest.target);
+    }
+    const partway = history({ sessionDates: [MONDAY] });
+    const finished = newlyCompleted(partway, after, MONDAY).quests.filter((quest) => quest.metric === 'sessions');
+    for (const quest of finished) expect(quest.from).toBe(Math.min(1, quest.target));
+  });
 });

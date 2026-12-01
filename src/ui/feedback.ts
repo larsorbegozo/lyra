@@ -1,6 +1,7 @@
 import { createAudioPlayer } from 'expo-audio';
 import type { AudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
+import { Platform } from 'react-native';
 
 import correct from '../../assets/sounds/correct.wav';
 import milestone from '../../assets/sounds/milestone.wav';
@@ -10,7 +11,14 @@ import wrong from '../../assets/sounds/wrong.wav';
 // What is heard and felt at the moments of design/DESIGN.md §7. Both only reinforce what is also seen, never replace it.
 // The sounds follow the phone's media volume, like word recordings.
 
-const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+// Android's success notification is two pulses a tenth of a second apart, which feels like two events. There it is one
+// confirm tick instead, or one firm tap on a phone that cannot do that one (design/DESIGN.md §7).
+const success = () =>
+  Platform.OS === 'android'
+    ? Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Confirm).catch(() =>
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy),
+      )
+    : Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
 const moments = {
   correct: { sound: correct, haptic: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light) },
