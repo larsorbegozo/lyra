@@ -1476,7 +1476,9 @@ straight on. A night screen (§2) that fades in over the games:
 
 **2. The missions screen.** Whenever the session **completed** a daily or weekly quest or unlocked an achievement (the
 `Completed` of §14 Misiones, worked out with the sky before the results appear, waiting at most 1.5 s), in any session, not
-only the first of the day, since a quest can be completed by a later one. A night screen:
+only the first of the day, since a quest can be completed by a later one. So the results do not wait for the whole
+history, its cards are worked out in the background once per run of the app, from Home or the session, a few answers
+at a time between frames (`warmQuestHistory`), and the calculation reuses them. A night screen:
 
 - A **medal** 160dp (`CompletionMedal`) draws itself once: a gold ring, then a check for quests or a four-pointed gold star
   when an achievement was unlocked, then a few sparks. With reduce motion it is the finished medal.
