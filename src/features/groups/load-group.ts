@@ -1,18 +1,17 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { constellationLines, learningOrder } from '@/core/constellation';
+import { STRIP_ASPECT, clusterLines, layoutStrip } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
 import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
-import { listCards, listReviewEvents } from '@/data/review-repository';
+import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
-import { partStars } from '../constellation/parts-sky';
-import { buildEntries } from '../vocabulary/word-entries';
+import { buildEntries, knownWordIds } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
 export interface GroupPart {
@@ -22,7 +21,7 @@ export interface GroupPart {
   /** The words with their states, in the order they are taught. Empty while closed, so no name can be shown. */
   entries: WordEntry[];
   stars: SkyStar[];
-  /** Joins the words learned, in the order they were first learned. Empty while closed. */
+  /** Joins the words of each small constellation whose words are all known. Empty while closed. */
   lines: [string, string][];
   /** How many stars are lit: the words started. */
   lit: number;
@@ -33,6 +32,11 @@ export interface GroupPart {
 
 export interface Group {
   title: string;
+  /** Keys of the group's look, as its pack names them. */
+  color: string | null;
+  icon: string | null;
+  /** A part is open or a word was studied: it takes its color, as its tile in Palabras does. */
+  started: boolean;
   packId: string;
   packVersion: number;
   parts: GroupPart[];
@@ -49,16 +53,14 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const [{ groups, state }, cards, events, checks] = await Promise.all([
+  const [{ groups, state }, cards, checks] = await Promise.all([
     loadPackKeys(db, info.packId),
     listCards(db),
-    listReviewEvents(db),
     loadCheckWordIds(db),
   ]);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
-  const order = learningOrder(events);
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);
     const progress = state.progress.get(id);
@@ -70,14 +72,21 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       checks,
     );
     // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const stars = partStars(entries);
-    const ids = new Set(wordIds);
+    const clusters = layoutStrip(entries.map(({ word }) => word.id));
+    const places = new Map(clusters.flat().map((place) => [place.id, place]));
+    const stars = entries.map(({ word, state, due }): SkyStar => ({
+      id: word.id,
+      x: places.get(word.id)?.x ?? 0.5,
+      y: places.get(word.id)?.y ?? 0.5,
+      state,
+      due,
+    }));
     return {
       id,
       open,
       entries: open ? entries : [],
       stars,
-      lines: open ? constellationLines(order.filter((wordId) => ids.has(wordId))) : [],
+      lines: open ? clusterLines(clusters, knownWordIds(entries), STRIP_ASPECT) : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,
@@ -90,6 +99,9 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
   const nextIndex = parts.findIndex((part) => part.id === next?.partId);
   return {
     title: info.title,
+    color: group.color,
+    icon: group.icon,
+    started: parts.some((part) => part.open || part.lit > 0),
     packId: info.packId,
     packVersion: info.packVersion,
     parts,

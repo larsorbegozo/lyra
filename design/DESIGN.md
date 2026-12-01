@@ -563,6 +563,53 @@ the list was last opened, and when the notice was last hidden), so a restored ph
 - Its results show the group's part the session brightened most, as Aprender's do (§14, Session results); practice-only
   answers brighten nothing, so a Repaso of only those shows the part with no reveal.
 
+**Inside a group, redesigned (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
+on the A22).** The stars looked random and the screen
+had no order. Of four drafts Lars chose the mix: the tile's color at the top, a small sky inside it, the words below. It
+replaces the layout of "Inside a group" above; its key rules stay.
+
+- **Not a night screen any more:** it follows the theme (§2). Only its two skies are night.
+- **Header card,** top to bottom: the back button and the group's icon; the group's name; the **preview** of the part in
+  view on a `sky` card; under it, in an open part, the progress to the key ("Faltan 6 palabras para la llave" with its
+  bar, or "Parte terminada."). The card takes the tile's look (§14 Learn): the category `tile` tone with `onTile` for a
+  group started, else `surfaceSunken`, a dashed border and an outline icon. A system font that grows the name or the line
+  under the sky grows the card.
+- **Small constellations** (decided with Lars, 1 December 2026): a part's words, in the order they are taught, are cut
+  into groups of **4 to 7** (a part of fewer than 4 is one group; `clusterSizes`). A group is not all of the part
+  joined: it is a small constellation of its own, scattered in a place of its own, and **its lines are drawn only once
+  all its words are Familiar or better**. So a line is something earned, and the words that share one were taught
+  together. Lines form a tree over the group (each star joined to the nearest one already joined), not a chain. No line
+  joins words of two groups, and a group with a word still short of Familiar has none.
+- **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars
+  light and the lines appear from the left as the part is learned. Inside its band a group is scattered freely (each star
+  put where it keeps its distance from the others, no grid), its words going from left to right in the order they are
+  taught, seeded from the word ids so it is the same on every device. A
+  star's look is its word's state (§9, as everywhere). At most 20 stars, scaled to fit; no names. The whole card is one
+  button, "Ver la constelación en grande": single stars are too small to press.
+- **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
+  small constellations **one under the other**, each scattered freely over a few rows of room (columns of four, three when a term would be split or the system font
+  is large, two from a font scale above 2, so a name is never over another), its words going from top to bottom in the
+  order they are taught, with **each word's term under its star** (up to two lines). It scrolls. Pressing a star rings it and shows a card
+  at the bottom with the term, its translation and its audio; pressing the card opens the word's detail. A screen reader
+  hears one button per star, "water, Familiar".
+- **Parts:** a row of chips, "Parte 1", "Parte 2"…, in place of the arrows, wrapping when they do not fit. A closed part's
+  chip shows a lock, or a key when a key or free pick can open it now, so it can be found from an open part. Sliding the
+  header sideways still changes part. A screen reader hears the chips as one choice, with open or closed.
+- **An open part:** its words under the chips (as today), and "Repasar este grupo" as the primary button **pinned at the
+  bottom**, once any word of the group has been taught or checked. It has no button to open another part.
+- **A closed part:** a preview of faint dots (not pressable), no words, a lock with "Las palabras aparecen al abrir la
+  parte.", and **no Repasar**: to practise, the learner goes back to an open part. At the bottom, when this part can be
+  opened now, "Abrir parte 2 · 1 llave" (or "· gratis") with a key icon, the only button. Otherwise no button: "Termina
+  una parte abierta para ganar una llave." when it is next in order, or "Cerrada. Las partes se abren en orden."
+- A group with studied words but no open part (only history from before parts existed) therefore has no Repasar here;
+  its words still come up in Aprender and Home's Repaso.
+- Home's sky card and the session results keep their constellation and layout (§9).
+- Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
+  at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
+
+**Left for later (Lars, 1 December 2026):** Home's sky card and the session results lay the same part out differently from
+this preview; whether they should use the left-to-right order too.
+
 **Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
 28 November 2026)
 

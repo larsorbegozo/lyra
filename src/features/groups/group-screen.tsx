@@ -7,36 +7,28 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
 import { Button } from '@/ui/button';
-import { Constellation } from '@/ui/constellation';
-import { IconButton } from '@/ui/icon-button';
-import { NightScreen } from '@/ui/night-screen';
-import { ProgressBar } from '@/ui/progress-bar';
+import { FilterChips } from '@/ui/filter-chips';
+import { Icon } from '@/ui/icon';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SwipePager } from '@/ui/swipe-pager';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { WordRow } from '../vocabulary/word-row';
 import { loadGroup } from './load-group';
-import type { Group, GroupPart } from './load-group';
+import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
+import { PartHeader } from './part-header';
 
 /**
- * Inside a group (design/DESIGN.md §9): one part at a time as stars, changed with arrows or by sliding them, the way to the next key
- * under them and, for an open part, its words (the list a screen reader walks, since stars cannot be focused). A closed
- * part shows faint dots and names nothing. It opens on the part being studied. A night screen (§2).
+ * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
+ * a preview, chips to change part and, for an open one, its words with Repaso pinned under them. A closed part names
+ * nothing and offers only to be opened. It opens on the part being studied.
  */
 export function GroupScreen() {
-  return (
-    <NightScreen seed="group">
-      <GroupContent />
-    </NightScreen>
-  );
-}
-
-function GroupContent() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
@@ -68,128 +60,125 @@ function GroupContent() {
   const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
   const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
-  const openable = group?.openable ?? null;
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <ScreenHeader title={group?.title} closeLabel={t('group.back')} onClose={() => router.back()} />
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
-        {loaded.status === 'loading' && (
-          <ThemedText variant="body" color="textMuted">
-            {t('group.loading')}
+    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      {group === null || part === undefined ? (
+        <>
+          <ScreenHeader closeLabel={t('group.back')} onClose={() => router.back()} />
+          <ThemedText variant="body" style={styles.message}>
+            {loaded.status === 'loading' && t('group.loading')}
+            {loaded.status === 'failed' && t('group.failed')}
+            {loaded.status === 'ready' && t('group.missing')}
           </ThemedText>
-        )}
-        {loaded.status === 'failed' && <ThemedText variant="body">{t('group.failed')}</ThemedText>}
-        {loaded.status === 'ready' && part === undefined && <ThemedText variant="body">{t('group.missing')}</ThemedText>}
-        {group !== null && part !== undefined && (
-          <>
-            <View style={styles.pager}>
-              <IconButton
-                icon="chevronLeft"
-                accessibilityLabel={t('group.previous')}
-                disabled={index === 0}
-                onPress={() => setChosen(index - 1)}
-              />
-              <ThemedText variant="heading" style={styles.partName}>
-                {t('group.part', { current: index + 1, total: group.parts.length })}
-              </ThemedText>
-              <IconButton
-                icon="chevronRight"
-                accessibilityLabel={t('group.next')}
-                disabled={index === group.parts.length - 1}
-                onPress={() => setChosen(index + 1)}
-              />
-            </View>
+        </>
+      ) : (
+        <>
+          <ScrollView contentContainerStyle={styles.content}>
             <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
-              <PartSky title={group.title} number={index + 1} part={part} />
+              <PartHeader group={group} groupId={id} index={index} />
             </SwipePager>
-            <KeyProgress part={part} />
-            {openable !== null && (
-              <Button
-                variant="primary"
-                label={t(openable.source === 'key' ? 'group.openPart' : 'group.openPartFree', {
-                  part: openable.index + 1,
-                })}
-                onPress={() => void open(group, openable)}
-              />
+            <PartChips group={group} index={index} onChange={setChosen} />
+            {part.open ? (
+              <View style={styles.words}>
+                {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
+                {part.entries.map((entry, place) => (
+                  <WordRow key={place} entry={entry} />
+                ))}
+              </View>
+            ) : (
+              <View style={styles.closed}>
+                <Icon name="lock" color={colors.textMuted} size={size.iconLg} />
+                <ThemedText variant="body" color="textMuted" style={styles.centered}>
+                  {t('group.wordsHidden')}
+                </ThemedText>
+              </View>
             )}
+          </ScrollView>
+          <View style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
-            {/* The whole group's taught words, not only this part's (design/DESIGN.md §9, "Repasar este grupo"). */}
-            {group.parts.some((candidate) => candidate.lit > 0) && (
-              <Button
-                variant="secondary"
-                label={t('group.repaso')}
-                onPress={() => router.push({ pathname: '/repaso', params: { group: id } })}
-              />
-            )}
-            <View style={styles.words}>
-              {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
-              {part.entries.map((entry, place) => (
-                <WordRow key={place} entry={entry} />
-              ))}
-            </View>
-          </>
-        )}
-      </ScrollView>
+            <Action group={group} groupId={id} index={index} onOpen={(openable) => void open(group, openable)} />
+          </View>
+        </>
+      )}
     </View>
   );
 }
 
-function PartSky({ title, number, part }: { title: string; number: number; part: GroupPart }) {
+/** One chip per part. A closed one shows a lock, or a key when it can be opened now. */
+function PartChips({ group, index, onChange }: { group: Group; index: number; onChange: (index: number) => void }) {
   const { t } = useTranslation();
-  if (!part.open) {
-    return (
-      <Constellation
-        faint
-        stars={part.stars}
-        lines={part.lines}
-        accessibilityLabel={t('group.closedLabel', { title, current: number })}
-      />
-    );
-  }
+  const options = group.parts.map((part, place) => {
+    const number = place + 1;
+    const openable = group.openable?.index === place;
+    const state = part.open ? 'group.partOpen' : openable ? 'group.partOpenable' : 'group.partClosed';
+    return {
+      value: String(place),
+      label: t('group.partShort', { part: number }),
+      icon: part.open ? undefined : openable ? ('key' as const) : ('lock' as const),
+      accessibilityLabel: t(state, { part: number }),
+    };
+  });
   return (
-    <Constellation
-      stars={part.stars}
-      lines={part.lines}
-      onStarPress={(wordId) => router.push({ pathname: '/words/[id]', params: { id: wordId } })}
-      accessibilityLabel={t('group.label', { title, current: number, count: part.lit, total: part.stars.length })}
+    <FilterChips
+      options={options}
+      value={String(index)}
+      onChange={(value) => onChange(Number(value))}
+      accessibilityLabel={t('group.partsLabel')}
     />
   );
 }
 
-/** Under the stars: how near the part is to its key, or why there is nothing to count. */
-function KeyProgress({ part }: { part: GroupPart }) {
+interface ActionProps {
+  group: Group;
+  groupId: string;
+  index: number;
+  onOpen: (openable: NonNullable<Group['openable']>) => void;
+}
+
+/**
+ * What the part in view offers, pinned at the bottom: Repaso of the group for an open part once a word is taught; for a
+ * closed one, opening it when it can be, else why not.
+ */
+function Action({ group, groupId, index, onOpen }: ActionProps) {
   const { t } = useTranslation();
-  const { colors, radius } = useTheme();
-  if (part.toKey === null) {
-    if (part.open && !part.finished) return null;
+  const part = group.parts[index];
+  if (part?.open) {
+    // The whole group's taught words, not only this part's (design/DESIGN.md §9, "Repasar este grupo").
+    if (!group.parts.some((candidate) => candidate.lit > 0)) return null;
     return (
-      <ThemedText variant="body" color="textMuted" style={styles.centered}>
-        {part.open ? t('group.finished') : t('group.closed')}
-      </ThemedText>
+      <Button
+        variant="primary"
+        label={t('group.repaso')}
+        onPress={() => router.push({ pathname: '/repaso', params: { group: groupId } })}
+      />
     );
   }
-  const { done, needed: total } = part.toKey;
+  const { openable } = group;
+  if (openable?.index === index) {
+    return (
+      <Button
+        variant="primary"
+        icon="key"
+        label={t(openable.source === 'key' ? 'group.openPart' : 'group.openPartFree', { part: index + 1 })}
+        onPress={() => onOpen(openable)}
+      />
+    );
+  }
+  const next = group.parts.findIndex((candidate) => !candidate.open) === index;
   return (
-    // On a surface, because a bar's track cannot be told from the night sky itself.
-    <View style={[styles.key, { backgroundColor: colors.surface, borderRadius: radius.md }]}>
-      <View style={styles.bar}>
-        <ProgressBar progress={done / total} tone="primary" accessibilityLabel={t('group.keyProgress', { done, total })} />
-      </View>
-      <ThemedText variant="caption" color="textMuted" style={styles.centered}>
-        {t('group.remaining', { count: total - done })}
-      </ThemedText>
-    </View>
+    <ThemedText variant="body" color="textMuted" style={styles.centered}>
+      {next ? t('group.earnKey') : t('group.closed')}
+    </ThemedText>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  pager: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  partName: { flex: 1, textAlign: 'center' },
-  key: { gap: space.s2, padding: space.s4 },
-  bar: { flexDirection: 'row' },
-  centered: { textAlign: 'center' },
+  message: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s3 },
   words: { gap: space.s2 },
+  closed: { alignItems: 'center', gap: space.s3, paddingVertical: space.s7 },
+  centered: { textAlign: 'center' },
+  footer: { gap: space.s2, paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

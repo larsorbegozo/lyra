@@ -37,6 +37,8 @@ interface ConstellationProps {
   faint?: boolean;
   /** Width over height of the card. A wider card stretches the same layout, for a small one on Home. */
   aspectRatio?: number;
+  /** Draws the stars smaller, for a card that holds them close together. */
+  starScale?: number;
 }
 
 const LINE_WIDTH = 1;
@@ -63,6 +65,7 @@ export function Constellation({
   reveal,
   faint = false,
   aspectRatio = SKY_ASPECT,
+  starScale = 1,
 }: ConstellationProps) {
   const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -84,7 +87,7 @@ export function Constellation({
   const revealedLines = new Set(reveal?.steps.flatMap((step) => (step.line === null ? [] : [lineKey(step.line)])));
   const linePath = pathOf(lines.filter((line) => !revealedLines.has(lineKey(line))));
   const starColors = starColorsOf(colors);
-  const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} look={star} colors={starColors} />;
+  const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} look={star} colors={starColors} scale={starScale} />;
   const fixedStars = stars.filter((star) => !revealedStars.has(star.id));
 
   const onPress = (x: number, y: number) => {
