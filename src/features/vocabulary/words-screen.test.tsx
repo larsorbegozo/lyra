@@ -6,7 +6,8 @@ import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
-import { listWords } from '@/data/word-repository';
+import { listPackLanguages } from '@/data/word-repository';
+import { openStarterParts } from '@/data/part-unlock-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
 import { firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -26,7 +27,10 @@ jest.mock('expo-router', () => {
   };
 });
 
-const packSize = BUNDLED_PACKS[0]!.words.length;
+const pack = BUNDLED_PACKS[0]!;
+const titleOf = (id: string) => pack.groups.find((group) => group.id === id)!.title;
+const [starter] = pack.starterGroupIds;
+const unopened = pack.groups.find((group) => !pack.starterGroupIds.includes(group.id))!;
 
 /** A database with the pack installed, and the first new word answered once (so it is Aprendiendo). */
 async function database(install: boolean): Promise<{ db: SqlDatabase; learned: string }> {
@@ -34,6 +38,12 @@ async function database(install: boolean): Promise<{ db: SqlDatabase; learned: s
   await migrate(db);
   if (!install) return { db, learned: '' };
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  const [pack] = await listPackLanguages(db);
+  await openStarterParts(
+    db,
+    { packId: pack!.packId, packVersion: pack!.packVersion, groupIds: BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack!.packId}/${id}`) },
+    new Date(),
+  );
   const runner = await openSessionRunner({ db, now: () => new Date() });
   const state = await runner.begin({ kind: 'aprender', size: 1 });
   const [item] = state.queue;
@@ -53,27 +63,35 @@ async function show(db: SqlDatabase) {
   await renderThemed(<WordsScreen />);
 }
 
+const tile = (title: string) => screen.findByRole('button', { name: new RegExp(`^${title}\\.`) });
+const search = (text: string) => fireEvent.changeText(screen.getByLabelText('Buscar palabra'), text);
+
 describe('WordsScreen', () => {
   beforeEach(() => jest.mocked(router.push).mockClear());
 
-  it('lists the words with their state and how many there are', async () => {
+  it('opens on a tile per group, in two sections, with counts only on opened ones', async () => {
     const { db } = await database(true);
     await show(db);
-    expect(await screen.findByText(`${packSize} palabras`)).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Palabras' })).toBeOnTheScreen();
-    expect(screen.getAllByText('Nueva').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Aprendiendo').length).toBeGreaterThan(0);
+    const open = await tile(titleOf(starter!));
+    expect(open.props.accessibilityLabel).toMatch(/0 de \d+ aprendidas\. 1 de \d+ partes? abiertas?/);
+    expect((await tile(unopened.title)).props.accessibilityLabel).not.toMatch(/aprendidas/);
+    expect(screen.getByRole('header', { name: 'Estudiando' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Por abrir' })).toBeOnTheScreen();
+    await fireEvent.press(open);
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining(`/${starter}`) } });
   });
 
-  it('filters by state, and a word that was answered is no longer new', async () => {
+  it('filters by state from the filter button, and a word that was answered is no longer new', async () => {
     const { db, learned } = await database(true);
     const word = await firstTaughtWord(db);
     await show(db);
-    await screen.findByText(`${packSize} palabras`);
+    await tile(titleOf(starter!));
+    expect(screen.queryByRole('radio', { name: 'Aprendiendo' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Filtrar por estado' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Aprendiendo' }));
     expect(learned).toBe(word.id);
     expect(screen.getByText(shownTerm(word))).toBeOnTheScreen();
-    expect(screen.queryAllByText('Nueva')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Filtrar por estado. Activo: Aprendiendo' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('radio', { name: 'Dominadas' }));
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
   });
@@ -81,19 +99,33 @@ describe('WordsScreen', () => {
   it('searches the word and its translation, and clears the filters from the empty message', async () => {
     const { db } = await database(true);
     await show(db);
-    await screen.findByText(`${packSize} palabras`);
-    await fireEvent.changeText(screen.getByLabelText('Buscar palabra'), 'zzzz');
+    await tile(titleOf(starter!));
+    await search('zzzz');
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtros' }));
     expect(screen.queryByText('Ninguna palabra coincide.')).toBeNull();
     expect(screen.getByLabelText('Buscar palabra').props.value).toBe('');
   });
 
-  it('opens the detail of the word that is pressed', async () => {
+  it('never lists a word of a closed part, and says there are matches there', async () => {
     const { db } = await database(true);
-    const [word] = await listWords(db, 1);
+    const id = unopened.parts[0]!.wordIds[0]!;
+    const hidden = pack.words.find((word) => word.id === id)!;
     await show(db);
-    await fireEvent.press(await screen.findByRole('button', { name: new RegExp(`^${shownTerm(word)},`) }));
+    await tile(titleOf(starter!));
+    await search(hidden.term);
+    expect(await screen.findByText('También hay coincidencias en partes cerradas.')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: new RegExp(`, ${unopened.title}$`) })).toBeNull();
+  });
+
+  it('opens the detail of a word that is searched and pressed', async () => {
+    const { db } = await database(true);
+    const word = await firstTaughtWord(db);
+    await show(db);
+    await tile(titleOf(starter!));
+    await search(word.term);
+    const [row] = await screen.findAllByRole('button', { name: new RegExp(`^${shownTerm(word)},`) });
+    await fireEvent.press(row!);
     expect(router.push).toHaveBeenCalledWith({ pathname: '/words/[id]', params: { id: word.id } });
   });
 

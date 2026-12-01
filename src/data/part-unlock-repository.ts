@@ -60,13 +60,24 @@ export interface TitledGroup extends GroupParts {
   title: string;
   /** Null for a pack installed before groups had one. */
   subtitle: string | null;
+  /** Keys of its look, null for a pack installed before groups had one. */
+  color: string | null;
+  icon: string | null;
 }
 
 /** The pack's groups, each with its title and its parts in the order they open and the ids of their words. */
 async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGroup[]> {
-  type Row = { group_id: string; title: string; subtitle: string | null; suggested: number; part_id: string };
+  type Row = {
+    group_id: string;
+    title: string;
+    subtitle: string | null;
+    color: string | null;
+    icon: string | null;
+    suggested: number;
+    part_id: string;
+  };
   const rows = await db.getAllAsync<Row & { word_id: string }>(
-    `SELECT p.group_id, g.title, g.subtitle, g.suggested, p.id AS part_id, w.id AS word_id
+    `SELECT p.group_id, g.title, g.subtitle, g.color, g.icon, g.suggested, p.id AS part_id, w.id AS word_id
        FROM word_parts p
        JOIN word_groups g ON g.id = p.group_id
        JOIN words w ON w.part_id = p.id AND w.deleted_at IS NULL
@@ -75,16 +86,18 @@ async function loadGroupParts(db: SqlDatabase, packId: string): Promise<TitledGr
     [packId],
   );
   const groups = new Map<string, Omit<TitledGroup, 'id' | 'parts'> & { parts: Map<string, string[]> }>();
-  for (const { group_id, title, subtitle, suggested, part_id, word_id } of rows) {
+  for (const { group_id, title, subtitle, color, icon, suggested, part_id, word_id } of rows) {
     const parts = new Map<string, string[]>();
-    const group = groups.get(group_id) ?? { title, subtitle, suggested: suggested === 1, parts };
+    const group = groups.get(group_id) ?? { title, subtitle, color, icon, suggested: suggested === 1, parts };
     groups.set(group_id, group);
     group.parts.set(part_id, [...(group.parts.get(part_id) ?? []), word_id]);
   }
-  return [...groups].map(([id, { title, subtitle, suggested, parts }]) => ({
+  return [...groups].map(([id, { title, subtitle, color, icon, suggested, parts }]) => ({
     id,
     title,
     subtitle,
+    color,
+    icon,
     suggested,
     parts: [...parts].map(([partId, wordIds]) => ({ id: partId, wordIds })),
   }));

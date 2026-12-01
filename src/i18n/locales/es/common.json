@@ -233,8 +233,6 @@
   "words": {
     "title": "Palabras",
     "backToList": "Volver a la lista",
-    "count_one": "{{count}} palabra",
-    "count_other": "{{count}} palabras",
     "search": "Buscar palabra",
     "filterBy": "Filtrar por estado",
     "filter": {
@@ -251,7 +249,22 @@
     "none": "Aún no hay palabras.",
     "noMatch": "Ninguna palabra coincide.",
     "clear": "Quitar filtros",
-    "also": "También: {{translations}}"
+    "also": "También: {{translations}}",
+    "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
+    "filterOn": "{{label}}. Activo: {{filter}}",
+    "studying": "Estudiando",
+    "toOpen": "Por abrir",
+    "closedMatches": "También hay coincidencias en partes cerradas.",
+    "tile": {
+      "learned": "{{done}} de {{total}}",
+      "learnedLabel": "{{done}} de {{total}} aprendidas",
+      "parts_one": "{{open}} de {{count}} parte abierta",
+      "parts_other": "{{open}} de {{count}} partes abiertas",
+      "due": "Para repasar: {{count}}",
+      "dueLabel": "{{count}} para repasar",
+      "open": "Abrir",
+      "openLabel": "Se puede abrir"
+    }
   },
   "wordDetail": {
     "neverStudied": "Aún no la has estudiado.",

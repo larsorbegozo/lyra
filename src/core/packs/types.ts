@@ -94,6 +94,9 @@ export interface PackGroup {
   title: string;
   /** In the learner's language: describes the group when the learner chooses it. */
   subtitle: string;
+  /** Keys of the app's category colors and group icons. A key the app does not know gets its plain look. */
+  color?: string;
+  icon?: string;
   parts: readonly PackPart[];
 }
 

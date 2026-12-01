@@ -195,12 +195,15 @@ function buildPack(packDir) {
   const subtitles = new Map(
     readBlocks(join(packDir, 'topics.txt'), 'topic id | Title | Subtitle').map(({ id, subtitle }) => [id, subtitle]),
   );
+  // How each topic looks (its group's color and icon). A topic is the same in every language pair, so this is one file.
+  const looks = JSON.parse(readFileSync(join(contentDir, 'topics.json'), 'utf8'));
   const groups = [];
   for (const { id, topicId, title, words: keys } of readChapters(partsPath)) {
     if (groups.at(-1)?.id !== topicId) {
       const subtitle = subtitles.get(topicId);
       if (!subtitle) throw new Error(`topics.txt: "${topicId}" needs a subtitle`);
-      groups.push({ id: topicId, title, subtitle, parts: [] });
+      if (!looks[topicId]) throw new Error(`topics.json: "${topicId}" needs a color and an icon`);
+      groups.push({ id: topicId, title, subtitle, ...looks[topicId], parts: [] });
     }
     groups.at(-1).parts.push({ id, wordIds: idsOf(keys, 'parts.txt', id) });
   }

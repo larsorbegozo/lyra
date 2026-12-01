@@ -1,0 +1,22 @@
+{
+  "people": { "color": "violet", "icon": "people" },
+  "body": { "color": "coral", "icon": "heart" },
+  "home": { "color": "amber", "icon": "house" },
+  "food": { "color": "coral", "icon": "apple" },
+  "clothes": { "color": "magenta", "icon": "shirt" },
+  "money-work": { "color": "teal", "icon": "coin" },
+  "school": { "color": "sky", "icon": "book" },
+  "talk": { "color": "magenta", "icon": "bubble" },
+  "mind": { "color": "violet", "icon": "bulb" },
+  "time": { "color": "amber", "icon": "clock" },
+  "places": { "color": "sky", "icon": "pin" },
+  "nature": { "color": "lime", "icon": "leaf" },
+  "weather": { "color": "sky", "icon": "cloud" },
+  "arts": { "color": "magenta", "icon": "note" },
+  "colors": { "color": "lime", "icon": "shapes" },
+  "where": { "color": "teal", "icon": "target" },
+  "when": { "color": "cocoa", "icon": "calendar" },
+  "connectors": { "color": "cocoa", "icon": "link" },
+  "adjectives": { "color": "lime", "icon": "sizes" },
+  "verbs": { "color": "amber", "icon": "bolt" }
+}

@@ -14,12 +14,14 @@ interface IconButtonProps {
   active?: boolean;
   /** A screen's centerpiece instead of the 48dp control: bigger, and always filled so it reads as the thing to press. */
   large?: boolean;
+  /** Draws the icon's soft fill at full strength: a setting that is on, told by shape as well as color. */
+  filled?: boolean;
   /** At a limit: faded, and pressing does nothing. */
   disabled?: boolean;
 }
 
 /** Round icon-only button, 48dp unless `large`. */
-export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false, disabled = false }: IconButtonProps) {
+export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false, disabled = false, filled: solid = false }: IconButtonProps) {
   const { colors, radius, size } = useTheme();
   const side = large ? size.audioHero : size.touchMin;
   const filled = large || active;
@@ -40,7 +42,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
         },
       ]}
     >
-      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={solid} />
     </PressDown>
   );
 }

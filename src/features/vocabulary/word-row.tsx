@@ -14,10 +14,10 @@ import type { WordEntry } from './word-entries';
 const STACKED_FONT_SCALE = 1.3;
 
 /**
- * One word in the list: the term and its meaning on the left, its state on the right. Opens the word's detail. At large
+ * One word in the list: the term, its meaning and, when given, its group on the left, its state on the right. Opens the word's detail. At large
  * system fonts the state moves under them, so no word is split to make room for it.
  */
-export function WordRow({ entry }: { entry: WordEntry }) {
+export function WordRow({ entry, group }: { entry: WordEntry; group?: string }) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   const { word, state, due, toCheck } = entry;
@@ -29,7 +29,11 @@ export function WordRow({ entry }: { entry: WordEntry }) {
     <PressDown
       onPress={() => router.push({ pathname: '/words/[id]', params: { id: word.id } })}
       accessibilityRole="button"
-      accessibilityLabel={t('words.rowLabel', { term: shownTerm(word), translation, state: stateName })}
+      accessibilityLabel={
+        group === undefined
+          ? t('words.rowLabel', { term: shownTerm(word), translation, state: stateName })
+          : t('words.rowLabelGroup', { term: shownTerm(word), translation, state: stateName, group })
+      }
       surfaceStyle={() => [
         styles.row,
         stacked && styles.stacked,
@@ -41,6 +45,11 @@ export function WordRow({ entry }: { entry: WordEntry }) {
         <ThemedText variant="body" color="textMuted">
           {translation}
         </ThemedText>
+        {group !== undefined && (
+          <ThemedText variant="caption" color="textMuted">
+            {group}
+          </ThemedText>
+        )}
       </View>
       <View style={!stacked && styles.status}>
         <StateBadge state={state} toCheck={toCheck} />

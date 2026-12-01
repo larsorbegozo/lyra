@@ -1,0 +1,57 @@
+import { keyState } from '@/core/keys';
+import type { PartUnlock } from '@/core/keys';
+
+import type { InstalledPack } from '../constellation/load-installed-packs';
+import { buildPalabras } from './palabras';
+
+const groups = [
+  {
+    id: 'g1',
+    title: 'Comida',
+    subtitle: null,
+    color: 'coral',
+    icon: 'apple',
+    suggested: true,
+    parts: [
+      { id: 'p1', wordIds: ['a', 'b'] },
+      { id: 'p2', wordIds: ['c'] },
+    ],
+  },
+  { id: 'g2', title: 'Ropa', subtitle: null, color: null, icon: null, suggested: false, parts: [{ id: 'p3', wordIds: ['d'] }] },
+];
+
+function pack(open: string[], learned: string[]): InstalledPack {
+  const unlocks: PartUnlock[] = open.map((partId) => ({
+    id: partId,
+    packId: 'x:y',
+    packVersion: 1,
+    partId,
+    source: 'starter',
+    unlockedAt: '2026-01-01T00:00:00.000Z',
+    localDate: '2026-01-01',
+    deviceId: 'device',
+  }));
+  const words = new Set(learned);
+  const state = keyState(groups, unlocks, { learned: words, firstAnsweredAt: null });
+  return { packId: 'x:y', packVersion: 1, targetLanguage: 'x', groups, state, learned: words };
+}
+
+describe('buildPalabras', () => {
+  it('counts a group’s learned words out of all of them, closed parts included', () => {
+    const [food, clothes] = buildPalabras([], [pack(['p1'], ['a'])]).tiles;
+    expect(food).toMatchObject({ parts: [true, false], learned: 1, total: 3 });
+    expect(clothes).toMatchObject({ parts: [false], learned: 0, total: 1 });
+  });
+
+  it('names the words of closed parts, so no list shows them', () => {
+    const { closed, groupOf } = buildPalabras([], [pack(['p1'], [])]);
+    expect([...closed].sort()).toEqual(['c', 'd']);
+    expect(groupOf.get('d')).toBe('Ropa');
+  });
+
+  it('has no tiles and hides nothing without groups', () => {
+    const { tiles, closed } = buildPalabras([], []);
+    expect(tiles).toEqual([]);
+    expect(closed.size).toBe(0);
+  });
+});
