@@ -256,6 +256,11 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
 - **Duotone icons:** a 2dp rounded-cap line in the main color over a soft fill shape in the same hue at ~25% (or the
   category soft color). The active tab uses the filled version in `primary`. One consistent set, 24dp grid, drawn or
   adapted by us, stored as SVG and rendered with Skia (§12). Every source icon's license is recorded.
+- **App icon** (chosen by Lars, 30 November 2026): the splash's star (§14, Start-up) on `sky` (`#1C1A3A`), with a soft
+  gold halo and a few small stars, the same in both of the phone's modes. Android gets it in adaptive layers (the sky
+  behind, the star in front) and, for themed icons, the star's silhouette with a gap around its core; iOS and the web
+  favicon get it flat. `assets/images/draw-images.mjs` draws every one of these and the splash image: change the script,
+  not the PNGs.
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -985,7 +990,8 @@ background is `sky` (`#1C1A3A` with the phone in light mode, `#0A0918` in dark),
 star is a Dominada word's (§9) without its glow, in the dark palette's `star` and `starlight`, the same image in both
 modes, 128dp wide (inside the circle Android 12 and later keep of a splash icon). The splash is native, so it follows the
 phone's theme and not Tema. Someone who has not started goes from it to onboarding, which in light mode is paper. Colors
-and size live in `app.json`, which cannot read theme tokens: `tooling/splash.test.ts` keeps the colors equal to `sky`.
+and size live in `app.json`, which cannot read theme tokens: `tooling/native-art.test.ts` keeps the colors equal to
+`sky`.
 Only a release build shows it as it is, not Expo Go or a development build.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
@@ -1630,7 +1636,7 @@ gems are above). Rules already fixed for them:
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
-- App icons and favicon (`app.json`): still the Expo template's art, to be designed before a release.
+- App icon (§5): check it on the A22 launcher, themed icons included, in an installed build.
 - Native splash (§14, Start-up): check it in a release build on the A22 (size of the star, the status bar over it, the
   change to the first screen). The repo has no `eas.json` yet.
 - Duotone icon set: made later. Until then, the few icons the components need (check, close, speaker) are simple paths
