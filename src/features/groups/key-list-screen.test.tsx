@@ -214,9 +214,26 @@ describe('KeyListScreen', () => {
     await answerToday(db, nearest.wordIds.slice(0, wordsNeeded(nearest)));
     await renderThemed(<KeyListScreen />);
     expect(
-      await screen.findByText(`Vuelve mañana y acierta esas ${wordsNeeded(nearest)} para conseguir una llave.`),
+      await screen.findByText(
+        `Para obtener la llave, responde correctamente mañana ${wordsNeeded(nearest)} de las palabras que acertaste hoy.`,
+      ),
     ).toBeOnTheScreen();
     expect(screen.getByText(`${wordsNeeded(nearest)} mañana`)).toBeOnTheScreen();
+  });
+
+  it('asks only for the words still missing when more than that were answered right today', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
+    const missing = 2;
+    const wordsNeeded = Math.ceil(part.wordIds.length * 0.8);
+    // All but two of the needed words learned, and six more answered right today: two are missing, however many wait.
+    await learn(db, part.wordIds.slice(0, wordsNeeded - missing));
+    await answerToday(db, part.wordIds.slice(wordsNeeded - missing, wordsNeeded - missing + 6));
+    await renderThemed(<KeyListScreen />);
+    expect(
+      await screen.findByText(`Para obtener la llave, responde correctamente mañana ${missing} de las palabras que acertaste hoy.`),
+    ).toBeOnTheScreen();
   });
 
   it('explains how a key is earned in a sheet from below', async () => {

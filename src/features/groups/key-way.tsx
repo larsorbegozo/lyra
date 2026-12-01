@@ -126,7 +126,9 @@ function NearestContent({ part, rest }: { part: NextKey; rest: number }) {
       {part.waiting > 0 && (
         <View style={[styles.tomorrow, { backgroundColor: colors.surface, borderRadius: radius.md }]}>
           <ThemedText variant="label">
-            {t(part.waiting >= missing ? 'keys.tomorrowAll' : 'keys.tomorrowSome', { count: part.waiting })}
+            {part.waiting >= missing
+              ? t('keys.tomorrowAll', { count: missing })
+              : t('keys.tomorrowSome', { count: part.waiting })}
           </ThemedText>
         </View>
       )}

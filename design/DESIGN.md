@@ -643,8 +643,10 @@ screen titled "Llaves", top to bottom:
 - **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1 · 14
   de 16", the icon, the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
   counts from another day, the same fill at 40%; what is left, the empty track), a legend ("12 cuentan · 2 mañana · 2 por
-  aprender") and, when words wait, a card "Vuelve mañana y acierta esas 2 para conseguir una llave." (or "Mañana suman
-  2 más si las aciertas otra vez." when they are not enough). It opens the group.
+  aprender") and, when words wait, a card with what the key still needs, counted in the words missing and never in
+  the words waiting: "Para obtener la llave, responde correctamente mañana 2 de las palabras que acertaste hoy." (or,
+  when the words waiting are fewer than those missing, "Las 2 palabras que acertaste hoy se sumarán mañana si las
+  respondes correctamente de nuevo."). The tone of this screen is plain and formal ("responde", never "acierta esas"). It opens the group.
 - **Otras partes en camino** (or **También en camino** under the tiles to open): the other open parts as tiles with
   their bar and "faltan 5" / "2 cuentan mañana", each opening its group.
 - **¿Cómo se gana una llave?** at the very end: a quiet row with an information icon that opens a sheet from below (a
