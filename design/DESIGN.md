@@ -1639,7 +1639,7 @@ gems are above). Rules already fixed for them:
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
 - App icon (§5): check it on the A22 launcher, themed icons included, in an installed build.
 - Native splash (§14, Start-up): check it in a release build on the A22 (size of the star, the status bar over it, the
-  change to the first screen). The repo has no `eas.json` yet.
+  change to the first screen). `eas.json`'s `preview` profile builds that APK (arm64 only).
 - Duotone icon set: made later. Until then, the few icons the components need (check, close, speaker) are simple paths
   drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`).
 - Asking a signed-in learner to accept: those signed in before the checkbox, and everyone when the terms change. Needed
