@@ -50,6 +50,7 @@ export function KeyTile({
   const chosen = selected === true;
   return (
     <PressDown
+      style={styles.slot}
       onPress={onPress}
       accessibilityRole={selected === undefined ? 'button' : 'radio'}
       accessibilityState={selected === undefined ? undefined : { checked: chosen }}
@@ -80,26 +81,32 @@ function TileContent({
   progress,
   children,
 }: Pick<KeyTileProps, 'title' | 'line' | 'note' | 'badge' | 'progress'> & { children: ReactNode }) {
+  // The name above and the bar below, so the tiles of a row are the same height however long a name is, and their bars
+  // line up.
   return (
     <>
-      {children}
-      {badge !== undefined && (
-        <ThemedText variant="caption" color="onTile">
-          {badge}
+      <View style={styles.text}>
+        {children}
+        {badge !== undefined && (
+          <ThemedText variant="caption" color="onTile">
+            {badge}
+          </ThemedText>
+        )}
+        <ThemedText variant="bodyStrong" color="onTile">
+          {title}
         </ThemedText>
-      )}
-      <ThemedText variant="bodyStrong" color="onTile">
-        {title}
-      </ThemedText>
-      <ThemedText variant="label" color="onTile">
-        {line}
-      </ThemedText>
-      {progress !== undefined && <KeyBar progress={progress} />}
-      {note != null && (
-        <ThemedText variant="caption" color="onTile">
-          {note}
+        <ThemedText variant="label" color="onTile">
+          {line}
         </ThemedText>
-      )}
+      </View>
+      <View style={styles.text}>
+        {progress !== undefined && <KeyBar progress={progress} />}
+        {note != null && (
+          <ThemedText variant="caption" color="onTile">
+            {note}
+          </ThemedText>
+        )}
+      </View>
     </>
   );
 }
@@ -119,7 +126,10 @@ export function KeyTileGrid({ tiles }: { tiles: readonly { key: string; tile: Re
 }
 
 const styles = StyleSheet.create({
-  tile: { gap: space.s1, padding: space.s3, borderWidth: 2, minHeight: space.s10 * 2 },
+  // Fills its slot, so two tiles of a row are the same height.
+  slot: { flexGrow: 1 },
+  tile: { flexGrow: 1, justifyContent: 'space-between', gap: space.s2, padding: space.s3, borderWidth: 2, minHeight: space.s10 * 2 },
+  text: { gap: space.s1 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   // Half the gap on each side of a tile, taken back at the edges, so two halves and their gap fill the row exactly.
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -space.s1, rowGap: space.s2 },
