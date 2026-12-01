@@ -991,8 +991,7 @@ star is a Dominada word's (§9) without its glow, in the dark palette's `star` a
 modes, 128dp wide (inside the circle Android 12 and later keep of a splash icon). The splash is native, so it follows the
 phone's theme and not Tema. Someone who has not started goes from it to onboarding, which in light mode is paper. Colors
 and size live in `app.json`, which cannot read theme tokens: `tooling/native-art.test.ts` keeps the colors equal to
-`sky`.
-Only a release build shows it as it is, not Expo Go or a development build.
+`sky`. Only a release build shows it as it is, not Expo Go or a development build.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
