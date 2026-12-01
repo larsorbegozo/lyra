@@ -22,7 +22,11 @@ const unlock = (partId: string, source: UnlockSource, hour = 10): PartUnlock => 
 });
 
 /** What the answers say, for a learner whose first rated answer was at `firstAnsweredAt`. */
-const history = (learned: ReadonlySet<string>, firstAnsweredAt: string | null = null) => ({ learned, firstAnsweredAt });
+const history = (
+  learned: ReadonlySet<string>,
+  firstAnsweredAt: string | null = null,
+  waiting: ReadonlySet<string> = new Set(),
+) => ({ learned, waiting, firstAnsweredAt });
 
 const starters = [unlock('a.1', 'starter'), unlock('b.1', 'starter'), unlock('c.1', 'starter')];
 
@@ -84,6 +88,18 @@ describe('keyState', () => {
   });
 });
 
+describe('words waiting for another day', () => {
+  it('are counted per part, apart from the learned ones, and do not bring the key closer', () => {
+    const state = keyState(
+      groups.map((group) => ({ ...group, suggested: group.id === 'a' })),
+      [],
+      history(new Set(words('a1', 3)), null, new Set(words('a1', 5).slice(3))),
+    );
+    expect(state.progress.get('a.1')).toEqual({ done: 3, needed: 8, waiting: 2 });
+    expect(state.keys).toBe(0);
+  });
+});
+
 describe('suggested parts, before the learner has chosen', () => {
   const suggested = groups.map((group) => ({
     ...group,
@@ -95,7 +111,7 @@ describe('suggested parts, before the learner has chosen', () => {
     expect([...state.openPartIds]).toEqual(['a.1', 'b.1']);
     expect(state.nextPartIds).toEqual(['a.2', 'c.1', 'd.1']);
     expect(state).toMatchObject({ freePicks: 3, keys: 1, canEarnKey: true });
-    expect(state.progress.get('a.1')).toEqual({ done: 8, needed: 8 });
+    expect(state.progress.get('a.1')).toEqual({ done: 8, needed: 8, waiting: 0 });
     expect(canOpen(state, 'a.1', 'starter')).toBe(true);
     expect(canOpen(state, 'a.2', 'starter')).toBe(false);
     expect(canOpen(state, 'a.1', 'key')).toBe(false);

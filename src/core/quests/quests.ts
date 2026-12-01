@@ -48,7 +48,11 @@ function openAtStart({ facts, learnedOn, firstAnswers }: QuestHistory, { from }:
   const learned = new Set([...learnedOn].filter(([, date]) => date < from).map(([wordId]) => wordId));
   return facts.packs.flatMap(({ groups, unlocks }) => {
     const before = unlocks.filter((unlock) => unlock.localDate < from);
-    const state = keyState(groups, before, { learned, firstAnsweredAt: firstAnsweredAt(firstAnswers, groups, from) });
+    const state = keyState(groups, before, {
+      learned,
+      waiting: new Set<string>(),
+      firstAnsweredAt: firstAnsweredAt(firstAnswers, groups, from),
+    });
     return groups
       .flatMap((group) => group.parts)
       .filter((part) => state.openPartIds.has(part.id))

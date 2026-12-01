@@ -38,12 +38,6 @@ function keyChipLabel({ keys, next, fresh }: HomeKeys, t: TFunction): string {
   return t('home.nextKey', { group: next.groupTitle, part: next.number, done: next.done, needed: next.needed });
 }
 
-/** With a key, the spend-a-key list; without, the group of the part closest to one. */
-function openKeys({ keys, next }: HomeKeys) {
-  if (keys > 0 || next === null) router.push('/keys');
-  else router.push({ pathname: '/group', params: { id: next.groupId, part: next.partId } });
-}
-
 /**
  * Today's goal in words. Under the calm card, which already says the goal is met, the line gives the count instead.
  */
@@ -100,7 +94,7 @@ function HomeContent() {
                 progress={keys.next === null ? null : keys.next.done / keys.next.needed}
                 fresh={keys.fresh}
                 accessibilityLabel={keyChipLabel(keys, t)}
-                onPress={() => openKeys(keys)}
+                onPress={() => router.push('/keys')}
               />
             )}
             {streak !== null && (

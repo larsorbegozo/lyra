@@ -94,7 +94,7 @@ describe('SessionResults', () => {
 
   it('says how near the part is to its key, when it knows', async () => {
     const withKey = summary({ newWords: 6, movedUp: 0 });
-    withKey.sky!.part.toKey = { done: 8, needed: 20 };
+    withKey.sky!.part.toKey = { done: 8, needed: 20, waiting: 0 };
     await render({ summary: withKey });
     expect(screen.getByText('Faltan 12 palabras para la llave')).toBeOnTheScreen();
     expect(screen.getByRole('progressbar', { name: 'Hacia la llave: 8 de 20' })).toBeOnTheScreen();

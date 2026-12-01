@@ -8,6 +8,7 @@ import { loadKeyState, openStarterParts } from '@/data/part-unlock-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
+import { localDateOf } from '@/core/time/local-date';
 import { renderThemed } from '@/ui/render-themed';
 
 import { KeyListScreen } from './key-list-screen';
@@ -170,13 +171,35 @@ describe('KeyListScreen', () => {
     expect(open.has(opened)).toBe(true);
   });
 
-  it('says there is nothing to open without a key or a free pick', async () => {
+  it('shows the way to the next key without a key or a free pick, the closest part first', async () => {
     const db = await database();
     await chooseSuggested(db);
+    // Two words of the second group's part learned: it is closer to its key than the first group's.
+    await learn(db, secondSuggested!.parts[0]!.wordIds.slice(0, 2));
     await renderThemed(<KeyListScreen />);
-    expect(
-      await screen.findByText('Ahora no hay nada que abrir. Termina una parte para ganar una llave.'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Así vas hacia la próxima llave')).toBeOnTheScreen();
     expect(screen.queryByRole('radio')).toBeNull();
+    const parts = screen.getAllByRole('button', { name: /^Ver / });
+    expect(parts.length).toBeGreaterThanOrEqual(2);
+    expect(parts[0]).toHaveAccessibleName(`Ver ${secondSuggested!.title}, parte 1`);
+    await fireEvent.press(parts[0]!);
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/group',
+      params: { id: `${packId}/${secondSuggested!.id}`, part: expect.any(String) },
+    });
+  });
+
+  it('says what was answered right today counts when it is right on another day', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    const [wordId] = firstPart.wordIds;
+    await db.runAsync(
+      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+         answered_at, local_date, device_id, target_language, learner_language, pack_version)
+       VALUES ('today', ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
+      [wordId, new Date().toISOString(), localDateOf(new Date()), pack.targetLanguage, pack.learnerLanguage, pack.version],
+    );
+    await renderThemed(<KeyListScreen />);
+    expect(await screen.findByText('Acertaste 1 hoy: cuenta cuando la aciertes otro día.')).toBeOnTheScreen();
   });
 });

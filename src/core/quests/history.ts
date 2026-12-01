@@ -72,7 +72,8 @@ function finishedParts(
   const wholeParts: Gain[] = [];
   for (const { groups, unlocks } of packs) {
     const parts = groups.flatMap((group) => group.parts);
-    const history = { learned, firstAnsweredAt: firstAnsweredAt(firstAnswers, groups) };
+    // Quests look back at days that are over, so nothing is waiting for another day.
+    const history = { learned, waiting: new Set<string>(), firstAnsweredAt: firstAnsweredAt(firstAnswers, groups) };
     const { progress, finishedPartIds } = keyState(groups, unlocks, history);
     for (const { id, wordIds } of parts) {
       const dates = wordIds.flatMap((wordId) => learnedOn.get(wordId) ?? []).sort();

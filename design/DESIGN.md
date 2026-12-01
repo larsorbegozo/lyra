@@ -500,13 +500,24 @@ to go on. Four things say so, none of them a price or a prompt to buy (🔒 abov
    open and no key is held). A ring around the key fills toward the next key: the learned words of the open part
    closest to finishing, out of those it needs. It opens the spend-a-key list. **A key not yet looked at turns the chip
    gold** (`star` fill, `sky` key and count) and pops once; opening the list turns it back. Pressed with no key, it opens
-   the group of the part closest to a key.
+   the same screen, which then shows the way to the next key (below, "Why a key has not come").
 3. **A notice while a key waits.** Under the Aprender card, a card: "Tienes una llave", "Abre la parte siguiente de
    cualquier grupo cuando quieras.", a `secondary` "Elegir qué abrir", and an X ("Ocultar hasta la próxima llave"). The
    X hides it **until the next key is earned**, never for good, so dismissing it once never leaves a learner stuck. It
    is left out while item 1 already says the same.
 4. **The first key ever is explained once,** on the results that earn it: the key card's line becomes "Tu primera llave.
    Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
+
+**Why a key has not come (decided by Lars, 2 December 2026).** A word counts for a key once it is right on two different
+days, so a learner who studies a lot in one day can see a part stand still at "faltan 2". Three places say so:
+- **Under the bar** of an open part (the group's header and the session summary, one `KeyProgress` component), a
+  `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
+  cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
+- **The key list with nothing to open** (no key, no free pick) is no longer an empty sentence: "Así vas hacia la próxima
+  llave", the rule in one paragraph (a part is finished at four in five words learned), then every open part not
+  finished as a row, the closest to a key first (group, part, the same bar and the line about today), each opening its
+  group. With a key or a free pick the list is the choice of a part to open, as before.
+- **The chip** always opens that screen, not a single group, since several groups are usually close to a key.
 
 What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
 the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.

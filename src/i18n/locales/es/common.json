@@ -365,6 +365,9 @@
     "remaining_one": "Falta {{count}} palabra para la llave",
     "remaining_other": "Faltan {{count}} palabras para la llave",
     "keyProgress": "Hacia la llave: {{done}} de {{total}}",
+    "rule": "Una palabra cuenta cuando la aciertas en dos días distintos.",
+    "waiting_one": "Acertaste {{count}} hoy: cuenta cuando la aciertes otro día.",
+    "waiting_other": "Acertaste {{count}} hoy: cuentan cuando las aciertes otro día.",
     "openPart": "Abrir parte {{part}} · 1 llave",
     "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
     "openPartFree": "Abrir parte {{part}} · gratis",
@@ -392,7 +395,11 @@
     "later": "Ahora no",
     "gone": "Esa parte ya no se puede abrir. Elige otra.",
     "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
-    "empty": "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
+    "empty": "Ahora no hay nada que abrir. Termina una parte para ganar una llave.",
+    "wayTitle": "Así vas hacia la próxima llave",
+    "wayIntro": "Cada parte que terminas te da una llave. Una parte se termina cuando aprendes cuatro de cada cinco de sus palabras, y una palabra se aprende al acertarla en dos días distintos. Lo que aciertas hoy cuenta cuando lo aciertes otro día.",
+    "wayPart": "{{group}} · parte {{part}}",
+    "wayOpen": "Ver {{group}}, parte {{part}}"
   },
   "account": {
     "title": "Cuenta",

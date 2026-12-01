@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 
 import { GroupIcon } from '@/ui/group-icon';
 import { IconButton } from '@/ui/icon-button';
-import { ProgressBar } from '@/ui/progress-bar';
 import { StripConstellation } from '@/ui/strip-constellation';
 import { categoryKeyOf, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { KeyProgress } from './key-progress';
 import type { Group, GroupPart } from './load-group';
 
 
@@ -63,7 +63,7 @@ function HeaderContent({ group, groupId, index, part, outline }: HeaderContentPr
         {group.title}
       </ThemedText>
       <Preview group={group} groupId={groupId} index={index} part={part} />
-      {part.open && <KeyProgress part={part} />}
+      {part.open && <PartKey part={part} />}
     </>
   );
 }
@@ -104,26 +104,14 @@ function Preview({ group, groupId, index, part }: Omit<HeaderContentProps, 'outl
 }
 
 /** How near an open part is to its key, or that it is finished. */
-function KeyProgress({ part }: { part: GroupPart }) {
+function PartKey({ part }: { part: GroupPart }) {
   const { t } = useTranslation();
-  if (part.toKey === null) {
-    return part.finished ? <ThemedText variant="label">{t('group.finished')}</ThemedText> : null;
-  }
-  const { done, needed: total } = part.toKey;
-  return (
-    <View style={styles.key}>
-      <ThemedText variant="label">{t('group.remaining', { count: total - done })}</ThemedText>
-      <View style={styles.bar}>
-        <ProgressBar progress={done / total} tone="primary" accessibilityLabel={t('group.keyProgress', { done, total })} />
-      </View>
-    </View>
-  );
+  if (part.toKey !== null) return <KeyProgress progress={part.toKey} />;
+  return part.finished ? <ThemedText variant="label">{t('group.finished')}</ThemedText> : null;
 }
 
 const styles = StyleSheet.create({
   card: { gap: space.s2, padding: space.s3, borderWidth: 1.5 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sky: { overflow: 'hidden', paddingHorizontal: space.s2 },
-  key: { gap: space.s1 },
-  bar: { flexDirection: 'row' },
 });

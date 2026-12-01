@@ -33,7 +33,7 @@ function pack(open: string[], learned: string[]): InstalledPack {
     deviceId: 'device',
   }));
   const words = new Set(learned);
-  const state = keyState(groups, unlocks, { learned: words, firstAnsweredAt: null });
+  const state = keyState(groups, unlocks, { learned: words, waiting: new Set<string>(), firstAnsweredAt: null });
   return { packId: 'x:y', packVersion: 1, targetLanguage: 'x', groups, state, learned: words };
 }
 

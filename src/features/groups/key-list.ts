@@ -1,7 +1,7 @@
 // The spend-a-key list (design/DESIGN.md §9, "Spending a key"): what can be opened now, one part marked "Recomendado".
 
 import { openableParts, recommendedPart, usableFreePicks } from '@/core/keys';
-import type { OpenablePart } from '@/core/keys';
+import type { OpenablePart, PartProgress } from '@/core/keys';
 import type { SqlDatabase } from '@/data/sql-database';
 
 import { loadSkyPacks } from '../constellation/load-installed-packs';
@@ -19,21 +19,21 @@ export interface KeyListItem extends OpenablePart {
   recommended: boolean;
 }
 
-/** The open part closest to earning a key: its learned words, out of those it needs. */
-export interface NextKey {
+/** An open part on its way to a key: its learned words out of those it needs, and those waiting for another day. */
+export interface NextKey extends PartProgress {
   groupId: string;
   partId: string;
   groupTitle: string;
   number: number;
-  done: number;
-  needed: number;
 }
 
 export interface KeyList {
   keys: number;
   /** Keys ever earned: the finished parts. Never goes down, so it can tell a key not yet looked at. */
   earned: number;
-  /** Null when no more keys can be earned, or no open part is left to finish. */
+  /** Every open part not finished, the closest to a key first: empty when no more keys can be earned. */
+  onTheWay: NextKey[];
+  /** The part closest to a key, or null when none is on its way. */
   next: NextKey | null;
   /** Free picks left that something in the list can use. */
   freePicks: number;
@@ -41,8 +41,8 @@ export interface KeyList {
   items: KeyListItem[];
 }
 
-function nextKeyOf(packs: readonly InstalledPack[]): NextKey | null {
-  const candidates = packs.flatMap(({ groups, state }) =>
+function onTheWayOf(packs: readonly InstalledPack[]): NextKey[] {
+  const parts = packs.flatMap(({ groups, state }) =>
     !state.canEarnKey
       ? []
       : groups.flatMap((group) =>
@@ -53,11 +53,8 @@ function nextKeyOf(packs: readonly InstalledPack[]): NextKey | null {
           }),
         ),
   );
-  // Fewest words still to learn; the pack's order breaks a tie.
-  return candidates.reduce<NextKey | null>(
-    (best, part) => (best === null || part.needed - part.done < best.needed - best.done ? part : best),
-    null,
-  );
+  // Fewest words still to learn first; the pack's order breaks a tie (the sort is stable).
+  return parts.sort((a, b) => a.needed - a.done - (b.needed - b.done));
 }
 
 /** The list over the packs of the sky's language. One part is recommended: the first pack's that has one. */
@@ -81,10 +78,12 @@ export function keyListOf(packs: readonly InstalledPack[]): KeyList {
       ];
     }),
   );
+  const onTheWay = onTheWayOf(packs);
   return {
     keys: packs.reduce((sum, { state }) => sum + state.keys, 0),
     earned: packs.reduce((sum, { state }) => sum + state.finishedPartIds.size, 0),
-    next: nextKeyOf(packs),
+    onTheWay,
+    next: onTheWay[0] ?? null,
     freePicks: packs.reduce((sum, { state }) => sum + usableFreePicks(state), 0),
     items: [...items.filter((item) => item.recommended), ...items.filter((item) => !item.recommended)],
   };

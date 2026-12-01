@@ -104,9 +104,9 @@ describe('HomeScreen', () => {
     const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
     await screen.findByRole('button', { name: /^Empezar, 20 nuevas/ });
-    // Before any key, the chip says how close the next one is and opens that part's group.
+    // Before any key, the chip says how close the next one is and opens the list of parts on their way to one.
     await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining('/'), part: expect.any(String) } });
+    expect(router.push).toHaveBeenCalledWith('/keys');
     // Finishing a part (80% of its words learned on two days) earns a key.
     for (const wordId of part.wordIds) {
       for (const day of ['2026-01-01', '2026-01-02']) {

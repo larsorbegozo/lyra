@@ -3,16 +3,18 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import type { PartProgress } from '@/core/keys';
 import { PartChip } from '@/features/constellation/part-chip';
 import { partLabel } from '@/features/constellation/part-label';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
-import { ProgressBar } from '@/ui/progress-bar';
 import { StripConstellation } from '@/ui/strip-constellation';
 import { radius, screenGutter, space, tabularNumbers, ThemeProvider, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useReveal } from '@/ui/use-reveal';
+
+import { KeyProgress } from '../groups/key-progress';
 
 import type { SessionSummary } from './session-summary';
 
@@ -84,7 +86,7 @@ export function SessionResults({ title, note, summary, offer, onSpendKey, action
             </ThemeProvider>
           </Pressable>
         )}
-        {part?.toKey != null && <KeyProgress done={part.toKey.done} total={part.toKey.needed} />}
+        {part?.toKey != null && <KeyProgressCard progress={part.toKey} />}
         {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
           <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
         )}
@@ -111,15 +113,11 @@ function Tile({ count, label, fill, ink }: { count: number; label: string; fill:
 }
 
 /** How near the part just studied is to its key. */
-function KeyProgress({ done, total }: { done: number; total: number }) {
-  const { t } = useTranslation();
+function KeyProgressCard({ progress }: { progress: PartProgress }) {
   const { colors } = useTheme();
   return (
     <View style={[styles.progress, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <ThemedText variant="bodyStrong">{t('group.remaining', { count: total - done })}</ThemedText>
-      <View style={styles.bar}>
-        <ProgressBar progress={done / total} tone="primary" accessibilityLabel={t('group.keyProgress', { done, total })} />
-      </View>
+      <KeyProgress progress={progress} heading="bodyStrong" />
     </View>
   );
 }
@@ -157,7 +155,6 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row', gap: space.s2 },
   tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
   progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
-  bar: { flexDirection: 'row' },
   sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
   key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },

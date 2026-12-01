@@ -18,6 +18,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { loadKeyList } from './key-list';
 import type { KeyList, KeyListItem } from './key-list';
+import { KeyWay } from './key-way';
 import { openChosenPart } from './open-chosen-part';
 
 /**
@@ -80,7 +81,11 @@ function KeyListContent() {
           {loaded.status === 'failed' && <ThemedText variant="body">{t('keys.failed')}</ThemedText>}
           {list !== null && (
             <>
-              <ThemedText variant="body">{t('keys.empty')}</ThemedText>
+              {list.onTheWay.length > 0 ? (
+                <KeyWay parts={list.onTheWay} />
+              ) : (
+                <ThemedText variant="body">{t('keys.empty')}</ThemedText>
+              )}
               <Button variant="secondary" label={t('keys.back')} onPress={() => router.back()} />
             </>
           )}
