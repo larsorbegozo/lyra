@@ -62,17 +62,19 @@ interface StarMarkProps {
   colors: StarColors;
   /** Leaves out the glow, as on the splash: a canvas no bigger than the star would cut it into a square. */
   flat?: boolean;
+  /** Draws the star smaller or bigger than on a chapter's card. */
+  scale?: number;
 }
 
 /**
  * One star of a constellation (design/DESIGN.md §9): its color from the word's state, its shape, size and brightness
  * from its level (the state, one step dimmer while a review is due). Only for use inside a Skia `Canvas`.
  */
-export function StarMark({ x, y, look: { state, due }, colors, flat = false }: StarMarkProps) {
+export function StarMark({ x, y, look: { state, due }, colors, flat = false, scale = 1 }: StarMarkProps) {
   const { glow, body } = LOOKS[starLevel(state, due)];
   const color = colors.state[state];
   return (
-    <Group>
+    <Group origin={{ x, y }} transform={[{ scale }]}>
       {glow !== null && !flat && (
         <Circle cx={x} cy={y} r={glow.radius} color={color} opacity={0.5}>
           <BlurMask blur={glow.blur} style="normal" />

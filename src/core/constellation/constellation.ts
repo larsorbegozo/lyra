@@ -156,3 +156,38 @@ export function nearestStar(stars: readonly PlacedStar[], tap: Point, reach: num
   }
   return nearest === null ? null : nearest.id;
 }
+
+/** The side margin of a path, and the two bands its stars take turns in. */
+const PATH_MARGIN = 0.04;
+const BAND_TOP = 0.14;
+const BAND_BOTTOM = 0.52;
+const BAND_HEIGHT = 0.34;
+
+/**
+ * A part's preview (design/DESIGN.md §9, "Inside a group, redesigned"): each word has a fixed place from left to right in
+ * the order it is taught, taking turns high and low at a height seeded from its id.
+ */
+export function layoutPath(ids: readonly string[]): Point[] {
+  const step = ids.length > 1 ? (1 - 2 * PATH_MARGIN) / (ids.length - 1) : 0;
+  return ids.map((id, index) => ({
+    x: ids.length > 1 ? PATH_MARGIN + index * step : 0.5,
+    y: (index % 2 === 0 ? BAND_TOP : BAND_BOTTOM) + seeded(hash(id))() * BAND_HEIGHT,
+  }));
+}
+
+export interface RowPlace {
+  /** The column and row, from 0, read left to right and then down. */
+  column: number;
+  row: number;
+  /** How far up (-1) or down (1) of the row's middle the star sits, seeded from the id. */
+  drift: number;
+}
+
+/** The same path folded into rows, for the full screen. */
+export function layoutRows(ids: readonly string[], columns: number): RowPlace[] {
+  return ids.map((id, index) => ({
+    column: index % columns,
+    row: Math.floor(index / columns),
+    drift: seeded(hash(id))() * 2 - 1,
+  }));
+}

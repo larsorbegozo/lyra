@@ -35,7 +35,6 @@ const packId = `${pack.targetLanguage}:${pack.learnerLanguage}`;
 const suggested = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!;
 const other = pack.groups.find((group) => !pack.starterGroupIds.includes(group.id))!;
 const [first, second] = suggested.parts;
-const total = suggested.parts.length;
 const needed = Math.ceil(first!.wordIds.length * 0.8);
 
 async function database(groupId = suggested.id) {
@@ -64,7 +63,11 @@ async function learn(db: SqlDatabase, wordIds: readonly string[]) {
 const termsOf = async (db: SqlDatabase, ids: readonly string[]) => [...(await getWords(db, ids)).values()].map(shownTerm);
 const row = (term: string) => screen.queryByRole('button', { name: new RegExp(`^${term},`) });
 const closedPart = (number: number) => screen.getByRole('image', { name: new RegExp(`parte ${number}: cerrada$`) });
-const next = () => fireEvent.press(screen.getByRole('button', { name: 'Parte siguiente' }));
+const chip = (name: string) => screen.getByRole('radio', { name });
+const next = () => fireEvent.press(screen.getByRole('radio', { name: /^Parte 2,/ }));
+const shown = (number: number) => expect(chip(chipName(number)).props.accessibilityState.checked).toBe(true);
+const chipName = (number: number) => String(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityLabel);
+const loaded = () => screen.findByRole('header', { name: suggested.title });
 
 /** A finger sliding the stars sideways by `x` and lifting. */
 const slide = (x: number) =>
@@ -83,9 +86,13 @@ describe('GroupScreen', () => {
     const db = await database();
     await learn(db, first!.wordIds.slice(0, 2));
     await renderThemed(<GroupScreen />);
-    expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: suggested.title })).toBeOnTheScreen();
-    expect(screen.getByRole('image', { name: new RegExp(`^${suggested.title}, parte 1: `) })).toBeOnTheScreen();
+    expect(await loaded()).toBeOnTheScreen();
+    shown(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver la constelación en grande' }));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/group-sky',
+      params: { id: `${packId}/${suggested.id}`, part: `${packId}/${first!.id}` },
+    });
     expect(screen.getByText(`Faltan ${needed - 2} palabras para la llave`)).toBeOnTheScreen();
     expect(screen.getByRole('progressbar', { name: `Hacia la llave: 2 de ${needed}` })).toBeOnTheScreen();
     for (const term of await termsOf(db, first!.wordIds)) expect(row(term)).toBeOnTheScreen();
@@ -95,10 +102,13 @@ describe('GroupScreen', () => {
   it('names nothing of a closed part', async () => {
     const db = await database();
     await renderThemed(<GroupScreen />);
-    await screen.findByText(`Parte 1 de ${total}`);
+    await loaded();
     await next();
     expect(closedPart(2)).toBeOnTheScreen();
-    expect(screen.getByText('Cerrada. Las partes se abren en orden.')).toBeOnTheScreen();
+    expect(screen.getByText('Las palabras aparecen al abrir la parte.')).toBeOnTheScreen();
+    expect(screen.getByText('Termina una parte abierta para ganar una llave.')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Ver la constelación en grande' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
     expect(screen.queryByRole('progressbar')).toBeNull();
     for (const term of await termsOf(db, second!.wordIds)) {
       expect(row(term)).toBeNull();
@@ -111,8 +121,11 @@ describe('GroupScreen', () => {
     await learn(db, first!.wordIds.slice(0, needed));
     await renderThemed(<GroupScreen />);
     expect(await screen.findByText('Parte terminada.')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
+    await fireEvent.press(chip('Parte 2, se puede abrir'));
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
-    expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    expect(await screen.findByRole('radio', { name: 'Parte 2, abierta' })).toBeOnTheScreen();
+    shown(2);
     const [term] = await termsOf(db, second!.wordIds);
     expect(row(term!)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
@@ -125,7 +138,7 @@ describe('GroupScreen', () => {
   it('keeps every part of a group not started closed, and offers it the key another group earned', async () => {
     await database(other.id);
     await renderThemed(<GroupScreen />);
-    await screen.findByText(`Parte 1 de ${other.parts.length}`);
+    await screen.findByRole('header', { name: other.title });
     expect(closedPart(1)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
   });
@@ -148,27 +161,28 @@ describe('GroupScreen', () => {
       .mocked(useLocalSearchParams)
       .mockReturnValue({ id: `${packId}/${suggested.id}`, part: `${packId}/${second!.id}` });
     await renderThemed(<GroupScreen />);
-    expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    await loaded();
+    shown(2);
   });
 
-  it('changes part by sliding the stars, and stays put at the ends and on a short slide', async () => {
+  it('changes part by sliding the header, and stays put at the ends and on a short slide', async () => {
     await database();
     await renderThemed(<GroupScreen />);
-    await screen.findByText(`Parte 1 de ${total}`);
+    await loaded();
     await slide(300);
-    expect(screen.getByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
+    shown(1);
     await slide(-300);
-    expect(await screen.findByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    shown(2);
     await slide(-20);
-    expect(screen.getByText(`Parte 2 de ${total}`)).toBeOnTheScreen();
+    shown(2);
     await slide(300);
-    expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
+    shown(1);
   });
 
   it('opens a word whose row is pressed', async () => {
     const db = await database();
     await renderThemed(<GroupScreen />);
-    await screen.findByText(`Parte 1 de ${total}`);
+    await loaded();
     const [term] = await termsOf(db, first!.wordIds.slice(0, 1));
     await fireEvent.press(row(term!)!);
     expect(router.push).toHaveBeenCalledWith({ pathname: '/words/[id]', params: { id: first!.wordIds[0] } });
@@ -183,7 +197,7 @@ describe('GroupScreen', () => {
     const db = await database();
     await openStarterParts(db, { packId, packVersion: pack.version, groupIds: [`${packId}/${suggested.id}`] }, new Date());
     await renderThemed(<GroupScreen />);
-    expect(await screen.findByText(`Parte 1 de ${total}`)).toBeOnTheScreen();
+    expect(await loaded()).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
 
     const scheduler = await createScheduler();

@@ -8,6 +8,8 @@ import {
   nearestStar,
   scatterStars,
   starLevel,
+  layoutPath,
+  layoutRows,
 } from './constellation';
 
 const ids = Array.from({ length: 20 }, (_, i) => `en-es.word${i}`);
@@ -156,5 +158,31 @@ describe('scatterStars', () => {
     expect(scatterStars(40, 'welcome')).toEqual(sky);
     expect(scatterStars(40, 'other')).not.toEqual(sky);
     expect(sky.every(({ x, y }) => x >= 0 && x < 1 && y >= 0 && y < 1)).toBe(true);
+  });
+});
+
+describe('layoutPath', () => {
+  const ids = Array.from({ length: 20 }, (_, index) => `word-${index}`);
+
+  it('places the words from left to right in order, the same every time', () => {
+    const points = layoutPath(ids);
+    expect(points).toEqual(layoutPath(ids));
+    for (let index = 1; index < points.length; index += 1) expect(points[index]!.x).toBeGreaterThan(points[index - 1]!.x);
+    for (const { x, y } of points) {
+      expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+      expect(Math.max(x, y)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('centers a single word', () => {
+    expect(layoutPath(['a'])[0]!.x).toBe(0.5);
+  });
+});
+
+describe('layoutRows', () => {
+  it('folds the words into rows, read left to right and then down', () => {
+    const places = layoutRows(['a', 'b', 'c', 'd', 'e'], 3);
+    expect(places.map(({ column, row }) => [column, row])).toEqual([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]]);
+    for (const { drift } of places) expect(Math.abs(drift)).toBeLessThanOrEqual(1);
   });
 });

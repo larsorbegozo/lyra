@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { GroupIcon } from '@/ui/group-icon';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
-import { categoryColorKeys, space, useTheme } from '@/ui/theme';
+import { categoryKeyOf, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import type { GroupTile } from './palabras';
@@ -18,8 +18,7 @@ export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boole
   const { t } = useTranslation();
   const { colors, category, radius, size } = useTheme();
   const { started } = tile;
-  // A color this version does not know reads as the plain one.
-  const look = category[categoryColorKeys.find((key) => key === tile.color) ?? 'cocoa'];
+  const look = category[categoryKeyOf(tile.color)];
   const ink = started ? 'onTile' : 'textMuted';
   const openParts = tile.parts.filter(Boolean).length;
   const canOpenFirst = openParts === 0 && tile.openable;

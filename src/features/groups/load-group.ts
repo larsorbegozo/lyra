@@ -1,7 +1,7 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
 // from earning a key, and the part a key could open now.
 
-import { constellationLines, learningOrder } from '@/core/constellation';
+import { constellationLines, layoutPath, learningOrder } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
 import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
@@ -11,7 +11,6 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
 
-import { partStars } from '../constellation/parts-sky';
 import { buildEntries } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
@@ -33,6 +32,11 @@ export interface GroupPart {
 
 export interface Group {
   title: string;
+  /** Keys of the group's look, as its pack names them. */
+  color: string | null;
+  icon: string | null;
+  /** A part is open or a word was studied: it takes its color, as its tile in Palabras does. */
+  started: boolean;
   packId: string;
   packVersion: number;
   parts: GroupPart[];
@@ -70,7 +74,13 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       checks,
     );
     // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const stars = partStars(entries);
+    const points = layoutPath(entries.map(({ word }) => word.id));
+    const stars = entries.map(({ word, state, due }, index): SkyStar => ({
+      id: word.id,
+      ...(points[index] ?? { x: 0.5, y: 0.5 }),
+      state,
+      due,
+    }));
     const ids = new Set(wordIds);
     return {
       id,
@@ -90,6 +100,9 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
   const nextIndex = parts.findIndex((part) => part.id === next?.partId);
   return {
     title: info.title,
+    color: group.color,
+    icon: group.icon,
+    started: parts.some((part) => part.open || part.lit > 0),
     packId: info.packId,
     packVersion: info.packVersion,
     parts,

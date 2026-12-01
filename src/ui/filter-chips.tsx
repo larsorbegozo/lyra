@@ -1,11 +1,20 @@
 import { StyleSheet, View } from 'react-native';
 
+import { Icon } from './icon';
+import type { IconName } from './icon';
 import { PressDown } from './press-down';
 import { space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface FilterChipsProps<Value extends string> {
-  options: readonly { value: Value; label: string }[];
+  options: readonly {
+    value: Value;
+    label: string;
+    /** Something the chip says by shape, for example that what it opens is locked. */
+    icon?: IconName;
+    /** What a screen reader says when the label and icon need more words. */
+    accessibilityLabel?: string;
+  }[];
   value: Value;
   onChange: (value: Value) => void;
   /** What a screen reader says for the group, for example "Filtrar por estado". */
@@ -32,7 +41,7 @@ export function FilterChips<Value extends string>({
             key={option.value}
             onPress={() => onChange(option.value)}
             accessibilityRole="radio"
-            accessibilityLabel={option.label}
+            accessibilityLabel={option.accessibilityLabel ?? option.label}
             accessibilityState={{ checked: selected }}
             surfaceStyle={() => [
               styles.chip,
@@ -44,6 +53,9 @@ export function FilterChips<Value extends string>({
               },
             ]}
           >
+            {option.icon !== undefined && (
+              <Icon name={option.icon} color={selected ? colors.primaryText : colors.text} size={size.iconXs} />
+            )}
             <ThemedText variant="label" color={selected ? 'primaryText' : 'text'}>
               {option.label}
             </ThemedText>
@@ -56,5 +68,5 @@ export function FilterChips<Value extends string>({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
-  chip: { justifyContent: 'center', paddingHorizontal: space.s4, borderWidth: 1 },
+  chip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s1, paddingHorizontal: space.s4, borderWidth: 1 },
 });

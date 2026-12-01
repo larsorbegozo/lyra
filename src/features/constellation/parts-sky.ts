@@ -40,10 +40,10 @@ export const litStars = (part: Pick<SkyPart, 'entries'>): number =>
   part.entries.filter((entry) => entry.state !== 'new').length;
 
 /**
- * A part's stars, placed by its word ids in teaching order: the same places on every screen (the group screen draws the
- * same part with them), and whether the part is open or not.
+ * A part's stars on Home and the results, placed by its word ids in teaching order. The group screen lays the same part
+ * out from left to right instead (`layoutPath`).
  */
-export function partStars(entries: readonly WordEntry[]): SkyStar[] {
+function partStars(entries: readonly WordEntry[]): SkyStar[] {
   const points = layoutStars(entries.map(({ word }) => word.id));
   return entries.map(({ word, state, due }, index): SkyStar => {
     const { x, y } = points[index] ?? { x: 0.5, y: 0.5 };

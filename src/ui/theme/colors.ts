@@ -134,6 +134,10 @@ export const horizonHalfWidth = 2.5;
 export const categoryColorKeys = ['coral', 'amber', 'lime', 'teal', 'sky', 'violet', 'magenta', 'cocoa'] as const;
 export type CategoryColorKey = (typeof categoryColorKeys)[number];
 
+/** A pack's color name as a key. A name this version does not know reads as the plain one. */
+export const categoryKeyOf = (name: string | null): CategoryColorKey =>
+  categoryColorKeys.find((key) => key === name) ?? 'cocoa';
+
 export interface CategoryColor {
   /** Vivid fill: cards, constellation tint. */
   fill: string;
