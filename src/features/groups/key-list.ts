@@ -14,6 +14,9 @@ export interface KeyListItem extends OpenablePart {
   /** Both in the learner's language; the subtitle is null for a pack installed before groups had one. */
   groupTitle: string;
   subtitle: string | null;
+  /** Keys of the group's look, as its pack names them. */
+  color: string | null;
+  icon: string | null;
   /** The part's place in its group, from 1. */
   number: number;
   recommended: boolean;
@@ -24,6 +27,8 @@ export interface NextKey extends PartProgress {
   groupId: string;
   partId: string;
   groupTitle: string;
+  color: string | null;
+  icon: string | null;
   number: number;
 }
 
@@ -49,7 +54,17 @@ function onTheWayOf(packs: readonly InstalledPack[]): NextKey[] {
           group.parts.flatMap((part, index): NextKey[] => {
             const progress = state.progress.get(part.id);
             if (progress === undefined || state.finishedPartIds.has(part.id)) return [];
-            return [{ groupId: group.id, partId: part.id, groupTitle: group.title, number: index + 1, ...progress }];
+            return [
+              {
+                groupId: group.id,
+                partId: part.id,
+                groupTitle: group.title,
+                color: group.color,
+                icon: group.icon,
+                number: index + 1,
+                ...progress,
+              },
+            ];
           }),
         ),
   );
@@ -72,6 +87,8 @@ export function keyListOf(packs: readonly InstalledPack[]): KeyList {
           groupId: group.id,
           groupTitle: group.title,
           subtitle: group.subtitle,
+          color: group.color,
+          icon: group.icon,
           number: group.parts.findIndex((part) => part.id === openable.partId) + 1,
           recommended: openable.partId === recommended?.partId,
         },

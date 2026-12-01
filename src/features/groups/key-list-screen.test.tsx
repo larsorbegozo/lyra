@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -72,6 +72,18 @@ async function learn(db: SqlDatabase, wordIds: readonly string[]) {
         ],
       );
     }
+  }
+}
+
+/** Answers these words right today, once: not learned, and not until another day. */
+async function answerToday(db: SqlDatabase, wordIds: readonly string[]) {
+  for (const wordId of wordIds) {
+    await db.runAsync(
+      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
+         answered_at, local_date, device_id, target_language, learner_language, pack_version)
+       VALUES (?, ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
+      [`today-${wordId}`, wordId, new Date().toISOString(), localDateOf(new Date()), pack.targetLanguage, pack.learnerLanguage, pack.version],
+    );
   }
 }
 
@@ -171,17 +183,19 @@ describe('KeyListScreen', () => {
     expect(open.has(opened)).toBe(true);
   });
 
-  it('shows the way to the next key without a key or a free pick, the closest part first', async () => {
+  it('shows 0 keys and the closest part first, large, with the others as tiles', async () => {
     const db = await database();
     await chooseSuggested(db);
     // Two words of the second group's part learned: it is closer to its key than the first group's.
     await learn(db, secondSuggested!.parts[0]!.wordIds.slice(0, 2));
     await renderThemed(<KeyListScreen />);
-    expect(await screen.findByText('Así vas hacia la próxima llave')).toBeOnTheScreen();
+    expect(await screen.findByText('0 llaves')).toBeOnTheScreen();
+    expect(screen.getByText('Termina una parte para ganar una')).toBeOnTheScreen();
+    expect(screen.getByText('La más cerca')).toBeOnTheScreen();
     expect(screen.queryByRole('radio')).toBeNull();
     const parts = screen.getAllByRole('button', { name: /^Ver / });
     expect(parts.length).toBeGreaterThanOrEqual(2);
-    expect(parts[0]).toHaveAccessibleName(`Ver ${secondSuggested!.title}, parte 1`);
+    expect(parts[0]).toHaveAccessibleName(new RegExp(`^Ver ${secondSuggested!.title}, parte 1\\.`));
     await fireEvent.press(parts[0]!);
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/group',
@@ -189,17 +203,30 @@ describe('KeyListScreen', () => {
     });
   });
 
-  it('says what was answered right today counts when it is right on another day', async () => {
+  it('says what was answered right today counts from another day, and what to do', async () => {
     const db = await database();
     await chooseSuggested(db);
-    const [wordId] = firstPart.wordIds;
-    await db.runAsync(
-      `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
-         answered_at, local_date, device_id, target_language, learner_language, pack_version)
-       VALUES ('today', ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
-      [wordId, new Date().toISOString(), localDateOf(new Date()), pack.targetLanguage, pack.learnerLanguage, pack.version],
-    );
+    // The part closest to a key (the fewest words needed; the pack's order breaks a tie), every word it needs answered
+    // right today only: all of it waits for tomorrow.
+    const starters = pack.starterGroupIds.map((id) => pack.groups.find((group) => group.id === id)!.parts[0]!);
+    const wordsNeeded = (part: (typeof starters)[number]) => Math.ceil(part.wordIds.length * 0.8);
+    const nearest = starters.reduce((best, part) => (wordsNeeded(part) < wordsNeeded(best) ? part : best));
+    await answerToday(db, nearest.wordIds.slice(0, wordsNeeded(nearest)));
     await renderThemed(<KeyListScreen />);
-    expect(await screen.findByText('Acertaste 1 hoy: cuenta cuando la aciertes otro día.')).toBeOnTheScreen();
+    expect(
+      await screen.findByText(`Vuelve mañana y acierta esas ${wordsNeeded(nearest)} para conseguir una llave.`),
+    ).toBeOnTheScreen();
+    expect(screen.getByText(`${wordsNeeded(nearest)} mañana`)).toBeOnTheScreen();
+  });
+
+  it('explains how a key is earned in a sheet from below', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    await renderThemed(<KeyListScreen />);
+    await fireEvent.press(await screen.findByRole('button', { name: '¿Cómo se gana una llave?' }));
+    expect(screen.getByText('Cada parte que terminas te da una llave.')).toBeOnTheScreen();
+    expect(screen.getByText(/dos días distintos/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Entendido' }));
+    await waitFor(() => expect(screen.queryByText('Cada parte que terminas te da una llave.')).toBeNull());
   });
 });

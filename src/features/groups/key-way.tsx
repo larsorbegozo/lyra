@@ -1,61 +1,144 @@
+import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { radius, space, useTheme } from '@/ui/theme';
+import { GroupIcon } from '@/ui/group-icon';
+import { PressDown } from '@/ui/press-down';
+import { categoryKeyOf, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { KeyProgress } from './key-progress';
+import { KeyBar } from './key-bar';
 import type { NextKey } from './key-list';
+import { KeyTile, KeyTileGrid } from './key-tile';
+
+const openGroup = (part: NextKey) =>
+  router.push({ pathname: '/group', params: { id: part.groupId, part: part.partId } });
+
+/** What a part on its way to a key says to a screen reader: where it is and how far. */
+function wayLabel(part: NextKey, t: TFunction): string {
+  return [
+    t('keys.wayOpen', { group: part.groupTitle, part: part.number }),
+    t('group.remaining', { count: part.needed - part.done }),
+    part.waiting > 0 && t('group.waiting', { count: part.waiting }),
+  ]
+    .filter(Boolean)
+    .join('. ');
+}
 
 /**
- * What the key list says while there is nothing to open (design/DESIGN.md §9, "Why a key has not come"): the rule for
- * earning a key, then every open part on its way to one, the closest first, each opening its group.
+ * The parts on their way to a key (design/DESIGN.md §9, "The keys screen"): with nothing to open, the closest one large
+ * and the rest as tiles; with something to open, all of them as tiles under it. Each opens its group.
  */
-export function KeyWay({ parts }: { parts: readonly NextKey[] }) {
+export function KeyWay({ parts, featured }: { parts: readonly NextKey[]; featured: boolean }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const [first, ...rest] = parts;
+  const tiles = featured ? rest : parts;
   return (
-    <View style={styles.way}>
-      <ThemedText variant="heading" accessibilityRole="header">
-        {t('keys.wayTitle')}
-      </ThemedText>
-      <ThemedText variant="body" color="textMuted">
-        {t('keys.wayIntro')}
-      </ThemedText>
-      {parts.map((part) => (
-        <Pressable
-          key={part.partId}
-          accessibilityRole="button"
-          accessibilityLabel={t('keys.wayOpen', {
-            group: part.groupTitle,
-            part: part.number,
-          })}
-          onPress={() =>
-            router.push({
-              pathname: '/group',
-              params: { id: part.groupId, part: part.partId },
-            })
-          }
-          style={[styles.part, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        >
-          <ThemedText variant="bodyStrong">
-            {t('keys.wayPart', { group: part.groupTitle, part: part.number })}
+    <>
+      {featured && first !== undefined && (
+        <View style={styles.section}>
+          <ThemedText variant="label" color="textMuted" accessibilityRole="header">
+            {t('keys.nearest')}
           </ThemedText>
-          <KeyProgress progress={part} rule={false} />
-        </Pressable>
-      ))}
-    </View>
+          <NearestPart part={first} />
+        </View>
+      )}
+      {tiles.length > 0 && (
+        <View style={styles.section}>
+          <ThemedText variant="label" color="textMuted" accessibilityRole="header">
+            {t(featured ? 'keys.others' : 'keys.alsoOnTheWay')}
+          </ThemedText>
+          <KeyTileGrid
+            tiles={tiles.map((part) => ({
+              key: part.partId,
+              tile: (
+                <KeyTile
+                  title={part.groupTitle}
+                  line={t('keys.tileLine', { part: part.number, done: part.done, needed: part.needed })}
+                  note={part.waiting > 0 ? t('keys.tileWaiting', { count: part.waiting }) : t('keys.tileMissing', { count: part.needed - part.done })}
+                  color={part.color}
+                  icon={part.icon}
+                  progress={part}
+                  accessibilityLabel={wayLabel(part, t)}
+                  onPress={() => openGroup(part)}
+                />
+              ),
+            }))}
+          />
+        </View>
+      )}
+    </>
+  );
+}
+
+/** The closest part to a key, large: its three stretches counted, and what to do to get the key. */
+function NearestPart({ part }: { part: NextKey }) {
+  const { t } = useTranslation();
+  const { category, radius } = useTheme();
+  const look = category[categoryKeyOf(part.color)];
+  const rest = Math.max(0, part.needed - part.done - part.waiting);
+  return (
+    <PressDown
+      onPress={() => openGroup(part)}
+      accessibilityRole="button"
+      accessibilityLabel={wayLabel(part, t)}
+      surfaceStyle={() => [styles.nearest, { borderRadius: radius.tile, backgroundColor: look.tile, borderColor: look.tile }]}
+    >
+      <ThemeProvider scheme="light">
+        <NearestContent part={part} rest={rest} />
+      </ThemeProvider>
+    </PressDown>
+  );
+}
+
+function NearestContent({ part, rest }: { part: NextKey; rest: number }) {
+  const { t } = useTranslation();
+  const { colors, radius } = useTheme();
+  const missing = part.needed - part.done;
+  return (
+    <>
+      <View style={styles.head}>
+        <View style={styles.title}>
+          <ThemedText variant="title" color="onTile">
+            {part.groupTitle}
+          </ThemedText>
+          <ThemedText variant="label" color="onTile">
+            {t('keys.tileLine', { part: part.number, done: part.done, needed: part.needed })}
+          </ThemedText>
+        </View>
+        <GroupIcon name={part.icon} color={colors.onTile} />
+      </View>
+      <KeyBar progress={part} />
+      <View style={styles.legend}>
+        <ThemedText variant="caption" color="onTile">
+          {t('keys.legendDone', { count: part.done })}
+        </ThemedText>
+        {part.waiting > 0 && (
+          <ThemedText variant="caption" color="onTile">
+            {t('keys.legendWaiting', { count: part.waiting })}
+          </ThemedText>
+        )}
+        <ThemedText variant="caption" color="onTile">
+          {t('keys.legendRest', { count: rest })}
+        </ThemedText>
+      </View>
+      {part.waiting > 0 && (
+        <View style={[styles.tomorrow, { backgroundColor: colors.surface, borderRadius: radius.md }]}>
+          <ThemedText variant="label">
+            {t(part.waiting >= missing ? 'keys.tomorrowAll' : 'keys.tomorrowSome', { count: part.waiting })}
+          </ThemedText>
+        </View>
+      )}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  way: { gap: space.s3 },
-  part: {
-    gap: space.s2,
-    padding: space.s4,
-    borderWidth: 1,
-    borderRadius: radius.lg,
-    minHeight: 48,
-  },
+  section: { gap: space.s3 },
+  nearest: { gap: space.s3, padding: space.s4, borderWidth: 2 },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
+  title: { flexShrink: 1 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.s3 },
+  tomorrow: { padding: space.s3 },
 });

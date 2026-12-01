@@ -24,6 +24,8 @@ const shapes = {
     strokes: ['M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z'],
   },
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
+  // A circled "i": information about what is on the screen.
+  info: { strokes: ['M12 3.5 A8.5 8.5 0 1 1 11.99 3.5', 'M12 11 V16.5', 'M12 7.6 L12 7.7'] },
   // A key (llave): a round bow, a stem and two teeth.
   key: {
     fill: 'M8 11.5 A3.5 3.5 0 1 1 7.99 11.5 Z',

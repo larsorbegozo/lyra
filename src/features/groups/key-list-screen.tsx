@@ -8,16 +8,17 @@ import { saveKeysSeen } from '@/data/settings-repository';
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
 import { Button } from '@/ui/button';
-import { ChoiceList } from '@/ui/choice-list';
-import { KeyChip } from '@/ui/key-chip';
+import { Icon } from '@/ui/icon';
 import { NightScreen } from '@/ui/night-screen';
 import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space } from '@/ui/theme';
+import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { loadKeyList } from './key-list';
 import type { KeyList, KeyListItem } from './key-list';
+import { KeyRule } from './key-rule-sheet';
+import { KeyTile, KeyTileGrid } from './key-tile';
 import { KeyWay } from './key-way';
 import { openChosenPart } from './open-chosen-part';
 
@@ -38,13 +39,12 @@ export function KeyListScreen() {
 type Problem = 'gone' | 'failed';
 
 function KeyListContent() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const load = useCallback(() => loadKeyList(db), [db]);
   const [loaded, reload] = useReloadableFocusLoad(load, 'The key list');
   const list = loaded.status === 'ready' ? loaded.data : null;
-  const keys = list?.keys ?? 0;
   const earned = list?.earned ?? null;
   // Looking at the list is what turns Home's gold key chip back (design/DESIGN.md §9, Making keys visible).
   useEffect(() => {
@@ -56,47 +56,24 @@ function KeyListContent() {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <ScreenHeader
-        title={t('keys.title')}
-        closeLabel={t('keys.back')}
-        onClose={() => router.back()}
-        accessory={
-          keys > 0 ? (
-            <KeyChip
-              count={new Intl.NumberFormat(i18n.language).format(keys)}
-              accessibilityLabel={t('keys.count', { count: keys })}
-            />
-          ) : undefined
-        }
-      />
-      {list !== null && list.items.length > 0 ? (
-        <Choice list={list} reload={reload} />
-      ) : (
-        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
-          {loaded.status === 'loading' && (
-            <ThemedText variant="body" color="textMuted">
-              {t('keys.loading')}
-            </ThemedText>
-          )}
-          {loaded.status === 'failed' && <ThemedText variant="body">{t('keys.failed')}</ThemedText>}
-          {list !== null && (
-            <>
-              {list.onTheWay.length > 0 ? (
-                <KeyWay parts={list.onTheWay} />
-              ) : (
-                <ThemedText variant="body">{t('keys.empty')}</ThemedText>
-              )}
-              <Button variant="secondary" label={t('keys.back')} onPress={() => router.back()} />
-            </>
-          )}
-        </ScrollView>
+      <ScreenHeader title={t('keys.title')} closeLabel={t('keys.back')} onClose={() => router.back()} />
+      {loaded.status === 'loading' && (
+        <ThemedText variant="body" color="textMuted" style={styles.message}>
+          {t('keys.loading')}
+        </ThemedText>
       )}
+      {loaded.status === 'failed' && (
+        <ThemedText variant="body" style={styles.message}>
+          {t('keys.failed')}
+        </ThemedText>
+      )}
+      {list !== null && <KeyListBody list={list} reload={reload} />}
     </View>
   );
 }
 
-/** The list, scrolling, and under it the buttons, which stay in view however long the list is. */
-function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }) {
+/** The keys held, then what can be opened with them, then the parts on their way to the next one, then the rule. */
+function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<void> }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
@@ -126,36 +103,54 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
   return (
     <>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.s6 }]}>
-        <View style={styles.intro}>
-          {list.freePicks > 0 && (
-            <ThemedText variant="body">{t('keys.freePicks', { count: list.freePicks })}</ThemedText>
-          )}
-          {list.keys > 0 && (
-            <ThemedText variant="body" color="textMuted">
-              {t('keys.intro')}
+        <KeyCount keys={list.keys} freePicks={list.freePicks} />
+        {list.items.length > 0 && (
+          <View style={styles.section}>
+            <ThemedText variant="label" color="textMuted" accessibilityRole="header">
+              {t('keys.choose')}
             </ThemedText>
-          )}
-        </View>
-        <ChoiceList
-          accessibilityLabel={t('keys.listLabel')}
-          value={chosen?.partId ?? null}
-          onChange={(partId) => {
-            setProblem(null);
-            setChosenId(partId);
-          }}
-          options={list.items.map((item) => ({
-            value: item.partId,
-            label: item.groupTitle,
-            badge: item.recommended ? t('keys.recommended') : undefined,
-            description: [
-              t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number }),
-              // A group not started yet is described, as when choosing where to start.
-              item.number === 1 ? item.subtitle : null,
-            ]
-              .filter((line) => line !== null)
-              .join('\n'),
-          }))}
-        />
+            <View accessibilityRole="radiogroup" accessibilityLabel={t('keys.listLabel')}>
+              <KeyTileGrid
+                tiles={list.items.map((item) => ({
+                  key: item.partId,
+                  tile: (
+                    <KeyTile
+                      title={item.groupTitle}
+                      line={t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number })}
+                      // A group not started yet is described, as when choosing where to start.
+                      note={item.number === 1 ? item.subtitle : null}
+                      color={item.color}
+                      icon={item.icon}
+                      badge={item.recommended ? t('keys.recommended') : undefined}
+                      selected={item.partId === chosen?.partId}
+                      accessibilityLabel={[
+                        item.recommended ? t('keys.recommended') : null,
+                        item.groupTitle,
+                        [
+                          t(item.source === 'key' ? 'keys.partKey' : 'keys.partFree', { part: item.number }),
+                          item.number === 1 ? item.subtitle : null,
+                        ]
+                          .filter((line) => line !== null)
+                          .join('\n'),
+                      ]
+                        .filter((line) => line !== null)
+                        .join('. ')}
+                      onPress={() => {
+                        setProblem(null);
+                        setChosenId(item.partId);
+                      }}
+                    />
+                  ),
+                }))}
+              />
+            </View>
+          </View>
+        )}
+        <KeyWay parts={list.onTheWay} featured={list.items.length === 0} />
+        {list.items.length === 0 && list.onTheWay.length === 0 && (
+          <ThemedText variant="body">{t('keys.empty')}</ThemedText>
+        )}
+        <KeyRule />
       </ScrollView>
       {chosen !== undefined && (
         <View style={[styles.actions, { paddingBottom: insets.bottom + space.s4 }]}>
@@ -181,9 +176,36 @@ function Choice({ list, reload }: { list: KeyList; reload: () => Promise<void> }
   );
 }
 
+/** The key, big, and how many are held: gold with one or more, quiet with none. */
+function KeyCount({ keys, freePicks }: { keys: number; freePicks: number }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <View style={styles.count}>
+      <View accessible accessibilityLabel={t('keys.count', { count: keys })} style={styles.count}>
+        <Icon name="key" color={keys > 0 ? colors.star : colors.textMuted} size={size.mascotSm} />
+        <ThemedText variant="display" accessibilityRole="header">
+          {t('keys.count', { count: keys })}
+        </ThemedText>
+      </View>
+      <ThemedText variant="body" color="textMuted" style={styles.centered}>
+        {t(keys > 0 ? 'keys.intro' : 'keys.none')}
+      </ThemedText>
+      {freePicks > 0 && (
+        <ThemedText variant="body" style={styles.centered}>
+          {t('keys.freePicks', { count: freePicks })}
+        </ThemedText>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  intro: { gap: space.s2 },
+  message: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  content: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  section: { gap: space.s3 },
+  count: { alignItems: 'center', gap: space.s2 },
+  centered: { textAlign: 'center' },
   actions: { gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s4 },
 });

@@ -513,10 +513,7 @@ days, so a learner who studies a lot in one day can see a part stand still at "f
 - **Under the bar** of an open part (the group's header and the session summary, one `KeyProgress` component), a
   `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
   cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
-- **The key list with nothing to open** (no key, no free pick) is no longer an empty sentence: "Así vas hacia la próxima
-  llave", the rule in one paragraph (a part is finished at four in five words learned), then every open part not
-  finished as a row, the closest to a key first (group, part, the same bar and the line about today), each opening its
-  group. With a key or a free pick the list is the choice of a part to open, as before.
+- **The keys screen** (below) shows every open part on its way to a key, the closest first, with the line about today.
 - **The chip** always opens that screen, not a single group, since several groups are usually close to a key.
 
 What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
@@ -632,21 +629,31 @@ replaces the layout of "Inside a group" above; its key rules stay.
   choice. No word counts. The key can be kept for later.
 - Reached from the key counter and offered on the session results when a key is earned.
 
-**Spending a key, built (28 November 2026; seen in the iOS simulator, not yet on the A22):**
-`src/features/groups/key-list-screen.tsx`, route `/keys`.
-
-- A night screen titled "Abrir una parte", with the `KeyChip` in the header while the learner holds a key. Under it
-  "Una llave abre la parte siguiente de cualquier grupo." (and "Puedes abrir 3 partes sin gastar llaves." for a learner
-  with free picks).
-- A `ChoiceList` (§11), one card per part: the group's name, then "Parte 2 · 1 llave" or "Parte 1 · gratis", and for a
-  group not started its subtitle. The recommended card comes first, carries a small "Recomendado" mark (a `starText`
-  outline pill over the name) and is chosen to begin with; pressing another chooses it instead. What Recomendado picks
-  is in `docs/ARCHITECTURE.md` ("The spend-a-key list"): free picks first, then going on in a group whose open parts are
-  finished, then a group not started.
+**The keys screen (redesigned with Lars, 2 December 2026; sketch "A + B"; not yet seen on the A22).**
+`src/features/groups/key-list-screen.tsx`, route `/keys`. It replaces the plain list of "Spending a key, built". A night
+screen titled "Llaves", top to bottom:
+- **The count:** a large key (`star` with one or more, `textMuted` with none), "1 llave" / "0 llaves" in `display`, and
+  under it "Una llave abre la parte siguiente de cualquier grupo." or, with none, "Termina una parte para ganar una"
+  (and "Puedes abrir 3 partes sin gastar llaves." for a learner with free picks).
+- **Elige qué abrir** (only when something can be opened): the parts as tiles in two columns, in the look of Palabras'
+  group tiles (`KeyTile`: the group's `tile` color and icon, its name, "Parte 2 · 1 llave" or "Parte 1 · gratis", and for
+  a group not started its subtitle). They are a radio group: the chosen one has a `star` outline and a check (never
+  color alone), the recommended one comes first with a "Recomendado" mark and is chosen to begin with. What Recomendado
+  picks is in `docs/ARCHITECTURE.md` ("The spend-a-key list"). One column at large system fonts, as in Palabras.
+- **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1 · 14
+  de 16", the icon, the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
+  counts from another day, the same fill at 40%; what is left, the empty track), a legend ("12 cuentan · 2 mañana · 2 por
+  aprender") and, when words wait, a card "Vuelve mañana y acierta esas 2 para conseguir una llave." (or "Mañana suman
+  2 más si las aciertas otra vez." when they are not enough). It opens the group.
+- **Otras partes en camino** (or **También en camino** under the tiles to open): the other open parts as tiles with
+  their bar and "faltan 5" / "2 cuentan mañana", each opening its group.
+- **¿Cómo se gana una llave?** at the very end: a quiet row with an information icon that opens a sheet from below (a
+  `Modal`, which fades instead of sliding with reduce motion) with the rule in four lines and "Entendido".
+- "Ahora no hay nada que abrir. Termina una parte para ganar una llave." only when no part is on its way either.
+- The buttons below stay pinned.
 - "Abrir con 1 llave" (or "Abrir gratis") is the primary button; "Guardar la llave para más tarde" (or "Ahora no")
   closes the list and spends nothing. Both stay pinned under the list, which scrolls (a pack has about 20 groups). Opening goes to the group, on the part just opened. If it can no longer be opened,
   "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
-- With nothing to open: "Ahora no hay nada que abrir. Termina una parte para ganar una llave."
 - **Ways in:** the `KeyChip` on Home (left of the streak, while the learner holds a key; at the largest text sizes Home's
   chips wrap under the name instead of leaving the screen; it says "1 llave. Elegir qué abrir" to a screen reader); on
   Aprender's "Abrir una parte" button (Making keys visible, above), which also serves a learner with free picks left; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
