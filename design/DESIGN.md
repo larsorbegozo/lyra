@@ -109,6 +109,20 @@ A pack never stores a hex value. Each key has a vivid fill (cards, constellation
 Category color tints a pack's card, its constellation and the game background accent during a session of that pack. It
 never replaces `primary` on buttons and never carries meaning on its own (the pack name is always shown).
 
+**Tile tones** (group tiles in Palabras, §14 Learn): each key also has a `tile` fill, paler than the vivid one,
+carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts` checks each pair.
+
+| Key | `tile` light / dark |
+| --- | --- |
+| `coral` | `#F79A80` / `#FF8A6E` |
+| `amber` | `#F8CB72` / `#FFC266` |
+| `lime` | `#B4D88A` / `#AED684` |
+| `teal` | `#7FD9CC` / `#5EE0CB` |
+| `sky` | `#9CCBF9` / `#7DBEFF` |
+| `violet` | `#C7B6FB` / `#B39BFF` |
+| `magenta` | `#F2A6CC` / `#F48CC4` |
+| `cocoa` | `#CDB39E` / `#C9A78B` |
+
 ### Night screens (decided with Lars, 27 November 2026)
 
 The screens where the learner's sky is the point are **night screens**: Constelación and the session results (and Home
@@ -256,6 +270,10 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
 - **Duotone icons:** a 2dp rounded-cap line in the main color over a soft fill shape in the same hue at ~25% (or the
   category soft color). The active tab uses the filled version in `primary`. One consistent set, 24dp grid, drawn or
   adapted by us, stored as SVG and rendered with Skia (§12). Every source icon's license is recorded.
+- **Group icons** (the tiles of Palabras, §14 Learn; decided with Lars, 1 December 2026): a separate set from the duotone
+  one. Solid, heavy, rounded shapes in a single color on a 48dp grid, drawn by us and rendered with Skia. One per topic,
+  chosen by the topic's data, so every language pair shares them. No letters or punctuation inside one (they would belong
+  to a language), and never a four-pointed star, a key or a flame, which already mean something.
 - **App icon** (chosen by Lars, 30 November 2026): the splash's star (§14, Start-up) on `sky` (`#1C1A3A`), with a soft
   gold halo and a few small stars, the same in both of the phone's modes. Android gets it in adaptive layers (the sky
   behind, the star in front) and, for themed icons, the star's silhouette with a gap around its core; iOS and the web
@@ -514,7 +532,7 @@ the list was last opened, and when the notice was last hidden), so a restored ph
 - A locked part's words show as very faint dots, with no names and no lines.
 - Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
   learner holds a key.
-- No word counts for the group or its locked parts.
+- No word counts for the group or its locked parts (Palabras' opened tiles are the exception, §14 Learn).
 
 **Built (27 November 2026; not yet tried on the A22):**
 
@@ -1449,6 +1467,73 @@ translation, hint, example, both recordings), the `StateBadge` with when the wor
 "Próximo repaso: 12 dic", "Aún no la has estudiado" for a new word), and the history of its latest 30 answers (date, the
 game's name, and "Acierto" or "Fallo" with a check or an X). A game this version does not know shows its stored id. From a system font scale of 1.3 the badge sits under the words instead of beside them, so no word is split.
 
+**Palabras as group tiles (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
+on the A22).** It replaces the flat list as what Palabras
+opens on, because a list of every word read as generic and hard to find one's way in. The learner comes here mostly to
+look a word up, so search stays first.
+
+- **Top to bottom:** the title, the `SearchField` with a filter button beside it, then the groups as a **grid of two
+  columns** of square tiles in two sections, *Estudiando* (started) and *Por abrir* (not yet). A section with no
+  group is left out. Inside a section, groups keep the pack's order. No sideways scrolling: the tab swipe (§13) stays.
+- **A tile:** the group's name at the top left (up to three lines, never cut inside a word), its icon (§5, Group icons)
+  at the bottom left, and one dot per part at the bottom right, filled for an open part and hollow for a closed one.
+  Radius 22dp. Pressing it (`PressDown`) opens the group's screen (§9, Inside a group), open or not.
+- **An opened tile** is filled with its category color's `tile` tone (§2), with `onTile` ink. Above the dots it says
+  "23 de 40": the group's learned words (right on two different days, as for keys, so the number never goes down) out of
+  every word of the group, closed parts included. When words of the group are due, "Para repasar: 3" sits above that.
+- **A group with studied words counts as opened** (decided by Lars, 1 December 2026), even with no part open: it takes
+  the color, counts and *Estudiando*, and its dots stay hollow. Only history from before parts existed can do this.
+- **A tile with no open part and no studied word** has no fill: `surfaceSunken`, a dashed `border`, the name in `textMuted` and the icon as an
+  outline in the category color. It shows a key and "Abrir" only while the learner holds a key or a free pick.
+- **Word counts (asked for by Lars, 1 December 2026):** an opened tile is the one place that shows a group's size. A tile
+  not started shows no number, and §9's rule holds everywhere else.
+- **Searching:** with text in the field, the grid gives way to the word list as built today (virtualized `ListRow`s), each
+  row also naming its group. Clearing the field brings the grid back where it was.
+- 🔒 **A word of a closed part never studied is never listed** (decided by Lars, 1 December 2026), neither by a search nor
+  by a filter. A studied one is always listed, since it is still reviewed.
+  When only such words match, or some do, one line says "También hay coincidencias en partes cerradas.", naming none.
+- **Filtering:** the filter button shows and hides the `FilterChips` under the field. Any chip but *Todas* shows the word
+  list instead of the grid; the button shows that a filter is on by its filled icon and its screen reader label, not by
+  color alone.
+- **A screen reader** hears one button per tile: "Comida y bebida. 23 de 40 aprendidas. 1 de 1 partes abiertas. 3 para repasar". Icon and dots
+  are hidden from it.
+- **Large text:** from a system font scale of 1.3 the grid is one column and the tiles take the height of their content.
+- A pack without groups keeps the word list as it is today.
+- Nothing animates beyond the press. **To check on the A22:** the screen's first frame and the tab swipe into it, with an
+  icon drawn per tile (one shared canvas if separate ones are slow).
+
+**The data:** each topic has a `color` (a category color key, §2) and an `icon` (a group icon key, §5). Both belong to the
+topic, not to a language pair, so they live in one language-agnostic content file (`content/topics.json`) that `npm run build:pack` writes into
+the pack's `groups`. A pack or app version without them, or with an unknown key, uses `cocoa` and a plain circle. A new
+pack version never moves a word or re-cuts a part (§9).
+
+| Topic id | Title in the first pack | Color | Icon key and drawing |
+| --- | --- | --- | --- |
+| `people` | Personas y familia | `violet` | `people`: two figures |
+| `body` | Cuerpo y salud | `coral` | `heart` |
+| `home` | Casa | `amber` | `house` |
+| `food` | Comida y bebida | `coral` | `apple` |
+| `clothes` | Ropa | `magenta` | `shirt`: a T-shirt |
+| `money-work` | Dinero y trabajo | `teal` | `coin` |
+| `school` | Escuela y estudio | `sky` | `book`: an open book |
+| `talk` | Hablar y preguntar | `magenta` | `bubble`: a speech bubble |
+| `mind` | Mente y emociones | `violet` | `bulb`: a light bulb |
+| `time` | Tiempo | `amber` | `clock` |
+| `places` | Lugares y viajes | `sky` | `pin`: a map pin |
+| `nature` | Naturaleza y animales | `lime` | `leaf` |
+| `weather` | Clima | `sky` | `cloud`: a cloud and a round sun |
+| `arts` | Arte, juegos y ocio | `magenta` | `note`: a music note |
+| `colors` | Colores y formas | `lime` | `shapes`: a circle, a square and a triangle |
+| `where` | Dónde | `teal` | `target`: an arrow into a box |
+| `when` | Cuándo | `cocoa` | `calendar` |
+| `connectors` | Conectores y palabras comodín | `cocoa` | `link`: two linked rings |
+| `adjectives` | Adjetivos | `lime` | `sizes`: a small and a large circle |
+| `verbs` | Verbos | `amber` | `bolt`: a lightning bolt |
+
+**Open, for Lars:**
+
+- Whether *Estudiando* needs the group being studied first, ahead of the pack's order.
+
 **Word states (🔒 defined once, `src/core/learning/word-state.ts`):** Nueva (never answered); Aprendiendo (a card still in
 its learning steps or being relearned, or reviewed with a stability under 7 days); Familiar (stability from 7 days);
 Dominada (stability from 60 days). With the scheduler as it is, a word answered right each time it falls due is Familiar
@@ -1623,7 +1708,7 @@ gems are above). Rules already fixed for them:
   picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
-  decides what fills it and whether the sky moves to Palabras (§13).
+  decides what fills it and whether the sky moves to Palabras (§13). Palabras as group tiles (§14 Learn, 1 December 2026) puts no sky there.
   **Aprender card** (§14 Home, decided 30 November 2026): measure the pulse with the constellation, and the swipe between
   tabs (§13), on the A22 in a release-like build before they ship.
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their

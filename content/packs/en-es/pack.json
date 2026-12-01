@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 15,
+  "version": 16,
   "title": "English essentials for Spanish speakers",
   "sources": [
     {
@@ -8992,6 +8992,8 @@
       "id": "connectors",
       "title": "Conectores y palabras comodín",
       "subtitle": "Para unir tus ideas",
+      "color": "cocoa",
+      "icon": "link",
       "parts": [
         {
           "id": "connectors.1",
@@ -9073,6 +9075,8 @@
       "id": "verbs",
       "title": "Verbos",
       "subtitle": "Lo que haces cada día",
+      "color": "amber",
+      "icon": "bolt",
       "parts": [
         {
           "id": "verbs.1",
@@ -9178,6 +9182,8 @@
       "id": "adjectives",
       "title": "Adjetivos",
       "subtitle": "Cómo son las cosas",
+      "color": "lime",
+      "icon": "sizes",
       "parts": [
         {
           "id": "adjectives.1",
@@ -9257,6 +9263,8 @@
       "id": "when",
       "title": "Cuándo",
       "subtitle": "Antes, después y a veces",
+      "color": "cocoa",
+      "icon": "calendar",
       "parts": [
         {
           "id": "when.1",
@@ -9301,6 +9309,8 @@
       "id": "talk",
       "title": "Hablar y preguntar",
       "subtitle": "Para conversar",
+      "color": "magenta",
+      "icon": "bubble",
       "parts": [
         {
           "id": "talk.1",
@@ -9354,6 +9364,8 @@
       "id": "where",
       "title": "Dónde",
       "subtitle": "Arriba, cerca y alrededor",
+      "color": "teal",
+      "icon": "target",
       "parts": [
         {
           "id": "where.1",
@@ -9392,6 +9404,8 @@
       "id": "money-work",
       "title": "Dinero y trabajo",
       "subtitle": "Comprar, pagar y trabajar",
+      "color": "teal",
+      "icon": "coin",
       "parts": [
         {
           "id": "money-work.1",
@@ -9444,6 +9458,8 @@
       "id": "people",
       "title": "Personas y familia",
       "subtitle": "La gente de tu vida",
+      "color": "violet",
+      "icon": "people",
       "parts": [
         {
           "id": "people.1",
@@ -9500,6 +9516,8 @@
       "id": "time",
       "title": "Tiempo",
       "subtitle": "Días, meses y momentos",
+      "color": "amber",
+      "icon": "clock",
       "parts": [
         {
           "id": "time.1",
@@ -9538,6 +9556,8 @@
       "id": "mind",
       "title": "Mente y emociones",
       "subtitle": "Lo que piensas y sientes",
+      "color": "violet",
+      "icon": "bulb",
       "parts": [
         {
           "id": "mind.1",
@@ -9591,6 +9611,8 @@
       "id": "school",
       "title": "Escuela y estudio",
       "subtitle": "Clases, libros y exámenes",
+      "color": "sky",
+      "icon": "book",
       "parts": [
         {
           "id": "school.1",
@@ -9632,6 +9654,8 @@
       "id": "body",
       "title": "Cuerpo y salud",
       "subtitle": "Tu cuerpo y cómo estás",
+      "color": "coral",
+      "icon": "heart",
       "parts": [
         {
           "id": "body.1",
@@ -9687,6 +9711,8 @@
       "id": "places",
       "title": "Lugares y viajes",
       "subtitle": "Moverte por la ciudad y más lejos",
+      "color": "sky",
+      "icon": "pin",
       "parts": [
         {
           "id": "places.1",
@@ -9733,6 +9759,8 @@
       "id": "arts",
       "title": "Arte, juegos y ocio",
       "subtitle": "Música, deporte y diversión",
+      "color": "magenta",
+      "icon": "note",
       "parts": [
         {
           "id": "arts.1",
@@ -9777,6 +9805,8 @@
       "id": "home",
       "title": "Casa",
       "subtitle": "Cuartos, muebles y objetos",
+      "color": "amber",
+      "icon": "house",
       "parts": [
         {
           "id": "home.1",
@@ -9817,6 +9847,8 @@
       "id": "colors",
       "title": "Colores y formas",
       "subtitle": "Describe lo que ves",
+      "color": "lime",
+      "icon": "shapes",
       "parts": [
         {
           "id": "colors.1",
@@ -9856,6 +9888,8 @@
       "id": "nature",
       "title": "Naturaleza y animales",
       "subtitle": "El campo, el mar y sus habitantes",
+      "color": "lime",
+      "icon": "leaf",
       "parts": [
         {
           "id": "nature.1",
@@ -9893,6 +9927,8 @@
       "id": "food",
       "title": "Comida y bebida",
       "subtitle": "Para pedir, cocinar y comer",
+      "color": "coral",
+      "icon": "apple",
       "parts": [
         {
           "id": "food.1",
@@ -9922,6 +9958,8 @@
       "id": "weather",
       "title": "Clima",
       "subtitle": "Sol, lluvia y frío",
+      "color": "sky",
+      "icon": "cloud",
       "parts": [
         {
           "id": "weather.1",
@@ -9946,6 +9984,8 @@
       "id": "clothes",
       "title": "Ropa",
       "subtitle": "Lo que te pones",
+      "color": "magenta",
+      "icon": "shirt",
       "parts": [
         {
           "id": "clothes.1",

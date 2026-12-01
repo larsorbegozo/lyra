@@ -391,4 +391,12 @@ export const MIGRATIONS: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
     `,
   },
+  {
+    version: 21,
+    sql: `
+      -- How a group looks in Palabras: a category color key and a group icon key. Content: filled when a pack is installed.
+      ALTER TABLE word_groups ADD COLUMN color TEXT;
+      ALTER TABLE word_groups ADD COLUMN icon TEXT;
+    `,
+  },
 ];

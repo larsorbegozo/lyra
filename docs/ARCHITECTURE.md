@@ -65,7 +65,8 @@ words has one part; one of 80 has four parts of 20. Parts open in order inside t
 in the pack. **A published part is never re-cut:** words added later join a new part at the end of their group, which
 the size and count limits above do not apply to.
 
-**In the pack.** `npm run build:parts` cuts `topics.txt` into `parts.txt`, which is then reviewed by hand and read by
+**In the pack.** Each group may also name a `color` and an `icon` (keys the app knows, for its Palabras tile; per topic in
+`content/topics.json`, stored by SQLite migration 21). `npm run build:parts` cuts `topics.txt` into `parts.txt`, which is then reviewed by hand and read by
 `npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`), and
 `starterGroupIds`, the groups suggested to a new learner. `parsePack` requires every word in exactly one part. The size
 rules are not checked there, so that later words can have a part of their own.

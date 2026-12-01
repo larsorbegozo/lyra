@@ -66,10 +66,11 @@ async function installGroups(db: SqlDatabase, packId: string, pack: Pack, import
     const groupId = groupRowId(packId, group.id);
     keptGroups.add(groupId);
     await db.runAsync(
-      `INSERT INTO word_groups (id, pack_id, title, subtitle, position, suggested) VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO word_groups (id, pack_id, title, subtitle, position, suggested, color, icon)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET title = excluded.title, subtitle = excluded.subtitle, position = excluded.position,
-         suggested = excluded.suggested, deleted_at = NULL`,
-      [groupId, packId, group.title, group.subtitle, index, suggested.has(group.id) ? 1 : 0],
+         suggested = excluded.suggested, color = excluded.color, icon = excluded.icon, deleted_at = NULL`,
+      [groupId, packId, group.title, group.subtitle, index, suggested.has(group.id) ? 1 : 0, group.color ?? null, group.icon ?? null],
     );
     for (const [position, part] of group.parts.entries()) {
       const partId = partRowId(packId, part.id);

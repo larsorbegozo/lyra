@@ -14,15 +14,25 @@ interface IconButtonProps {
   active?: boolean;
   /** A screen's centerpiece instead of the 48dp control: bigger, and always filled so it reads as the thing to press. */
   large?: boolean;
+  /** Draws the icon's soft fill at full strength: a setting that is on, told by shape as well as color. */
+  filled?: boolean;
   /** At a limit: faded, and pressing does nothing. */
   disabled?: boolean;
 }
 
 /** Round icon-only button, 48dp unless `large`. */
-export function IconButton({ icon, accessibilityLabel, onPress, active = false, large = false, disabled = false }: IconButtonProps) {
+export function IconButton({
+  icon,
+  accessibilityLabel,
+  onPress,
+  active = false,
+  large = false,
+  filled = false,
+  disabled = false,
+}: IconButtonProps) {
   const { colors, radius, size } = useTheme();
   const side = large ? size.audioHero : size.touchMin;
-  const filled = large || active;
+  const onSurface = large || active;
   return (
     <PressDown
       onPress={onPress}
@@ -36,11 +46,11 @@ export function IconButton({ icon, accessibilityLabel, onPress, active = false, 
           width: side,
           height: side,
           borderRadius: radius.pill,
-          backgroundColor: filled || pressed ? colors.primarySoft : invisible(colors.primarySoft),
+          backgroundColor: onSurface || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
       ]}
     >
-      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={filled} />
     </PressDown>
   );
 }

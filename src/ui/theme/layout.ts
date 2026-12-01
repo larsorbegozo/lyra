@@ -9,7 +9,7 @@ export const space = { s0: 0, s1: 4, s2: 8, s3: 12, s4: 16, s5: 20, s6: 24, s7: 
 /** Side gutter of a screen. */
 export const screenGutter = space.s5;
 
-export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 } as const;
+export const radius = { sm: 8, md: 12, lg: 16, tile: 22, xl: 24, pill: 999 } as const;
 
 export const size = {
   /** 🔒 Minimum touch target in both directions. */
@@ -28,6 +28,9 @@ export const size = {
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,
+  /** A group's icon on its tile, and the dot of one of its parts. */
+  groupIcon: 40,
+  partDot: 8,
   /** The button a listening game is built around. */
   audioHero: 96,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */
@@ -35,6 +38,9 @@ export const size = {
   mascotMd: 96,
   mascotLg: 200,
 } as const;
+
+/** From this system font scale on, what sits side by side in Palabras stacks, so no word is split. */
+export const stackedFontScale = 1.3;
 
 /** Scale of a pressed element (the press-down). */
 export const pressedScale = 0.97;

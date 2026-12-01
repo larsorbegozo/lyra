@@ -34,14 +34,16 @@ describe('skyGroups', () => {
       id: 'g1',
       title: 'Uno',
       subtitle: null,
+      color: null,
+      icon: null,
       suggested: true,
       parts: [
         { id: 'p1', wordIds: ['a', 'b'] },
         { id: 'p2', wordIds: ['c', 'd'] },
       ],
     },
-    { id: 'g2', title: 'Dos', subtitle: null, suggested: false, parts: [{ id: 'p3', wordIds: ['e'] }] },
-    { id: 'g3', title: 'Tres', subtitle: null, suggested: false, parts: [{ id: 'p4', wordIds: ['f'] }] },
+    { id: 'g2', title: 'Dos', subtitle: null, color: null, icon: null, suggested: false, parts: [{ id: 'p3', wordIds: ['e'] }] },
+    { id: 'g3', title: 'Tres', subtitle: null, color: null, icon: null, suggested: false, parts: [{ id: 'p4', wordIds: ['f'] }] },
   ];
 
   it('reads each group over all its parts, open or not', () => {

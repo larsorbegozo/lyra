@@ -18,6 +18,11 @@ const shapes = {
   close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
+  // A funnel.
+  filter: {
+    fill: 'M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z',
+    strokes: ['M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z'],
+  },
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
   // A key (llave): a round bow, a stem and two teeth.
   key: {

@@ -38,6 +38,8 @@ export interface Palette {
   starLearning: string;
   /** A Familiar word's star, drawn on `sky` (a Dominada word's is `star`). */
   starFamiliar: string;
+  /** Text and icons on a category's `tile` fill, the same in both schemes. */
+  onTile: string;
   /** Text and icons that must read as "Familiar", matching its star. */
   familiarText: string;
 }
@@ -70,6 +72,7 @@ export const lightPalette: Palette = {
   starNew: '#8E8AB8',
   starLearning: '#B7A9FF',
   starFamiliar: '#8FD8FF',
+  onTile: '#17152B',
   familiarText: '#1A6E9A',
 };
 
@@ -101,6 +104,7 @@ export const darkPalette: Palette = {
   starNew: '#8E8AB8',
   starLearning: '#B7A9FF',
   starFamiliar: '#8FD8FF',
+  onTile: '#17152B',
   familiarText: '#8FD8FF',
 };
 
@@ -136,28 +140,30 @@ export interface CategoryColor {
   soft: string;
   /** Readable text on `soft`. */
   text: string;
+  /** A group tile in Palabras, under `onTile`. */
+  tile: string;
 }
 
 export const lightCategoryColors: Record<CategoryColorKey, CategoryColor> = {
-  coral: { fill: '#F2603F', soft: '#FDE9E3', text: '#A8321A' },
-  amber: { fill: '#F5A524', soft: '#FEF2DC', text: '#8A5300' },
-  lime: { fill: '#7CB342', soft: '#EEF6E3', text: '#3F6B12' },
-  teal: { fill: '#14B8A6', soft: '#DDF6F2', text: '#0B6E63' },
-  sky: { fill: '#3B9BF5', soft: '#E2F0FE', text: '#1A5FA8' },
-  violet: { fill: '#8B5CF6', soft: '#EFE8FE', text: '#5B2DC2' },
-  magenta: { fill: '#E0459B', soft: '#FCE6F2', text: '#A11F69' },
-  cocoa: { fill: '#A0785A', soft: '#F3ECE6', text: '#6B4A31' },
+  coral: { fill: '#F2603F', soft: '#FDE9E3', text: '#A8321A', tile: '#F79A80' },
+  amber: { fill: '#F5A524', soft: '#FEF2DC', text: '#8A5300', tile: '#F8CB72' },
+  lime: { fill: '#7CB342', soft: '#EEF6E3', text: '#3F6B12', tile: '#B4D88A' },
+  teal: { fill: '#14B8A6', soft: '#DDF6F2', text: '#0B6E63', tile: '#7FD9CC' },
+  sky: { fill: '#3B9BF5', soft: '#E2F0FE', text: '#1A5FA8', tile: '#9CCBF9' },
+  violet: { fill: '#8B5CF6', soft: '#EFE8FE', text: '#5B2DC2', tile: '#C7B6FB' },
+  magenta: { fill: '#E0459B', soft: '#FCE6F2', text: '#A11F69', tile: '#F2A6CC' },
+  cocoa: { fill: '#A0785A', soft: '#F3ECE6', text: '#6B4A31', tile: '#CDB39E' },
 };
 
 export const darkCategoryColors: Record<CategoryColorKey, CategoryColor> = {
-  coral: { fill: '#FF7A5C', soft: '#3A1A12', text: '#FFB09C' },
-  amber: { fill: '#FFB547', soft: '#3A2A0C', text: '#FFD08A' },
-  lime: { fill: '#9CCC65', soft: '#1F2E10', text: '#C5E3A0' },
-  teal: { fill: '#2DD4BF', soft: '#0D2F2B', text: '#99EBDD' },
-  sky: { fill: '#5AAEFF', soft: '#0F2440', text: '#A8D2FF' },
-  violet: { fill: '#A584FF', soft: '#251A47', text: '#CDBBFF' },
-  magenta: { fill: '#F06BB4', soft: '#3D1029', text: '#F9B3DA' },
-  cocoa: { fill: '#C29B7C', soft: '#2E2219', text: '#E2C8B3' },
+  coral: { fill: '#FF7A5C', soft: '#3A1A12', text: '#FFB09C', tile: '#FF8A6E' },
+  amber: { fill: '#FFB547', soft: '#3A2A0C', text: '#FFD08A', tile: '#FFC266' },
+  lime: { fill: '#9CCC65', soft: '#1F2E10', text: '#C5E3A0', tile: '#AED684' },
+  teal: { fill: '#2DD4BF', soft: '#0D2F2B', text: '#99EBDD', tile: '#5EE0CB' },
+  sky: { fill: '#5AAEFF', soft: '#0F2440', text: '#A8D2FF', tile: '#7DBEFF' },
+  violet: { fill: '#A584FF', soft: '#251A47', text: '#CDBBFF', tile: '#B39BFF' },
+  magenta: { fill: '#F06BB4', soft: '#3D1029', text: '#F9B3DA', tile: '#F48CC4' },
+  cocoa: { fill: '#C29B7C', soft: '#2E2219', text: '#E2C8B3', tile: '#C9A78B' },
 };
 
 export type ContrastKind = 'text' | 'largeText' | 'nonText';
@@ -216,6 +222,10 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('primary', 'surfaceRaised', 'nonText'),
   textOn('primary', 'surfaceSunken', 'nonText'),
   textOn('primary', 'primarySoft', 'nonText'),
+  // Words and icons on a group tile.
+  ...categoryColorKeys.map((key) =>
+    pair(`onTile on ${key} tile`, 'text', (p) => p.onTile, (_, category) => category[key].tile),
+  ),
   // Learning state: the "Familiar" and "Dominada" labels, and each state's star on the night sky.
   textOn('starText', 'background'),
   textOn('starText', 'surface'),
