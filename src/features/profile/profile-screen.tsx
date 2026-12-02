@@ -8,7 +8,7 @@ import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
 import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { horizon, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { parseLocalDate } from '@/features/vocabulary/format-date';
 
@@ -19,6 +19,9 @@ import { StatTiles } from './stat-tiles';
 import { useAvatarDrawing, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
 import { useSettingsChoices } from './use-settings-choices';
+
+/** How far above the content, in dp, the sky reaches: more than any pull can show. */
+const OVERSCROLL = 1000;
 
 const open = (href: '/stats' | '/level' | '/credits') => () => router.push(href);
 
@@ -49,6 +52,8 @@ export function ProfileScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + space.s6 }}>
+        {/* Pulling the screen down past its top shows the sky, not the page behind it. */}
+        <View pointerEvents="none" style={styles.overscroll} />
         <ProfileHeader
           drawing={drawing}
           name={name}
@@ -95,6 +100,7 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  overscroll: { position: 'absolute', top: -OVERSCROLL, left: 0, right: 0, height: OVERSCROLL, backgroundColor: horizon.light.colors[0] },
   groups: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s5 },
   version: { textAlign: 'center' },
 });
