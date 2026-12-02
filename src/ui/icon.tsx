@@ -127,6 +127,11 @@ const shapes = {
     strokes: ['M8 4.5 H16 V19.5 H8 Z', 'M4.5 9 V15', 'M19.5 9 V15'],
   },
   steps: { strokes: ['M4 19 H9 V14 H14 V9 H19 V5'] },
+  // A picture: its frame, the sun and the hill, for choosing a photo.
+  image: {
+    fill: 'M4 5.5 H20 V18.5 H4 Z',
+    strokes: ['M4 5.5 H20 V18.5 H4 Z', 'M4 16 L9 11.5 L13 15.5 L15.5 13.5 L20 17.5', 'M16 9.2 L16 9.3'],
+  },
   // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
   // four-pointed star, and a four-pointed star with four short points between its own.
   stateNew: { strokes: ['M12 7.5 A4.5 4.5 0 1 1 11.99 7.5'] },

@@ -3,7 +3,7 @@ import type { AvatarKey } from '@/data/settings-repository';
 import type { StarDrawing } from './letter-glyphs';
 
 /** The eight hand-picked constellations a learner can choose instead of their initial (design/DESIGN.md §14 Profile). */
-export const CONSTELLATION_AVATARS: Readonly<Record<Exclude<AvatarKey, 'auto'>, StarDrawing>> = {
+export const CONSTELLATION_AVATARS: Readonly<Record<Exclude<AvatarKey, 'auto' | 'photo'>, StarDrawing>> = {
   'constellation-1': {
     tone: 'violet',
     stars: [[22, 70], [40, 42], [62, 52], [78, 26]],

@@ -23,12 +23,23 @@ function firstDrawnLetter(text: string): StarDrawing | null {
   return null;
 }
 
+/** A photo the learner chose, as a square JPEG in base64. */
+export interface PhotoLook {
+  photo: string;
+}
+
+/** What an avatar shows: stars on a disc, or the learner's own photo. */
+export type AvatarLook = StarDrawing | PhotoLook;
+
+export const isPhotoLook = (look: AvatarLook): look is PhotoLook => 'photo' in look;
+
 /**
- * What an avatar shows (design/DESIGN.md §14 Profile, Avatars). A chosen constellation, or the automatic one: the first
- * letter of the name, then of the signed-in address, then a plain constellation. The address is read here and goes
- * nowhere else.
+ * What an avatar shows (design/DESIGN.md §14 Profile, Avatars). The learner's photo when they chose it and have one, a
+ * chosen constellation, or the automatic one: the first letter of the name, then of the signed-in address, then a plain
+ * constellation. The address is read here and goes nowhere else.
  */
-export function avatarDrawing(choice: AvatarKey, name: string, email: string | null): StarDrawing {
-  if (choice !== 'auto') return CONSTELLATION_AVATARS[choice];
+export function avatarLook(choice: AvatarKey, name: string, email: string | null, photo: string | null): AvatarLook {
+  if (choice === 'photo' && photo !== null) return { photo };
+  if (choice !== 'auto' && choice !== 'photo') return CONSTELLATION_AVATARS[choice];
   return firstDrawnLetter(name) ?? firstDrawnLetter(localPart(email)) ?? NEUTRAL_GLYPH;
 }

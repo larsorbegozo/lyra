@@ -13,6 +13,7 @@ import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-e
 import { fetchPartUnlocksFromSupabase, sendPartUnlocksToSupabase } from '@/data/supabase-part-unlocks';
 import { restoreStudySessions, uploadPendingStudySessions } from '@/data/study-session-sync';
 import { fetchPlacementsFromSupabase, sendPlacementsToSupabase } from '@/data/supabase-placements';
+import { profilePhotosOnSupabase } from '@/data/supabase-profile-photos';
 import { fetchProfileFromSupabase, sendProfileToSupabase } from '@/data/supabase-profiles';
 import { fetchStudySessionsFromSupabase, sendStudySessionsToSupabase } from '@/data/supabase-study-sessions';
 import { sendTermsToSupabase } from '@/data/supabase-terms';
@@ -28,7 +29,7 @@ import { setSyncRequest } from './syncer';
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
  * answers the phone does not have (a new phone, or another one the learner studies on) and rebuilds the cards they change,
  * then it sends the answers the server does not have. Before both, it sends any terms acceptance still waiting, and after
- * both it sends and reads the placements (where teaching starts) and the finished sessions (the streak), then the opened parts and the profile (name and avatar, the later choice winning). It runs right after signing in, whenever the app comes back to the
+ * both it sends and reads the placements (where teaching starts) and the finished sessions (the streak), then the opened parts and the profile (name, avatar and photo, the later choice winning). It runs right after signing in, whenever the app comes back to the
  * foreground, and when a study session ends (`requestSync`). Offline or failing is normal: nothing is lost and the next
  * try carries on. Studying never waits for it.
  */
@@ -50,6 +51,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const fetchUnlocks = fetchPartUnlocksFromSupabase(client);
     const fetchProfile = fetchProfileFromSupabase(client);
     const sendProfile = sendProfileToSupabase(client, userId);
+    const photos = profilePhotosOnSupabase(client, userId);
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = coalesce(async () => {
@@ -64,7 +66,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await restoreStudySessions(db, userId, fetchSessions, now);
       await uploadPendingPartUnlocks(db, sendUnlocks, now);
       await restorePartUnlocks(db, userId, fetchUnlocks, now);
-      await syncProfile(db, fetchProfile, sendProfile);
+      await syncProfile(db, fetchProfile, sendProfile, photos);
       // What was restored, opened parts included, can change what there is to remind about.
       requestReminders();
     }, 'The answers could not be uploaded yet; they will be tried again.');

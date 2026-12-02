@@ -98,14 +98,14 @@ describe('preferences', () => {
 
 describe('profile', () => {
   it('is an automatic avatar and no name until the learner chooses', async () => {
-    expect(await loadProfile(await database())).toEqual({ name: '', avatar: 'auto' });
+    expect(await loadProfile(await database())).toEqual({ name: '', avatar: 'auto', photo: null });
   });
 
   it('keeps the latest name and avatar', async () => {
     const db = await database();
     await saveProfile(db, { name: 'Ana', avatar: 'constellation-3' }, now);
     await saveProfile(db, { name: 'Lars', avatar: 'constellation-5' }, now);
-    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'constellation-5' });
+    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'constellation-5', photo: null });
   });
 
   it('trims the name and cuts it at the longest, without splitting a character', async () => {
@@ -119,7 +119,17 @@ describe('profile', () => {
     const db = await database();
     expect(await loadProfileRecord(db)).toBeNull();
     await saveProfile(db, { name: 'Ana', avatar: 'auto' }, now);
-    expect(await loadProfileRecord(db)).toEqual({ profile: { name: 'Ana', avatar: 'auto' }, updatedAt: now.toISOString() });
+    expect(await loadProfileRecord(db)).toEqual({ profile: { name: 'Ana', avatar: 'auto', photo: null }, updatedAt: now.toISOString() });
+  });
+
+  it('keeps a photo, leaves it alone when it is not given, and removes it with null', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Ana', avatar: 'photo', photo: 'AAAA' }, now);
+    expect((await loadProfile(db)).photo).toBe('AAAA');
+    await saveProfile(db, { name: 'Ana', avatar: 'auto' }, now);
+    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'auto', photo: 'AAAA' });
+    await saveProfile(db, { name: 'Ana', avatar: 'auto', photo: null }, now);
+    expect((await loadProfile(db)).photo).toBeNull();
   });
 
   it('reads an avatar this version does not know as the automatic one', async () => {

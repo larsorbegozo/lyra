@@ -72,6 +72,32 @@ describe('DeleteAccountView', () => {
     expect(onFinished).toHaveBeenCalled();
   });
 
+  it('removes the account\'s photo from the server before deleting the account', async () => {
+    const test = createTestAuth('ana@example.com');
+    await openCodeStep(test, await studiedDatabase());
+    await fireEvent.changeText(screen.getByLabelText('Código'), '123456');
+    await fireEvent.press(screen.getByText('Borrar cuenta'));
+    await screen.findByText('Cuenta borrada');
+    expect(test.removedPhotos).toEqual(['user-1/avatar.jpg']);
+    expect(test.deletions()).toBe(1);
+  });
+
+  it('does not delete the account while its photo cannot be removed, and tries again', async () => {
+    const test = createTestAuth('ana@example.com');
+    await openCodeStep(test, await studiedDatabase());
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    test.failNextPhotoRemoval('storage down');
+    await fireEvent.changeText(screen.getByLabelText('Código'), '123456');
+    await fireEvent.press(screen.getByText('Borrar cuenta'));
+    await screen.findByText('Algo salió mal. Inténtalo de nuevo.');
+    expect(test.deletions()).toBe(0);
+    await fireEvent.press(screen.getByText('Borrar cuenta'));
+    await screen.findByText('Cuenta borrada');
+    expect(test.deletions()).toBe(1);
+    // The code was used once: the retry did not ask for it again.
+    expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
+  });
+
   it('erases the progress on the phone when the learner chose to', async () => {
     const test = createTestAuth('ana@example.com');
     const db = await studiedDatabase();

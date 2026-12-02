@@ -620,7 +620,10 @@
     "accountCtaNote": "Entra con un código por correo y recupéralo en otro teléfono. Sin contraseñas.",
     "accountEnter": "Entrar",
     "levelNote": "Empezar por otro punto",
-    "version": "Versión {{version}}"
+    "version": "Versión {{version}}",
+    "photo": "Foto",
+    "photoChange": "Cambiar foto",
+    "photoFailed": "No se pudo cargar esa foto. Prueba con otra."
   },
   "quests": {
     "result": {

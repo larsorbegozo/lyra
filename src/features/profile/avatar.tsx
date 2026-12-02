@@ -1,8 +1,11 @@
 import { Canvas, Circle, Group, Path } from '@shopify/react-native-skia';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
 import { radius, space, useTheme } from '@/ui/theme';
 
+import { isPhotoLook } from './avatar-drawing';
+import type { AvatarLook } from './avatar-drawing';
 import type { StarDrawing } from './letter-glyphs';
 
 const GRID = 100;
@@ -17,7 +20,7 @@ const COMPACT_STAR = 5.5;
 const COMPACT_LINE = 6.5;
 
 interface AvatarProps {
-  drawing: StarDrawing;
+  look: AvatarLook;
   /** Side of the disc, in dp. */
   size: number;
   /** The `star` ring around it, as at the top of Perfil. */
@@ -30,25 +33,18 @@ const linesPath = ({ stars, lines }: StarDrawing): string =>
     .map((run) => run.map((index, i) => `${i === 0 ? 'M' : 'L'}${stars[index]?.[0]} ${stars[index]?.[1]}`).join(' '))
     .join(' ');
 
-/** A learner's avatar, decoration only: whatever shows it names what it opens. Drawn in Skia, no image files. */
-export function Avatar({ drawing, size, ring = false }: AvatarProps) {
+/** Stars on a disc. The disc is a plain rounded view, so its edge is exact wherever it lands; only the stars and lines are drawn. */
+function StarDisc({ drawing, size }: { drawing: StarDrawing; size: number }) {
   const { colors, category } = useTheme();
   const compact = size <= COMPACT_UP_TO;
-  const lineWidth = compact ? COMPACT_LINE : LINE;
-  const scale = size / GRID;
-  // The disc is a plain rounded view, so its edge is exact wherever it lands; only the stars and lines are drawn.
-  const disc = (
-    <View
-      style={{ width: size, height: size, borderRadius: radius.pill, backgroundColor: category[drawing.tone].tile }}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
+  return (
+    <View style={{ width: size, height: size, borderRadius: radius.pill, backgroundColor: category[drawing.tone].tile }}>
       <Canvas style={{ width: size, height: size }} pointerEvents="none">
-        <Group transform={[{ scale }]}>
+        <Group transform={[{ scale: size / GRID }]}>
           <Path
             path={linesPath(drawing)}
             style="stroke"
-            strokeWidth={lineWidth}
+            strokeWidth={compact ? COMPACT_LINE : LINE}
             strokeJoin="round"
             strokeCap="round"
             color={colors.onTile}
@@ -61,7 +57,36 @@ export function Avatar({ drawing, size, ring = false }: AvatarProps) {
       </Canvas>
     </View>
   );
-  return ring ? <View style={[styles.ring, { borderColor: colors.star }]}>{disc}</View> : disc;
+}
+
+/** The learner's own photo, cut to a disc. */
+function PhotoDisc({ photo, size }: { photo: string; size: number }) {
+  const { colors } = useTheme();
+  return (
+    <Image
+      source={{ uri: `data:image/jpeg;base64,${photo}` }}
+      contentFit="cover"
+      style={{ width: size, height: size, borderRadius: radius.pill, backgroundColor: colors.surfaceSunken }}
+    />
+  );
+}
+
+/**
+ * A learner's avatar, decoration only: whatever shows it names what it opens. Stars are drawn in Skia, with no image
+ * files; a photo is the learner's own.
+ */
+export function Avatar({ look, size, ring = false }: AvatarProps) {
+  const { colors } = useTheme();
+  const disc = isPhotoLook(look) ? <PhotoDisc photo={look.photo} size={size} /> : <StarDisc drawing={look} size={size} />;
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={ring ? [styles.ring, { borderColor: colors.star }] : undefined}
+    >
+      {disc}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

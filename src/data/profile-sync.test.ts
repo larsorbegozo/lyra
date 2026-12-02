@@ -1,5 +1,5 @@
 import { parseServerProfile, syncProfile } from './profile-sync';
-import type { ProfileRecord } from './profile-sync';
+import type { ProfilePhotos, ProfileRecord } from './profile-sync';
 import { loadProfile, loadProfileRecord, saveProfile } from './settings-repository';
 import { migrate } from './migrate';
 import type { SqlDatabase } from './sql-database';
@@ -20,17 +20,22 @@ const serverRow = (name: string, avatar: string, updatedAt: string) => ({
   updated_at: updatedAt,
 });
 
-/** A server holding `row` (or nothing), recording what the phone sends. */
-function server(row: unknown | null) {
+/** A server holding `row` (or nothing) and `storedPhoto` (or none), recording what the phone sends. */
+function server(row: unknown | null, storedPhoto: string | null = null) {
   const sent: ProfileRecord[] = [];
-  return { fetch: async () => row, send: async (profile: ProfileRecord) => void sent.push(profile), sent };
+  const uploaded: string[] = [];
+  const photos: ProfilePhotos = {
+    upload: async (photo) => void uploaded.push(photo),
+    download: async () => storedPhoto,
+  };
+  return { fetch: async () => row, send: async (profile: ProfileRecord) => void sent.push(profile), sent, uploaded, photos };
 }
 
 describe('syncProfile', () => {
   it('does nothing when neither side chose a profile', async () => {
     const db = await database();
     const remote = server(null);
-    await syncProfile(db, remote.fetch, remote.send);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
     expect(remote.sent).toEqual([]);
     expect(await loadProfileRecord(db)).toBeNull();
   });
@@ -39,15 +44,15 @@ describe('syncProfile', () => {
     const db = await database();
     await saveProfile(db, { name: 'Lars', avatar: 'constellation-2' }, new Date(EARLY));
     const remote = server(null);
-    await syncProfile(db, remote.fetch, remote.send);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
     expect(remote.sent).toEqual([{ name: 'Lars', avatar: 'constellation-2', chosenAt: EARLY }]);
   });
 
   it('gives a new phone the account\'s profile, with the time it was chosen there', async () => {
     const db = await database();
     const remote = server(serverRow('Ana', 'constellation-5', EARLY));
-    await syncProfile(db, remote.fetch, remote.send);
-    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'constellation-5' });
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'constellation-5', photo: null });
     expect((await loadProfileRecord(db))?.updatedAt).toBe(EARLY);
     expect(remote.sent).toEqual([]);
   });
@@ -56,9 +61,9 @@ describe('syncProfile', () => {
     const db = await database();
     await saveProfile(db, { name: 'Lars', avatar: 'auto' }, new Date(EARLY));
     const remote = server(serverRow('Ana', 'constellation-1', LATE));
-    await syncProfile(db, remote.fetch, remote.send);
-    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'constellation-1' });
-    await syncProfile(db, remote.fetch, remote.send);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'constellation-1', photo: null });
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
     expect(remote.sent).toEqual([]);
   });
 
@@ -66,8 +71,8 @@ describe('syncProfile', () => {
     const db = await database();
     await saveProfile(db, { name: 'Lars', avatar: 'auto' }, new Date(LATE));
     const remote = server(serverRow('Ana', 'constellation-1', EARLY));
-    await syncProfile(db, remote.fetch, remote.send);
-    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto' });
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto', photo: null });
     expect(remote.sent).toEqual([{ name: 'Lars', avatar: 'auto', chosenAt: LATE }]);
   });
 
@@ -75,8 +80,8 @@ describe('syncProfile', () => {
     const db = await database();
     await saveProfile(db, { name: 'Lars', avatar: 'auto' }, new Date(EARLY));
     const remote = server(serverRow('Ana', 'constellation-1', EARLY));
-    await syncProfile(db, remote.fetch, remote.send);
-    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto' });
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto', photo: null });
     expect(remote.sent).toEqual([]);
   });
 
@@ -85,7 +90,7 @@ describe('syncProfile', () => {
     await saveProfile(db, { name: 'Lars', avatar: 'auto' }, new Date(LATE));
     // The server answers "+00:00" and no milliseconds, the phone writes "Z" and milliseconds.
     const remote = server(serverRow('Ana', 'auto', '2026-02-02T09:00:00+00:00'));
-    await syncProfile(db, remote.fetch, remote.send);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
     expect(remote.sent).toEqual([]);
   });
 
@@ -95,9 +100,73 @@ describe('syncProfile', () => {
     const failing = async () => {
       throw new Error('offline');
     };
-    await expect(syncProfile(db, failing, async () => undefined)).rejects.toThrow('offline');
-    await expect(syncProfile(db, async () => null, failing)).rejects.toThrow('offline');
-    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto' });
+    await expect(syncProfile(db, failing, async () => undefined, server(null).photos)).rejects.toThrow('offline');
+    await expect(syncProfile(db, async () => null, failing, server(null).photos)).rejects.toThrow('offline');
+    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'auto', photo: null });
+  });
+});
+
+describe('syncProfile with a photo', () => {
+  it('sends the photo before the row when the avatar is the photo', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Lars', avatar: 'photo', photo: 'AAAA' }, new Date(EARLY));
+    const order: string[] = [];
+    const remote = server(null);
+    await syncProfile(
+      db,
+      remote.fetch,
+      async (profile) => void order.push(`row:${profile.avatar}`),
+      { upload: async () => void order.push('photo'), download: async () => null },
+    );
+    expect(order).toEqual(['photo', 'row:photo']);
+  });
+
+  it('does not send the photo while another avatar is chosen', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Lars', avatar: 'auto', photo: 'AAAA' }, new Date(EARLY));
+    const remote = server(null);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(remote.uploaded).toEqual([]);
+    expect(remote.sent).toHaveLength(1);
+  });
+
+  it('keeps nothing half-sent when the photo cannot be uploaded', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Lars', avatar: 'photo', photo: 'AAAA' }, new Date(EARLY));
+    const remote = server(null);
+    await expect(
+      syncProfile(db, remote.fetch, remote.send, {
+        upload: async () => {
+          throw new Error('offline');
+        },
+        download: async () => null,
+      }),
+    ).rejects.toThrow('offline');
+    expect(remote.sent).toEqual([]);
+  });
+
+  it('gives a new phone the account\'s photo along with the profile', async () => {
+    const db = await database();
+    const remote = server(serverRow('Ana', 'photo', EARLY), 'BBBB');
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'photo', photo: 'BBBB' });
+  });
+
+  it('keeps the phone\'s own photo when the account has none stored', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Lars', avatar: 'photo', photo: 'AAAA' }, new Date(EARLY));
+    const remote = server(serverRow('Ana', 'photo', LATE), null);
+    await syncProfile(db, remote.fetch, remote.send, remote.photos);
+    expect(await loadProfile(db)).toEqual({ name: 'Ana', avatar: 'photo', photo: 'AAAA' });
+  });
+
+  it('does not fetch a photo for an avatar that is not one', async () => {
+    const db = await database();
+    const download = jest.fn(async () => 'BBBB');
+    const remote = server(serverRow('Ana', 'constellation-2', EARLY));
+    await syncProfile(db, remote.fetch, remote.send, { upload: remote.photos.upload, download });
+    expect(download).not.toHaveBeenCalled();
+    expect((await loadProfile(db)).photo).toBeNull();
   });
 });
 
