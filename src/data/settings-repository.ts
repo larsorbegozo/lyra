@@ -232,6 +232,17 @@ export async function loadProfile(db: SqlDatabase): Promise<Profile> {
   return { name: cleanProfileName(name ?? ''), avatar: AVATAR_KEYS.find((key) => key === avatar) ?? 'auto' };
 }
 
+/** The profile as this phone holds it, and when it was last chosen; null before the learner chose anything here. */
+export async function loadProfileRecord(db: SqlDatabase): Promise<{ profile: Profile; updatedAt: string } | null> {
+  const rows = await db.getAllAsync<{ updated_at: string }>(
+    'SELECT updated_at FROM local_settings WHERE key IN (?, ?)',
+    [PROFILE_NAME_KEY, PROFILE_AVATAR_KEY],
+  );
+  if (rows.length === 0) return null;
+  return { profile: await loadProfile(db), updatedAt: rows.map((row) => row.updated_at).sort().at(-1) ?? '' };
+}
+
+/** Keeps the choice. `now` is when it was made: a profile that came from the server is saved with the time it was chosen there. */
 export async function saveProfile(db: SqlDatabase, profile: Profile, now: Date): Promise<void> {
   await write(db, PROFILE_NAME_KEY, cleanProfileName(profile.name), now);
   await write(db, PROFILE_AVATAR_KEY, profile.avatar, now);

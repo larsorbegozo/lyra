@@ -23,6 +23,8 @@ async function studiedDatabase(): Promise<SqlDatabase> {
       VALUES ('s1', '2026-01-02T10:00:00.000Z', '2026-01-02T10:05:00.000Z', '2026-01-02', 1, 'device-a', 'en', 'es',
         '2026-01-02T11:00:00.000Z');
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
+    INSERT INTO local_settings (key, value, updated_at) VALUES
+      ('profile_name', 'Lars', '2026-01-02T10:00:00.000Z'), ('profile_avatar', 'auto', '2026-01-02T10:00:00.000Z'), ('theme', 'dark', '2026-01-02T10:00:00.000Z');
     INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id, uploaded_at)
       VALUES ('pl1', 'p', 1, 'p/c1', 'test', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
     INSERT INTO part_unlocks (id, pack_id, pack_version, part_id, source, unlocked_at, local_date, device_id, uploaded_at)
@@ -61,6 +63,13 @@ describe('erasePhoneProgress', () => {
     expect(await count(db, 'words')).toBe(1);
     expect(await count(db, 'word_packs')).toBe(1);
     expect(await count(db, 'device_meta')).toBe(1);
+  });
+
+  it('erases the name and avatar, and keeps the other choices for this phone', async () => {
+    const db = await studiedDatabase();
+    await erasePhoneProgress(db);
+    const keys = await db.getAllAsync<{ key: string }>("SELECT key FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'theme')", []);
+    expect(keys.map((row) => row.key)).toEqual(['theme']);
   });
 
   it('leaves the append-only protection in place afterwards', async () => {
