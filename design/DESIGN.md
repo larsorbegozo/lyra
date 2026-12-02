@@ -1470,6 +1470,9 @@ seconds and in the last 5, never every second.
 
 ### Ajustes (settings)
 
+*Being merged into Perfil (§14 Profile, "Redesign: one Perfil", 1 December 2026): the rows below keep their behavior
+and move there; this section stays as their reference until it is built.*
+
 Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenHeader` ("Ajustes"), one card of
 `SwitchRow`s, all on until changed, then "Nivel" (§14, Prueba de nivel) and the `ghost` "Créditos" button under it:
 
@@ -1703,6 +1706,58 @@ sounds, haptics, notifications, interface language), account. Stats are derived 
 
 **Built with the tab bar (29 November 2026):** Perfil opens from the avatar beside Home's brand: a `ScreenHeader` and
 three `secondary` buttons, Estadísticas, Cuenta and Ajustes (Créditos stays inside Ajustes).
+
+**Redesign: one Perfil (decided by Lars, 1 December 2026; sketch "Perfil de Lyra"; not built).** Perfil and Ajustes become
+one screen, because three flat buttons and a separate list of cards read as a form, not as the learner's place. Ajustes
+(below) stops being a route when this is built; its rows move here with the same behavior.
+
+- **Header, a night band.** `ScreenHeader`-style back button over Home's horizon gradient (§2), the same in both themes
+  (a night screen). Centered: the **avatar** (104dp, a 2dp `star` ring 5dp outside it, a 32dp `primary` edit badge with a
+  pencil on its lower right corner), the **name** in `title` (or `display` shrinking like screen titles, §3) and one `caption` line, "Aprendiendo
+  inglés desde diciembre de 2026" (the target language's name from data, never written in code; the month of the first
+  recorded event, derived, and absent before there is one). The avatar and the name both open the editing sheet.
+- **Three stat tiles** overlap the band's bottom edge (-18dp), `surface` at `elevation1`, `radiusLg`: **racha** (days),
+  **palabras** (words at Familiar or Dominada) and **llaves** (§9). Numbers are `title` with tabular figures; the label is
+  `caption`. Each is derived from events and sessions like every stat (CLAUDE.md), and each is one accessibility element
+  ("12 días de racha"). Pressing racha opens Estadísticas, llaves opens Llaves, palabras opens Palabras.
+- **Sections of rows**, each a `surface` card (`radiusXl`, `elevation1`) under a `label` heading in `textMuted`. A row is at
+  least `listRowMin` (56) tall: a 32dp tile with an icon in a category `tile` tone (`onTile` icon), the title in
+  `bodyStrong`, an optional `caption` note, and on the right a switch, a `SegmentedControl`, a value or a chevron. Rows
+  with a switch toggle on the whole row. The tile tones are decoration only and never carry meaning on their own.
+  1. A card of one row: **Estadísticas**, with "87 % de aciertos · 41 días activos" as its note (`/stats`).
+  2. **Estudio:** Meta diaria (the 10/20/30/50 `SegmentedControl`), Recordatorio (the switch, with its permission,
+     time and refused-permission states exactly as in Recordatorio diario below, expanding under the row), Juegos de escucha,
+     Audio de palabras nuevas.
+  3. **Apariencia y sonido:** Tema (Automático, Claro, Oscuro), Sonidos, Vibración.
+  4. **Tu cuenta:** signed out, a `primarySoft` card (not a row) with "Guarda tu progreso", one line ("Entra con un código
+     por correo y recupéralo en otro teléfono. Sin contraseñas.") and a compact `primary` "Entrar" button; signed in, one
+     row with the address and a chevron. Both open Cuenta (§14 Cuenta), unchanged.
+  5. **Más:** Prueba de nivel (`/level`) and Créditos (`/credits`).
+  The version number is a `caption` centered under the last card.
+- **The editing sheet** opens over the screen like the language menu (§14): a `radiusXl` top-cornered sheet at `elevation2`
+  on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then a grid of eight 64dp
+  avatars (four a row, 12dp apart) with the chosen one outlined by a 3dp `primary` ring, then the "Nombre" field (a `TextField`, up to
+  20 characters with a counter, trimmed, never empty) and a `primary` "Guardar" button. Choosing an avatar previews at
+  once; nothing is saved until "Guardar", and closing the sheet drops the change. A name that is empty saves as nothing
+  and the header shows "Tú".
+- **Avatars:** eight drawn in Skia (§12), a disc in one of the eight category `tile` tones with a small constellation of
+  3 to 5 stars joined by lines in `onTile`; no art files, so they cost no download and pass contrast in both themes. The
+  avatar is stored as a key (`constellation-3`), never as pixels, so the set can grow and a key that is no longer known
+  falls back to the first. Avatars never mean anything: no level, no league, no reward.
+- **Where it shows:** Home's avatar button (§13) draws the chosen avatar at 36dp in place of the person icon, and Ligas
+  and Comunidad will use the same one when they exist.
+- **Storage:** the key and the name are choices of this phone (`local_settings`, like the others) and are written to the
+  account when signed in so they come back on another phone. A name is personal data: `legal/pages/privacy.html` is
+  updated in the same pull request that builds this (a new field synced to the server), and no one else sees it until
+  Ligas or Comunidad exist, where the visibility is decided then.
+- **Phase 2, own photo (decided by Lars, 1 December 2026, later):** a ninth circle, "Foto", chooses a picture from the
+  gallery. It needs `expo-image-picker` (Lars approves the dependency first), a Supabase Storage bucket with RLS, a size
+  and shape limit (square crop, resized on the phone before upload), a privacy policy update and a decision on moderation
+  before anyone else can see a photo. Until then the sheet shows only the eight avatars.
+- **States:** long names wrap to two lines then shrink; the stat tiles stack their label under the number at the largest
+  font and the three tiles wrap to two rows if they must; while the stats load the tiles show `surfaceSunken` placeholders
+  and everything else is usable; offline changes nothing (all of it is local). Screen readers read the header as one
+  group ("Lars, aprendiendo inglés desde diciembre de 2026") with "Editar perfil" as its action.
 
 **Credits:** a screen that lists every dataset and recording the app ships with its source, license and required
 attribution, read from the same records as `content/LICENSES.md` (word lists, translations, Tatoeba authors when a CC BY
