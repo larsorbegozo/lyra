@@ -497,7 +497,9 @@ its own append-only table, `study_sessions`, written when the results appear:
 (`daily_goal`, Local settings below), not synced. Today's progress is the number of `review_events` with a rating (study
 answers, so placement answers do not count) whose `local_date` is today, whichever device gave them: a pure function in
 `src/core/stats` over events, like every other stat. Nothing about the goal is stored per day, so changing the goal
-changes how today reads and nothing else; the goal never affects the streak.
+changes how today reads and nothing else; the goal never affects the streak. With a second language pair, today's
+progress counts only the answers in the chosen language, while the streak keeps counting every language (decided by
+Lars, 1 December 2026; `design/DESIGN.md` §14, Language menu).
 
 ## Daily reminder (decided by Lars, 27 November 2026; built)
 
