@@ -16,7 +16,10 @@ import { KeyListScreen } from './key-list-screen';
 jest.mock('@/features/startup/database-provider', () => ({
   useDatabase: jest.fn(),
 }));
-jest.mock('@/features/sync/syncer', () => ({ requestSync: jest.fn() }));
+jest.mock('@/features/sync/syncer', () => ({
+  ...jest.requireActual<typeof import('@/features/sync/syncer')>('@/features/sync/syncer'),
+  requestSync: jest.fn(),
+}));
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
