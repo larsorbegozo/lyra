@@ -23,7 +23,7 @@ import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { useDatabase } from '@/features/startup/database-provider';
 
-import { setSyncRequest } from './syncer';
+import { notifySyncFinished, setSyncRequest } from './syncer';
 
 /**
  * While a learner is signed in, keeps this phone and the account's answers on the server the same: first it reads the
@@ -55,6 +55,14 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = coalesce(async () => {
+      try {
+        await syncEverything();
+      } finally {
+        // What was restored, even by a pass that stopped partway, is on the phone: screens read it again.
+        notifySyncFinished();
+      }
+    }, 'The answers could not be uploaded yet; they will be tried again.');
+    const syncEverything = async () => {
       // First what the learner agreed to, so the server has it before any of their answers.
       await uploadPendingTerms(db, userId, sendTerms, now);
       await restoreEvents(db, await scheduler, userId, fetchPage, now);
@@ -69,7 +77,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       await syncProfile(db, fetchProfile, sendProfile, photos);
       // What was restored, opened parts included, can change what there is to remind about.
       requestReminders();
-    }, 'The answers could not be uploaded yet; they will be tried again.');
+    };
     setSyncRequest(request);
     request();
     const subscription = AppState.addEventListener('change', (state) => {

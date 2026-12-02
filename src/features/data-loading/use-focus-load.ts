@@ -1,6 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
+import { onSyncFinished } from '@/features/sync/syncer';
+
 /** JSON drops a Map's contents (it writes `{}`), so maps are compared by their entries. */
 const asJson = (data: unknown): string =>
   JSON.stringify(data, (_key, value: unknown) => (value instanceof Map ? [...value] : value));
@@ -10,8 +12,8 @@ export type Loaded<T> = { status: 'loading' } | { status: 'failed' } | { status:
 
 /**
  * Loads what a screen shows from storage, and again every time the screen comes into focus, so it is right after a
- * session or an edit elsewhere. A failure is logged once and shown as `failed`, never thrown into the render.
- * `load` must be stable (wrap it in `useCallback`), or the screen would reload on every render.
+ * session or an edit elsewhere, and when a sync ends while it is in view. A failure is logged once and shown as `failed`,
+ * never thrown into the render. `load` must be stable (wrap it in `useCallback`), or the screen would reload on every render.
  */
 export function useFocusLoad<T>(load: () => Promise<T>, what: string): Loaded<T> {
   return useReloadableFocusLoad(load, what)[0];
@@ -42,8 +44,11 @@ export function useReloadableFocusLoad<T>(load: () => Promise<T>, what: string):
     useCallback(() => {
       let active = true;
       void read(() => active);
+      // A sync that ends while the screen is in view can have brought what it shows (a restored profile, answers).
+      const stopListening = onSyncFinished(() => void read(() => active));
       return () => {
         active = false;
+        stopListening();
       };
     }, [read]),
   );
