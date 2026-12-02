@@ -16,7 +16,7 @@ import { AccountGroup } from './account-group';
 import { ProfileHeader } from './profile-header';
 import { LookGroup, StudyGroup } from './settings-groups';
 import { StatTiles } from './stat-tiles';
-import { useAvatarDrawing, useProfile } from './use-profile';
+import { useAvatarLook, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
 import { useSettingsChoices } from './use-settings-choices';
 
@@ -35,7 +35,7 @@ export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const profile = useProfile(db);
-  const drawing = useAvatarDrawing(profile);
+  const look = useAvatarLook(profile);
   const summary = useProfileSummary(db);
   const settings = useSettingsChoices(db);
   const name = profile.status === 'ready' ? profile.data.name : '';
@@ -55,7 +55,7 @@ export function ProfileScreen() {
         {/* Pulling the screen down past its top shows the sky, not the page behind it. */}
         <View pointerEvents="none" style={styles.overscroll} />
         <ProfileHeader
-          drawing={drawing}
+          look={look}
           name={name}
           since={since}
           top={insets.top}

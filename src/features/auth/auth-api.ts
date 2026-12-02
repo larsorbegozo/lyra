@@ -1,6 +1,8 @@
 import { isAuthRetryableFetchError } from '@supabase/supabase-js';
 import type { AuthError, SupabaseClient } from '@supabase/supabase-js';
 
+import type { PhotosClient } from '@/data/supabase-profile-photos';
+
 /** The part of Supabase Auth that signing in with an emailed code uses. Tests pass a fake with the same shape. */
 export type AuthClient = Pick<SupabaseClient['auth'], 'signInWithOtp' | 'verifyOtp' | 'signOut' | 'onAuthStateChange'>;
 
@@ -52,8 +54,11 @@ export const sendCode = (auth: AuthClient, email: string) => emailCode(auth, ema
 /** Emails a code to confirm deleting the account of this address. It never creates an account. */
 export const sendDeletionCode = (auth: AuthClient, email: string) => emailCode(auth, email, false);
 
-/** The part of the Supabase client that deleting an account uses: sign-in with a code, and the server function. */
-export interface DeleteAccountClient {
+/**
+ * The part of the Supabase client that deleting an account uses: sign-in with a code, the server function, and the
+ * storage that holds the account's photo (which the server function cannot remove).
+ */
+export interface DeleteAccountClient extends PhotosClient {
   auth: AuthClient;
   rpc(fn: 'delete_my_account'): PromiseLike<{ error: { code: string; message: string } | null; status: number }>;
 }

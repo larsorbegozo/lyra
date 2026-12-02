@@ -11,7 +11,7 @@ import { LanguageSwitch, useCurrentLanguage } from '@/features/languages/languag
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { ProfileButton } from '@/features/profile/profile-button';
-import { useAvatarDrawing, useProfile } from '@/features/profile/use-profile';
+import { useAvatarLook, useProfile } from '@/features/profile/use-profile';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
@@ -76,7 +76,7 @@ function HomeContent() {
   const skyCard = useSkyCard(db);
   const language = useCurrentLanguage(db);
   const profile = useProfile(db);
-  const avatar = useAvatarDrawing(profile);
+  const avatar = useAvatarLook(profile);
   const repaso = useRepasoWords(db);
   const run = useRunRecord(db);
   const offer = usePlacementOffer(db);
@@ -115,7 +115,7 @@ function HomeContent() {
                 onPress={() => router.push('/stats')}
               />
             )}
-            <ProfileButton drawing={avatar} />
+            <ProfileButton look={avatar} />
           </View>
         </View>
         <ThemedText variant="display" accessibilityRole="header">

@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { erasePhoneProgress, forgetAccountSync } from '@/data/erase-progress';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import type { SqlDatabase } from '@/data/sql-database';
+import { removeProfilePhoto } from '@/data/supabase-profile-photos';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { CodeField } from '@/ui/code-field';
@@ -48,13 +49,25 @@ export function DeleteAccountView({
   const { failure, setFailure, busy, run } = useAuthRequest();
   // Once the server has deleted the account there is nothing to confirm again: a retry only finishes this phone.
   const serverDone = useRef(false);
+  // The code works once: after it checked out, a retry (the photo could not be removed) must not ask for it again.
+  const confirmedUser = useRef<string | null>(null);
 
   async function deleteEverything(email: string, digits: string): Promise<AuthFailure | null> {
     if (!serverDone.current) {
-      const checked = (await verifyCode(client.auth, email, digits)).failure;
-      if (checked !== null) {
-        setCode('');
-        return checked;
+      if (confirmedUser.current === null) {
+        const checked = await verifyCode(client.auth, email, digits);
+        if (checked.failure !== null) {
+          setCode('');
+          return checked.failure;
+        }
+        confirmedUser.current = checked.userId;
+      }
+      // The photo is a file the account's deletion cannot remove, so it goes first; if it fails, pressing again retries.
+      try {
+        await removeProfilePhoto(client, confirmedUser.current);
+      } catch (error) {
+        console.warn('The photo could not be removed, so the account was not deleted.', error);
+        return 'unknown';
       }
       const deleted = await deleteAccountOnServer(client);
       if (deleted !== null) return deleted;

@@ -1741,13 +1741,13 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   The version number is a `caption` centered under the last card.
 - **The editing sheet** opens over the screen like the language menu (§14): a `radiusXl` top-cornered sheet at `elevation2`
   on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then the "Nombre"
-  field (a `TextField`, up to 20 characters, with a counter under it, trimmed), then a grid of nine 52dp avatars (three
-  a row, 16dp apart, so nine make three even rows): "Tu inicial" first (the automatic one, below), then the eight
-  constellations, the chosen one outlined by a 3dp `primary` ring, and last a `primary` "Guardar" button. The name sits
-  above the grid so the preview and the field stay in view while the keyboard is up (seen in the simulator, 1 December
-  2026: with the grid first, the preview scrolled away). Choosing an avatar previews at once; nothing is saved until
-  "Guardar" or the keyboard's done key, and closing the sheet drops the change. A name that is empty saves as nothing
-  and the header shows "Tú".
+  field (a `TextField`, up to 20 characters, with a counter under it, trimmed), then the choices: first the learner's own,
+  "Tu inicial" (the automatic one, below) and "Foto", then the eight constellations in two rows of four, all 52dp
+  avatars with the chosen one outlined by a 3dp `primary` ring; a `ghost` "Cambiar foto" when there is a photo; and last
+  a `primary` "Guardar" button. The name sits above the grid so the preview and the field stay in view while the
+  keyboard is up (seen in the simulator, 1 December 2026: with the grid first, the preview scrolled away). Choosing an
+  avatar previews at once; nothing is saved until "Guardar" or the keyboard's done key, and closing the sheet drops the
+  change. A name that is empty saves as nothing and the header shows "Tú".
 - **Avatars (changed 1 December 2026, Lars's idea: the default is the learner's initial made of stars; sketch updated):**
   drawn in Skia (§12), a disc in one of the eight category `tile` tones with stars joined by lines in `onTile`; no art
   files, so they cost no download and pass contrast in both themes. There are two kinds:
@@ -1758,12 +1758,20 @@ one screen, because three flat buttons and a separate list of cards read as a fo
     with no glyph (a digit, an emoji, a letter of a script not drawn yet) is skipped and the next letter counts; a name
     with no letter to draw falls to the address, and none at all gives the neutral avatar. It follows the name: changing "Lars" to "Ana" changes L to A.
   - **The eight constellations,** 3 to 5 stars each, chosen by hand.
+  - **Foto (built 2 December 2026).** The learner's own photo, cut to the avatar's disc. Until there is one, its tile shows an
+    image icon on `surfaceSunken` and pressing it opens the phone's own picker (`expo-image-picker`, approved by Lars on
+    2 December 2026; library only, no camera); once there is one, pressing the tile chooses it and "Cambiar foto" picks
+    another. The system picker crops to a square; Skia then scales the choice to 256 by 256 pixels and encodes a JPEG
+    (about 20 KB), which is all the app ever keeps or sends. The picker asks for no permission, and `app.json` blocks the
+    camera and storage permissions the library's manifest would add. The photo stays on the phone while another avatar is
+    chosen, so choosing "Foto" again needs no new pick; a photo avatar on a phone without the photo (before it
+    downloads) shows the initial.
   - **Glyphs are data, not code.** One table keyed by letter holds each glyph's star positions and its tone, and the tone
     is fixed per glyph so a letter is always the same color. Today it has A to Z and Ñ (27 glyphs); a script is added by
     adding rows, never by branching on a language (CLAUDE.md, Languages). The table is drawn by us, so it has no license
     to record.
-  - **What is stored** is `auto` (until the learner chooses) or a constellation key (`constellation-3`), never pixels, a
-    letter or an address. A key no longer known falls back to `auto`. The address is read on the phone only to find the
+  - **What is stored** is `auto` (until the learner chooses), `photo` or a constellation key (`constellation-3`); the
+    photo itself is the 256-pixel JPEG as base64 in `local_settings`, and never a letter or an address. A key no longer known falls back to `auto`. The address is read on the phone only to find the
     letter and goes nowhere new.
   - **Small sizes:** at 40dp and under (Inicio's button, 36dp) the lines stay but get thicker (6.5 of the 100-unit
     disc, against 2.4) and the stars a little smaller, so a letter reads as a letter. Seen in the simulator on 1 December
@@ -1780,14 +1788,14 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   others) and, while signed in, they are kept in the account's `profiles` row (one row per account, with the time the
   choice was made) so they come back on another phone. The later choice wins: a phone that never chose takes the
   account's, an account with none takes the phone's, and what is taken from the server keeps its time so it is not sent
-  back. It runs with the other syncs and right after "Guardar". A name is personal data, so `legal/pages/privacy.html`
+  back. It runs with the other syncs and right after "Guardar". The photo travels with the profile: before the row on the way
+  up (to the private `avatars` bucket, one object per account at `<account id>/avatar.jpg`, policies that let an account
+  touch only that name) and before anything is saved on the way down, through a signed link of 60 seconds. Deleting the
+  account removes the object first through the Storage API, since the account's own deletion cannot; if that fails the
+  account is not deleted and pressing again retries without a new code. A name is personal data, so `legal/pages/privacy.html`
   says so (it replaces the line that said Lyra collects no name), the deletion page lists the profile, and the terms
   version moved to 2 December 2026. Nobody else sees a name or an avatar until Ligas or Comunidad exist, where the
   visibility is decided then. Erasing this phone after deleting the account also erases them.
-- **Phase 2, own photo (decided by Lars, 1 December 2026, later):** a ninth circle, "Foto", chooses a picture from the
-  gallery. It needs `expo-image-picker` (Lars approves the dependency first), a Supabase Storage bucket with RLS, a size
-  and shape limit (square crop, resized on the phone before upload), a privacy policy update and a decision on moderation
-  before anyone else can see a photo. Until then the sheet shows only "Tu inicial" and the eight constellations.
 - **States:** long names wrap to two lines then shrink; the stat tiles stack their label under the number at the largest
   font and the three tiles wrap to two rows if they must; while the stats load the tiles show `surfaceSunken` placeholders
   and everything else is usable; offline changes nothing (all of it is local). Screen readers read the header as one

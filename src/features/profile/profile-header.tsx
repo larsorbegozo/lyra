@@ -14,14 +14,14 @@ import { horizon, radius, screenGutter, space, ThemeProvider, useTheme } from '@
 import { ThemedText } from '@/ui/themed-text';
 
 import { Avatar } from './avatar';
-import type { StarDrawing } from './letter-glyphs';
+import type { AvatarLook } from './avatar-drawing';
 
 /** The band's night: Home's horizon from its first stop to the violet of its second, the same in both themes. */
 const NIGHT = [horizon.light.colors[0], horizon.light.colors[1]];
 const STARS = 24;
 
 interface ProfileHeaderProps {
-  drawing: StarDrawing;
+  look: AvatarLook;
   /** Empty before the learner wrote one. */
   name: string;
   /** "Aprendiendo inglés desde diciembre de 2026", or null before there is a language or an answer. */
@@ -47,7 +47,7 @@ export function ProfileHeader(props: ProfileHeaderProps) {
   );
 }
 
-function Band({ drawing, name, since, top, onClose, onEdit }: ProfileHeaderProps) {
+function Band({ look, name, since, top, onClose, onEdit }: ProfileHeaderProps) {
   const { t } = useTranslation();
   const { size } = useTheme();
   const [{ width, height }, setBox] = useState({ width: 0, height: 0 });
@@ -75,7 +75,7 @@ function Band({ drawing, name, since, top, onClose, onEdit }: ProfileHeaderProps
         style={styles.who}
         surfaceStyle={() => [styles.whoSurface, { minHeight: size.touchMin }]}
       >
-        <Avatar drawing={drawing} size={size.avatarLg} ring />
+        <Avatar look={look} size={size.avatarLg} ring />
         <FitText variant="title" accessibilityRole="header">
           {name === '' ? t('profile.noName') : name}
         </FitText>

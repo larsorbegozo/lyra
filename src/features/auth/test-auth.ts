@@ -36,6 +36,10 @@ export interface TestAuth {
   client: DeleteAccountClient;
   /** How many times the server was asked to delete the account. */
   deletions: () => number;
+  /** The photos asked to be removed, in order. */
+  removedPhotos: string[];
+  /** The next photo removal fails like this. */
+  failNextPhotoRemoval: (message: string) => void;
   /** The next deletion fails like this (a Postgres error code, and the HTTP status). */
   failNextDeletion: (error: { code: string; message: string }, status: number) => void;
   /** The addresses a code was asked for, in order. */
@@ -97,8 +101,22 @@ export function createTestAuth(signedInAs?: string): TestAuth {
       return { data: { subscription: { id: 'test', callback, unsubscribe: () => void listeners.delete(callback) } } };
     },
   };
+  const removedPhotos: string[] = [];
+  let photoFailure: string | null = null;
   const client: DeleteAccountClient = {
     auth,
+    storage: {
+      from: () => ({
+        upload: async () => ({ error: null }),
+        createSignedUrl: async () => ({ data: null, error: { message: 'Object not found' } }),
+        remove: async (paths) => {
+          removedPhotos.push(...paths);
+          const failure = photoFailure;
+          photoFailure = null;
+          return { error: failure === null ? null : { message: failure } };
+        },
+      }),
+    },
     rpc: async () => {
       deletions += 1;
       const failure = deletionFailure;
@@ -110,6 +128,8 @@ export function createTestAuth(signedInAs?: string): TestAuth {
     auth,
     client,
     deletions: () => deletions,
+    removedPhotos,
+    failNextPhotoRemoval: (message) => (photoFailure = message),
     failNextDeletion: (error, status) => (deletionFailure = { error, status }),
     sent,
     mayCreate,

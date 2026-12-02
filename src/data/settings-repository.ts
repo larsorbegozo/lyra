@@ -23,6 +23,7 @@ const KEYS_SEEN_KEY = 'keys_seen_earned';
 const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
 const PROFILE_NAME_KEY = 'profile_name';
 const PROFILE_AVATAR_KEY = 'profile_avatar';
+const PROFILE_PHOTO_KEY = 'profile_photo';
 const CONTRARRELOJ_FORMAT_KEY = 'contrarreloj_format';
 const CONTRARRELOJ_CLOCK_KEY = 'contrarreloj_clock';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
@@ -200,9 +201,13 @@ export const saveKeysSeen = (db: SqlDatabase, earned: number, now: Date): Promis
 export const saveKeyNoticeHidden = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
   write(db, KEY_NOTICE_KEY, String(earned), now);
 
-/** The learner's avatar: their initial drawn in stars (`auto`), or one of the eight constellations. */
+/**
+ * The learner's avatar: their initial drawn in stars (`auto`), their own photo (`photo`, which reads as `auto` while the
+ * phone has none), or one of the eight constellations.
+ */
 export const AVATAR_KEYS = [
   'auto',
+  'photo',
   'constellation-1',
   'constellation-2',
   'constellation-3',
@@ -221,6 +226,8 @@ export interface Profile {
   /** Trimmed, at most `PROFILE_NAME_MAX` characters; empty before the learner wrote one. */
   name: string;
   avatar: AvatarKey;
+  /** The learner's own photo as a square JPEG in base64, or null when they have none. */
+  photo: string | null;
 }
 
 /** A name the learner wrote, as it is kept: trimmed and cut at the longest. Spreads code points, so no emoji is split. */
@@ -228,24 +235,40 @@ export const cleanProfileName = (name: string): string => [...name.trim()].slice
 
 /** What the learner chose for their profile. A key this version does not know reads as the automatic avatar. */
 export async function loadProfile(db: SqlDatabase): Promise<Profile> {
-  const [name, avatar] = await Promise.all([read(db, PROFILE_NAME_KEY), read(db, PROFILE_AVATAR_KEY)]);
-  return { name: cleanProfileName(name ?? ''), avatar: AVATAR_KEYS.find((key) => key === avatar) ?? 'auto' };
+  const [name, avatar, photo] = await Promise.all([
+    read(db, PROFILE_NAME_KEY),
+    read(db, PROFILE_AVATAR_KEY),
+    read(db, PROFILE_PHOTO_KEY),
+  ]);
+  return {
+    name: cleanProfileName(name ?? ''),
+    avatar: AVATAR_KEYS.find((key) => key === avatar) ?? 'auto',
+    photo: photo === undefined || photo === '' ? null : photo,
+  };
 }
 
 /** The profile as this phone holds it, and when it was last chosen; null before the learner chose anything here. */
 export async function loadProfileRecord(db: SqlDatabase): Promise<{ profile: Profile; updatedAt: string } | null> {
   const rows = await db.getAllAsync<{ updated_at: string }>(
-    'SELECT updated_at FROM local_settings WHERE key IN (?, ?)',
-    [PROFILE_NAME_KEY, PROFILE_AVATAR_KEY],
+    'SELECT updated_at FROM local_settings WHERE key IN (?, ?, ?)',
+    [PROFILE_NAME_KEY, PROFILE_AVATAR_KEY, PROFILE_PHOTO_KEY],
   );
   if (rows.length === 0) return null;
   return { profile: await loadProfile(db), updatedAt: rows.map((row) => row.updated_at).sort().at(-1) ?? '' };
 }
 
-/** Keeps the choice. `now` is when it was made: a profile that came from the server is saved with the time it was chosen there. */
-export async function saveProfile(db: SqlDatabase, profile: Profile, now: Date): Promise<void> {
+/**
+ * Keeps the choice. `now` is when it was made: a profile that came from the server is saved with the time it was chosen
+ * there. Without `photo` the photo stays as it is; with it (a string, or null to remove it) the photo is replaced.
+ */
+export async function saveProfile(
+  db: SqlDatabase,
+  profile: Omit<Profile, 'photo'> & { photo?: string | null },
+  now: Date,
+): Promise<void> {
   await write(db, PROFILE_NAME_KEY, cleanProfileName(profile.name), now);
   await write(db, PROFILE_AVATAR_KEY, profile.avatar, now);
+  if (profile.photo !== undefined) await write(db, PROFILE_PHOTO_KEY, profile.photo ?? '', now);
 }
 
 /** The Contrarreloj choices played last, as the feature wrote them; undefined before the first run. */
