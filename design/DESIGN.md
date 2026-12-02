@@ -1735,15 +1735,32 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   5. **Más:** Prueba de nivel (`/level`) and Créditos (`/credits`).
   The version number is a `caption` centered under the last card.
 - **The editing sheet** opens over the screen like the language menu (§14): a `radiusXl` top-cornered sheet at `elevation2`
-  on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then a grid of eight 64dp
-  avatars (four a row, 12dp apart) with the chosen one outlined by a 3dp `primary` ring, then the "Nombre" field (a `TextField`, up to
+  on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then a grid of nine 64dp
+  avatars (four a row, 12dp apart): "Tu inicial" first (the automatic one, below), then the eight constellations,
+  with the chosen one outlined by a 3dp `primary` ring, then the "Nombre" field (a `TextField`, up to
   20 characters with a counter, trimmed, never empty) and a `primary` "Guardar" button. Choosing an avatar previews at
   once; nothing is saved until "Guardar", and closing the sheet drops the change. A name that is empty saves as nothing
   and the header shows "Tú".
-- **Avatars:** eight drawn in Skia (§12), a disc in one of the eight category `tile` tones with a small constellation of
-  3 to 5 stars joined by lines in `onTile`; no art files, so they cost no download and pass contrast in both themes. The
-  avatar is stored as a key (`constellation-3`), never as pixels, so the set can grow and a key that is no longer known
-  falls back to the first. Avatars never mean anything: no level, no league, no reward.
+- **Avatars (changed 1 December 2026, Lars's idea: the default is the learner's initial made of stars; sketch updated):**
+  drawn in Skia (§12), a disc in one of the eight category `tile` tones with stars joined by lines in `onTile`; no art
+  files, so they cost no download and pass contrast in both themes. There are two kinds:
+  - **Tu inicial (the default, "automatic").** The first letter of the name drawn as a constellation: 5 to 9 stars on the
+    strokes of the letter, joined by lines so the letter reads. Which letter: the first of the name; with no name, the
+    first of the part of the signed-in address before the `@`; with neither, the neutral avatar (one large star with two
+    small ones). Case and accents are ignored (Á is A); the Ñ is its own glyph, the N with an extra star above. A first
+    character with no glyph (a digit, an emoji, a letter of a script not drawn yet) makes the name's next letter count;
+    none at all gives the neutral avatar. It follows the name: changing "Lars" to "Ana" changes L to A.
+  - **The eight constellations,** 3 to 5 stars each, chosen by hand.
+  - **Glyphs are data, not code.** One table keyed by letter holds each glyph's star positions and its tone, and the tone
+    is fixed per glyph so a letter is always the same color. Today it has A to Z and Ñ (27 glyphs); a script is added by
+    adding rows, never by branching on a language (CLAUDE.md, Languages). The table is drawn by us, so it has no license
+    to record.
+  - **What is stored** is `auto` (until the learner chooses) or a constellation key (`constellation-3`), never pixels, a
+    letter or an address. A key no longer known falls back to `auto`. The address is read on the phone only to find the
+    letter and goes nowhere new.
+  - **Small sizes:** at 36dp (Home's button) the lines between stars are dropped and the letter is drawn as 3 to 5 larger
+    stars with a thicker stroke; checked on the A22 before it ships (open, §16).
+  Avatars never mean anything: no level, no league, no reward.
 - **Where it shows:** Home's avatar button (§13) draws the chosen avatar at 36dp in place of the person icon, and Ligas
   and Comunidad will use the same one when they exist.
 - **Storage:** the key and the name are choices of this phone (`local_settings`, like the others) and are written to the
@@ -1753,7 +1770,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
 - **Phase 2, own photo (decided by Lars, 1 December 2026, later):** a ninth circle, "Foto", chooses a picture from the
   gallery. It needs `expo-image-picker` (Lars approves the dependency first), a Supabase Storage bucket with RLS, a size
   and shape limit (square crop, resized on the phone before upload), a privacy policy update and a decision on moderation
-  before anyone else can see a photo. Until then the sheet shows only the eight avatars.
+  before anyone else can see a photo. Until then the sheet shows only "Tu inicial" and the eight constellations.
 - **States:** long names wrap to two lines then shrink; the stat tiles stack their label under the number at the largest
   font and the three tiles wrap to two rows if they must; while the stats load the tiles show `surfaceSunken` placeholders
   and everything else is usable; offline changes nothing (all of it is local). Screen readers read the header as one
@@ -1887,6 +1904,8 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
+- Perfil avatars (§14 Profile): check on the A22 that the letter constellations read at 36dp on Home; draw the 27 glyphs
+  (A to Z and Ñ) once the sketch's L, A, Ñ and M are approved.
 - Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
