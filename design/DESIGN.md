@@ -1167,13 +1167,15 @@ country: each pack names the flag it shows (a key the app knows, like a group's 
 States flag**, because its recordings are US English (Lars, 1 December 2026). English is one target language with one
 accent; there are no separate US and UK packs. Flags are public-domain designs drawn in Skia in `src/ui` (§12), simplified
 to read at 28×20dp (the US flag: stripes and a plain blue canton, no stars at this size), the same in light and dark,
-with a hairline of `starlight` at 20% around them so a white field still has an edge on the sky.
+with a 1dp hairline around them so a white field still has an edge: `starlight` at 12% (`faint`) on the sky, `border` in
+the sheet.
 
-**The sheet.** It rises from the bottom over the `scrim` (`durationBase`, `easeEnter`; a fade with reduce motion):
-`surface`, `radiusXl` top corners, a grab handle, padding `s4`. It closes with a drag down, a tap on the scrim or Android
-back, and pressing the current language closes it too.
+**The sheet.** Its own route over Inicio (`/languages`): the screen is see-through and fades in with the `scrim`, and the
+sheet slides up on `springSoft`, like the feedback sheet (with reduce motion only the fade). `surface`, `radiusXl` top
+corners, a grab handle in a 48dp band at the top. It closes with a drag down on that band (120dp, or a fast flick), a tap
+on the scrim or Android back, and pressing the current language closes it too; closing fades the whole screen out.
 
-- **Title** "¿Qué quieres aprender?" in `title`, then "Desde español" in `textMuted` (the learner's language, from
+- **Title** "¿Qué quieres aprender?" in `title` (it shrinks before it would split a word, as screen titles do), then "Desde español" in `textMuted` (the learner's language, from
   `languages.<code>` through a `{{language}}` placeholder), so a learner of another language reads their own.
 - **Aprendiendo:** a `caption` label, then one row per language this learner has started, current first. A row is the
   flag at 40×28dp, the name in `bodyStrong`, and under it in `textMuted` what that language holds ("142 estrellas ·
@@ -1185,10 +1187,12 @@ back, and pressing the current language closes it too.
   and a language never opens with a key. The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no
   date and ask for nothing (no "Avísame"). A screen reader hears "Francés, pronto".
 - **Which languages are "Pronto"** is content, not code: a list in `content/` per learner's language (target language
-  code and flag), built into the app like the topics. Only languages we actually plan go on it; with an empty list the
-  section is not shown.
-- **Long text:** names and the line under them wrap and never truncate; rows grow. If the list ever outgrows the sheet,
-  the list scrolls vertically inside it and the title stays.
+  code and flag), `content/upcoming-languages.json`, built into the app. Only languages we actually plan go on it; with
+  an empty list the section is not shown. For Spanish speakers (Lars, 1 December 2026): portugués (Portugal's flag),
+  francés, italiano and alemán, in that order.
+- **Long text:** names and the line under them wrap and never truncate; rows grow. From `stackedFontScale` (as in
+  Palabras) the "Pronto" chip goes under the name, so a name never splits. The sheet is at most 85% of the screen, and
+  everything under the handle scrolls, title included, so every row can be reached at the largest text sizes.
 
 **What belongs to a language** (decided by Lars, 1 December 2026). The **streak is the learner's**: sessions in any
 language count toward the same days (as already built). **Everything else follows the chosen language:** Aprender and
@@ -1780,8 +1784,7 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
-- Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner, and which
-  languages the "Pronto" list names.
+- Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
   apart without competing with Aprender, in dark and in light mode. Also open: on the Recarga clock, a wrong
