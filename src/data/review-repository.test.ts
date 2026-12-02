@@ -7,6 +7,7 @@ import { newId } from './new-id';
 import {
   listCards,
   listReviewEvents,
+  loadFirstAnswerDate,
   listUnuploadedEvents,
   listWordEvents,
   loadCard,
@@ -73,6 +74,14 @@ describe('review repository', () => {
     expect(await listReviewEvents(db)).toEqual([event]);
     expect(await loadCard(db, 'cat')).toEqual(card);
     expect(event.packVersion).toBe(3);
+  });
+
+  it('knows the date of the first answer, and none before there is one', async () => {
+    const db = await seeded();
+    expect(await loadFirstAnswerDate(db)).toBeNull();
+    const { event, card } = await answered(db, 'cat', true, now);
+    await saveAnswer(db, event, card);
+    expect(await loadFirstAnswerDate(db)).toBe('2026-02-01');
   });
 
   it('saves neither when the event cannot be stored (same id twice)', async () => {

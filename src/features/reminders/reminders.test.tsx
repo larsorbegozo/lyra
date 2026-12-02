@@ -11,7 +11,7 @@ import { createTestDatabase } from '@/data/test-database';
 import { createI18n } from '@/i18n/create-i18n';
 import { renderThemed } from '@/ui/render-themed';
 
-import { ReminderCard } from './reminder-card';
+import { ReminderRows } from './reminder-rows';
 import { ReminderOffer } from './reminder-offer';
 import { scheduleReminders } from './schedule-reminders';
 
@@ -109,10 +109,10 @@ describe('ReminderOffer', () => {
   });
 });
 
-describe('ReminderCard', () => {
+describe('ReminderRows', () => {
   it('stays off and says why when the permission is refused', async () => {
     const db = await database();
-    await renderThemed(<ReminderCard db={db} />);
+    await renderThemed(<ReminderRows db={db} />);
     await fireEvent.press(await screen.findByRole('switch', { name: /Recordatorio diario/ }));
     expect(await screen.findByText('Las notificaciones están desactivadas para Lyra.')).toBeOnTheScreen();
     expect((await loadReminderSettings(db)).enabled).toBe(false);
@@ -121,7 +121,7 @@ describe('ReminderCard', () => {
   it('offers the automatic time and lets a chosen one move in quarters of an hour', async () => {
     const db = await database();
     permission(true);
-    await renderThemed(<ReminderCard db={db} />);
+    await renderThemed(<ReminderRows db={db} />);
     await fireEvent.press(await screen.findByRole('switch', { name: /Recordatorio diario/ }));
     expect(await screen.findByText(/^Suena hacia las 20:00\.$/)).toBeOnTheScreen();
 

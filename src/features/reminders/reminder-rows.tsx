@@ -6,7 +6,6 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { formatTime } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
 import { SegmentedControl } from '@/ui/segmented-control';
-import { SettingsCard } from '@/ui/settings-card';
 import { SwitchRow } from '@/ui/switch-row';
 import { ThemedText } from '@/ui/themed-text';
 import { TimeStepper } from '@/ui/time-stepper';
@@ -15,26 +14,41 @@ import { remindersSupported } from './notifications';
 import { useReminderSettings } from './use-reminder-settings';
 import type { ReminderState } from './use-reminder-settings';
 
-/** The "Recordatorio" card of Ajustes (design/DESIGN.md §14). */
-export function ReminderCard({ db }: { db: SqlDatabase }) {
+/**
+ * The daily reminder as rows of Estudio in Perfil (design/DESIGN.md §14 Profile): its switch, and while it is on the time
+ * under it. Nothing shows where the phone cannot schedule reminders.
+ */
+export function ReminderRows({ db }: { db: SqlDatabase }) {
   const { t } = useTranslation();
   const { state, blocked, failed, setOn, setTime } = useReminderSettings(db);
   if (!remindersSupported) return null;
   if (state === null) return failed ? <ThemedText variant="body">{t('reminder.failed')}</ThemedText> : null;
   const on = state.enabled && state.permitted;
+  const extra = on || blocked || failed;
 
   return (
-    <SettingsCard title={t('reminder.title')}>
-      <SwitchRow title={t('reminder.switch')} note={t('reminder.switchNote')} on={on} onChange={setOn} />
-      {on && <ReminderTime state={state} onChange={setTime} />}
-      {blocked && (
-        <>
-          <ThemedText variant="body">{t('reminder.blocked')}</ThemedText>
-          <Button variant="ghost" label={t('reminder.openSettings')} onPress={() => void Linking.openSettings()} />
-        </>
-      )}
-      {failed && <ThemedText variant="body">{t('reminder.failed')}</ThemedText>}
-    </SettingsCard>
+    <SwitchRow
+      icon="bell"
+      tone="coral"
+      title={t('reminder.switch')}
+      note={t('reminder.switchNote')}
+      on={on}
+      onChange={setOn}
+      below={
+        extra ? (
+          <>
+            {on && <ReminderTime state={state} onChange={setTime} />}
+            {blocked && (
+              <>
+                <ThemedText variant="body">{t('reminder.blocked')}</ThemedText>
+                <Button variant="ghost" label={t('reminder.openSettings')} onPress={() => void Linking.openSettings()} />
+              </>
+            )}
+            {failed && <ThemedText variant="body">{t('reminder.failed')}</ThemedText>}
+          </>
+        ) : undefined
+      }
+    />
   );
 }
 
