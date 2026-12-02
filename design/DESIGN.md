@@ -1712,7 +1712,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
 (below) stops being a route when this is built; its rows move here with the same behavior.
 
 - **Header, a night band.** `ScreenHeader`-style back button over Home's horizon gradient (§2), the same in both themes
-  (a night screen). Centered: the **avatar** (104dp, a 2dp `star` ring 5dp outside it, a 32dp `primary` edit badge with a
+  (a night screen). Centered: the **avatar** (104dp, a 2dp `star` ring 4dp outside it, a 32dp `primary` edit badge with a
   pencil on its lower right corner), the **name** in `title` (or `display` shrinking like screen titles, §3) and one `caption` line, "Aprendiendo
   inglés desde diciembre de 2026" (the target language's name from data, never written in code; the month of the first
   recorded event, derived, and absent before there is one). The avatar and the name both open the editing sheet.
@@ -1747,9 +1747,9 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   - **Tu inicial (the default, "automatic").** The first letter of the name drawn as a constellation: 5 to 9 stars on the
     strokes of the letter, joined by lines so the letter reads. Which letter: the first of the name; with no name, the
     first of the part of the signed-in address before the `@`; with neither, the neutral avatar (one large star with two
-    small ones). Case and accents are ignored (Á is A); the Ñ is its own glyph, the N with a small arc of three stars above. A first
-    character with no glyph (a digit, an emoji, a letter of a script not drawn yet) makes the name's next letter count;
-    none at all gives the neutral avatar. It follows the name: changing "Lars" to "Ana" changes L to A.
+    small ones). Case and accents are ignored (Á is A); the Ñ is its own glyph, the N with a small arc of three stars above. A character
+    with no glyph (a digit, an emoji, a letter of a script not drawn yet) is skipped and the next letter counts; a name
+    with no letter to draw falls to the address, and none at all gives the neutral avatar. It follows the name: changing "Lars" to "Ana" changes L to A.
   - **The eight constellations,** 3 to 5 stars each, chosen by hand.
   - **Glyphs are data, not code.** One table keyed by letter holds each glyph's star positions and its tone, and the tone
     is fixed per glyph so a letter is always the same color. Today it has A to Z and Ñ (27 glyphs); a script is added by
@@ -1761,6 +1761,10 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   - **Small sizes:** at 36dp (Home's button) the lines between stars are dropped and the letter is drawn as 3 to 5 larger
     stars with a thicker stroke; checked on the A22 before it ships (open, §16).
   Avatars never mean anything: no level, no league, no reward.
+- **Built first (1 December 2026, before the rest of Perfil):** the avatar, the name, the editing sheet and Home's button are
+  in; Perfil shows the avatar and name at its top (opening the sheet) over the three buttons it has today, until the
+  rest of this redesign is built. Both are on this phone only: syncing the key and the name to the account, and the
+  privacy policy line that goes with it, come with that sync.
 - **Where it shows:** Home's avatar button (§13) draws the chosen avatar at 36dp in place of the person icon, and Ligas
   and Comunidad will use the same one when they exist.
 - **Storage:** the key and the name are choices of this phone (`local_settings`, like the others) and are written to the

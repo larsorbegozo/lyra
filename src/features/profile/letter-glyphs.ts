@@ -4,11 +4,12 @@ import type { CategoryColorKey } from '@/ui/theme';
 export type GlyphPoint = readonly [x: number, y: number];
 
 /**
- * A letter drawn as a constellation (design/DESIGN.md §14 Profile, Avatars): stars on the strokes of the letter, and the
- * lines that join them. Each entry of `lines` is a run of star indexes joined in order. Pure data: the drawing reads it
+ * Stars and the lines that join them, on an avatar's disc (design/DESIGN.md §14 Profile, Avatars): a letter drawn as a
+ * constellation, one of the hand-picked constellations, or the neutral one. For a letter the stars sit on its strokes.
+ * Each entry of `lines` is a run of star indexes joined in order. Pure data: the drawing reads it
  * and a script is added by adding rows, never by branching on a language.
  */
-export interface LetterGlyph {
+export interface StarDrawing {
   /** The glyph's color, fixed so a letter is always the same one. Only a key: the values live in the theme. */
   readonly tone: CategoryColorKey;
   readonly stars: readonly GlyphPoint[];
@@ -16,7 +17,7 @@ export interface LetterGlyph {
 }
 
 /** The letters drawn so far, upper case with their own diacritic where the letter is its own (the Ñ). */
-export const LETTER_GLYPHS: Readonly<Record<string, LetterGlyph>> = {
+export const LETTER_GLYPHS: Readonly<Record<string, StarDrawing>> = {
   A: {
     tone: 'coral',
     stars: [[30, 80], [40, 50], [50, 20], [60, 50], [70, 80], [36, 64], [64, 64]],
@@ -155,7 +156,7 @@ export const LETTER_GLYPHS: Readonly<Record<string, LetterGlyph>> = {
 };
 
 /** What an avatar shows when there is no letter to draw: a small, plain constellation. */
-export const NEUTRAL_GLYPH: LetterGlyph = {
+export const NEUTRAL_GLYPH: StarDrawing = {
   tone: 'sky',
   stars: [[50, 50], [30, 34], [70, 34], [36, 70], [66, 72]],
   lines: [[1, 0, 2], [0, 3], [0, 4]],

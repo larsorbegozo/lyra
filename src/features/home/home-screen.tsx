@@ -10,13 +10,14 @@ import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-til
 import { LanguageSwitch, useCurrentLanguage } from '@/features/languages/language-switch';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
+import { ProfileButton } from '@/features/profile/profile-button';
+import { useAvatarDrawing, useProfile } from '@/features/profile/use-profile';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
 import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
-import { IconButton } from '@/ui/icon-button';
 import { KeyChip } from '@/ui/key-chip';
 import { StreakChip } from '@/ui/streak-chip';
 import { space } from '@/ui/theme';
@@ -74,6 +75,8 @@ function HomeContent() {
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
   const skyCard = useSkyCard(db);
   const language = useCurrentLanguage(db);
+  const profile = useProfile(db);
+  const avatar = useAvatarDrawing(profile);
   const repaso = useRepasoWords(db);
   const run = useRunRecord(db);
   const offer = usePlacementOffer(db);
@@ -81,7 +84,7 @@ function HomeContent() {
   useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
   // else Home comes to load belongs in this list.
-  useRevealApp([next, today, keysLoaded, skyCard, language, repaso, run, offer].every((piece) => piece.status !== 'loading'));
+  useRevealApp([next, today, keysLoaded, skyCard, language, profile, repaso, run, offer].every((piece) => piece.status !== 'loading'));
   const number = new Intl.NumberFormat(i18n.language);
 
   const sky = (
@@ -112,11 +115,7 @@ function HomeContent() {
                 onPress={() => router.push('/stats')}
               />
             )}
-            <IconButton
-              icon="person"
-              accessibilityLabel={t('home.profile')}
-              onPress={() => router.push('/profile')}
-            />
+            <ProfileButton drawing={avatar} />
           </View>
         </View>
         <ThemedText variant="display" accessibilityRole="header">

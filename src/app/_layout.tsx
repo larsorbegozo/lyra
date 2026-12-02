@@ -63,6 +63,11 @@ function ThemedStack() {
           name="languages"
           options={{ animation: 'fade', contentStyle: { backgroundColor: invisible(colors.background) } }}
         />
+        {/* So is the sheet that edits the avatar and the name. */}
+        <Stack.Screen
+          name="edit-profile"
+          options={{ animation: 'fade', contentStyle: { backgroundColor: invisible(colors.background) } }}
+        />
       </Stack>
     </NavigationThemeProvider>
   );

@@ -36,6 +36,10 @@ export const size = {
   /** A language's flag on Inicio's language switch, and in a row of the language menu (design/DESIGN.md §14). */
   flagSm: 28,
   flagLg: 40,
+  /** The avatar on Inicio's profile button, in the editing sheet's grid, and at the top of Perfil (design/DESIGN.md §14 Profile). */
+  avatarSm: 36,
+  avatarGrid: 52,
+  avatarLg: 96,
   /** A tile on the keys screen: tall enough for a two-line group name, so every tile is the same size. */
   keyTileMin: 176,
   /** The button a listening game is built around. */

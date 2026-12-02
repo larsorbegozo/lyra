@@ -21,6 +21,8 @@ const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
 const STARTING_GROUPS_KEY = 'starting_group_ids';
 const KEYS_SEEN_KEY = 'keys_seen_earned';
 const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
+const PROFILE_NAME_KEY = 'profile_name';
+const PROFILE_AVATAR_KEY = 'profile_avatar';
 const CONTRARRELOJ_FORMAT_KEY = 'contrarreloj_format';
 const CONTRARRELOJ_CLOCK_KEY = 'contrarreloj_clock';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
@@ -197,6 +199,43 @@ export const saveKeysSeen = (db: SqlDatabase, earned: number, now: Date): Promis
 
 export const saveKeyNoticeHidden = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
   write(db, KEY_NOTICE_KEY, String(earned), now);
+
+/** The learner's avatar: their initial drawn in stars (`auto`), or one of the eight constellations. */
+export const AVATAR_KEYS = [
+  'auto',
+  'constellation-1',
+  'constellation-2',
+  'constellation-3',
+  'constellation-4',
+  'constellation-5',
+  'constellation-6',
+  'constellation-7',
+  'constellation-8',
+] as const;
+export type AvatarKey = (typeof AVATAR_KEYS)[number];
+
+/** The longest name, in characters. */
+export const PROFILE_NAME_MAX = 20;
+
+export interface Profile {
+  /** Trimmed, at most `PROFILE_NAME_MAX` characters; empty before the learner wrote one. */
+  name: string;
+  avatar: AvatarKey;
+}
+
+/** A name the learner wrote, as it is kept: trimmed and cut at the longest. Spreads code points, so no emoji is split. */
+export const cleanProfileName = (name: string): string => [...name.trim()].slice(0, PROFILE_NAME_MAX).join('');
+
+/** What the learner chose for their profile. A key this version does not know reads as the automatic avatar. */
+export async function loadProfile(db: SqlDatabase): Promise<Profile> {
+  const [name, avatar] = await Promise.all([read(db, PROFILE_NAME_KEY), read(db, PROFILE_AVATAR_KEY)]);
+  return { name: cleanProfileName(name ?? ''), avatar: AVATAR_KEYS.find((key) => key === avatar) ?? 'auto' };
+}
+
+export async function saveProfile(db: SqlDatabase, profile: Profile, now: Date): Promise<void> {
+  await write(db, PROFILE_NAME_KEY, cleanProfileName(profile.name), now);
+  await write(db, PROFILE_AVATAR_KEY, profile.avatar, now);
+}
 
 /** The Contrarreloj choices played last, as the feature wrote them; undefined before the first run. */
 export async function loadRunChoice(db: SqlDatabase): Promise<{ format?: string; clock?: string }> {
