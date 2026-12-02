@@ -23,6 +23,9 @@ import type { SessionPlan } from './session-runner';
 import type { GuidedSession } from './study-session-screen';
 import { shownTerm } from '@/features/vocabulary/word-text';
 
+// The results' taps are spaced out on purpose (`usePressGate`, tested on its own and in `results-flow.test.tsx`); these tests press
+// one button after another in a few milliseconds.
+jest.mock('@/ui/press-gate', () => ({ usePressGate: () => (action: () => void) => () => action() }));
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 const mockPlayer = { replace: jest.fn(), play: jest.fn() };
 jest.mock('expo-audio', () => ({

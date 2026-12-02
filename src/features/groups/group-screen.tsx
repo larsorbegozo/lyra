@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -35,12 +35,16 @@ export function GroupScreen() {
   const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
+  // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
+  const opening = useRef(false);
 
   const load = useCallback(() => loadGroup(db, id, new Date()), [db, id]);
   const [loaded, reload] = useReloadableFocusLoad(load, 'The group');
   const group = loaded.status === 'ready' ? loaded.data : null;
 
   const open = async (from: Group, { index, source }: NonNullable<Group['openable']>) => {
+    if (opening.current) return;
+    opening.current = true;
     setFailed(false);
     try {
       const partId = from.parts[index]?.id;
@@ -54,6 +58,8 @@ export function GroupScreen() {
     } catch (error) {
       console.error('A part could not be opened.', error);
       setFailed(true);
+    } finally {
+      opening.current = false;
     }
   };
 

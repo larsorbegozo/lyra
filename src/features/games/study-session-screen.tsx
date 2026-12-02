@@ -13,6 +13,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { otherTranslations, shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
+import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
 import { duration, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -77,6 +78,15 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
     const source = introCard === null ? null : audioSource(introCard.packId, introCard.audio);
     if (source !== null) play(source);
   }, [introCard, play]);
+
+  if (phase.kind === 'finishing') {
+    // The same night the results open on, so there is no flash between the last question and them.
+    return (
+      <NightScreen seed="streak" fadeIn>
+        <View style={styles.screen} />
+      </NightScreen>
+    );
+  }
 
   if (phase.kind === 'results') {
     return (

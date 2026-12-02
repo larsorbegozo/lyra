@@ -39,6 +39,8 @@ export type StudyPhase =
   | { kind: 'failed' }
   | { kind: 'intro'; card: StoredWord; remaining: StoredWord[]; round: GameRound; roundNumber: number }
   | { kind: 'play'; round: GameRound; roundNumber: number }
+  /** The last answer is in and the results are being worked out: a night sky stands in at once, so the app never looks stuck. */
+  | { kind: 'finishing' }
   /**
    * `summary` is null when the sky could not be read, and `day` when the session could not be recorded or read back: the
    * results then leave that part out. `practiceOnly` is true when an answer was stored without a rating (Repaso).
@@ -101,6 +103,16 @@ async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
   }
 }
 
+/** What the finished session did for the day, or null when it cannot be read: the results then leave that part out. */
+async function dayWithin(db: SqlDatabase, session: FinishedSession): Promise<DayResult | null> {
+  try {
+    return await loadDayResult(db, session);
+  } catch (error) {
+    console.error('The finished session could not be read back.', error);
+    return null;
+  }
+}
+
 /** How long the results wait for the quests a session completed, before they go on without them. */
 const COMPLETED_WAIT_MS = 1500;
 
@@ -154,19 +166,21 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
 
   const finish = useCallback(async () => {
     const state = live.current;
+    // At once, before anything is worked out: working it out takes a moment, longest on a mid-range phone.
+    setPhase({ kind: 'finishing' });
     // Recorded before the results appear, since they say what it did for the day. Every answer is already saved by now;
     // if this fails the results still show.
-    let day: DayResult | null = null;
     let recorded: FinishedSession | null = null;
     try {
       recorded = (await state.runner?.finish(state.session)) ?? null;
-      if (recorded) day = await loadDayResult(db, recorded);
     } catch (error) {
-      console.error('The finished session could not be recorded or read back.', error);
+      console.error('The finished session could not be recorded.', error);
     }
     const asked = [...state.firstAnswers.keys()];
-    // Worked out with the sky, since a screen of its own comes before the summary when a session completed something.
-    const [read, completed] = await Promise.all([
+    // The day it counted for, the sky and the quests it completed do not depend on each other, so they are worked out
+    // together. A screen of its own comes before the summary when a session completed something.
+    const [day, read, completed] = await Promise.all([
+      recorded === null ? null : dayWithin(db, recorded),
       state.skyBefore === null ? null : readSky(db),
       recorded === null ? null : completedWithin(db, recorded),
     ]);

@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -81,22 +81,29 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
   // The recommended part is chosen to begin with; it is first, and the list always has one.
   const [chosenId, setChosenId] = useState<string | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
+  // One opening at a time: while one is being stored, or the screen is on its way to the group, nothing else is spent.
+  const opening = useRef(false);
   const chosen = list.items.find((item) => item.partId === chosenId) ?? list.items[0];
 
   const open = async (item: KeyListItem) => {
+    if (opening.current) return;
+    opening.current = true;
     setProblem(null);
     try {
       if (!(await openChosenPart(db, item, new Date()))) {
-        // Spent meanwhile (another device, a double tap): the list is read again, without what is gone.
+        // Spent meanwhile (another device): the list is read again, without what is gone.
+        opening.current = false;
         setProblem('gone');
         setChosenId(null);
         await reload();
         return;
       }
+      // Kept set from here: the screen is replaced by the group, and a press before that must not spend another key.
       requestSync();
       router.replace({ pathname: '/group', params: { id: item.groupId, part: item.partId } });
     } catch (error) {
       console.error('A part could not be opened from the key list.', error);
+      opening.current = false;
       setProblem('failed');
     }
   };

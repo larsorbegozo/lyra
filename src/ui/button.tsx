@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import type { GestureResponderEvent } from 'react-native';
 
 import { Icon } from './icon';
 import type { IconName } from './icon';
@@ -11,7 +12,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 interface ButtonProps {
   label: string;
-  onPress: () => void;
+  onPress: (event: GestureResponderEvent) => void;
   /** 🔒 At most one `primary` button per screen. */
   variant: ButtonVariant;
   icon?: IconName;
