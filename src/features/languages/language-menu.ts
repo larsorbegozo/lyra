@@ -27,8 +27,11 @@ export interface LanguageMenu {
   upcoming: UpcomingLanguage[];
 }
 
+/** The language being studied, as Inicio's switch shows it. */
+export type CurrentLanguage = Pick<StudiedLanguage, 'targetLanguage' | 'flag'>;
+
 /** The language being studied, for the switch on Inicio. Null before any pack is installed. */
-export async function loadCurrentLanguage(db: SqlDatabase): Promise<Pick<StudiedLanguage, 'targetLanguage' | 'flag'> | null> {
+export async function loadCurrentLanguage(db: SqlDatabase): Promise<CurrentLanguage | null> {
   const [current] = await listStudiedLanguages(db);
   return current === undefined ? null : { targetLanguage: current.targetLanguage, flag: current.flag };
 }

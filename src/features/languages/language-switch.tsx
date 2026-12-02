@@ -13,9 +13,8 @@ import { PressDown } from '@/ui/press-down';
 import { faint, invisible, space, useTheme } from '@/ui/theme';
 
 import { loadCurrentLanguage } from './language-menu';
+import type { CurrentLanguage } from './language-menu';
 import { languageName } from './language-name';
-
-type CurrentLanguage = NonNullable<Awaited<ReturnType<typeof loadCurrentLanguage>>>;
 
 /** The language being studied, read again each time Home comes into focus. */
 export function useCurrentLanguage(db: SqlDatabase): Loaded<CurrentLanguage | null> {

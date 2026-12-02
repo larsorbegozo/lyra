@@ -22,7 +22,7 @@ const isUpcoming = (value: unknown): value is UpcomingLanguage =>
  */
 export function upcomingLanguagesFrom(file: unknown, learnerLanguage: string): UpcomingLanguage[] {
   if (typeof file !== 'object' || file === null || !Object.hasOwn(file, learnerLanguage)) return [];
-  const list: unknown = (file as Record<string, unknown>)[learnerLanguage];
+  const list: unknown = Reflect.get(file, learnerLanguage);
   return Array.isArray(list) ? list.filter(isUpcoming) : [];
 }
 

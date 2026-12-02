@@ -38,23 +38,26 @@ const summary = (t: TFunction, { stars, groups }: StartedLanguage): string =>
     groups: t('languageMenu.groups', { count: groups }),
   });
 
-function StartedRow({ language }: { language: StartedLanguage }) {
+function StartedRow({ language, current }: { language: StartedLanguage; current: boolean }) {
   const { t } = useTranslation();
   const { colors, size } = useTheme();
   const title = languageTitle(t, language.language);
   const line = summary(t, language);
-  // Today the only started language is the current one, so pressing it closes the menu. Switching comes with the
-  // second language pair (design/DESIGN.md §14, Language menu, "Building it").
+  // Pressing the current language closes the menu. Choosing another started language comes with the second language
+  // pair (design/DESIGN.md §14, Language menu, "Building it").
   return (
     <PressDown
       onPress={close}
       accessibilityRole="button"
-      accessibilityState={{ selected: true }}
-      accessibilityLabel={t('languageMenu.current', { language: title, summary: line })}
+      accessibilityState={{ selected: current }}
+      accessibilityLabel={
+        current ? t('languageMenu.current', { language: title, summary: line }) : `${title}. ${line}`
+      }
       surfaceStyle={() => [
         styles.row,
-        styles.currentRow,
-        { minHeight: size.listRowMin, backgroundColor: colors.primarySoft, borderColor: colors.primary },
+        current && styles.currentRow,
+        { minHeight: size.listRowMin },
+        current && { backgroundColor: colors.primarySoft, borderColor: colors.primary },
       ]}
     >
       <Flag name={language.flag} width={size.flagLg} edge={colors.border} plain={colors.textMuted} />
@@ -64,7 +67,7 @@ function StartedRow({ language }: { language: StartedLanguage }) {
           {line}
         </ThemedText>
       </View>
-      <Icon name="check" color={colors.primary} />
+      {current && <Icon name="check" color={colors.primary} />}
     </PressDown>
   );
 }
@@ -162,8 +165,9 @@ export function LanguageMenuScreen() {
               <ThemedText variant="caption" color="textMuted" style={styles.section}>
                 {t('languageMenu.started')}
               </ThemedText>
-              {menu.started.map((language) => (
-                <StartedRow key={language.packId} language={language} />
+              {menu.started.map((language, index) => (
+                // The current language comes first (`LanguageMenu.started`).
+                <StartedRow key={language.packId} language={language} current={index === 0} />
               ))}
               {menu.upcoming.length > 0 && (
                 <>

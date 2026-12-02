@@ -47,9 +47,9 @@ export type FlagName = keyof typeof designs;
 export const isFlag = (name: string | null): name is FlagName => name !== null && Object.hasOwn(designs, name);
 
 // Grey from the colors' luminance, for a language that is not here yet.
-const GREY = [
+const GREY: number[] = [
   0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0, 0, 0, 0.6, 0,
-] as const;
+];
 const MUTED_BLUR = 1.5;
 const EDGE_WIDTH = 1;
 /** Flags are a little narrower than 3:2, so a short one still reads at 28dp. */
@@ -83,7 +83,7 @@ export function Flag({ name, width, edge, plain, muted = false }: FlagProps) {
         {isFlag(name) ? (
           <Group transform={[{ scaleX: width / GRID.width }, { scaleY: height / GRID.height }]}>
             {muted && <Blur blur={MUTED_BLUR} />}
-            {muted && <ColorMatrix matrix={[...GREY]} />}
+            {muted && <ColorMatrix matrix={GREY} />}
             {designs[name]()}
           </Group>
         ) : (

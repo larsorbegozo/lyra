@@ -1,3 +1,8 @@
+import { BUNDLED_PACKS } from '@/data/bundled-packs';
+import { hasLanguageTitle } from '@/i18n/language-name';
+import { isFlag } from '@/ui/flag';
+
+import upcomingFile from '../../../content/upcoming-languages.json';
 import { upcomingLanguages, upcomingLanguagesFrom } from './upcoming-languages';
 
 describe('upcoming languages', () => {
@@ -21,5 +26,20 @@ describe('upcoming languages', () => {
     const languages = upcomingLanguages('es', new Set(['fr'])).map((upcoming) => upcoming.language);
     expect(languages).not.toContain('fr');
     expect(languages.length).toBeGreaterThan(0);
+  });
+});
+
+describe('the content that names flags and languages', () => {
+  it('only names flags the app can draw and languages the interface can name', () => {
+    const named = upcomingLanguagesFrom(upcomingFile, 'es');
+    expect(named.length).toBeGreaterThan(0);
+    for (const { language, flag } of named) {
+      expect(isFlag(flag)).toBe(true);
+      expect(hasLanguageTitle(language)).toBe(true);
+    }
+  });
+
+  it('draws the flag every bundled pack names', () => {
+    for (const pack of BUNDLED_PACKS) expect(pack.flag === undefined || isFlag(pack.flag)).toBe(true);
   });
 });
