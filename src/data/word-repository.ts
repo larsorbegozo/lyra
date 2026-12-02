@@ -167,6 +167,42 @@ export async function listPackLanguages(
   return rows.map((row) => ({ packId: row.id, packVersion: row.version, targetLanguage: row.target_language }));
 }
 
+/** An installed pack as the language menu shows it (design/DESIGN.md §14, Language menu). */
+export interface StudiedLanguage {
+  packId: string;
+  /** BCP 47 codes of the language taught and of the one its translations are in. */
+  targetLanguage: string;
+  learnerLanguage: string;
+  /** The key of the flag the pack names, or null when it names none. */
+  flag: string | null;
+  /** Its words the learner has started (a word with a card): the pack's lit stars. */
+  startedWords: number;
+}
+
+/** Every installed pack with its flag and its lit stars, in pack order: the first is the one being studied. */
+export async function listStudiedLanguages(db: SqlDatabase): Promise<StudiedLanguage[]> {
+  const rows = await db.getAllAsync<{
+    id: string;
+    target_language: string;
+    learner_language: string;
+    flag: string | null;
+    started: number;
+  }>(
+    `SELECT p.id, p.target_language, p.learner_language, p.flag,
+       (SELECT COUNT(*) FROM cards c JOIN words w ON w.id = c.word_id
+        WHERE w.pack_id = p.id AND w.deleted_at IS NULL) AS started
+     FROM word_packs p WHERE p.deleted_at IS NULL ORDER BY p.id`,
+    [],
+  );
+  return rows.map((row) => ({
+    packId: row.id,
+    targetLanguage: row.target_language,
+    learnerLanguage: row.learner_language,
+    flag: row.flag,
+    startedWords: row.started,
+  }));
+}
+
 /** A group as the learner sees it when choosing where to start. */
 export interface StartingGroup {
   id: string;

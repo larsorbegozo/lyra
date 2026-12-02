@@ -247,6 +247,7 @@ export function parsePack(input: unknown): Pack {
     'learnerLanguage',
     'version',
     'title',
+    'flag',
     'sources',
     'words',
     'chapters',
@@ -263,6 +264,7 @@ export function parsePack(input: unknown): Pack {
     c.fail('version', 'must be a whole number, 1 or more');
   }
   const title = c.text(o.title, 'title');
+  const flag = c.optionalText(o.flag, 'flag');
 
   const sources = parseSourceList(o.sources, c);
   const rawWords = c.list(o.words, 'words') ?? [];
@@ -288,5 +290,17 @@ export function parsePack(input: unknown): Pack {
   if (c.issues.length > 0 || !targetLanguage || !learnerLanguage || !title || typeof version !== 'number') {
     throw new PackFormatError(c.issues);
   }
-  return { formatVersion: PACK_FORMAT_VERSION, targetLanguage, learnerLanguage, version, title, sources, words, chapters, groups, starterGroupIds };
+  return {
+    formatVersion: PACK_FORMAT_VERSION,
+    targetLanguage,
+    learnerLanguage,
+    version,
+    title,
+    flag,
+    sources,
+    words,
+    chapters,
+    groups,
+    starterGroupIds,
+  };
 }

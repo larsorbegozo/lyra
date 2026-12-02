@@ -10,7 +10,7 @@ import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
 import { SyncRunner } from '@/features/sync/sync-runner';
-import { fontAssets, ThemeProvider, useTheme } from '@/ui/theme';
+import { fontAssets, invisible, ThemeProvider, useTheme } from '@/ui/theme';
 
 // Keep the splash screen up until the first screen is complete (`useRevealApp`), so nothing is seen being put together.
 holdSplash();
@@ -58,6 +58,11 @@ function ThemedStack() {
       >
         {/* The tabs are the bottom of the stack: there is nothing under them to open over. */}
         <Stack.Screen name="(tabs)" options={{ presentation: 'card' }} />
+        {/* The language menu is a sheet over Inicio: the screen is see-through and fades, and the sheet slides up. */}
+        <Stack.Screen
+          name="languages"
+          options={{ animation: 'fade', contentStyle: { backgroundColor: invisible(colors.background) } }}
+        />
       </Stack>
     </NavigationThemeProvider>
   );

@@ -109,6 +109,11 @@ export interface Pack {
   /** Increases with every release of this pack. */
   version: number;
   title: string;
+  /**
+   * Key of the flag the language menu shows for the language taught (design/DESIGN.md §14, Language menu). The pack
+   * chooses it, so no code maps a language to a country. A key the app does not know gets a plain mark.
+   */
+  flag?: string;
   sources: readonly PackSource[];
   words: readonly PackWord[];
   /** In teaching order: the order new words are taught is the chapters' order, then each chapter's `wordIds`. */

@@ -8,9 +8,7 @@ import Animated, {
   ReduceMotion,
   SlideOutDown,
   useReducedMotion,
-  withSpring,
 } from 'react-native-reanimated';
-import type { EntryAnimationsValues, LayoutAnimation } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AudioButton } from './audio-button';
@@ -18,7 +16,8 @@ import { Button } from './button';
 import { giveFeedback } from './feedback';
 import { Icon } from './icon';
 import type { IconName } from './icon';
-import { duration, ease, exitDurationShare, screenGutter, space, spring, useTheme } from './theme';
+import { slideUpSoft } from './sheet-motion';
+import { duration, ease, exitDurationShare, screenGutter, space, useTheme } from './theme';
 import type { Palette } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -41,15 +40,6 @@ const looks = {
   correct: { icon: 'check', tone: 'correct', background: 'correctSoft', title: 'feedback.correct', answer: 'feedback.correctAnswer' },
   wrong: { icon: 'close', tone: 'wrong', background: 'wrongSoft', title: 'feedback.wrong', answer: 'feedback.wrongAnswer' },
 } as const satisfies Record<AnswerOutcome, { icon: IconName; tone: keyof Palette; background: keyof Palette; title: string; answer: string }>;
-
-/** Slides up from below its own height with `springSoft` (no wobble). */
-function slideUpSoft(values: EntryAnimationsValues): LayoutAnimation {
-  'worklet';
-  return {
-    initialValues: { transform: [{ translateY: values.targetHeight }] },
-    animations: { transform: [{ translateY: withSpring(0, spring.soft) }] },
-  };
-}
 
 const exitDuration = Math.round(duration.base * exitDurationShare);
 const slideDown = SlideOutDown.duration(exitDuration).easing(Easing.bezier(...ease.exit));

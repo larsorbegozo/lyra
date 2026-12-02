@@ -144,6 +144,14 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/profile');
   });
 
+  it('shows the language being learned and opens the language menu from it', async () => {
+    await show(await database(true));
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Idioma: inglés. Toca para cambiar de idioma.' }),
+    );
+    expect(router.push).toHaveBeenCalledWith('/languages');
+  });
+
   it('counts the reviews that are due next to the new words', async () => {
     const db = await database(true);
     const past = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);

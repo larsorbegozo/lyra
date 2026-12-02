@@ -22,6 +22,7 @@ jest.mock('@shopify/react-native-skia', () => {
     RoundedRect: () => null,
     Blur: () => null,
     BlurMask: () => null,
+    ColorMatrix: () => null,
   };
 });
 

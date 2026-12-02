@@ -18,6 +18,7 @@ const shapes = {
   close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
+  chevronDown: { strokes: ['M6 9.5 L12 15.5 L18 9.5'] },
   // A funnel.
   filter: {
     fill: 'M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z',
