@@ -1,10 +1,10 @@
 import type { PartUnlock } from '../keys';
-import { createScheduler } from '../learning';
+import { createScheduler, memoizeScheduler } from '../learning';
 import type { Rating, ReviewEvent, Scheduler } from '../learning';
 import { addDays } from '../time/local-date';
 
 import { DAILY_TIERS, WEEKLY_QUESTS } from './catalog';
-import { questHistory } from './history';
+import { questHistory, replayInSteps } from './history';
 import type { QuestFacts } from './history';
 import { achievements, dailyQuests, newlyCompleted, weeklyQuests } from './quests';
 
@@ -221,5 +221,40 @@ describe('what a session completed', () => {
     const partway = history({ sessionDates: [MONDAY] });
     const finished = newlyCompleted(partway, after, MONDAY).quests.filter((quest) => quest.metric === 'sessions');
     for (const quest of finished) expect(quest.from).toBe(Math.min(1, quest.target));
+  });
+});
+
+describe('replaying in steps', () => {
+  const answers = () =>
+    ['a1-0', 'a1-1', 'a1-2'].flatMap((wordId) => days(3).map((date) => event(wordId, date)));
+
+  it('hands control back after every step of answers, and replays every rated one', () => {
+    // Nine answers, a turn handed back after the fourth and the eighth.
+    expect([...replayInSteps(scheduler, answers(), 4)]).toHaveLength(2);
+  });
+
+  it('leaves nothing for the history that follows to work out', () => {
+    let calls = 0;
+    const counted: Scheduler = {
+      ...scheduler,
+      newCard: (wordId, now) => {
+        calls += 1;
+        return scheduler.newCard(wordId, now);
+      },
+      review: (card, rating, at) => {
+        calls += 1;
+        return scheduler.review(card, rating, at);
+      },
+    };
+    const memo = memoizeScheduler(counted);
+    const events = answers();
+    expect([...replayInSteps(memo, events, 2)].length).toBeGreaterThan(0);
+    const warmed = calls;
+    const facts = { events, sessionDates: [], packs: [{ groups, unlocks: [] }], games: [] };
+    const cold = questHistory(scheduler, facts);
+    const afterWarm = questHistory(memo, facts);
+    expect(calls).toBe(warmed);
+    expect(afterWarm.statesUp).toEqual(cold.statesUp);
+    expect(afterWarm.wordsLearned).toEqual(cold.wordsLearned);
   });
 });

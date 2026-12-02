@@ -14,6 +14,7 @@ import type { StoredWord } from '@/data/word-repository';
 import { loadPartsSky } from '@/features/constellation/load-parts-sky';
 import type { PartsSky } from '@/features/constellation/parts-sky';
 import { loadCompleted } from '@/features/quests/load-completed';
+import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { giveFeedback } from '@/ui/feedback';
@@ -236,6 +237,8 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
     state.skyBefore = await readSky(db);
+    // A session reached without passing Home still has its results' history worked out while it is played.
+    warmQuestHistory(db);
     setSession(next);
     advance();
   }, [db, plan, advance]);

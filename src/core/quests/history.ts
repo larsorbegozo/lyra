@@ -45,6 +45,26 @@ export interface QuestHistory {
   cards: ReadonlyMap<string, readonly { date: string; card: CardState }[]>;
 }
 
+/** The word's card after this answer, from the card it had before (null for its first answer). */
+const cardAfter = (scheduler: Scheduler, event: ReviewEvent, before: CardState | null) =>
+  replayEvents(scheduler, [event], new Map(before ? [[event.wordId, before]] : [])).get(event.wordId);
+
+/**
+ * Replays every rated answer the way `questHistory` does, handing control back after each `step` answers so a caller can
+ * do it between frames. Through a memoizing scheduler (`memoizeScheduler`), the `questHistory` that follows finds all of
+ * it worked out already.
+ */
+export function* replayInSteps(scheduler: Scheduler, events: readonly ReviewEvent[], step: number): Generator<void> {
+  const cards = new Map<string, CardState>();
+  let answered = 0;
+  for (const event of events.filter(isRated).sort(compareEvents)) {
+    const after = cardAfter(scheduler, event, cards.get(event.wordId) ?? null);
+    if (after !== undefined) cards.set(event.wordId, after);
+    answered += 1;
+    if (answered % step === 0) yield;
+  }
+}
+
 const latest = (dates: readonly string[]) => dates.reduce((a, b) => (a > b ? a : b), '');
 
 /** When the first of these words was answered, as `keyState` reads it, counting only answers dated before `before`. */
@@ -110,7 +130,7 @@ export function questHistory(scheduler: Scheduler, facts: QuestFacts): QuestHist
     const log = cards.get(wordId) ?? [];
     cards.set(wordId, log);
     const before = log.at(-1)?.card ?? null;
-    const after = replayEvents(scheduler, [event], new Map(before ? [[wordId, before]] : [])).get(wordId);
+    const after = cardAfter(scheduler, event, before);
     if (after === undefined) continue;
     log.push({ date, card: after });
     // Meeting a word is its own count, so leaving Nueva is not also moving up.

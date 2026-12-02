@@ -1,4 +1,5 @@
 import { router, Stack } from 'expo-router';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -7,6 +8,7 @@ import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import { SkyCard, useSkyCard } from '@/features/constellation/sky-card';
 import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
+import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
@@ -73,6 +75,8 @@ function HomeContent() {
   const repaso = useRepasoWords(db);
   const run = useRunRecord(db);
   const offer = usePlacementOffer(db);
+  // The first session's results need every card worked out; this does it while Home is open, a little at a time.
+  useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
   // else Home comes to load belongs in this list.
   useRevealApp([next, today, keysLoaded, skyCard, repaso, run, offer].every((piece) => piece.status !== 'loading'));
