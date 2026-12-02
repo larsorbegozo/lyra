@@ -19,6 +19,9 @@ import { ThemedText } from '@/ui/themed-text';
 import { Avatar } from './avatar';
 import { avatarDrawing } from './avatar-drawing';
 
+const GRID_COLUMNS = 3;
+const CHOICE_RING = 3;
+
 /** What a screen reader calls a choice: "Tu inicial" first, then the constellations by their place in the grid. */
 const label = (t: TFunction, key: AvatarKey) =>
   key === 'auto' ? t('profile.initial') : t('profile.constellation', { number: AVATAR_KEYS.indexOf(key) });
@@ -30,6 +33,8 @@ const label = (t: TFunction, key: AvatarKey) =>
 export function ProfileEditScreen() {
   const { t } = useTranslation();
   const { colors, size } = useTheme();
+  // Three choices a row, so nine make three even rows.
+  const choiceSide = size.avatarGrid + 2 * (space.s1 + CHOICE_RING);
   const { db } = useDatabase();
   const email = useSignedInEmail();
   const [draft, setDraft] = useState<{ name: string; avatar: AvatarKey } | null>(null);
@@ -63,7 +68,19 @@ export function ProfileEditScreen() {
           <View style={styles.preview}>
             <Avatar drawing={avatarDrawing(draft.avatar, draft.name, email)} size={size.avatarLg} ring />
           </View>
-          <View style={styles.grid}>
+          <TextField
+            label={t('profile.name')}
+            value={draft.name}
+            onChangeText={(name) => setDraft({ ...draft, name: [...name].slice(0, PROFILE_NAME_MAX).join('') })}
+            maxLength={PROFILE_NAME_MAX}
+            returnKeyType="done"
+            onSubmitEditing={save}
+            autoComplete="off"
+          />
+          <ThemedText variant="caption" color="textMuted" style={styles.count}>
+            {t('profile.nameCount', { count: cleanProfileName(draft.name).length, max: PROFILE_NAME_MAX })}
+          </ThemedText>
+          <View style={[styles.grid, { width: GRID_COLUMNS * choiceSide + (GRID_COLUMNS - 1) * space.s4 }]}>
             {AVATAR_KEYS.map((key) => {
               const chosen = key === draft.avatar;
               return (
@@ -83,18 +100,6 @@ export function ProfileEditScreen() {
               );
             })}
           </View>
-          <TextField
-            label={t('profile.name')}
-            value={draft.name}
-            onChangeText={(name) => setDraft({ ...draft, name: [...name].slice(0, PROFILE_NAME_MAX).join('') })}
-            maxLength={PROFILE_NAME_MAX}
-            returnKeyType="done"
-            onSubmitEditing={save}
-            autoComplete="off"
-          />
-          <ThemedText variant="caption" color="textMuted" style={styles.count}>
-            {t('profile.nameCount', { count: cleanProfileName(draft.name).length, max: PROFILE_NAME_MAX })}
-          </ThemedText>
           <Button variant="primary" label={t('profile.save')} onPress={save} />
         </>
       )}
@@ -105,8 +110,8 @@ export function ProfileEditScreen() {
 
 const styles = StyleSheet.create({
   preview: { alignItems: 'center', paddingVertical: space.s2 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'center', gap: space.s4 },
   // The ring sits just outside the avatar, so a chosen one is told by shape and not by color alone.
-  choice: { padding: space.s1, borderWidth: 3 },
+  choice: { padding: space.s1, borderWidth: CHOICE_RING },
   count: { alignSelf: 'flex-end' },
 });

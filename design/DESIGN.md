@@ -1735,11 +1735,13 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   5. **Más:** Prueba de nivel (`/level`) and Créditos (`/credits`).
   The version number is a `caption` centered under the last card.
 - **The editing sheet** opens over the screen like the language menu (§14): a `radiusXl` top-cornered sheet at `elevation2`
-  on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then a grid of nine 64dp
-  avatars (four a row, 12dp apart): "Tu inicial" first (the automatic one, below), then the eight constellations,
-  with the chosen one outlined by a 3dp `primary` ring, then the "Nombre" field (a `TextField`, up to
-  20 characters with a counter, trimmed, never empty) and a `primary` "Guardar" button. Choosing an avatar previews at
-  once; nothing is saved until "Guardar", and closing the sheet drops the change. A name that is empty saves as nothing
+  on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then the "Nombre"
+  field (a `TextField`, up to 20 characters, with a counter under it, trimmed), then a grid of nine 52dp avatars (three
+  a row, 16dp apart, so nine make three even rows): "Tu inicial" first (the automatic one, below), then the eight
+  constellations, the chosen one outlined by a 3dp `primary` ring, and last a `primary` "Guardar" button. The name sits
+  above the grid so the preview and the field stay in view while the keyboard is up (seen in the simulator, 1 December
+  2026: with the grid first, the preview scrolled away). Choosing an avatar previews at once; nothing is saved until
+  "Guardar" or the keyboard's done key, and closing the sheet drops the change. A name that is empty saves as nothing
   and the header shows "Tú".
 - **Avatars (changed 1 December 2026, Lars's idea: the default is the learner's initial made of stars; sketch updated):**
   drawn in Skia (§12), a disc in one of the eight category `tile` tones with stars joined by lines in `onTile`; no art
@@ -1758,8 +1760,9 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   - **What is stored** is `auto` (until the learner chooses) or a constellation key (`constellation-3`), never pixels, a
     letter or an address. A key no longer known falls back to `auto`. The address is read on the phone only to find the
     letter and goes nowhere new.
-  - **Small sizes:** at 36dp (Home's button) the lines between stars are dropped and the letter is drawn as 3 to 5 larger
-    stars with a thicker stroke; checked on the A22 before it ships (open, §16).
+  - **Small sizes:** at 40dp and under (Inicio's button, 36dp) the lines stay but get thicker (6.5 of the 100-unit
+    disc, against 2.4) and the stars a little smaller, so a letter reads as a letter. Seen in the simulator on 1 December
+    2026: dropping the lines and enlarging the stars made the W an unreadable clump. Still to check on the A22 (§16).
   Avatars never mean anything: no level, no league, no reward.
 - **Built first (1 December 2026, before the rest of Perfil):** the avatar, the name, the editing sheet and Home's button are
   in; Perfil shows the avatar and name at its top (opening the sheet) over the three buttons it has today, until the
