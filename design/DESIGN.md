@@ -1429,8 +1429,11 @@ A22 5G at the largest font size.
 - **Copy (es):** the game's name "Escucha y escribe" (`exercise.listenType`); the prompt "Escribe lo que oyes."; the
   button's label for screen readers "Escuchar la palabra otra vez"; "Suena igual, pero buscamos otra palabra". The
   rest ("Comprobar", "No lo sé", "Casi", "Ahora no puedo escuchar", the feedback) is shared with the two games it joins.
-- **Build:** one pull request: the `listen-type` folder (round, board, game definition, tests), the progress field and
-  its query, the registry line, the Spanish strings, `CLAUDE.md`'s list of games, and screenshots from the A22 5G.
+- **Build:** one pull request: the `listen-type` folder (round, game definition, tests), the progress field and its
+  query, the registry line, the Spanish strings, `CLAUDE.md`'s list of games, and screenshots from the A22 5G. The two
+  typing games share one board: Escribe la palabra's state (`submitTyped`, `giveUp`, `hintsUsed`), field, buttons,
+  keyboard following and feedback become one typing board that each game gives its prompt (the translation, or the
+  `AudioButton`) and its alternatives with their notice. Never a copy of `type-word-board.tsx`.
 
 ### Contrarreloj (timed practice; decided by Lars, 29 November 2026; built; the Recarga values are first guesses)
 
