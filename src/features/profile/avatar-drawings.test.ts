@@ -1,14 +1,16 @@
 import { categoryColorKeys } from '@/ui/theme';
 
+import { CONSTELLATION_AVATARS } from './constellation-avatars';
 import { LETTER_GLYPHS, NEUTRAL_GLYPH } from './letter-glyphs';
-import type { LetterGlyph } from './letter-glyphs';
+import type { StarDrawing } from './letter-glyphs';
 
-const ALL: readonly (readonly [string, LetterGlyph])[] = [
+const ALL: readonly (readonly [string, StarDrawing])[] = [
   ...Object.entries(LETTER_GLYPHS),
   ['neutral', NEUTRAL_GLYPH],
+  ...Object.entries(CONSTELLATION_AVATARS),
 ];
 
-describe('letter glyphs', () => {
+describe('avatar drawings', () => {
   it('draws A to Z and the Ñ', () => {
     const wanted = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'];
     expect(Object.keys(LETTER_GLYPHS).sort()).toEqual([...wanted].sort());
@@ -18,10 +20,10 @@ describe('letter glyphs', () => {
     expect(glyph.stars.length).toBeGreaterThanOrEqual(3);
     expect(glyph.stars.length).toBeLessThanOrEqual(10);
     for (const [x, y] of glyph.stars) {
-      expect(x).toBeGreaterThanOrEqual(24);
-      expect(x).toBeLessThanOrEqual(76);
-      expect(y).toBeGreaterThanOrEqual(16);
-      expect(y).toBeLessThanOrEqual(84);
+      expect(x).toBeGreaterThanOrEqual(14);
+      expect(x).toBeLessThanOrEqual(86);
+      expect(y).toBeGreaterThanOrEqual(14);
+      expect(y).toBeLessThanOrEqual(86);
     }
   });
 

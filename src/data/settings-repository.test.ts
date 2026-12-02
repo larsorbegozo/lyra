@@ -1,6 +1,10 @@
 import { migrate } from './migrate';
 import {
+  cleanProfileName,
   loadPreferences,
+  loadProfile,
+  PROFILE_NAME_MAX,
+  saveProfile,
   loadSessionSize,
   loadStartingGroupIds,
   loadThemeChoice,
@@ -88,5 +92,33 @@ describe('preferences', () => {
     expect(await loadPreferences(db)).toEqual({ listeningGames: true, haptics: false, sounds: true, newWordAudio: true });
     await savePreference(db, 'haptics', true, now);
     expect((await loadPreferences(db)).haptics).toBe(true);
+  });
+});
+
+describe('profile', () => {
+  it('is an automatic avatar and no name until the learner chooses', async () => {
+    expect(await loadProfile(await database())).toEqual({ name: '', avatar: 'auto' });
+  });
+
+  it('keeps the latest name and avatar', async () => {
+    const db = await database();
+    await saveProfile(db, { name: 'Ana', avatar: 'constellation-3' }, now);
+    await saveProfile(db, { name: 'Lars', avatar: 'constellation-5' }, now);
+    expect(await loadProfile(db)).toEqual({ name: 'Lars', avatar: 'constellation-5' });
+  });
+
+  it('trims the name and cuts it at the longest, without splitting a character', async () => {
+    const db = await database();
+    await saveProfile(db, { name: `  ${'😀'.repeat(PROFILE_NAME_MAX + 5)}  `, avatar: 'auto' }, now);
+    expect((await loadProfile(db)).name).toBe('😀'.repeat(PROFILE_NAME_MAX));
+    expect(cleanProfileName('   ')).toBe('');
+  });
+
+  it('reads an avatar this version does not know as the automatic one', async () => {
+    const db = await database();
+    await db.runAsync("INSERT INTO local_settings (key, value, updated_at) VALUES ('profile_avatar', 'constellation-99', ?)", [
+      now.toISOString(),
+    ]);
+    expect((await loadProfile(db)).avatar).toBe('auto');
   });
 });

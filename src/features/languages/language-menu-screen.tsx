@@ -1,33 +1,23 @@
 import { router } from 'expo-router';
 import { useCallback } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { scheduleOnRN } from 'react-native-worklets';
 import type { TFunction } from 'i18next';
 
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
+import { BottomSheet } from '@/ui/bottom-sheet';
 import { FitText } from '@/ui/fit-text';
 import { Flag } from '@/ui/flag';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
-import { slideUpSoft } from '@/ui/sheet-motion';
-import { radius, screenGutter, space, spring, stackedFontScale, useTheme } from '@/ui/theme';
+import { radius, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { loadLanguageMenu } from './language-menu';
 import type { StartedLanguage } from './language-menu';
 import { languageName, languageTitle } from './language-name';
 import type { UpcomingLanguage } from './upcoming-languages';
-
-/** How far down, in dp, the sheet must be dragged to close, or how fast. */
-const CLOSE_DISTANCE = 120;
-const CLOSE_VELOCITY = 800;
-/** Movement before a drag starts, so a tap on the top of the sheet stays a tap. */
-const DRAG_START = 8;
 
 const close = () => router.back();
 
@@ -105,100 +95,49 @@ function UpcomingRow({ language }: { language: UpcomingLanguage }) {
 
 /**
  * The language menu (design/DESIGN.md §14, Language menu): a sheet over Inicio with the language being learned and the
- * languages still to come. It closes with a drag down on its handle, a tap on the scrim, Android back, or the current
- * language.
+ * languages still to come. It closes like any `BottomSheet`, or with the current language.
  */
 export function LanguageMenuScreen() {
   const { t } = useTranslation();
-  const { colors, size } = useTheme();
   const { db } = useDatabase();
-  const insets = useSafeAreaInsets();
-  const reduceMotion = useReducedMotion();
   const load = useCallback(() => loadLanguageMenu(db), [db]);
   const loaded = useFocusLoad(load, 'The language menu');
-  const drag = useSharedValue(0);
-
-  const pan = usePanGesture({
-    activeOffsetY: DRAG_START,
-    onUpdate: ({ translationY }) => {
-      'worklet';
-      drag.set(Math.max(0, translationY));
-    },
-    onDeactivate: ({ translationY, velocityY, canceled }) => {
-      'worklet';
-      if (!canceled && (translationY > CLOSE_DISTANCE || velocityY > CLOSE_VELOCITY)) scheduleOnRN(close);
-      else drag.set(withSpring(0, spring.settle));
-    },
-  });
-  const dragStyle = useAnimatedStyle(() => ({ transform: [{ translateY: drag.get() }] }));
-
   const menu = loaded.status === 'ready' ? loaded.data : null;
 
   return (
-    <View style={styles.screen}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('languageMenu.close')}
-        onPress={close}
-        style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]}
-      />
-      <Animated.View
-        // With reduce motion the whole screen fades in instead (the route's animation, design/DESIGN.md §6).
-        entering={reduceMotion ? undefined : slideUpSoft}
-        style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.s4 }, dragStyle]}
-      >
-        <GestureDetector gesture={pan}>
-          <View style={[styles.grip, { minHeight: size.touchMin }]}>
-            <View style={[styles.handle, { backgroundColor: colors.border }]} />
-          </View>
-        </GestureDetector>
-        {/* Everything scrolls, title included, so at the largest text sizes every row can still be reached. */}
-        <ScrollView contentContainerStyle={styles.list}>
-          <FitText variant="title" accessibilityRole="header">
-            {t('languageMenu.title')}
-          </FitText>
-          {menu !== null && (
+    <BottomSheet closeLabel={t('languageMenu.close')}>
+      <FitText variant="title" accessibilityRole="header">
+        {t('languageMenu.title')}
+      </FitText>
+      {menu !== null && (
+        <>
+          <ThemedText variant="body" color="textMuted">
+            {t('languageMenu.from', { language: languageName(t, menu.learnerLanguage) })}
+          </ThemedText>
+          <ThemedText variant="caption" color="textMuted" style={styles.section}>
+            {t('languageMenu.started')}
+          </ThemedText>
+          {menu.started.map((language, index) => (
+            // The current language comes first (`LanguageMenu.started`).
+            <StartedRow key={language.packId} language={language} current={index === 0} />
+          ))}
+          {menu.upcoming.length > 0 && (
             <>
-              <ThemedText variant="body" color="textMuted">
-                {t('languageMenu.from', { language: languageName(t, menu.learnerLanguage) })}
-              </ThemedText>
               <ThemedText variant="caption" color="textMuted" style={styles.section}>
-                {t('languageMenu.started')}
+                {t('languageMenu.upcoming')}
               </ThemedText>
-              {menu.started.map((language, index) => (
-                // The current language comes first (`LanguageMenu.started`).
-                <StartedRow key={language.packId} language={language} current={index === 0} />
+              {menu.upcoming.map((language) => (
+                <UpcomingRow key={language.language} language={language} />
               ))}
-              {menu.upcoming.length > 0 && (
-                <>
-                  <ThemedText variant="caption" color="textMuted" style={styles.section}>
-                    {t('languageMenu.upcoming')}
-                  </ThemedText>
-                  {menu.upcoming.map((language) => (
-                    <UpcomingRow key={language.language} language={language} />
-                  ))}
-                </>
-              )}
             </>
           )}
-        </ScrollView>
-      </Animated.View>
-    </View>
+        </>
+      )}
+    </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'flex-end' },
-  sheet: {
-    maxHeight: '85%',
-    paddingHorizontal: screenGutter,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
-  },
-  // The band the sheet is dragged by: the handle, with room around it to be grabbed.
-  grip: { alignItems: 'center', justifyContent: 'center' },
-  handle: { width: space.s8, height: space.s1, borderRadius: radius.pill },
-  list: { gap: space.s1 },
   section: { marginTop: space.s3, marginBottom: space.s1, marginHorizontal: space.s1 },
   row: {
     flexDirection: 'row',

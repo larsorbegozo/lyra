@@ -597,7 +597,16 @@
     "back": "Cerrar",
     "stats": "Estadísticas",
     "account": "Cuenta",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "noName": "Tú",
+    "edit": "Editar perfil",
+    "editTitle": "Tu avatar",
+    "initial": "Tu inicial",
+    "constellation": "Constelación {{number}}",
+    "name": "Nombre",
+    "nameCount": "{{count}} de {{max}}",
+    "save": "Guardar",
+    "closeEdit": "Cerrar sin guardar"
   },
   "quests": {
     "result": {
