@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 
 import { renderThemed } from '@/ui/render-themed';
 
+import { RevealBottomContext } from '../sheet-dock';
 import { testWord } from '../test-words';
 import { ListenTypeBoard } from './listen-type-board';
 import { planDictationRound } from './round';
@@ -70,6 +71,25 @@ describe('ListenTypeBoard', () => {
     expect(onAnswer).not.toHaveBeenCalled();
     await answer('hear');
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ correct: true, hintsUsed: 0 }));
+  });
+
+  it('asks the screen to show what it says about a try, which large text leaves under the keyboard', async () => {
+    const reveal = jest.fn();
+    await renderThemed(
+      <RevealBottomContext value={reveal}>
+        <ListenTypeBoard
+          round={planDictationRound(hear)}
+          onAnswer={jest.fn()}
+          onComplete={jest.fn()}
+          onCannotListen={jest.fn()}
+          autoplayAudio={false}
+        />
+      </RevealBottomContext>,
+    );
+    await fireEvent.changeText(screen.getByLabelText('Tu respuesta'), 'here');
+    await fireEvent.press(screen.getByRole('button', { name: 'Comprobar' }));
+    await fireEvent(screen.getByText('Suena igual, pero buscamos otra palabra.'), 'layout');
+    expect(reveal).toHaveBeenCalledTimes(1);
   });
 
   it('lets the learner say they cannot listen, answering nothing', async () => {

@@ -4,8 +4,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { screenGutter, space } from '@/ui/theme';
 
-/** How the screen around a game brings the bottom of the game into view. */
-export const RevealSheetContext = createContext<() => void>(() => {});
+/**
+ * How the screen around a game brings the bottom of the game into view, for something that appeared there and could be
+ * below the fold: the feedback sheet, or what a typing game says about a try.
+ */
+export const RevealBottomContext = createContext<() => void>(() => {});
 
 /**
  * Keeps a game's feedback sheet at the bottom of the screen, past the padding the screen puts around a game. At large
@@ -13,7 +16,7 @@ export const RevealSheetContext = createContext<() => void>(() => {});
  * "Seguir" is never left below the fold (design/DESIGN.md §11).
  */
 export function SheetDock({ children }: { children: ReactNode }) {
-  const reveal = useContext(RevealSheetContext);
+  const reveal = useContext(RevealBottomContext);
   return (
     <View style={styles.dock} onLayout={reveal}>
       {children}

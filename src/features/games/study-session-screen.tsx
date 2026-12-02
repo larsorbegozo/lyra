@@ -21,7 +21,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { KeyboardScreen } from './keyboard-screen';
 import { ResultsFlow } from './results-flow';
 import type { SessionPlan } from './session-runner';
-import { RevealSheetContext } from './sheet-dock';
+import { RevealBottomContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -66,7 +66,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
 
   const scroll = useRef<ScrollViewInstance>(null);
   const reduceMotion = useReducedMotion();
-  const revealSheet = useCallback(() => scroll.current?.scrollToEnd({ animated: !reduceMotion }), [reduceMotion]);
+  const revealBottom = useCallback(() => scroll.current?.scrollToEnd({ animated: !reduceMotion }), [reduceMotion]);
   // Keys the scroll view, so each exercise starts at the top even when the one before ended scrolled to its feedback.
   const step = phase.kind === 'play' ? phase.roundNumber : phase.kind === 'intro' ? phase.card.id : phase.kind;
 
@@ -137,14 +137,14 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
 
         {phase.kind === 'play' && (
           <Animated.View key={phase.roundNumber} entering={enter} style={styles.round}>
-            <RevealSheetContext value={revealSheet}>
+            <RevealBottomContext value={revealBottom}>
               {phase.round.render({
                 onResult: study.onResult,
                 onComplete: study.onRoundComplete,
                 onCannotListen: study.onCannotListen,
                 autoplayAudio: study.newWordAudio,
               })}
-            </RevealSheetContext>
+            </RevealBottomContext>
           </Animated.View>
         )}
 

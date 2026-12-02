@@ -1352,6 +1352,8 @@ keyboard's done key answers; the screen gives up room to the keyboard instead of
 - **Feedback:** the correct word with the letters the learner missed underlined (never color alone), what they typed,
   and the example sentence when the pack has one. The word's recording plays once by itself (an exception to §7 here:
   hearing it closes the loop from spelling to sound).
+- A notice about a try ("Casi", "another word") scrolls into view: at large system fonts it appears below the
+  keyboard (both typing games).
 - The `FeedbackSheet` comes up at once and rides the keyboard down: the screen follows the keyboard frame by frame
   (`react-native-keyboard-controller`, approved by Lars, 30 November 2026).
 - What the learner types is never stored.

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
 import { clock } from '../clock';
 import type { BoardProps } from '../game';
-import { SheetDock } from '../sheet-dock';
+import { RevealBottomContext, SheetDock } from '../sheet-dock';
 import { TypedComparison } from './typed-comparison';
 import { giveUp, hintsUsed, startTyping, submitTyped } from './typing-round';
 import type { TypingRound, TypingState } from './typing-round';
@@ -44,6 +44,7 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
   const { t } = useTranslation();
   const clips = useWordClips();
   const { word } = round;
+  const revealBottom = useContext(RevealBottomContext);
   const isHint = recording.kind === 'hint';
   usePlayOnStart(clips.play, isHint ? null : audioSource(word.packId, word.audio));
   const [shownAt] = useState(clock);
@@ -87,8 +88,9 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
             returnKeyType="done"
             submitBehavior="submit"
           />
+          {/* At large system fonts the notice appears below the keyboard, so it asks to be shown. */}
           {state.notice !== null && (
-            <ThemedText variant="bodyStrong" accessibilityLiveRegion="polite">
+            <ThemedText variant="bodyStrong" accessibilityLiveRegion="polite" onLayout={revealBottom}>
               {t(state.notice === 'almost' ? 'typing.almost' : otherWordNotice)}
             </ThemedText>
           )}
