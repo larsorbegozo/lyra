@@ -81,7 +81,7 @@ describe('the game registry', () => {
         lastHeard,
       }).exerciseType;
     expect([heard(null), heard('listen-choose'), heard('listen-type')]).toEqual(['listen-choose', 'listen-type', 'listen-choose']);
-    expect(LISTENING_EXERCISES).toEqual(['listen-choose', 'listen-type']);
+    expect(LISTENING_EXERCISES).toEqual(['listen-type', 'listen-choose']);
   });
 
   it('lets only typing, where the word is produced from memory, earn Easy', () => {

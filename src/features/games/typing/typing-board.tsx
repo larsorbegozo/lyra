@@ -97,14 +97,14 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
             <Button
               variant="secondary"
               icon="speaker"
-              label={t('typeWord.listen')}
-              accessibilityHint={t('typeWord.listenHint')}
+              label={t('typing.listen')}
+              accessibilityHint={t('typing.listenHint')}
               onPress={listenAsHint}
             />
           )}
           <Button variant="ghost" label={t('typing.dontKnow')} onPress={() => apply(giveUp(state))} />
           {recording.kind === 'question' && (
-            <Button variant="ghost" label={t('listenType.cannot')} onPress={recording.onCannotListen} />
+            <Button variant="ghost" label={t('listening.cannot')} onPress={recording.onCannotListen} />
           )}
         </View>
       ) : (

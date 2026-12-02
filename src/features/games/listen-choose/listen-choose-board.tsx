@@ -30,7 +30,7 @@ export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen 
       </ThemedText>
       <View style={styles.listen}>{audio !== null && <AudioButton {...audio} large />}</View>
       <ChoiceOptions options={round.options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />
-      {choice.outcome === null && <Button variant="ghost" label={t('listenChoose.cannot')} onPress={onCannotListen} />}
+      {choice.outcome === null && <Button variant="ghost" label={t('listening.cannot')} onPress={onCannotListen} />}
       <ChoiceFeedback word={word} choice={choice} onContinue={onComplete} />
     </View>
   );

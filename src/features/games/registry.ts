@@ -13,8 +13,8 @@ import { wordMatch } from './word-match/game';
  */
 export const GAMES: readonly Game[] = [
   quickCheck,
-  listenChoose,
   listenType,
+  listenChoose,
   typeWord,
   chooseMeaning,
   completeSentence,

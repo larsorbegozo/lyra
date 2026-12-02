@@ -7,7 +7,7 @@ import { planDictationRound } from './round';
 
 /**
  * Escucha y escribe (design/DESIGN.md §14): production by ear, one word per round. It takes turns with Escucha y elige
- * over the words ready to be heard: it has those last heard there.
+ * over the words ready to be heard: it has those last heard there, so it comes first in the registry.
  */
 export const listenType = defineGame<TypingRound>({
   exerciseType: 'listen-type',

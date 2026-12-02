@@ -1367,12 +1367,12 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 (`audioHero`), always filled with `primarySoft`.
 
 - **Used for:** listening is harder than reading, so it only reviews words the learner has shown they can write: the
-  card is in `review` and the word's last stored answer is a correct Escribe la palabra with no hint. It comes first in
-  the registry. Never new words or retries. A word with no recording is never used.
+  card is in `review` and the word's last stored answer is a correct Escribe la palabra with no hint. The listening
+  games come first in the registry. Never new words or retries. A word with no recording is never used.
   - So a well-known word alternates: written, then heard, then written again. A wrong answer here is rated like any
     other, and the word has to be written correctly again before it is heard again.
   - It shares those words with Escucha y escribe (below): a word gets this game unless its latest answer by ear was
-    this game, so the two take turns, and a word heard for the first time is heard with options.
+    this one (then it is typed), so the two take turns, and a word heard for the first time is heard with options.
 - **Distractors:** the same rules as Elige el significado, plus the meaning of a word that sounds like the one played is
   never an option ("here" never sits next to the translation of "hear"). Which words sound alike is data in the word
   pack, so it holds for any language pair.
@@ -1404,8 +1404,7 @@ A22 5G at the largest font size.
   - "Latest answer by ear" is the word's latest study answer from a game that needs listening, read from events like
     `lastAnswer` (a new field of the word's progress, no migration). Which games need listening is what the registry
     says (`needsListening`), so the data layer never names a game.
-  - In the registry it sits next to Escucha y elige, before Escribe la palabra. The two take disjoint words, so their
-    order between them does not matter.
+  - In the registry it comes just before Escucha y elige, which takes the rest of the words ready to be heard.
 - **Sound:** the recording plays once when the round starts and again on each tap of the button, as often as the
   learner likes; replaying is not a hint (Lars, 2 December 2026). It plays whatever "Audio de palabras nuevas" says,
   since the recording is the question (§7, as in Escucha y elige).

@@ -1,22 +1,12 @@
 import { testWord } from '../test-words';
-import { planTypingRound } from '../type-word/round';
 import { markMisses } from './mark-misses';
-import { giveUp, hintsUsed, startTyping, submitTyped } from './typing-round';
+import { giveUp, hintsUsed, startTyping, submitTyped, typingRound } from './typing-round';
 import type { TypingState } from './typing-round';
 
 const take = testWord('take', 'receive', ['recibir']);
-const get = testWord('get', 'obtain', ['recibir']);
-const elsewhere = { ...testWord('x', 'gain', ['recibir']), packId: 'fr:es' };
-const round = planTypingRound(take, [take, get, elsewhere]);
+const round = typingRound(take, ['receive', 'obtain']);
 const typing = (...answers: string[]): TypingState =>
   answers.reduce((state, typed) => submitTyped(round, state, typed), startTyping);
-
-describe('planTypingRound', () => {
-  it('takes the language and the other answers from the word\'s own pack', () => {
-    expect(round.targetLanguage).toBe('en');
-    expect(round.alternatives).toEqual(['receive', 'obtain']);
-  });
-});
 
 describe('a typing round', () => {
   it('is right with no hint when the word is typed at once', () => {
@@ -73,7 +63,7 @@ describe('markMisses', () => {
 });
 
 it('takes a verb typed with or without its "to"', () => {
-  const round = planTypingRound({ ...testWord('eat'), citationForm: 'to eat' }, []);
+  const round = typingRound({ ...testWord('eat'), citationForm: 'to eat' }, []);
   for (const typed of ['eat', 'to eat']) expect(submitTyped(round, startTyping, typed).outcome).toBe('correct');
 });
 

@@ -195,7 +195,9 @@
     "themeDark": "Oscuro"
   },
   "listenChoose": {
-    "prompt": "¿Qué significa lo que oyes?",
+    "prompt": "¿Qué significa lo que oyes?"
+  },
+  "listening": {
     "cannot": "Ahora no puedo escuchar"
   },
   "completeSentence": {
@@ -206,20 +208,19 @@
     "field": "Tu respuesta",
     "check": "Comprobar",
     "dontKnow": "No lo sé",
+    "listen": "Escuchar",
+    "listenHint": "Cuenta como pista",
     "almost": "Casi. Revisa cómo se escribe e inténtalo otra vez.",
     "youTyped": "Escribiste: {{answer}}"
   },
   "typeWord": {
     "prompt": "Escribe la palabra.",
-    "listen": "Escuchar",
-    "listenHint": "Cuenta como pista",
     "otherWord": "Correcto, pero buscamos otra palabra."
   },
   "listenType": {
     "prompt": "Escribe lo que oyes.",
     "replay": "Escuchar la palabra otra vez",
-    "soundsAlike": "Suena igual, pero buscamos otra palabra.",
-    "cannot": "Ahora no puedo escuchar"
+    "soundsAlike": "Suena igual, pero buscamos otra palabra."
   },
   "study": {
     "loading": "Preparando tu sesión…",
