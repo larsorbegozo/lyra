@@ -7,6 +7,7 @@ import type { TFunction } from 'i18next';
 import { AVATAR_KEYS, cleanProfileName, loadProfile, PROFILE_NAME_MAX, saveProfile } from '@/data/settings-repository';
 import type { AvatarKey } from '@/data/settings-repository';
 import { useSignedInEmail } from '@/features/auth/use-signed-in-email';
+import { requestSync } from '@/features/sync/syncer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { BottomSheet } from '@/ui/bottom-sheet';
 import { Button } from '@/ui/button';
@@ -50,7 +51,11 @@ export function ProfileEditScreen() {
   const save = () => {
     if (draft === null) return;
     saveProfile(db, draft, new Date()).then(
-      () => router.back(),
+      () => {
+        // To the account, when someone is signed in.
+        requestSync();
+        router.back();
+      },
       (error: unknown) => {
         console.error('The profile could not be saved.', error);
         setFailed(true);

@@ -3,6 +3,7 @@ import {
   cleanProfileName,
   loadPreferences,
   loadProfile,
+  loadProfileRecord,
   PROFILE_NAME_MAX,
   saveProfile,
   loadSessionSize,
@@ -112,6 +113,13 @@ describe('profile', () => {
     await saveProfile(db, { name: `  ${'😀'.repeat(PROFILE_NAME_MAX + 5)}  `, avatar: 'auto' }, now);
     expect((await loadProfile(db)).name).toBe('😀'.repeat(PROFILE_NAME_MAX));
     expect(cleanProfileName('   ')).toBe('');
+  });
+
+  it('knows when it was chosen, and that nothing was before', async () => {
+    const db = await database();
+    expect(await loadProfileRecord(db)).toBeNull();
+    await saveProfile(db, { name: 'Ana', avatar: 'auto' }, now);
+    expect(await loadProfileRecord(db)).toEqual({ profile: { name: 'Ana', avatar: 'auto' }, updatedAt: now.toISOString() });
   });
 
   it('reads an avatar this version does not know as the automatic one', async () => {

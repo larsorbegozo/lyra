@@ -1776,10 +1776,14 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   20dp and wrap to two rows at the largest font. Seen in the simulator in both themes; the A22 is still to check.
 - **Where it shows:** Home's avatar button (§13) draws the chosen avatar at 36dp in place of the person icon, and Ligas
   and Comunidad will use the same one when they exist.
-- **Storage:** the key and the name are choices of this phone (`local_settings`, like the others) and are written to the
-  account when signed in so they come back on another phone. A name is personal data: `legal/pages/privacy.html` is
-  updated in the same pull request that builds this (a new field synced to the server), and no one else sees it until
-  Ligas or Comunidad exist, where the visibility is decided then.
+- **Storage and sync (built 2 December 2026):** the key and the name are choices of this phone (`local_settings`, like the
+  others) and, while signed in, they are kept in the account's `profiles` row (one row per account, with the time the
+  choice was made) so they come back on another phone. The later choice wins: a phone that never chose takes the
+  account's, an account with none takes the phone's, and what is taken from the server keeps its time so it is not sent
+  back. It runs with the other syncs and right after "Guardar". A name is personal data, so `legal/pages/privacy.html`
+  says so (it replaces the line that said Lyra collects no name), the deletion page lists the profile, and the terms
+  version moved to 2 December 2026. Nobody else sees a name or an avatar until Ligas or Comunidad exist, where the
+  visibility is decided then. Erasing this phone after deleting the account also erases them.
 - **Phase 2, own photo (decided by Lars, 1 December 2026, later):** a ninth circle, "Foto", chooses a picture from the
   gallery. It needs `expo-image-picker` (Lars approves the dependency first), a Supabase Storage bucket with RLS, a size
   and shape limit (square crop, resized on the phone before upload), a privacy policy update and a decision on moderation
