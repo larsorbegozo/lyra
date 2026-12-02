@@ -250,4 +250,18 @@ describe('KeyListScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Entendido' }));
     await waitFor(() => expect(screen.queryByText('Cada parte que terminas te da una llave.')).toBeNull());
   });
+
+  it('spends one key however many times it is pressed, or whichever part is chosen meanwhile', async () => {
+    const db = await database();
+    await chooseSuggested(db);
+    await learn(db, firstPart.wordIds.slice(0, needed));
+    await renderThemed(<KeyListScreen />);
+
+    const button = await screen.findByRole('button', { name: 'Abrir con 1 llave' });
+    await Promise.all([fireEvent.press(button), fireEvent.press(button), fireEvent.press(button)]);
+    await waitFor(() => expect(router.replace).toHaveBeenCalledTimes(1));
+    // One key, one part: the rest of the presses opened nothing and spent nothing.
+    expect((await sources(db)).filter((row) => row.source === 'key')).toHaveLength(1);
+    expect((await loadKeyState(db, packId)).keys).toBe(0);
+  });
 });

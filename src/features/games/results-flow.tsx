@@ -8,6 +8,7 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { ReminderOffer } from '@/features/reminders/reminder-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
+import { usePressGate } from '@/ui/press-gate';
 import { duration } from '@/ui/theme';
 
 import { hasCompleted, MissionsScreen } from './missions-screen';
@@ -38,6 +39,8 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
   const { t } = useTranslation();
   const { db } = useDatabase();
   const [seen, setSeen] = useState({ streak: false, missions: false });
+  // One tap per screen: a second, meant for a slow first one, must not land on the next screen's button (usePressGate).
+  const gate = usePressGate();
   const { day, completed } = phase;
 
   if (day?.firstOfDay === true && !seen.streak) {
@@ -45,12 +48,14 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
       <StreakScreen
         day={day}
         offer={<ReminderOffer db={db} />}
-        onContinue={() => setSeen((now) => ({ ...now, streak: true }))}
+        onContinue={gate(() => setSeen((now) => ({ ...now, streak: true })))}
       />
     );
   }
   if (hasCompleted(completed) && !seen.missions) {
-    return <MissionsScreen completed={completed} onContinue={() => setSeen((now) => ({ ...now, missions: true }))} />;
+    return (
+      <MissionsScreen completed={completed} onContinue={gate(() => setSeen((now) => ({ ...now, missions: true })))} />
+    );
   }
   return (
     <Animated.View entering={enter} style={styles.results}>
@@ -66,15 +71,15 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
         actions={
           onContinue !== undefined ? (
             <Action>
-              <Button large variant="primary" label={t('study.continue')} onPress={onContinue} />
+              <Button large variant="primary" label={t('study.continue')} onPress={gate(onContinue)} />
             </Action>
           ) : (
             <>
               <Action>
-                <Button large variant="secondary" label={moreLabel} onPress={onMore} />
+                <Button large variant="secondary" label={moreLabel} onPress={gate(onMore)} />
               </Action>
               <Action>
-                <Button large variant="primary" label={t('study.done')} onPress={onClose} />
+                <Button large variant="primary" label={t('study.done')} onPress={gate(onClose)} />
               </Action>
             </>
           )
