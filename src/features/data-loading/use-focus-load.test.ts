@@ -1,5 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react-native';
 
+import { notifySyncFinished } from '@/features/sync/syncer';
+
 import { useFocusLoad } from './use-focus-load';
 
 jest.mock('expo-router', () => {
@@ -56,5 +58,24 @@ describe('useFocusLoad', () => {
     await waitFor(() =>
       expect(result.current).toEqual({ status: 'ready', data: { days: new Map([['2026-01-01', 2]]) } }),
     );
+  });
+
+  it('reads again when a sync ends while the screen is in view, and shows what it brought', async () => {
+    let stored = 'old';
+    const load = jest.fn(async () => stored);
+    const { result } = await renderHook(() => useFocusLoad(load, 'The profile'));
+    await waitFor(() => expect(result.current).toEqual({ status: 'ready', data: 'old' }));
+    stored = 'restored';
+    notifySyncFinished();
+    await waitFor(() => expect(result.current).toEqual({ status: 'ready', data: 'restored' }));
+  });
+
+  it('stops listening for syncs once the screen is gone', async () => {
+    const load = jest.fn().mockResolvedValue('a');
+    const { unmount } = await renderHook(() => useFocusLoad(load, 'The letter'));
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+    await unmount();
+    notifySyncFinished();
+    expect(load).toHaveBeenCalledTimes(1);
   });
 });
