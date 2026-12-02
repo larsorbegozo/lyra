@@ -1747,7 +1747,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   - **Tu inicial (the default, "automatic").** The first letter of the name drawn as a constellation: 5 to 9 stars on the
     strokes of the letter, joined by lines so the letter reads. Which letter: the first of the name; with no name, the
     first of the part of the signed-in address before the `@`; with neither, the neutral avatar (one large star with two
-    small ones). Case and accents are ignored (Á is A); the Ñ is its own glyph, the N with an extra star above. A first
+    small ones). Case and accents are ignored (Á is A); the Ñ is its own glyph, the N with a small arc of three stars above. A first
     character with no glyph (a digit, an emoji, a letter of a script not drawn yet) makes the name's next letter count;
     none at all gives the neutral avatar. It follows the name: changing "Lars" to "Ana" changes L to A.
   - **The eight constellations,** 3 to 5 stars each, chosen by hand.
@@ -1904,8 +1904,8 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
-- Perfil avatars (§14 Profile): check on the A22 that the letter constellations read at 36dp on Home; draw the 27 glyphs
-  (A to Z and Ñ) once the sketch's L, A, Ñ and M are approved.
+- Perfil avatars (§14 Profile): check on the A22 that the letter constellations read at 36dp on Home; approve the 27 glyphs
+  (A to Z and Ñ, drawn 1 December 2026 in `src/features/profile/letter-glyphs.ts`).
 - Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
