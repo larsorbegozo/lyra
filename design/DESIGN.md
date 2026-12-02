@@ -1409,7 +1409,7 @@ A22 5G at the largest font size.
 - **Sound:** the recording plays once when the round starts and again on each tap of the button, as often as the
   learner likes; replaying is not a hint (Lars, 2 December 2026). It plays whatever "Audio de palabras nuevas" says,
   since the recording is the question (§7, as in Escucha y elige).
-- **Checking:** exactly Escribe la palabra's rules (`type-word/answer-check.ts`): case, spaces and apostrophe style
+- **Checking:** exactly Escribe la palabra's rules (`typing/answer-check.ts`): case, spaces and apostrophe style
   ignored, the citation prefix ("to ") optional, and one **"Casi"** for one typo in a word of 5 characters or more or
   for missing or wrong marks. Right on the second try counts as correct with one hint (Hard); anything else is wrong
   (Again). "No lo sé" counts as wrong. There is no "Escuchar" hint here: the recording is the question.
