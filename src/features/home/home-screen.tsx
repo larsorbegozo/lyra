@@ -7,6 +7,7 @@ import type { TFunction } from 'i18next';
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import { SkyCard, useSkyCard } from '@/features/constellation/sky-card';
 import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
+import { LanguageSwitch, useCurrentLanguage } from '@/features/languages/language-switch';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -72,6 +73,7 @@ function HomeContent() {
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
   const skyCard = useSkyCard(db);
+  const language = useCurrentLanguage(db);
   const repaso = useRepasoWords(db);
   const run = useRunRecord(db);
   const offer = usePlacementOffer(db);
@@ -79,16 +81,14 @@ function HomeContent() {
   useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
   // else Home comes to load belongs in this list.
-  useRevealApp([next, today, keysLoaded, skyCard, repaso, run, offer].every((piece) => piece.status !== 'loading'));
+  useRevealApp([next, today, keysLoaded, skyCard, language, repaso, run, offer].every((piece) => piece.status !== 'loading'));
   const number = new Intl.NumberFormat(i18n.language);
 
   const sky = (
     <>
       <View style={styles.brand}>
-        <View style={styles.brandRow}>
-          <ThemedText variant="display" accessibilityRole="header">
-            {APP_NAME}
-          </ThemedText>
+        <View style={styles.headerRow}>
+          <LanguageSwitch loaded={language} />
           {/* The keys sit next to the streak while there is one to hold or earn (design/DESIGN.md §9). */}
           <View style={styles.chips}>
             {keys !== null && keys.chip && (
@@ -119,6 +119,9 @@ function HomeContent() {
             />
           </View>
         </View>
+        <ThemedText variant="display" accessibilityRole="header">
+          {APP_NAME}
+        </ThemedText>
         <ThemedText variant="body" color="textMuted">
           {t('app.tagline')}
         </ThemedText>
@@ -182,15 +185,9 @@ function HomeContent() {
 
 const styles = StyleSheet.create({
   brand: { gap: space.s1 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2 },
-  // At large text the chips go under the name instead of off the screen.
-  brandRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.s3,
-  },
+  // The language switch on the left, the chips on the right; at large text the chips wrap under it.
+  headerRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s3 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2, marginStart: 'auto' },
   learn: { gap: space.s3 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   dev: { alignItems: 'center', gap: space.s1 },

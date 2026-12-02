@@ -7,8 +7,9 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 16,
+  "version": 17,
   "title": "English essentials for Spanish speakers",
+  "flag": "us",
   "sources": [
     {
       "kind": "word-list",

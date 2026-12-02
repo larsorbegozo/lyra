@@ -62,4 +62,5 @@ export const splitWordFontScaleCaps = [1.6, 1.35, 1.15] as const;
 export const fitMinSize = {
   wordHero: 28,
   display: 20,
+  title: 18,
 } as const satisfies Partial<Record<TextStyleName, number>>;

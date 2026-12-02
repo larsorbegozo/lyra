@@ -263,6 +263,15 @@ describe('importPack', () => {
     expect(packs).toEqual([{ id: 'de:es' }, { id: 'en:es' }]);
   });
 
+  it('stores the flag the pack names, and changes it with a newer version', async () => {
+    const db = await freshDatabase();
+    const flag = async () => (await db.getFirstAsync<{ flag: string | null }>('SELECT flag FROM word_packs', []))?.flag;
+    await importPack(db, pack(), NOW);
+    expect(await flag()).toBeNull();
+    await importPack(db, pack({ version: 2, flag: 'us' }), LATER);
+    expect(await flag()).toBe('us');
+  });
+
   it('refuses a word id that belongs to another pack, and changes nothing', async () => {
     const db = await freshDatabase();
     await importPack(db, pack(), NOW);

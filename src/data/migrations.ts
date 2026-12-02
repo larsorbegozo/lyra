@@ -399,4 +399,12 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE word_groups ADD COLUMN icon TEXT;
     `,
   },
+  {
+    version: 22,
+    sql: `
+      -- The key of the flag the language menu shows for a pack's language. Content: filled when a pack is installed;
+      -- null for a pack that names none, which then shows a plain mark.
+      ALTER TABLE word_packs ADD COLUMN flag TEXT;
+    `,
+  },
 ];

@@ -33,6 +33,9 @@ export const size = {
   /** A group's icon on its tile, and the dot of one of its parts. */
   groupIcon: 40,
   partDot: 8,
+  /** A language's flag on Inicio's language switch, and in a row of the language menu (design/DESIGN.md §14). */
+  flagSm: 28,
+  flagLg: 40,
   /** A tile on the keys screen: tall enough for a two-line group name, so every tile is the same size. */
   keyTileMin: 176,
   /** The button a listening game is built around. */

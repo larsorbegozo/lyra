@@ -1,6 +1,35 @@
 {
   "languages": {
-    "en": "inglés"
+    "en": "inglés",
+    "es": "español",
+    "pt": "portugués",
+    "fr": "francés",
+    "it": "italiano",
+    "de": "alemán"
+  },
+  "languageTitles": {
+    "en": "Inglés",
+    "es": "Español",
+    "pt": "Portugués",
+    "fr": "Francés",
+    "it": "Italiano",
+    "de": "Alemán"
+  },
+  "languageMenu": {
+    "switch": "Idioma: {{language}}. Toca para cambiar de idioma.",
+    "title": "¿Qué quieres aprender?",
+    "from": "Desde {{language}}",
+    "started": "Aprendiendo",
+    "upcoming": "Próximamente",
+    "soon": "Pronto",
+    "summary": "{{stars}} · {{groups}}",
+    "stars_one": "{{count}} estrella",
+    "stars_other": "{{count}} estrellas",
+    "groups_one": "{{count}} grupo",
+    "groups_other": "{{count}} grupos",
+    "current": "{{language}}, seleccionado. {{summary}}",
+    "upcomingLabel": "{{language}}, pronto",
+    "close": "Cerrar"
   },
   "onboarding": {
     "tagline": "Vocabulario que se queda. Unos minutos al día.",

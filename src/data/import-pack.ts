@@ -113,12 +113,21 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
     if (clash) throw new Error(`Word id "${clash.id}" already belongs to another pack.`);
 
     await db.runAsync(
-      `INSERT INTO word_packs (id, target_language, learner_language, version, title, sources, imported_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO word_packs (id, target_language, learner_language, version, title, flag, sources, imported_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET
-         version = excluded.version, title = excluded.title, sources = excluded.sources,
+         version = excluded.version, title = excluded.title, flag = excluded.flag, sources = excluded.sources,
          imported_at = excluded.imported_at, deleted_at = NULL`,
-      [packId, pack.targetLanguage, pack.learnerLanguage, pack.version, pack.title, JSON.stringify(pack.sources), importedAt],
+      [
+        packId,
+        pack.targetLanguage,
+        pack.learnerLanguage,
+        pack.version,
+        pack.title,
+        pack.flag ?? null,
+        JSON.stringify(pack.sources),
+        importedAt,
+      ],
     );
 
     const placement = await installChapters(db, packId, pack, importedAt);

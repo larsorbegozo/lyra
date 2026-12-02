@@ -1,0 +1,9 @@
+{
+  "$comment": "Languages the language menu shows as \"Pronto\", per learner's language (design/DESIGN.md §14, Language menu). Only languages we actually plan to teach. Each names its target language (BCP 47) and the flag key the app draws for it. Decided by Lars, 1 December 2026.",
+  "es": [
+    { "language": "pt", "flag": "pt" },
+    { "language": "fr", "flag": "fr" },
+    { "language": "it", "flag": "it" },
+    { "language": "de", "flag": "de" }
+  ]
+}

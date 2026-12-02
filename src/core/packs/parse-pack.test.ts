@@ -57,6 +57,12 @@ describe('parsePack', () => {
     expect([pack.targetLanguage, pack.learnerLanguage]).toEqual(['de', 'es-MX']);
   });
 
+  it('keeps the flag a pack names, and needs it to be text', () => {
+    expect(parsePack({ ...validPack(), flag: 'us' }).flag).toBe('us');
+    expect(parsePack(validPack()).flag).toBeUndefined();
+    expect(issuesOf({ ...validPack(), flag: 7 })).toEqual([expect.stringContaining('flag:')]);
+  });
+
   it('rejects anything that is not an object', () => {
     for (const input of [null, undefined, 'pack', 42, [], [validPack()]]) {
       expect(issuesOf(input)).toEqual(['pack: must be an object']);
