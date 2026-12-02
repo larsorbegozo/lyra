@@ -1040,7 +1040,7 @@ changes only what is new.
 
 ### Home (Inicio)
 
-From top: header (language switch, `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
+From top: header (language switch (below, "Language menu"), `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
 fold. The Repaso row starts a Repaso of the whole pack's taught
@@ -1146,6 +1146,64 @@ when their features exist; until then they are left out, not shown empty.
   cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
 - **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
+
+### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
+
+How the learner sees which language they are learning and changes it. Today there is one pack, so the menu shows it and
+the languages still to come; choosing another language arrives with the second pair (Building it, below).
+
+**The switch on Inicio.** Top left of the header, on the night band: a chip with the **flag** of the language being learned
+and a small chevron pointing down. No language code and no name beside the flag (Lars: they make the header busy). The
+chip is drawn like the header's quiet chips (`KeyChip` and `StreakChip` with `quiet`), at least 48dp in both directions
+(🔒 `touchMin`), the flag 28×20dp with `radiusSm` corners. The keys, the streak and the avatar stay on the right of the
+same row; "Lyra" and the tagline move to the line under it.
+
+- A screen reader hears one button: "Idioma: inglés. Toca para cambiar de idioma." The flag is decoration; the name
+  comes from the language's code (`languages.<code>`), never from the flag.
+- Press: the press-down (§4) and the selection haptic, then the sheet opens.
+
+**The flag is data.** A flag belongs to a country and a language does not, so the code never maps a language to a
+country: each pack names the flag it shows (a key the app knows, like a group's `icon`). The en-es pack shows the **United
+States flag**, because its recordings are US English (Lars, 1 December 2026). English is one target language with one
+accent; there are no separate US and UK packs. Flags are public-domain designs drawn in Skia in `src/ui` (§12), simplified
+to read at 28×20dp (the US flag: stripes and a plain blue canton, no stars at this size), the same in light and dark,
+with a hairline of `starlight` at 20% around them so a white field still has an edge on the sky.
+
+**The sheet.** It rises from the bottom over the `scrim` (`durationBase`, `easeEnter`; a fade with reduce motion):
+`surface`, `radiusXl` top corners, a grab handle, padding `s4`. It closes with a drag down, a tap on the scrim or Android
+back, and pressing the current language closes it too.
+
+- **Title** "¿Qué quieres aprender?" in `title`, then "Desde español" in `textMuted` (the learner's language, from
+  `languages.<code>` through a `{{language}}` placeholder), so a learner of another language reads their own.
+- **Aprendiendo:** a `caption` label, then one row per language this learner has started, current first. A row is the
+  flag at 40×28dp, the name in `bodyStrong`, and under it in `textMuted` what that language holds ("142 estrellas ·
+  3 grupos", plural keys). The current one has a `primarySoft` fill, a 1dp `primary` border and a check in `primary`;
+  its screen reader label adds "seleccionado". Today this is one row.
+- **Próximamente:** a `caption` label, then one row per language planned for this learner's language. The flag is
+  **blurred and greyed in Skia** (drawn once, nothing animates), the name in `textMuted`, and a "Pronto" chip
+  (`surfaceSunken`, `caption`, `textMuted`) on the right. **No lock:** in Lyra a lock means a part that a key opens (§9),
+  and a language never opens with a key. The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no
+  date and ask for nothing (no "Avísame"). A screen reader hears "Francés, pronto".
+- **Which languages are "Pronto"** is content, not code: a list in `content/` per learner's language (target language
+  code and flag), built into the app like the topics. Only languages we actually plan go on it; with an empty list the
+  section is not shown.
+- **Long text:** names and the line under them wrap and never truncate; rows grow. If the list ever outgrows the sheet,
+  the list scrolls vertically inside it and the title stays.
+
+**What belongs to a language** (decided by Lars, 1 December 2026). The **streak is the learner's**: sessions in any
+language count toward the same days (as already built). **Everything else follows the chosen language:** Aprender and
+Repaso, Contrarreloj and its records, keys and opened parts, the stars and the group screens, Palabras, the daily goal's
+count (today's rated answers in that language) and the stats. Misiones is still open (§16).
+
+**Building it.**
+
+1. **Now:** the switch and the sheet, with the en-es row as the current language and the "Pronto" list. The flag key
+   on the pack and the "Pronto" list in content come with it.
+2. **With the second pair** (it needs `docs/ARCHITECTURE.md`, Pack distribution): pressing another started language
+   makes it the current one, a local setting, and Inicio and the other tabs show that pack (the content fades as on a
+   cold start's reveal; nothing reloads the app). A planned language becomes a row that can be chosen; choosing one for the
+   first time downloads its pack and runs its start (§14 Onboarding: starting groups or the placement test). Offline,
+   that row says it needs a connection the first time.
 
 ### Session (Aprender and Repaso)
 
@@ -1722,6 +1780,8 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
+- Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner, and which
+  languages the "Pronto" list names.
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
   apart without competing with Aprender, in dark and in light mode. Also open: on the Recarga clock, a wrong
