@@ -864,7 +864,7 @@ learner swipes left for Palabras and Misiones and right for Ligas and Comunidad 
 The Learn tab is "Palabras", not "Aprender", so it never collides with the Aprender session mode. Tab labels are final
 when the copy is reviewed; the routes are in English, the labels come from i18n.
 
-**Profile lives in the avatar, not the bar.** The five slots go to the five destinations, so Perfil (Estadísticas, Ajustes,
+**Profile lives in the avatar, not the bar.** The five slots go to the five destinations, so Perfil (Estadísticas, the settings,
 Cuenta, Créditos) opens from the avatar in Inicio's header, as §14 Profile already says. The Palabras, Estadísticas, Cuenta
 and Ajustes buttons at the bottom of Home leave when the bar arrives: Palabras becomes its tab, the others move into Perfil.
 
@@ -1470,8 +1470,9 @@ seconds and in the last 5, never every second.
 
 ### Ajustes (settings)
 
-*Being merged into Perfil (§14 Profile, "Redesign: one Perfil", 1 December 2026): the rows below keep their behavior
-and move there; this section stays as their reference until it is built.*
+*Merged into Perfil (§14 Profile, "Redesign: one Perfil", built 2 December 2026): there is no Ajustes screen now. The rows
+below keep their behavior and live in Perfil's "Estudio" and "Apariencia y sonido" groups; this section stays as their
+reference.*
 
 Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenHeader` ("Ajustes"), one card of
 `SwitchRow`s, all on until changed, then "Nivel" (§14, Prueba de nivel) and the `ghost` "Créditos" button under it:
@@ -1705,11 +1706,11 @@ Stats (words by state, accuracy, retention, activity calendar by local date, bes
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
 
 **Built with the tab bar (29 November 2026):** Perfil opens from the avatar beside Home's brand: a `ScreenHeader` and
-three `secondary` buttons, Estadísticas, Cuenta and Ajustes (Créditos stays inside Ajustes).
+three `secondary` buttons, Estadísticas, Cuenta and Ajustes (Créditos stays inside Ajustes). Replaced on 2 December 2026 by the one Perfil below.
 
-**Redesign: one Perfil (decided by Lars, 1 December 2026; sketch "Perfil de Lyra"; not built).** Perfil and Ajustes become
+**Redesign: one Perfil (decided by Lars, 1 December 2026; sketch "Perfil de Lyra"; built 2 December 2026, simulator only).** Perfil and Ajustes become
 one screen, because three flat buttons and a separate list of cards read as a form, not as the learner's place. Ajustes
-(below) stops being a route when this is built; its rows move here with the same behavior.
+(below) is not a route any more; its rows are here with the same behavior.
 
 - **Header, a night band.** `ScreenHeader`-style back button over Home's horizon gradient (§2), the same in both themes
   (a night screen). Centered: the **avatar** (104dp, a 2dp `star` ring 4dp outside it, a 32dp `primary` edit badge with a
@@ -1724,15 +1725,19 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   least `listRowMin` (56) tall: a 32dp tile with an icon in a category `tile` tone (`onTile` icon), the title in
   `bodyStrong`, an optional `caption` note, and on the right a switch, a `SegmentedControl`, a value or a chevron. Rows
   with a switch toggle on the whole row. The tile tones are decoration only and never carry meaning on their own.
-  1. A card of one row: **Estadísticas**, with "87 % de aciertos · 41 días activos" as its note (`/stats`).
-  2. **Estudio:** Meta diaria (the 10/20/30/50 `SegmentedControl`), Recordatorio (the switch, with its permission,
-     time and refused-permission states exactly as in Recordatorio diario below, expanding under the row), Juegos de escucha,
-     Audio de palabras nuevas.
-  3. **Apariencia y sonido:** Tema (Automático, Claro, Oscuro), Sonidos, Vibración.
+  1. A card of one row: **Estadísticas**, with "Aciertos, recuerdo y actividad" as its note (`/stats`). The note is fixed
+     text: showing the accuracy here would read every answer ever given each time Perfil opens.
+  2. **Estudio:** Meta diaria (the 10/20/30/50 `SegmentedControl` under the row's line), Recordatorio (the switch, with its
+     permission, time and refused-permission states exactly as in Recordatorio diario below, expanding under the row),
+     Juegos de escucha, Audio de palabras nuevas.
+  3. **Apariencia y sonido:** Tema (Automático, Claro, Oscuro, under the row's line), Sonidos, Vibración.
   4. **Tu cuenta:** signed out, a `primarySoft` card (not a row) with "Guarda tu progreso", one line ("Entra con un código
-     por correo y recupéralo en otro teléfono. Sin contraseñas.") and a compact `primary` "Entrar" button; signed in, one
+     por correo y recupéralo en otro teléfono. Sin contraseñas.") and a `primary` "Entrar" button; signed in, one
      row with the address and a chevron. Both open Cuenta (§14 Cuenta), unchanged.
-  5. **Más:** Prueba de nivel (`/level`) and Créditos (`/credits`).
+  5. **Más:** Nivel (`/level`, "Empezar por otro punto") and Créditos (`/credits`).
+  A `SegmentedControl` sits under its row's title and note, full width, and not at the row's end as the sketch had it:
+  "Automático, Claro, Oscuro" does not fit beside a title on a 360dp phone. A row's hairline is drawn above the row and
+  the card clips the first, so a group can take rows from another component.
   The version number is a `caption` centered under the last card.
 - **The editing sheet** opens over the screen like the language menu (§14): a `radiusXl` top-cornered sheet at `elevation2`
   on the `scrim`, "Tu avatar" in `title`, the avatar chosen at 96dp with its star ring, then the "Nombre"
@@ -1764,10 +1769,11 @@ one screen, because three flat buttons and a separate list of cards read as a fo
     disc, against 2.4) and the stars a little smaller, so a letter reads as a letter. Seen in the simulator on 1 December
     2026: dropping the lines and enlarging the stars made the W an unreadable clump. Still to check on the A22 (§16).
   Avatars never mean anything: no level, no league, no reward.
-- **Built first (1 December 2026, before the rest of Perfil):** the avatar, the name, the editing sheet and Home's button are
-  in; Perfil shows the avatar and name at its top (opening the sheet) over the three buttons it has today, until the
-  rest of this redesign is built. Both are on this phone only: syncing the key and the name to the account, and the
-  privacy policy line that goes with it, come with that sync.
+- **Built (avatar, name, sheet and Home's button 1 December 2026; the rest of the screen 2 December 2026).** Both choices
+  are on this phone only: syncing the key and the name to the account, and the privacy policy line that goes with it,
+  come with that sync. The header band is a Skia gradient from `sky` to the violet of Home's horizon with a small star
+  field, drawn in the dark palette in both themes with a light status bar; the three tiles overlap its lower edge by
+  20dp and wrap to two rows at the largest font. Seen in the simulator in both themes; the A22 is still to check.
 - **Where it shows:** Home's avatar button (§13) draws the chosen avatar at 36dp in place of the person icon, and Ligas
   and Comunidad will use the same one when they exist.
 - **Storage:** the key and the name are choices of this phone (`local_settings`, like the others) and are written to the

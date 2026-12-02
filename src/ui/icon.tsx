@@ -100,6 +100,33 @@ const shapes = {
       'M4 14.5 L2 16',
     ],
   },
+  // Perfil's rows (design/DESIGN.md §14 Profile): statistics as bars, the reminder as a bell, headphones for the listening
+  // games, a moon for the theme, a note for sounds, a phone for vibration and steps for the level test.
+  chart: { strokes: ['M5.5 19.5 V12.5', 'M12 19.5 V5', 'M18.5 19.5 V9.5'] },
+  bell: {
+    fill: 'M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z',
+    strokes: ['M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z', 'M10 20.5 H14'],
+  },
+  headphones: {
+    fill: 'M4.5 14 H7.5 V19.5 H4.5 Z M16.5 14 H19.5 V19.5 H16.5 Z',
+    strokes: ['M4.5 14 V12 A7.5 7.5 0 0 1 19.5 12 V14', 'M4.5 14 H7.5 V19.5 H4.5 Z', 'M16.5 14 H19.5 V19.5 H16.5 Z'],
+  },
+  moon: {
+    fill: 'M19 14.5 A8 8 0 1 1 9.5 5 A6.5 6.5 0 0 0 19 14.5 Z',
+    strokes: ['M19 14.5 A8 8 0 1 1 9.5 5 A6.5 6.5 0 0 0 19 14.5 Z'],
+  },
+  note: {
+    strokes: [
+      'M9.5 18 V6.5 L18.5 4.5 V16',
+      'M9.5 18 A2.5 2.5 0 1 1 4.5 18 A2.5 2.5 0 1 1 9.5 18',
+      'M18.5 16 A2.5 2.5 0 1 1 13.5 16 A2.5 2.5 0 1 1 18.5 16',
+    ],
+  },
+  phone: {
+    fill: 'M8 4.5 H16 V19.5 H8 Z',
+    strokes: ['M8 4.5 H16 V19.5 H8 Z', 'M4.5 9 V15', 'M19.5 9 V15'],
+  },
+  steps: { strokes: ['M4 19 H9 V14 H14 V9 H19 V5'] },
   // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
   // four-pointed star, and a four-pointed star with four short points between its own.
   stateNew: { strokes: ['M12 7.5 A4.5 4.5 0 1 1 11.99 7.5'] },

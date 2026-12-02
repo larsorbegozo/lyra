@@ -174,8 +174,6 @@
     "prompt": "¿Qué significa?"
   },
   "settings": {
-    "title": "Ajustes",
-    "back": "Volver",
     "failed": "No se pudieron leer o guardar los ajustes.",
     "listening": "Juegos de escucha",
     "listeningNote": "Repasos en los que hay que oír la palabra.",
@@ -597,7 +595,6 @@
     "back": "Cerrar",
     "stats": "Estadísticas",
     "account": "Cuenta",
-    "settings": "Ajustes",
     "noName": "Tú",
     "edit": "Editar perfil",
     "editTitle": "Tu avatar",
@@ -606,7 +603,24 @@
     "name": "Nombre",
     "nameCount": "{{count}} de {{max}}",
     "save": "Guardar",
-    "closeEdit": "Cerrar sin guardar"
+    "closeEdit": "Cerrar sin guardar",
+    "sectionStudy": "Estudio",
+    "sectionLook": "Apariencia y sonido",
+    "sectionAccount": "Tu cuenta",
+    "sectionMore": "Más",
+    "since": "Aprendiendo {{language}} desde {{month}}",
+    "streakTile_one": "día de racha",
+    "streakTile_other": "días de racha",
+    "wordsTile_one": "palabra",
+    "wordsTile_other": "palabras",
+    "keysTile_one": "llave",
+    "keysTile_other": "llaves",
+    "statsNote": "Aciertos, recuerdo y actividad",
+    "accountCta": "Guarda tu progreso",
+    "accountCtaNote": "Entra con un código por correo y recupéralo en otro teléfono. Sin contraseñas.",
+    "accountEnter": "Entrar",
+    "levelNote": "Empezar por otro punto",
+    "version": "Versión {{version}}"
   },
   "quests": {
     "result": {

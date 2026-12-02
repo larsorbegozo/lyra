@@ -225,6 +225,12 @@ export async function listReviewEvents(db: SqlDatabase): Promise<ReviewEvent[]> 
   return rows.map(eventFromRow);
 }
 
+/** The local date of the first answer ever recorded, or null before any. */
+export async function loadFirstAnswerDate(db: SqlDatabase): Promise<string | null> {
+  const row = await db.getFirstAsync<{ first: string | null }>('SELECT MIN(local_date) AS first FROM review_events', []);
+  return row?.first ?? null;
+}
+
 /** Every answer given on one local calendar date. */
 export async function listEventsOfDate(db: SqlDatabase, localDate: string): Promise<ReviewEvent[]> {
   const rows = await db.getAllAsync<EventRow>(`SELECT ${EVENT_COLUMNS} FROM review_events WHERE local_date = ?`, [
