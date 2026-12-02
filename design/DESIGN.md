@@ -1260,7 +1260,8 @@ count (today's rated answers in that language) and the stats. Misiones is still 
   Games after Word Match (decided by Lars, 24 November 2026): **Elige el significado** (a word, four meanings) and
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
-  Escribe la palabra and Escucha y elige joined later (26 November 2026).
+  Escribe la palabra and Escucha y elige joined later (26 November 2026), and Escucha y escribe after them (decided
+  2 December 2026, not built).
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -1337,7 +1338,7 @@ autocorrect, suggestions and auto-capitalization off. A production game: exercis
 keyboard's done key answers; the screen gives up room to the keyboard instead of hiding behind it.
 
 - **Used for:** reviews of words that have left the learning phase (the card is in `review`). Never new words or retries.
-  Only Escucha y elige comes before it in the registry.
+  Only the two listening games (Escucha y elige, Escucha y escribe) come before it in the registry.
 - **Checking** ignores case, extra spaces and apostrophe style, with the pack's target language for case rules.
   - Exact: correct.
   - **"Casi"** (one more try): one typo (a letter added, missing, changed or two swapped) in a word of 5 characters or
@@ -1370,6 +1371,8 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
   the registry. Never new words or retries. A word with no recording is never used.
   - So a well-known word alternates: written, then heard, then written again. A wrong answer here is rated like any
     other, and the word has to be written correctly again before it is heard again.
+  - It shares those words with Escucha y escribe (below): a word gets this game unless its latest answer by ear was
+    this game, so the two take turns, and a word heard for the first time is heard with options.
 - **Distractors:** the same rules as Elige el significado, plus the meaning of a word that sounds like the one played is
   never an option ("here" never sits next to the translation of "hear"). Which words sound alike is data in the word
   pack, so it holds for any language pair.
@@ -1378,6 +1381,56 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
   heard is not written straight back.
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
+
+### Escucha y escribe (sixth game; decided by Lars, 2 December 2026; not built)
+
+Dictation, one word per round: the word is heard and not shown, and the learner types it. A production game: exercise
+type `listen-type`, so a right answer with no hint earns Easy, like Escribe la palabra (hearing a word and spelling it is
+production, `src/core/learning/types.ts`). It changes nothing in `src/core`.
+
+The layout joins the two games it comes from: the large `AudioButton` of Escucha y elige (96dp, `audioHero`, filled with
+`primarySoft`) where Escribe la palabra shows the translation, the prompt "Escribe lo que oyes." under it, then the same
+text field (system keyboard; autocorrect, suggestions and auto-capitalization off), "Comprobar" and "No lo sé". Neither
+the term, its hint nor its translation is on screen before the answer, except as said under "Sounds alike". The screen
+follows the keyboard frame by frame, as in Escribe la palabra, and the layout must hold with the keyboard open on the
+A22 5G at the largest font size.
+
+- **Used for:** reviews only (never new words or retries), of the same words as Escucha y elige: the card is in
+  `review`, the word has a recording, and its last stored answer is a correct Escribe la palabra with no hint. Of those,
+  this game takes the words whose latest answer by ear was Escucha y elige; the others go to Escucha y elige (Lars chose
+  taking turns over a ladder, 2 December 2026). So a well-known word goes: written, heard with options, written, heard
+  and written, written, and so on. A wrong answer here is rated like any other, and the word has to be written
+  correctly again before it is heard again.
+  - "Latest answer by ear" is the word's latest study answer from a game that needs listening, read from events like
+    `lastAnswer` (a new field of the word's progress, no migration). Which games need listening is what the registry
+    says (`needsListening`), so the data layer never names a game.
+  - In the registry it sits next to Escucha y elige, before Escribe la palabra. The two take disjoint words, so their
+    order between them does not matter.
+- **Sound:** the recording plays once when the round starts and again on each tap of the button, as often as the
+  learner likes; replaying is not a hint (Lars, 2 December 2026). It plays whatever "Audio de palabras nuevas" says,
+  since the recording is the question (§7, as in Escucha y elige).
+- **Checking:** exactly Escribe la palabra's rules (`type-word/answer-check.ts`): case, spaces and apostrophe style
+  ignored, the citation prefix ("to ") optional, and one **"Casi"** for one typo in a word of 5 characters or more or
+  for missing or wrong marks. Right on the second try counts as correct with one hint (Hard); anything else is wrong
+  (Again). "No lo sé" counts as wrong. There is no "Escuchar" hint here: the recording is the question.
+- **Sounds alike:** typing a term the pack lists as sounding like the word (`soundsLike`, the data Escucha y elige
+  already uses for its distractors) is not wrong: "Suena igual, pero buscamos otra palabra" and the learner tries again
+  with no penalty, like "another pack word" in Escribe la palabra. When the pack lists a sound-alike for the word, its
+  translation shows under the button from the start (`textMuted`), so the sound has one right answer; this is not a
+  hint, since the meaning does not spell the word.
+- **Feedback:** as in Escribe la palabra: the correct word with the letters the learner missed underlined (never color
+  alone), what they typed, the translation, and the example sentence when the pack has one. The recording does not
+  play again by itself (it was the question); the sheet has its `AudioButton`.
+- **"Ahora no puedo escuchar"** (`ghost`, always there): rates nothing and leaves listening out for the rest of the
+  session. The word moves to the end of the session and comes back through Escribe la palabra, as in Escucha y elige.
+- **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
+  palabra.
+- What the learner types is never stored, so the privacy policy does not change.
+- **Copy (es):** the game's name "Escucha y escribe" (`exercise.listenType`); the prompt "Escribe lo que oyes."; the
+  button's label for screen readers "Escuchar la palabra otra vez"; "Suena igual, pero buscamos otra palabra". The
+  rest ("Comprobar", "No lo sé", "Casi", "Ahora no puedo escuchar", the feedback) is shared with the two games it joins.
+- **Build:** one pull request: the `listen-type` folder (round, board, game definition, tests), the progress field and
+  its query, the registry line, the Spanish strings, `CLAUDE.md`'s list of games, and screenshots from the A22 5G.
 
 ### Contrarreloj (timed practice; decided by Lars, 29 November 2026; built; the Recarga values are first guesses)
 
