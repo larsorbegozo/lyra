@@ -100,6 +100,8 @@ export interface WordProgress {
   graduated: boolean;
   /** The latest study answer, or null when there is none. A placement answer taught nothing, so it is not one. */
   lastAnswer: Pick<ReviewEvent, 'exerciseType' | 'correct' | 'hintsUsed'> | null;
+  /** The exercise of the latest study answer from a game that needs listening, or null when there is none. */
+  lastHeard: string | null;
 }
 
 interface ProgressRow {
@@ -108,18 +110,30 @@ interface ProgressRow {
   exercise_type: string | null;
   correct: number | null;
   hints_used: number | null;
+  heard_exercise_type: string | null;
 }
 
-/** The progress of these words. A word never answered has no entry. */
-export async function loadWordProgress(db: SqlDatabase, wordIds: readonly string[]): Promise<Map<string, WordProgress>> {
+/**
+ * The progress of these words. A word never answered has no entry. `listeningTypes` are the exercise types of the games
+ * that need listening, as the caller's game registry says.
+ */
+export async function loadWordProgress(
+  db: SqlDatabase,
+  wordIds: readonly string[],
+  listeningTypes: readonly string[],
+): Promise<Map<string, WordProgress>> {
   if (wordIds.length === 0) return new Map();
   const rows = await db.getAllAsync<ProgressRow>(
-    `SELECT c.word_id, c.phase, e.exercise_type, e.correct, e.hints_used FROM cards c
+    `SELECT c.word_id, c.phase, e.exercise_type, e.correct, e.hints_used,
+       (SELECT exercise_type FROM review_events
+        WHERE word_id = c.word_id AND rating IS NOT NULL AND exercise_type IN (${listeningTypes.map(() => '?').join(', ')})
+        ORDER BY answered_at DESC, id DESC LIMIT 1) AS heard_exercise_type
+     FROM cards c
      LEFT JOIN review_events e ON e.id =
        (SELECT id FROM review_events WHERE word_id = c.word_id AND rating IS NOT NULL
         ORDER BY answered_at DESC, id DESC LIMIT 1)
      WHERE c.word_id IN (${wordIds.map(() => '?').join(', ')})`,
-    [...wordIds],
+    [...listeningTypes, ...wordIds],
   );
   return new Map(
     rows.map((row) => [
@@ -130,6 +144,7 @@ export async function loadWordProgress(db: SqlDatabase, wordIds: readonly string
           row.exercise_type === null
             ? null
             : { exerciseType: row.exercise_type, correct: row.correct === 1, hintsUsed: row.hints_used ?? 0 },
+        lastHeard: row.heard_exercise_type,
       },
     ]),
   );

@@ -172,7 +172,7 @@ describe('review repository', () => {
         { eventId: await newId(db, later), at: later, localDate: '2026-02-02', deviceId: 'd', ...(await loadWordPackInfo(db, 'cat')) },
       ),
     );
-    expect((await loadWordProgress(db, ['cat'])).get('cat')?.lastAnswer?.exerciseType).toBe('word-match');
+    expect((await loadWordProgress(db, ['cat'], [])).get('cat')?.lastAnswer?.exerciseType).toBe('word-match');
   });
 
   it('refuses an event and a card for different words', async () => {
@@ -203,13 +203,29 @@ describe('review repository', () => {
     await saveAnswer(db, older, { ...cat.card, phase: 'review' });
 
     const lastAnswer = { exerciseType: 'word-match', correct: true, hintsUsed: 0 };
-    expect(await loadWordProgress(db, ['cat', 'dog', 'old'])).toEqual(
+    expect(await loadWordProgress(db, ['cat', 'dog', 'old'], [])).toEqual(
       new Map([
-        ['cat', { graduated: true, lastAnswer }],
-        ['dog', { graduated: false, lastAnswer }],
+        ['cat', { graduated: true, lastAnswer, lastHeard: null }],
+        ['dog', { graduated: false, lastAnswer, lastHeard: null }],
       ]),
     );
-    expect(await loadWordProgress(db, [])).toEqual(new Map());
+    expect(await loadWordProgress(db, [], [])).toEqual(new Map());
+  });
+
+  it('tells which listening game a word was last heard in, whatever came after it', async () => {
+    const db = await seeded();
+    const listening = ['listen-choose', 'listen-type'];
+    const heardFirst = await answered(db, 'cat', true, now);
+    await saveAnswer(db, { ...heardFirst.event, exerciseType: 'listen-type' }, heardFirst.card);
+    const heardAt = new Date('2026-02-02T09:00:00.000Z');
+    const heard = await answered(db, 'cat', true, heardAt);
+    await saveAnswer(db, { ...heard.event, exerciseType: 'listen-choose' }, heard.card);
+    const written = await answered(db, 'cat', true, new Date('2026-02-03T09:00:00.000Z'));
+    await saveAnswer(db, { ...written.event, exerciseType: 'type-word' }, written.card);
+
+    const progress = (await loadWordProgress(db, ['cat'], listening)).get('cat');
+    expect([progress?.lastAnswer?.exerciseType, progress?.lastHeard]).toEqual(['type-word', 'listen-choose']);
+    expect((await loadWordProgress(db, ['cat'], [])).get('cat')?.lastHeard).toBeNull();
   });
 
   it('lists new words in the order the pack teaches them, whatever order they were installed in', async () => {

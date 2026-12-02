@@ -1,7 +1,8 @@
 import { testWord } from '../test-words';
+import { planTypingRound } from '../type-word/round';
 import { markMisses } from './mark-misses';
-import { giveUp, hintsUsed, planTypingRound, startTyping, submitTyped } from './round';
-import type { TypingState } from './round';
+import { giveUp, hintsUsed, startTyping, submitTyped } from './typing-round';
+import type { TypingState } from './typing-round';
 
 const take = testWord('take', 'receive', ['recibir']);
 const get = testWord('get', 'obtain', ['recibir']);

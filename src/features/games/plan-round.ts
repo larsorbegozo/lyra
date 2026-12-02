@@ -15,7 +15,7 @@ export interface PlannedRound {
   round: GameRound;
 }
 
-const NEVER_ANSWERED: WordProgress = { graduated: false, lastAnswer: null };
+const NEVER_ANSWERED: WordProgress = { graduated: false, lastAnswer: null, lastHeard: null };
 
 const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kind);
 

@@ -36,7 +36,7 @@ const fakeGame = (
 const ids = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
 const words = dictionary(ids.map((id) => testWord(id)));
 const context = { fontScale: 1, progress: new Map<string, WordProgress>(), allWords: [] };
-const graduated: WordProgress = { graduated: true, lastAnswer: null };
+const graduated: WordProgress = { graduated: true, lastAnswer: null, lastHeard: null };
 
 /** The props the round hands its board, for checking what a board's answer turns into. */
 function boardProps(round: ReturnType<typeof planRound>['round'], onResult: (result: GameResult) => void) {

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
-import { useWordClips } from '@/features/audio/use-word-clips';
+import { usePlayOnStart, useWordClips } from '@/features/audio/use-word-clips';
 import type { Clip } from '@/features/audio/use-word-clips';
 
 import { clock } from '../clock';
@@ -24,11 +24,7 @@ export interface Choice {
  */
 export function useChoice(word: StoredWord, onAnswer: OnAnswer, playWordOnStart: boolean): Choice {
   const clips = useWordClips();
-  const startSource = playWordOnStart ? audioSource(word.packId, word.audio) : null;
-  const { play } = clips;
-  useEffect(() => {
-    if (startSource !== null) play(startSource);
-  }, [startSource, play]);
+  usePlayOnStart(clips.play, playWordOnStart ? audioSource(word.packId, word.audio) : null);
   const [shownAt] = useState(clock);
   const [chosen, setChosen] = useState<string | null>(null);
 

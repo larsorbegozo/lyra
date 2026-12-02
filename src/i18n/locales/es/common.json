@@ -202,16 +202,24 @@
     "prompt": "Completa la frase.",
     "blank": "espacio en blanco"
   },
-  "typeWord": {
-    "prompt": "Escribe la palabra.",
+  "typing": {
     "field": "Tu respuesta",
     "check": "Comprobar",
-    "listen": "Escuchar",
-    "listenHint": "Cuenta como pista",
     "dontKnow": "No lo sé",
     "almost": "Casi. Revisa cómo se escribe e inténtalo otra vez.",
-    "otherWord": "Correcto, pero buscamos otra palabra.",
     "youTyped": "Escribiste: {{answer}}"
+  },
+  "typeWord": {
+    "prompt": "Escribe la palabra.",
+    "listen": "Escuchar",
+    "listenHint": "Cuenta como pista",
+    "otherWord": "Correcto, pero buscamos otra palabra."
+  },
+  "listenType": {
+    "prompt": "Escribe lo que oyes.",
+    "replay": "Escuchar la palabra otra vez",
+    "soundsAlike": "Suena igual, pero buscamos otra palabra.",
+    "cannot": "Ahora no puedo escuchar"
   },
   "study": {
     "loading": "Preparando tu sesión…",
@@ -311,6 +319,7 @@
     "completeSentence": "Completa la frase",
     "typeWord": "Escribe la palabra",
     "listenChoose": "Escucha y elige",
+    "listenType": "Escucha y escribe",
     "placementTest": "Prueba de nivel",
     "quickCheck": "Comprobación",
     "contrarrelojYesNo": "Contrarreloj · Sí o no",

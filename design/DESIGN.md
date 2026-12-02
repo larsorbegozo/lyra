@@ -1261,7 +1261,7 @@ count (today's rated answers in that language) and the stats. Misiones is still 
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
   Escribe la palabra and Escucha y elige joined later (26 November 2026), and Escucha y escribe after them (decided
-  2 December 2026, not built).
+  and built 2 December 2026).
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -1382,7 +1382,7 @@ its translation and audio. A recognition game: exercise type `listen-choose`, so
 - **Off in Ajustes:** with "Juegos de escucha" off, no session uses this game and its words stay with Escribe la
   palabra.
 
-### Escucha y escribe (sixth game; decided by Lars, 2 December 2026; not built)
+### Escucha y escribe (sixth game; decided by Lars, 2 December 2026; built, phone check pending)
 
 Dictation, one word per round: the word is heard and not shown, and the learner types it. A production game: exercise
 type `listen-type`, so a right answer with no hint earns Easy, like Escribe la palabra (hearing a word and spelling it is

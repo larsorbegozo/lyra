@@ -1,6 +1,6 @@
 import { defineGame } from '../game';
+import type { TypingRound } from '../typing/typing-round';
 import { planTypingRound } from './round';
-import type { TypingRound } from './round';
 import { TypeWordBoard } from './type-word-board';
 
 /**

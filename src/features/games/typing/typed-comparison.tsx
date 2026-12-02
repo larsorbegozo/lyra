@@ -8,7 +8,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { citationPrefix, shownTerm } from '../../vocabulary/word-text';
 import { withoutPrefix } from './answer-check';
 import { markMisses } from './mark-misses';
-import type { TypingRound, TypingState } from './round';
+import type { TypingRound, TypingState } from './typing-round';
 
 /**
  * What the learner sees once the answer is in: the word with the letters they missed underlined (never color alone),
@@ -38,7 +38,7 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
       </FitText>
       {state.miss !== null && (
         <ThemedText variant="body" color="textMuted">
-          {t('typeWord.youTyped', { answer: state.miss })}
+          {t('typing.youTyped', { answer: state.miss })}
         </ThemedText>
       )}
       {word.example !== null && (
