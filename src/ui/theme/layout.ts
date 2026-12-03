@@ -29,6 +29,9 @@ export const size = {
   questTile: 52,
   questBorder: 2,
   questSeal: 28,
+  /** One of the three short pills on Lyra's card, one per quest of the day. */
+  lyraPillWidth: 22,
+  lyraPillHeight: 6,
   /** A mark on the corner of another icon: the lock of a "Pronto" tab. */
   iconBadge: 12,
   iconXs: 16,

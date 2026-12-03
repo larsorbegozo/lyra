@@ -661,6 +661,30 @@
       "hard": "Difícil"
     },
     "ofTheDay": "Misión del día · Difícil",
+    "lyra": {
+      "notStarted": {
+        "a": "Tres misiones para hoy. ¿Empezamos?",
+        "b": "Hoy hay cielo por llenar.",
+        "c": "Cuando quieras, empezamos."
+      },
+      "underWay": {
+        "a": "Buen ritmo. Vamos a por las siguientes.",
+        "b": "Ya está en marcha. Sigue a tu aire.",
+        "c": "Se va notando. Seguimos."
+      },
+      "oneLeft": {
+        "a": "Solo queda una.",
+        "b": "Una más y el día está completo.",
+        "c": "Ya casi está."
+      },
+      "allDone": {
+        "a": "Las tres de hoy, hechas. Mañana te espero con otras tres.",
+        "b": "Día completo. Bien jugado.",
+        "c": "Todo hecho por hoy. Mañana, más."
+      },
+      "count": "{{done}} de {{total}} hoy",
+      "read": "{{line}} {{count}}"
+    },
     "readOfTheDay": "Misión del día, difícil: {{sentence}}",
     "readTier": "{{sentence}}, {{tier}}",
     "earned": "Conseguido el {{date}}",

@@ -243,6 +243,8 @@ export const contrastPairs: readonly ContrastPair[] = [
   // Misiones: the quest of the day's pill, and the check on a completed quest's gold seal.
   textOn('starText', 'hintSoft'),
   textOn('onTile', 'star', 'nonText'),
+  // Lyra's card on Misiones: her line and the day's count on the night sky.
+  textOn('starlight', 'sky'),
   // The gold key chip on Home (design/DESIGN.md §9): its key and count on the star fill.
   textOn('sky', 'star'),
   textOn('starlight', 'sky', 'nonText'),
