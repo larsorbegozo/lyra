@@ -14,6 +14,7 @@ import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { QuestCard } from './quest-card';
+import type { QuestTier } from './quest-card';
 import { achievementTitle, questTitle } from './titles';
 import { useQuests } from './use-quests';
 
@@ -25,13 +26,33 @@ function SectionTitle({ children }: { children: string }) {
   );
 }
 
+/** The tiers of the day's quests, in the order `dailyQuests` gives them (easiest first). */
+const DAILY_TIERS: readonly QuestTier[] = ['easy', 'medium', 'hard'];
+
+/** Today's quests as the screen lists them: the quest of the day first. */
+const hardestFirst = (daily: readonly Quest[]) =>
+  daily.map((quest, index) => ({ quest, tier: DAILY_TIERS[index] })).reverse();
+
 /** Today's or this week's quests, with when the next ones come. */
-function QuestSection({ title, quests, renewal }: { title: string; quests: Quest[]; renewal: string }) {
+function QuestSection({
+  title,
+  quests,
+  renewal,
+}: {
+  title: string;
+  quests: readonly { quest: Quest; tier?: QuestTier }[];
+  renewal: string;
+}) {
   const { t } = useTranslation();
   return (
     <View style={styles.section}>
-      <SectionTitle>{title}</SectionTitle>
-      {quests.map((quest) => (
+      <View style={styles.sectionHeader}>
+        <SectionTitle>{title}</SectionTitle>
+        <ThemedText variant="caption" color="textMuted">
+          {renewal}
+        </ThemedText>
+      </View>
+      {quests.map(({ quest, tier }) => (
         <QuestCard
           key={quest.id}
           metric={quest.metric}
@@ -39,11 +60,9 @@ function QuestSection({ title, quests, renewal }: { title: string; quests: Quest
           progress={quest.progress}
           target={quest.target}
           done={quest.completedOn === null ? null : t('quests.done')}
+          tier={tier}
         />
       ))}
-      <ThemedText variant="caption" color="textMuted">
-        {renewal}
-      </ThemedText>
     </View>
   );
 }
@@ -71,8 +90,16 @@ export function QuestsScreen() {
         {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
         {loaded.status === 'ready' && (
           <>
-            <QuestSection title={t('quests.today')} quests={loaded.data.daily} renewal={t('quests.newTomorrow')} />
-            <QuestSection title={t('quests.week')} quests={loaded.data.weekly} renewal={t('quests.newMonday')} />
+            <QuestSection
+              title={t('quests.today')}
+              quests={hardestFirst(loaded.data.daily)}
+              renewal={t('quests.newTomorrow')}
+            />
+            <QuestSection
+              title={t('quests.week')}
+              quests={loaded.data.weekly.map((quest) => ({ quest }))}
+              renewal={t('quests.newMonday')}
+            />
             <View style={styles.section}>
               <SectionTitle>{t('quests.achievements')}</SectionTitle>
               {loaded.data.achievements.map((achievement) => (
@@ -103,4 +130,11 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { gap: space.s7, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   section: { gap: space.s3 },
+  sectionHeader: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    columnGap: space.s3,
+  },
 });

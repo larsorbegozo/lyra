@@ -655,6 +655,14 @@
     "newMonday": "Nuevas el lunes",
     "count": "{{progress}} / {{target}}",
     "done": "Cumplida",
+    "tier": {
+      "easy": "Fácil",
+      "medium": "Media",
+      "hard": "Difícil"
+    },
+    "ofTheDay": "Misión del día · Difícil",
+    "readOfTheDay": "Misión del día, difícil: {{sentence}}",
+    "readTier": "{{sentence}}, {{tier}}",
     "earned": "Conseguido el {{date}}",
     "readProgress": "{{title}}, {{progress}} de {{target}}",
     "readDone": "{{title}}, {{status}}",

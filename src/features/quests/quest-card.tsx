@@ -1,11 +1,11 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { AchievementMetric, QuestMetric } from '@/core/quests';
 import { Flame, Icon } from '@/ui/icon';
 import type { IconName } from '@/ui/icon';
 import { ProgressBar } from '@/ui/progress-bar';
-import { space, useTheme } from '@/ui/theme';
+import { space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 /** The streak's metrics wear its flame; the others borrow an icon the app already draws. */
@@ -20,6 +20,9 @@ const ICONS: Record<Exclude<QuestMetric | AchievementMetric, 'streak' | 'studyDa
   wholeParts: 'trophy',
 };
 
+/** How hard a daily quest is. The hard one is the quest of the day. */
+export type QuestTier = 'easy' | 'medium' | 'hard';
+
 interface QuestCardProps {
   metric: QuestMetric | AchievementMetric;
   title: string;
@@ -27,54 +30,145 @@ interface QuestCardProps {
   target: number;
   /** What a finished card says in place of its numbers, or null while unfinished. */
   done: string | null;
+  /** Daily quests only. */
+  tier?: QuestTier;
 }
 
-/** One quest or achievement (design/DESIGN.md §14, Misiones). Read by a screen reader as one sentence; not tappable. */
-export function QuestCard({ metric, title, progress, target, done }: QuestCardProps) {
-  const { t } = useTranslation();
-  const { colors, elevation, radius } = useTheme();
-  const count = t('quests.count', { progress, target });
+function MetricIcon({ metric }: { metric: QuestMetric | AchievementMetric }) {
+  const { colors } = useTheme();
+  return metric === 'streak' || metric === 'studyDays' ? (
+    <Flame lit={false} />
+  ) : (
+    <Icon name={ICONS[metric]} color={colors.primary} />
+  );
+}
+
+/** The gold check a completed quest wears. */
+function Seal() {
+  const { colors, radius, size } = useTheme();
   return (
     <View
-      accessible
-      accessibilityLabel={
-        done === null
-          ? t('quests.readProgress', { title, progress, target })
-          : t('quests.readDone', { title, status: done })
-      }
-      style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}
+      style={[
+        styles.centered,
+        { width: size.questSeal, height: size.questSeal, borderRadius: radius.pill, backgroundColor: colors.star },
+      ]}
     >
-      <View style={styles.row}>
-        {metric === 'streak' || metric === 'studyDays' ? (
-          <Flame lit={done !== null} />
-        ) : (
-          <Icon name={ICONS[metric]} color={done === null ? colors.primary : colors.starText} />
-        )}
-        <ThemedText variant="bodyStrong" style={styles.title}>
-          {title}
-        </ThemedText>
-      </View>
-      <View style={styles.row}>
-        <ProgressBar progress={progress / target} tone="primary" accessibilityLabel={count} />
-        <ThemedText variant="label" color="textMuted" style={styles.count}>
-          {count}
-        </ThemedText>
-      </View>
-      {done !== null && (
-        <View style={styles.row}>
-          <Icon name="check" color={colors.starText} />
-          <ThemedText variant="label" color="starText" style={styles.title}>
-            {done}
-          </ThemedText>
+      <Icon name="check" color={colors.onTile} size={size.iconSm} />
+    </View>
+  );
+}
+
+/** The quest of the day's icon on its tile, which wears the seal on its corner once done. */
+function QuestTile({ metric, done }: { metric: QuestMetric | AchievementMetric; done: boolean }) {
+  const { colors, radius, size } = useTheme();
+  return (
+    <View
+      style={[
+        styles.centered,
+        { width: size.questTile, height: size.questTile, borderRadius: radius.lg, backgroundColor: colors.primarySoft },
+      ]}
+    >
+      <MetricIcon metric={metric} />
+      {done && (
+        <View style={styles.corner}>
+          <Seal />
         </View>
       )}
     </View>
   );
 }
 
+function OfTheDayPill({ stacked }: { stacked: boolean }) {
+  const { t } = useTranslation();
+  const { colors, radius, size } = useTheme();
+  return (
+    // At a large font its words take two lines, which a full pill shape would crowd.
+    <View style={[styles.pill, { borderRadius: stacked ? radius.lg : radius.pill, backgroundColor: colors.hintSoft }]}>
+      <Icon name="stateMastered" color={colors.starText} size={size.iconXs} filled />
+      <ThemedText variant="label" color="starText" style={styles.shrink}>
+        {t('quests.ofTheDay')}
+      </ThemedText>
+    </View>
+  );
+}
+
+/** One quest or achievement (design/DESIGN.md §14, Misiones). Read by a screen reader as one sentence; not tappable. */
+export function QuestCard({ metric, title, progress, target, done, tier }: QuestCardProps) {
+  const { t } = useTranslation();
+  const { colors, elevation, radius, size } = useTheme();
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
+  const featured = tier === 'hard';
+  const completed = done !== null;
+  const count = t('quests.count', { progress, target });
+  const sentence = completed
+    ? t('quests.readDone', { title, status: done })
+    : t('quests.readProgress', { title, progress, target });
+  let label = sentence;
+  if (featured) label = t('quests.readOfTheDay', { sentence });
+  else if (tier) label = t('quests.readTier', { sentence, tier: t(`quests.tier.${tier}`) });
+  const tierName = tier && !featured && (
+    <ThemedText variant="caption" color="textMuted">
+      {t(`quests.tier.${tier}`)}
+    </ThemedText>
+  );
+  return (
+    <View
+      accessible
+      accessibilityLabel={label}
+      style={[
+        styles.card,
+        elevation[1],
+        { backgroundColor: colors.surface, borderRadius: radius.xl },
+        featured && [styles.featured, { borderWidth: size.questBorder, borderColor: colors.star }],
+      ]}
+    >
+      {featured && <OfTheDayPill stacked={stacked} />}
+      <View style={[styles.row, featured && stacked && styles.column]}>
+        {featured && <QuestTile metric={metric} done={completed} />}
+        {!featured && (completed ? <Seal /> : <MetricIcon metric={metric} />)}
+        <View style={!(featured && stacked) && styles.title}>
+          <ThemedText variant={featured ? 'title' : 'bodyStrong'}>{title}</ThemedText>
+          {stacked && tierName}
+        </View>
+        {!stacked && tierName}
+      </View>
+      <View style={[styles.row, styles.wrap]}>
+        <View style={styles.bar}>
+          <ProgressBar
+            progress={progress / target}
+            tone={completed ? 'star' : 'primary'}
+            tall={featured}
+            accessibilityLabel={count}
+          />
+        </View>
+        <ThemedText variant="label" color={completed ? 'starText' : 'textMuted'} style={styles.count}>
+          {done ?? count}
+        </ThemedText>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   card: { gap: space.s3, padding: space.s4 },
+  featured: { padding: space.s5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
+  wrap: { flexWrap: 'wrap' },
+  /** The quest of the day at a large font: its tile goes above its title. */
+  column: { flexDirection: 'column', alignItems: 'flex-start' },
   title: { flex: 1 },
+  shrink: { flexShrink: 1 },
+  centered: { alignItems: 'center', justifyContent: 'center' },
+  corner: { position: 'absolute', right: -space.s2, bottom: -space.s2 },
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: space.s2,
+    paddingHorizontal: space.s3,
+    paddingVertical: space.s1,
+  },
+  /** The bar keeps this much width: a longer "Conseguido el…" at a large font moves under it. */
+  bar: { flexGrow: 1, flexDirection: 'row', minWidth: space.s10 * 2 },
   count: { fontVariant: ['tabular-nums'] },
 });

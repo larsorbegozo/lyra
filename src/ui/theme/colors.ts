@@ -240,6 +240,9 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starLearning', 'sky', 'nonText'),
   textOn('starFamiliar', 'sky', 'nonText'),
   textOn('star', 'sky', 'nonText'),
+  // Misiones: the quest of the day's pill, and the check on a completed quest's gold seal.
+  textOn('starText', 'hintSoft'),
+  textOn('onTile', 'star', 'nonText'),
   // The gold key chip on Home (design/DESIGN.md §9): its key and count on the star fill.
   textOn('sky', 'star'),
   textOn('starlight', 'sky', 'nonText'),
