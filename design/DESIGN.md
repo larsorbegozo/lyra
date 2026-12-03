@@ -879,6 +879,10 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   scrolls under it.
 - **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
   the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
+- **The page fades out behind the pill** (3 December 2026): from `s7` above the raised circle down, a gradient goes from
+  clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what scrolls under
+  the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and is a static
+  style (no blur, no canvas).
 - **Each tab:** a 24dp icon over its label, the whole tab at least 48dp tall and as wide as a fifth of the pill. Active: the
   filled icon in `primary` and the label in `primaryText`, over a `primarySoft` pill behind the icon. Inactive: the
   duotone icon and the label in `textMuted`. Until the duotone set exists (§16), the five icons are simple paths in
