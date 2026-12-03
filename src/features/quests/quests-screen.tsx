@@ -27,11 +27,11 @@ function SectionTitle({ children }: { children: string }) {
 }
 
 /** The tiers of the day's quests, in the order `dailyQuests` gives them (easiest first). */
-const DAILY_TIERS: readonly QuestTier[] = ['easy', 'medium', 'hard'];
+const TIERS_BY_PLACE: readonly QuestTier[] = ['easy', 'medium', 'hard'];
 
 /** Today's quests as the screen lists them: the quest of the day first. */
 const hardestFirst = (daily: readonly Quest[]) =>
-  daily.map((quest, index) => ({ quest, tier: DAILY_TIERS[index] })).reverse();
+  daily.map((quest, index) => ({ quest, tier: TIERS_BY_PLACE[index] })).reverse();
 
 /** Today's or this week's quests, with when the next ones come. */
 function QuestSection({

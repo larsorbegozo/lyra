@@ -58,36 +58,64 @@ function Seal() {
   );
 }
 
-/** The quest of the day's icon on its tile, which wears the seal on its corner once done. */
-function QuestTile({ metric, done }: { metric: QuestMetric | AchievementMetric; done: boolean }) {
-  const { colors, radius, size } = useTheme();
-  return (
-    <View
-      style={[
-        styles.centered,
-        { width: size.questTile, height: size.questTile, borderRadius: radius.lg, backgroundColor: colors.primarySoft },
-      ]}
-    >
-      <MetricIcon metric={metric} />
-      {done && (
-        <View style={styles.corner}>
-          <Seal />
-        </View>
-      )}
-    </View>
-  );
+interface HeadingProps {
+  metric: QuestMetric | AchievementMetric;
+  title: string;
+  completed: boolean;
+  /** The font is large enough that what sits side by side goes one under the other. */
+  stacked: boolean;
 }
 
-function OfTheDayPill({ stacked }: { stacked: boolean }) {
+/** The top of the quest of the day: its pill, then its icon on a tile, which wears the seal once done, and its title. */
+function FeaturedHeading({ metric, title, completed, stacked }: HeadingProps) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   return (
-    // At a large font its words take two lines, which a full pill shape would crowd.
-    <View style={[styles.pill, { borderRadius: stacked ? radius.lg : radius.pill, backgroundColor: colors.hintSoft }]}>
-      <Icon name="stateMastered" color={colors.starText} size={size.iconXs} filled />
-      <ThemedText variant="label" color="starText" style={styles.shrink}>
-        {t('quests.ofTheDay')}
-      </ThemedText>
+    <>
+      {/* At a large font the pill's words take two lines, which a full pill shape would crowd. */}
+      <View style={[styles.pill, { borderRadius: stacked ? radius.lg : radius.pill, backgroundColor: colors.hintSoft }]}>
+        <Icon name="stateMastered" color={colors.starText} size={size.iconXs} filled />
+        <ThemedText variant="label" color="starText" style={styles.shrink}>
+          {t('quests.ofTheDay')}
+        </ThemedText>
+      </View>
+      <View style={[styles.row, stacked && styles.column]}>
+        <View
+          style={[
+            styles.centered,
+            { width: size.questTile, height: size.questTile, borderRadius: radius.lg, backgroundColor: colors.primarySoft },
+          ]}
+        >
+          <MetricIcon metric={metric} />
+          {completed && (
+            <View style={styles.corner}>
+              <Seal />
+            </View>
+          )}
+        </View>
+        <ThemedText variant="title" style={!stacked && styles.fill}>
+          {title}
+        </ThemedText>
+      </View>
+    </>
+  );
+}
+
+/** The top of every other card: the icon, or the seal in its place once done, the title and a daily quest's tier. */
+function Heading({ metric, title, completed, stacked, tierName }: HeadingProps & { tierName: string | null }) {
+  const tier = tierName !== null && (
+    <ThemedText variant="caption" color="textMuted">
+      {tierName}
+    </ThemedText>
+  );
+  return (
+    <View style={styles.row}>
+      {completed ? <Seal /> : <MetricIcon metric={metric} />}
+      <View style={styles.fill}>
+        <ThemedText variant="bodyStrong">{title}</ThemedText>
+        {stacked && tier}
+      </View>
+      {!stacked && tier}
     </View>
   );
 }
@@ -103,14 +131,11 @@ export function QuestCard({ metric, title, progress, target, done, tier }: Quest
   const sentence = completed
     ? t('quests.readDone', { title, status: done })
     : t('quests.readProgress', { title, progress, target });
+  const tierName = tier ? t(`quests.tier.${tier}`) : null;
   let label = sentence;
   if (featured) label = t('quests.readOfTheDay', { sentence });
-  else if (tier) label = t('quests.readTier', { sentence, tier: t(`quests.tier.${tier}`) });
-  const tierName = tier && !featured && (
-    <ThemedText variant="caption" color="textMuted">
-      {t(`quests.tier.${tier}`)}
-    </ThemedText>
-  );
+  else if (tierName !== null) label = t('quests.readTier', { sentence, tier: tierName });
+  const heading = { metric, title, completed, stacked };
   return (
     <View
       accessible
@@ -122,16 +147,7 @@ export function QuestCard({ metric, title, progress, target, done, tier }: Quest
         featured && [styles.featured, { borderWidth: size.questBorder, borderColor: colors.star }],
       ]}
     >
-      {featured && <OfTheDayPill stacked={stacked} />}
-      <View style={[styles.row, featured && stacked && styles.column]}>
-        {featured && <QuestTile metric={metric} done={completed} />}
-        {!featured && (completed ? <Seal /> : <MetricIcon metric={metric} />)}
-        <View style={!(featured && stacked) && styles.title}>
-          <ThemedText variant={featured ? 'title' : 'bodyStrong'}>{title}</ThemedText>
-          {stacked && tierName}
-        </View>
-        {!stacked && tierName}
-      </View>
+      {featured ? <FeaturedHeading {...heading} /> : <Heading {...heading} tierName={tierName} />}
       <View style={[styles.row, styles.wrap]}>
         <View style={styles.bar}>
           <ProgressBar
@@ -156,7 +172,7 @@ const styles = StyleSheet.create({
   wrap: { flexWrap: 'wrap' },
   /** The quest of the day at a large font: its tile goes above its title. */
   column: { flexDirection: 'column', alignItems: 'flex-start' },
-  title: { flex: 1 },
+  fill: { flex: 1 },
   shrink: { flexShrink: 1 },
   centered: { alignItems: 'center', justifyContent: 'center' },
   corner: { position: 'absolute', right: -space.s2, bottom: -space.s2 },
