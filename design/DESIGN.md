@@ -908,6 +908,9 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
   come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the
   A22 (§6). Screen readers move between tabs with the bar.
+- **Closing Perfil** (3 December 2026, phone check pending): it slides down with its content on it (`durationBase`,
+  `easeExit`; a `durationFast` fade with reduce motion) and only then leaves the stack, because Android's own closing
+  animation can start with the screen already emptied.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** pressing a tab slides the row to it, so pressing and swiping move the same way; the newly active

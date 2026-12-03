@@ -58,6 +58,8 @@ function ThemedStack() {
       >
         {/* The tabs are the bottom of the stack: there is nothing under them to open over. */}
         <Stack.Screen name="(tabs)" options={{ presentation: 'card' }} />
+        {/* Perfil moves itself out when it closes (`SlidesAway`), over the screen below. */}
+        <Stack.Screen name="profile" options={{ contentStyle: { backgroundColor: invisible(colors.background) } }} />
         {/* The language menu is a sheet over Inicio: the screen is see-through and fades, and the sheet slides up. */}
         <Stack.Screen
           name="languages"
