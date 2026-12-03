@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import type { Animated as PagerAnimated } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -34,15 +34,6 @@ interface TabBarProps {
   bottomInset: number;
 }
 
-/** A tick for each change of tab, however it came: a press or a swipe. */
-function useTickOnChange(current: string) {
-  const last = useRef(current);
-  useEffect(() => {
-    if (last.current !== current) giveSelectionTick();
-    last.current = current;
-  }, [current]);
-}
-
 function useKeyboardUp(): boolean {
   const [up, setUp] = useState(false);
   useEffect(() => {
@@ -58,7 +49,6 @@ function useKeyboardUp(): boolean {
 
 /** The floating pill (design/DESIGN.md §13), in the theme's palette. It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {
-  useTickOnChange(props.current);
   const typing = useKeyboardUp();
   if (typing) return null;
   return <Pill {...props} />;
@@ -100,7 +90,12 @@ function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
             index={index}
             position={position}
             active={tab.route === current}
-            onPress={() => onPress(tab.route)}
+            onPress={() => {
+              // A press to another tab ticks at once. A swipe gives none: the pager settles after the finger has left,
+              // so a tick then comes late (design/DESIGN.md §13).
+              if (tab.route !== current) giveSelectionTick();
+              onPress(tab.route);
+            }}
           />
         ))}
       </View>
