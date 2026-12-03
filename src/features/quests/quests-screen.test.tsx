@@ -60,6 +60,18 @@ describe('QuestsScreen', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
+  it('lists the quest of the day first, then the medium one and the easy one', async () => {
+    await show(await database());
+    await screen.findByText('Hoy');
+    const daily = screen.getAllByLabelText(/(^Misión del día, difícil: |, (Media|Fácil)$)/);
+    expect(daily.map((card) => String(card.props.accessibilityLabel))).toEqual([
+      expect.stringMatching(/^Misión del día, difícil: /),
+      expect.stringMatching(/, Media$/),
+      expect.stringMatching(/, Fácil$/),
+    ]);
+    expect(screen.getByText('Misión del día · Difícil')).toBeOnTheScreen();
+  });
+
   it('marks what a finished session earned, first in the achievements', async () => {
     const db = await database();
     await study(db);

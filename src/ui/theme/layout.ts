@@ -24,6 +24,11 @@ export const size = {
   learnCardMinHeight: 100,
   tabBarHeight: 64,
   progressBarHeight: 8,
+  /** Misiones: the quest of the day's bar, its icon tile and gold border, and a completed quest's seal. */
+  progressBarTall: 12,
+  questTile: 52,
+  questBorder: 2,
+  questSeal: 28,
   /** A mark on the corner of another icon: the lock of a "Pronto" tab. */
   iconBadge: 12,
   iconXs: 16,
