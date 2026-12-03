@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeIn, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { audioSource } from '@/data/audio-source';
@@ -15,16 +15,15 @@ import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
 import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
-import { duration, screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { exerciseFade, exerciseMotion } from './exercise-motion';
 import { KeyboardScreen } from './keyboard-screen';
 import { ResultsFlow } from './results-flow';
 import type { SessionPlan } from './session-runner';
 import { RevealBottomContext } from './sheet-dock';
 import { useStudySession } from './use-study-session';
-
-const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 
 /** A session that is a step of something else, such as onboarding's first one. */
 export interface GuidedSession {
@@ -67,8 +66,13 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   const scroll = useRef<ScrollViewInstance>(null);
   const reduceMotion = useReducedMotion();
   const revealBottom = useCallback(() => scroll.current?.scrollToEnd({ animated: !reduceMotion }), [reduceMotion]);
-  // Keys the scroll view, so each exercise starts at the top even when the one before ended scrolled to its feedback.
+  const motion = reduceMotion ? exerciseFade : exerciseMotion;
+  // Each exercise starts at the top, even when the one before ended scrolled to its feedback. The scroll view itself
+  // stays: a new one would take the exercise that is leaving with it before its exit could play.
   const step = phase.kind === 'play' ? phase.roundNumber : phase.kind === 'intro' ? phase.card.id : phase.kind;
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [step]);
 
   // A new word's recording plays once, by itself, when its card appears (design/DESIGN.md §7). The same switch lets a
   // board play one by itself (a quick check, which has no card); everything else plays only on a tap.
@@ -107,7 +111,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
       )}
-      <ScrollView key={step} ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {phase.kind === 'loading' && (
           <ThemedText variant="body" color="textMuted" style={styles.centerText}>
             {t('study.loading')}
@@ -115,7 +119,12 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
         )}
 
         {phase.kind === 'intro' && (
-          <Animated.View key={phase.card.id} entering={enter} style={styles.stack}>
+          <Animated.View
+            key={phase.card.id}
+            entering={motion.entering}
+            exiting={motion.exiting}
+            style={styles.stack}
+          >
             <ThemedText variant="label" color="primaryText">
               {t('study.newWord')}
             </ThemedText>
@@ -136,7 +145,12 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
         )}
 
         {phase.kind === 'play' && (
-          <Animated.View key={phase.roundNumber} entering={enter} style={styles.round}>
+          <Animated.View
+            key={phase.roundNumber}
+            entering={motion.entering}
+            exiting={motion.exiting}
+            style={styles.round}
+          >
             <RevealBottomContext value={revealBottom}>
               {phase.round.render({
                 onResult: study.onResult,
@@ -171,14 +185,18 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
 
       {/* A game has no actions here: it brings its own, and its sheet pads the bottom inset itself. */}
       {phase.kind !== 'play' && phase.kind !== 'loading' && (
-        <View style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}>
+        <Animated.View
+          entering={exerciseFade.entering}
+          exiting={exerciseFade.exiting}
+          style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}
+        >
           {phase.kind === 'intro' && (
             <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
           )}
           {(phase.kind === 'empty' || phase.kind === 'failed') && (
             <Button variant="primary" label={t('study.back')} onPress={close} />
           )}
-        </View>
+        </Animated.View>
       )}
     </KeyboardScreen>
   );
