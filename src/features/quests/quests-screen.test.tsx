@@ -60,6 +60,11 @@ describe('QuestsScreen', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
+  it('opens with Lyra saying how today stands', async () => {
+    await show(await database());
+    expect(await screen.findByLabelText(/ 0 de 3 hoy$/)).toBeOnTheScreen();
+  });
+
   it('lists the quest of the day first, then the medium one and the easy one', async () => {
     await show(await database());
     await screen.findByText('Hoy');

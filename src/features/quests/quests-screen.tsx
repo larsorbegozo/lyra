@@ -13,6 +13,7 @@ import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { LyraCard } from './lyra-card';
 import { QuestCard } from './quest-card';
 import type { QuestTier } from './quest-card';
 import { achievementTitle, questTitle } from './titles';
@@ -90,6 +91,7 @@ export function QuestsScreen() {
         {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
         {loaded.status === 'ready' && (
           <>
+            <LyraCard daily={loaded.data.daily} date={loaded.data.date} />
             <QuestSection
               title={t('quests.today')}
               quests={hardestFirst(loaded.data.daily)}
