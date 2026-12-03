@@ -747,7 +747,8 @@ every state with real pack words, in light and dark.
 - **SessionHeader:** close button (left, labeled "Salir de la sesión"), progress bar of items done / session size, no
   timer. Closing asks for confirmation only when answers would otherwise be unsaved; answers already given are kept.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
-  `springSettle`.
+  `springSettle`. A session's bar lights up for an instant each time it grows (`onPrimary` at half strength, in
+  `durationInstant`, out in `durationSlow`; none with reduce motion).
 - **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a 160 ms fade with reduce motion; leaves
   with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
   `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
@@ -879,6 +880,10 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   scrolls under it.
 - **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
   the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
+- **The page fades out behind the pill** (3 December 2026): from `s7` above the raised circle down, a gradient goes from
+  clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what
+  scrolls under the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and
+  is a static style (no blur, no canvas).
 - **Each tab:** a 24dp icon over its label, the whole tab at least 48dp tall and as wide as a fifth of the pill. Active: the
   filled icon in `primary` and the label in `primaryText`, over a `primarySoft` pill behind the icon. Inactive: the
   duotone icon and the label in `textMuted`. Until the duotone set exists (§16), the five icons are simple paths in
@@ -904,6 +909,10 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
   come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the
   A22 (§6). Screen readers move between tabs with the bar.
+- **Closing** (3 December 2026; Perfil checked on the A22): every screen opened over another slides down with its content
+  on it (`durationBase`, `easeExit`) and only then leaves the stack, because Android's own closing animation can start
+  with the screen already emptied. A sheet (the language menu, editing the profile) slides down while its scrim fades.
+  With reduce motion both are a `durationFast` fade. A replace (spending a key from the results) is not a closing.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** pressing a tab slides the row to it, so pressing and swiping move the same way; the newly active
@@ -1238,6 +1247,10 @@ count (today's rated answers in that language) and the stats. Misiones is still 
 
 ### Session (Aprender and Repaso)
 
+**Between exercises** (3 December 2026): the exercise answered, or the new word's card, leaves to the left (`s7`, fading,
+`easeExit`, 70% of `durationBase`) while the next arrives from the right (`s7`, `springSettle`); the two overlap. With
+reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word fades in and out.
+
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
   (10 / 20 / 30). After the last item, "Otra sesión" offers more.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
@@ -1304,14 +1317,15 @@ Decided when building it (phase 4):
 
 ### Elige el significado (second game)
 
-One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played by
-itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
+One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played
+by itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
 from other pack words. Every pick-one screen (this game, Completa la frase, Escucha y elige, Elige entre 4, the quick
 check and the placement test) lays its tiles out as a **2×2 grid** (decided by Lars, 3 December 2026): tiles in a row
 share a height, an odd last tile keeps its column's width, and from a system font scale of 1.3 they go one under the
 other. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong,
-that tile shows its X, the other tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with
-the word, its translation and audio; "Seguir" ends the round. Recognition game: it never earns Easy.
+that tile shows its X and shakes as a wrong Word Match pair does (none with reduce motion), the other tiles go dim, and
+the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio; "Seguir" ends
+the round. Recognition game: it never earns Easy.
 
 - **Used for:** new words (right after their GameCard) and retries (the easier game after a mistake, §14 Session). Reviews
   go to Word Match until a harder game exists.

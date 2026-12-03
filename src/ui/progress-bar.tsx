@@ -1,8 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
-import { spring, useTheme } from './theme';
+import { duration, spring, useTheme } from './theme';
 import type { CategoryColorKey } from './theme';
 
 interface ProgressBarProps {
@@ -18,12 +25,17 @@ interface ProgressBarProps {
   tall?: boolean;
   /** Where the bar starts when it appears, to fill from there; never beyond `progress`. */
   from?: number;
+  /** The fill lights up for an instant each time it grows, as a session's does. */
+  glows?: boolean;
 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
+/** How strong the light on a growing fill gets. */
+const GLOW = 0.5;
 
 /** Pill progress bar (design/DESIGN.md §11). The fill moves with `springSettle` on the UI thread. */
-export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false, tall = false, from }: ProgressBarProps) {
+export function ProgressBar(props: ProgressBarProps) {
+  const { progress, tone, accessibilityLabel, onSky = false, tall = false, from, glows = false } = props;
   const { colors, category, radius, size } = useTheme();
   const target = clamp(progress);
   const shown = useSharedValue(Math.min(clamp(from ?? target), target));
@@ -32,7 +44,18 @@ export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false,
     shown.value = withSpring(target, spring.settle);
   }, [shown, target]);
 
+  const reduceMotion = useReducedMotion();
+  const light = useSharedValue(0);
+  const before = useRef(target);
+  useEffect(() => {
+    const grew = target > before.current;
+    before.current = target;
+    if (!glows || !grew || reduceMotion) return;
+    light.set(withSequence(withTiming(GLOW, { duration: duration.instant }), withTiming(0, { duration: duration.slow })));
+  }, [glows, light, reduceMotion, target]);
+
   const fillStyle = useAnimatedStyle(() => ({ width: `${shown.value * 100}%` }));
+  const lightStyle = useAnimatedStyle(() => ({ opacity: light.value }));
 
   return (
     <View
@@ -48,7 +71,9 @@ export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false,
           { borderRadius: radius.pill, backgroundColor: tone === 'primary' || tone === 'star' ? colors[tone] : category[tone].fill },
           fillStyle,
         ]}
-      />
+      >
+        {glows && <Animated.View style={[styles.fill, { backgroundColor: colors.onPrimary }, lightStyle]} />}
+      </Animated.View>
     </View>
   );
 }

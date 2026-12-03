@@ -7,7 +7,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
-import { duration, space, useTheme } from '@/ui/theme';
+import { duration, invisible, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
@@ -21,6 +21,9 @@ type Tab = (typeof TABS)[number];
  * (design/DESIGN.md §16, open).
  */
 const LABEL_SCALE_CAP = 1.15;
+
+/** How far above the raised circle the page starts to fade out behind the bar. */
+const FADE_LEAD = space.s7;
 
 interface TabBarProps {
   /** The route in view. */
@@ -50,7 +53,38 @@ function useKeyboardUp(): boolean {
 export function TabBar(props: TabBarProps) {
   const typing = useKeyboardUp();
   if (typing) return null;
-  return <Pill {...props} />;
+  return (
+    <>
+      <Fade bottomInset={props.bottomInset} />
+      <Pill {...props} />
+    </>
+  );
+}
+
+/**
+ * The page fading out into its background behind the pill, so what scrolls under it never competes with the tabs
+ * (design/DESIGN.md §13). It starts clear a little above the raised circle, is solid from the top of the pill down, and
+ * takes no touches.
+ */
+function Fade({ bottomInset }: { bottomInset: number }) {
+  const { colors, size } = useTheme();
+  const height = bottomInset + TAB_BAR_GAP + size.tabBarHeight + TAB_BAR_RAISE + FADE_LEAD;
+  // Solid a quarter of the way down the pill, so nothing is read beside or below it.
+  const solidFrom = FADE_LEAD + TAB_BAR_RAISE + size.tabBarHeight / 4;
+  return (
+    <Animated.View
+      entering={FadeIn.duration(duration.fast)}
+      exiting={FadeOut.duration(duration.instant)}
+      pointerEvents="none"
+      style={[
+        styles.fade,
+        {
+          height,
+          backgroundImage: `linear-gradient(to bottom, ${invisible(colors.background)} 0px, ${colors.background} ${solidFrom}px)`,
+        },
+      ]}
+    />
+  );
 }
 
 /**
@@ -207,6 +241,7 @@ function RaisedMark({ tab, active, resting }: MarkProps) {
 }
 
 const styles = StyleSheet.create({
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bar: { position: 'absolute', left: TAB_BAR_SIDE, right: TAB_BAR_SIDE },
   pill: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   tabs: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: space.s1 },

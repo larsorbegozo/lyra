@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -19,6 +21,12 @@ const DRAG_START = 8;
 
 const close = () => router.back();
 
+/**
+ * How far a sheet that is closing has gone, from 0 to 1. The route showing the sheet provides it (`exitLayout`) and the
+ * sheet moves with it; outside such a route there is none.
+ */
+export const SheetExitContext = createContext<SharedValue<number> | null>(null);
+
 interface BottomSheetProps {
   /** What a screen reader calls the scrim, which closes the sheet. */
   closeLabel: string;
@@ -31,7 +39,8 @@ interface BottomSheetProps {
  * A sheet over the screen below (design/DESIGN.md §14, Language menu): `surface`, `radiusXl` on top, a scrim behind. It
  * closes with a drag down on its handle, a tap on the scrim or Android back. Everything in it scrolls, so at the largest
  * text sizes every row can still be reached, and it rises with the keyboard when a field is typed into. The route
- * showing it is see-through and fades (`_layout.tsx`); the sheet itself slides up.
+ * showing it is see-through and fades in (`_layout.tsx`); the sheet itself slides up, and slides back down as it closes
+ * while the scrim fades.
  */
 export function BottomSheet({ closeLabel, gap = space.s1, children }: BottomSheetProps) {
   const { colors, size } = useTheme();
@@ -51,20 +60,31 @@ export function BottomSheet({ closeLabel, gap = space.s1, children }: BottomShee
       else drag.set(withSpring(0, spring.settle));
     },
   });
-  const dragStyle = useAnimatedStyle(() => ({ transform: [{ translateY: drag.get() }] }));
+  const exit = useContext(SheetExitContext);
+  const { height } = useWindowDimensions();
+  const sheetStyle = useAnimatedStyle(() => {
+    const away = exit?.get() ?? 0;
+    // With reduce motion nothing slides: the sheet fades out where it is.
+    return reduceMotion
+      ? { opacity: 1 - away, transform: [{ translateY: drag.get() }] }
+      : { transform: [{ translateY: drag.get() + away * height }] };
+  });
+  const scrimStyle = useAnimatedStyle(() => ({ opacity: 1 - (exit?.get() ?? 0) }));
 
   return (
     <KeyboardScreen style={styles.screen}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={closeLabel}
-        onPress={close}
-        style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]}
-      />
+      <Animated.View style={[StyleSheet.absoluteFill, scrimStyle]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={closeLabel}
+          onPress={close}
+          style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]}
+        />
+      </Animated.View>
       <Animated.View
         // With reduce motion the whole screen fades in instead (the route's animation, design/DESIGN.md §6).
         entering={reduceMotion ? undefined : slideUpSoft}
-        style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.s4 }, dragStyle]}
+        style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.s4 }, sheetStyle]}
       >
         <GestureDetector gesture={pan}>
           <View style={[styles.grip, { minHeight: size.touchMin }]}>

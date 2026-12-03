@@ -20,7 +20,12 @@ export function SessionHeader({ done, total, onClose }: SessionHeaderProps) {
   return (
     <View style={styles.row}>
       <IconButton icon="close" accessibilityLabel={t('session.close')} onPress={onClose} />
-      <ProgressBar progress={total > 0 ? done / total : 0} tone="primary" accessibilityLabel={t('session.progress', { done, total })} />
+      <ProgressBar
+        progress={total > 0 ? done / total : 0}
+        tone="primary"
+        glows
+        accessibilityLabel={t('session.progress', { done, total })}
+      />
     </View>
   );
 }
