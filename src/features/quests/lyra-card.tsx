@@ -8,7 +8,7 @@ import { StarField } from '@/ui/star-field';
 import { invisible, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { lyraMood, lyraVariant } from './lyra-line';
+import { completedCount, lyraMood, lyraVariant } from './lyra-line';
 
 /** A still gold light behind her once the day's quests are done. */
 function Glow() {
@@ -32,7 +32,7 @@ export function LyraCard({ daily, date }: { daily: readonly Quest[]; date: strin
   const { colors, radius, size } = useTheme();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const mood = lyraMood(daily);
-  const done = daily.filter(({ completedOn }) => completedOn !== null).length;
+  const done = completedCount(daily);
   const line = t(`quests.lyra.${mood}.${lyraVariant(date)}`);
   const count = t('quests.lyra.count', { done, total: daily.length });
   return (
