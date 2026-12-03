@@ -3,6 +3,7 @@ import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { StartGate } from '@/features/onboarding/start-gate';
+import { giveSelectionTick } from '@/ui/feedback';
 
 import { FadeOnFocus } from './fade-on-focus';
 import { TabBar } from './tab-bar';
@@ -21,6 +22,9 @@ function renderTabBar({ state, position, emitter, navigateToTab, insets }: Mater
         if (route === undefined) return;
         const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
         if (name === current || event.defaultPrevented) return;
+        // A press ticks at once. A swipe gives none: the pager settles after the finger has left, so a tick would come
+        // late (design/DESIGN.md §13).
+        giveSelectionTick();
         navigateToTab(route.key);
       }}
     />

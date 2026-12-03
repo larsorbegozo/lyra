@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import type { Animated as PagerAnimated } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { giveSelectionTick } from '@/ui/feedback';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
@@ -34,15 +33,6 @@ interface TabBarProps {
   bottomInset: number;
 }
 
-/** A tick for each change of tab, however it came: a press or a swipe. */
-function useTickOnChange(current: string) {
-  const last = useRef(current);
-  useEffect(() => {
-    if (last.current !== current) giveSelectionTick();
-    last.current = current;
-  }, [current]);
-}
-
 function useKeyboardUp(): boolean {
   const [up, setUp] = useState(false);
   useEffect(() => {
@@ -58,7 +48,6 @@ function useKeyboardUp(): boolean {
 
 /** The floating pill (design/DESIGN.md §13), in the theme's palette. It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {
-  useTickOnChange(props.current);
   const typing = useKeyboardUp();
   if (typing) return null;
   return <Pill {...props} />;

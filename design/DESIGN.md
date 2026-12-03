@@ -897,7 +897,8 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
   finger; how far or fast it must go, and how it settles, are the system pager's. No wrap-around at the ends. "Pronto"
   screens are in the row like any other. The bar's active mark follows the pager: as the screen moves, the mark of the
   tab being left fades out and the neighbour's fades in (icon, soft pill or circle fill, and label), on the native side.
-  What a screen reader hears and the selection haptic change when the screen it moves to is chosen. 🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete
+  What a screen reader hears changes when the screen it moves to is chosen. A swipe gives no haptic: the screen
+  following the finger is the feedback, and a tick once the pager settles would come late. 🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete
   or horizontal drags), so the swipe always means "next tab". `FilterChips` wraps onto more lines. Screens opened over
   the bar (sessions, games, the sky) are not in the pager and keep their own gestures. If a tab screen ever needs a
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
