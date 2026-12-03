@@ -86,6 +86,8 @@ export interface RepasoCandidate {
   wordId: string;
   /** Whether Aprender would ask it today: it is due, or waits for its second day. */
   waiting: boolean;
+  /** Whether it is a weak word: one in Aprendiendo. */
+  weak: boolean;
   /** The chance the learner still recalls it, 0 to 1. */
   retrievability: number;
   /**
@@ -95,16 +97,19 @@ export interface RepasoCandidate {
   lastAnsweredAt: string;
 }
 
+/** Which turn a word gets in a Repaso: waiting words first, then weak ones, then the rest. */
+const repasoTurn = ({ waiting, weak }: RepasoCandidate): number => (waiting ? 0 : weak ? 1 : 2);
+
 /**
  * Picks a Repaso from the taught words, given in teaching order: the waiting ones first, most likely forgotten first;
- * then the rest, the longest unseen first (most likely forgotten between equals), so each round brings other words.
- * Only a waiting word's answer schedules it, so practice is never a shortcut.
+ * then the weak ones, then the rest, each the longest unseen first (most likely forgotten between equals), so rounds
+ * rotate. Only a waiting word's answer schedules it, so practice is never a shortcut.
  */
 export function planRepaso(candidates: readonly RepasoCandidate[], size = REPASO_SIZE): SessionItem[] {
   return [...candidates]
     .sort(
       (a, b) =>
-        Number(b.waiting) - Number(a.waiting) ||
+        repasoTurn(a) - repasoTurn(b) ||
         (a.waiting ? 0 : a.lastAnsweredAt.localeCompare(b.lastAnsweredAt)) ||
         a.retrievability - b.retrievability,
     )

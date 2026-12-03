@@ -1,4 +1,4 @@
-import { createScheduler, replayEvents } from '@/core/learning';
+import { createScheduler, replayEvents, wordState } from '@/core/learning';
 import type { GameResult, Scheduler } from '@/core/learning';
 import { DEFAULT_SESSION_SIZE, isSessionComplete } from '@/core/session';
 import type { SessionState } from '@/core/session';
@@ -247,6 +247,24 @@ describe('session runner: Repaso', () => {
     const second = await runner.begin({ kind: 'repaso', groupId: null });
     const asked = new Set(first.queue.map((item) => item.wordId));
     expect(second.queue.slice(0, taught.length - asked.size).every((item) => !asked.has(item.wordId))).toBe(true);
+  });
+
+  it('asks a weak word before a familiar one that has gone longer unseen', async () => {
+    const { runner, db, clock, taught } = await taughtWords(1);
+    for (const at of ['2026-02-02T09:00:00.000Z', '2026-02-10T09:00:00.000Z']) {
+      clock.at = new Date(at);
+      await play(runner, clock, await runner.begin({ kind: 'repaso', groupId: null }));
+    }
+    const familiar = taught[0]!;
+    expect(wordState((await listCards(db)).get(familiar)!)).toBe('familiar');
+
+    clock.at = new Date('2026-02-11T09:00:00.000Z');
+    const lesson = await runner.begin({ kind: 'aprender', size: 1 });
+    const fresh = lesson.queue[0]!.wordId;
+    await play(runner, clock, lesson);
+
+    const repaso = await runner.begin({ kind: 'repaso', groupId: null });
+    expect(repaso.queue.map((item) => item.wordId)).toEqual([fresh, familiar]);
   });
 
   it('asks only the taught words of the group asked for', async () => {
