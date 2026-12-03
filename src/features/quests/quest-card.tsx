@@ -1,54 +1,38 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import type { AchievementMetric, QuestMetric } from '@/core/quests';
+import type { QuestMetric } from '@/core/quests';
 import { Flame, Icon } from '@/ui/icon';
-import type { IconName } from '@/ui/icon';
 import { ProgressBar } from '@/ui/progress-bar';
 import { space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { METRIC_ICONS } from './metric-icons';
 import { QuestSeal } from './quest-seal';
-
-/** The streak's metrics wear its flame; the others borrow an icon the app already draws. */
-const ICONS: Record<Exclude<QuestMetric | AchievementMetric, 'streak' | 'studyDays'>, IconName> = {
-  rightAnswers: 'check',
-  sessions: 'book',
-  newWords: 'stateLearning',
-  statesUp: 'stateFamiliar',
-  games: 'target',
-  partsFinished: 'key',
-  wordsLearned: 'stateMastered',
-  wholeParts: 'trophy',
-};
 
 /** How hard a daily quest is. The hard one is the quest of the day. */
 export type QuestTier = 'easy' | 'medium' | 'hard';
 
 interface QuestCardProps {
-  metric: QuestMetric | AchievementMetric;
+  metric: QuestMetric;
   title: string;
   progress: number;
   target: number;
-  /** What a finished card says in place of its numbers, or null while unfinished. */
-  done: string | null;
+  completed: boolean;
   /** Daily quests only. */
   tier?: QuestTier;
-  /** The progress last shown, which the card's motion starts from; without it nothing moves. */
-  seen?: number;
+  /** The progress last shown, which the card's motion starts from. */
+  seen: number;
 }
 
-function MetricIcon({ metric }: { metric: QuestMetric | AchievementMetric }) {
+function MetricIcon({ metric }: { metric: QuestMetric }) {
   const { colors } = useTheme();
-  return metric === 'streak' || metric === 'studyDays' ? (
-    <Flame lit={false} />
-  ) : (
-    <Icon name={ICONS[metric]} color={colors.primary} />
-  );
+  // Days studied wear the streak's flame as the rest of the app draws it.
+  return metric === 'studyDays' ? <Flame lit={false} /> : <Icon name={METRIC_ICONS[metric]} color={colors.primary} />;
 }
 
 interface HeadingProps {
-  metric: QuestMetric | AchievementMetric;
+  metric: QuestMetric;
   title: string;
   completed: boolean;
   /** It was already completed when last seen. */
@@ -110,16 +94,15 @@ function Heading(props: HeadingProps & { tierName: string | null }) {
   );
 }
 
-/** One quest or achievement (design/DESIGN.md §14, Misiones). Read by a screen reader as one sentence; not tappable. */
-export function QuestCard({ metric, title, progress, target, done, tier, seen = progress }: QuestCardProps) {
+/** One quest (design/DESIGN.md §14, Misiones). Read by a screen reader as one sentence; not tappable. */
+export function QuestCard({ metric, title, progress, target, completed, tier, seen }: QuestCardProps) {
   const { t } = useTranslation();
   const { colors, elevation, radius, size } = useTheme();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const featured = tier === 'hard';
-  const completed = done !== null;
   const count = t('quests.count', { progress, target });
   const sentence = completed
-    ? t('quests.readDone', { title, status: done })
+    ? t('quests.readDone', { title, status: t('quests.done') })
     : t('quests.readProgress', { title, progress, target });
   const tierName = tier ? t(`quests.tier.${tier}`) : null;
   let label = sentence;
@@ -149,7 +132,7 @@ export function QuestCard({ metric, title, progress, target, done, tier, seen = 
           />
         </View>
         <ThemedText variant="label" color={completed ? 'starText' : 'textMuted'} style={styles.count}>
-          {done ?? count}
+          {completed ? t('quests.done') : count}
         </ThemedText>
       </View>
     </View>
@@ -175,7 +158,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.s3,
     paddingVertical: space.s1,
   },
-  /** The bar keeps this much width: a longer "Conseguido el…" at a large font moves under it. */
+  /** The bar keeps this much width: at a large font "Cumplida" moves under it. */
   bar: { flexGrow: 1, flexDirection: 'row', minWidth: space.s10 * 2 },
   count: { fontVariant: ['tabular-nums'] },
 });
