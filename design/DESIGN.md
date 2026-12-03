@@ -747,7 +747,8 @@ every state with real pack words, in light and dark.
 - **SessionHeader:** close button (left, labeled "Salir de la sesión"), progress bar of items done / session size, no
   timer. Closing asks for confirmation only when answers would otherwise be unsaved; answers already given are kept.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
-  `springSettle`.
+  `springSettle`. A session's bar lights up for an instant each time it grows (`onPrimary` at half strength, in
+  `durationInstant`, out in `durationSlow`; none with reduce motion).
 - **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a 160 ms fade with reduce motion; leaves
   with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
   `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
@@ -1318,8 +1319,8 @@ Decided when building it (phase 4):
 
 One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played by
 itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
-from other pack words. Tap one: the right tile
-pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong, that tile shows its X, the other
+from other pack words. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if the
+tap was wrong, that tile shows its X and shakes as a wrong Word Match pair does (none with reduce motion), the other
 tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio;
 "Seguir" ends the round. Recognition game: it never earns Easy.
 

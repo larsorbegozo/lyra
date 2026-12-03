@@ -7,7 +7,6 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withDelay,
-  withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
@@ -15,6 +14,7 @@ import Animated, {
 import { AnswerTile } from '@/ui/answer-tile';
 import type { AnswerTileState } from '@/ui/answer-tile';
 import { duration, ease, exitDurationShare, space, spring } from '@/ui/theme';
+import { shakeAnimation } from '@/ui/use-shake';
 
 export type MatchTileStatus = 'idle' | 'selected' | 'wrong' | 'matched';
 
@@ -35,8 +35,6 @@ const tileStates: Record<MatchTileStatus, AnswerTileState> = {
 
 /** Size the tile starts from when a correct pair pops (it springs back to 1 with an overshoot). */
 const POP_FROM = 0.92;
-const SHAKE = [-6, 6, -4, 4, 0];
-const SHAKE_STEP_MS = 40;
 const FLY_DISTANCE = space.s4;
 const exitMs = Math.round(duration.base * exitDurationShare);
 const exitEasing = Easing.bezier(...ease.exit);
@@ -70,7 +68,7 @@ export function MatchTile({ text, status, column, onPress }: MatchTileProps) {
       shift.value = withDelay(spring.pop.duration, withTiming(toward, { duration: exitMs, easing: exitEasing }));
       opacity.value = withDelay(spring.pop.duration, withTiming(0, { duration: exitMs, easing: exitEasing }));
     } else if (status === 'wrong' && !reduceMotion) {
-      shift.value = withSequence(...SHAKE.map((x) => withTiming(x, { duration: SHAKE_STEP_MS })));
+      shift.value = shakeAnimation();
     }
   }, [status, column, reduceMotion, scale, shift, opacity]);
 
