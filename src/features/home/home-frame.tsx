@@ -12,8 +12,8 @@ import { screenGutter, space, useTheme } from '@/ui/theme';
 import { Horizon } from './horizon';
 
 interface HomeFrameProps {
-  /** The top of Home: the brand and Lyra. */
-  sky: ReactNode;
+  /** The top of Home, on the night horizon: the brand and Lyra. */
+  night: ReactNode;
   children: ReactNode;
 }
 
@@ -21,7 +21,7 @@ interface HomeFrameProps {
  * The screen Home scrolls in (design/DESIGN.md §2): the page of the theme under a night horizon. It scrolls under the
  * status bar, stays clear of the tab bar and goes back to the top when its tab is pressed again.
  */
-export function HomeFrame({ sky, children }: HomeFrameProps) {
+export function HomeFrame({ night, children }: HomeFrameProps) {
   const { scheme, colors } = useTheme();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -53,7 +53,7 @@ export function HomeFrame({ sky, children }: HomeFrameProps) {
             depth.current = value;
           }}
         >
-          {sky}
+          {night}
         </Horizon>
         {children}
       </ScrollView>

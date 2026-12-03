@@ -129,7 +129,7 @@ function HomeContent() {
   );
 
   return (
-    <HomeFrame sky={night}>
+    <HomeFrame night={night}>
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={styles.learn}>

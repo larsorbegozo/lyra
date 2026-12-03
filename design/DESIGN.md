@@ -149,8 +149,8 @@ a sky card on paper:
 
 ### Home's horizon (30 November 2026)
 
-Home is not a night screen: only its top is night. A **night band** sits behind the header and Lyra (since 3 December 2026; the constellation until then), and the
-rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
+Home is not a night screen: only its top is night. A **night band** sits behind the header and Lyra (the constellation until
+3 December 2026), and the rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
 mode (the same day; both built).
 
 - The band **scrolls with the content** (decided by Lars): it is the top of the page, not a fixed backdrop. It is measured
@@ -520,7 +520,8 @@ What was looked at and dismissed is a choice for this phone only (`local_setting
 the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
 
 **The language sky was taken out (decided by Lars, 2 December 2026).** The screen with one star per group, reached from
-Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now. The key chip and the spend-a-key list (below) do not depend on it.
+Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now. The key chip and the spend-a-key
+list (below) do not depend on it.
 
 **Inside a group**
 
@@ -666,8 +667,8 @@ screen titled "Llaves", top to bottom:
 
 **Decided (Lars, 27 November 2026)**
 
-- The session results show the **part being studied** (Home did too until 3 December 2026) (the language sky they were once opposed to was
-  taken out, 2 December 2026).
+- The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was
+  once opposed to was taken out on 2 December 2026).
 - The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
 
@@ -682,8 +683,8 @@ Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars o
 live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
 is ready, and nothing waits on it.
 
-- **Where she appears:** Home (since 3 December 2026, §14), onboarding, Misiones (§14), empty states, session results, streak and milestone moments, the
-  profile, loading longer than 1 s.
+- **Where she appears:** Home (since 3 December 2026, §14), onboarding, Misiones (§14), empty states, session results,
+  streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
 - Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
@@ -1129,8 +1130,8 @@ Inicio in the middle (§13).
 - **The pulse ("apretable"), lit state only:** two rings of 2dp `primaryText` leave the card's border and fade out, each
   over 2.4 s (`easeEnter`), half a period apart so one is always on its way: about 9dp outward on every side, 85% to 0%
   opacity. Reanimated on the UI thread (§6). It is ambient animation: it pauses when Inicio is not the screen in view
-  (another tab, a screen over it, the app in the background), and it has a frame-time
-  watchdog, so if the frame time goes over budget both stop and show their still state. With reduce motion: one still
+  (another tab, a screen over it, the app in the background), and a frame-time watchdog
+  stops it, showing its still state, if the frame time goes over budget. With reduce motion: one still
   ring at 50%.
 
 - **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
