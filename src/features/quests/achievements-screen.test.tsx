@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/react-native';
 
 import type { SqlDatabase } from '@/data/sql-database';
-import { createTestDatabase } from '@/data/test-database';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 

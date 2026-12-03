@@ -624,8 +624,8 @@ results are on screen, which never wait for it.
 5. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, the A22 5G at 60 fps).
 
 **Redesign build order (one pull request each; all four built):** 1. the quest of the day, the order and the new
-section headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on Misiones and
-the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
+section headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on
+Misiones and the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
 closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
 
 ## Local settings (built 25 November 2026)
