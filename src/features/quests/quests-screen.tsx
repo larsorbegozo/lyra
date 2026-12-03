@@ -12,8 +12,8 @@ import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { LyraCard } from './lyra-card';
 import { Arrive } from './arrive';
+import { LyraCard } from './lyra-card';
 import { QuestCard } from './quest-card';
 import type { QuestTier } from './quest-card';
 import type { ShownQuest } from './quests-seen';
@@ -39,12 +39,10 @@ const hardestFirst = (daily: readonly ShownQuest[]) =>
 function QuestSection({
   title,
   quests,
-  seen,
   renewal,
 }: {
   title: string;
   quests: readonly (ShownQuest & { tier?: QuestTier })[];
-  seen: Record<string, number>;
   renewal: string;
 }) {
   const { t } = useTranslation();
@@ -56,7 +54,7 @@ function QuestSection({
           {renewal}
         </ThemedText>
       </View>
-      {quests.map(({ quest, key, tier }) => (
+      {quests.map(({ quest, key, seen, tier }) => (
         <QuestCard
           key={key}
           metric={quest.metric}
@@ -65,7 +63,7 @@ function QuestSection({
           target={quest.target}
           done={quest.completedOn === null ? null : t('quests.done')}
           tier={tier}
-          seen={seen[key] ?? 0}
+          seen={seen}
         />
       ))}
     </View>
@@ -100,14 +98,13 @@ export function QuestsScreen() {
                 key={loaded.data.date}
                 daily={loaded.data.daily.map(({ quest }) => quest)}
                 date={loaded.data.date}
-                celebrated={loaded.data.daily.every(({ quest, key }) => (loaded.data.seen[key] ?? 0) >= quest.target)}
+                celebrated={loaded.data.daily.every(({ quest, seen }) => seen >= quest.target)}
               />
             </Arrive>
             <Arrive index={1}>
               <QuestSection
                 title={t('quests.today')}
                 quests={hardestFirst(loaded.data.daily)}
-                seen={loaded.data.seen}
                 renewal={t('quests.newTomorrow')}
               />
             </Arrive>
@@ -115,7 +112,6 @@ export function QuestsScreen() {
               <QuestSection
                 title={t('quests.week')}
                 quests={loaded.data.weekly}
-                seen={loaded.data.seen}
                 renewal={t('quests.newMonday')}
               />
             </Arrive>

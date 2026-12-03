@@ -19,15 +19,13 @@ export interface Quests {
   date: string;
   daily: ShownQuest[];
   weekly: ShownQuest[];
-  /** What the tab showed before it was first opened in this run of the app: where its motion starts from. */
-  seen: Record<string, number>;
   /** Earned first, newest first; the rest in the catalog's order. */
   achievements: Achievement[];
 }
 
 /** Everything the Misiones screen shows, worked out from storage again each time it comes into focus. */
 export function useQuests(db: SqlDatabase): Loaded<Quests> {
-  // Read once: after that, what is on screen is what was seen.
+  // What was remembered when the tab was first opened. Read once: after that, what is on screen is what was seen.
   const seenAtOpen = useRef<Record<string, number>>(undefined);
   const load = useCallback(async () => {
     const [scheduler, facts] = await Promise.all([createScheduler(), loadQuestFacts(db, QUEST_GAMES)]);
@@ -36,8 +34,7 @@ export function useQuests(db: SqlDatabase): Loaded<Quests> {
     const today = localDateOf(new Date());
     return {
       date: today,
-      ...shownQuests(today, dailyQuests(history, today), weeklyQuests(history, today)),
-      seen: seenAtOpen.current,
+      ...shownQuests(today, dailyQuests(history, today), weeklyQuests(history, today), seenAtOpen.current),
       // Unearned have no date, which sorts after every date; the sort is stable.
       achievements: achievements(history).sort((a, b) => (b.completedOn ?? '').localeCompare(a.completedOn ?? '')),
     };

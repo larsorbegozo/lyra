@@ -21,7 +21,8 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
 
 /**
  * Erases everything the learner did on this phone: every review event, card, finished session, placement and opened part,
- * the name, avatar and photo they chose, what Misiones last showed, and the sync marks. Words and packs stay (they are content), and so does the device id.
+ * the name, avatar and photo they chose, what Misiones last showed, and the sync marks. Words and packs stay (they are
+ * content), and so does the device id.
  *
  * This is the one place the app deletes review events, finished sessions and opened parts, and it is the learner's own request (deleting
  * their account and choosing to erase this phone too). The append-only triggers are dropped and put back in the same
