@@ -16,15 +16,17 @@ interface ProgressBarProps {
   onSky?: boolean;
   /** The thicker bar of the quest of the day. */
   tall?: boolean;
+  /** Where the bar starts when it appears, to fill from there; never beyond `progress`. */
+  from?: number;
 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Pill progress bar (design/DESIGN.md §11). The fill moves with `springSettle` on the UI thread. */
-export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false, tall = false }: ProgressBarProps) {
+export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false, tall = false, from }: ProgressBarProps) {
   const { colors, category, radius, size } = useTheme();
   const target = clamp(progress);
-  const shown = useSharedValue(target);
+  const shown = useSharedValue(Math.min(clamp(from ?? target), target));
 
   useEffect(() => {
     shown.value = withSpring(target, spring.settle);

@@ -1924,15 +1924,15 @@ Order of events: the code is checked, the server deletes the account (the server
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 
-### Misiones (decided by Lars, 29 November 2026; built; redesign decided 3 December 2026, not built)
+### Misiones (decided by Lars, 29 November 2026; built; redesign decided 3 December 2026, being built)
 
 Short goals that are all learning, so there is a reason to open the app beyond the streak. The data and the rules behind
 it are in `docs/ARCHITECTURE.md` (Misiones). The first version rewards nothing but the quest itself: no gems, no prices,
 no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guilt, no ticking countdown, no "you missed it".
 
 The first build was a flat list of identical cards. The redesign (approved by Lars on 3 December 2026 from a mockup)
-gives the screen Lyra at the top, a quest of the day that stands out, motion, and achievements as medals. Until it is
-built, the app shows the first build.
+gives the screen Lyra at the top, a quest of the day that stands out, motion, and achievements as medals. Until the
+medals are built, the achievements keep the first build's cards.
 
 **The screen** (the Misiones tab, a day screen, not a night one), top to bottom, `space.s7` between blocks:
 

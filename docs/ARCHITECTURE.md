@@ -565,7 +565,7 @@ words of a published part), so an update never takes one away. An app update tha
 quests of the current day and week, which is accepted.
 
 **What was last seen** (for the redesigned screen's motion, `design/DESIGN.md` §14; decided by Lars, 3 December 2026;
-not built). So that bars fill from where the learner left them and a seal appears once, the phone remembers the progress
+built). So that bars fill from where the learner left them and a seal appears once, the phone remembers the progress
 the tab last showed: one `local_settings` row holding, for today's and this week's quests, the date or Monday and each
 quest id's progress. It is written when the tab has shown them, never synced, never sent, and nothing is ever derived
 from it: it only decides what animates. It is validated on read, and a missing or unreadable value, or another day's or
@@ -623,7 +623,7 @@ results are on screen, which never wait for it.
 3. `loadQuestFacts` and the Misiones screen (the tab leaves "Pronto"); 4. quests completed on the session results;
 5. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, the A22 5G at 60 fps).
 
-**Redesign build order (one pull request each; steps 1 and 2 built):** 1. the quest of the day, the order and the new
+**Redesign build order (one pull request each; steps 1 to 3 built):** 1. the quest of the day, the order and the new
 section headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on Misiones and
 the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
 closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
