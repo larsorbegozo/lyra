@@ -312,6 +312,7 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
 | `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
 | `easeExit` | cubic-bezier(0.3, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
+| `easeRelease` | cubic-bezier(0.34, 1.56, 0.64, 1) | Letting go of something pressed: past its size and back |
 | `springPop` | dampingRatio 0.55, duration 350 ms | Correct match pop, badges appearing, stars brightening |
 | `springSettle` | dampingRatio 0.8, duration 400 ms | Tiles sliding into place, drag release |
 | `springSoft` | dampingRatio 1.0, duration 300 ms | Sheets, cards, anything that must not wobble |
@@ -716,7 +717,9 @@ every state with real pack words, in light and dark.
 - **ThemedText:** every piece of text, in one type-scale style and one palette color. Nothing sets `fontFamily` or a size
   by hand.
 - **Press-down (shared by everything tappable):** the surface scales to 0.97 and drops one elevation level while pressed.
-  Color, border and scale changes run as Reanimated CSS transitions of `durationInstant` on the UI thread.
+  Color, border and scale changes run as Reanimated CSS transitions on the UI thread: `durationInstant` going down; let
+  go, the scale springs back in `durationBase` going a little past its size (`easeRelease`; plain and quick with reduce
+  motion).
 - **IconButton:** 48dp round, one icon, a required accessibility label; a soft `primarySoft` fill when it is on (for
   example audio playing).
 

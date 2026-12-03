@@ -1,8 +1,10 @@
 import { Pressable } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
 
-import { duration, pressedScale } from './theme';
+import { duration, ease, pressedScale } from './theme';
+
+const release = cubicBezier(...ease.release);
 
 interface PressDownProps extends Omit<PressableProps, 'style' | 'children'> {
   /** The style of the visible surface, which can change while pressed (color, elevation). */
@@ -13,26 +15,33 @@ interface PressDownProps extends Omit<PressableProps, 'style' | 'children'> {
 }
 
 /**
- * The shared press-down (design/DESIGN.md §4): the surface scales to 0.97 while pressed. Color, scale and border changes
- * run as Reanimated CSS transitions on the UI thread, so no React state changes per frame.
+ * The shared press-down (design/DESIGN.md §4): the surface scales to 0.97 while pressed, quickly, and springs back past
+ * its size when let go (not with reduce motion). Color, scale and border changes run as Reanimated CSS transitions on
+ * the UI thread, so no React state changes per frame.
  */
 export function PressDown({ surfaceStyle, style, children, disabled, ...rest }: PressDownProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <Pressable {...rest} disabled={disabled} style={style}>
-      {({ pressed }) => (
-        <Animated.View
-          style={[
-            surfaceStyle(pressed),
-            {
-              transform: [{ scale: pressed && !disabled ? pressedScale : 1 }],
-              transitionProperty: ['transform', 'backgroundColor', 'borderColor'],
-              transitionDuration: duration.instant,
-            },
-          ]}
-        >
-          {children}
-        </Animated.View>
-      )}
+      {({ pressed }) => {
+        // A transition takes the timing of the state it goes to: this is the way back from a press.
+        const springsBack = !pressed && !reduceMotion;
+        return (
+          <Animated.View
+            style={[
+              surfaceStyle(pressed),
+              {
+                transform: [{ scale: pressed && !disabled ? pressedScale : 1 }],
+                transitionProperty: ['transform', 'backgroundColor', 'borderColor'],
+                transitionDuration: [springsBack ? duration.base : duration.instant, duration.instant, duration.instant],
+                transitionTimingFunction: [springsBack ? release : 'ease', 'ease', 'ease'],
+              },
+            ]}
+          >
+            {children}
+          </Animated.View>
+        );
+      }}
     </Pressable>
   );
 }

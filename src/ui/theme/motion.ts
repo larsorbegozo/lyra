@@ -27,6 +27,8 @@ export const ease = {
   enter: [0, 0, 0, 1],
   /** Leaving. Use about 70% of the matching enter duration. */
   exit: [0.3, 0, 1, 1],
+  /** Letting go of something pressed: it goes a little past its size and comes back. */
+  release: [0.34, 1.56, 0.64, 1],
 } as const;
 
 /** Leaving takes this share of the matching enter duration. */
