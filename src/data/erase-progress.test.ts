@@ -24,7 +24,8 @@ async function studiedDatabase(): Promise<SqlDatabase> {
         '2026-01-02T11:00:00.000Z');
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
     INSERT INTO local_settings (key, value, updated_at) VALUES
-      ('profile_name', 'Lars', '2026-01-02T10:00:00.000Z'), ('profile_avatar', 'photo', '2026-01-02T10:00:00.000Z'), ('profile_photo', 'AAAA', '2026-01-02T10:00:00.000Z'), ('theme', 'dark', '2026-01-02T10:00:00.000Z');
+      ('profile_name', 'Lars', '2026-01-02T10:00:00.000Z'), ('profile_avatar', 'photo', '2026-01-02T10:00:00.000Z'), ('profile_photo', 'AAAA', '2026-01-02T10:00:00.000Z'), ('theme', 'dark', '2026-01-02T10:00:00.000Z'),
+      ('quests_seen', '{}', '2026-01-02T10:00:00.000Z');
     INSERT INTO placements (id, pack_id, pack_version, start_chapter_id, source, decided_at, local_date, device_id, uploaded_at)
       VALUES ('pl1', 'p', 1, 'p/c1', 'test', '2026-01-02T10:00:00.000Z', '2026-01-02', 'device-a', '2026-01-02T11:00:00.000Z');
     INSERT INTO part_unlocks (id, pack_id, pack_version, part_id, source, unlocked_at, local_date, device_id, uploaded_at)

@@ -5,7 +5,6 @@ import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { Quest } from '@/core/quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { formatDay, parseLocalDate } from '@/features/vocabulary/format-date';
 import { ScreenHeader } from '@/ui/screen-header';
@@ -13,9 +12,11 @@ import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { Arrive } from './arrive';
 import { LyraCard } from './lyra-card';
 import { QuestCard } from './quest-card';
 import type { QuestTier } from './quest-card';
+import type { ShownQuest } from './quests-seen';
 import { achievementTitle, questTitle } from './titles';
 import { useQuests } from './use-quests';
 
@@ -31,8 +32,8 @@ function SectionTitle({ children }: { children: string }) {
 const TIERS_BY_PLACE: readonly QuestTier[] = ['easy', 'medium', 'hard'];
 
 /** Today's quests as the screen lists them: the quest of the day first. */
-const hardestFirst = (daily: readonly Quest[]) =>
-  daily.map((quest, index) => ({ quest, tier: TIERS_BY_PLACE[index] })).reverse();
+const hardestFirst = (daily: readonly ShownQuest[]) =>
+  daily.map((shown, index) => ({ ...shown, tier: TIERS_BY_PLACE[index] })).reverse();
 
 /** Today's or this week's quests, with when the next ones come. */
 function QuestSection({
@@ -41,7 +42,7 @@ function QuestSection({
   renewal,
 }: {
   title: string;
-  quests: readonly { quest: Quest; tier?: QuestTier }[];
+  quests: readonly (ShownQuest & { tier?: QuestTier })[];
   renewal: string;
 }) {
   const { t } = useTranslation();
@@ -53,15 +54,16 @@ function QuestSection({
           {renewal}
         </ThemedText>
       </View>
-      {quests.map(({ quest, tier }) => (
+      {quests.map(({ quest, key, seen, tier }) => (
         <QuestCard
-          key={quest.id}
+          key={key}
           metric={quest.metric}
           title={questTitle(t, quest)}
           progress={quest.progress}
           target={quest.target}
           done={quest.completedOn === null ? null : t('quests.done')}
           tier={tier}
+          seen={seen}
         />
       ))}
     </View>
@@ -91,36 +93,49 @@ export function QuestsScreen() {
         {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
         {loaded.status === 'ready' && (
           <>
-            <LyraCard daily={loaded.data.daily} date={loaded.data.date} />
-            <QuestSection
-              title={t('quests.today')}
-              quests={hardestFirst(loaded.data.daily)}
-              renewal={t('quests.newTomorrow')}
-            />
-            <QuestSection
-              title={t('quests.week')}
-              quests={loaded.data.weekly.map((quest) => ({ quest }))}
-              renewal={t('quests.newMonday')}
-            />
-            <View style={styles.section}>
-              <SectionTitle>{t('quests.achievements')}</SectionTitle>
-              {loaded.data.achievements.map((achievement) => (
-                <QuestCard
-                  key={achievement.id}
-                  metric={achievement.metric}
-                  title={achievementTitle(t, achievement)}
-                  progress={achievement.progress}
-                  target={achievement.target}
-                  done={
-                    achievement.completedOn === null
-                      ? null
-                      : t('quests.earned', {
-                          date: formatDay(i18n.language, parseLocalDate(achievement.completedOn)),
-                        })
-                  }
-                />
-              ))}
-            </View>
+            <Arrive index={0}>
+              <LyraCard
+                key={loaded.data.date}
+                daily={loaded.data.daily.map(({ quest }) => quest)}
+                date={loaded.data.date}
+                celebrated={loaded.data.daily.every(({ quest, seen }) => seen >= quest.target)}
+              />
+            </Arrive>
+            <Arrive index={1}>
+              <QuestSection
+                title={t('quests.today')}
+                quests={hardestFirst(loaded.data.daily)}
+                renewal={t('quests.newTomorrow')}
+              />
+            </Arrive>
+            <Arrive index={2}>
+              <QuestSection
+                title={t('quests.week')}
+                quests={loaded.data.weekly}
+                renewal={t('quests.newMonday')}
+              />
+            </Arrive>
+            <Arrive index={3}>
+              <View style={styles.section}>
+                <SectionTitle>{t('quests.achievements')}</SectionTitle>
+                {loaded.data.achievements.map((achievement) => (
+                  <QuestCard
+                    key={achievement.id}
+                    metric={achievement.metric}
+                    title={achievementTitle(t, achievement)}
+                    progress={achievement.progress}
+                    target={achievement.target}
+                    done={
+                      achievement.completedOn === null
+                        ? null
+                        : t('quests.earned', {
+                            date: formatDay(i18n.language, parseLocalDate(achievement.completedOn)),
+                          })
+                    }
+                  />
+                ))}
+              </View>
+            </Arrive>
           </>
         )}
       </ScrollView>

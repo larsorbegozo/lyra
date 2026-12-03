@@ -13,6 +13,8 @@ import {
   saveSessionSize,
   saveStartingGroupIds,
   saveThemeChoice,
+  loadQuestsSeen,
+  saveQuestsSeen,
 } from './settings-repository';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
@@ -138,5 +140,32 @@ describe('profile', () => {
       now.toISOString(),
     ]);
     expect((await loadProfile(db)).avatar).toBe('auto');
+  });
+});
+
+describe('what Misiones last showed', () => {
+  it('is nothing at first and comes back as saved', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    expect(await loadQuestsSeen(db)).toEqual({});
+    await saveQuestsSeen(db, { '2026-12-03/daily.sessions.1': 1 }, new Date());
+    expect(await loadQuestsSeen(db)).toEqual({ '2026-12-03/daily.sessions.1': 1 });
+  });
+
+  it.each(['not json', '[1]', '7', 'null'])('reads %s as nothing seen', async (value) => {
+    const db = createTestDatabase();
+    await migrate(db);
+    await db.runAsync("INSERT INTO local_settings (key, value, updated_at) VALUES ('quests_seen', ?, '2026-01-01')", [value]);
+    expect(await loadQuestsSeen(db)).toEqual({});
+  });
+
+  it('leaves out what is not a number', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    await db.runAsync(
+      `INSERT INTO local_settings (key, value, updated_at) VALUES ('quests_seen', '{"a":2,"b":"3"}', '2026-01-01')`,
+      [],
+    );
+    expect(await loadQuestsSeen(db)).toEqual({ a: 2 });
   });
 });

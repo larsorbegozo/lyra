@@ -1,8 +1,9 @@
-import { screen } from '@testing-library/react-native';
+import { screen, waitFor } from '@testing-library/react-native';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
+import { loadQuestsSeen } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { openSessionRunner } from '@/features/games/session-runner';
@@ -58,6 +59,15 @@ describe('QuestsScreen', () => {
     expect(screen.getByText('Nuevas mañana')).toBeOnTheScreen();
     expect(screen.getByLabelText('Primera sesión, 0 de 1')).toBeOnTheScreen();
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('remembers what it showed, for the next visit to move from', async () => {
+    const db = await database();
+    await study(db);
+    await show(db);
+    await screen.findByText('Hoy');
+    // Three quests of the day and two of the week.
+    await waitFor(async () => expect(Object.keys(await loadQuestsSeen(db))).toHaveLength(5));
   });
 
   it('opens with Lyra saying how today stands', async () => {

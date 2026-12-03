@@ -24,6 +24,7 @@ const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
 const PROFILE_NAME_KEY = 'profile_name';
 const PROFILE_AVATAR_KEY = 'profile_avatar';
 const PROFILE_PHOTO_KEY = 'profile_photo';
+const QUESTS_SEEN_KEY = 'quests_seen';
 const CONTRARRELOJ_FORMAT_KEY = 'contrarreloj_format';
 const CONTRARRELOJ_CLOCK_KEY = 'contrarreloj_clock';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
@@ -285,3 +286,24 @@ export async function saveRunChoice(
   await write(db, CONTRARRELOJ_FORMAT_KEY, format, now);
   await write(db, CONTRARRELOJ_CLOCK_KEY, clock, now);
 }
+
+/**
+ * How far each quest was when Misiones last showed it, by a key its screen builds. It only decides what animates there,
+ * and nothing is derived from it, so a missing or unreadable value reads as nothing seen.
+ */
+export async function loadQuestsSeen(db: SqlDatabase): Promise<Record<string, number>> {
+  const stored = await read(db, QUESTS_SEEN_KEY);
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(stored ?? 'null');
+  } catch {
+    return {};
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
+  return Object.fromEntries(
+    Object.entries(parsed).filter((entry): entry is [string, number] => Number.isFinite(entry[1])),
+  );
+}
+
+export const saveQuestsSeen = (db: SqlDatabase, seen: Record<string, number>, now: Date): Promise<void> =>
+  write(db, QUESTS_SEEN_KEY, JSON.stringify(seen), now);

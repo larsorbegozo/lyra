@@ -1,12 +1,15 @@
 import { Canvas, Circle, RadialGradient } from '@shopify/react-native-skia';
+import { useEffect } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import type { Quest } from '@/core/quests';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { StarField } from '@/ui/star-field';
-import { invisible, space, stackedFontScale, useTheme } from '@/ui/theme';
+import { duration, invisible, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+import { usePop } from '@/ui/use-pop';
 
 import { completedCount, lyraMood, lyraVariant } from './lyra-line';
 
@@ -25,9 +28,10 @@ function Glow() {
 
 /**
  * Lyra at the top of Misiones (design/DESIGN.md §14): a card of night sky with the mascot, a line about how today
- * stands and one pill per quest of the day. Read by a screen reader as one sentence.
+ * stands and one pill per quest of the day. Read by a screen reader as one sentence. The first visit that finds the day
+ * done (not `celebrated` yet) makes her pop.
  */
-export function LyraCard({ daily, date }: { daily: readonly Quest[]; date: string }) {
+export function LyraCard({ daily, date, celebrated }: { daily: readonly Quest[]; date: string; celebrated: boolean }) {
   const { t } = useTranslation();
   const { colors, radius, size } = useTheme();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
@@ -35,6 +39,11 @@ export function LyraCard({ daily, date }: { daily: readonly Quest[]; date: strin
   const done = completedCount(daily);
   const line = t(`quests.lyra.${mood}.${lyraVariant(date)}`);
   const count = t('quests.lyra.count', { done, total: daily.length });
+  const { style: popStyle, pop } = usePop();
+  const allDone = mood === 'allDone';
+  useEffect(() => {
+    if (allDone && !celebrated) pop();
+  }, [allDone, celebrated, pop]);
   return (
     <View
       accessible
@@ -42,10 +51,17 @@ export function LyraCard({ daily, date }: { daily: readonly Quest[]; date: strin
       style={[styles.card, stacked && styles.stacked, { backgroundColor: colors.sky, borderRadius: radius.xl }]}
     >
       <StarField seed="quests-lyra" count={24} />
-      <View>
-        {mood === 'allDone' && <Glow />}
+      <Animated.View style={popStyle}>
+        {allDone && (
+          <Animated.View
+            entering={FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never)}
+            style={StyleSheet.absoluteFill}
+          >
+            <Glow />
+          </Animated.View>
+        )}
         <MascotSlot size="md" />
-      </View>
+      </Animated.View>
       <View style={[styles.words, !stacked && styles.fill]}>
         <ThemedText variant="bodyStrong" color="starlight">
           {line}
