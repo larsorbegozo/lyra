@@ -24,7 +24,7 @@ import { loadDayResult } from './day-result';
 import type { DayResult } from './day-result';
 import type { GameRound } from './game';
 import { planRound } from './plan-round';
-import { GAMES } from './registry';
+import { GAMES, LISTENING_EXERCISES } from './registry';
 import { openSessionRunner } from './session-runner';
 import type { SessionPlan, SessionRunner } from './session-runner';
 import { focusOnWord, summarizeSession } from './session-summary';
@@ -237,7 +237,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     const ids = next.queue.map((item) => item.wordId);
     const [words, wordProgress, allWords, preferences] = await Promise.all([
       getWords(db, ids),
-      loadWordProgress(db, ids),
+      loadWordProgress(db, ids, LISTENING_EXERCISES),
       listAllWords(db),
       loadPreferences(db),
     ]);

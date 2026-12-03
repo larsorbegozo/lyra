@@ -6,7 +6,7 @@ import type { MeaningRound } from './choose-meaning/round';
 import type { BoardProps } from './game';
 
 import { pickGame } from './plan-round';
-import { GAMES } from './registry';
+import { GAMES, LISTENING_EXERCISES } from './registry';
 import { testItem, testWord } from './test-words';
 
 // Importing the registry loads every board, and Jest has no audio module.
@@ -16,7 +16,7 @@ describe('the game registry', () => {
   const plain = testWord('jacket');
   const withExample = { ...plain, example: 'She wears a jacket.', exampleTranslation: 'Ella lleva una chaqueta.' };
   const gameFor = (word: StoredWord, kind: 'new' | 'review' | 'check', retry = false, graduated = false) =>
-    pickGame(GAMES, testItem(word.id, kind, retry), word, { graduated, lastAnswer: null }).exerciseType;
+    pickGame(GAMES, testItem(word.id, kind, retry), word, { graduated, lastAnswer: null, lastHeard: null }).exerciseType;
 
   it('shows new words and retries through Elige el significado', () => {
     expect(gameFor(plain, 'new')).toBe('choose-meaning');
@@ -61,18 +61,31 @@ describe('the game registry', () => {
   it('plays a word only after it was last written correctly without a hint, then asks to write it again', () => {
     const spoken: StoredWord = { ...plain, audio: 'audio/jacket.word.m4a' };
     const typed = { exerciseType: 'type-word', correct: true, hintsUsed: 0 };
-    const after = (lastAnswer: typeof typed, word = spoken, graduated = true) =>
-      pickGame(GAMES, testItem(word.id, 'review'), word, { graduated, lastAnswer }).exerciseType;
+    const after = (lastAnswer: typeof typed, word = spoken, graduated = true, lastHeard: string | null = null) =>
+      pickGame(GAMES, testItem(word.id, 'review'), word, { graduated, lastAnswer, lastHeard }).exerciseType;
     expect(after(typed)).toBe('listen-choose');
     expect(after({ ...typed, hintsUsed: 1 })).toBe('type-word');
     expect(after({ ...typed, correct: false })).toBe('type-word');
     expect(after({ ...typed, exerciseType: 'listen-choose' })).toBe('type-word');
+    expect(after({ ...typed, exerciseType: 'listen-type' })).toBe('type-word');
     expect(after(typed, plain)).toBe('type-word');
     expect(after(typed, spoken, false)).toBe('word-match');
   });
 
+  it('takes turns between choosing and typing what is heard', () => {
+    const spoken: StoredWord = { ...plain, audio: 'audio/jacket.word.m4a' };
+    const heard = (lastHeard: string | null) =>
+      pickGame(GAMES, testItem(spoken.id, 'review'), spoken, {
+        graduated: true,
+        lastAnswer: { exerciseType: 'type-word', correct: true, hintsUsed: 0 },
+        lastHeard,
+      }).exerciseType;
+    expect([heard(null), heard('listen-choose'), heard('listen-type')]).toEqual(['listen-choose', 'listen-type', 'listen-choose']);
+    expect(LISTENING_EXERCISES).toEqual(['listen-type', 'listen-choose']);
+  });
+
   it('lets only typing, where the word is produced from memory, earn Easy', () => {
     const production = GAMES.filter((game) => game.recallKind === 'production').map((game) => game.exerciseType);
-    expect(production).toEqual(['type-word']);
+    expect(production).toEqual(['listen-type', 'type-word']);
   });
 });

@@ -1,17 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { View } from 'react-native';
 
-import { RevealSheetContext, SheetDock } from './sheet-dock';
+import { RevealBottomContext, SheetDock } from './sheet-dock';
 
 describe('SheetDock', () => {
   it('asks the screen to show the sheet once it is laid out', async () => {
     const reveal = jest.fn();
     await render(
-      <RevealSheetContext value={reveal}>
+      <RevealBottomContext value={reveal}>
         <SheetDock>
           <View testID="sheet" />
         </SheetDock>
-      </RevealSheetContext>,
+      </RevealBottomContext>,
     );
     expect(reveal).not.toHaveBeenCalled();
 
