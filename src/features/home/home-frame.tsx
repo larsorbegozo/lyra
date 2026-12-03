@@ -12,7 +12,7 @@ import { screenGutter, space, useTheme } from '@/ui/theme';
 import { Horizon } from './horizon';
 
 interface HomeFrameProps {
-  /** The top of Home: the brand and the constellation. */
+  /** The top of Home: the brand and Lyra. */
   sky: ReactNode;
   children: ReactNode;
 }
