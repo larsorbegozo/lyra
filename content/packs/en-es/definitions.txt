@@ -1,6 +1,6 @@
-# Definitions for the en-es pack, written in the learner's language. PILOT: 50 words, not reviewed, not used by the
-# app or the pack build yet (docs/DEFINITIONS.md). One per line:  word id | definition
-# - Written for Lyra (drafted by Claude, to be reviewed by Lars). CC BY-SA 4.0, like the rest of the pack.
+# Definitions for the en-es pack, written in the learner's language and used by Elige la palabra. So far a first set of
+# 50 words (see REVIEW.md). One per line:  word id | definition
+# - Written for Lyra (drafted by Claude, reviewed by Lars). CC BY-SA 4.0, like the rest of the pack.
 # - One sentence, about 12 words at most. It never contains the word, its translations or a form of them.
 # - It must fit no other word that could be offered or typed in its place.
 

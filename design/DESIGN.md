@@ -1280,7 +1280,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
   Escribe la palabra and Escucha y elige joined later (26 November 2026), and Escucha y escribe after them (decided
-  and built 2 December 2026).
+  and built 2 December 2026), then Elige la palabra (3 December 2026).
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -1322,13 +1322,13 @@ Decided when building it (phase 4):
 
 One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played
 by itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
-from other pack words. Every pick-one screen (this game, Completa la frase, Escucha y elige, Elige entre 4, the quick
-check and the placement test) lays its tiles out as a **2×2 grid** (decided by Lars, 3 December 2026): tiles in a row
-share a height, an odd last tile keeps its column's width, and from a system font scale of 1.3 they go one under the
-other. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong,
-that tile shows its X and shakes as a wrong Word Match pair does (none with reduce motion), the other tiles go dim, and
-the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio; "Seguir" ends
-the round. Recognition game: it never earns Easy.
+from other pack words. Every pick-one screen (this game, Completa la frase, Elige la palabra, Escucha y elige, Elige
+entre 4, the quick check and the placement test) lays its tiles out as a **2×2 grid** (decided by Lars, 3 December
+2026): tiles in a row share a height, an odd last tile keeps its column's width, and from a system font scale of 1.3
+they go one under the other. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if
+the tap was wrong, that tile shows its X and shakes as a wrong Word Match pair does (none with reduce motion), the other
+tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and
+audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 - **Used for:** new words (right after their GameCard) and retries (the easier game after a mistake, §14 Session). Reviews
   go to Word Match until a harder game exists.
@@ -1352,6 +1352,20 @@ to the sentence. The sentence never plays before the answer, since it would say 
 - **Distractors:** the same rules as Elige el significado, plus no other word with the same term. They are shown as terms,
   so a distractor that is a synonym of the answer is excluded: the translation shown would fit it too.
 - **Whole word** means not touching a letter or digit of any script, so it holds for any language pair.
+
+### Elige la palabra (seventh game; decided by Lars, 3 December 2026; built, phone check pending)
+
+One word per round: "¿Qué palabra es?", what the word means in the learner's language (`title`), and four terms as
+`AnswerTile`s, named as on their own ("to know"). No translation, hint or recording is on screen before the answer.
+Answering works like Elige el significado; the `FeedbackSheet` then shows the word, its translation and audio. A
+recognition game: exercise type `definition-choose`, so it never earns Easy.
+
+- **Used for:** reviews of words still being learned that have a definition, unless the word's latest answer was this
+  game, so it takes turns with Completa la frase and Word Match. Never new words, retries or checks. Difficulty climbs
+  word by word: there is no second mode in Aprender (decided by Lars, 3 December 2026).
+- **Distractors:** the same rules as Completa la frase.
+- **Definitions** are content (`definitions.txt` of a pack, in the learner's language). One never says the word or one of
+  its translations, runs to at most 12 words and fits no other word offered. The first pack has 50 so far.
 
 ### Escribe la palabra (fourth game; decided by Lars, 26 November 2026)
 

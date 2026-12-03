@@ -70,6 +70,26 @@ function readExamples(examplesPath) {
 }
 
 /**
+ * One definition per line: `word id | definition`, in the learner's language. `#` at the start of a line is a comment.
+ * The file is optional and need not cover every word.
+ */
+function readDefinitions(definitionsPath) {
+  const definitions = new Map();
+  if (!existsSync(definitionsPath)) return definitions;
+  readFileSync(definitionsPath, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (line.trim() === '' || line.startsWith('#')) return;
+      const where = `definitions.txt line ${index + 1}`;
+      const [id, definition, ...extra] = line.split(' | ').map((part) => part.trim());
+      if (!id || !definition || extra.length > 0) throw new Error(`${where}: expected "word id | definition"`);
+      if (definitions.has(id)) throw new Error(`${where}: "${id}" already has a definition`);
+      definitions.set(id, definition);
+    });
+  return definitions;
+}
+
+/**
  * One group per line of terms that sound the same: `term | term`. `#` at the start of a line is a comment. The file is
  * optional. Returns term -> the other terms of its group.
  */
@@ -140,6 +160,7 @@ function buildPack(packDir) {
   const ranks = readWordRanks(join(contentDir, wordList));
   const entries = readEntries(join(packDir, 'glosses.txt'));
   const examples = readExamples(join(packDir, 'examples.txt'));
+  const definitions = readDefinitions(join(packDir, 'definitions.txt'));
 
   for (const { term } of entries) {
     if (!ranks.has(term)) throw new Error(`"${term}" is not in ${wordList}, so its license is unknown. Remove it.`);
@@ -157,11 +178,13 @@ function buildPack(packDir) {
       const partOfSpeech = partsOfSpeech.get(keyOf({ term, sense }));
       // How the word is named on its own, from a template per part of speech in pack.meta.json ("to {term}").
       const citationForm = citationForms[partOfSpeech]?.replace('{term}', term);
+      const definition = definitions.get(id);
       return {
         id,
         term,
         translations,
         ...(hint ? { hint } : {}),
+        ...(definition ? { definition } : {}),
         ...(partOfSpeech ? { partOfSpeech } : {}),
         ...(citationForm ? { citationForm } : {}),
         ...example,
@@ -173,6 +196,10 @@ function buildPack(packDir) {
   const wordIds = new Set(words.map((word) => word.id));
   for (const id of examples.keys()) {
     if (!wordIds.has(id)) throw new Error(`examples.txt: "${id}" is not a word of this pack`);
+  }
+
+  for (const id of definitions.keys()) {
+    if (!wordIds.has(id)) throw new Error(`definitions.txt: "${id}" is not a word of this pack`);
   }
 
   const chaptersPath = join(packDir, 'chapters.txt');

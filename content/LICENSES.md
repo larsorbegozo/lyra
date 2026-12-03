@@ -16,7 +16,7 @@ The same records live in the pack's metadata (`content/packs/en-es/pack.meta.jso
 | What | Source | License | Attribution to show |
 | --- | --- | --- | --- |
 | Headwords and frequency order | New General Service List 1.2 (`content/ngsl/`), https://www.newgeneralservicelist.com | CC BY-SA 4.0 | Browne, C., Culligan, B., & Phillips, J. New General Service List. Licensed under CC BY-SA 4.0. |
-| Spanish meanings and hints | Written for Lyra, drafted with Claude (Anthropic); review status in `content/packs/en-es/REVIEW.md` | CC BY-SA 4.0 | The Lyra authors |
+| Spanish meanings, hints and definitions | Written for Lyra, drafted with Claude (Anthropic); review status in `content/packs/en-es/REVIEW.md` | CC BY-SA 4.0 | The Lyra authors |
 | English example sentences | Tatoeba CC0 export, https://tatoeba.org/en/downloads (sentence ids in `content/packs/en-es/examples.txt`) | CC0-1.0 | None required; credited as "Tatoeba contributors" |
 | Spanish translations of the examples | Drafted with Claude (Anthropic) | CC BY-SA 4.0 | The Lyra authors |
 | 229 example sentences (source id `lyra`) | Written for Lyra with Claude (Anthropic) | CC BY-SA 4.0 | The Lyra authors |

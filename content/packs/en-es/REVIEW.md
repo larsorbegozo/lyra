@@ -186,3 +186,8 @@ The 8 clips approved without a lead phrase keep that sound through their own ent
 
 Asked by Lars after trying it: the hint "Observar con atención" did not say which "mirar" it is. Now "Como ver una
 película". The word id and recordings are unchanged.
+
+## Definitions: first 50 (3 December 2026, pack version 18)
+
+Drafted by Claude for Elige la palabra (`definitions.txt`). Lars read all 50 in chat and approved their tone and level
+(3 December 2026); not reviewed by a native speaker. The other words have none yet, so they never get a definition game.

@@ -117,6 +117,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'soundsLike',
     'partOfSpeech',
     'citationForm',
+    'definition',
   ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
@@ -124,6 +125,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   const translations = parseTextList(o.translations, `${path}.translations`, c);
   const hint = c.optionalText(o.hint, `${path}.hint`);
   const citationForm = c.optionalText(o.citationForm, `${path}.citationForm`);
+  const definition = c.optionalText(o.definition, `${path}.definition`);
   const example = c.optionalText(o.example, `${path}.example`);
   const exampleTranslation = c.optionalText(o.exampleTranslation, `${path}.exampleTranslation`);
   if (exampleTranslation !== undefined && example === undefined) {
@@ -146,7 +148,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.partOfSpeech`, `must be one of ${PARTS_OF_SPEECH.join(', ')}`);
   }
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, exampleSlowAudio, image, soundsLike, partOfSpeech, citationForm };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, exampleSlowAudio, image, soundsLike, partOfSpeech, citationForm, definition };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {

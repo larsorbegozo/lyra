@@ -200,6 +200,9 @@
   "listening": {
     "cannot": "Ahora no puedo escuchar"
   },
+  "definitionChoose": {
+    "prompt": "¿Qué palabra es?"
+  },
   "completeSentence": {
     "prompt": "Completa la frase.",
     "blank": "espacio en blanco"
@@ -318,6 +321,7 @@
     "wordMatch": "Une cada palabra",
     "chooseMeaning": "Elige el significado",
     "completeSentence": "Completa la frase",
+    "definitionChoose": "Elige la palabra",
     "typeWord": "Escribe la palabra",
     "listenChoose": "Escucha y elige",
     "listenType": "Escucha y escribe",

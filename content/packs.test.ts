@@ -90,6 +90,19 @@ describe('en-es pack', () => {
     expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
   });
 
+  it('never gives a definition that says the word or one of its translations, or runs long', () => {
+    const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const defined = pack.words.filter((word) => word.definition !== undefined);
+    expect(defined.length).toBeGreaterThanOrEqual(50);
+    const givenAway = defined.filter((word) => {
+      const said = ` ${wordsOf(word.definition ?? '').join(' ')} `;
+      return [word.term, ...word.translations].some((answer) => said.includes(` ${wordsOf(answer).join(' ')} `));
+    });
+    expect(givenAway.map((word) => word.id)).toEqual([]);
+    expect(defined.filter((word) => wordsOf(word.definition ?? '').length > 12).map((word) => word.id)).toEqual([]);
+    expect(new Set(defined.map((word) => word.definition)).size).toBe(defined.length);
+  });
+
   it('gives every word an example that ends like a sentence and has a translation', () => {
     for (const word of pack.words) {
       expect(word.example).toBeDefined();

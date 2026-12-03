@@ -1,8 +1,12 @@
-# Definition games (proposal, 3 December 2026: not decided, nothing built)
+# Definition games (proposal of 3 December 2026; Elige la palabra built, Escribe desde la definición not)
+
+**Decided by Lars (3 December 2026):** difficulty climbs word by word, with no second mode in Aprender. Elige la palabra
+is built with the first 50 definitions and described in `design/DESIGN.md` §14. What follows is the original proposal,
+kept for what is left: the other definitions and Escribe desde la definición.
 
 Asked by Lars: games that go from a **definition in the learner's language** (Spanish today) to the **word in the target
-language** (English today), so the learner links the word to its meaning and not to a one-word translation. Once
-decided, this moves into `docs/ARCHITECTURE.md` and `design/DESIGN.md` §14, and this file is deleted.
+language** (English today), so the learner links the word to its meaning and not to a one-word translation. This file is
+deleted once nothing is left.
 
 ## The two games
 
