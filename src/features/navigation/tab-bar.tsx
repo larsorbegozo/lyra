@@ -4,7 +4,6 @@ import type { Animated as PagerAnimated } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { giveSelectionTick } from '@/ui/feedback';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
@@ -90,12 +89,7 @@ function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
             index={index}
             position={position}
             active={tab.route === current}
-            onPress={() => {
-              // A press to another tab ticks at once. A swipe gives none: the pager settles after the finger has left,
-              // so a tick then comes late (design/DESIGN.md §13).
-              if (tab.route !== current) giveSelectionTick();
-              onPress(tab.route);
-            }}
+            onPress={() => onPress(tab.route)}
           />
         ))}
       </View>
