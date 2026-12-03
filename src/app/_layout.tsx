@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/i18n';
-import { exitLayout } from '@/features/navigation/exit-layout';
+import { exitLayout } from '@/features/navigation/screen-exit';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';

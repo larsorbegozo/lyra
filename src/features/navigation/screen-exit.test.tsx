@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { renderThemed } from '@/ui/render-themed';
 
-import { exitLayout } from './exit-layout';
+import { exitLayout } from './screen-exit';
 
 type Blocked = (options: { data: { action: { type: string } }; repeat: () => void }) => void;
 

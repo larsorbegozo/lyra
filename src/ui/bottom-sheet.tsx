@@ -1,15 +1,15 @@
 import { router } from 'expo-router';
-import { useContext } from 'react';
+import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import type { SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { KeyboardScreen } from '@/features/games/keyboard-screen';
 
-import { SheetExitContext } from './sheet-exit';
 import { slideUpSoft } from './sheet-motion';
 import { radius, screenGutter, space, spring, useTheme } from './theme';
 
@@ -20,6 +20,12 @@ const CLOSE_VELOCITY = 800;
 const DRAG_START = 8;
 
 const close = () => router.back();
+
+/**
+ * How far a sheet that is closing has gone, from 0 to 1. The route showing the sheet provides it (`exitLayout`) and the
+ * sheet moves with it; outside such a route there is none.
+ */
+export const SheetExitContext = createContext<SharedValue<number> | null>(null);
 
 interface BottomSheetProps {
   /** What a screen reader calls the scrim, which closes the sheet. */

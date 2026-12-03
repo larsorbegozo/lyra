@@ -880,9 +880,9 @@ redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as
 - **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
   the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
 - **The page fades out behind the pill** (3 December 2026): from `s7` above the raised circle down, a gradient goes from
-  clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what scrolls under
-  the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and is a static
-  style (no blur, no canvas).
+  clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what
+  scrolls under the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and
+  is a static style (no blur, no canvas).
 - **Each tab:** a 24dp icon over its label, the whole tab at least 48dp tall and as wide as a fifth of the pill. Active: the
   filled icon in `primary` and the label in `primaryText`, over a `primarySoft` pill behind the icon. Inactive: the
   duotone icon and the label in `textMuted`. Until the duotone set exists (§16), the five icons are simple paths in
@@ -1245,6 +1245,10 @@ count (today's rated answers in that language) and the stats. Misiones is still 
    that row says it needs a connection the first time.
 
 ### Session (Aprender and Repaso)
+
+**Between exercises** (3 December 2026): the exercise answered, or the new word's card, leaves to the left (`s7`, fading,
+`easeExit`, 70% of `durationBase`) while the next arrives from the right (`s7`, `springSettle`); the two overlap. With
+reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word fades in and out.
 
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
   (10 / 20 / 30). After the last item, "Otra sesión" offers more.

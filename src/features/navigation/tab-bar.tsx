@@ -73,7 +73,6 @@ function Fade({ bottomInset }: { bottomInset: number }) {
   const solidFrom = FADE_LEAD + TAB_BAR_RAISE + size.tabBarHeight / 4;
   return (
     <Animated.View
-      testID="tab-bar-fade"
       entering={FadeIn.duration(duration.fast)}
       exiting={FadeOut.duration(duration.instant)}
       pointerEvents="none"

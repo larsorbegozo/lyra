@@ -1,6 +1,6 @@
 import { useNavigation, usePreventRemove } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -12,8 +12,11 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { SheetExitContext } from '@/ui/sheet-exit';
+import { SheetExitContext } from '@/ui/bottom-sheet';
 import { duration, ease, useTheme } from '@/ui/theme';
+
+/** The routes that show a sheet over the screen below rather than a screen of their own. */
+const SHEETS = new Set(['languages', 'edit-profile']);
 
 /** The ways a screen is closed. Anything else that removes it (a replace) goes ahead at once. */
 const CLOSING = new Set(['GO_BACK', 'POP', 'POP_TO_TOP']);
@@ -64,7 +67,7 @@ function useExitProgress() {
  * (design/DESIGN.md §13). Its route is see-through (`_layout.tsx`), so this paints the page and the screen below shows
  * as it moves.
  */
-export function ScreenExit({ children }: { children: ReactNode }) {
+function ScreenExit({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
   const reduceMotion = useReducedMotion();
   const { height } = useWindowDimensions();
@@ -76,9 +79,16 @@ export function ScreenExit({ children }: { children: ReactNode }) {
 }
 
 /** The same for a route that shows a sheet: the sheet and its scrim leave each their own way (`BottomSheet`). */
-export function SheetExit({ children }: { children: ReactNode }) {
+function SheetExit({ children }: { children: ReactNode }) {
   const away = useExitProgress();
   return <SheetExitContext value={away}>{children}</SheetExitContext>;
+}
+
+/** The root stack's `screenLayout`: every screen but the tabs, which have nothing under them, leaves with a motion. */
+export function exitLayout({ route, children }: { route: { name: string }; children: ReactElement }): ReactElement {
+  if (route.name === '(tabs)') return children;
+  const Exit = SHEETS.has(route.name) ? SheetExit : ScreenExit;
+  return <Exit>{children}</Exit>;
 }
 
 const styles = StyleSheet.create({ screen: { flex: 1 } });
