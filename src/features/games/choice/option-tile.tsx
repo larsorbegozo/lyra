@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AnswerTile } from '@/ui/answer-tile';
@@ -20,8 +21,11 @@ export function OptionTile({ text, status, onPress }: OptionTileProps) {
   }, [status, pop]);
 
   return (
-    <Animated.View style={style}>
+    <Animated.View style={[styles.fill, style]}>
       <AnswerTile text={text} state={status} onPress={onPress} />
     </Animated.View>
   );
 }
+
+// Fills its cell, so two tiles in a row are the same height.
+const styles = StyleSheet.create({ fill: { flexGrow: 1 } });

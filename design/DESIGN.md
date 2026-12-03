@@ -1306,10 +1306,12 @@ Decided when building it (phase 4):
 
 One word per round, in a calm layout: the word in `wordHero` with its hint under it and an `AudioButton` (never played by
 itself, except in a quick check, §14 Prueba de nivel), then four `AnswerTile`s with translations, one right and three
-from other pack words. Tap one: the right tile
-pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong, that tile shows its X, the other
-tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and audio;
-"Seguir" ends the round. Recognition game: it never earns Easy.
+from other pack words. Every pick-one screen (this game, Completa la frase, Escucha y elige, Elige entre 4, the quick
+check and the placement test) lays its tiles out as a **2×2 grid** (decided by Lars, 3 December 2026): tiles in a row
+share a height, an odd last tile keeps its column's width, and from a system font scale of 1.3 they go one under the
+other. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if the tap was wrong,
+that tile shows its X, the other tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with
+the word, its translation and audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 - **Used for:** new words (right after their GameCard) and retries (the easier game after a mistake, §14 Session). Reviews
   go to Word Match until a harder game exists.
