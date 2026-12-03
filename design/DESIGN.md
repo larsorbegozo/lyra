@@ -683,8 +683,8 @@ Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars o
 live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
 is ready, and nothing waits on it.
 
-- **Where she appears:** onboarding, Misiones (§14), empty states, session results, streak and milestone moments, the profile, loading
-  longer than 1 s.
+- **Where she appears:** onboarding, Misiones (§14), empty states, session results, streak and milestone moments, the
+  profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
 - Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
@@ -1949,7 +1949,7 @@ Quest cards and medals are not tappable; "Ver todos" is the screen's only contro
 
 **Lyra's card.** A card on the night `sky` (`radiusXl`, a few still stars), also in light mode: the `MascotSlot` at 96dp
 (her placeholder until the art exists, §10) beside one line in `bodyStrong` `starlight`, and under the line three short
-pills, one per quest of today, gold (`star`) for each one completed, with "1 de 3 hoy" in `caption`.
+pills, one per quest of today, gold (`star`) for each one completed, with "1 de 3 hoy" in `caption`, also `starlight`.
 
 The line says how today stands, and only that: it names no quest and quotes no number, never mocks, never sounds sad and
 never hurries (§10). The first state that applies, from the top:
@@ -2025,8 +2025,8 @@ designed, since the first version has nothing to claim; its look, what claiming 
 decided then.
 
 **Icons** are ones the app already draws (the flame for streaks and days, the state stars, the key, the trophy), in
-`primary`. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's quests (the Inicio
-redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
+`primary`. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
+quests (the Inicio redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
 
 ### Later (designed here before they are built)
 

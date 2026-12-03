@@ -560,7 +560,7 @@ achievement was earned all come from data the phone already has and syncs: rated
 the learned words and finished parts (`keyState`, `src/core/keys`) and `streaks()` (`src/core/stats`). So there is no new
 table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone, or a second
 device on the same app and pack versions once synced, shows the same quests, progress and achievement dates. Because
-nothing is stored, an achievement may only count things that never shrink (rated answers, sessions, learned words, the
+none of it is stored, an achievement may only count things that never shrink (rated answers, sessions, learned words, the
 words of a published part), so an update never takes one away. An app update that changes the catalog may change the
 quests of the current day and week, which is accepted.
 
@@ -616,17 +616,17 @@ results are on screen, which never wait for it.
   existing readers (`loadPackHistory`, `loadPackKeys`). Learned words, word states and streak days keep their one
   definition in `src/core`; quests never restate them.
 - `src/features/quests`: the Misiones screen and the results pills. The tab is no longer "Pronto".
-
-**Redesign build order (not built), one pull request each:** 1. the quest of the day, the order and the new section
-headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on Misiones and
-the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
-closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
 - Derived on focus, never per frame; measured on the A22 5G with a large history (at least 10,000 events) before the pull
   request claims it is fast.
 
 **Build order (one pull request each):** 1. this plan and the design section; 2. `src/core/quests` with its tests;
 3. `loadQuestFacts` and the Misiones screen (the tab leaves "Pronto"); 4. quests completed on the session results;
 5. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, the A22 5G at 60 fps).
+
+**Redesign build order (not built), one pull request each:** 1. the quest of the day, the order and the new section
+headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on Misiones and
+the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
+closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
 
 ## Local settings (built 25 November 2026)
 
