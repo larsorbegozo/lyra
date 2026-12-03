@@ -34,7 +34,8 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const GLOW = 0.5;
 
 /** Pill progress bar (design/DESIGN.md §11). The fill moves with `springSettle` on the UI thread. */
-export function ProgressBar({ progress, tone, accessibilityLabel, onSky = false, tall = false, from, glows = false }: ProgressBarProps) {
+export function ProgressBar(props: ProgressBarProps) {
+  const { progress, tone, accessibilityLabel, onSky = false, tall = false, from, glows = false } = props;
   const { colors, category, radius, size } = useTheme();
   const target = clamp(progress);
   const shown = useSharedValue(Math.min(clamp(from ?? target), target));
