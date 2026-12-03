@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PLACEMENT_MAX_ITEMS } from '@/core/placement';
 import { StepFrame } from '@/ui/step-frame';
 import { useDatabase } from '@/features/startup/database-provider';
+import { AnswerGrid } from '@/ui/answer-grid';
 import { AnswerTile } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
 import { SessionHeader } from '@/ui/session-header';
@@ -106,7 +107,7 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
               </ThemedText>
             )}
           </View>
-          <View style={styles.options}>
+          <AnswerGrid>
             {options.map((option) => (
               <AnswerTile
                 key={option.wordId}
@@ -115,7 +116,7 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
                 onPress={() => onAnswer(option.wordId)}
               />
             ))}
-          </View>
+          </AnswerGrid>
           <Button variant="ghost" label={t('placement.dontKnow')} onPress={() => onAnswer(null)} />
         </Animated.View>
       </ScrollView>
@@ -147,5 +148,4 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   question: { flexGrow: 1, gap: space.s6 },
   prompt: { gap: space.s3 },
-  options: { gap: space.s3 },
 });

@@ -1,6 +1,4 @@
-import { StyleSheet, View } from 'react-native';
-
-import { space } from '@/ui/theme';
+import { AnswerGrid } from '@/ui/answer-grid';
 
 import { choiceStatus } from './choice';
 import type { ChoiceOption } from './choice';
@@ -13,10 +11,10 @@ interface ChoiceOptionsProps {
   onChoose: (optionWordId: string) => void;
 }
 
-/** The answer tiles of a pick-one game, one under the other. */
+/** The answer tiles of a pick-one game. */
 export function ChoiceOptions({ options, correctWordId, chosen, onChoose }: ChoiceOptionsProps) {
   return (
-    <View style={styles.options}>
+    <AnswerGrid>
       {options.map((option) => (
         <OptionTile
           key={option.wordId}
@@ -25,8 +23,6 @@ export function ChoiceOptions({ options, correctWordId, chosen, onChoose }: Choi
           onPress={() => onChoose(option.wordId)}
         />
       ))}
-    </View>
+    </AnswerGrid>
   );
 }
-
-const styles = StyleSheet.create({ options: { gap: space.s3 } });

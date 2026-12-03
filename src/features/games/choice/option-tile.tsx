@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AnswerTile } from '@/ui/answer-tile';
@@ -27,10 +28,13 @@ export function OptionTile({ text, status, onPress }: OptionTileProps) {
 
   // Two views, since both motions are a transform.
   return (
-    <Animated.View style={shakeStyle}>
-      <Animated.View style={popStyle}>
+    <Animated.View style={[styles.fill, shakeStyle]}>
+      <Animated.View style={[styles.fill, popStyle]}>
         <AnswerTile text={text} state={status} onPress={onPress} />
       </Animated.View>
     </Animated.View>
   );
 }
+
+// Fills its cell, so two tiles in a row are the same height.
+const styles = StyleSheet.create({ fill: { flexGrow: 1 } });
