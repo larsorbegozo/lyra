@@ -555,7 +555,7 @@ designed on top of this, so nothing here may assume them.
 - **Weekly:** two a week, Monday to Sunday in the learner's local calendar.
 - **Achievements (logros):** one-time milestones that never reset.
 
-**Everything is derived; nothing new is stored.** Which quests are on, their progress, when one was completed and when an
+**Everything about a quest is derived.** Which quests are on, their progress, when one was completed and when an
 achievement was earned all come from data the phone already has and syncs: rated `review_events`, `study_sessions`,
 the learned words and finished parts (`keyState`, `src/core/keys`) and `streaks()` (`src/core/stats`). So there is no new
 table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone, or a second
@@ -563,6 +563,14 @@ device on the same app and pack versions once synced, shows the same quests, pro
 nothing is stored, an achievement may only count things that never shrink (rated answers, sessions, learned words, the
 words of a published part), so an update never takes one away. An app update that changes the catalog may change the
 quests of the current day and week, which is accepted.
+
+**What was last seen** (for the redesigned screen's motion, `design/DESIGN.md` §14; decided by Lars, 3 December 2026;
+not built). So that bars fill from where the learner left them and a seal appears once, the phone remembers the progress
+the tab last showed: one `local_settings` row holding, for today's and this week's quests, the date or Monday and each
+quest id's progress. It is written when the tab has shown them, never synced, never sent, and nothing is ever derived
+from it: it only decides what animates. It is validated on read, and a missing or unreadable value, or another day's or
+week's, counts as nothing seen, so the worst case is an animation played again. Erasing this phone's progress removes
+it. No migration and no change to the privacy policy.
 
 **The catalog is data in `src/core/quests`:** each template has a stable id, a kind, a metric, a target and, for daily
 ones, a tier (easy, medium, hard). Titles are i18n keys in `src/features/quests`, never stored text. Templates are
@@ -594,7 +602,7 @@ added to it later would take it back. The exact list and numbers are content to 
 
 **The moment on the results.** A quest is completed by the answer or session that crossed its target, so the results can
 tell which quests this session completed by deriving progress before its first answer and after its end, for the day and
-week of the session's `local_date` when it finishes. No "seen" marker is stored for this. It is worked out after the
+week of the session's `local_date` when it finishes. No "seen" marker is used for this. It is worked out after the
 results are on screen, which never wait for it.
 
 **In the code.**
@@ -608,6 +616,11 @@ results are on screen, which never wait for it.
   existing readers (`loadPackHistory`, `loadPackKeys`). Learned words, word states and streak days keep their one
   definition in `src/core`; quests never restate them.
 - `src/features/quests`: the Misiones screen and the results pills. The tab is no longer "Pronto".
+
+**Redesign build order (not built), one pull request each:** 1. the quest of the day, the order and the new section
+headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on Misiones and
+the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
+closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
 - Derived on focus, never per frame; measured on the A22 5G with a large history (at least 10,000 events) before the pull
   request claims it is fast.
 
