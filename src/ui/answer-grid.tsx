@@ -1,4 +1,3 @@
-import { Children } from 'react';
 import type { ReactElement } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -10,11 +9,10 @@ const COLUMNS = 2;
  * Lays answer tiles out as a grid of two columns, or one under the other with large text, where half the screen would
  * split words (design/DESIGN.md §14).
  */
-export function AnswerGrid({ children }: { children: ReactElement[] }) {
+export function AnswerGrid({ children }: { children: readonly ReactElement[] }) {
   const columns = useWindowDimensions().fontScale >= stackedFontScale ? 1 : COLUMNS;
-  const tiles = Children.toArray(children) as ReactElement[];
-  const rows = Array.from({ length: Math.ceil(tiles.length / columns) }, (_, row) =>
-    tiles.slice(row * columns, (row + 1) * columns),
+  const rows = Array.from({ length: Math.ceil(children.length / columns) }, (_, row) =>
+    children.slice(row * columns, (row + 1) * columns),
   );
 
   return (

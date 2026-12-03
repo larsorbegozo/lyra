@@ -62,7 +62,7 @@ export const size = {
   mascotLg: 200,
 } as const;
 
-/** From this system font scale on, what sits side by side in Palabras stacks, so no word is split. */
+/** From this system font scale on, what sits side by side (tiles, cards, answers) stacks, so no word is split. */
 export const stackedFontScale = 1.3;
 
 /** Scale of a pressed element (the press-down). */
