@@ -1,4 +1,4 @@
-import { answer, createScheduler, unratedAnswer } from '@/core/learning';
+import { answer, createScheduler, unratedAnswer, wordState } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
 import { isSessionComplete, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
 import type { FinishedSession, SessionItem, SessionState } from '@/core/session';
@@ -60,7 +60,11 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
     if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
     const taught = await loadTaughtWords(db, at, plan.groupId);
     return planRepaso(
-      taught.map(({ card, ...word }) => ({ ...word, retrievability: scheduler.retrievability(card, at) })),
+      taught.map(({ card, ...word }) => ({
+        ...word,
+        weak: wordState(card) === 'learning',
+        retrievability: scheduler.retrievability(card, at),
+      })),
     );
   };
   return {

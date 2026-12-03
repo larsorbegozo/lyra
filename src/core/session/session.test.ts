@@ -157,12 +157,14 @@ describe('planRepaso', () => {
     wordId,
     retrievability,
     waiting,
+    weak: false,
     lastAnsweredAt,
   });
+  const weak = (...args: Parameters<typeof taught>) => ({ ...taught(...args), weak: true });
 
-  it('asks the waiting words first, then the rest, each the most likely forgotten first', () => {
-    const items = planRepaso([taught('fresh', 0.99), taught('weak', 0.4), taught('due', 0.9, true), taught('overdue', 0.5, true)]);
-    expect(words(items)).toEqual(['overdue', 'due', 'weak', 'fresh']);
+  it('asks the waiting words first, then the rest, most likely forgotten first between equals', () => {
+    const items = planRepaso([taught('fresh', 0.99), taught('faded', 0.4), taught('due', 0.9, true), taught('overdue', 0.5, true)]);
+    expect(words(items)).toEqual(['overdue', 'due', 'faded', 'fresh']);
   });
 
   it('rates only the waiting words, and asks every word as a review', () => {
@@ -177,6 +179,23 @@ describe('planRepaso', () => {
     const later = '2026-01-02T10:00:00.000Z';
     const items = planRepaso([taught('practised', 0.3, false, later), taught('rested', 0.9), taught('due', 0.95, true, later)]);
     expect(words(items)).toEqual(['due', 'rested', 'practised']);
+  });
+
+  it('asks the weak words after the waiting ones and before the rest, even when seen more recently', () => {
+    const later = '2026-01-02T10:00:00.000Z';
+    const items = planRepaso([
+      taught('solid', 0.5),
+      weak('weak-recent', 0.9, false, later),
+      weak('weak-rested', 0.95),
+      taught('due', 0.99, true, later),
+    ]);
+    expect(words(items)).toEqual(['due', 'weak-rested', 'weak-recent', 'solid']);
+  });
+
+  it('rotates the weak words between rounds, most likely forgotten first between equals', () => {
+    const later = '2026-01-02T10:00:00.000Z';
+    const items = planRepaso([weak('practised', 0.2, false, later), weak('sturdy', 0.9), weak('shaky', 0.4)]);
+    expect(words(items)).toEqual(['shaky', 'sturdy', 'practised']);
   });
 
   it('keeps teaching order between equals and stops at its size', () => {
