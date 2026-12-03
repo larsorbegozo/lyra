@@ -216,8 +216,9 @@ scheduler's numbers). The **weak words** follow, those in Aprendiendo, the same 
 by Lars, 3 December 2026), and then the rest. Within the weak words and within the rest, the longest unseen come first
 (last answer of any kind), then the most likely forgotten, then teaching order: a practice answer moves no card, so
 without this every round of the day would ask the same words (found on the simulator, 29 November 2026). Practising a
-weak word does not move it out of Aprendiendo, so with fewer than 10 of them every round asks them all, and with 10 or
-more beyond the waiting words a round asks only weak ones until Aprender moves them on. A wrong first try comes back
+weak word does not move it out of Aprendiendo: while there are only a few, every round with room asks them all, and
+while there are 10 or more, a round with no waiting word asks only weak ones, until Aprender moves them on. A wrong
+first try comes back
 once as a retry, as in Aprender; retries store nothing. With no eligible word there is no session (the entry shows its
 empty state instead).
 

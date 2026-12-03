@@ -1245,7 +1245,8 @@ count (today's rated answers in that language) and the stats. Misiones is still 
     pack's taught words, built second; Home).
   - Only words already taught or checked; Repaso never introduces a word, so it has no GameCard introductions.
   - Up to 10 items: the words Aprender would ask today first, then the weak words (those in Aprendiendo; decided by
-    Lars, 3 December 2026), then the rest, the longest unseen first within each, so "Repasar otra vez" rotates. Games are chosen as for reviews; mistakes come back as retries, as in Aprender.
+    Lars, 3 December 2026), then the rest, the longest unseen first within each, so "Repasar otra vez" rotates. Games
+    are chosen as for reviews; mistakes come back as retries, as in Aprender.
   - A word Aprender would not ask today is practice only: it moves no star, earns nothing toward a key and does not
     count for today's goal. The learner is told this once, on the results, never during the session: the session itself
     looks and feels exactly like Aprender's reviews (same header, games, feedback and haptics).
