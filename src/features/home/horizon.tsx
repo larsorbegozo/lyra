@@ -28,7 +28,7 @@ interface HorizonProps {
 }
 
 /**
- * The top of Home (design/DESIGN.md §2, the horizon): the header and the constellation on a night band that turns into
+ * The top of Home (design/DESIGN.md §2, the horizon): the header and Lyra on a night band that turns into
  * the page under it through violet. It scrolls with them, and everything in it takes the dark palette.
  */
 export function Horizon(props: HorizonProps) {
