@@ -212,9 +212,12 @@ answer). New words still come only from open parts through Aprender, so keys kee
 **Planning** (pure, in `src/core/session`, beside `planSession`): from the eligible words of the group (or the pack), at
 most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, the most likely
 forgotten first (lowest retrievability, computed in the scheduler wrapper, which stays the only place that reads the
-scheduler's numbers). The rest follow, the longest unseen first (last answer of any kind), then the most likely
-forgotten, then teaching order: a practice answer moves no card, so without this every round of the day would ask the
-same words (found on the simulator, 29 November 2026). A wrong first try comes back
+scheduler's numbers). The **weak words** follow, those in Aprendiendo, the same rule Home's Repaso tile counts (decided
+by Lars, 3 December 2026), and then the rest. Within the weak words and within the rest, the longest unseen come first
+(last answer of any kind), then the most likely forgotten, then teaching order: a practice answer moves no card, so
+without this every round of the day would ask the same words (found on the simulator, 29 November 2026). Practising a
+weak word does not move it out of Aprendiendo, so with fewer than 10 of them every round asks them all, and with 10 or
+more beyond the waiting words a round asks only weak ones until Aprender moves them on. A wrong first try comes back
 once as a retry, as in Aprender; retries store nothing. With no eligible word there is no session (the entry shows its
 empty state instead).
 

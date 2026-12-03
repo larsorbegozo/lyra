@@ -1138,7 +1138,8 @@ Inicio in the middle (§13).
 stands):** under the Aprender card (the goal is inside that card), a
 `surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
 Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
-the session: a Repaso still asks in its own order (waiting words first, then the longest unseen). The row is left out
+the session: a Repaso asks the waiting words first, then these weak words (decided by Lars, 3 December 2026), then the
+rest. The row is left out
 until a word is taught.
 
 **Night (27 November 2026; the horizon since 30 November 2026):** the constellation floats with no card on the night top of
@@ -1243,8 +1244,8 @@ count (today's rated answers in that language) and the stats. Misiones is still 
   - Two ways in, one mode: "Repasar este grupo" on a group's screen (§9, built first) and Home's Repaso row (all the
     pack's taught words, built second; Home).
   - Only words already taught or checked; Repaso never introduces a word, so it has no GameCard introductions.
-  - Up to 10 items: the words Aprender would ask today first, then the longest unseen, so "Repasar otra vez" brings
-    other words. Games are chosen as for reviews; mistakes come back as retries, as in Aprender.
+  - Up to 10 items: the words Aprender would ask today first, then the weak words (those in Aprendiendo; decided by
+    Lars, 3 December 2026), then the rest, the longest unseen first within each, so "Repasar otra vez" rotates. Games are chosen as for reviews; mistakes come back as retries, as in Aprender.
   - A word Aprender would not ask today is practice only: it moves no star, earns nothing toward a key and does not
     count for today's goal. The learner is told this once, on the results, never during the session: the session itself
     looks and feels exactly like Aprender's reviews (same header, games, feedback and haptics).
