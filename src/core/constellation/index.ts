@@ -1,8 +1,4 @@
 export {
-  SKY_ASPECT,
-  constellationLines,
-  currentChapter,
-  layoutStars,
   nearestStar,
   learningOrder,
   scatterStars,
