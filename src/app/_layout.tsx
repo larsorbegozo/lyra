@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/i18n';
+import { exitLayout } from '@/features/navigation/exit-layout';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
@@ -45,31 +46,29 @@ function ThemedStack() {
           screen's own light bar wins while it is in view. */}
       <StatusBar style="auto" />
       <Stack
+        // A screen that opened over another moves itself out when it closes, before it leaves the stack.
+        screenLayout={exitLayout}
         screenOptions={{
           // A screen opens over the one below instead of replacing it, so that one stays attached and painted. With
           // the default push Android detaches the screen below and attaches it again when going back, and it is the
           // lists of Skia icons that make that slow: the screen left vanished and the root background showed until
-          // the one returned to was drawn. The screens are opaque, so nothing shows through.
+          // the one returned to was drawn. A screen paints its own page (`ScreenExit`), so nothing shows through
+          // until it moves out; the route itself is see-through.
           headerShown: false,
           presentation: 'transparentModal',
           animation: 'slide_from_bottom',
-          contentStyle: { backgroundColor: colors.background },
+          contentStyle: { backgroundColor: invisible(colors.background) },
         }}
       >
         {/* The tabs are the bottom of the stack: there is nothing under them to open over. */}
-        <Stack.Screen name="(tabs)" options={{ presentation: 'card' }} />
-        {/* Perfil moves itself out when it closes (`SlidesAway`), over the screen below. */}
-        <Stack.Screen name="profile" options={{ contentStyle: { backgroundColor: invisible(colors.background) } }} />
-        {/* The language menu is a sheet over Inicio: the screen is see-through and fades, and the sheet slides up. */}
         <Stack.Screen
-          name="languages"
-          options={{ animation: 'fade', contentStyle: { backgroundColor: invisible(colors.background) } }}
+          name="(tabs)"
+          options={{ presentation: 'card', contentStyle: { backgroundColor: colors.background } }}
         />
+        {/* The language menu is a sheet over Inicio: the screen fades in and the sheet slides up. */}
+        <Stack.Screen name="languages" options={{ animation: 'fade' }} />
         {/* So is the sheet that edits the avatar and the name. */}
-        <Stack.Screen
-          name="edit-profile"
-          options={{ animation: 'fade', contentStyle: { backgroundColor: invisible(colors.background) } }}
-        />
+        <Stack.Screen name="edit-profile" options={{ animation: 'fade' }} />
       </Stack>
     </NavigationThemeProvider>
   );
