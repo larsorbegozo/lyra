@@ -2,7 +2,7 @@
 // Shared by `npm run build:pack` and content/packs.test.ts, so the line format is parsed in exactly one place.
 // A pack folder is `content/packs/<target>-<learner>/`; nothing here knows which languages a pack teaches.
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
-const { join, resolve } = require('node:path');
+const { basename, join, resolve } = require('node:path');
 
 const { keyOf, readBlocks, readChapters, wordId } = require('./chapters-file.cjs');
 
@@ -15,6 +15,19 @@ function readWordRanks(csvPath) {
     if (!ranks.has(lemma)) ranks.set(lemma, ranks.size + 1);
   }
   return ranks;
+}
+
+/**
+ * Calls `read` for every line of a pack's text file that is neither blank nor a `#` comment, with where it is, for error
+ * messages. A file that does not exist has no lines.
+ */
+function eachLine(path, read) {
+  if (!existsSync(path)) return;
+  readFileSync(path, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      if (line.trim() !== '' && !line.startsWith('#')) read(line, `${basename(path)} line ${index + 1}`);
+    });
 }
 
 /**
@@ -53,19 +66,14 @@ function readEntries(glossesPath) {
  */
 function readExamples(examplesPath) {
   const examples = new Map();
-  if (!existsSync(examplesPath)) return examples;
-  readFileSync(examplesPath, 'utf8')
-    .split(/\r?\n/)
-    .forEach((line, index) => {
-      if (line.trim() === '' || line.startsWith('#')) return;
-      const where = `examples.txt line ${index + 1}`;
-      const [id, sourceId, example, exampleTranslation, ...extra] = line.split(' | ').map((part) => part.trim());
-      if (!id || !sourceId || !example || !exampleTranslation || extra.length > 0) {
-        throw new Error(`${where}: expected "word id | source id | sentence | translation"`);
-      }
-      if (examples.has(id)) throw new Error(`${where}: "${id}" already has an example`);
-      examples.set(id, { example, exampleTranslation });
-    });
+  eachLine(examplesPath, (line, where) => {
+    const [id, sourceId, example, exampleTranslation, ...extra] = line.split(' | ').map((part) => part.trim());
+    if (!id || !sourceId || !example || !exampleTranslation || extra.length > 0) {
+      throw new Error(`${where}: expected "word id | source id | sentence | translation"`);
+    }
+    if (examples.has(id)) throw new Error(`${where}: "${id}" already has an example`);
+    examples.set(id, { example, exampleTranslation });
+  });
   return examples;
 }
 
@@ -75,17 +83,12 @@ function readExamples(examplesPath) {
  */
 function readDefinitions(definitionsPath) {
   const definitions = new Map();
-  if (!existsSync(definitionsPath)) return definitions;
-  readFileSync(definitionsPath, 'utf8')
-    .split(/\r?\n/)
-    .forEach((line, index) => {
-      if (line.trim() === '' || line.startsWith('#')) return;
-      const where = `definitions.txt line ${index + 1}`;
-      const [id, definition, ...extra] = line.split(' | ').map((part) => part.trim());
-      if (!id || !definition || extra.length > 0) throw new Error(`${where}: expected "word id | definition"`);
-      if (definitions.has(id)) throw new Error(`${where}: "${id}" already has a definition`);
-      definitions.set(id, definition);
-    });
+  eachLine(definitionsPath, (line, where) => {
+    const [id, definition, ...extra] = line.split(' | ').map((part) => part.trim());
+    if (!id || !definition || extra.length > 0) throw new Error(`${where}: expected "word id | definition"`);
+    if (definitions.has(id)) throw new Error(`${where}: "${id}" already has a definition`);
+    definitions.set(id, definition);
+  });
   return definitions;
 }
 
@@ -95,20 +98,15 @@ function readDefinitions(definitionsPath) {
  */
 function readSoundalikes(soundalikesPath, terms) {
   const soundsLike = new Map();
-  if (!existsSync(soundalikesPath)) return soundsLike;
-  readFileSync(soundalikesPath, 'utf8')
-    .split(/\r?\n/)
-    .forEach((line, index) => {
-      if (line.trim() === '' || line.startsWith('#')) return;
-      const where = `soundalikes.txt line ${index + 1}`;
-      const group = line.split('|').map((term) => term.trim());
-      if (group.length < 2 || new Set(group).size !== group.length) throw new Error(`${where}: expected "term | term"`);
-      for (const term of group) {
-        if (!terms.has(term)) throw new Error(`${where}: "${term}" is not a term of this pack`);
-        if (soundsLike.has(term)) throw new Error(`${where}: "${term}" is already in a group`);
-        soundsLike.set(term, group.filter((other) => other !== term));
-      }
-    });
+  eachLine(soundalikesPath, (line, where) => {
+    const group = line.split('|').map((term) => term.trim());
+    if (group.length < 2 || new Set(group).size !== group.length) throw new Error(`${where}: expected "term | term"`);
+    for (const term of group) {
+      if (!terms.has(term)) throw new Error(`${where}: "${term}" is not a term of this pack`);
+      if (soundsLike.has(term)) throw new Error(`${where}: "${term}" is already in a group`);
+      soundsLike.set(term, group.filter((other) => other !== term));
+    }
+  });
   return soundsLike;
 }
 
@@ -194,12 +192,10 @@ function buildPack(packDir) {
     });
 
   const wordIds = new Set(words.map((word) => word.id));
-  for (const id of examples.keys()) {
-    if (!wordIds.has(id)) throw new Error(`examples.txt: "${id}" is not a word of this pack`);
-  }
-
-  for (const id of definitions.keys()) {
-    if (!wordIds.has(id)) throw new Error(`definitions.txt: "${id}" is not a word of this pack`);
+  for (const [file, byId] of [['examples.txt', examples], ['definitions.txt', definitions]]) {
+    for (const id of byId.keys()) {
+      if (!wordIds.has(id)) throw new Error(`${file}: "${id}" is not a word of this pack`);
+    }
   }
 
   const chaptersPath = join(packDir, 'chapters.txt');
