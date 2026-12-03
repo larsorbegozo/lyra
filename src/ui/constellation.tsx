@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
-import { lineKey, nearestStar, SKY_ASPECT } from '@/core/constellation';
+import { lineKey, nearestStar } from '@/core/constellation';
 import type { StarLook } from '@/core/constellation';
 
 import { RevealedLines, RevealedStars } from './constellation-reveal';
@@ -35,8 +35,8 @@ interface ConstellationProps {
   reveal?: Reveal;
   /** A part that is still closed: every star is the same very faint dot, with no lines (design/DESIGN.md §9). */
   faint?: boolean;
-  /** Width over height of the card. A wider card stretches the same layout, for a small one on Home. */
-  aspectRatio?: number;
+  /** Width over height of the card; the layout's points stretch to it. */
+  aspectRatio: number;
   /** Draws the stars smaller, for a card that holds them close together. */
   starScale?: number;
 }
@@ -64,7 +64,7 @@ export function Constellation({
   accessibilityLabel,
   reveal,
   faint = false,
-  aspectRatio = SKY_ASPECT,
+  aspectRatio,
   starScale = 1,
 }: ConstellationProps) {
   const { colors } = useTheme();

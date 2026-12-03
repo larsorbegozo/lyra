@@ -1,50 +1,10 @@
 import type { ReviewEvent } from '../learning';
 import {
-  SKY_ASPECT,
-  constellationLines,
-  currentChapter,
-  layoutStars,
   learningOrder,
   nearestStar,
   scatterStars,
   starLevel,
 } from './constellation';
-
-const ids = Array.from({ length: 20 }, (_, i) => `en-es.word${i}`);
-
-describe('layoutStars', () => {
-  it('gives the same points for the same ids, however often it runs', () => {
-    expect(layoutStars(ids)).toEqual(layoutStars([...ids]));
-  });
-
-  it('keeps every star inside the card with room around it', () => {
-    for (const point of layoutStars(ids)) {
-      expect(point.x).toBeGreaterThanOrEqual(0.09);
-      expect(point.x).toBeLessThanOrEqual(0.91);
-      expect(point.y).toBeGreaterThanOrEqual(0.09);
-      expect(point.y).toBeLessThanOrEqual(0.91);
-    }
-  });
-
-  it('spreads the stars: none lands on top of another, as drawn on a wide card', () => {
-    for (let chapter = 0; chapter < 10; chapter += 1) {
-      const points = layoutStars(ids.map((id) => `${id}.${chapter}`));
-      let closest = Number.POSITIVE_INFINITY;
-      points.forEach((a, i) =>
-        points.slice(i + 1).forEach((b) => {
-          closest = Math.min(closest, Math.hypot((a.x - b.x) * SKY_ASPECT, a.y - b.y));
-        }),
-      );
-      expect(closest).toBeGreaterThan(0.06);
-    }
-  });
-
-  it('gives different ids different places, and has nothing to place for no ids', () => {
-    const [a, b] = layoutStars(['one', 'two']);
-    expect(a).not.toEqual(b);
-    expect(layoutStars([])).toEqual([]);
-  });
-});
 
 describe('starLevel', () => {
   it('follows the state: dim, soft, bright, gold', () => {
@@ -106,28 +66,6 @@ describe('learningOrder', () => {
       event('4', 'b', '2026-01-03T10:00:00Z'),
     ];
     expect(learningOrder(events)).toEqual(['a', 'b']);
-  });
-});
-
-describe('constellationLines', () => {
-  it('joins each star to the next one learned', () => {
-    expect(constellationLines(['a', 'b', 'c'])).toEqual([
-      ['a', 'b'],
-      ['b', 'c'],
-    ]);
-    expect(constellationLines(['a'])).toEqual([]);
-    expect(constellationLines([])).toEqual([]);
-  });
-});
-
-describe('currentChapter', () => {
-  const chapters = [['a', 'b'], ['c', 'd'], ['e']];
-
-  it('is the chapter of the word learned most recently, or the first one', () => {
-    expect(currentChapter(chapters, [])).toBe(0);
-    expect(currentChapter(chapters, ['a', 'c'])).toBe(1);
-    expect(currentChapter(chapters, ['a', 'c', 'e'])).toBe(2);
-    expect(currentChapter(chapters, ['gone'])).toBe(0);
   });
 });
 
