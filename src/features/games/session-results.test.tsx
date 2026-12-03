@@ -12,6 +12,7 @@ const word = (id: string): StoredWord => ({
   term: id,
   translations: ['x'],
   hint: null,
+  definition: null,
   example: null,
   exampleTranslation: null,
   audio: null,

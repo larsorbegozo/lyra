@@ -9,6 +9,7 @@ const word = (id: string): StoredWord => ({
   partOfSpeech: 'noun',
   citationForm: null,
   hint: null,
+  definition: null,
   example: null,
   exampleTranslation: null,
   audio: null,

@@ -47,6 +47,7 @@ describe('word repository', () => {
       partOfSpeech: expectedFirst!.partOfSpeech,
       citationForm: expectedFirst!.citationForm ?? null,
       hint: expectedFirst!.hint ?? null,
+      definition: expectedFirst!.definition ?? null,
       example: expectedFirst!.example ?? null,
       exampleTranslation: expectedFirst!.exampleTranslation ?? null,
       audio: expectedFirst!.audio ?? null,

@@ -407,4 +407,12 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE word_packs ADD COLUMN flag TEXT;
     `,
   },
+  {
+    version: 23,
+    sql: `
+      -- What a word means, in the learner's language, for the definition games. Content: filled when a pack is installed;
+      -- null for a word that has none.
+      ALTER TABLE words ADD COLUMN definition TEXT;
+    `,
+  },
 ];

@@ -14,6 +14,8 @@ export interface StoredWord {
   /** How the word is named on its own ("to eat"), or null when that is the term. */
   citationForm: string | null;
   hint: string | null;
+  /** What the word means, in the learner's language, or null when the pack gives none. */
+  definition: string | null;
   example: string | null;
   exampleTranslation: string | null;
   /** Recording of the term, relative to the word's pack, or null when the pack has none. */
@@ -40,6 +42,7 @@ interface WordRow {
   part_of_speech: string | null;
   citation_form: string | null;
   hint: string | null;
+  definition: string | null;
   example: string | null;
   example_translation: string | null;
   audio_uri: string | null;
@@ -95,7 +98,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form, example_slow_audio_uri';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form, example_slow_audio_uri, definition';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -105,6 +108,7 @@ function wordFromRow(row: WordRow): StoredWord {
     // A kind this version does not know reads as none: it only orders wrong answers.
     partOfSpeech: PARTS_OF_SPEECH.find((kind) => kind === row.part_of_speech) ?? null,
     hint: row.hint,
+    definition: row.definition,
     example: row.example,
     exampleTranslation: row.example_translation,
     audio: row.audio_uri,

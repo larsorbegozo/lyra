@@ -48,6 +48,21 @@ describe('the game registry', () => {
     expect(gameFor({ ...withExample, example: 'She wore a coat.' }, 'review')).toBe('word-match');
   });
 
+  it('asks a word still being learned by its definition, taking turns with the other reviews', () => {
+    const defined = { ...withExample, definition: 'Prenda que abriga' };
+    const after = (exerciseType: string, graduated = false) =>
+      pickGame(GAMES, testItem(defined.id, 'review'), defined, {
+        graduated,
+        lastAnswer: { exerciseType, correct: true, hintsUsed: 0 },
+        lastHeard: null,
+      }).exerciseType;
+    expect(after('choose-meaning')).toBe('definition-choose');
+    expect(after('definition-choose')).toBe('complete-sentence');
+    expect(after('choose-meaning', true)).toBe('type-word');
+    expect(gameFor(defined, 'new')).toBe('choose-meaning');
+    expect(gameFor(defined, 'review', true)).toBe('choose-meaning');
+  });
+
   it('gives every game a distinct exercise type, because it is stored on every event', () => {
     const types = GAMES.map((game) => game.exerciseType);
     expect(new Set(types).size).toBe(types.length);

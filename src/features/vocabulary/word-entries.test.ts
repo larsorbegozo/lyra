@@ -8,6 +8,7 @@ const word = (id: string, term: string, translations: string[]): StoredWord => (
   term,
   translations,
   hint: null,
+  definition: null,
   example: null,
   exampleTranslation: null,
   audio: null,

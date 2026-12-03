@@ -94,7 +94,8 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   items it serves (new, review, check, retry) and the words it can show. A board reports answers without its exercise type or
   recall kind; the registry adds them. Games so far: Word Match, Elige el significado and Completa la frase
   (recognition; decided by Lars, 24 November 2026), Escribe la palabra (production; 26 November 2026),
-  Escucha y elige (recognition by ear; 26 November 2026) and Escucha y escribe (production by ear; 2 December 2026).
+  Escucha y elige (recognition by ear; 26 November 2026), Escucha y escribe (production by ear; 2 December 2026) and
+  Elige la palabra (recognition from a definition in the learner's language; 3 December 2026).
   The quick check of a placed learner is Elige el significado under its own exercise type (`quick-check`;
   27 November 2026).
 - Scheduler fuzz is off or seeded, so replaying the same events on any device produces identical card state.

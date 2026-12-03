@@ -7,6 +7,7 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   term,
   translations,
   hint: null,
+  definition: null,
   example: null,
   exampleTranslation: null,
   audio: null,
