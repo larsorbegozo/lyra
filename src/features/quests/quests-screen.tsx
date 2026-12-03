@@ -6,27 +6,19 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
-import { formatDay, parseLocalDate } from '@/features/vocabulary/format-date';
 import { ScreenHeader } from '@/ui/screen-header';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { AchievementsPreview } from './achievements-preview';
 import { Arrive } from './arrive';
 import { LyraCard } from './lyra-card';
 import { QuestCard } from './quest-card';
 import type { QuestTier } from './quest-card';
 import type { ShownQuest } from './quests-seen';
-import { achievementTitle, questTitle } from './titles';
+import { questTitle } from './titles';
 import { useQuests } from './use-quests';
-
-function SectionTitle({ children }: { children: string }) {
-  return (
-    <ThemedText variant="heading" accessibilityRole="header">
-      {children}
-    </ThemedText>
-  );
-}
 
 /** The tiers of the day's quests, in the order `dailyQuests` gives them (easiest first). */
 const TIERS_BY_PLACE: readonly QuestTier[] = ['easy', 'medium', 'hard'];
@@ -49,7 +41,9 @@ function QuestSection({
   return (
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
-        <SectionTitle>{title}</SectionTitle>
+        <ThemedText variant="heading" accessibilityRole="header">
+          {title}
+        </ThemedText>
         <ThemedText variant="caption" color="textMuted">
           {renewal}
         </ThemedText>
@@ -61,7 +55,7 @@ function QuestSection({
           title={questTitle(t, quest)}
           progress={quest.progress}
           target={quest.target}
-          done={quest.completedOn === null ? null : t('quests.done')}
+          completed={quest.completedOn !== null}
           tier={tier}
           seen={seen}
         />
@@ -70,9 +64,9 @@ function QuestSection({
   );
 }
 
-/** Misiones (design/DESIGN.md §14): today's quests, this week's, and every achievement. */
+/** Misiones (design/DESIGN.md §14): Lyra, today's quests, this week's, and the closest achievements. */
 export function QuestsScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -116,25 +110,7 @@ export function QuestsScreen() {
               />
             </Arrive>
             <Arrive index={3}>
-              <View style={styles.section}>
-                <SectionTitle>{t('quests.achievements')}</SectionTitle>
-                {loaded.data.achievements.map((achievement) => (
-                  <QuestCard
-                    key={achievement.id}
-                    metric={achievement.metric}
-                    title={achievementTitle(t, achievement)}
-                    progress={achievement.progress}
-                    target={achievement.target}
-                    done={
-                      achievement.completedOn === null
-                        ? null
-                        : t('quests.earned', {
-                            date: formatDay(i18n.language, parseLocalDate(achievement.completedOn)),
-                          })
-                    }
-                  />
-                ))}
-              </View>
+              <AchievementsPreview achievements={loaded.data.achievements} />
             </Arrive>
           </>
         )}

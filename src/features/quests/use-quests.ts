@@ -19,7 +19,7 @@ export interface Quests {
   date: string;
   daily: ShownQuest[];
   weekly: ShownQuest[];
-  /** Earned first, newest first; the rest in the catalog's order. */
+  /** In the catalog's order. */
   achievements: Achievement[];
 }
 
@@ -35,8 +35,7 @@ export function useQuests(db: SqlDatabase): Loaded<Quests> {
     return {
       date: today,
       ...shownQuests(today, dailyQuests(history, today), weeklyQuests(history, today), seenAtOpen.current),
-      // Unearned have no date, which sorts after every date; the sort is stable.
-      achievements: achievements(history).sort((a, b) => (b.completedOn ?? '').localeCompare(a.completedOn ?? '')),
+      achievements: achievements(history),
     };
   }, [db]);
   const loaded = useFocusLoad(load, 'The quests');
