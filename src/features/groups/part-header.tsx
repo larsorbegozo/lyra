@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { GroupIcon } from '@/ui/group-icon';
 import { IconButton } from '@/ui/icon-button';
+import { PressDown } from '@/ui/press-down';
 import { StripConstellation } from '@/ui/strip-constellation';
 import { categoryKeyOf, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -92,14 +93,15 @@ function Preview({ group, groupId, index, part }: Omit<HeaderContentProps, 'outl
 
   if (!part.open) return sky;
   return (
-    <Pressable
+    <PressDown
       accessibilityRole="button"
       accessibilityLabel={t('group.expand')}
       accessibilityHint={label}
       onPress={() => router.push({ pathname: '/group-sky', params: { id: groupId, part: part.id } })}
+      surfaceStyle={() => null}
     >
       {sky}
-    </Pressable>
+    </PressDown>
   );
 }
 

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
+import { PressDown } from '@/ui/press-down';
 import { radius, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -19,12 +20,12 @@ export function KeyRule() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Pressable accessibilityRole="button" onPress={() => setOpen(true)} style={styles.row}>
+      <PressDown accessibilityRole="button" onPress={() => setOpen(true)} surfaceStyle={() => styles.row}>
         <Icon name="info" color={colors.textMuted} />
         <ThemedText variant="label" color="textMuted">
           {t('keys.infoOpen')}
         </ThemedText>
-      </Pressable>
+      </PressDown>
       <RuleSheet visible={open} onClose={() => setOpen(false)} />
     </>
   );
