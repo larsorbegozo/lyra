@@ -13,6 +13,8 @@ Every segment's last frame equals the next one's first frame, so the player can 
 The loop is the original motion, cut to its real period if it repeats sooner, and the last few frames are nudged so
 the motion's speed continues smoothly through the wrap (a loop that merely ends where it starts still shows a kink).
 FX_Surprise has its shapes removed (Lars, 6 December 2026).
+In the sad pose the left eye's path starts at the other end of the eye than its closed (blink) shape does, so the blink
+turned the eye through itself; the blink's vertices are rotated to start where the open eye's do (`align_shapes`).
 
 Run from the repo root:  python3 tooling/mascot/build.py
 """
@@ -214,11 +216,37 @@ def trimmed(x):
     return x
 
 
+def shape_distance(a, b):
+    return sum(math.dist(p, q) for p, q in zip(a['v'], b['v']))
+
+
+def rotated(shape, by):
+    return {**shape, **{key: shape[key][by:] + shape[key][:by] for key in ('i', 'o', 'v')}}
+
+
+def align_shapes(doc, pose):
+    """Within a pose, start each path keyframe at the vertex that sits nearest the previous keyframe's start.
+
+    The same closed shape can be exported starting from any of its vertices, and the player morphs vertex n into vertex n,
+    so a keyframe that starts at the other end turns the shape through itself instead of changing it. Only the order
+    changes: every keyframe still draws the same shape.
+    """
+    a, b = next((m['tm'], m['tm'] + m['dr']) for m in doc['markers'] if m['cm'] == pose)
+    for _name, prop in animated(doc):
+        keys = [k for k in prop['k'] if a <= k['t'] < b and is_shape(k['s'])]
+        for before, key in zip(keys, keys[1:]):
+            shape, last = key['s'][0], before['s'][0]
+            by = min(range(len(shape['v'])), key=lambda n: shape_distance(last, rotated(shape, n)))
+            if by:
+                key['s'][0] = rotated(shape, by)
+
+
 def build(name):
     doc = json.load(open(SOURCE / f'{name}.json'))
     for layer in doc['layers']:
         if layer['nm'] == 'FX_Surprise':
             layer['shapes'] = []
+    align_shapes(doc, 'sad')
     poses = {m['cm']: (m['tm'], m['tm'] + m['dr']) for m in doc['markers']}
     props = animated(doc)
     plain = [(n, p) for n, p in props if not n.startswith('FX_')]
