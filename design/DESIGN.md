@@ -710,7 +710,10 @@ is ready, and nothing waits on it.
   dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
   one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
   same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie, holds its middle frame with
-  reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner).
+  reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner). Skottie cuts off whatever leaves the
+  512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
+  about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
+  `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
 
 ## 11. Components
 
@@ -1097,8 +1100,9 @@ Inicio in the middle (§13).
 - **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
   did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 200dp square) as her head,
   centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
-  80% at the middle and dissolves along a smootherstep curve to nothing at the square's edge; the head takes 88% of the
-  square so her ears, the question mark and the lines of her notice are never cut, and her neck leaves through the
+  85% at the middle, solid to 30% of the radius, and dissolves along a smootherstep curve to nothing at the square's edge;
+  the head takes 74% of the square so her ears, the question mark and the lines of her notice are never cut, and her neck
+  leaves through the
   bottom fading out over its last third. Two drawing layers, not one: the glow, then the head masked only at the neck.
   centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
   centered, `radiusXl`). Her line

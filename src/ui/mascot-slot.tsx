@@ -26,12 +26,18 @@ const STAR_WIDTH = 20;
  * the part of the glow that is still solid (Lars's reference, 6 December 2026: the first version filled the slot and cut
  * them off).
  */
-const AVATAR_ART = 0.88;
+const AVATAR_ART = 0.74;
 /** Pushed down by this share of the slot, so her neck leaves through the bottom where the fade is already transparent. */
-const AVATAR_DROP = 0.08;
+const AVATAR_DROP = 0.1;
+/**
+ * `Lyra_Avatar.json` has its camera pushed 34 of its 512 units to the right, because when her head tilts in `curious` her
+ * question mark reaches past the composition's left edge, and Skottie cuts off everything outside the composition. The
+ * slot pulls the art back by the same share so her head stays in the middle of the glow.
+ */
+const AVATAR_CAMERA_SHIFT = 34 / 512;
 /** The glow behind her: this strong at the middle, dissolving along a smooth curve into the night by the slot's edge. */
-const GLOW_PEAK = 0.8;
-const GLOW_SOLID = 0.1;
+const GLOW_PEAK = 0.85;
+const GLOW_SOLID = 0.3;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([
   [0, 1],
@@ -119,7 +125,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
               transform={
                 avatar
                   ? [
-                      { translateX: (side * (1 - AVATAR_ART)) / 2 },
+                      { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
                       { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
                       { scale: (side * AVATAR_ART) / art.side },
                     ]
