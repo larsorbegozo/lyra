@@ -81,6 +81,20 @@ function animationOf(framing: MascotFraming) {
   return animations.get(framing) ?? null;
 }
 
+/**
+ * The rim light's copy of her head, without the effect layers (`FX_Question`, `FX_Joy_Lines`, ...): the edge light follows
+ * Lyra, not the question mark or the lines around her (Lars, 6 December 2026).
+ */
+let rimAnimation: SkSkottieAnimation | null | undefined;
+function rimAnimationOf() {
+  if (rimAnimation === undefined) {
+    const doc = JSON.parse(mascotArtwork('head').json) as { layers: { nm?: string }[] };
+    doc.layers = doc.layers.filter((layer) => !layer.nm?.startsWith('FX_'));
+    rimAnimation = Skia.Skottie.Make(JSON.stringify(doc));
+  }
+  return rimAnimation;
+}
+
 interface MascotSlotProps {
   size: 'sm' | 'md' | 'lg' | 'home';
   /** Which of Lyra's moods plays. */
@@ -104,6 +118,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg, home: size.mascotHome }[slot];
   const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
+  const rimArt = avatar ? rimAnimationOf() : null;
   const art = mascotArtwork(framing);
   const { from, to } = art.segments[pose];
   const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(colors.primary), GLOW_PEAK), [colors.primary]);
@@ -188,7 +203,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
                     { scale: (side * AVATAR_ART) / art.side },
                   ]}
                 >
-                  <Skottie animation={animation} frame={frame} />
+                  {rimArt !== null && <Skottie animation={rimArt} frame={frame} />}
                 </Group>
               </Group>
             )}

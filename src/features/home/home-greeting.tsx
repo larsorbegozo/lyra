@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
-import { size, space, useTheme } from '@/ui/theme';
+import { size, stackedFontScale } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import type { HomeDay } from './home-day';
@@ -39,32 +39,33 @@ function poseOf(day: HomeDay): MascotPose {
 }
 
 /**
- * The top of Home (design/DESIGN.md §14, Home): Lyra's head in the middle of the night band and, under her, a line about
- * how today stands. Centered, so a long line or large text only makes the bubble taller.
+ * The top of Home (design/DESIGN.md §14, Home): Lyra's head on the left of the night band and, to her right, a line about
+ * how today stands, in quotes and in the tagline's type. At large text the line goes under her.
  */
 export function HomeGreeting({ day }: { day: HomeDay }) {
   const { t } = useTranslation();
-  const { colors, radius } = useTheme();
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const key = greetingKey(day);
   return (
-    <View style={styles.column}>
-      <View style={styles.glow} pointerEvents="none">
+    <View style={[styles.row, stacked && styles.stacked]}>
+      <View style={styles.mascot} pointerEvents="none">
         <MascotSlot size="home" pose={poseOf(day)} avatar />
       </View>
       {key !== null && (
-        <View style={[styles.bubble, { backgroundColor: colors.starlight, borderRadius: radius.xl }]}>
-          <ThemedText variant="bodyStrong" color="sky" style={styles.line}>
-            {t(key)}
-          </ThemedText>
-        </View>
+        <ThemedText variant="body" color="textMuted" style={[styles.line, stacked && styles.lineStacked]}>
+          {t('home.lyra.said', { line: t(key) })}
+        </ThemedText>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  column: { alignItems: 'center', gap: space.s3 },
-  glow: { marginVertical: -size.mascotHomeOverlap },
-  bubble: { paddingHorizontal: space.s4, paddingVertical: space.s3, maxWidth: '100%' },
-  line: { textAlign: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
+  // The slot is wider than her head and overlaps what is around it, so the line sits close to her and the rows above and
+  // below it keep their room.
+  mascot: { marginVertical: -size.mascotHomeOverlap, marginRight: -size.mascotHomeOverlap * 2 },
+  line: { flex: 1 },
+  lineStacked: { flex: 0 },
 });

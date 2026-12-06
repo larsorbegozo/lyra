@@ -78,7 +78,8 @@
       "learn": "¿Aprendemos algo nuevo?",
       "review": "¿Repasamos un poco?",
       "reached": "¡Buen trabajo hoy!",
-      "clear": "Todo al día. A descansar."
+      "clear": "Todo al día. A descansar.",
+      "said": "“{{line}}”"
     },
     "learnTitle": "Aprender",
     "start": "Empezar",

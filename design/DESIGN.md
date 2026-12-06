@@ -1106,11 +1106,12 @@ Inicio in the middle (§13).
   leaves through the
   bottom fading out over its last third. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
   4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
-  centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
-  centered, `radiusXl`). Her line
+  Her place is the left of the band and her line is to her right (Lars, 6 December 2026, as at the start), in quotes (`home.lyra.said`), in the
+  tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws
+  her silhouette without the effect layers, so the question mark gets no edge light. Her line
   follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
   nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, "¡Buen trabajo hoy!"; nothing due, "Todo al día.
-  A descansar." No bubble while the counts load or if they fail. Until the art
+  A descansar." No line while the counts load or if they fail. Until the art
   exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
   Home no longer opens a group: Palabras (§14 Learn) is the way there.
 - **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
