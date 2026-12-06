@@ -34,8 +34,9 @@ interface MascotSlotProps {
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
   /**
-   * Her head only, in a light round frame: the art is dark like the night sky it sits on, so the disc gives it contrast and
-   * the head fills the slot. For Home, where the whole dog came out too small (asked by Lars, 6 December 2026).
+   * Her head only, on a violet disc (`primary`, the app icon's color): the art is dark like the night sky it sits on, so the
+   * disc gives it contrast and the head fills the slot. For Home, where the whole dog came out too small (asked by Lars,
+   * 6 December 2026).
    */
   avatar?: boolean;
 }
@@ -88,7 +89,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
         </Group>
       ) : (
         <Group clip={avatar ? rrect(rect(0, 0, side, side), side / 2, side / 2) : undefined}>
-          {avatar && <Rect x={0} y={0} width={side} height={side} color={colors.starlight} />}
+          {avatar && <Rect x={0} y={0} width={side} height={side} color={colors.primary} />}
           <Group transform={[{ scale: side / art.side }]}>
             <Skottie animation={animation} frame={frame} />
           </Group>

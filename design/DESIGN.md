@@ -274,11 +274,11 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   one. Solid, heavy, rounded shapes in a single color on a 48dp grid, drawn by us and rendered with Skia. One per topic,
   chosen by the topic's data, so every language pair shares them. No letters or punctuation inside one (they would belong
   to a language), and never a four-pointed star, a key or a flame, which already mean something.
-- **App icon** (chosen by Lars, 30 November 2026): the splash's star (§14, Start-up) on `sky` (`#1C1A3A`), with a soft
-  gold halo and a few small stars, the same in both of the phone's modes. Android gets it in adaptive layers (the sky
-  behind, the star in front) and, for themed icons, the star's silhouette with a gap around its core; iOS and the web
-  favicon get it flat. `assets/images/draw-images.mjs` draws every one of these and the splash image: change the script,
-  not the PNGs.
+- **App icon** (Lars, 6 December 2026; it replaced the star he chose on 30 November): his drawing of Lyra's head, ears up
+  and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
+  foreground, padded to the safe zone, over a plain `#6F5CFF` background. Still the old star until redrawn from the new
+  art: the themed (monochrome) icon, the web favicon and the splash image. `draw-images.mjs` still draws the old icon
+  set, so it must not be run before it is updated.
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -1095,12 +1095,13 @@ card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side
 Inicio in the middle (§13).
 
 - **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotMd`) as her head in a round `starlight`
-  frame (`avatar`: the whole dog came out too small and her dark coat vanished into the night; Lars, 6 December 2026), with a speech bubble
-  beside her (`starlight` fill, `sky` text in `bodyStrong`, `radiusXl` with its lower start corner `radiusSm`). Her line
+  did not work for him on Home): on the night band, under the brand, the mascot (`mascotLg`) as her head on a round
+  `primary` disc (`avatar`; the violet of the app icon: the whole dog came out too small and her dark coat vanished into the
+  night; Lars, 6 December 2026), centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
+  centered, `radiusXl`). Her line
   follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
   nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, "¡Buen trabajo hoy!"; nothing due, "Todo al día.
-  A descansar." No bubble while the counts load or if they fail. At large text the bubble goes under her. Until the art
+  A descansar." No bubble while the counts load or if they fail. Until the art
   exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
   Home no longer opens a group: Palabras (§14 Learn) is the way there.
 - **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the

@@ -1,9 +1,9 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
-import { size, space, stackedFontScale, useTheme } from '@/ui/theme';
+import { size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import type { HomeDay } from './home-day';
@@ -39,26 +39,19 @@ function poseOf(day: HomeDay): MascotPose {
 }
 
 /**
- * The top of Home (design/DESIGN.md §14, Home): the mascot and a line about how today stands, on the night horizon. At
- * large text the line goes under her.
+ * The top of Home (design/DESIGN.md §14, Home): Lyra's head in the middle of the night band and, under her, a line about
+ * how today stands. Centered, so a long line or large text only makes the bubble taller.
  */
 export function HomeGreeting({ day }: { day: HomeDay }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
-  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const key = greetingKey(day);
   return (
-    <View style={[styles.row, stacked && styles.stacked]}>
-      <MascotSlot size="md" pose={poseOf(day)} avatar />
+    <View style={styles.column}>
+      <MascotSlot size="lg" pose={poseOf(day)} avatar />
       {key !== null && (
-        <View
-          style={[
-            styles.bubble,
-            !stacked && styles.beside,
-            { backgroundColor: colors.starlight, borderRadius: radius.xl, borderBottomStartRadius: radius.sm },
-          ]}
-        >
-          <ThemedText variant="bodyStrong" color="sky">
+        <View style={[styles.bubble, { backgroundColor: colors.starlight, borderRadius: radius.xl }]}>
+          <ThemedText variant="bodyStrong" color="sky" style={styles.line}>
             {t(key)}
           </ThemedText>
         </View>
@@ -68,8 +61,7 @@ export function HomeGreeting({ day }: { day: HomeDay }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.s3, minHeight: size.mascotMd },
-  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
-  bubble: { paddingHorizontal: space.s4, paddingVertical: space.s3 },
-  beside: { flexShrink: 1 },
+  column: { alignItems: 'center', gap: space.s3, minHeight: size.mascotLg },
+  bubble: { paddingHorizontal: space.s4, paddingVertical: space.s3, maxWidth: '100%' },
+  line: { textAlign: 'center' },
 });
