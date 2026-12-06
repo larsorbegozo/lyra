@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 18,
+  "version": 19,
   "title": "English essentials for Spanish speakers",
   "flag": "us",
   "sources": [
@@ -57,6 +57,7 @@
       "citationForm": "to say",
       "example": "Say that again!",
       "exampleTranslation": "¡Dilo otra vez!",
+      "exampleOrder": "one",
       "audio": "audio/say.word.m4a",
       "exampleAudio": "audio/say.sentence.m4a",
       "exampleSlowAudio": "audio/say.slow.m4a"
@@ -71,6 +72,7 @@
       "citationForm": "to go",
       "example": "Go play outside.",
       "exampleTranslation": "Ve a jugar afuera.",
+      "exampleOrder": "one",
       "audio": "audio/go.word.m4a",
       "exampleAudio": "audio/go.sentence.m4a",
       "exampleSlowAudio": "audio/go.slow.m4a"
@@ -84,6 +86,7 @@
       "partOfSpeech": "other",
       "example": "It was late, so I went home.",
       "exampleTranslation": "Era tarde, así que yo me fui a casa.",
+      "exampleOrder": "one",
       "audio": "audio/so.word.m4a",
       "exampleAudio": "audio/so.sentence.m4a",
       "exampleSlowAudio": "audio/so.slow.m4a"
@@ -101,6 +104,7 @@
       "partOfSpeech": "other",
       "example": "I ate all the bread.",
       "exampleTranslation": "Yo me comí todo el pan.",
+      "exampleOrder": "one",
       "audio": "audio/all.word.m4a",
       "exampleAudio": "audio/all.sentence.m4a",
       "exampleSlowAudio": "audio/all.slow.m4a"
@@ -114,6 +118,7 @@
       "partOfSpeech": "other",
       "example": "What if you fall?",
       "exampleTranslation": "¿Y si tú te caes?",
+      "exampleOrder": "one",
       "audio": "audio/if.word.m4a",
       "exampleAudio": "audio/if.sentence.m4a",
       "exampleSlowAudio": "audio/if.slow.m4a"
@@ -128,6 +133,7 @@
       "partOfSpeech": "other",
       "example": "You were right about me.",
       "exampleTranslation": "Tú tenías razón sobre mí.",
+      "exampleOrder": "one",
       "audio": "audio/about.word.m4a",
       "exampleAudio": "audio/about.sentence.m4a",
       "exampleSlowAudio": "audio/about.slow.m4a"
@@ -144,6 +150,7 @@
       "citationForm": "to know",
       "example": "I still don't really know.",
       "exampleTranslation": "Yo todavía no lo sé bien.",
+      "exampleOrder": "one",
       "audio": "audio/know.word.m4a",
       "exampleAudio": "audio/know.sentence.m4a",
       "exampleSlowAudio": "audio/know.slow.m4a"
@@ -157,6 +164,7 @@
       "partOfSpeech": "adverb",
       "example": "I need more sleep.",
       "exampleTranslation": "Yo necesito dormir más.",
+      "exampleOrder": "one",
       "audio": "audio/more.word.m4a",
       "exampleAudio": "audio/more.sentence.m4a",
       "exampleSlowAudio": "audio/more.slow.m4a"
@@ -172,6 +180,7 @@
       "citationForm": "to get",
       "example": "I need to get a new phone.",
       "exampleTranslation": "Yo necesito conseguir un teléfono nuevo.",
+      "exampleOrder": "one",
       "audio": "audio/get.word.m4a",
       "exampleAudio": "audio/get.sentence.m4a",
       "exampleSlowAudio": "audio/get.slow.m4a"
@@ -186,6 +195,7 @@
       "citationForm": "to like",
       "example": "I like your advice.",
       "exampleTranslation": "A mí me gusta tu consejo.",
+      "exampleOrder": "one",
       "audio": "audio/like.word.m4a",
       "exampleAudio": "audio/like.sentence.m4a",
       "exampleSlowAudio": "audio/like.slow.m4a"
@@ -199,6 +209,7 @@
       "partOfSpeech": "other",
       "example": "When is she leaving?",
       "exampleTranslation": "¿Cuándo se va ella?",
+      "exampleOrder": "one",
       "audio": "audio/when.word.m4a",
       "exampleAudio": "audio/when.sentence.m4a",
       "exampleSlowAudio": "audio/when.slow.m4a"
@@ -214,6 +225,7 @@
       "citationForm": "to think",
       "example": "I think about you.",
       "exampleTranslation": "Yo pienso en ti.",
+      "exampleOrder": "one",
       "audio": "audio/think.word.m4a",
       "exampleAudio": "audio/think.sentence.m4a",
       "exampleSlowAudio": "audio/think.slow.m4a"
@@ -229,6 +241,7 @@
       "citationForm": "to make",
       "example": "I'll make dinner.",
       "exampleTranslation": "Yo haré la cena.",
+      "exampleOrder": "one",
       "audio": "audio/make.word.m4a",
       "exampleAudio": "audio/make.sentence.m4a",
       "exampleSlowAudio": "audio/make.slow.m4a"
@@ -243,6 +256,7 @@
       "partOfSpeech": "noun",
       "example": "I don't have time today.",
       "exampleTranslation": "Yo no tengo tiempo hoy.",
+      "exampleOrder": "free",
       "audio": "audio/time.word.m4a",
       "exampleAudio": "audio/time.sentence.m4a",
       "exampleSlowAudio": "audio/time.slow.m4a"
@@ -258,6 +272,7 @@
       "citationForm": "to see",
       "example": "I can see the dog.",
       "exampleTranslation": "Yo puedo ver al perro.",
+      "exampleOrder": "one",
       "audio": "audio/see.word.m4a",
       "exampleAudio": "audio/see.sentence.m4a",
       "exampleSlowAudio": "audio/see.slow.m4a"
@@ -272,6 +287,7 @@
       "partOfSpeech": "adverb",
       "example": "Look up at the sky.",
       "exampleTranslation": "Mira hacia arriba, al cielo.",
+      "exampleOrder": "one",
       "audio": "audio/up.word.m4a",
       "exampleAudio": "audio/up.sentence.m4a",
       "exampleSlowAudio": "audio/up.slow.m4a"
@@ -286,6 +302,7 @@
       "partOfSpeech": "other",
       "example": "Some friends are coming tonight.",
       "exampleTranslation": "Algunos amigos vienen esta noche.",
+      "exampleOrder": "free",
       "audio": "audio/some.word.m4a",
       "exampleAudio": "audio/some.sentence.m4a",
       "exampleSlowAudio": "audio/some.slow.m4a"
@@ -300,6 +317,7 @@
       "partOfSpeech": "other",
       "example": "Is there really no other way?",
       "exampleTranslation": "¿De verdad no hay otra manera?",
+      "exampleOrder": "free",
       "audio": "audio/other.word.m4a",
       "exampleAudio": "audio/other.sentence.m4a",
       "exampleSlowAudio": "audio/other.slow.m4a"
@@ -313,6 +331,7 @@
       "partOfSpeech": "adjective",
       "example": "It's a good song.",
       "exampleTranslation": "Es una buena canción.",
+      "exampleOrder": "one",
       "audio": "audio/good.word.m4a",
       "exampleAudio": "audio/good.sentence.m4a",
       "exampleSlowAudio": "audio/good.slow.m4a"
@@ -327,6 +346,7 @@
       "partOfSpeech": "noun",
       "example": "Why do people care?",
       "exampleTranslation": "¿Por qué le importa a la gente?",
+      "exampleOrder": "one",
       "audio": "audio/people.word.m4a",
       "exampleAudio": "audio/people.sentence.m4a",
       "exampleSlowAudio": "audio/people.slow.m4a"
@@ -341,6 +361,7 @@
       "partOfSpeech": "noun",
       "example": "I was here last year.",
       "exampleTranslation": "Yo estuve aquí el año pasado.",
+      "exampleOrder": "free",
       "audio": "audio/year.word.m4a",
       "exampleAudio": "audio/year.sentence.m4a",
       "exampleSlowAudio": "audio/year.slow.m4a"
@@ -356,6 +377,7 @@
       "citationForm": "to take",
       "example": "Just take a seat right here.",
       "exampleTranslation": "Toma asiento aquí mismo.",
+      "exampleOrder": "one",
       "audio": "audio/take.word.m4a",
       "exampleAudio": "audio/take.sentence.m4a",
       "exampleSlowAudio": "audio/take.slow.m4a"
@@ -370,6 +392,7 @@
       "partOfSpeech": "other",
       "example": "I can't open it because it's locked.",
       "exampleTranslation": "Yo no puedo abrirlo porque está cerrado con llave.",
+      "exampleOrder": "free",
       "audio": "audio/because.word.m4a",
       "exampleAudio": "audio/because.sentence.m4a",
       "exampleSlowAudio": "audio/because.slow.m4a"
@@ -383,6 +406,7 @@
       "partOfSpeech": "adverb",
       "example": "He is very tired.",
       "exampleTranslation": "Él está muy cansado.",
+      "exampleOrder": "one",
       "audio": "audio/very.word.m4a",
       "exampleAudio": "audio/very.sentence.m4a",
       "exampleSlowAudio": "audio/very.slow.m4a"
@@ -397,6 +421,7 @@
       "citationForm": "to come",
       "example": "You can come, too.",
       "exampleTranslation": "Tú también puedes venir.",
+      "exampleOrder": "one",
       "audio": "audio/come.word.m4a",
       "exampleAudio": "audio/come.sentence.m4a",
       "exampleSlowAudio": "audio/come.slow.m4a"
@@ -412,6 +437,7 @@
       "citationForm": "to work",
       "example": "I work in media.",
       "exampleTranslation": "Yo trabajo en los medios.",
+      "exampleOrder": "one",
       "audio": "audio/work.word.m4a",
       "exampleAudio": "audio/work.sentence.m4a",
       "exampleSlowAudio": "audio/work.slow.m4a"
@@ -426,6 +452,7 @@
       "citationForm": "to use",
       "example": "Can I use your phone?",
       "exampleTranslation": "¿Puedo yo usar tu teléfono?",
+      "exampleOrder": "one",
       "audio": "audio/use.word.m4a",
       "exampleAudio": "audio/use.sentence.m4a",
       "exampleSlowAudio": "audio/use.slow.m4a"
@@ -440,6 +467,7 @@
       "partOfSpeech": "adverb",
       "example": "Tom has to leave now.",
       "exampleTranslation": "Tom tiene que irse ahora.",
+      "exampleOrder": "free",
       "audio": "audio/now.word.m4a",
       "exampleAudio": "audio/now.sentence.m4a",
       "exampleSlowAudio": "audio/now.slow.m4a"
@@ -454,6 +482,7 @@
       "partOfSpeech": "adverb",
       "example": "Turn it off, then turn it back on.",
       "exampleTranslation": "Apágalo y luego vuelve a encenderlo.",
+      "exampleOrder": "one",
       "audio": "audio/then.word.m4a",
       "exampleAudio": "audio/then.sentence.m4a",
       "exampleSlowAudio": "audio/then.slow.m4a"
@@ -468,6 +497,7 @@
       "partOfSpeech": "adverb",
       "example": "They'll also be there.",
       "exampleTranslation": "Ellos también estarán allí.",
+      "exampleOrder": "free",
       "audio": "audio/also.word.m4a",
       "exampleAudio": "audio/also.sentence.m4a",
       "exampleSlowAudio": "audio/also.slow.m4a"
@@ -481,6 +511,7 @@
       "partOfSpeech": "adverb",
       "example": "There were only two.",
       "exampleTranslation": "Solo había dos.",
+      "exampleOrder": "one",
       "audio": "audio/only.word.m4a",
       "exampleAudio": "audio/only.sentence.m4a",
       "exampleSlowAudio": "audio/only.slow.m4a"
@@ -496,6 +527,7 @@
       "citationForm": "to look",
       "example": "Look at this picture.",
       "exampleTranslation": "Mira esta foto.",
+      "exampleOrder": "one",
       "audio": "audio/look.word.m4a",
       "exampleAudio": "audio/look.sentence.m4a",
       "exampleSlowAudio": "audio/look.slow.m4a"
@@ -511,6 +543,7 @@
       "citationForm": "to want",
       "example": "Where do you want to travel next?",
       "exampleTranslation": "¿Adónde quieres tú viajar la próxima vez?",
+      "exampleOrder": "one",
       "audio": "audio/want.word.m4a",
       "exampleAudio": "audio/want.sentence.m4a",
       "exampleSlowAudio": "audio/want.slow.m4a"
@@ -526,6 +559,7 @@
       "citationForm": "to give",
       "example": "Can you give me that?",
       "exampleTranslation": "¿Puedes tú darme eso?",
+      "exampleOrder": "one",
       "audio": "audio/give.word.m4a",
       "exampleAudio": "audio/give.sentence.m4a",
       "exampleSlowAudio": "audio/give.slow.m4a"
@@ -539,6 +573,7 @@
       "partOfSpeech": "adjective",
       "example": "Tom said his first word.",
       "exampleTranslation": "Tom dijo su primera palabra.",
+      "exampleOrder": "one",
       "audio": "audio/first.word.m4a",
       "exampleAudio": "audio/first.sentence.m4a",
       "exampleSlowAudio": "audio/first.slow.m4a"
@@ -553,6 +588,7 @@
       "partOfSpeech": "adjective",
       "example": "I need a new belt.",
       "exampleTranslation": "Yo necesito un cinturón nuevo.",
+      "exampleOrder": "one",
       "audio": "audio/new.word.m4a",
       "exampleAudio": "audio/new.sentence.m4a",
       "exampleSlowAudio": "audio/new.slow.m4a"
@@ -567,6 +603,7 @@
       "partOfSpeech": "noun",
       "example": "I want it that way.",
       "exampleTranslation": "Yo lo quiero de esa manera.",
+      "exampleOrder": "one",
       "audio": "audio/way.word.m4a",
       "exampleAudio": "audio/way.sentence.m4a",
       "exampleSlowAudio": "audio/way.slow.m4a"
@@ -582,6 +619,7 @@
       "citationForm": "to find",
       "example": "I can't find it anymore.",
       "exampleTranslation": "Yo ya no puedo encontrarlo.",
+      "exampleOrder": "one",
       "audio": "audio/find.word.m4a",
       "exampleAudio": "audio/find.sentence.m4a",
       "exampleSlowAudio": "audio/find.slow.m4a"
@@ -595,6 +633,7 @@
       "partOfSpeech": "adverb",
       "example": "We can talk after class.",
       "exampleTranslation": "Nosotros podemos hablar después de clase.",
+      "exampleOrder": "free",
       "audio": "audio/after.word.m4a",
       "exampleAudio": "audio/after.sentence.m4a",
       "exampleSlowAudio": "audio/after.slow.m4a"
@@ -608,6 +647,7 @@
       "partOfSpeech": "noun",
       "example": "It's a slow day.",
       "exampleTranslation": "Es un día lento.",
+      "exampleOrder": "one",
       "audio": "audio/day.word.m4a",
       "exampleAudio": "audio/day.sentence.m4a",
       "exampleSlowAudio": "audio/day.slow.m4a"
@@ -621,6 +661,7 @@
       "partOfSpeech": "other",
       "example": "Where is my phone?",
       "exampleTranslation": "¿Dónde está mi teléfono?",
+      "exampleOrder": "one",
       "audio": "audio/where.word.m4a",
       "exampleAudio": "audio/where.sentence.m4a",
       "exampleSlowAudio": "audio/where.slow.m4a",
@@ -637,6 +678,7 @@
       "partOfSpeech": "noun",
       "example": "This thing is nice.",
       "exampleTranslation": "Esta cosa es bonita.",
+      "exampleOrder": "one",
       "audio": "audio/thing.word.m4a",
       "exampleAudio": "audio/thing.sentence.m4a",
       "exampleSlowAudio": "audio/thing.slow.m4a"
@@ -650,6 +692,7 @@
       "partOfSpeech": "other",
       "example": "Most people like music.",
       "exampleTranslation": "A la mayoría de la gente le gusta la música.",
+      "exampleOrder": "one",
       "audio": "audio/most.word.m4a",
       "exampleAudio": "audio/most.sentence.m4a",
       "exampleSlowAudio": "audio/most.slow.m4a"
@@ -665,6 +708,7 @@
       "citationForm": "to need",
       "example": "I need a cat.",
       "exampleTranslation": "Yo necesito un gato.",
+      "exampleOrder": "one",
       "audio": "audio/need.word.m4a",
       "exampleAudio": "audio/need.sentence.m4a",
       "exampleSlowAudio": "audio/need.slow.m4a"
@@ -678,6 +722,7 @@
       "partOfSpeech": "other",
       "example": "I love him so much.",
       "exampleTranslation": "Yo lo quiero mucho.",
+      "exampleOrder": "one",
       "audio": "audio/much.word.m4a",
       "exampleAudio": "audio/much.sentence.m4a",
       "exampleSlowAudio": "audio/much.slow.m4a"
@@ -692,6 +737,7 @@
       "partOfSpeech": "adjective",
       "example": "Yes, that's right.",
       "exampleTranslation": "Sí, eso es correcto.",
+      "exampleOrder": "one",
       "audio": "audio/right_correct.word.m4a",
       "exampleAudio": "audio/right_correct.sentence.m4a",
       "exampleSlowAudio": "audio/right_correct.slow.m4a",
@@ -710,6 +756,7 @@
       "partOfSpeech": "adverb",
       "example": "Gas on the right, brake on the left.",
       "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda.",
+      "exampleOrder": "free",
       "audio": "audio/right_side.word.m4a",
       "exampleAudio": "audio/right_side.sentence.m4a",
       "exampleSlowAudio": "audio/right_side.slow.m4a",
@@ -726,6 +773,7 @@
       "partOfSpeech": "other",
       "example": "How can I be sure?",
       "exampleTranslation": "¿Cómo puedo yo estar seguro?",
+      "exampleOrder": "one",
       "audio": "audio/how.word.m4a",
       "exampleAudio": "audio/how.sentence.m4a",
       "exampleSlowAudio": "audio/how.slow.m4a"
@@ -740,6 +788,7 @@
       "partOfSpeech": "noun",
       "example": "Put your hands behind your back.",
       "exampleTranslation": "Pon las manos detrás de la espalda.",
+      "exampleOrder": "one",
       "audio": "audio/back_body.word.m4a",
       "exampleAudio": "audio/back_body.sentence.m4a",
       "exampleSlowAudio": "audio/back_body.slow.m4a"
@@ -755,6 +804,7 @@
       "partOfSpeech": "adverb",
       "example": "Give me my book back.",
       "exampleTranslation": "Devuélveme mi libro.",
+      "exampleOrder": "free",
       "audio": "audio/back_return.word.m4a",
       "exampleAudio": "audio/back_return.sentence.m4a",
       "exampleSlowAudio": "audio/back_return.slow.m4a"
@@ -770,6 +820,7 @@
       "citationForm": "to mean",
       "example": "What does this word mean?",
       "exampleTranslation": "¿Qué significa esta palabra?",
+      "exampleOrder": "one",
       "audio": "audio/mean.word.m4a",
       "exampleAudio": "audio/mean.sentence.m4a",
       "exampleSlowAudio": "audio/mean.slow.m4a"
@@ -783,6 +834,7 @@
       "partOfSpeech": "adverb",
       "example": "It doesn't even hurt.",
       "exampleTranslation": "Ni siquiera duele.",
+      "exampleOrder": "one",
       "audio": "audio/even.word.m4a",
       "exampleAudio": "audio/even.sentence.m4a",
       "exampleSlowAudio": "audio/even.slow.m4a"
@@ -797,6 +849,7 @@
       "partOfSpeech": "adverb",
       "example": "Yes, I live here.",
       "exampleTranslation": "Sí, yo vivo aquí.",
+      "exampleOrder": "one",
       "audio": "audio/here.word.m4a",
       "exampleAudio": "audio/here.sentence.m4a",
       "exampleSlowAudio": "audio/here.slow.m4a",
@@ -813,6 +866,7 @@
       "partOfSpeech": "other",
       "example": "I have many reasons.",
       "exampleTranslation": "Yo tengo muchas razones.",
+      "exampleOrder": "one",
       "audio": "audio/many.word.m4a",
       "exampleAudio": "audio/many.sentence.m4a",
       "exampleSlowAudio": "audio/many.slow.m4a"
@@ -826,6 +880,7 @@
       "partOfSpeech": "adjective",
       "example": "Tom ate the last one.",
       "exampleTranslation": "Tom se comió el último.",
+      "exampleOrder": "one",
       "audio": "audio/last.word.m4a",
       "exampleAudio": "audio/last.sentence.m4a",
       "exampleSlowAudio": "audio/last.slow.m4a"
@@ -841,6 +896,7 @@
       "partOfSpeech": "noun",
       "example": "Every child needs time to play.",
       "exampleTranslation": "Todo niño necesita tiempo para jugar.",
+      "exampleOrder": "one",
       "audio": "audio/child.word.m4a",
       "exampleAudio": "audio/child.sentence.m4a",
       "exampleSlowAudio": "audio/child.slow.m4a"
@@ -857,6 +913,7 @@
       "citationForm": "to tell",
       "example": "You have to tell me.",
       "exampleTranslation": "Tú tienes que decírmelo.",
+      "exampleOrder": "one",
       "audio": "audio/tell.word.m4a",
       "exampleAudio": "audio/tell.sentence.m4a",
       "exampleSlowAudio": "audio/tell.slow.m4a"
@@ -870,6 +927,7 @@
       "partOfSpeech": "adverb",
       "example": "I really love coffee.",
       "exampleTranslation": "Yo de verdad amo el café.",
+      "exampleOrder": "one",
       "audio": "audio/really.word.m4a",
       "exampleAudio": "audio/really.sentence.m4a",
       "exampleSlowAudio": "audio/really.slow.m4a"
@@ -884,6 +942,7 @@
       "citationForm": "to call",
       "example": "I decided to call you.",
       "exampleTranslation": "Yo decidí llamarte.",
+      "exampleOrder": "one",
       "audio": "audio/call.word.m4a",
       "exampleAudio": "audio/call.sentence.m4a",
       "exampleSlowAudio": "audio/call.slow.m4a"
@@ -898,6 +957,7 @@
       "partOfSpeech": "adverb",
       "example": "I'd been there before.",
       "exampleTranslation": "Yo había estado allí antes.",
+      "exampleOrder": "one",
       "audio": "audio/before.word.m4a",
       "exampleAudio": "audio/before.sentence.m4a",
       "exampleSlowAudio": "audio/before.slow.m4a"
@@ -911,6 +971,7 @@
       "partOfSpeech": "noun",
       "example": "I work for a small company.",
       "exampleTranslation": "Yo trabajo para una empresa pequeña.",
+      "exampleOrder": "one",
       "audio": "audio/company.word.m4a",
       "exampleAudio": "audio/company.sentence.m4a",
       "exampleSlowAudio": "audio/company.slow.m4a"
@@ -926,6 +987,7 @@
       "partOfSpeech": "adverb",
       "example": "Look down.",
       "exampleTranslation": "Mira hacia abajo.",
+      "exampleOrder": "one",
       "audio": "audio/down.word.m4a",
       "exampleAudio": "audio/down.sentence.m4a",
       "exampleSlowAudio": "audio/down.slow.m4a"
@@ -940,6 +1002,7 @@
       "citationForm": "to show",
       "example": "Can you show your work?",
       "exampleTranslation": "¿Tú puedes mostrar tu trabajo?",
+      "exampleOrder": "one",
       "audio": "audio/show.word.m4a",
       "exampleAudio": "audio/show.sentence.m4a",
       "exampleSlowAudio": "audio/show.slow.m4a"
@@ -953,6 +1016,7 @@
       "partOfSpeech": "noun",
       "example": "Is life a test?",
       "exampleTranslation": "¿Es la vida una prueba?",
+      "exampleOrder": "one",
       "audio": "audio/life.word.m4a",
       "exampleAudio": "audio/life.sentence.m4a",
       "exampleSlowAudio": "audio/life.slow.m4a"
@@ -966,6 +1030,7 @@
       "partOfSpeech": "noun",
       "example": "That man is my father.",
       "exampleTranslation": "Ese hombre es mi padre.",
+      "exampleOrder": "one",
       "audio": "audio/man.word.m4a",
       "exampleAudio": "audio/man.sentence.m4a",
       "exampleSlowAudio": "audio/man.slow.m4a"
@@ -981,6 +1046,7 @@
       "citationForm": "to change",
       "example": "You can't change what happened to you.",
       "exampleTranslation": "Tú no puedes cambiar lo que te pasó.",
+      "exampleOrder": "one",
       "audio": "audio/change.word.m4a",
       "exampleAudio": "audio/change.sentence.m4a",
       "exampleSlowAudio": "audio/change.slow.m4a"
@@ -994,6 +1060,7 @@
       "partOfSpeech": "noun",
       "example": "Is that a real place?",
       "exampleTranslation": "¿Es ese un lugar real?",
+      "exampleOrder": "one",
       "audio": "audio/place.word.m4a",
       "exampleAudio": "audio/place.sentence.m4a",
       "exampleSlowAudio": "audio/place.slow.m4a"
@@ -1007,6 +1074,7 @@
       "partOfSpeech": "adjective",
       "example": "The rope was long.",
       "exampleTranslation": "La cuerda era larga.",
+      "exampleOrder": "one",
       "audio": "audio/long.word.m4a",
       "exampleAudio": "audio/long.sentence.m4a",
       "exampleSlowAudio": "audio/long.slow.m4a"
@@ -1020,6 +1088,7 @@
       "partOfSpeech": "other",
       "example": "Is there trust between them?",
       "exampleTranslation": "¿Hay confianza entre ellos?",
+      "exampleOrder": "one",
       "audio": "audio/between.word.m4a",
       "exampleAudio": "audio/between.sentence.m4a",
       "exampleSlowAudio": "audio/between.slow.m4a"
@@ -1034,6 +1103,7 @@
       "citationForm": "to feel",
       "example": "Do you feel safe?",
       "exampleTranslation": "¿Tú te sientes seguro?",
+      "exampleOrder": "one",
       "audio": "audio/feel.word.m4a",
       "exampleAudio": "audio/feel.sentence.m4a",
       "exampleSlowAudio": "audio/feel.slow.m4a"
@@ -1047,6 +1117,7 @@
       "partOfSpeech": "adverb",
       "example": "It was too spicy.",
       "exampleTranslation": "Estaba demasiado picante.",
+      "exampleOrder": "one",
       "audio": "audio/too.word.m4a",
       "exampleAudio": "audio/too.sentence.m4a",
       "exampleSlowAudio": "audio/too.slow.m4a"
@@ -1060,6 +1131,7 @@
       "partOfSpeech": "adverb",
       "example": "I'm still in pain.",
       "exampleTranslation": "Yo todavía tengo dolor.",
+      "exampleOrder": "one",
       "audio": "audio/still.word.m4a",
       "exampleAudio": "audio/still.sentence.m4a",
       "exampleSlowAudio": "audio/still.slow.m4a"
@@ -1073,6 +1145,7 @@
       "partOfSpeech": "noun",
       "example": "That's a real problem.",
       "exampleTranslation": "Eso es un problema real.",
+      "exampleOrder": "one",
       "audio": "audio/problem.word.m4a",
       "exampleAudio": "audio/problem.sentence.m4a",
       "exampleSlowAudio": "audio/problem.slow.m4a"
@@ -1088,6 +1161,7 @@
       "citationForm": "to write",
       "example": "They write books.",
       "exampleTranslation": "Ellos escriben libros.",
+      "exampleOrder": "one",
       "audio": "audio/write.word.m4a",
       "exampleAudio": "audio/write.sentence.m4a",
       "exampleSlowAudio": "audio/write.slow.m4a",
@@ -1104,6 +1178,7 @@
       "partOfSpeech": "adjective",
       "example": "They mean the same thing.",
       "exampleTranslation": "Ellos significan lo mismo.",
+      "exampleOrder": "one",
       "audio": "audio/same.word.m4a",
       "exampleAudio": "audio/same.sentence.m4a",
       "exampleSlowAudio": "audio/same.slow.m4a"
@@ -1118,6 +1193,7 @@
       "partOfSpeech": "adjective",
       "example": "Have a great class!",
       "exampleTranslation": "¡Que tengas una clase genial!",
+      "exampleOrder": "one",
       "audio": "audio/great.word.m4a",
       "exampleAudio": "audio/great.sentence.m4a",
       "exampleSlowAudio": "audio/great.slow.m4a"
@@ -1133,6 +1209,7 @@
       "citationForm": "to try",
       "example": "I'll try to do that next.",
       "exampleTranslation": "Yo intentaré hacer eso después.",
+      "exampleOrder": "free",
       "audio": "audio/try.word.m4a",
       "exampleAudio": "audio/try.sentence.m4a",
       "exampleSlowAudio": "audio/try.slow.m4a"
@@ -1148,6 +1225,7 @@
       "citationForm": "to leave",
       "example": "Love it or leave it.",
       "exampleTranslation": "Ámalo o vete.",
+      "exampleOrder": "free",
       "audio": "audio/leave.word.m4a",
       "exampleAudio": "audio/leave.sentence.m4a",
       "exampleSlowAudio": "audio/leave.slow.m4a"
@@ -1161,6 +1239,7 @@
       "partOfSpeech": "noun",
       "example": "Is your number still the same?",
       "exampleTranslation": "¿Sigue siendo el mismo tu número?",
+      "exampleOrder": "one",
       "audio": "audio/number.word.m4a",
       "exampleAudio": "audio/number.sentence.m4a",
       "exampleSlowAudio": "audio/number.slow.m4a"
@@ -1174,6 +1253,7 @@
       "partOfSpeech": "other",
       "example": "You both did very well.",
       "exampleTranslation": "Ustedes dos lo hicieron muy bien.",
+      "exampleOrder": "one",
       "audio": "audio/both.word.m4a",
       "exampleAudio": "audio/both.sentence.m4a",
       "exampleSlowAudio": "audio/both.slow.m4a"
@@ -1187,6 +1267,7 @@
       "partOfSpeech": "adjective",
       "example": "I have my own room.",
       "exampleTranslation": "Yo tengo mi propia habitación.",
+      "exampleOrder": "one",
       "audio": "audio/own.word.m4a",
       "exampleAudio": "audio/own.sentence.m4a",
       "exampleSlowAudio": "audio/own.slow.m4a"
@@ -1200,6 +1281,7 @@
       "partOfSpeech": "adjective",
       "example": "I speak a little English.",
       "exampleTranslation": "Yo hablo un poco de inglés.",
+      "exampleOrder": "one",
       "audio": "audio/little.word.m4a",
       "exampleAudio": "audio/little.sentence.m4a",
       "exampleSlowAudio": "audio/little.slow.m4a"
@@ -1216,6 +1298,7 @@
       "citationForm": "to help",
       "example": "Help me pick a movie.",
       "exampleTranslation": "Ayúdame a elegir una película.",
+      "exampleOrder": "one",
       "audio": "audio/help.word.m4a",
       "exampleAudio": "audio/help.sentence.m4a",
       "exampleSlowAudio": "audio/help.slow.m4a"
@@ -1232,6 +1315,7 @@
       "citationForm": "to ask",
       "example": "I need to ask my mom.",
       "exampleTranslation": "Yo necesito preguntarle a mi mamá.",
+      "exampleOrder": "one",
       "audio": "audio/ask.word.m4a",
       "exampleAudio": "audio/ask.sentence.m4a",
       "exampleSlowAudio": "audio/ask.slow.m4a"
@@ -1247,6 +1331,7 @@
       "citationForm": "to meet",
       "example": "I want you to meet my sister.",
       "exampleTranslation": "Yo quiero que tú conozcas a mi hermana.",
+      "exampleOrder": "one",
       "audio": "audio/meet.word.m4a",
       "exampleAudio": "audio/meet.sentence.m4a",
       "exampleSlowAudio": "audio/meet.slow.m4a"
@@ -1263,6 +1348,7 @@
       "citationForm": "to start",
       "example": "Do you want to start?",
       "exampleTranslation": "¿Tú quieres empezar?",
+      "exampleOrder": "one",
       "audio": "audio/start.word.m4a",
       "exampleAudio": "audio/start.sentence.m4a",
       "exampleSlowAudio": "audio/start.slow.m4a"
@@ -1278,6 +1364,7 @@
       "citationForm": "to talk",
       "example": "We can talk here.",
       "exampleTranslation": "Nosotros podemos charlar aquí.",
+      "exampleOrder": "one",
       "audio": "audio/talk.word.m4a",
       "exampleAudio": "audio/talk.sentence.m4a",
       "exampleSlowAudio": "audio/talk.slow.m4a"
@@ -1291,6 +1378,7 @@
       "partOfSpeech": "other",
       "example": "Does Mary need something?",
       "exampleTranslation": "¿Necesita Mary algo?",
+      "exampleOrder": "one",
       "audio": "audio/something.word.m4a",
       "exampleAudio": "audio/something.sentence.m4a",
       "exampleSlowAudio": "audio/something.slow.m4a"
@@ -1305,6 +1393,7 @@
       "citationForm": "to put",
       "example": "Put it in the box.",
       "exampleTranslation": "Ponlo en la caja.",
+      "exampleOrder": "one",
       "audio": "audio/put.word.m4a",
       "exampleAudio": "audio/put.sentence.m4a",
       "exampleSlowAudio": "audio/put.slow.m4a"
@@ -1319,6 +1408,7 @@
       "partOfSpeech": "other",
       "example": "I slept another hour.",
       "exampleTranslation": "Yo dormí una hora más.",
+      "exampleOrder": "one",
       "audio": "audio/another.word.m4a",
       "exampleAudio": "audio/another.sentence.m4a",
       "exampleSlowAudio": "audio/another.slow.m4a"
@@ -1334,6 +1424,7 @@
       "citationForm": "to become",
       "example": "I'd like to become a teacher.",
       "exampleTranslation": "Yo quisiera convertirme en profesor.",
+      "exampleOrder": "one",
       "audio": "audio/become.word.m4a",
       "exampleAudio": "audio/become.sentence.m4a",
       "exampleSlowAudio": "audio/become.slow.m4a"
@@ -1348,6 +1439,7 @@
       "partOfSpeech": "noun",
       "example": "Germany is a big country.",
       "exampleTranslation": "Alemania es un país grande.",
+      "exampleOrder": "one",
       "audio": "audio/country.word.m4a",
       "exampleAudio": "audio/country.sentence.m4a",
       "exampleSlowAudio": "audio/country.slow.m4a"
@@ -1363,6 +1455,7 @@
       "partOfSpeech": "adjective",
       "example": "My house is very old.",
       "exampleTranslation": "Mi casa es muy vieja.",
+      "exampleOrder": "one",
       "audio": "audio/old.word.m4a",
       "exampleAudio": "audio/old.sentence.m4a",
       "exampleSlowAudio": "audio/old.slow.m4a"
@@ -1376,6 +1469,7 @@
       "partOfSpeech": "other",
       "example": "I'll take one of each.",
       "exampleTranslation": "Yo tomaré uno de cada uno.",
+      "exampleOrder": "one",
       "audio": "audio/each.word.m4a",
       "exampleAudio": "audio/each.sentence.m4a",
       "exampleSlowAudio": "audio/each.slow.m4a"
@@ -1391,6 +1485,7 @@
       "partOfSpeech": "noun",
       "example": "My school is near here.",
       "exampleTranslation": "Mi escuela está cerca de aquí.",
+      "exampleOrder": "one",
       "audio": "audio/school.word.m4a",
       "exampleAudio": "audio/school.sentence.m4a",
       "exampleSlowAudio": "audio/school.slow.m4a"
@@ -1405,6 +1500,7 @@
       "partOfSpeech": "adverb",
       "example": "Tell Tom I'll be late.",
       "exampleTranslation": "Dile a Tom que yo llegaré tarde.",
+      "exampleOrder": "one",
       "audio": "audio/late.word.m4a",
       "exampleAudio": "audio/late.sentence.m4a",
       "exampleSlowAudio": "audio/late.slow.m4a"
@@ -1419,6 +1515,7 @@
       "partOfSpeech": "adjective",
       "example": "The wall is very high.",
       "exampleTranslation": "La pared es muy alta.",
+      "exampleOrder": "one",
       "audio": "audio/high.word.m4a",
       "exampleAudio": "audio/high.sentence.m4a",
       "exampleSlowAudio": "audio/high.slow.m4a"
@@ -1433,6 +1530,7 @@
       "partOfSpeech": "adjective",
       "example": "You guys are different.",
       "exampleTranslation": "Ustedes son diferentes.",
+      "exampleOrder": "one",
       "audio": "audio/different.word.m4a",
       "exampleAudio": "audio/different.sentence.m4a",
       "exampleSlowAudio": "audio/different.slow.m4a"
@@ -1446,6 +1544,7 @@
       "partOfSpeech": "adjective",
       "example": "We'll go next time.",
       "exampleTranslation": "Nosotros iremos la próxima vez.",
+      "exampleOrder": "free",
       "audio": "audio/next.word.m4a",
       "exampleAudio": "audio/next.sentence.m4a",
       "exampleSlowAudio": "audio/next.slow.m4a"
@@ -1461,6 +1560,7 @@
       "partOfSpeech": "noun",
       "example": "Death is the end.",
       "exampleTranslation": "La muerte es el final.",
+      "exampleOrder": "one",
       "audio": "audio/end.word.m4a",
       "exampleAudio": "audio/end.sentence.m4a",
       "exampleSlowAudio": "audio/end.slow.m4a"
@@ -1475,6 +1575,7 @@
       "citationForm": "to live",
       "example": "I live on Mars.",
       "exampleTranslation": "Yo vivo en Marte.",
+      "exampleOrder": "one",
       "audio": "audio/live.word.m4a",
       "exampleAudio": "audio/live.sentence.m4a",
       "exampleSlowAudio": "audio/live.slow.m4a"
@@ -1488,6 +1589,7 @@
       "partOfSpeech": "other",
       "example": "Why are you here?",
       "exampleTranslation": "¿Por qué estás tú aquí?",
+      "exampleOrder": "one",
       "audio": "audio/why.word.m4a",
       "exampleAudio": "audio/why.sentence.m4a",
       "exampleSlowAudio": "audio/why.slow.m4a"
@@ -1501,6 +1603,7 @@
       "partOfSpeech": "other",
       "example": "I worked while studying.",
       "exampleTranslation": "Yo trabajaba mientras estudiaba.",
+      "exampleOrder": "free",
       "audio": "audio/while.word.m4a",
       "exampleAudio": "audio/while.sentence.m4a",
       "exampleSlowAudio": "audio/while.slow.m4a"
@@ -1514,6 +1617,7 @@
       "partOfSpeech": "noun",
       "example": "I love this world.",
       "exampleTranslation": "Yo amo este mundo.",
+      "exampleOrder": "one",
       "audio": "audio/world.word.m4a",
       "exampleAudio": "audio/world.sentence.m4a",
       "exampleSlowAudio": "audio/world.slow.m4a"
@@ -1528,6 +1632,7 @@
       "partOfSpeech": "noun",
       "example": "Can we talk this week?",
       "exampleTranslation": "¿Nosotros podemos hablar esta semana?",
+      "exampleOrder": "free",
       "audio": "audio/week.word.m4a",
       "exampleAudio": "audio/week.sentence.m4a",
       "exampleSlowAudio": "audio/week.slow.m4a"
@@ -1543,6 +1648,7 @@
       "citationForm": "to play",
       "example": "Go play outside.",
       "exampleTranslation": "Ve a jugar afuera.",
+      "exampleOrder": "one",
       "audio": "audio/play_game.word.m4a",
       "exampleAudio": "audio/play_game.sentence.m4a",
       "exampleSlowAudio": "audio/play_game.slow.m4a"
@@ -1558,6 +1664,7 @@
       "citationForm": "to play",
       "example": "She learned to play the guitar.",
       "exampleTranslation": "Ella aprendió a tocar la guitarra.",
+      "exampleOrder": "one",
       "audio": "audio/play_instrument.word.m4a",
       "exampleAudio": "audio/play_instrument.sentence.m4a",
       "exampleSlowAudio": "audio/play_instrument.slow.m4a"
@@ -1573,6 +1680,7 @@
       "partOfSpeech": "noun",
       "example": "Peace begins at home.",
       "exampleTranslation": "La paz empieza en casa.",
+      "exampleOrder": "one",
       "audio": "audio/home.word.m4a",
       "exampleAudio": "audio/home.sentence.m4a",
       "exampleSlowAudio": "audio/home.slow.m4a"
@@ -1587,6 +1695,7 @@
       "partOfSpeech": "adverb",
       "example": "I never see my boss.",
       "exampleTranslation": "Yo nunca veo a mi jefe.",
+      "exampleOrder": "one",
       "audio": "audio/never.word.m4a",
       "exampleAudio": "audio/never.sentence.m4a",
       "exampleSlowAudio": "audio/never.slow.m4a"
@@ -1601,6 +1710,7 @@
       "partOfSpeech": "noun",
       "example": "The house was unlocked.",
       "exampleTranslation": "La casa no estaba cerrada con llave.",
+      "exampleOrder": "one",
       "audio": "audio/house.word.m4a",
       "exampleAudio": "audio/house.sentence.m4a",
       "exampleSlowAudio": "audio/house.slow.m4a"
@@ -1614,6 +1724,7 @@
       "partOfSpeech": "noun",
       "example": "We work in a small group.",
       "exampleTranslation": "Nosotros trabajamos en un grupo pequeño.",
+      "exampleOrder": "one",
       "audio": "audio/group.word.m4a",
       "exampleAudio": "audio/group.sentence.m4a",
       "exampleSlowAudio": "audio/group.slow.m4a"
@@ -1628,6 +1739,7 @@
       "partOfSpeech": "noun",
       "example": "That woman is my teacher.",
       "exampleTranslation": "Esa mujer es mi profesora.",
+      "exampleOrder": "one",
       "audio": "audio/woman.word.m4a",
       "exampleAudio": "audio/woman.sentence.m4a",
       "exampleSlowAudio": "audio/woman.slow.m4a"
@@ -1641,6 +1753,7 @@
       "partOfSpeech": "adverb",
       "example": "We walked around the park.",
       "exampleTranslation": "Nosotros caminamos alrededor del parque.",
+      "exampleOrder": "one",
       "audio": "audio/around.word.m4a",
       "exampleAudio": "audio/around.sentence.m4a",
       "exampleSlowAudio": "audio/around.slow.m4a"
@@ -1655,6 +1768,7 @@
       "partOfSpeech": "noun",
       "example": "The book is heavy.",
       "exampleTranslation": "El libro es pesado.",
+      "exampleOrder": "one",
       "audio": "audio/book.word.m4a",
       "exampleAudio": "audio/book.sentence.m4a",
       "exampleSlowAudio": "audio/book.slow.m4a"
@@ -1669,6 +1783,7 @@
       "partOfSpeech": "noun",
       "example": "No family is perfect.",
       "exampleTranslation": "Ninguna familia es perfecta.",
+      "exampleOrder": "one",
       "audio": "audio/family.word.m4a",
       "exampleAudio": "audio/family.sentence.m4a",
       "exampleSlowAudio": "audio/family.slow.m4a"
@@ -1683,6 +1798,7 @@
       "citationForm": "to seem",
       "example": "They seem like cool people.",
       "exampleTranslation": "Ellos parecen gente genial.",
+      "exampleOrder": "one",
       "audio": "audio/seem.word.m4a",
       "exampleAudio": "audio/seem.sentence.m4a",
       "exampleSlowAudio": "audio/seem.slow.m4a"
@@ -1697,6 +1813,7 @@
       "citationForm": "to let",
       "example": "Let me help you.",
       "exampleTranslation": "Déjame ayudarte.",
+      "exampleOrder": "one",
       "audio": "audio/let.word.m4a",
       "exampleAudio": "audio/let.sentence.m4a",
       "exampleSlowAudio": "audio/let.slow.m4a"
@@ -1710,6 +1827,7 @@
       "partOfSpeech": "adverb",
       "example": "Tom was drunk again.",
       "exampleTranslation": "Tom estaba borracho otra vez.",
+      "exampleOrder": "free",
       "audio": "audio/again.word.m4a",
       "exampleAudio": "audio/again.sentence.m4a",
       "exampleSlowAudio": "audio/again.slow.m4a"
@@ -1723,6 +1841,7 @@
       "partOfSpeech": "adjective",
       "example": "Their brother is kind.",
       "exampleTranslation": "El hermano de ellos es amable.",
+      "exampleOrder": "one",
       "audio": "audio/kind.word.m4a",
       "exampleAudio": "audio/kind.sentence.m4a",
       "exampleSlowAudio": "audio/kind.slow.m4a"
@@ -1738,6 +1857,7 @@
       "citationForm": "to keep",
       "example": "Tom can't keep a job.",
       "exampleTranslation": "Tom no puede conservar un trabajo.",
+      "exampleOrder": "one",
       "audio": "audio/keep.word.m4a",
       "exampleAudio": "audio/keep.sentence.m4a",
       "exampleSlowAudio": "audio/keep.slow.m4a"
@@ -1753,6 +1873,7 @@
       "citationForm": "to hear",
       "example": "Do you hear birds?",
       "exampleTranslation": "¿Tú oyes pájaros?",
+      "exampleOrder": "one",
       "audio": "audio/hear.word.m4a",
       "exampleAudio": "audio/hear.sentence.m4a",
       "exampleSlowAudio": "audio/hear.slow.m4a",
@@ -1770,6 +1891,7 @@
       "partOfSpeech": "noun",
       "example": "Can you answer the question?",
       "exampleTranslation": "¿Tú puedes responder la pregunta?",
+      "exampleOrder": "one",
       "audio": "audio/question.word.m4a",
       "exampleAudio": "audio/question.sentence.m4a",
       "exampleSlowAudio": "audio/question.slow.m4a"
@@ -1783,6 +1905,7 @@
       "partOfSpeech": "other",
       "example": "Did you take notes during class?",
       "exampleTranslation": "¿Tú tomaste notas durante la clase?",
+      "exampleOrder": "one",
       "audio": "audio/during.word.m4a",
       "exampleAudio": "audio/during.sentence.m4a",
       "exampleSlowAudio": "audio/during.slow.m4a"
@@ -1796,6 +1919,7 @@
       "partOfSpeech": "adverb",
       "example": "I always get up late.",
       "exampleTranslation": "Yo siempre me levanto tarde.",
+      "exampleOrder": "one",
       "audio": "audio/always.word.m4a",
       "exampleAudio": "audio/always.sentence.m4a",
       "exampleSlowAudio": "audio/always.slow.m4a"
@@ -1810,6 +1934,7 @@
       "partOfSpeech": "adjective",
       "example": "Their dog is big.",
       "exampleTranslation": "Su perro es grande.",
+      "exampleOrder": "one",
       "audio": "audio/big.word.m4a",
       "exampleAudio": "audio/big.sentence.m4a",
       "exampleSlowAudio": "audio/big.slow.m4a"
@@ -1824,6 +1949,7 @@
       "partOfSpeech": "adjective",
       "example": "The font is too small.",
       "exampleTranslation": "La letra es demasiado pequeña.",
+      "exampleOrder": "one",
       "audio": "audio/small.word.m4a",
       "exampleAudio": "audio/small.sentence.m4a",
       "exampleSlowAudio": "audio/small.slow.m4a"
@@ -1839,6 +1965,7 @@
       "citationForm": "to study",
       "example": "They need more time to study.",
       "exampleTranslation": "Ellos necesitan más tiempo para estudiar.",
+      "exampleOrder": "one",
       "audio": "audio/study.word.m4a",
       "exampleAudio": "audio/study.sentence.m4a",
       "exampleSlowAudio": "audio/study.slow.m4a"
@@ -1853,6 +1980,7 @@
       "citationForm": "to follow",
       "example": "Would you follow her advice?",
       "exampleTranslation": "¿Seguirías tú su consejo?",
+      "exampleOrder": "one",
       "audio": "audio/follow.word.m4a",
       "exampleAudio": "audio/follow.sentence.m4a",
       "exampleSlowAudio": "audio/follow.slow.m4a"
@@ -1867,6 +1995,7 @@
       "partOfSpeech": "adjective",
       "example": "Money is important.",
       "exampleTranslation": "El dinero es importante.",
+      "exampleOrder": "one",
       "audio": "audio/important.word.m4a",
       "exampleAudio": "audio/important.sentence.m4a",
       "exampleSlowAudio": "audio/important.slow.m4a"
@@ -1880,6 +2009,7 @@
       "partOfSpeech": "other",
       "example": "I have been here since yesterday.",
       "exampleTranslation": "Yo estoy aquí desde ayer.",
+      "exampleOrder": "free",
       "audio": "audio/since.word.m4a",
       "exampleAudio": "audio/since.sentence.m4a",
       "exampleSlowAudio": "audio/since.slow.m4a"
@@ -1895,6 +2025,7 @@
       "citationForm": "to run",
       "example": "I run every morning.",
       "exampleTranslation": "Yo corro todas las mañanas.",
+      "exampleOrder": "free",
       "audio": "audio/run.word.m4a",
       "exampleAudio": "audio/run.sentence.m4a",
       "exampleSlowAudio": "audio/run.slow.m4a"
@@ -1908,6 +2039,7 @@
       "partOfSpeech": "other",
       "example": "Check under the mattress.",
       "exampleTranslation": "Mira debajo del colchón.",
+      "exampleOrder": "one",
       "audio": "audio/under.word.m4a",
       "exampleAudio": "audio/under.sentence.m4a",
       "exampleSlowAudio": "audio/under.slow.m4a"
@@ -1923,6 +2055,7 @@
       "citationForm": "to turn",
       "example": "Turn left here.",
       "exampleTranslation": "Gira a la izquierda aquí.",
+      "exampleOrder": "one",
       "audio": "audio/turn.word.m4a",
       "exampleAudio": "audio/turn.sentence.m4a",
       "exampleSlowAudio": "audio/turn.slow.m4a"
@@ -1936,6 +2069,7 @@
       "partOfSpeech": "other",
       "example": "I have a few friends.",
       "exampleTranslation": "Yo tengo unos pocos amigos.",
+      "exampleOrder": "one",
       "audio": "audio/few.word.m4a",
       "exampleAudio": "audio/few.sentence.m4a",
       "exampleSlowAudio": "audio/few.slow.m4a"
@@ -1951,6 +2085,7 @@
       "citationForm": "to bring",
       "example": "Bring a friend.",
       "exampleTranslation": "Trae a un amigo.",
+      "exampleOrder": "one",
       "audio": "audio/bring.word.m4a",
       "exampleAudio": "audio/bring.sentence.m4a",
       "exampleSlowAudio": "audio/bring.slow.m4a"
@@ -1964,6 +2099,7 @@
       "partOfSpeech": "adverb",
       "example": "It'll be arriving early.",
       "exampleTranslation": "Llegará temprano.",
+      "exampleOrder": "one",
       "audio": "audio/early.word.m4a",
       "exampleAudio": "audio/early.sentence.m4a",
       "exampleSlowAudio": "audio/early.slow.m4a"
@@ -1978,6 +2114,7 @@
       "partOfSpeech": "noun",
       "example": "She touched his hand gently.",
       "exampleTranslation": "Ella le tocó la mano con suavidad.",
+      "exampleOrder": "free",
       "audio": "audio/hand.word.m4a",
       "exampleAudio": "audio/hand.sentence.m4a",
       "exampleSlowAudio": "audio/hand.slow.m4a"
@@ -1993,6 +2130,7 @@
       "citationForm": "to move",
       "example": "I had to move here.",
       "exampleTranslation": "Yo tuve que mudarme aquí.",
+      "exampleOrder": "one",
       "audio": "audio/move.word.m4a",
       "exampleAudio": "audio/move.sentence.m4a",
       "exampleSlowAudio": "audio/move.slow.m4a"
@@ -2007,6 +2145,7 @@
       "partOfSpeech": "noun",
       "example": "I need my money.",
       "exampleTranslation": "Yo necesito mi dinero.",
+      "exampleOrder": "one",
       "audio": "audio/money.word.m4a",
       "exampleAudio": "audio/money.sentence.m4a",
       "exampleSlowAudio": "audio/money.slow.m4a"
@@ -2020,6 +2159,7 @@
       "partOfSpeech": "other",
       "example": "I like it. However, it is expensive.",
       "exampleTranslation": "Me gusta. Sin embargo, es caro.",
+      "exampleOrder": "free",
       "audio": "audio/however.word.m4a",
       "exampleAudio": "audio/however.sentence.m4a",
       "exampleSlowAudio": "audio/however.slow.m4a"
@@ -2034,6 +2174,7 @@
       "partOfSpeech": "noun",
       "example": "How well do you know this area?",
       "exampleTranslation": "¿Qué tan bien conoces tú esta zona?",
+      "exampleOrder": "one",
       "audio": "audio/area.word.m4a",
       "exampleAudio": "audio/area.sentence.m4a",
       "exampleSlowAudio": "audio/area.slow.m4a"
@@ -2048,6 +2189,7 @@
       "partOfSpeech": "noun",
       "example": "Add your name to the list.",
       "exampleTranslation": "Añade tu nombre a la lista.",
+      "exampleOrder": "one",
       "audio": "audio/name.word.m4a",
       "exampleAudio": "audio/name.sentence.m4a",
       "exampleSlowAudio": "audio/name.slow.m4a"
@@ -2062,6 +2204,7 @@
       "citationForm": "to read",
       "example": "I read every night.",
       "exampleTranslation": "Yo leo todas las noches.",
+      "exampleOrder": "free",
       "audio": "audio/read.word.m4a",
       "exampleAudio": "audio/read.sentence.m4a",
       "exampleSlowAudio": "audio/read.slow.m4a"
@@ -2077,6 +2220,7 @@
       "partOfSpeech": "noun",
       "example": "She is my best friend.",
       "exampleTranslation": "Ella es mi mejor amiga.",
+      "exampleOrder": "one",
       "audio": "audio/friend.word.m4a",
       "exampleAudio": "audio/friend.sentence.m4a",
       "exampleSlowAudio": "audio/friend.slow.m4a"
@@ -2090,6 +2234,7 @@
       "partOfSpeech": "noun",
       "example": "My sales are good this month.",
       "exampleTranslation": "Mis ventas van bien este mes.",
+      "exampleOrder": "free",
       "audio": "audio/month.word.m4a",
       "exampleAudio": "audio/month.sentence.m4a",
       "exampleSlowAudio": "audio/month.slow.m4a"
@@ -2103,6 +2248,7 @@
       "partOfSpeech": "noun",
       "example": "My father has a small business.",
       "exampleTranslation": "Mi padre tiene un pequeño negocio.",
+      "exampleOrder": "one",
       "audio": "audio/business.word.m4a",
       "exampleAudio": "audio/business.sentence.m4a",
       "exampleSlowAudio": "audio/business.slow.m4a"
@@ -2116,6 +2262,7 @@
       "partOfSpeech": "other",
       "example": "I drink coffee without milk.",
       "exampleTranslation": "Yo tomo café sin leche.",
+      "exampleOrder": "one",
       "audio": "audio/without.word.m4a",
       "exampleAudio": "audio/without.sentence.m4a",
       "exampleSlowAudio": "audio/without.slow.m4a"
@@ -2129,6 +2276,7 @@
       "partOfSpeech": "noun",
       "example": "I need more information.",
       "exampleTranslation": "Yo necesito más información.",
+      "exampleOrder": "one",
       "audio": "audio/information.word.m4a",
       "exampleAudio": "audio/information.sentence.m4a",
       "exampleSlowAudio": "audio/information.slow.m4a"
@@ -2144,6 +2292,7 @@
       "citationForm": "to open",
       "example": "Tom didn't open it.",
       "exampleTranslation": "Tom no lo abrió.",
+      "exampleOrder": "one",
       "audio": "audio/open.word.m4a",
       "exampleAudio": "audio/open.sentence.m4a",
       "exampleSlowAudio": "audio/open.slow.m4a"
@@ -2157,6 +2306,7 @@
       "partOfSpeech": "noun",
       "example": "What is a word?",
       "exampleTranslation": "¿Qué es una palabra?",
+      "exampleOrder": "one",
       "audio": "audio/word.word.m4a",
       "exampleAudio": "audio/word.sentence.m4a",
       "exampleSlowAudio": "audio/word.slow.m4a"
@@ -2170,6 +2320,7 @@
       "partOfSpeech": "noun",
       "example": "Is the market open this weekend?",
       "exampleTranslation": "¿Está abierto el mercado este fin de semana?",
+      "exampleOrder": "one",
       "audio": "audio/market.word.m4a",
       "exampleAudio": "audio/market.sentence.m4a",
       "exampleSlowAudio": "audio/market.slow.m4a"
@@ -2184,6 +2335,7 @@
       "citationForm": "to pay",
       "example": "Can I pay by card?",
       "exampleTranslation": "¿Puedo yo pagar con tarjeta?",
+      "exampleOrder": "one",
       "audio": "audio/pay.word.m4a",
       "exampleAudio": "audio/pay.sentence.m4a",
       "exampleSlowAudio": "audio/pay.slow.m4a"
@@ -2198,6 +2350,7 @@
       "citationForm": "to build",
       "example": "We should build bridges, not walls.",
       "exampleTranslation": "Nosotros deberíamos construir puentes, no muros.",
+      "exampleOrder": "one",
       "audio": "audio/build.word.m4a",
       "exampleAudio": "audio/build.sentence.m4a",
       "exampleSlowAudio": "audio/build.slow.m4a"
@@ -2213,6 +2366,7 @@
       "citationForm": "to hold",
       "example": "Could you hold this?",
       "exampleTranslation": "¿Tú podrías sostener esto?",
+      "exampleOrder": "one",
       "audio": "audio/hold.word.m4a",
       "exampleAudio": "audio/hold.sentence.m4a",
       "exampleSlowAudio": "audio/hold.slow.m4a"
@@ -2226,6 +2380,7 @@
       "partOfSpeech": "other",
       "example": "It's not against the rules.",
       "exampleTranslation": "No va contra las reglas.",
+      "exampleOrder": "one",
       "audio": "audio/against.word.m4a",
       "exampleAudio": "audio/against.sentence.m4a",
       "exampleSlowAudio": "audio/against.slow.m4a"
@@ -2240,6 +2395,7 @@
       "citationForm": "to believe",
       "example": "Do you believe in second chances?",
       "exampleTranslation": "¿Crees tú en las segundas oportunidades?",
+      "exampleOrder": "one",
       "audio": "audio/believe.word.m4a",
       "exampleAudio": "audio/believe.sentence.m4a",
       "exampleSlowAudio": "audio/believe.slow.m4a"
@@ -2253,6 +2409,7 @@
       "partOfSpeech": "adjective",
       "example": "What's the second one?",
       "exampleTranslation": "¿Cuál es el segundo?",
+      "exampleOrder": "one",
       "audio": "audio/second.word.m4a",
       "exampleAudio": "audio/second.sentence.m4a",
       "exampleSlowAudio": "audio/second.slow.m4a"
@@ -2266,6 +2423,7 @@
       "partOfSpeech": "other",
       "example": "It's small, though.",
       "exampleTranslation": "Es pequeño, aunque.",
+      "exampleOrder": "free",
       "audio": "audio/though.word.m4a",
       "exampleAudio": "audio/though.sentence.m4a",
       "exampleSlowAudio": "audio/though.slow.m4a"
@@ -2279,6 +2437,7 @@
       "partOfSpeech": "other",
       "example": "Yes, I live here.",
       "exampleTranslation": "Sí, yo vivo aquí.",
+      "exampleOrder": "one",
       "audio": "audio/yes.word.m4a",
       "exampleAudio": "audio/yes.sentence.m4a",
       "exampleSlowAudio": "audio/yes.slow.m4a"
@@ -2293,6 +2452,7 @@
       "partOfSpeech": "noun",
       "example": "Love is very important.",
       "exampleTranslation": "El amor es muy importante.",
+      "exampleOrder": "one",
       "audio": "audio/love.word.m4a",
       "exampleAudio": "audio/love.sentence.m4a",
       "exampleSlowAudio": "audio/love.slow.m4a"
@@ -2307,6 +2467,7 @@
       "partOfSpeech": "noun",
       "example": "I still don't have a job.",
       "exampleTranslation": "Yo todavía no tengo empleo.",
+      "exampleOrder": "one",
       "audio": "audio/job.word.m4a",
       "exampleAudio": "audio/job.sentence.m4a",
       "exampleSlowAudio": "audio/job.slow.m4a"
@@ -2320,6 +2481,7 @@
       "partOfSpeech": "noun",
       "example": "I have a plan.",
       "exampleTranslation": "Yo tengo un plan.",
+      "exampleOrder": "one",
       "audio": "audio/plan.word.m4a",
       "exampleAudio": "audio/plan.sentence.m4a",
       "exampleSlowAudio": "audio/plan.slow.m4a"
@@ -2333,6 +2495,7 @@
       "partOfSpeech": "noun",
       "example": "Can you give me an example?",
       "exampleTranslation": "¿Puedes tú darme un ejemplo?",
+      "exampleOrder": "one",
       "audio": "audio/example.word.m4a",
       "exampleAudio": "audio/example.sentence.m4a",
       "exampleSlowAudio": "audio/example.slow.m4a"
@@ -2350,6 +2513,7 @@
       "citationForm": "to happen",
       "example": "It will happen very soon.",
       "exampleTranslation": "Ocurrirá muy pronto.",
+      "exampleOrder": "free",
       "audio": "audio/happen.word.m4a",
       "exampleAudio": "audio/happen.sentence.m4a",
       "exampleSlowAudio": "audio/happen.slow.m4a"
@@ -2364,6 +2528,7 @@
       "citationForm": "to offer",
       "example": "Can I offer you some coffee?",
       "exampleTranslation": "¿Puedo yo ofrecerte un café?",
+      "exampleOrder": "one",
       "audio": "audio/offer.word.m4a",
       "exampleAudio": "audio/offer.sentence.m4a",
       "exampleSlowAudio": "audio/offer.slow.m4a"
@@ -2378,6 +2543,7 @@
       "partOfSpeech": "adjective",
       "example": "I'm young and healthy.",
       "exampleTranslation": "Yo soy joven y sano.",
+      "exampleOrder": "one",
       "audio": "audio/young.word.m4a",
       "exampleAudio": "audio/young.sentence.m4a",
       "exampleSlowAudio": "audio/young.slow.m4a"
@@ -2392,6 +2558,7 @@
       "citationForm": "to close",
       "example": "Please close the window.",
       "exampleTranslation": "Por favor, cierra la ventana.",
+      "exampleOrder": "free",
       "audio": "audio/close.word.m4a",
       "exampleAudio": "audio/close.sentence.m4a",
       "exampleSlowAudio": "audio/close.slow.m4a"
@@ -2406,6 +2573,7 @@
       "citationForm": "to buy",
       "example": "I want to buy a new chair.",
       "exampleTranslation": "Yo quiero comprar una silla nueva.",
+      "exampleOrder": "one",
       "audio": "audio/buy.word.m4a",
       "exampleAudio": "audio/buy.sentence.m4a",
       "exampleSlowAudio": "audio/buy.slow.m4a"
@@ -2420,6 +2588,7 @@
       "citationForm": "to understand",
       "example": "It's fine; I understand.",
       "exampleTranslation": "Está bien; yo entiendo.",
+      "exampleOrder": "one",
       "audio": "audio/understand.word.m4a",
       "exampleAudio": "audio/understand.sentence.m4a",
       "exampleSlowAudio": "audio/understand.slow.m4a"
@@ -2434,6 +2603,7 @@
       "citationForm": "to thank",
       "example": "I want to thank you for everything.",
       "exampleTranslation": "Yo quiero agradecerte por todo.",
+      "exampleOrder": "one",
       "audio": "audio/thank.word.m4a",
       "exampleAudio": "audio/thank.sentence.m4a",
       "exampleSlowAudio": "audio/thank.slow.m4a"
@@ -2447,6 +2617,7 @@
       "partOfSpeech": "adverb",
       "example": "Is your house far?",
       "exampleTranslation": "¿Está lejos tu casa?",
+      "exampleOrder": "one",
       "audio": "audio/far.word.m4a",
       "exampleAudio": "audio/far.sentence.m4a",
       "exampleSlowAudio": "audio/far.slow.m4a"
@@ -2460,6 +2631,7 @@
       "partOfSpeech": "adverb",
       "example": "Today is my birthday.",
       "exampleTranslation": "Hoy es mi cumpleaños.",
+      "exampleOrder": "free",
       "audio": "audio/today.word.m4a",
       "exampleAudio": "audio/today.sentence.m4a",
       "exampleSlowAudio": "audio/today.slow.m4a"
@@ -2474,6 +2646,7 @@
       "partOfSpeech": "noun",
       "example": "I'm free for the next hour.",
       "exampleTranslation": "Yo estoy libre durante la próxima hora.",
+      "exampleOrder": "free",
       "audio": "audio/hour.word.m4a",
       "exampleAudio": "audio/hour.sentence.m4a",
       "exampleSlowAudio": "audio/hour.slow.m4a"
@@ -2487,6 +2660,7 @@
       "partOfSpeech": "noun",
       "example": "I am a student.",
       "exampleTranslation": "Yo soy estudiante.",
+      "exampleOrder": "one",
       "audio": "audio/student.word.m4a",
       "exampleAudio": "audio/student.sentence.m4a",
       "exampleSlowAudio": "audio/student.slow.m4a"
@@ -2501,6 +2675,7 @@
       "partOfSpeech": "noun",
       "example": "Wash your face.",
       "exampleTranslation": "Lávate la cara.",
+      "exampleOrder": "one",
       "audio": "audio/face.word.m4a",
       "exampleAudio": "audio/face.sentence.m4a",
       "exampleSlowAudio": "audio/face.slow.m4a"
@@ -2517,6 +2692,7 @@
       "citationForm": "to hope",
       "example": "I hope for peace.",
       "exampleTranslation": "Yo espero la paz.",
+      "exampleOrder": "one",
       "audio": "audio/hope.word.m4a",
       "exampleAudio": "audio/hope.sentence.m4a",
       "exampleSlowAudio": "audio/hope.slow.m4a"
@@ -2530,6 +2706,7 @@
       "partOfSpeech": "noun",
       "example": "I know that's a bad idea.",
       "exampleTranslation": "Yo sé que esa es una mala idea.",
+      "exampleOrder": "one",
       "audio": "audio/idea.word.m4a",
       "exampleAudio": "audio/idea.sentence.m4a",
       "exampleSlowAudio": "audio/idea.slow.m4a"
@@ -2545,6 +2722,7 @@
       "citationForm": "to cost",
       "example": "Why does it cost so much?",
       "exampleTranslation": "¿Por qué cuesta tanto?",
+      "exampleOrder": "one",
       "audio": "audio/cost.word.m4a",
       "exampleAudio": "audio/cost.sentence.m4a",
       "exampleSlowAudio": "audio/cost.slow.m4a"
@@ -2558,6 +2736,7 @@
       "partOfSpeech": "adverb",
       "example": "I need to work less.",
       "exampleTranslation": "Yo necesito trabajar menos.",
+      "exampleOrder": "one",
       "audio": "audio/less.word.m4a",
       "exampleAudio": "audio/less.sentence.m4a",
       "exampleSlowAudio": "audio/less.slow.m4a"
@@ -2572,6 +2751,7 @@
       "partOfSpeech": "noun",
       "example": "I walked into the room.",
       "exampleTranslation": "Yo entré en la habitación.",
+      "exampleOrder": "one",
       "audio": "audio/room.word.m4a",
       "exampleAudio": "audio/room.sentence.m4a",
       "exampleSlowAudio": "audio/room.slow.m4a"
@@ -2585,6 +2765,7 @@
       "partOfSpeech": "other",
       "example": "Wait until the page loads.",
       "exampleTranslation": "Espera hasta que cargue la página.",
+      "exampleOrder": "one",
       "audio": "audio/until.word.m4a",
       "exampleAudio": "audio/until.sentence.m4a",
       "exampleSlowAudio": "audio/until.slow.m4a"
@@ -2599,6 +2780,7 @@
       "partOfSpeech": "noun",
       "example": "Everything has its reason.",
       "exampleTranslation": "Todo tiene su razón.",
+      "exampleOrder": "one",
       "audio": "audio/reason.word.m4a",
       "exampleAudio": "audio/reason.sentence.m4a",
       "exampleSlowAudio": "audio/reason.slow.m4a"
@@ -2613,6 +2795,7 @@
       "citationForm": "to spend",
       "example": "Try not to spend too much.",
       "exampleTranslation": "Intenta no gastar demasiado.",
+      "exampleOrder": "one",
       "audio": "audio/spend.word.m4a",
       "exampleAudio": "audio/spend.sentence.m4a",
       "exampleSlowAudio": "audio/spend.slow.m4a"
@@ -2627,6 +2810,7 @@
       "partOfSpeech": "noun",
       "example": "Put your cap on your head.",
       "exampleTranslation": "Ponte la gorra en la cabeza.",
+      "exampleOrder": "one",
       "audio": "audio/head.word.m4a",
       "exampleAudio": "audio/head.sentence.m4a",
       "exampleSlowAudio": "audio/head.slow.m4a"
@@ -2642,6 +2826,7 @@
       "partOfSpeech": "noun",
       "example": "Is the car ready?",
       "exampleTranslation": "¿Está listo el coche?",
+      "exampleOrder": "one",
       "audio": "audio/car.word.m4a",
       "exampleAudio": "audio/car.sentence.m4a",
       "exampleSlowAudio": "audio/car.slow.m4a"
@@ -2656,6 +2841,7 @@
       "citationForm": "to learn",
       "example": "I can learn this job.",
       "exampleTranslation": "Yo puedo aprender este trabajo.",
+      "exampleOrder": "one",
       "audio": "audio/learn.word.m4a",
       "exampleAudio": "audio/learn.sentence.m4a",
       "exampleSlowAudio": "audio/learn.slow.m4a"
@@ -2669,6 +2855,7 @@
       "partOfSpeech": "noun",
       "example": "What level are you?",
       "exampleTranslation": "¿En qué nivel estás tú?",
+      "exampleOrder": "one",
       "audio": "audio/level.word.m4a",
       "exampleAudio": "audio/level.sentence.m4a",
       "exampleSlowAudio": "audio/level.slow.m4a"
@@ -2682,6 +2869,7 @@
       "partOfSpeech": "noun",
       "example": "You're a very strong person.",
       "exampleTranslation": "Tú eres una persona muy fuerte.",
+      "exampleOrder": "one",
       "audio": "audio/person.word.m4a",
       "exampleAudio": "audio/person.sentence.m4a",
       "exampleSlowAudio": "audio/person.slow.m4a"
@@ -2695,6 +2883,7 @@
       "partOfSpeech": "adverb",
       "example": "Ask her once more.",
       "exampleTranslation": "Pregúntale una vez más.",
+      "exampleOrder": "one",
       "audio": "audio/once.word.m4a",
       "exampleAudio": "audio/once.sentence.m4a",
       "exampleSlowAudio": "audio/once.slow.m4a"
@@ -2708,6 +2897,7 @@
       "partOfSpeech": "noun",
       "example": "I am a team member.",
       "exampleTranslation": "Yo soy miembro del equipo.",
+      "exampleOrder": "one",
       "audio": "audio/member.word.m4a",
       "exampleAudio": "audio/member.sentence.m4a",
       "exampleSlowAudio": "audio/member.slow.m4a"
@@ -2721,6 +2911,7 @@
       "partOfSpeech": "other",
       "example": "We might have enough.",
       "exampleTranslation": "Quizás nosotros tengamos suficiente.",
+      "exampleOrder": "one",
       "audio": "audio/enough.word.m4a",
       "exampleAudio": "audio/enough.sentence.m4a",
       "exampleSlowAudio": "audio/enough.slow.m4a"
@@ -2734,6 +2925,7 @@
       "partOfSpeech": "adjective",
       "example": "That's not a bad move.",
       "exampleTranslation": "Esa no es una mala jugada.",
+      "exampleOrder": "one",
       "audio": "audio/bad.word.m4a",
       "exampleAudio": "audio/bad.sentence.m4a",
       "exampleSlowAudio": "audio/bad.slow.m4a"
@@ -2748,6 +2940,7 @@
       "partOfSpeech": "noun",
       "example": "What city are you from?",
       "exampleTranslation": "¿De qué ciudad eres tú?",
+      "exampleOrder": "one",
       "audio": "audio/city.word.m4a",
       "exampleAudio": "audio/city.sentence.m4a",
       "exampleSlowAudio": "audio/city.slow.m4a"
@@ -2763,6 +2956,7 @@
       "partOfSpeech": "noun",
       "example": "The night was very dark.",
       "exampleTranslation": "La noche estaba muy oscura.",
+      "exampleOrder": "one",
       "audio": "audio/night.word.m4a",
       "exampleAudio": "audio/night.sentence.m4a",
       "exampleSlowAudio": "audio/night.slow.m4a"
@@ -2778,6 +2972,7 @@
       "citationForm": "to support",
       "example": "He offered his support.",
       "exampleTranslation": "Él ofreció su apoyo.",
+      "exampleOrder": "one",
       "audio": "audio/support.word.m4a",
       "exampleAudio": "audio/support.sentence.m4a",
       "exampleSlowAudio": "audio/support.slow.m4a"
@@ -2792,6 +2987,7 @@
       "partOfSpeech": "noun",
       "example": "Draw a line here.",
       "exampleTranslation": "Dibuja una línea aquí.",
+      "exampleOrder": "one",
       "audio": "audio/line.word.m4a",
       "exampleAudio": "audio/line.sentence.m4a",
       "exampleSlowAudio": "audio/line.slow.m4a"
@@ -2805,6 +3001,7 @@
       "partOfSpeech": "noun",
       "example": "Who's on your side?",
       "exampleTranslation": "¿Quién está de tu lado?",
+      "exampleOrder": "one",
       "audio": "audio/side.word.m4a",
       "exampleAudio": "audio/side.sentence.m4a",
       "exampleSlowAudio": "audio/side.slow.m4a"
@@ -2818,6 +3015,7 @@
       "partOfSpeech": "adverb",
       "example": "The movie is quite good.",
       "exampleTranslation": "La película es bastante buena.",
+      "exampleOrder": "one",
       "audio": "audio/quite.word.m4a",
       "exampleAudio": "audio/quite.sentence.m4a",
       "exampleSlowAudio": "audio/quite.slow.m4a"
@@ -2832,6 +3030,7 @@
       "partOfSpeech": "adjective",
       "example": "How can we be sure?",
       "exampleTranslation": "¿Cómo podemos nosotros estar seguros?",
+      "exampleOrder": "one",
       "audio": "audio/sure.word.m4a",
       "exampleAudio": "audio/sure.sentence.m4a",
       "exampleSlowAudio": "audio/sure.slow.m4a"
@@ -2846,6 +3045,7 @@
       "partOfSpeech": "noun",
       "example": "I used to lie about my age.",
       "exampleTranslation": "Yo antes mentía sobre mi edad.",
+      "exampleOrder": "one",
       "audio": "audio/age.word.m4a",
       "exampleAudio": "audio/age.sentence.m4a",
       "exampleSlowAudio": "audio/age.slow.m4a"
@@ -2860,6 +3060,7 @@
       "partOfSpeech": "adjective",
       "example": "The table is too low.",
       "exampleTranslation": "La mesa es demasiado baja.",
+      "exampleOrder": "one",
       "audio": "audio/low.word.m4a",
       "exampleAudio": "audio/low.sentence.m4a",
       "exampleSlowAudio": "audio/low.slow.m4a"
@@ -2874,6 +3075,7 @@
       "citationForm": "to speak",
       "example": "Do you speak English?",
       "exampleTranslation": "¿Hablas tú inglés?",
+      "exampleOrder": "one",
       "audio": "audio/speak.word.m4a",
       "exampleAudio": "audio/speak.sentence.m4a",
       "exampleSlowAudio": "audio/speak.slow.m4a"
@@ -2887,6 +3089,7 @@
       "partOfSpeech": "adverb",
       "example": "My father often cooks.",
       "exampleTranslation": "Mi padre cocina a menudo.",
+      "exampleOrder": "free",
       "audio": "audio/often.word.m4a",
       "exampleAudio": "audio/often.sentence.m4a",
       "exampleSlowAudio": "audio/often.slow.m4a"
@@ -2901,6 +3104,7 @@
       "partOfSpeech": "noun",
       "example": "The last train left the station.",
       "exampleTranslation": "El último tren salió de la estación.",
+      "exampleOrder": "one",
       "audio": "audio/train.word.m4a",
       "exampleAudio": "audio/train.sentence.m4a",
       "exampleSlowAudio": "audio/train.slow.m4a"
@@ -2914,6 +3118,7 @@
       "partOfSpeech": "adjective",
       "example": "Yes, it is possible.",
       "exampleTranslation": "Sí, es posible.",
+      "exampleOrder": "one",
       "audio": "audio/possible.word.m4a",
       "exampleAudio": "audio/possible.sentence.m4a",
       "exampleSlowAudio": "audio/possible.slow.m4a"
@@ -2927,6 +3132,7 @@
       "partOfSpeech": "adverb",
       "example": "I'm not actually from here.",
       "exampleTranslation": "En realidad, yo no soy de aquí.",
+      "exampleOrder": "free",
       "audio": "audio/actually.word.m4a",
       "exampleAudio": "audio/actually.sentence.m4a",
       "exampleSlowAudio": "audio/actually.slow.m4a"
@@ -2940,6 +3146,7 @@
       "partOfSpeech": "adverb",
       "example": "Let's fix it together.",
       "exampleTranslation": "Arreglémoslo juntos.",
+      "exampleOrder": "one",
       "audio": "audio/together.word.m4a",
       "exampleAudio": "audio/together.sentence.m4a",
       "exampleSlowAudio": "audio/together.slow.m4a"
@@ -2954,6 +3161,7 @@
       "partOfSpeech": "noun",
       "example": "What is the price?",
       "exampleTranslation": "¿Cuál es el precio?",
+      "exampleOrder": "one",
       "audio": "audio/price.word.m4a",
       "exampleAudio": "audio/price.sentence.m4a",
       "exampleSlowAudio": "audio/price.slow.m4a"
@@ -2968,6 +3176,7 @@
       "partOfSpeech": "adjective",
       "example": "Why is French so hard?",
       "exampleTranslation": "¿Por qué es tan difícil el francés?",
+      "exampleOrder": "one",
       "audio": "audio/hard.word.m4a",
       "exampleAudio": "audio/hard.sentence.m4a",
       "exampleSlowAudio": "audio/hard.slow.m4a"
@@ -2983,6 +3192,7 @@
       "partOfSpeech": "noun",
       "example": "No one went to Tom's party.",
       "exampleTranslation": "Nadie fue a la fiesta de Tom.",
+      "exampleOrder": "one",
       "audio": "audio/party.word.m4a",
       "exampleAudio": "audio/party.sentence.m4a",
       "exampleSlowAudio": "audio/party.slow.m4a"
@@ -2996,6 +3206,7 @@
       "partOfSpeech": "adverb",
       "example": "I already ate.",
       "exampleTranslation": "Yo ya comí.",
+      "exampleOrder": "free",
       "audio": "audio/already.word.m4a",
       "exampleAudio": "audio/already.sentence.m4a",
       "exampleSlowAudio": "audio/already.slow.m4a"
@@ -3010,6 +3221,7 @@
       "citationForm": "to lose",
       "example": "How can I lose weight fast?",
       "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
+      "exampleOrder": "one",
       "audio": "audio/lose.word.m4a",
       "exampleAudio": "audio/lose.sentence.m4a",
       "exampleSlowAudio": "audio/lose.slow.m4a"
@@ -3024,6 +3236,7 @@
       "partOfSpeech": "noun",
       "example": "This story is very weird.",
       "exampleTranslation": "Esta historia es muy rara.",
+      "exampleOrder": "one",
       "audio": "audio/story.word.m4a",
       "exampleAudio": "audio/story.sentence.m4a",
       "exampleSlowAudio": "audio/story.slow.m4a"
@@ -3037,6 +3250,7 @@
       "partOfSpeech": "adverb",
       "example": "It's almost five o'clock.",
       "exampleTranslation": "Son casi las cinco.",
+      "exampleOrder": "one",
       "audio": "audio/almost.word.m4a",
       "exampleAudio": "audio/almost.sentence.m4a",
       "exampleSlowAudio": "audio/almost.slow.m4a"
@@ -3052,6 +3266,7 @@
       "citationForm": "to stand",
       "example": "Please stand here.",
       "exampleTranslation": "Por favor, quédate de pie aquí.",
+      "exampleOrder": "free",
       "audio": "audio/stand.word.m4a",
       "exampleAudio": "audio/stand.sentence.m4a",
       "exampleSlowAudio": "audio/stand.slow.m4a"
@@ -3065,6 +3280,7 @@
       "partOfSpeech": "adjective",
       "example": "I read the whole book.",
       "exampleTranslation": "Yo leí el libro entero.",
+      "exampleOrder": "one",
       "audio": "audio/whole.word.m4a",
       "exampleAudio": "audio/whole.sentence.m4a",
       "exampleSlowAudio": "audio/whole.slow.m4a"
@@ -3078,6 +3294,7 @@
       "partOfSpeech": "adverb",
       "example": "Does Tom ever sleep?",
       "exampleTranslation": "¿Duerme Tom alguna vez?",
+      "exampleOrder": "one",
       "audio": "audio/ever.word.m4a",
       "exampleAudio": "audio/ever.sentence.m4a",
       "exampleSlowAudio": "audio/ever.slow.m4a"
@@ -3093,6 +3310,7 @@
       "citationForm": "to fall",
       "example": "What if you fall?",
       "exampleTranslation": "¿Y si tú te caes?",
+      "exampleOrder": "one",
       "audio": "audio/fall.word.m4a",
       "exampleAudio": "audio/fall.sentence.m4a",
       "exampleSlowAudio": "audio/fall.slow.m4a"
@@ -3106,6 +3324,7 @@
       "partOfSpeech": "noun",
       "example": "The water is too cold.",
       "exampleTranslation": "El agua está demasiado fría.",
+      "exampleOrder": "one",
       "audio": "audio/water.word.m4a",
       "exampleAudio": "audio/water.sentence.m4a",
       "exampleSlowAudio": "audio/water.slow.m4a"
@@ -3120,6 +3339,7 @@
       "citationForm": "to send",
       "example": "Send it back.",
       "exampleTranslation": "Envíalo de vuelta.",
+      "exampleOrder": "one",
       "audio": "audio/send.word.m4a",
       "exampleAudio": "audio/send.sentence.m4a",
       "exampleSlowAudio": "audio/send.slow.m4a"
@@ -3134,6 +3354,7 @@
       "citationForm": "to allow",
       "example": "I will not allow this to continue.",
       "exampleTranslation": "Yo no voy a permitir que esto continúe.",
+      "exampleOrder": "one",
       "audio": "audio/allow.word.m4a",
       "exampleAudio": "audio/allow.sentence.m4a",
       "exampleSlowAudio": "audio/allow.slow.m4a"
@@ -3147,6 +3368,7 @@
       "partOfSpeech": "adverb",
       "example": "Talk to you soon.",
       "exampleTranslation": "Yo hablaré contigo pronto.",
+      "exampleOrder": "one",
       "audio": "audio/soon.word.m4a",
       "exampleAudio": "audio/soon.sentence.m4a",
       "exampleSlowAudio": "audio/soon.slow.m4a"
@@ -3163,6 +3385,7 @@
       "citationForm": "to watch",
       "example": "What should I watch?",
       "exampleTranslation": "¿Qué debería ver yo?",
+      "exampleOrder": "one",
       "audio": "audio/watch.word.m4a",
       "exampleAudio": "audio/watch.sentence.m4a",
       "exampleSlowAudio": "audio/watch.slow.m4a"
@@ -3176,6 +3399,7 @@
       "partOfSpeech": "adverb",
       "example": "You're probably fine.",
       "exampleTranslation": "Tú probablemente estás bien.",
+      "exampleOrder": "free",
       "audio": "audio/probably.word.m4a",
       "exampleAudio": "audio/probably.sentence.m4a",
       "exampleSlowAudio": "audio/probably.slow.m4a"
@@ -3190,6 +3414,7 @@
       "partOfSpeech": "noun",
       "example": "I have a test tomorrow.",
       "exampleTranslation": "Yo tengo un examen mañana.",
+      "exampleOrder": "free",
       "audio": "audio/test.word.m4a",
       "exampleAudio": "audio/test.sentence.m4a",
       "exampleSlowAudio": "audio/test.slow.m4a"
@@ -3204,6 +3429,7 @@
       "citationForm": "to visit",
       "example": "Why would Tom visit Boston?",
       "exampleTranslation": "¿Por qué visitaría Tom Boston?",
+      "exampleOrder": "one",
       "audio": "audio/visit.word.m4a",
       "exampleAudio": "audio/visit.sentence.m4a",
       "exampleSlowAudio": "audio/visit.slow.m4a"
@@ -3217,6 +3443,7 @@
       "partOfSpeech": "noun",
       "example": "The hotel is in the center.",
       "exampleTranslation": "El hotel está en el centro.",
+      "exampleOrder": "one",
       "audio": "audio/center.word.m4a",
       "exampleAudio": "audio/center.sentence.m4a",
       "exampleSlowAudio": "audio/center.slow.m4a"
@@ -3231,6 +3458,7 @@
       "citationForm": "to grow",
       "example": "Did you grow up here?",
       "exampleTranslation": "¿Creciste tú aquí?",
+      "exampleOrder": "one",
       "audio": "audio/grow.word.m4a",
       "exampleAudio": "audio/grow.sentence.m4a",
       "exampleSlowAudio": "audio/grow.slow.m4a"
@@ -3244,6 +3472,7 @@
       "partOfSpeech": "other",
       "example": "There's nothing good on.",
       "exampleTranslation": "No hay nada bueno.",
+      "exampleOrder": "one",
       "audio": "audio/nothing.word.m4a",
       "exampleAudio": "audio/nothing.sentence.m4a",
       "exampleSlowAudio": "audio/nothing.slow.m4a"
@@ -3259,6 +3488,7 @@
       "citationForm": "to return",
       "example": "I need to return this book.",
       "exampleTranslation": "Yo necesito devolver este libro.",
+      "exampleOrder": "one",
       "audio": "audio/return.word.m4a",
       "exampleAudio": "audio/return.sentence.m4a",
       "exampleSlowAudio": "audio/return.slow.m4a"
@@ -3272,6 +3502,7 @@
       "partOfSpeech": "noun",
       "example": "My mother loves football.",
       "exampleTranslation": "A mi madre le encanta el fútbol.",
+      "exampleOrder": "one",
       "audio": "audio/mother.word.m4a",
       "exampleAudio": "audio/mother.sentence.m4a",
       "exampleSlowAudio": "audio/mother.slow.m4a"
@@ -3286,6 +3517,7 @@
       "citationForm": "to walk",
       "example": "I walk to work.",
       "exampleTranslation": "Yo voy caminando al trabajo.",
+      "exampleOrder": "one",
       "audio": "audio/walk.word.m4a",
       "exampleAudio": "audio/walk.sentence.m4a",
       "exampleSlowAudio": "audio/walk.slow.m4a"
@@ -3299,6 +3531,7 @@
       "partOfSpeech": "noun",
       "example": "Change my mind.",
       "exampleTranslation": "Hazme cambiar de opinión.",
+      "exampleOrder": "one",
       "audio": "audio/mind.word.m4a",
       "exampleAudio": "audio/mind.sentence.m4a",
       "exampleSlowAudio": "audio/mind.slow.m4a"
@@ -3312,6 +3545,7 @@
       "partOfSpeech": "noun",
       "example": "Tom decided to leave the office.",
       "exampleTranslation": "Tom decidió dejar la oficina.",
+      "exampleOrder": "one",
       "audio": "audio/office.word.m4a",
       "exampleAudio": "audio/office.sentence.m4a",
       "exampleSlowAudio": "audio/office.slow.m4a"
@@ -3326,6 +3560,7 @@
       "citationForm": "to stay",
       "example": "I always stay up late.",
       "exampleTranslation": "Yo siempre me quedo despierto hasta tarde.",
+      "exampleOrder": "one",
       "audio": "audio/stay.word.m4a",
       "exampleAudio": "audio/stay.sentence.m4a",
       "exampleSlowAudio": "audio/stay.slow.m4a"
@@ -3341,6 +3576,7 @@
       "citationForm": "to stop",
       "example": "Stop spying on me.",
       "exampleTranslation": "Deja de espiarme.",
+      "exampleOrder": "one",
       "audio": "audio/stop.word.m4a",
       "exampleAudio": "audio/stop.sentence.m4a",
       "exampleSlowAudio": "audio/stop.slow.m4a"
@@ -3354,6 +3590,7 @@
       "partOfSpeech": "other",
       "example": "Tom bought several dresses.",
       "exampleTranslation": "Tom compró varios vestidos.",
+      "exampleOrder": "one",
       "audio": "audio/several.word.m4a",
       "exampleAudio": "audio/several.sentence.m4a",
       "exampleSlowAudio": "audio/several.slow.m4a"
@@ -3368,6 +3605,7 @@
       "partOfSpeech": "noun",
       "example": "I need more light.",
       "exampleTranslation": "Yo necesito más luz.",
+      "exampleOrder": "one",
       "audio": "audio/light_lamp.word.m4a",
       "exampleAudio": "audio/light_lamp.sentence.m4a",
       "exampleSlowAudio": "audio/light_lamp.slow.m4a"
@@ -3383,6 +3621,7 @@
       "partOfSpeech": "adjective",
       "example": "This bag is very light.",
       "exampleTranslation": "Esta bolsa es muy ligera.",
+      "exampleOrder": "one",
       "audio": "audio/light_weight.word.m4a",
       "exampleAudio": "audio/light_weight.sentence.m4a",
       "exampleSlowAudio": "audio/light_weight.slow.m4a"
@@ -3397,6 +3636,7 @@
       "citationForm": "to remember",
       "example": "I remember how it started.",
       "exampleTranslation": "Yo recuerdo cómo empezó.",
+      "exampleOrder": "one",
       "audio": "audio/remember.word.m4a",
       "exampleAudio": "audio/remember.sentence.m4a",
       "exampleSlowAudio": "audio/remember.slow.m4a"
@@ -3411,6 +3651,7 @@
       "partOfSpeech": "adjective",
       "example": "Nothing is real.",
       "exampleTranslation": "Nada es real.",
+      "exampleOrder": "one",
       "audio": "audio/real.word.m4a",
       "exampleAudio": "audio/real.sentence.m4a",
       "exampleSlowAudio": "audio/real.slow.m4a"
@@ -3425,6 +3666,7 @@
       "partOfSpeech": "noun",
       "example": "I know the answer.",
       "exampleTranslation": "Yo sé la respuesta.",
+      "exampleOrder": "one",
       "audio": "audio/answer.word.m4a",
       "exampleAudio": "audio/answer.sentence.m4a",
       "exampleSlowAudio": "audio/answer.slow.m4a"
@@ -3439,6 +3681,7 @@
       "citationForm": "to sit",
       "example": "You can sit next to me.",
       "exampleTranslation": "Tú puedes sentarte a mi lado.",
+      "exampleOrder": "one",
       "audio": "audio/sit.word.m4a",
       "exampleAudio": "audio/sit.sentence.m4a",
       "exampleSlowAudio": "audio/sit.slow.m4a"
@@ -3453,6 +3696,7 @@
       "partOfSpeech": "noun",
       "example": "Tom opened the letter.",
       "exampleTranslation": "Tom abrió la carta.",
+      "exampleOrder": "one",
       "audio": "audio/letter.word.m4a",
       "exampleAudio": "audio/letter.sentence.m4a",
       "exampleSlowAudio": "audio/letter.slow.m4a"
@@ -3467,6 +3711,7 @@
       "citationForm": "to decide",
       "example": "No one but you can decide.",
       "exampleTranslation": "Nadie más que tú puede decidir.",
+      "exampleOrder": "one",
       "audio": "audio/decide.word.m4a",
       "exampleAudio": "audio/decide.sentence.m4a",
       "exampleSlowAudio": "audio/decide.slow.m4a"
@@ -3481,6 +3726,7 @@
       "partOfSpeech": "noun",
       "example": "Let's learn a language together.",
       "exampleTranslation": "Aprendamos un idioma juntos.",
+      "exampleOrder": "one",
       "audio": "audio/language.word.m4a",
       "exampleAudio": "audio/language.sentence.m4a",
       "exampleSlowAudio": "audio/language.slow.m4a"
@@ -3494,6 +3740,7 @@
       "partOfSpeech": "noun",
       "example": "Did you enjoy the philosophy class?",
       "exampleTranslation": "¿Disfrutaste tú la clase de filosofía?",
+      "exampleOrder": "one",
       "audio": "audio/class.word.m4a",
       "exampleAudio": "audio/class.sentence.m4a",
       "exampleSlowAudio": "audio/class.slow.m4a"
@@ -3507,6 +3754,7 @@
       "partOfSpeech": "noun",
       "example": "I live in a small town.",
       "exampleTranslation": "Yo vivo en un pueblo pequeño.",
+      "exampleOrder": "one",
       "audio": "audio/town.word.m4a",
       "exampleAudio": "audio/town.sentence.m4a",
       "exampleSlowAudio": "audio/town.slow.m4a"
@@ -3520,6 +3768,7 @@
       "partOfSpeech": "noun",
       "example": "I only ate half.",
       "exampleTranslation": "Yo solo comí la mitad.",
+      "exampleOrder": "free",
       "audio": "audio/half.word.m4a",
       "exampleAudio": "audio/half.sentence.m4a",
       "exampleSlowAudio": "audio/half.slow.m4a"
@@ -3533,6 +3782,7 @@
       "partOfSpeech": "noun",
       "example": "Wait a minute, who am I?",
       "exampleTranslation": "Espera un minuto, ¿quién soy yo?",
+      "exampleOrder": "one",
       "audio": "audio/minute.word.m4a",
       "exampleAudio": "audio/minute.sentence.m4a",
       "exampleSlowAudio": "audio/minute.slow.m4a"
@@ -3546,6 +3796,7 @@
       "partOfSpeech": "noun",
       "example": "The food is very good.",
       "exampleTranslation": "La comida está muy buena.",
+      "exampleOrder": "one",
       "audio": "audio/food.word.m4a",
       "exampleAudio": "audio/food.sentence.m4a",
       "exampleSlowAudio": "audio/food.slow.m4a"
@@ -3561,6 +3812,7 @@
       "citationForm": "to break",
       "example": "I didn't mean to break it.",
       "exampleTranslation": "Yo no quería romperlo.",
+      "exampleOrder": "one",
       "audio": "audio/break_snap.word.m4a",
       "exampleAudio": "audio/break_snap.sentence.m4a",
       "exampleSlowAudio": "audio/break_snap.slow.m4a"
@@ -3576,6 +3828,7 @@
       "partOfSpeech": "noun",
       "example": "Take a break. It's fine.",
       "exampleTranslation": "Tómate un descanso. Está bien.",
+      "exampleOrder": "one",
       "audio": "audio/break_pause.word.m4a",
       "exampleAudio": "audio/break_pause.sentence.m4a",
       "exampleSlowAudio": "audio/break_pause.slow.m4a"
@@ -3589,6 +3842,7 @@
       "partOfSpeech": "adjective",
       "example": "It's all clear now.",
       "exampleTranslation": "Ahora está todo claro.",
+      "exampleOrder": "free",
       "audio": "audio/clear.word.m4a",
       "exampleAudio": "audio/clear.sentence.m4a",
       "exampleSlowAudio": "audio/clear.slow.m4a"
@@ -3602,6 +3856,7 @@
       "partOfSpeech": "noun",
       "example": "What about the future?",
       "exampleTranslation": "¿Y el futuro?",
+      "exampleOrder": "one",
       "audio": "audio/future.word.m4a",
       "exampleAudio": "audio/future.sentence.m4a",
       "exampleSlowAudio": "audio/future.slow.m4a"
@@ -3615,6 +3870,7 @@
       "partOfSpeech": "adverb",
       "example": "It happened ten years ago.",
       "exampleTranslation": "Ocurrió hace diez años.",
+      "exampleOrder": "free",
       "audio": "audio/ago.word.m4a",
       "exampleAudio": "audio/ago.sentence.m4a",
       "exampleSlowAudio": "audio/ago.slow.m4a"
@@ -3629,6 +3885,7 @@
       "partOfSpeech": "noun",
       "example": "He rode to the top of the hill.",
       "exampleTranslation": "Él cabalgó hasta la cima de la colina.",
+      "exampleOrder": "one",
       "audio": "audio/top.word.m4a",
       "exampleAudio": "audio/top.sentence.m4a",
       "exampleSlowAudio": "audio/top.slow.m4a"
@@ -3644,6 +3901,7 @@
       "citationForm": "to win",
       "example": "You can't win if you don't play.",
       "exampleTranslation": "Tú no puedes ganar si no juegas.",
+      "exampleOrder": "free",
       "audio": "audio/win.word.m4a",
       "exampleAudio": "audio/win.sentence.m4a",
       "exampleSlowAudio": "audio/win.slow.m4a"
@@ -3657,6 +3915,7 @@
       "partOfSpeech": "noun",
       "example": "What color is your car?",
       "exampleTranslation": "¿De qué color es tu coche?",
+      "exampleOrder": "one",
       "audio": "audio/color.word.m4a",
       "exampleAudio": "audio/color.sentence.m4a",
       "exampleSlowAudio": "audio/color.slow.m4a"
@@ -3672,6 +3931,7 @@
       "citationForm": "to reach",
       "example": "I can't reach the top.",
       "exampleTranslation": "Yo no puedo llegar a la cima.",
+      "exampleOrder": "one",
       "audio": "audio/reach.word.m4a",
       "exampleAudio": "audio/reach.sentence.m4a",
       "exampleSlowAudio": "audio/reach.slow.m4a"
@@ -3685,6 +3945,7 @@
       "partOfSpeech": "other",
       "example": "Tom walked across the yard.",
       "exampleTranslation": "Tom caminó a través del patio.",
+      "exampleOrder": "one",
       "audio": "audio/across.word.m4a",
       "exampleAudio": "audio/across.sentence.m4a",
       "exampleSlowAudio": "audio/across.slow.m4a"
@@ -3698,6 +3959,7 @@
       "partOfSpeech": "noun",
       "example": "I like history class.",
       "exampleTranslation": "A mí me gusta la clase de historia.",
+      "exampleOrder": "one",
       "audio": "audio/history.word.m4a",
       "exampleAudio": "audio/history.sentence.m4a",
       "exampleSlowAudio": "audio/history.slow.m4a"
@@ -3713,6 +3975,7 @@
       "citationForm": "to drive",
       "example": "Tom knows how to drive now.",
       "exampleTranslation": "Tom ya sabe conducir.",
+      "exampleOrder": "free",
       "audio": "audio/drive.word.m4a",
       "exampleAudio": "audio/drive.sentence.m4a",
       "exampleSlowAudio": "audio/drive.slow.m4a"
@@ -3726,6 +3989,7 @@
       "partOfSpeech": "noun",
       "example": "Is pizza a type of pie?",
       "exampleTranslation": "¿Es la pizza un tipo de tarta?",
+      "exampleOrder": "one",
       "audio": "audio/type.word.m4a",
       "exampleAudio": "audio/type.sentence.m4a",
       "exampleSlowAudio": "audio/type.slow.m4a"
@@ -3739,6 +4003,7 @@
       "partOfSpeech": "noun",
       "example": "I have something in my eye.",
       "exampleTranslation": "Yo tengo algo en el ojo.",
+      "exampleOrder": "one",
       "audio": "audio/eye.word.m4a",
       "exampleAudio": "audio/eye.sentence.m4a",
       "exampleSlowAudio": "audio/eye.slow.m4a"
@@ -3752,6 +4017,7 @@
       "partOfSpeech": "noun",
       "example": "Music connects us all.",
       "exampleTranslation": "La música nos conecta a todos.",
+      "exampleOrder": "one",
       "audio": "audio/music.word.m4a",
       "exampleAudio": "audio/music.sentence.m4a",
       "exampleSlowAudio": "audio/music.slow.m4a"
@@ -3765,6 +4031,7 @@
       "partOfSpeech": "noun",
       "example": "The game was a lot of fun.",
       "exampleTranslation": "El juego fue muy divertido.",
+      "exampleOrder": "one",
       "audio": "audio/game.word.m4a",
       "exampleAudio": "audio/game.sentence.m4a",
       "exampleSlowAudio": "audio/game.slow.m4a"
@@ -3779,6 +4046,7 @@
       "partOfSpeech": "adjective",
       "example": "This website is free.",
       "exampleTranslation": "Este sitio web es gratis.",
+      "exampleOrder": "one",
       "audio": "audio/free.word.m4a",
       "exampleAudio": "audio/free.sentence.m4a",
       "exampleSlowAudio": "audio/free.slow.m4a"
@@ -3792,6 +4060,7 @@
       "partOfSpeech": "noun",
       "example": "The house is for sale.",
       "exampleTranslation": "La casa está en venta.",
+      "exampleOrder": "one",
       "audio": "audio/sale.word.m4a",
       "exampleAudio": "audio/sale.sentence.m4a",
       "exampleSlowAudio": "audio/sale.slow.m4a"
@@ -3805,6 +4074,7 @@
       "partOfSpeech": "noun",
       "example": "I need a new body.",
       "exampleTranslation": "Yo necesito un cuerpo nuevo.",
+      "exampleOrder": "one",
       "audio": "audio/body.word.m4a",
       "exampleAudio": "audio/body.sentence.m4a",
       "exampleSlowAudio": "audio/body.slow.m4a"
@@ -3821,6 +4091,7 @@
       "citationForm": "to wait",
       "example": "It can wait until tomorrow.",
       "exampleTranslation": "Eso puede esperar hasta mañana.",
+      "exampleOrder": "one",
       "audio": "audio/wait.word.m4a",
       "exampleAudio": "audio/wait.sentence.m4a",
       "exampleSlowAudio": "audio/wait.slow.m4a",
@@ -3837,6 +4108,7 @@
       "partOfSpeech": "other",
       "example": "It began moving toward us.",
       "exampleTranslation": "Empezó a moverse hacia nosotros.",
+      "exampleOrder": "one",
       "audio": "audio/toward.word.m4a",
       "exampleAudio": "audio/toward.sentence.m4a",
       "exampleSlowAudio": "audio/toward.slow.m4a"
@@ -3850,6 +4122,7 @@
       "partOfSpeech": "noun",
       "example": "Who do you want on your team?",
       "exampleTranslation": "¿A quién quieres tú en tu equipo?",
+      "exampleOrder": "one",
       "audio": "audio/team.word.m4a",
       "exampleAudio": "audio/team.sentence.m4a",
       "exampleSlowAudio": "audio/team.slow.m4a"
@@ -3864,6 +4137,7 @@
       "partOfSpeech": "adjective",
       "example": "It's a pretty easy job.",
       "exampleTranslation": "Es un trabajo bastante fácil.",
+      "exampleOrder": "one",
       "audio": "audio/easy.word.m4a",
       "exampleAudio": "audio/easy.sentence.m4a",
       "exampleSlowAudio": "audio/easy.slow.m4a"
@@ -3878,6 +4152,7 @@
       "partOfSpeech": "adjective",
       "example": "The bus is full.",
       "exampleTranslation": "El autobús está lleno.",
+      "exampleOrder": "one",
       "audio": "audio/full.word.m4a",
       "exampleAudio": "audio/full.sentence.m4a",
       "exampleSlowAudio": "audio/full.slow.m4a"
@@ -3891,6 +4166,7 @@
       "partOfSpeech": "adjective",
       "example": "I like black coffee.",
       "exampleTranslation": "A mí me gusta el café negro.",
+      "exampleOrder": "one",
       "audio": "audio/black.word.m4a",
       "exampleAudio": "audio/black.sentence.m4a",
       "exampleSlowAudio": "audio/black.slow.m4a"
@@ -3905,6 +4181,7 @@
       "partOfSpeech": "adverb",
       "example": "Perhaps she is at home.",
       "exampleTranslation": "Quizás ella está en casa.",
+      "exampleOrder": "free",
       "audio": "audio/perhaps.word.m4a",
       "exampleAudio": "audio/perhaps.sentence.m4a",
       "exampleSlowAudio": "audio/perhaps.slow.m4a"
@@ -3920,6 +4197,7 @@
       "citationForm": "to add",
       "example": "Add some olive oil.",
       "exampleTranslation": "Añade un poco de aceite de oliva.",
+      "exampleOrder": "one",
       "audio": "audio/add.word.m4a",
       "exampleAudio": "audio/add.sentence.m4a",
       "exampleSlowAudio": "audio/add.slow.m4a"
@@ -3935,6 +4213,7 @@
       "citationForm": "to pass",
       "example": "Can you pass the salt?",
       "exampleTranslation": "¿Puedes tú pasar la sal?",
+      "exampleOrder": "one",
       "audio": "audio/pass.word.m4a",
       "exampleAudio": "audio/pass.sentence.m4a",
       "exampleSlowAudio": "audio/pass.slow.m4a"
@@ -3949,6 +4228,7 @@
       "citationForm": "to sell",
       "example": "I sell cat toys.",
       "exampleTranslation": "Yo vendo juguetes para gatos.",
+      "exampleOrder": "one",
       "audio": "audio/sell.word.m4a",
       "exampleAudio": "audio/sell.sentence.m4a",
       "exampleSlowAudio": "audio/sell.slow.m4a"
@@ -3964,6 +4244,7 @@
       "partOfSpeech": "adjective",
       "example": "Tom is a short man.",
       "exampleTranslation": "Tom es un hombre bajo.",
+      "exampleOrder": "one",
       "audio": "audio/short.word.m4a",
       "exampleAudio": "audio/short.sentence.m4a",
       "exampleSlowAudio": "audio/short.slow.m4a"
@@ -3978,6 +4259,7 @@
       "citationForm": "to agree",
       "example": "Does she agree with him?",
       "exampleTranslation": "¿Está ella de acuerdo con él?",
+      "exampleOrder": "one",
       "audio": "audio/agree.word.m4a",
       "exampleAudio": "audio/agree.sentence.m4a",
       "exampleSlowAudio": "audio/agree.slow.m4a"
@@ -3991,6 +4273,7 @@
       "partOfSpeech": "noun",
       "example": "Do they support the new law?",
       "exampleTranslation": "¿Ellos apoyan la nueva ley?",
+      "exampleOrder": "one",
       "audio": "audio/law.word.m4a",
       "exampleAudio": "audio/law.sentence.m4a",
       "exampleSlowAudio": "audio/law.slow.m4a"
@@ -4005,6 +4288,7 @@
       "partOfSpeech": "other",
       "example": "I'm done with everything.",
       "exampleTranslation": "Yo ya terminé con todo.",
+      "exampleOrder": "one",
       "audio": "audio/everything.word.m4a",
       "exampleAudio": "audio/everything.sentence.m4a",
       "exampleSlowAudio": "audio/everything.slow.m4a"
@@ -4018,6 +4302,7 @@
       "partOfSpeech": "noun",
       "example": "We need more toilet paper.",
       "exampleTranslation": "Nosotros necesitamos más papel higiénico.",
+      "exampleOrder": "one",
       "audio": "audio/paper.word.m4a",
       "exampleAudio": "audio/paper.sentence.m4a",
       "exampleSlowAudio": "audio/paper.slow.m4a"
@@ -4031,6 +4316,7 @@
       "partOfSpeech": "adverb",
       "example": "My city is near the sea.",
       "exampleTranslation": "Mi ciudad está cerca del mar.",
+      "exampleOrder": "one",
       "audio": "audio/near.word.m4a",
       "exampleAudio": "audio/near.sentence.m4a",
       "exampleSlowAudio": "audio/near.slow.m4a"
@@ -4045,6 +4331,7 @@
       "partOfSpeech": "noun",
       "example": "The computer is on.",
       "exampleTranslation": "La computadora está encendida.",
+      "exampleOrder": "one",
       "audio": "audio/computer.word.m4a",
       "exampleAudio": "audio/computer.sentence.m4a",
       "exampleSlowAudio": "audio/computer.slow.m4a"
@@ -4058,6 +4345,7 @@
       "partOfSpeech": "noun",
       "example": "That film was terrible.",
       "exampleTranslation": "Esa película fue terrible.",
+      "exampleOrder": "one",
       "audio": "audio/film.word.m4a",
       "exampleAudio": "audio/film.sentence.m4a",
       "exampleSlowAudio": "audio/film.slow.m4a"
@@ -4072,6 +4360,7 @@
       "partOfSpeech": "noun",
       "example": "What gets you up in the morning?",
       "exampleTranslation": "¿Qué te levanta por la mañana?",
+      "exampleOrder": "free",
       "audio": "audio/morning.word.m4a",
       "exampleAudio": "audio/morning.sentence.m4a",
       "exampleSlowAudio": "audio/morning.slow.m4a"
@@ -4085,6 +4374,7 @@
       "partOfSpeech": "noun",
       "example": "We don't want a war.",
       "exampleTranslation": "Nosotros no queremos una guerra.",
+      "exampleOrder": "one",
       "audio": "audio/war.word.m4a",
       "exampleAudio": "audio/war.sentence.m4a",
       "exampleSlowAudio": "audio/war.slow.m4a"
@@ -4098,6 +4388,7 @@
       "partOfSpeech": "noun",
       "example": "The shop is closed today.",
       "exampleTranslation": "La tienda está cerrada hoy.",
+      "exampleOrder": "free",
       "audio": "audio/shop.word.m4a",
       "exampleAudio": "audio/shop.sentence.m4a",
       "exampleSlowAudio": "audio/shop.slow.m4a"
@@ -4111,6 +4402,7 @@
       "partOfSpeech": "other",
       "example": "Tell someone who cares.",
       "exampleTranslation": "Díselo a alguien a quien le importe.",
+      "exampleOrder": "one",
       "audio": "audio/someone.word.m4a",
       "exampleAudio": "audio/someone.sentence.m4a",
       "exampleSlowAudio": "audio/someone.slow.m4a"
@@ -4124,6 +4416,7 @@
       "partOfSpeech": "other",
       "example": "The clock is above the door.",
       "exampleTranslation": "El reloj está encima de la puerta.",
+      "exampleOrder": "one",
       "audio": "audio/above.word.m4a",
       "exampleAudio": "audio/above.sentence.m4a",
       "exampleSlowAudio": "audio/above.slow.m4a"
@@ -4137,6 +4430,7 @@
       "partOfSpeech": "adjective",
       "example": "Today is a special day.",
       "exampleTranslation": "Hoy es un día especial.",
+      "exampleOrder": "one",
       "audio": "audio/special.word.m4a",
       "exampleAudio": "audio/special.sentence.m4a",
       "exampleSlowAudio": "audio/special.slow.m4a"
@@ -4150,6 +4444,7 @@
       "partOfSpeech": "adverb",
       "example": "Crazy things happen sometimes.",
       "exampleTranslation": "A veces pasan cosas locas.",
+      "exampleOrder": "free",
       "audio": "audio/sometimes.word.m4a",
       "exampleAudio": "audio/sometimes.sentence.m4a",
       "exampleSlowAudio": "audio/sometimes.slow.m4a"
@@ -4163,6 +4458,7 @@
       "partOfSpeech": "noun",
       "example": "His father is polite.",
       "exampleTranslation": "Su padre es educado.",
+      "exampleOrder": "one",
       "audio": "audio/father.word.m4a",
       "exampleAudio": "audio/father.sentence.m4a",
       "exampleSlowAudio": "audio/father.slow.m4a"
@@ -4176,6 +4472,7 @@
       "partOfSpeech": "noun",
       "example": "I set the dinner table.",
       "exampleTranslation": "Yo puse la mesa de la cena.",
+      "exampleOrder": "one",
       "audio": "audio/table.word.m4a",
       "exampleAudio": "audio/table.sentence.m4a",
       "exampleSlowAudio": "audio/table.slow.m4a"
@@ -4190,6 +4487,7 @@
       "citationForm": "to die",
       "example": "No one will die.",
       "exampleTranslation": "Nadie morirá.",
+      "exampleOrder": "one",
       "audio": "audio/die.word.m4a",
       "exampleAudio": "audio/die.sentence.m4a",
       "exampleSlowAudio": "audio/die.slow.m4a"
@@ -4204,6 +4502,7 @@
       "citationForm": "to cut",
       "example": "I never cut your hair.",
       "exampleTranslation": "Yo nunca te corté el pelo.",
+      "exampleOrder": "one",
       "audio": "audio/cut.word.m4a",
       "exampleAudio": "audio/cut.sentence.m4a",
       "exampleSlowAudio": "audio/cut.slow.m4a"
@@ -4218,6 +4517,7 @@
       "citationForm": "to describe",
       "example": "I can't describe it.",
       "exampleTranslation": "Yo no puedo describirlo.",
+      "exampleOrder": "one",
       "audio": "audio/describe.word.m4a",
       "exampleAudio": "audio/describe.sentence.m4a",
       "exampleSlowAudio": "audio/describe.slow.m4a"
@@ -4232,6 +4532,7 @@
       "partOfSpeech": "adjective",
       "example": "The tea is too strong.",
       "exampleTranslation": "El té está demasiado fuerte.",
+      "exampleOrder": "one",
       "audio": "audio/strong.word.m4a",
       "exampleAudio": "audio/strong.sentence.m4a",
       "exampleSlowAudio": "audio/strong.slow.m4a"
@@ -4246,6 +4547,7 @@
       "partOfSpeech": "noun",
       "example": "What if Zelda was a girl?",
       "exampleTranslation": "¿Y si Zelda fuera una chica?",
+      "exampleOrder": "one",
       "audio": "audio/girl.word.m4a",
       "exampleAudio": "audio/girl.sentence.m4a",
       "exampleSlowAudio": "audio/girl.slow.m4a"
@@ -4260,6 +4562,7 @@
       "partOfSpeech": "adverb",
       "example": "Maybe it'll be OK.",
       "exampleTranslation": "Tal vez todo salga bien.",
+      "exampleOrder": "free",
       "audio": "audio/maybe.word.m4a",
       "exampleAudio": "audio/maybe.sentence.m4a",
       "exampleSlowAudio": "audio/maybe.slow.m4a"
@@ -4274,6 +4577,7 @@
       "citationForm": "to join",
       "example": "Do you want to join us?",
       "exampleTranslation": "¿Quieres tú unirte a nosotros?",
+      "exampleOrder": "one",
       "audio": "audio/join.word.m4a",
       "exampleAudio": "audio/join.sentence.m4a",
       "exampleSlowAudio": "audio/join.slow.m4a"
@@ -4287,6 +4591,7 @@
       "partOfSpeech": "other",
       "example": "Please take me back.",
       "exampleTranslation": "Por favor, llévame de vuelta.",
+      "exampleOrder": "free",
       "audio": "audio/please.word.m4a",
       "exampleAudio": "audio/please.sentence.m4a",
       "exampleSlowAudio": "audio/please.slow.m4a"
@@ -4300,6 +4605,7 @@
       "partOfSpeech": "noun",
       "example": "Your own health is also important.",
       "exampleTranslation": "Tu propia salud también es importante.",
+      "exampleOrder": "one",
       "audio": "audio/health.word.m4a",
       "exampleAudio": "audio/health.sentence.m4a",
       "exampleSlowAudio": "audio/health.slow.m4a"
@@ -4314,6 +4620,7 @@
       "citationForm": "to eat",
       "example": "Can dogs eat bananas?",
       "exampleTranslation": "¿Pueden los perros comer plátanos?",
+      "exampleOrder": "one",
       "audio": "audio/eat.word.m4a",
       "exampleAudio": "audio/eat.sentence.m4a",
       "exampleSlowAudio": "audio/eat.slow.m4a"
@@ -4327,6 +4634,7 @@
       "partOfSpeech": "noun",
       "example": "Can you call my phone?",
       "exampleTranslation": "¿Puedes tú llamar a mi teléfono?",
+      "exampleOrder": "one",
       "audio": "audio/phone.word.m4a",
       "exampleAudio": "audio/phone.sentence.m4a",
       "exampleSlowAudio": "audio/phone.slow.m4a"
@@ -4341,6 +4649,7 @@
       "citationForm": "to draw",
       "example": "Can you draw me a map?",
       "exampleTranslation": "¿Puedes tú dibujarme un mapa?",
+      "exampleOrder": "one",
       "audio": "audio/draw.word.m4a",
       "exampleAudio": "audio/draw.sentence.m4a",
       "exampleSlowAudio": "audio/draw.slow.m4a"
@@ -4354,6 +4663,7 @@
       "partOfSpeech": "adjective",
       "example": "The bowl is white.",
       "exampleTranslation": "El cuenco es blanco.",
+      "exampleOrder": "one",
       "audio": "audio/white.word.m4a",
       "exampleAudio": "audio/white.sentence.m4a",
       "exampleSlowAudio": "audio/white.slow.m4a"
@@ -4368,6 +4678,7 @@
       "partOfSpeech": "noun",
       "example": "I can't remember the date.",
       "exampleTranslation": "Yo no recuerdo la fecha.",
+      "exampleOrder": "one",
       "audio": "audio/date_calendar.word.m4a",
       "exampleAudio": "audio/date_calendar.sentence.m4a",
       "exampleSlowAudio": "audio/date_calendar.slow.m4a"
@@ -4382,6 +4693,7 @@
       "partOfSpeech": "noun",
       "example": "I have a date with her tonight.",
       "exampleTranslation": "Yo tengo una cita con ella esta noche.",
+      "exampleOrder": "free",
       "audio": "audio/date_meeting.word.m4a",
       "exampleAudio": "audio/date_meeting.sentence.m4a",
       "exampleSlowAudio": "audio/date_meeting.slow.m4a"
@@ -4395,6 +4707,7 @@
       "partOfSpeech": "noun",
       "example": "The customer wants a new table.",
       "exampleTranslation": "El cliente quiere una mesa nueva.",
+      "exampleOrder": "one",
       "audio": "audio/customer.word.m4a",
       "exampleAudio": "audio/customer.sentence.m4a",
       "exampleSlowAudio": "audio/customer.slow.m4a"
@@ -4409,6 +4722,7 @@
       "partOfSpeech": "noun",
       "example": "Sit in the front.",
       "exampleTranslation": "Siéntate en la parte delantera.",
+      "exampleOrder": "one",
       "audio": "audio/front.word.m4a",
       "exampleAudio": "audio/front.sentence.m4a",
       "exampleSlowAudio": "audio/front.slow.m4a"
@@ -4423,6 +4737,7 @@
       "citationForm": "to explain",
       "example": "Could you explain it one more time?",
       "exampleTranslation": "¿Podrías tú explicarlo una vez más?",
+      "exampleOrder": "one",
       "audio": "audio/explain.word.m4a",
       "exampleAudio": "audio/explain.sentence.m4a",
       "exampleSlowAudio": "audio/explain.slow.m4a"
@@ -4436,6 +4751,7 @@
       "partOfSpeech": "noun",
       "example": "The door won't shut.",
       "exampleTranslation": "La puerta no se cierra.",
+      "exampleOrder": "one",
       "audio": "audio/door.word.m4a",
       "exampleAudio": "audio/door.sentence.m4a",
       "exampleSlowAudio": "audio/door.slow.m4a"
@@ -4450,6 +4766,7 @@
       "partOfSpeech": "adverb",
       "example": "It's too hot outside.",
       "exampleTranslation": "Hace demasiado calor afuera.",
+      "exampleOrder": "free",
       "audio": "audio/outside.word.m4a",
       "exampleAudio": "audio/outside.sentence.m4a",
       "exampleSlowAudio": "audio/outside.slow.m4a"
@@ -4463,6 +4780,7 @@
       "partOfSpeech": "other",
       "example": "It's behind that wall.",
       "exampleTranslation": "Está detrás de esa pared.",
+      "exampleOrder": "one",
       "audio": "audio/behind.word.m4a",
       "exampleAudio": "audio/behind.sentence.m4a",
       "exampleSlowAudio": "audio/behind.slow.m4a"
@@ -4477,6 +4795,7 @@
       "partOfSpeech": "noun",
       "example": "My teacher is smart.",
       "exampleTranslation": "Mi profesor es inteligente.",
+      "exampleOrder": "one",
       "audio": "audio/teacher.word.m4a",
       "exampleAudio": "audio/teacher.sentence.m4a",
       "exampleSlowAudio": "audio/teacher.slow.m4a"
@@ -4490,6 +4809,7 @@
       "partOfSpeech": "adverb",
       "example": "We finally met in person.",
       "exampleTranslation": "Nosotros por fin nos conocimos en persona.",
+      "exampleOrder": "free",
       "audio": "audio/finally.word.m4a",
       "exampleAudio": "audio/finally.sentence.m4a",
       "exampleSlowAudio": "audio/finally.slow.m4a"
@@ -4504,6 +4824,7 @@
       "citationForm": "to travel",
       "example": "Are you willing to travel?",
       "exampleTranslation": "¿Tú estás dispuesto a viajar?",
+      "exampleOrder": "one",
       "audio": "audio/travel.word.m4a",
       "exampleAudio": "audio/travel.sentence.m4a",
       "exampleSlowAudio": "audio/travel.slow.m4a"
@@ -4518,6 +4839,7 @@
       "citationForm": "to enjoy",
       "example": "Do you enjoy learning?",
       "exampleTranslation": "¿Tú disfrutas aprendiendo?",
+      "exampleOrder": "one",
       "audio": "audio/enjoy.word.m4a",
       "exampleAudio": "audio/enjoy.sentence.m4a",
       "exampleSlowAudio": "audio/enjoy.slow.m4a"
@@ -4531,6 +4853,7 @@
       "partOfSpeech": "noun",
       "example": "He talked about death.",
       "exampleTranslation": "Él habló de la muerte.",
+      "exampleOrder": "one",
       "audio": "audio/death.word.m4a",
       "exampleAudio": "audio/death.sentence.m4a",
       "exampleSlowAudio": "audio/death.slow.m4a"
@@ -4545,6 +4868,7 @@
       "partOfSpeech": "adjective",
       "example": "Your friends are very nice.",
       "exampleTranslation": "Tus amigos son muy agradables.",
+      "exampleOrder": "one",
       "audio": "audio/nice.word.m4a",
       "exampleAudio": "audio/nice.sentence.m4a",
       "exampleSlowAudio": "audio/nice.slow.m4a"
@@ -4560,6 +4884,7 @@
       "partOfSpeech": "noun",
       "example": "The picture is fuzzy.",
       "exampleTranslation": "La imagen está borrosa.",
+      "exampleOrder": "one",
       "audio": "audio/picture.word.m4a",
       "exampleAudio": "audio/picture.sentence.m4a",
       "exampleSlowAudio": "audio/picture.slow.m4a"
@@ -4575,6 +4900,7 @@
       "partOfSpeech": "noun",
       "example": "The boy doesn't have a bike.",
       "exampleTranslation": "El chico no tiene bicicleta.",
+      "exampleOrder": "one",
       "audio": "audio/boy.word.m4a",
       "exampleAudio": "audio/boy.sentence.m4a",
       "exampleSlowAudio": "audio/boy.slow.m4a"
@@ -4588,6 +4914,7 @@
       "partOfSpeech": "adjective",
       "example": "Can we ever be truly happy?",
       "exampleTranslation": "¿Nosotros podemos ser realmente felices?",
+      "exampleOrder": "free",
       "audio": "audio/happy.word.m4a",
       "exampleAudio": "audio/happy.sentence.m4a",
       "exampleSlowAudio": "audio/happy.slow.m4a"
@@ -4601,6 +4928,7 @@
       "partOfSpeech": "noun",
       "example": "Are we a couple?",
       "exampleTranslation": "¿Somos nosotros una pareja?",
+      "exampleOrder": "one",
       "audio": "audio/couple.word.m4a",
       "exampleAudio": "audio/couple.sentence.m4a",
       "exampleSlowAudio": "audio/couple.slow.m4a"
@@ -4614,6 +4942,7 @@
       "partOfSpeech": "adjective",
       "example": "The table is round.",
       "exampleTranslation": "La mesa es redonda.",
+      "exampleOrder": "one",
       "audio": "audio/round.word.m4a",
       "exampleAudio": "audio/round.sentence.m4a",
       "exampleSlowAudio": "audio/round.slow.m4a"
@@ -4628,6 +4957,7 @@
       "partOfSpeech": "noun",
       "example": "This is a private road.",
       "exampleTranslation": "Este es un camino privado.",
+      "exampleOrder": "one",
       "audio": "audio/road.word.m4a",
       "exampleAudio": "audio/road.sentence.m4a",
       "exampleSlowAudio": "audio/road.slow.m4a"
@@ -4641,6 +4971,7 @@
       "partOfSpeech": "noun",
       "example": "Let's make a list.",
       "exampleTranslation": "Hagamos una lista.",
+      "exampleOrder": "one",
       "audio": "audio/list.word.m4a",
       "exampleAudio": "audio/list.sentence.m4a",
       "exampleSlowAudio": "audio/list.slow.m4a"
@@ -4656,6 +4987,7 @@
       "citationForm": "to wish",
       "example": "I wish you were here.",
       "exampleTranslation": "Yo desearía que tú estuvieras aquí.",
+      "exampleOrder": "one",
       "audio": "audio/wish.word.m4a",
       "exampleAudio": "audio/wish.sentence.m4a",
       "exampleSlowAudio": "audio/wish.slow.m4a"
@@ -4669,6 +5001,7 @@
       "partOfSpeech": "other",
       "example": "It's late, therefore we must go.",
       "exampleTranslation": "Es tarde, por lo tanto debemos irnos.",
+      "exampleOrder": "one",
       "audio": "audio/therefore.word.m4a",
       "exampleAudio": "audio/therefore.sentence.m4a",
       "exampleSlowAudio": "audio/therefore.slow.m4a"
@@ -4684,6 +5017,7 @@
       "citationForm": "to wear",
       "example": "I don't wear shoes.",
       "exampleTranslation": "Yo no uso zapatos.",
+      "exampleOrder": "one",
       "audio": "audio/wear.word.m4a",
       "exampleAudio": "audio/wear.sentence.m4a",
       "exampleSlowAudio": "audio/wear.slow.m4a",
@@ -4702,6 +5036,7 @@
       "citationForm": "to rest",
       "example": "You need to rest.",
       "exampleTranslation": "Tú necesitas descansar.",
+      "exampleOrder": "one",
       "audio": "audio/rest.word.m4a",
       "exampleAudio": "audio/rest.sentence.m4a",
       "exampleSlowAudio": "audio/rest.slow.m4a"
@@ -4716,6 +5051,7 @@
       "citationForm": "to teach",
       "example": "I teach English.",
       "exampleTranslation": "Yo enseño inglés.",
+      "exampleOrder": "one",
       "audio": "audio/teach.word.m4a",
       "exampleAudio": "audio/teach.sentence.m4a",
       "exampleSlowAudio": "audio/teach.slow.m4a"
@@ -4729,6 +5065,7 @@
       "partOfSpeech": "noun",
       "example": "The children play in the field.",
       "exampleTranslation": "Los niños juegan en el campo.",
+      "exampleOrder": "one",
       "audio": "audio/field.word.m4a",
       "exampleAudio": "audio/field.sentence.m4a",
       "exampleSlowAudio": "audio/field.slow.m4a"
@@ -4742,6 +5079,7 @@
       "partOfSpeech": "noun",
       "example": "I need some fresh air.",
       "exampleTranslation": "Yo necesito un poco de aire fresco.",
+      "exampleOrder": "one",
       "audio": "audio/air.word.m4a",
       "exampleAudio": "audio/air.sentence.m4a",
       "exampleSlowAudio": "audio/air.slow.m4a"
@@ -4755,6 +5093,7 @@
       "partOfSpeech": "noun",
       "example": "Did you hear the news today?",
       "exampleTranslation": "¿Oíste tú las noticias hoy?",
+      "exampleOrder": "one",
       "audio": "audio/news.word.m4a",
       "exampleAudio": "audio/news.sentence.m4a",
       "exampleSlowAudio": "audio/news.slow.m4a"
@@ -4768,6 +5107,7 @@
       "partOfSpeech": "noun",
       "example": "Earth is in space.",
       "exampleTranslation": "La Tierra está en el espacio.",
+      "exampleOrder": "one",
       "audio": "audio/space.word.m4a",
       "exampleAudio": "audio/space.sentence.m4a",
       "exampleSlowAudio": "audio/space.slow.m4a"
@@ -4781,6 +5121,7 @@
       "partOfSpeech": "other",
       "example": "Can I have tea instead?",
       "exampleTranslation": "¿Puedo yo tomar té en lugar de eso?",
+      "exampleOrder": "one",
       "audio": "audio/instead.word.m4a",
       "exampleAudio": "audio/instead.sentence.m4a",
       "exampleSlowAudio": "audio/instead.slow.m4a"
@@ -4795,6 +5136,7 @@
       "citationForm": "to realize",
       "example": "I didn't realize it was so late.",
       "exampleTranslation": "Yo no me di cuenta de que era tan tarde.",
+      "exampleOrder": "one",
       "audio": "audio/realize.word.m4a",
       "exampleAudio": "audio/realize.sentence.m4a",
       "exampleSlowAudio": "audio/realize.slow.m4a"
@@ -4808,6 +5150,7 @@
       "partOfSpeech": "adverb",
       "example": "I usually eat at home.",
       "exampleTranslation": "Yo normalmente como en casa.",
+      "exampleOrder": "free",
       "audio": "audio/usually.word.m4a",
       "exampleAudio": "audio/usually.sentence.m4a",
       "exampleSlowAudio": "audio/usually.slow.m4a"
@@ -4822,6 +5165,7 @@
       "citationForm": "to mention",
       "example": "Did she mention me?",
       "exampleTranslation": "¿Me mencionó ella?",
+      "exampleOrder": "one",
       "audio": "audio/mention.word.m4a",
       "exampleAudio": "audio/mention.sentence.m4a",
       "exampleSlowAudio": "audio/mention.slow.m4a"
@@ -4838,6 +5182,7 @@
       "citationForm": "to save",
       "example": "I'm trying to save up some money.",
       "exampleTranslation": "Yo estoy intentando ahorrar algo de dinero.",
+      "exampleOrder": "one",
       "audio": "audio/save.word.m4a",
       "exampleAudio": "audio/save.sentence.m4a",
       "exampleSlowAudio": "audio/save.slow.m4a"
@@ -4851,6 +5196,7 @@
       "partOfSpeech": "adjective",
       "example": "That sort of thing is very common here.",
       "exampleTranslation": "Ese tipo de cosa es muy común aquí.",
+      "exampleOrder": "free",
       "audio": "audio/common.word.m4a",
       "exampleAudio": "audio/common.sentence.m4a",
       "exampleSlowAudio": "audio/common.slow.m4a"
@@ -4865,6 +5211,7 @@
       "citationForm": "to listen",
       "example": "I told you, but you wouldn't listen.",
       "exampleTranslation": "Yo te lo dije, pero tú no querías escuchar.",
+      "exampleOrder": "one",
       "audio": "audio/listen.word.m4a",
       "exampleAudio": "audio/listen.sentence.m4a",
       "exampleSlowAudio": "audio/listen.slow.m4a"
@@ -4879,6 +5226,7 @@
       "partOfSpeech": "adjective",
       "example": "It's OK to be wrong.",
       "exampleTranslation": "Está bien equivocarse.",
+      "exampleOrder": "one",
       "audio": "audio/wrong.word.m4a",
       "exampleAudio": "audio/wrong.sentence.m4a",
       "exampleSlowAudio": "audio/wrong.slow.m4a"
@@ -4892,6 +5240,7 @@
       "partOfSpeech": "noun",
       "example": "My left foot hurts.",
       "exampleTranslation": "Me duele el pie izquierdo.",
+      "exampleOrder": "one",
       "audio": "audio/foot.word.m4a",
       "exampleAudio": "audio/foot.sentence.m4a",
       "exampleSlowAudio": "audio/foot.slow.m4a"
@@ -4907,6 +5256,7 @@
       "citationForm": "to check",
       "example": "Give me some time to check.",
       "exampleTranslation": "Dame un poco de tiempo para revisar.",
+      "exampleOrder": "one",
       "audio": "audio/check.word.m4a",
       "exampleAudio": "audio/check.sentence.m4a",
       "exampleSlowAudio": "audio/check.slow.m4a"
@@ -4921,6 +5271,7 @@
       "citationForm": "to lie",
       "example": "Why would you lie about that?",
       "exampleTranslation": "¿Por qué mentirías tú sobre eso?",
+      "exampleOrder": "one",
       "audio": "audio/lie.word.m4a",
       "exampleAudio": "audio/lie.sentence.m4a",
       "exampleSlowAudio": "audio/lie.slow.m4a"
@@ -4936,6 +5287,7 @@
       "citationForm": "to pick",
       "example": "Pick up your toys.",
       "exampleTranslation": "Recoge tus juguetes.",
+      "exampleOrder": "free",
       "audio": "audio/pick.word.m4a",
       "exampleAudio": "audio/pick.sentence.m4a",
       "exampleSlowAudio": "audio/pick.slow.m4a"
@@ -4949,6 +5301,7 @@
       "partOfSpeech": "noun",
       "example": "What is your favorite wild animal?",
       "exampleTranslation": "¿Cuál es tu animal salvaje favorito?",
+      "exampleOrder": "one",
       "audio": "audio/animal.word.m4a",
       "exampleAudio": "audio/animal.sentence.m4a",
       "exampleSlowAudio": "audio/animal.slow.m4a"
@@ -4963,6 +5316,7 @@
       "citationForm": "to arrive",
       "example": "When did she arrive?",
       "exampleTranslation": "¿Cuándo llegó ella?",
+      "exampleOrder": "one",
       "audio": "audio/arrive.word.m4a",
       "exampleAudio": "audio/arrive.sentence.m4a",
       "exampleSlowAudio": "audio/arrive.slow.m4a"
@@ -4976,6 +5330,7 @@
       "partOfSpeech": "noun",
       "example": "Be patient with people.",
       "exampleTranslation": "Sé paciente con la gente.",
+      "exampleOrder": "one",
       "audio": "audio/patient.word.m4a",
       "exampleAudio": "audio/patient.sentence.m4a",
       "exampleSlowAudio": "audio/patient.slow.m4a"
@@ -4989,6 +5344,7 @@
       "partOfSpeech": "noun",
       "example": "We live on Elm Street.",
       "exampleTranslation": "Nosotros vivimos en la calle Elm.",
+      "exampleOrder": "one",
       "audio": "audio/street.word.m4a",
       "exampleAudio": "audio/street.sentence.m4a",
       "exampleSlowAudio": "audio/street.slow.m4a"
@@ -5002,6 +5358,7 @@
       "partOfSpeech": "noun",
       "example": "Mary loves her wife.",
       "exampleTranslation": "Mary quiere a su esposa.",
+      "exampleOrder": "one",
       "audio": "audio/wife.word.m4a",
       "exampleAudio": "audio/wife.sentence.m4a",
       "exampleSlowAudio": "audio/wife.slow.m4a"
@@ -5015,6 +5372,7 @@
       "partOfSpeech": "noun",
       "example": "What sport do you like best?",
       "exampleTranslation": "¿Qué deporte te gusta más?",
+      "exampleOrder": "one",
       "audio": "audio/sport.word.m4a",
       "exampleAudio": "audio/sport.sentence.m4a",
       "exampleSlowAudio": "audio/sport.slow.m4a"
@@ -5028,6 +5386,7 @@
       "partOfSpeech": "noun",
       "example": "His voice is really deep.",
       "exampleTranslation": "Su voz es muy grave.",
+      "exampleOrder": "one",
       "audio": "audio/voice.word.m4a",
       "exampleAudio": "audio/voice.sentence.m4a",
       "exampleSlowAudio": "audio/voice.slow.m4a"
@@ -5042,6 +5401,7 @@
       "partOfSpeech": "noun",
       "example": "Do you want a piece of cake?",
       "exampleTranslation": "¿Quieres tú un pedazo de pastel?",
+      "exampleOrder": "one",
       "audio": "audio/piece.word.m4a",
       "exampleAudio": "audio/piece.sentence.m4a",
       "exampleSlowAudio": "audio/piece.slow.m4a"
@@ -5058,6 +5418,7 @@
       "citationForm": "to finish",
       "example": "Let's finish the first season.",
       "exampleTranslation": "Terminemos la primera temporada.",
+      "exampleOrder": "one",
       "audio": "audio/finish.word.m4a",
       "exampleAudio": "audio/finish.sentence.m4a",
       "exampleSlowAudio": "audio/finish.slow.m4a"
@@ -5071,6 +5432,7 @@
       "partOfSpeech": "noun",
       "example": "I pulled the fire alarm.",
       "exampleTranslation": "Yo activé la alarma de incendios.",
+      "exampleOrder": "one",
       "audio": "audio/fire.word.m4a",
       "exampleAudio": "audio/fire.sentence.m4a",
       "exampleSlowAudio": "audio/fire.slow.m4a"
@@ -5084,6 +5446,7 @@
       "partOfSpeech": "noun",
       "example": "Call the police!",
       "exampleTranslation": "¡Llama a la policía!",
+      "exampleOrder": "one",
       "audio": "audio/police.word.m4a",
       "exampleAudio": "audio/police.sentence.m4a",
       "exampleSlowAudio": "audio/police.slow.m4a"
@@ -5097,6 +5460,7 @@
       "partOfSpeech": "adjective",
       "example": "My mom grew up very poor.",
       "exampleTranslation": "Mi mamá creció siendo muy pobre.",
+      "exampleOrder": "one",
       "audio": "audio/poor.word.m4a",
       "exampleAudio": "audio/poor.sentence.m4a",
       "exampleSlowAudio": "audio/poor.slow.m4a"
@@ -5112,6 +5476,7 @@
       "citationForm": "to laugh",
       "example": "I like how you make me laugh.",
       "exampleTranslation": "A mí me gusta cómo tú me haces reír.",
+      "exampleOrder": "one",
       "audio": "audio/laugh.word.m4a",
       "exampleAudio": "audio/laugh.sentence.m4a",
       "exampleSlowAudio": "audio/laugh.slow.m4a"
@@ -5125,6 +5490,7 @@
       "partOfSpeech": "noun",
       "example": "My arm is sore.",
       "exampleTranslation": "Me duele el brazo.",
+      "exampleOrder": "one",
       "audio": "audio/arm.word.m4a",
       "exampleAudio": "audio/arm.sentence.m4a",
       "exampleSlowAudio": "audio/arm.slow.m4a"
@@ -5138,6 +5504,7 @@
       "partOfSpeech": "noun",
       "example": "You have a good heart.",
       "exampleTranslation": "Tú tienes un buen corazón.",
+      "exampleOrder": "one",
       "audio": "audio/heart.word.m4a",
       "exampleAudio": "audio/heart.sentence.m4a",
       "exampleSlowAudio": "audio/heart.slow.m4a"
@@ -5151,6 +5518,7 @@
       "partOfSpeech": "noun",
       "example": "Tom deposited some money into his bank account.",
       "exampleTranslation": "Tom depositó dinero en su cuenta bancaria.",
+      "exampleOrder": "free",
       "audio": "audio/bank.word.m4a",
       "exampleAudio": "audio/bank.sentence.m4a",
       "exampleSlowAudio": "audio/bank.slow.m4a"
@@ -5164,6 +5532,7 @@
       "partOfSpeech": "adjective",
       "example": "How fast are you?",
       "exampleTranslation": "¿Qué tan rápido eres tú?",
+      "exampleOrder": "one",
       "audio": "audio/fast.word.m4a",
       "exampleAudio": "audio/fast.sentence.m4a",
       "exampleSlowAudio": "audio/fast.slow.m4a"
@@ -5177,6 +5546,7 @@
       "partOfSpeech": "adjective",
       "example": "I like foreign films.",
       "exampleTranslation": "A mí me gustan las películas extranjeras.",
+      "exampleOrder": "one",
       "audio": "audio/foreign.word.m4a",
       "exampleAudio": "audio/foreign.sentence.m4a",
       "exampleSlowAudio": "audio/foreign.slow.m4a"
@@ -5190,6 +5560,7 @@
       "partOfSpeech": "noun",
       "example": "This party is a surprise.",
       "exampleTranslation": "Esta fiesta es una sorpresa.",
+      "exampleOrder": "one",
       "audio": "audio/surprise.word.m4a",
       "exampleAudio": "audio/surprise.sentence.m4a",
       "exampleSlowAudio": "audio/surprise.slow.m4a"
@@ -5205,6 +5576,7 @@
       "citationForm": "to drop",
       "example": "Don't drop the glass.",
       "exampleTranslation": "No dejes caer el vaso.",
+      "exampleOrder": "one",
       "audio": "audio/drop.word.m4a",
       "exampleAudio": "audio/drop.sentence.m4a",
       "exampleSlowAudio": "audio/drop.slow.m4a"
@@ -5218,6 +5590,7 @@
       "partOfSpeech": "noun",
       "example": "I like modern art.",
       "exampleTranslation": "A mí me gusta el arte moderno.",
+      "exampleOrder": "one",
       "audio": "audio/art.word.m4a",
       "exampleAudio": "audio/art.sentence.m4a",
       "exampleSlowAudio": "audio/art.slow.m4a"
@@ -5232,6 +5605,7 @@
       "partOfSpeech": "other",
       "example": "Everyone is here.",
       "exampleTranslation": "Todos están aquí.",
+      "exampleOrder": "one",
       "audio": "audio/everyone.word.m4a",
       "exampleAudio": "audio/everyone.sentence.m4a",
       "exampleSlowAudio": "audio/everyone.slow.m4a"
@@ -5246,6 +5620,7 @@
       "citationForm": "to forget",
       "example": "Did you forget to tell Tom?",
       "exampleTranslation": "¿Olvidaste tú decírselo a Tom?",
+      "exampleOrder": "one",
       "audio": "audio/forget.word.m4a",
       "exampleAudio": "audio/forget.sentence.m4a",
       "exampleSlowAudio": "audio/forget.slow.m4a"
@@ -5259,6 +5634,7 @@
       "partOfSpeech": "noun",
       "example": "Read the first page.",
       "exampleTranslation": "Lee la primera página.",
+      "exampleOrder": "one",
       "audio": "audio/page.word.m4a",
       "exampleAudio": "audio/page.sentence.m4a",
       "exampleSlowAudio": "audio/page.slow.m4a"
@@ -5274,6 +5650,7 @@
       "citationForm": "to worry",
       "example": "We worry about you, Tom.",
       "exampleTranslation": "Nosotros nos preocupamos por ti, Tom.",
+      "exampleOrder": "free",
       "audio": "audio/worry.word.m4a",
       "exampleAudio": "audio/worry.sentence.m4a",
       "exampleSlowAudio": "audio/worry.slow.m4a"
@@ -5287,6 +5664,7 @@
       "partOfSpeech": "noun",
       "example": "I'm going on vacation this summer.",
       "exampleTranslation": "Yo me voy de vacaciones este verano.",
+      "exampleOrder": "free",
       "audio": "audio/summer.word.m4a",
       "exampleAudio": "audio/summer.sentence.m4a",
       "exampleSlowAudio": "audio/summer.slow.m4a"
@@ -5302,6 +5680,7 @@
       "citationForm": "to drink",
       "example": "Can I drink the water here?",
       "exampleTranslation": "¿Puedo yo beber el agua de aquí?",
+      "exampleOrder": "one",
       "audio": "audio/drink.word.m4a",
       "exampleAudio": "audio/drink.sentence.m4a",
       "exampleSlowAudio": "audio/drink.slow.m4a"
@@ -5315,6 +5694,7 @@
       "partOfSpeech": "noun",
       "example": "The park's not safe at night.",
       "exampleTranslation": "El parque no es seguro de noche.",
+      "exampleOrder": "free",
       "audio": "audio/park.word.m4a",
       "exampleAudio": "audio/park.sentence.m4a",
       "exampleSlowAudio": "audio/park.slow.m4a"
@@ -5328,6 +5708,7 @@
       "partOfSpeech": "noun",
       "example": "I don't have my key.",
       "exampleTranslation": "Yo no tengo mi llave.",
+      "exampleOrder": "one",
       "audio": "audio/key.word.m4a",
       "exampleAudio": "audio/key.sentence.m4a",
       "exampleSlowAudio": "audio/key.slow.m4a"
@@ -5341,6 +5722,7 @@
       "partOfSpeech": "adverb",
       "example": "Tom is trapped inside.",
       "exampleTranslation": "Tom está atrapado dentro.",
+      "exampleOrder": "one",
       "audio": "audio/inside.word.m4a",
       "exampleAudio": "audio/inside.sentence.m4a",
       "exampleSlowAudio": "audio/inside.slow.m4a"
@@ -5355,6 +5737,7 @@
       "citationForm": "to notice",
       "example": "Did you notice?",
       "exampleTranslation": "¿Lo notaste tú?",
+      "exampleOrder": "one",
       "audio": "audio/notice.word.m4a",
       "exampleAudio": "audio/notice.sentence.m4a",
       "exampleSlowAudio": "audio/notice.slow.m4a"
@@ -5368,6 +5751,7 @@
       "partOfSpeech": "noun",
       "example": "This plant needs more light.",
       "exampleTranslation": "Esta planta necesita más luz.",
+      "exampleOrder": "one",
       "audio": "audio/plant.word.m4a",
       "exampleAudio": "audio/plant.sentence.m4a",
       "exampleSlowAudio": "audio/plant.slow.m4a"
@@ -5383,6 +5767,7 @@
       "citationForm": "to paint",
       "example": "We need to paint the kitchen.",
       "exampleTranslation": "Nosotros tenemos que pintar la cocina.",
+      "exampleOrder": "one",
       "audio": "audio/paint.word.m4a",
       "exampleAudio": "audio/paint.sentence.m4a",
       "exampleSlowAudio": "audio/paint.slow.m4a"
@@ -5397,6 +5782,7 @@
       "partOfSpeech": "noun",
       "example": "You're a hard worker.",
       "exampleTranslation": "Tú eres muy trabajador.",
+      "exampleOrder": "one",
       "audio": "audio/worker.word.m4a",
       "exampleAudio": "audio/worker.sentence.m4a",
       "exampleSlowAudio": "audio/worker.slow.m4a"
@@ -5410,6 +5796,7 @@
       "partOfSpeech": "adjective",
       "example": "Change is necessary and possible.",
       "exampleTranslation": "El cambio es necesario y posible.",
+      "exampleOrder": "one",
       "audio": "audio/necessary.word.m4a",
       "exampleAudio": "audio/necessary.sentence.m4a",
       "exampleSlowAudio": "audio/necessary.slow.m4a"
@@ -5425,6 +5812,7 @@
       "partOfSpeech": "noun",
       "example": "The ocean was calm that evening.",
       "exampleTranslation": "El océano estaba en calma esa tarde.",
+      "exampleOrder": "free",
       "audio": "audio/evening.word.m4a",
       "exampleAudio": "audio/evening.sentence.m4a",
       "exampleSlowAudio": "audio/evening.slow.m4a"
@@ -5439,6 +5827,7 @@
       "citationForm": "to catch",
       "example": "Can you catch the ball?",
       "exampleTranslation": "¿Puedes tú atrapar la pelota?",
+      "exampleOrder": "one",
       "audio": "audio/catch.word.m4a",
       "exampleAudio": "audio/catch.sentence.m4a",
       "exampleSlowAudio": "audio/catch.slow.m4a"
@@ -5452,6 +5841,7 @@
       "partOfSpeech": "noun",
       "example": "Tom is your son.",
       "exampleTranslation": "Tom es tu hijo.",
+      "exampleOrder": "one",
       "audio": "audio/son.word.m4a",
       "exampleAudio": "audio/son.sentence.m4a",
       "exampleSlowAudio": "audio/son.slow.m4a"
@@ -5466,6 +5856,7 @@
       "partOfSpeech": "adjective",
       "example": "This is too simple.",
       "exampleTranslation": "Esto es demasiado simple.",
+      "exampleOrder": "one",
       "audio": "audio/simple.word.m4a",
       "exampleAudio": "audio/simple.sentence.m4a",
       "exampleSlowAudio": "audio/simple.slow.m4a"
@@ -5479,6 +5870,7 @@
       "partOfSpeech": "noun",
       "example": "I go to bed late.",
       "exampleTranslation": "Yo me acuesto tarde.",
+      "exampleOrder": "free",
       "audio": "audio/bed.word.m4a",
       "exampleAudio": "audio/bed.sentence.m4a",
       "exampleSlowAudio": "audio/bed.slow.m4a"
@@ -5494,6 +5886,7 @@
       "citationForm": "to hit",
       "example": "Hit the ball hard!",
       "exampleTranslation": "¡Golpea la pelota con fuerza!",
+      "exampleOrder": "one",
       "audio": "audio/hit.word.m4a",
       "exampleAudio": "audio/hit.sentence.m4a",
       "exampleSlowAudio": "audio/hit.slow.m4a"
@@ -5508,6 +5901,7 @@
       "partOfSpeech": "noun",
       "example": "Does anyone here know this guy?",
       "exampleTranslation": "¿Alguien aquí conoce a este muchacho?",
+      "exampleOrder": "one",
       "audio": "audio/guy.word.m4a",
       "exampleAudio": "audio/guy.sentence.m4a",
       "exampleSlowAudio": "audio/guy.slow.m4a"
@@ -5521,6 +5915,7 @@
       "partOfSpeech": "adverb",
       "example": "It was colder yesterday.",
       "exampleTranslation": "Ayer hizo más frío.",
+      "exampleOrder": "free",
       "audio": "audio/yesterday.word.m4a",
       "exampleAudio": "audio/yesterday.sentence.m4a",
       "exampleSlowAudio": "audio/yesterday.slow.m4a"
@@ -5534,6 +5929,7 @@
       "partOfSpeech": "noun",
       "example": "What size is your room?",
       "exampleTranslation": "¿De qué tamaño es tu habitación?",
+      "exampleOrder": "one",
       "audio": "audio/size.word.m4a",
       "exampleAudio": "audio/size.sentence.m4a",
       "exampleSlowAudio": "audio/size.slow.m4a"
@@ -5548,6 +5944,7 @@
       "partOfSpeech": "noun",
       "example": "Where is the train station?",
       "exampleTranslation": "¿Dónde está la estación de tren?",
+      "exampleOrder": "one",
       "audio": "audio/station.word.m4a",
       "exampleAudio": "audio/station.sentence.m4a",
       "exampleSlowAudio": "audio/station.slow.m4a"
@@ -5562,6 +5959,7 @@
       "citationForm": "to fail",
       "example": "To fail is to learn.",
       "exampleTranslation": "Fallar es aprender.",
+      "exampleOrder": "one",
       "audio": "audio/fail.word.m4a",
       "exampleAudio": "audio/fail.sentence.m4a",
       "exampleSlowAudio": "audio/fail.slow.m4a"
@@ -5576,6 +5974,7 @@
       "partOfSpeech": "noun",
       "example": "He is a good player.",
       "exampleTranslation": "Él es un buen jugador.",
+      "exampleOrder": "one",
       "audio": "audio/player.word.m4a",
       "exampleAudio": "audio/player.sentence.m4a",
       "exampleSlowAudio": "audio/player.slow.m4a"
@@ -5590,6 +5989,7 @@
       "citationForm": "to enter",
       "example": "Please enter the room.",
       "exampleTranslation": "Por favor, entra en la habitación.",
+      "exampleOrder": "free",
       "audio": "audio/enter.word.m4a",
       "exampleAudio": "audio/enter.sentence.m4a",
       "exampleSlowAudio": "audio/enter.slow.m4a"
@@ -5604,6 +6004,7 @@
       "partOfSpeech": "noun",
       "example": "It's behind that wall.",
       "exampleTranslation": "Está detrás de esa pared.",
+      "exampleOrder": "one",
       "audio": "audio/wall.word.m4a",
       "exampleAudio": "audio/wall.sentence.m4a",
       "exampleSlowAudio": "audio/wall.slow.m4a"
@@ -5618,6 +6019,7 @@
       "partOfSpeech": "adverb",
       "example": "What will we eat tomorrow?",
       "exampleTranslation": "¿Qué comeremos nosotros mañana?",
+      "exampleOrder": "free",
       "audio": "audio/tomorrow.word.m4a",
       "exampleAudio": "audio/tomorrow.sentence.m4a",
       "exampleSlowAudio": "audio/tomorrow.slow.m4a"
@@ -5631,6 +6033,7 @@
       "partOfSpeech": "noun",
       "example": "Could you shut the window?",
       "exampleTranslation": "¿Tú podrías cerrar la ventana?",
+      "exampleOrder": "one",
       "audio": "audio/window.word.m4a",
       "exampleAudio": "audio/window.sentence.m4a",
       "exampleSlowAudio": "audio/window.slow.m4a"
@@ -5644,6 +6047,7 @@
       "partOfSpeech": "noun",
       "example": "The tree is very old.",
       "exampleTranslation": "El árbol es muy viejo.",
+      "exampleOrder": "one",
       "audio": "audio/tree.word.m4a",
       "exampleAudio": "audio/tree.sentence.m4a",
       "exampleSlowAudio": "audio/tree.slow.m4a"
@@ -5657,6 +6061,7 @@
       "partOfSpeech": "noun",
       "example": "We didn't have a church wedding.",
       "exampleTranslation": "Nosotros no tuvimos una boda por la iglesia.",
+      "exampleOrder": "one",
       "audio": "audio/church.word.m4a",
       "exampleAudio": "audio/church.sentence.m4a",
       "exampleSlowAudio": "audio/church.slow.m4a"
@@ -5672,6 +6077,7 @@
       "partOfSpeech": "noun",
       "example": "Let's finish the first season.",
       "exampleTranslation": "Terminemos la primera temporada.",
+      "exampleOrder": "one",
       "audio": "audio/season.word.m4a",
       "exampleAudio": "audio/season.sentence.m4a",
       "exampleSlowAudio": "audio/season.slow.m4a"
@@ -5686,6 +6092,7 @@
       "partOfSpeech": "noun",
       "example": "What's this on the floor?",
       "exampleTranslation": "¿Qué es esto en el suelo?",
+      "exampleOrder": "one",
       "audio": "audio/floor.word.m4a",
       "exampleAudio": "audio/floor.sentence.m4a",
       "exampleSlowAudio": "audio/floor.slow.m4a"
@@ -5699,6 +6106,7 @@
       "partOfSpeech": "adjective",
       "example": "The river is very wide.",
       "exampleTranslation": "El río es muy ancho.",
+      "exampleOrder": "one",
       "audio": "audio/wide.word.m4a",
       "exampleAudio": "audio/wide.sentence.m4a",
       "exampleSlowAudio": "audio/wide.slow.m4a"
@@ -5712,6 +6120,7 @@
       "partOfSpeech": "noun",
       "example": "Our hotel is near the sea.",
       "exampleTranslation": "Nuestro hotel está cerca del mar.",
+      "exampleOrder": "one",
       "audio": "audio/hotel.word.m4a",
       "exampleAudio": "audio/hotel.sentence.m4a",
       "exampleSlowAudio": "audio/hotel.slow.m4a"
@@ -5726,6 +6135,7 @@
       "partOfSpeech": "adverb",
       "example": "They watched the sun dip below the horizon.",
       "exampleTranslation": "Ellos vieron el sol hundirse bajo el horizonte.",
+      "exampleOrder": "one",
       "audio": "audio/below.word.m4a",
       "exampleAudio": "audio/below.sentence.m4a",
       "exampleSlowAudio": "audio/below.slow.m4a"
@@ -5740,6 +6150,7 @@
       "partOfSpeech": "noun",
       "example": "Is the doctor in?",
       "exampleTranslation": "¿Está el doctor?",
+      "exampleOrder": "one",
       "audio": "audio/doctor.word.m4a",
       "exampleAudio": "audio/doctor.sentence.m4a",
       "exampleSlowAudio": "audio/doctor.slow.m4a"
@@ -5754,6 +6165,7 @@
       "partOfSpeech": "other",
       "example": "I'm sorry, did I ask you?",
       "exampleTranslation": "Lo siento, ¿yo te pregunté a ti?",
+      "exampleOrder": "one",
       "audio": "audio/sorry.word.m4a",
       "exampleAudio": "audio/sorry.sentence.m4a",
       "exampleSlowAudio": "audio/sorry.slow.m4a"
@@ -5767,6 +6179,7 @@
       "partOfSpeech": "adjective",
       "example": "Are you ready to go?",
       "exampleTranslation": "¿Estás tú listo para irte?",
+      "exampleOrder": "one",
       "audio": "audio/ready.word.m4a",
       "exampleAudio": "audio/ready.sentence.m4a",
       "exampleSlowAudio": "audio/ready.slow.m4a"
@@ -5781,6 +6194,7 @@
       "citationForm": "to marry",
       "example": "She doesn't want to marry him.",
       "exampleTranslation": "Ella no quiere casarse con él.",
+      "exampleOrder": "one",
       "audio": "audio/marry.word.m4a",
       "exampleAudio": "audio/marry.sentence.m4a",
       "exampleSlowAudio": "audio/marry.slow.m4a"
@@ -5794,6 +6208,7 @@
       "partOfSpeech": "noun",
       "example": "The beach is a mile away.",
       "exampleTranslation": "La playa está a una milla.",
+      "exampleOrder": "one",
       "audio": "audio/mile.word.m4a",
       "exampleAudio": "audio/mile.sentence.m4a",
       "exampleSlowAudio": "audio/mile.slow.m4a"
@@ -5807,6 +6222,7 @@
       "partOfSpeech": "noun",
       "example": "Tom got a credit card.",
       "exampleTranslation": "Tom consiguió una tarjeta de crédito.",
+      "exampleOrder": "one",
       "audio": "audio/card.word.m4a",
       "exampleAudio": "audio/card.sentence.m4a",
       "exampleSlowAudio": "audio/card.slow.m4a"
@@ -5820,6 +6236,7 @@
       "partOfSpeech": "noun",
       "example": "My mother works at a hospital.",
       "exampleTranslation": "Mi madre trabaja en un hospital.",
+      "exampleOrder": "one",
       "audio": "audio/hospital.word.m4a",
       "exampleAudio": "audio/hospital.sentence.m4a",
       "exampleSlowAudio": "audio/hospital.slow.m4a"
@@ -5833,6 +6250,7 @@
       "partOfSpeech": "adverb",
       "example": "The storm passed quickly.",
       "exampleTranslation": "La tormenta pasó rápidamente.",
+      "exampleOrder": "free",
       "audio": "audio/quickly.word.m4a",
       "exampleAudio": "audio/quickly.sentence.m4a",
       "exampleSlowAudio": "audio/quickly.slow.m4a"
@@ -5847,6 +6265,7 @@
       "partOfSpeech": "adjective",
       "example": "This city is beautiful.",
       "exampleTranslation": "Esta ciudad es hermosa.",
+      "exampleOrder": "one",
       "audio": "audio/beautiful.word.m4a",
       "exampleAudio": "audio/beautiful.sentence.m4a",
       "exampleSlowAudio": "audio/beautiful.slow.m4a"
@@ -5861,6 +6280,7 @@
       "partOfSpeech": "noun",
       "example": "I have a fear of dogs.",
       "exampleTranslation": "Yo tengo miedo a los perros.",
+      "exampleOrder": "one",
       "audio": "audio/fear.word.m4a",
       "exampleAudio": "audio/fear.sentence.m4a",
       "exampleSlowAudio": "audio/fear.slow.m4a"
@@ -5874,6 +6294,7 @@
       "partOfSpeech": "noun",
       "example": "We watch television at night.",
       "exampleTranslation": "Nosotros vemos televisión por la noche.",
+      "exampleOrder": "free",
       "audio": "audio/television.word.m4a",
       "exampleAudio": "audio/television.sentence.m4a",
       "exampleSlowAudio": "audio/television.slow.m4a"
@@ -5889,6 +6310,7 @@
       "citationForm": "to pull",
       "example": "Pull the door to open it.",
       "exampleTranslation": "Jala la puerta para abrirla.",
+      "exampleOrder": "free",
       "audio": "audio/pull.word.m4a",
       "exampleAudio": "audio/pull.sentence.m4a",
       "exampleSlowAudio": "audio/pull.slow.m4a"
@@ -5902,6 +6324,7 @@
       "partOfSpeech": "adjective",
       "example": "The apple isn't red.",
       "exampleTranslation": "La manzana no es roja.",
+      "exampleOrder": "one",
       "audio": "audio/red.word.m4a",
       "exampleAudio": "audio/red.sentence.m4a",
       "exampleSlowAudio": "audio/red.slow.m4a"
@@ -5916,6 +6339,7 @@
       "partOfSpeech": "noun",
       "example": "Tom loves his husband.",
       "exampleTranslation": "Tom quiere a su esposo.",
+      "exampleOrder": "one",
       "audio": "audio/husband.word.m4a",
       "exampleAudio": "audio/husband.sentence.m4a",
       "exampleSlowAudio": "audio/husband.slow.m4a"
@@ -5929,6 +6353,7 @@
       "partOfSpeech": "noun",
       "example": "The bus is packed.",
       "exampleTranslation": "El autobús está lleno.",
+      "exampleOrder": "one",
       "audio": "audio/bus.word.m4a",
       "exampleAudio": "audio/bus.sentence.m4a",
       "exampleSlowAudio": "audio/bus.slow.m4a"
@@ -5942,6 +6367,7 @@
       "partOfSpeech": "noun",
       "example": "My family lives in a village.",
       "exampleTranslation": "Mi familia vive en una villa.",
+      "exampleOrder": "one",
       "audio": "audio/village.word.m4a",
       "exampleAudio": "audio/village.sentence.m4a",
       "exampleSlowAudio": "audio/village.slow.m4a"
@@ -5955,6 +6381,7 @@
       "partOfSpeech": "noun",
       "example": "You're my brother, Tom.",
       "exampleTranslation": "Tú eres mi hermano, Tom.",
+      "exampleOrder": "one",
       "audio": "audio/brother.word.m4a",
       "exampleAudio": "audio/brother.sentence.m4a",
       "exampleSlowAudio": "audio/brother.slow.m4a"
@@ -5968,6 +6395,7 @@
       "partOfSpeech": "noun",
       "example": "We took a trip to the sea.",
       "exampleTranslation": "Nosotros hicimos un viaje al mar.",
+      "exampleOrder": "one",
       "audio": "audio/trip.word.m4a",
       "exampleAudio": "audio/trip.sentence.m4a",
       "exampleSlowAudio": "audio/trip.slow.m4a"
@@ -5981,6 +6409,7 @@
       "partOfSpeech": "adverb",
       "example": "Is there life beyond Earth?",
       "exampleTranslation": "¿Hay vida más allá de la Tierra?",
+      "exampleOrder": "one",
       "audio": "audio/beyond.word.m4a",
       "exampleAudio": "audio/beyond.sentence.m4a",
       "exampleSlowAudio": "audio/beyond.slow.m4a"
@@ -5995,6 +6424,7 @@
       "citationForm": "to sleep",
       "example": "Cats sleep a lot.",
       "exampleTranslation": "Los gatos duermen mucho.",
+      "exampleOrder": "one",
       "audio": "audio/sleep.word.m4a",
       "exampleAudio": "audio/sleep.sentence.m4a",
       "exampleSlowAudio": "audio/sleep.slow.m4a"
@@ -6009,6 +6439,7 @@
       "partOfSpeech": "noun",
       "example": "I'm not a fish.",
       "exampleTranslation": "Yo no soy un pez.",
+      "exampleOrder": "one",
       "audio": "audio/fish.word.m4a",
       "exampleAudio": "audio/fish.sentence.m4a",
       "exampleSlowAudio": "audio/fish.slow.m4a"
@@ -6024,6 +6455,7 @@
       "citationForm": "to promise",
       "example": "I'll be there. I promise.",
       "exampleTranslation": "Yo estaré allí. Yo lo prometo.",
+      "exampleOrder": "one",
       "audio": "audio/promise.word.m4a",
       "exampleAudio": "audio/promise.sentence.m4a",
       "exampleSlowAudio": "audio/promise.slow.m4a"
@@ -6039,6 +6471,7 @@
       "citationForm": "to touch",
       "example": "Please don't touch the picture.",
       "exampleTranslation": "Por favor, no toques el cuadro.",
+      "exampleOrder": "free",
       "audio": "audio/touch.word.m4a",
       "exampleAudio": "audio/touch.sentence.m4a",
       "exampleSlowAudio": "audio/touch.slow.m4a"
@@ -6052,6 +6485,7 @@
       "partOfSpeech": "noun",
       "example": "He is in the middle.",
       "exampleTranslation": "Él está en el medio.",
+      "exampleOrder": "one",
       "audio": "audio/middle.word.m4a",
       "exampleAudio": "audio/middle.sentence.m4a",
       "exampleSlowAudio": "audio/middle.slow.m4a"
@@ -6065,6 +6499,7 @@
       "partOfSpeech": "adjective",
       "example": "How deep is the pool?",
       "exampleTranslation": "¿Qué profundidad tiene la piscina?",
+      "exampleOrder": "one",
       "audio": "audio/deep.word.m4a",
       "exampleAudio": "audio/deep.sentence.m4a",
       "exampleSlowAudio": "audio/deep.slow.m4a"
@@ -6079,6 +6514,7 @@
       "partOfSpeech": "other",
       "example": "Everyone came except Tom.",
       "exampleTranslation": "Todos vinieron excepto Tom.",
+      "exampleOrder": "free",
       "audio": "audio/except.word.m4a",
       "exampleAudio": "audio/except.sentence.m4a",
       "exampleSlowAudio": "audio/except.slow.m4a"
@@ -6093,6 +6529,7 @@
       "partOfSpeech": "adjective",
       "example": "My room is clean.",
       "exampleTranslation": "Mi habitación está limpia.",
+      "exampleOrder": "one",
       "audio": "audio/clean.word.m4a",
       "exampleAudio": "audio/clean.sentence.m4a",
       "exampleSlowAudio": "audio/clean.slow.m4a"
@@ -6107,6 +6544,7 @@
       "citationForm": "to fill",
       "example": "Can you fill my glass?",
       "exampleTranslation": "¿Puedes tú llenar mi vaso?",
+      "exampleOrder": "one",
       "audio": "audio/fill.word.m4a",
       "exampleAudio": "audio/fill.sentence.m4a",
       "exampleSlowAudio": "audio/fill.slow.m4a"
@@ -6120,6 +6558,7 @@
       "partOfSpeech": "noun",
       "example": "That bright star there is Vega.",
       "exampleTranslation": "Esa estrella brillante de ahí es Vega.",
+      "exampleOrder": "one",
       "audio": "audio/star.word.m4a",
       "exampleAudio": "audio/star.sentence.m4a",
       "exampleSlowAudio": "audio/star.slow.m4a"
@@ -6134,6 +6573,7 @@
       "partOfSpeech": "noun",
       "example": "We won the match.",
       "exampleTranslation": "Nosotros ganamos el partido.",
+      "exampleOrder": "one",
       "audio": "audio/match.word.m4a",
       "exampleAudio": "audio/match.sentence.m4a",
       "exampleSlowAudio": "audio/match.slow.m4a"
@@ -6147,6 +6587,7 @@
       "partOfSpeech": "noun",
       "example": "Is this seat free?",
       "exampleTranslation": "¿Está libre este asiento?",
+      "exampleOrder": "one",
       "audio": "audio/seat.word.m4a",
       "exampleAudio": "audio/seat.sentence.m4a",
       "exampleSlowAudio": "audio/seat.slow.m4a"
@@ -6162,6 +6603,7 @@
       "citationForm": "to throw",
       "example": "Throw me the ball.",
       "exampleTranslation": "Lánzame la pelota.",
+      "exampleOrder": "one",
       "audio": "audio/throw.word.m4a",
       "exampleAudio": "audio/throw.sentence.m4a",
       "exampleSlowAudio": "audio/throw.slow.m4a"
@@ -6175,6 +6617,7 @@
       "partOfSpeech": "adjective",
       "example": "Is this normal?",
       "exampleTranslation": "¿Es esto normal?",
+      "exampleOrder": "one",
       "audio": "audio/normal.word.m4a",
       "exampleAudio": "audio/normal.sentence.m4a",
       "exampleSlowAudio": "audio/normal.slow.m4a"
@@ -6188,6 +6631,7 @@
       "partOfSpeech": "adjective",
       "example": "Why is Neptune blue?",
       "exampleTranslation": "¿Por qué es azul Neptuno?",
+      "exampleOrder": "one",
       "audio": "audio/blue.word.m4a",
       "exampleAudio": "audio/blue.sentence.m4a",
       "exampleSlowAudio": "audio/blue.slow.m4a"
@@ -6201,6 +6645,7 @@
       "partOfSpeech": "noun",
       "example": "This box isn't heavy.",
       "exampleTranslation": "Esta caja no es pesada.",
+      "exampleOrder": "one",
       "audio": "audio/box.word.m4a",
       "exampleAudio": "audio/box.sentence.m4a",
       "exampleSlowAudio": "audio/box.slow.m4a"
@@ -6214,6 +6659,7 @@
       "partOfSpeech": "adjective",
       "example": "Their house is huge.",
       "exampleTranslation": "Su casa es enorme.",
+      "exampleOrder": "one",
       "audio": "audio/huge.word.m4a",
       "exampleAudio": "audio/huge.sentence.m4a",
       "exampleSlowAudio": "audio/huge.slow.m4a"
@@ -6227,6 +6673,7 @@
       "partOfSpeech": "noun",
       "example": "That's a great message.",
       "exampleTranslation": "Ese es un gran mensaje.",
+      "exampleOrder": "one",
       "audio": "audio/message.word.m4a",
       "exampleAudio": "audio/message.sentence.m4a",
       "exampleSlowAudio": "audio/message.slow.m4a"
@@ -6240,6 +6687,7 @@
       "partOfSpeech": "adjective",
       "example": "The soup got cold.",
       "exampleTranslation": "La sopa se enfrió.",
+      "exampleOrder": "one",
       "audio": "audio/cold.word.m4a",
       "exampleAudio": "audio/cold.sentence.m4a",
       "exampleSlowAudio": "audio/cold.slow.m4a"
@@ -6254,6 +6702,7 @@
       "citationForm": "to push",
       "example": "Don't push me.",
       "exampleTranslation": "No me empujes.",
+      "exampleOrder": "one",
       "audio": "audio/push.word.m4a",
       "exampleAudio": "audio/push.sentence.m4a",
       "exampleSlowAudio": "audio/push.slow.m4a"
@@ -6267,6 +6716,7 @@
       "partOfSpeech": "noun",
       "example": "The baby is yours.",
       "exampleTranslation": "El bebé es tuyo.",
+      "exampleOrder": "one",
       "audio": "audio/baby.word.m4a",
       "exampleAudio": "audio/baby.sentence.m4a",
       "exampleSlowAudio": "audio/baby.slow.m4a"
@@ -6281,6 +6731,7 @@
       "citationForm": "to sing",
       "example": "Will you sing with me?",
       "exampleTranslation": "¿Vas tú a cantar conmigo?",
+      "exampleOrder": "one",
       "audio": "audio/sing.word.m4a",
       "exampleAudio": "audio/sing.sentence.m4a",
       "exampleSlowAudio": "audio/sing.slow.m4a"
@@ -6296,6 +6747,7 @@
       "citationForm": "to fly",
       "example": "Not all birds fly.",
       "exampleTranslation": "No todos los pájaros vuelan.",
+      "exampleOrder": "one",
       "audio": "audio/fly_move.word.m4a",
       "exampleAudio": "audio/fly_move.sentence.m4a",
       "exampleSlowAudio": "audio/fly_move.slow.m4a"
@@ -6310,6 +6762,7 @@
       "partOfSpeech": "noun",
       "example": "There's a fly in my soup.",
       "exampleTranslation": "Hay una mosca en mi sopa.",
+      "exampleOrder": "one",
       "audio": "audio/fly_insect.word.m4a",
       "exampleAudio": "audio/fly_insect.sentence.m4a",
       "exampleSlowAudio": "audio/fly_insect.slow.m4a"
@@ -6323,6 +6776,7 @@
       "partOfSpeech": "adjective",
       "example": "These are too hot.",
       "exampleTranslation": "Estos están demasiado calientes.",
+      "exampleOrder": "one",
       "audio": "audio/hot.word.m4a",
       "exampleAudio": "audio/hot.sentence.m4a",
       "exampleSlowAudio": "audio/hot.slow.m4a"
@@ -6336,6 +6790,7 @@
       "partOfSpeech": "noun",
       "example": "He's a good dog.",
       "exampleTranslation": "Él es un buen perro.",
+      "exampleOrder": "one",
       "audio": "audio/dog.word.m4a",
       "exampleAudio": "audio/dog.sentence.m4a",
       "exampleSlowAudio": "audio/dog.slow.m4a"
@@ -6349,6 +6804,7 @@
       "partOfSpeech": "noun",
       "example": "She has a red dress.",
       "exampleTranslation": "Ella tiene un vestido rojo.",
+      "exampleOrder": "one",
       "audio": "audio/dress.word.m4a",
       "exampleAudio": "audio/dress.sentence.m4a",
       "exampleSlowAudio": "audio/dress.slow.m4a"
@@ -6363,6 +6819,7 @@
       "citationForm": "to guess",
       "example": "Can you guess my age?",
       "exampleTranslation": "¿Puedes tú adivinar mi edad?",
+      "exampleOrder": "one",
       "audio": "audio/guess.word.m4a",
       "exampleAudio": "audio/guess.sentence.m4a",
       "exampleSlowAudio": "audio/guess.slow.m4a"
@@ -6376,6 +6833,7 @@
       "partOfSpeech": "noun",
       "example": "Dogs are fun.",
       "exampleTranslation": "Los perros son divertidos.",
+      "exampleOrder": "one",
       "audio": "audio/fun.word.m4a",
       "exampleAudio": "audio/fun.sentence.m4a",
       "exampleSlowAudio": "audio/fun.slow.m4a"
@@ -6389,6 +6847,7 @@
       "partOfSpeech": "noun",
       "example": "I love science class.",
       "exampleTranslation": "A mí me encanta la clase de ciencias.",
+      "exampleOrder": "one",
       "audio": "audio/science.word.m4a",
       "exampleAudio": "audio/science.sentence.m4a",
       "exampleSlowAudio": "audio/science.slow.m4a"
@@ -6403,6 +6862,7 @@
       "partOfSpeech": "noun",
       "example": "You have thick hair.",
       "exampleTranslation": "Tú tienes el pelo grueso.",
+      "exampleOrder": "one",
       "audio": "audio/hair.word.m4a",
       "exampleAudio": "audio/hair.sentence.m4a",
       "exampleSlowAudio": "audio/hair.slow.m4a"
@@ -6416,6 +6876,7 @@
       "partOfSpeech": "adjective",
       "example": "This book is very useful.",
       "exampleTranslation": "Este libro es muy útil.",
+      "exampleOrder": "one",
       "audio": "audio/useful.word.m4a",
       "exampleAudio": "audio/useful.sentence.m4a",
       "exampleSlowAudio": "audio/useful.slow.m4a"
@@ -6429,6 +6890,7 @@
       "partOfSpeech": "noun",
       "example": "It's a vegan restaurant.",
       "exampleTranslation": "Es un restaurante vegano.",
+      "exampleOrder": "one",
       "audio": "audio/restaurant.word.m4a",
       "exampleAudio": "audio/restaurant.sentence.m4a",
       "exampleSlowAudio": "audio/restaurant.slow.m4a"
@@ -6442,6 +6904,7 @@
       "partOfSpeech": "adjective",
       "example": "These are dark times.",
       "exampleTranslation": "Estos son tiempos oscuros.",
+      "exampleOrder": "one",
       "audio": "audio/dark.word.m4a",
       "exampleAudio": "audio/dark.sentence.m4a",
       "exampleSlowAudio": "audio/dark.slow.m4a"
@@ -6456,6 +6919,7 @@
       "citationForm": "to imagine",
       "example": "Imagine a big house by the sea.",
       "exampleTranslation": "Imagina una casa grande junto al mar.",
+      "exampleOrder": "one",
       "audio": "audio/imagine.word.m4a",
       "exampleAudio": "audio/imagine.sentence.m4a",
       "exampleSlowAudio": "audio/imagine.slow.m4a"
@@ -6471,6 +6935,7 @@
       "citationForm": "to earn",
       "example": "She wants to earn more money.",
       "exampleTranslation": "Ella quiere ganar más dinero.",
+      "exampleOrder": "one",
       "audio": "audio/earn.word.m4a",
       "exampleAudio": "audio/earn.sentence.m4a",
       "exampleSlowAudio": "audio/earn.slow.m4a"
@@ -6484,6 +6949,7 @@
       "partOfSpeech": "noun",
       "example": "Their daughter is ten years old.",
       "exampleTranslation": "Su hija tiene diez años.",
+      "exampleOrder": "one",
       "audio": "audio/daughter.word.m4a",
       "exampleAudio": "audio/daughter.sentence.m4a",
       "exampleSlowAudio": "audio/daughter.slow.m4a"
@@ -6497,6 +6963,7 @@
       "partOfSpeech": "noun",
       "example": "It's a local newspaper.",
       "exampleTranslation": "Es un periódico local.",
+      "exampleOrder": "one",
       "audio": "audio/newspaper.word.m4a",
       "exampleAudio": "audio/newspaper.sentence.m4a",
       "exampleSlowAudio": "audio/newspaper.slow.m4a"
@@ -6510,6 +6977,7 @@
       "partOfSpeech": "noun",
       "example": "The clock struck noon.",
       "exampleTranslation": "El reloj dio las doce.",
+      "exampleOrder": "one",
       "audio": "audio/clock.word.m4a",
       "exampleAudio": "audio/clock.sentence.m4a",
       "exampleSlowAudio": "audio/clock.slow.m4a"
@@ -6523,6 +6991,7 @@
       "partOfSpeech": "noun",
       "example": "How about dinner this weekend?",
       "exampleTranslation": "¿Qué tal una cena este fin de semana?",
+      "exampleOrder": "one",
       "audio": "audio/weekend.word.m4a",
       "exampleAudio": "audio/weekend.sentence.m4a",
       "exampleSlowAudio": "audio/weekend.slow.m4a"
@@ -6537,6 +7006,7 @@
       "partOfSpeech": "noun",
       "example": "My grandmother has a good memory.",
       "exampleTranslation": "Mi abuela tiene buena memoria.",
+      "exampleOrder": "one",
       "audio": "audio/memory.word.m4a",
       "exampleAudio": "audio/memory.sentence.m4a",
       "exampleSlowAudio": "audio/memory.slow.m4a"
@@ -6550,6 +7020,7 @@
       "partOfSpeech": "adjective",
       "example": "Tom's car is green.",
       "exampleTranslation": "El coche de Tom es verde.",
+      "exampleOrder": "one",
       "audio": "audio/green.word.m4a",
       "exampleAudio": "audio/green.sentence.m4a",
       "exampleSlowAudio": "audio/green.slow.m4a"
@@ -6563,6 +7034,7 @@
       "partOfSpeech": "noun",
       "example": "Play a random song.",
       "exampleTranslation": "Pon una canción al azar.",
+      "exampleOrder": "one",
       "audio": "audio/song.word.m4a",
       "exampleAudio": "audio/song.sentence.m4a",
       "exampleSlowAudio": "audio/song.slow.m4a"
@@ -6577,6 +7049,7 @@
       "partOfSpeech": "noun",
       "example": "I like your ring.",
       "exampleTranslation": "A mí me gusta tu anillo.",
+      "exampleOrder": "one",
       "audio": "audio/ring_jewelry.word.m4a",
       "exampleAudio": "audio/ring_jewelry.sentence.m4a",
       "exampleSlowAudio": "audio/ring_jewelry.slow.m4a"
@@ -6592,6 +7065,7 @@
       "citationForm": "to ring",
       "example": "I heard the phone ring.",
       "exampleTranslation": "Yo oí sonar el teléfono.",
+      "exampleOrder": "one",
       "audio": "audio/ring_sound.word.m4a",
       "exampleAudio": "audio/ring_sound.sentence.m4a",
       "exampleSlowAudio": "audio/ring_sound.slow.m4a"
@@ -6605,6 +7079,7 @@
       "partOfSpeech": "adjective",
       "example": "My phone is dead.",
       "exampleTranslation": "Mi teléfono está muerto.",
+      "exampleOrder": "one",
       "audio": "audio/dead.word.m4a",
       "exampleAudio": "audio/dead.sentence.m4a",
       "exampleSlowAudio": "audio/dead.slow.m4a"
@@ -6619,6 +7094,7 @@
       "partOfSpeech": "noun",
       "example": "I spent Sunday afternoon at home.",
       "exampleTranslation": "Yo pasé la tarde del domingo en casa.",
+      "exampleOrder": "one",
       "audio": "audio/afternoon.word.m4a",
       "exampleAudio": "audio/afternoon.sentence.m4a",
       "exampleSlowAudio": "audio/afternoon.slow.m4a"
@@ -6633,6 +7109,7 @@
       "citationForm": "to prefer",
       "example": "Some people prefer that.",
       "exampleTranslation": "Algunas personas prefieren eso.",
+      "exampleOrder": "one",
       "audio": "audio/prefer.word.m4a",
       "exampleAudio": "audio/prefer.sentence.m4a",
       "exampleSlowAudio": "audio/prefer.slow.m4a"
@@ -6646,6 +7123,7 @@
       "partOfSpeech": "noun",
       "example": "The clothes are wet.",
       "exampleTranslation": "La ropa está mojada.",
+      "exampleOrder": "one",
       "audio": "audio/clothes.word.m4a",
       "exampleAudio": "audio/clothes.sentence.m4a",
       "exampleSlowAudio": "audio/clothes.slow.m4a"
@@ -6661,6 +7139,7 @@
       "citationForm": "to dance",
       "example": "Dance however you want.",
       "exampleTranslation": "Baila como tú quieras.",
+      "exampleOrder": "one",
       "audio": "audio/dance.word.m4a",
       "exampleAudio": "audio/dance.sentence.m4a",
       "exampleSlowAudio": "audio/dance.slow.m4a"
@@ -6674,6 +7153,7 @@
       "partOfSpeech": "noun",
       "example": "My sister is annoying.",
       "exampleTranslation": "Mi hermana es molesta.",
+      "exampleOrder": "one",
       "audio": "audio/sister.word.m4a",
       "exampleAudio": "audio/sister.sentence.m4a",
       "exampleSlowAudio": "audio/sister.slow.m4a"
@@ -6688,6 +7168,7 @@
       "partOfSpeech": "noun",
       "example": "We sat on a big rock.",
       "exampleTranslation": "Nosotros nos sentamos en una roca grande.",
+      "exampleOrder": "one",
       "audio": "audio/rock.word.m4a",
       "exampleAudio": "audio/rock.sentence.m4a",
       "exampleSlowAudio": "audio/rock.slow.m4a"
@@ -6702,6 +7183,7 @@
       "partOfSpeech": "noun",
       "example": "You were in my dream.",
       "exampleTranslation": "Tú estabas en mi sueño.",
+      "exampleOrder": "one",
       "audio": "audio/dream.word.m4a",
       "exampleAudio": "audio/dream.sentence.m4a",
       "exampleSlowAudio": "audio/dream.slow.m4a"
@@ -6715,6 +7197,7 @@
       "partOfSpeech": "noun",
       "example": "My sister goes to university.",
       "exampleTranslation": "Mi hermana va a la universidad.",
+      "exampleOrder": "one",
       "audio": "audio/university.word.m4a",
       "exampleAudio": "audio/university.sentence.m4a",
       "exampleSlowAudio": "audio/university.slow.m4a"
@@ -6728,6 +7211,7 @@
       "partOfSpeech": "adverb",
       "example": "I get sunburned easily.",
       "exampleTranslation": "Yo me quemo fácilmente con el sol.",
+      "exampleOrder": "free",
       "audio": "audio/easily.word.m4a",
       "exampleAudio": "audio/easily.sentence.m4a",
       "exampleSlowAudio": "audio/easily.slow.m4a"
@@ -6741,6 +7225,7 @@
       "partOfSpeech": "noun",
       "example": "It costs one dollar.",
       "exampleTranslation": "Cuesta un dólar.",
+      "exampleOrder": "one",
       "audio": "audio/dollar.word.m4a",
       "exampleAudio": "audio/dollar.sentence.m4a",
       "exampleSlowAudio": "audio/dollar.slow.m4a"
@@ -6754,6 +7239,7 @@
       "partOfSpeech": "noun",
       "example": "There used to be a garden here.",
       "exampleTranslation": "Antes había un jardín aquí.",
+      "exampleOrder": "one",
       "audio": "audio/garden.word.m4a",
       "exampleAudio": "audio/garden.sentence.m4a",
       "exampleSlowAudio": "audio/garden.slow.m4a"
@@ -6769,6 +7255,7 @@
       "citationForm": "to fix",
       "example": "Let's fix it together.",
       "exampleTranslation": "Arreglémoslo juntos.",
+      "exampleOrder": "one",
       "audio": "audio/fix.word.m4a",
       "exampleAudio": "audio/fix.sentence.m4a",
       "exampleSlowAudio": "audio/fix.slow.m4a"
@@ -6782,6 +7269,7 @@
       "partOfSpeech": "adverb",
       "example": "The station is just ahead.",
       "exampleTranslation": "La estación está justo adelante.",
+      "exampleOrder": "one",
       "audio": "audio/ahead.word.m4a",
       "exampleAudio": "audio/ahead.sentence.m4a",
       "exampleSlowAudio": "audio/ahead.slow.m4a"
@@ -6795,6 +7283,7 @@
       "partOfSpeech": "noun",
       "example": "How can I lose weight fast?",
       "exampleTranslation": "¿Cómo puedo yo perder peso rápido?",
+      "exampleOrder": "one",
       "audio": "audio/weight.word.m4a",
       "exampleAudio": "audio/weight.sentence.m4a",
       "exampleSlowAudio": "audio/weight.slow.m4a",
@@ -6811,6 +7300,7 @@
       "partOfSpeech": "noun",
       "example": "We had a long conversation.",
       "exampleTranslation": "Nosotros tuvimos una conversación larga.",
+      "exampleOrder": "one",
       "audio": "audio/conversation.word.m4a",
       "exampleAudio": "audio/conversation.sentence.m4a",
       "exampleSlowAudio": "audio/conversation.slow.m4a"
@@ -6824,6 +7314,7 @@
       "partOfSpeech": "noun",
       "example": "I bought a magazine.",
       "exampleTranslation": "Yo compré una revista.",
+      "exampleOrder": "one",
       "audio": "audio/magazine.word.m4a",
       "exampleAudio": "audio/magazine.sentence.m4a",
       "exampleSlowAudio": "audio/magazine.slow.m4a"
@@ -6837,6 +7328,7 @@
       "partOfSpeech": "noun",
       "example": "What shape is the table?",
       "exampleTranslation": "¿Qué forma tiene la mesa?",
+      "exampleOrder": "one",
       "audio": "audio/shape.word.m4a",
       "exampleAudio": "audio/shape.sentence.m4a",
       "exampleSlowAudio": "audio/shape.slow.m4a"
@@ -6850,6 +7342,7 @@
       "partOfSpeech": "noun",
       "example": "I want to see the sea.",
       "exampleTranslation": "Yo quiero ver el mar.",
+      "exampleOrder": "one",
       "audio": "audio/sea.word.m4a",
       "exampleAudio": "audio/sea.sentence.m4a",
       "exampleSlowAudio": "audio/sea.slow.m4a"
@@ -6865,6 +7358,7 @@
       "citationForm": "to smile",
       "example": "Whenever I see her, I smile.",
       "exampleTranslation": "Cada vez que yo la veo, yo sonrío.",
+      "exampleOrder": "free",
       "audio": "audio/smile.word.m4a",
       "exampleAudio": "audio/smile.sentence.m4a",
       "exampleSlowAudio": "audio/smile.slow.m4a"
@@ -6878,6 +7372,7 @@
       "partOfSpeech": "adverb",
       "example": "The sky turned gray suddenly.",
       "exampleTranslation": "El cielo se volvió gris de repente.",
+      "exampleOrder": "free",
       "audio": "audio/suddenly.word.m4a",
       "exampleAudio": "audio/suddenly.sentence.m4a",
       "exampleSlowAudio": "audio/suddenly.slow.m4a"
@@ -6891,6 +7386,7 @@
       "partOfSpeech": "adjective",
       "example": "This is my favorite show.",
       "exampleTranslation": "Este es mi programa favorito.",
+      "exampleOrder": "one",
       "audio": "audio/favorite.word.m4a",
       "exampleAudio": "audio/favorite.sentence.m4a",
       "exampleSlowAudio": "audio/favorite.slow.m4a"
@@ -6904,6 +7400,7 @@
       "partOfSpeech": "adjective",
       "example": "His family is very rich.",
       "exampleTranslation": "La familia de él es muy rica.",
+      "exampleOrder": "one",
       "audio": "audio/rich.word.m4a",
       "exampleAudio": "audio/rich.sentence.m4a",
       "exampleSlowAudio": "audio/rich.slow.m4a"
@@ -6917,6 +7414,7 @@
       "partOfSpeech": "noun",
       "example": "The wind is very cold today.",
       "exampleTranslation": "El viento está muy frío hoy.",
+      "exampleOrder": "free",
       "audio": "audio/wind.word.m4a",
       "exampleAudio": "audio/wind.sentence.m4a",
       "exampleSlowAudio": "audio/wind.slow.m4a"
@@ -6930,6 +7428,7 @@
       "partOfSpeech": "adjective",
       "example": "She is a famous singer.",
       "exampleTranslation": "Ella es una cantante famosa.",
+      "exampleOrder": "one",
       "audio": "audio/famous.word.m4a",
       "exampleAudio": "audio/famous.sentence.m4a",
       "exampleSlowAudio": "audio/famous.slow.m4a"
@@ -6943,6 +7442,7 @@
       "partOfSpeech": "noun",
       "example": "Blood is mostly water.",
       "exampleTranslation": "La sangre es casi toda agua.",
+      "exampleOrder": "one",
       "audio": "audio/blood.word.m4a",
       "exampleAudio": "audio/blood.sentence.m4a",
       "exampleSlowAudio": "audio/blood.slow.m4a"
@@ -6957,6 +7457,7 @@
       "partOfSpeech": "adjective",
       "example": "This coat is very warm.",
       "exampleTranslation": "Este abrigo es muy cálido.",
+      "exampleOrder": "one",
       "audio": "audio/warm.word.m4a",
       "exampleAudio": "audio/warm.sentence.m4a",
       "exampleSlowAudio": "audio/warm.slow.m4a"
@@ -6972,6 +7473,7 @@
       "citationForm": "to count",
       "example": "Can you count to ten?",
       "exampleTranslation": "¿Sabes tú contar hasta diez?",
+      "exampleOrder": "one",
       "audio": "audio/count.word.m4a",
       "exampleAudio": "audio/count.sentence.m4a",
       "exampleSlowAudio": "audio/count.slow.m4a"
@@ -6986,6 +7488,7 @@
       "partOfSpeech": "adjective",
       "example": "Stay safe out there.",
       "exampleTranslation": "Cuídate ahí fuera.",
+      "exampleOrder": "free",
       "audio": "audio/safe.word.m4a",
       "exampleAudio": "audio/safe.sentence.m4a",
       "exampleSlowAudio": "audio/safe.slow.m4a"
@@ -7000,6 +7503,7 @@
       "citationForm": "to invite",
       "example": "I want to invite you to my party.",
       "exampleTranslation": "Yo quiero invitarte a mi fiesta.",
+      "exampleOrder": "one",
       "audio": "audio/invite.word.m4a",
       "exampleAudio": "audio/invite.sentence.m4a",
       "exampleSlowAudio": "audio/invite.slow.m4a"
@@ -7013,6 +7517,7 @@
       "partOfSpeech": "noun",
       "example": "Thank you for the advice.",
       "exampleTranslation": "Gracias por el consejo.",
+      "exampleOrder": "one",
       "audio": "audio/advice.word.m4a",
       "exampleAudio": "audio/advice.sentence.m4a",
       "exampleSlowAudio": "audio/advice.slow.m4a"
@@ -7027,6 +7532,7 @@
       "partOfSpeech": "noun",
       "example": "Go drink a glass of water.",
       "exampleTranslation": "Ve a beber un vaso de agua.",
+      "exampleOrder": "one",
       "audio": "audio/glass.word.m4a",
       "exampleAudio": "audio/glass.sentence.m4a",
       "exampleSlowAudio": "audio/glass.slow.m4a"
@@ -7040,6 +7546,7 @@
       "partOfSpeech": "noun",
       "example": "I listen to the radio in the car.",
       "exampleTranslation": "Yo escucho la radio en el coche.",
+      "exampleOrder": "free",
       "audio": "audio/radio.word.m4a",
       "exampleAudio": "audio/radio.sentence.m4a",
       "exampleSlowAudio": "audio/radio.slow.m4a"
@@ -7056,6 +7563,7 @@
       "citationForm": "to ride",
       "example": "Can you ride a bike?",
       "exampleTranslation": "¿Sabes tú montar en bicicleta?",
+      "exampleOrder": "one",
       "audio": "audio/ride.word.m4a",
       "exampleAudio": "audio/ride.sentence.m4a",
       "exampleSlowAudio": "audio/ride.slow.m4a"
@@ -7069,6 +7577,7 @@
       "partOfSpeech": "adjective",
       "example": "My phone is heavy.",
       "exampleTranslation": "Mi teléfono es pesado.",
+      "exampleOrder": "one",
       "audio": "audio/heavy.word.m4a",
       "exampleAudio": "audio/heavy.sentence.m4a",
       "exampleSlowAudio": "audio/heavy.slow.m4a"
@@ -7084,6 +7593,7 @@
       "citationForm": "to remove",
       "example": "Please remove your shoes.",
       "exampleTranslation": "Por favor, quítate los zapatos.",
+      "exampleOrder": "free",
       "audio": "audio/remove.word.m4a",
       "exampleAudio": "audio/remove.sentence.m4a",
       "exampleSlowAudio": "audio/remove.slow.m4a"
@@ -7097,6 +7607,7 @@
       "partOfSpeech": "noun",
       "example": "I need a new chair.",
       "exampleTranslation": "Yo necesito una silla nueva.",
+      "exampleOrder": "one",
       "audio": "audio/chair.word.m4a",
       "exampleAudio": "audio/chair.sentence.m4a",
       "exampleSlowAudio": "audio/chair.slow.m4a"
@@ -7110,6 +7621,7 @@
       "partOfSpeech": "adjective",
       "example": "Why is it so expensive?",
       "exampleTranslation": "¿Por qué es tan caro?",
+      "exampleOrder": "one",
       "audio": "audio/expensive.word.m4a",
       "exampleAudio": "audio/expensive.sentence.m4a",
       "exampleSlowAudio": "audio/expensive.slow.m4a"
@@ -7124,6 +7636,7 @@
       "partOfSpeech": "noun",
       "example": "Watch this video.",
       "exampleTranslation": "Mira este video.",
+      "exampleOrder": "one",
       "audio": "audio/video.word.m4a",
       "exampleAudio": "audio/video.sentence.m4a",
       "exampleSlowAudio": "audio/video.slow.m4a"
@@ -7139,6 +7652,7 @@
       "partOfSpeech": "noun",
       "example": "The weather is nice here.",
       "exampleTranslation": "Aquí hace buen tiempo.",
+      "exampleOrder": "free",
       "audio": "audio/weather.word.m4a",
       "exampleAudio": "audio/weather.sentence.m4a",
       "exampleSlowAudio": "audio/weather.slow.m4a"
@@ -7152,6 +7666,7 @@
       "partOfSpeech": "adjective",
       "example": "The ground here is flat.",
       "exampleTranslation": "El terreno aquí es plano.",
+      "exampleOrder": "one",
       "audio": "audio/flat.word.m4a",
       "exampleAudio": "audio/flat.sentence.m4a",
       "exampleSlowAudio": "audio/flat.slow.m4a"
@@ -7165,6 +7680,7 @@
       "partOfSpeech": "noun",
       "example": "My uncle lives on a farm.",
       "exampleTranslation": "Mi tío vive en una granja.",
+      "exampleOrder": "one",
       "audio": "audio/farm.word.m4a",
       "exampleAudio": "audio/farm.sentence.m4a",
       "exampleSlowAudio": "audio/farm.slow.m4a"
@@ -7178,6 +7694,7 @@
       "partOfSpeech": "noun",
       "example": "I love that band, too.",
       "exampleTranslation": "A mí también me encanta esa banda.",
+      "exampleOrder": "one",
       "audio": "audio/band.word.m4a",
       "exampleAudio": "audio/band.sentence.m4a",
       "exampleSlowAudio": "audio/band.slow.m4a"
@@ -7192,6 +7709,7 @@
       "partOfSpeech": "noun",
       "example": "The ship is very big.",
       "exampleTranslation": "El barco es muy grande.",
+      "exampleOrder": "one",
       "audio": "audio/ship.word.m4a",
       "exampleAudio": "audio/ship.sentence.m4a",
       "exampleSlowAudio": "audio/ship.slow.m4a"
@@ -7205,6 +7723,7 @@
       "partOfSpeech": "adjective",
       "example": "This is super cheap.",
       "exampleTranslation": "Esto es baratísimo.",
+      "exampleOrder": "one",
       "audio": "audio/cheap.word.m4a",
       "exampleAudio": "audio/cheap.sentence.m4a",
       "exampleSlowAudio": "audio/cheap.slow.m4a"
@@ -7218,6 +7737,7 @@
       "partOfSpeech": "noun",
       "example": "My leg hurts.",
       "exampleTranslation": "Me duele la pierna.",
+      "exampleOrder": "one",
       "audio": "audio/leg.word.m4a",
       "exampleAudio": "audio/leg.sentence.m4a",
       "exampleSlowAudio": "audio/leg.slow.m4a"
@@ -7231,6 +7751,7 @@
       "partOfSpeech": "noun",
       "example": "How about dinner tomorrow night?",
       "exampleTranslation": "¿Qué tal una cena mañana por la noche?",
+      "exampleOrder": "one",
       "audio": "audio/dinner.word.m4a",
       "exampleAudio": "audio/dinner.sentence.m4a",
       "exampleSlowAudio": "audio/dinner.slow.m4a"
@@ -7244,6 +7765,7 @@
       "partOfSpeech": "noun",
       "example": "She has a white horse.",
       "exampleTranslation": "Ella tiene un caballo blanco.",
+      "exampleOrder": "one",
       "audio": "audio/horse.word.m4a",
       "exampleAudio": "audio/horse.sentence.m4a",
       "exampleSlowAudio": "audio/horse.slow.m4a"
@@ -7257,6 +7779,7 @@
       "partOfSpeech": "noun",
       "example": "I'm still in pain.",
       "exampleTranslation": "Yo todavía tengo dolor.",
+      "exampleOrder": "one",
       "audio": "audio/pain.word.m4a",
       "exampleAudio": "audio/pain.sentence.m4a",
       "exampleSlowAudio": "audio/pain.slow.m4a"
@@ -7270,6 +7793,7 @@
       "partOfSpeech": "noun",
       "example": "Mary stood at the water's edge.",
       "exampleTranslation": "Mary estaba al borde del agua.",
+      "exampleOrder": "one",
       "audio": "audio/edge.word.m4a",
       "exampleAudio": "audio/edge.sentence.m4a",
       "exampleSlowAudio": "audio/edge.slow.m4a"
@@ -7283,6 +7807,7 @@
       "partOfSpeech": "noun",
       "example": "How deep does the river get?",
       "exampleTranslation": "¿Qué tan profundo es el río?",
+      "exampleOrder": "one",
       "audio": "audio/river.word.m4a",
       "exampleAudio": "audio/river.sentence.m4a",
       "exampleSlowAudio": "audio/river.slow.m4a"
@@ -7296,6 +7821,7 @@
       "partOfSpeech": "noun",
       "example": "The shop is on the corner.",
       "exampleTranslation": "La tienda está en la esquina.",
+      "exampleOrder": "one",
       "audio": "audio/corner.word.m4a",
       "exampleAudio": "audio/corner.sentence.m4a",
       "exampleSlowAudio": "audio/corner.slow.m4a"
@@ -7310,6 +7836,7 @@
       "citationForm": "to cook",
       "example": "I love to cook.",
       "exampleTranslation": "A mí me encanta cocinar.",
+      "exampleOrder": "one",
       "audio": "audio/cook.word.m4a",
       "exampleAudio": "audio/cook.sentence.m4a",
       "exampleSlowAudio": "audio/cook.slow.m4a"
@@ -7324,6 +7851,7 @@
       "partOfSpeech": "noun",
       "example": "My neighbor has a big dog.",
       "exampleTranslation": "Mi vecino tiene un perro grande.",
+      "exampleOrder": "one",
       "audio": "audio/neighbor.word.m4a",
       "exampleAudio": "audio/neighbor.sentence.m4a",
       "exampleSlowAudio": "audio/neighbor.slow.m4a"
@@ -7338,6 +7866,7 @@
       "partOfSpeech": "noun",
       "example": "Why does it rain so much here?",
       "exampleTranslation": "¿Por qué llueve tanto aquí?",
+      "exampleOrder": "free",
       "audio": "audio/rain.word.m4a",
       "exampleAudio": "audio/rain.sentence.m4a",
       "exampleSlowAudio": "audio/rain.slow.m4a"
@@ -7351,6 +7880,7 @@
       "partOfSpeech": "adjective",
       "example": "I am busy today.",
       "exampleTranslation": "Yo estoy ocupado hoy.",
+      "exampleOrder": "free",
       "audio": "audio/busy.word.m4a",
       "exampleAudio": "audio/busy.sentence.m4a",
       "exampleSlowAudio": "audio/busy.slow.m4a"
@@ -7364,6 +7894,7 @@
       "partOfSpeech": "noun",
       "example": "I've only got one lesson today.",
       "exampleTranslation": "Yo solo tengo una lección hoy.",
+      "exampleOrder": "free",
       "audio": "audio/lesson.word.m4a",
       "exampleAudio": "audio/lesson.sentence.m4a",
       "exampleSlowAudio": "audio/lesson.slow.m4a"
@@ -7378,6 +7909,7 @@
       "partOfSpeech": "adjective",
       "example": "You think that's funny?",
       "exampleTranslation": "¿Tú crees que eso es gracioso?",
+      "exampleOrder": "one",
       "audio": "audio/funny.word.m4a",
       "exampleAudio": "audio/funny.sentence.m4a",
       "exampleSlowAudio": "audio/funny.slow.m4a"
@@ -7391,6 +7923,7 @@
       "partOfSpeech": "noun",
       "example": "We can see the mountain from here.",
       "exampleTranslation": "Nosotros podemos ver la montaña desde aquí.",
+      "exampleOrder": "free",
       "audio": "audio/mountain.word.m4a",
       "exampleAudio": "audio/mountain.sentence.m4a",
       "exampleSlowAudio": "audio/mountain.slow.m4a"
@@ -7405,6 +7938,7 @@
       "partOfSpeech": "noun",
       "example": "The phone is in my bag.",
       "exampleTranslation": "El teléfono está en mi bolso.",
+      "exampleOrder": "one",
       "audio": "audio/bag.word.m4a",
       "exampleAudio": "audio/bag.sentence.m4a",
       "exampleSlowAudio": "audio/bag.slow.m4a"
@@ -7418,6 +7952,7 @@
       "partOfSpeech": "noun",
       "example": "The plane is late.",
       "exampleTranslation": "El avión llega tarde.",
+      "exampleOrder": "one",
       "audio": "audio/plane.word.m4a",
       "exampleAudio": "audio/plane.sentence.m4a",
       "exampleSlowAudio": "audio/plane.slow.m4a"
@@ -7432,6 +7967,7 @@
       "partOfSpeech": "noun",
       "example": "Do you hear a bird?",
       "exampleTranslation": "¿Oyes tú un pájaro?",
+      "exampleOrder": "one",
       "audio": "audio/bird.word.m4a",
       "exampleAudio": "audio/bird.sentence.m4a",
       "exampleSlowAudio": "audio/bird.slow.m4a"
@@ -7445,6 +7981,7 @@
       "partOfSpeech": "noun",
       "example": "Let's go to the beach.",
       "exampleTranslation": "Vamos a la playa.",
+      "exampleOrder": "one",
       "audio": "audio/beach.word.m4a",
       "exampleAudio": "audio/beach.sentence.m4a",
       "exampleSlowAudio": "audio/beach.slow.m4a"
@@ -7458,6 +7995,7 @@
       "partOfSpeech": "noun",
       "example": "This flower is beautiful.",
       "exampleTranslation": "Esta flor es hermosa.",
+      "exampleOrder": "one",
       "audio": "audio/flower.word.m4a",
       "exampleAudio": "audio/flower.sentence.m4a",
       "exampleSlowAudio": "audio/flower.slow.m4a"
@@ -7472,6 +8010,7 @@
       "partOfSpeech": "noun",
       "example": "We went out in a small boat.",
       "exampleTranslation": "Nosotros salimos en un bote pequeño.",
+      "exampleOrder": "one",
       "audio": "audio/boat.word.m4a",
       "exampleAudio": "audio/boat.sentence.m4a",
       "exampleSlowAudio": "audio/boat.slow.m4a"
@@ -7485,6 +8024,7 @@
       "partOfSpeech": "noun",
       "example": "The food is in the kitchen.",
       "exampleTranslation": "La comida está en la cocina.",
+      "exampleOrder": "one",
       "audio": "audio/kitchen.word.m4a",
       "exampleAudio": "audio/kitchen.sentence.m4a",
       "exampleSlowAudio": "audio/kitchen.slow.m4a"
@@ -7499,6 +8039,7 @@
       "partOfSpeech": "adjective",
       "example": "It's quiet here.",
       "exampleTranslation": "Aquí está tranquilo.",
+      "exampleOrder": "one",
       "audio": "audio/quiet.word.m4a",
       "exampleAudio": "audio/quiet.sentence.m4a",
       "exampleSlowAudio": "audio/quiet.slow.m4a"
@@ -7512,6 +8053,7 @@
       "partOfSpeech": "noun",
       "example": "Lunch is ready.",
       "exampleTranslation": "El almuerzo está listo.",
+      "exampleOrder": "one",
       "audio": "audio/lunch.word.m4a",
       "exampleAudio": "audio/lunch.sentence.m4a",
       "exampleSlowAudio": "audio/lunch.slow.m4a"
@@ -7526,6 +8068,7 @@
       "partOfSpeech": "adjective",
       "example": "I'm afraid of everything.",
       "exampleTranslation": "Yo le tengo miedo a todo.",
+      "exampleOrder": "one",
       "audio": "audio/afraid.word.m4a",
       "exampleAudio": "audio/afraid.sentence.m4a",
       "exampleSlowAudio": "audio/afraid.slow.m4a"
@@ -7539,6 +8082,7 @@
       "partOfSpeech": "noun",
       "example": "What time does the sun set?",
       "exampleTranslation": "¿A qué hora se pone el sol?",
+      "exampleOrder": "one",
       "audio": "audio/sun.word.m4a",
       "exampleAudio": "audio/sun.sentence.m4a",
       "exampleSlowAudio": "audio/sun.slow.m4a"
@@ -7552,6 +8096,7 @@
       "partOfSpeech": "noun",
       "example": "I eat an egg every morning.",
       "exampleTranslation": "Yo como un huevo cada mañana.",
+      "exampleOrder": "free",
       "audio": "audio/egg.word.m4a",
       "exampleAudio": "audio/egg.sentence.m4a",
       "exampleSlowAudio": "audio/egg.slow.m4a"
@@ -7565,6 +8110,7 @@
       "partOfSpeech": "noun",
       "example": "I like black coffee.",
       "exampleTranslation": "A mí me gusta el café negro.",
+      "exampleOrder": "one",
       "audio": "audio/coffee.word.m4a",
       "exampleAudio": "audio/coffee.sentence.m4a",
       "exampleSlowAudio": "audio/coffee.slow.m4a"
@@ -7578,6 +8124,7 @@
       "partOfSpeech": "adjective",
       "example": "It's a dangerous time.",
       "exampleTranslation": "Es una época peligrosa.",
+      "exampleOrder": "one",
       "audio": "audio/dangerous.word.m4a",
       "exampleAudio": "audio/dangerous.sentence.m4a",
       "exampleSlowAudio": "audio/dangerous.slow.m4a"
@@ -7591,6 +8138,7 @@
       "partOfSpeech": "noun",
       "example": "This gift is for you.",
       "exampleTranslation": "Este regalo es para ti.",
+      "exampleOrder": "one",
       "audio": "audio/gift.word.m4a",
       "exampleAudio": "audio/gift.sentence.m4a",
       "exampleSlowAudio": "audio/gift.slow.m4a"
@@ -7604,6 +8152,7 @@
       "partOfSpeech": "noun",
       "example": "Open your mouth, please.",
       "exampleTranslation": "Abre la boca, por favor.",
+      "exampleOrder": "free",
       "audio": "audio/mouth.word.m4a",
       "exampleAudio": "audio/mouth.sentence.m4a",
       "exampleSlowAudio": "audio/mouth.slow.m4a"
@@ -7617,6 +8166,7 @@
       "partOfSpeech": "noun",
       "example": "This box is square.",
       "exampleTranslation": "Esta caja es cuadrada.",
+      "exampleOrder": "one",
       "audio": "audio/square.word.m4a",
       "exampleAudio": "audio/square.sentence.m4a",
       "exampleSlowAudio": "audio/square.slow.m4a"
@@ -7630,6 +8180,7 @@
       "partOfSpeech": "noun",
       "example": "What's his shoe size?",
       "exampleTranslation": "¿Qué número de zapato usa él?",
+      "exampleOrder": "one",
       "audio": "audio/shoe.word.m4a",
       "exampleAudio": "audio/shoe.sentence.m4a",
       "exampleSlowAudio": "audio/shoe.slow.m4a"
@@ -7643,6 +8194,7 @@
       "partOfSpeech": "noun",
       "example": "The cup is full!",
       "exampleTranslation": "¡La taza está llena!",
+      "exampleOrder": "one",
       "audio": "audio/cup.word.m4a",
       "exampleAudio": "audio/cup.sentence.m4a",
       "exampleSlowAudio": "audio/cup.slow.m4a"
@@ -7656,6 +8208,7 @@
       "partOfSpeech": "noun",
       "example": "I cut my finger yesterday.",
       "exampleTranslation": "Yo me corté el dedo ayer.",
+      "exampleOrder": "free",
       "audio": "audio/finger.word.m4a",
       "exampleAudio": "audio/finger.sentence.m4a",
       "exampleSlowAudio": "audio/finger.slow.m4a"
@@ -7669,6 +8222,7 @@
       "partOfSpeech": "noun",
       "example": "There are many trees in the forest.",
       "exampleTranslation": "Hay muchos árboles en el bosque.",
+      "exampleOrder": "free",
       "audio": "audio/forest.word.m4a",
       "exampleAudio": "audio/forest.sentence.m4a",
       "exampleSlowAudio": "audio/forest.slow.m4a"
@@ -7682,6 +8236,7 @@
       "partOfSpeech": "noun",
       "example": "We're near the bridge.",
       "exampleTranslation": "Nosotros estamos cerca del puente.",
+      "exampleOrder": "one",
       "audio": "audio/bridge.word.m4a",
       "exampleAudio": "audio/bridge.sentence.m4a",
       "exampleSlowAudio": "audio/bridge.slow.m4a"
@@ -7695,6 +8250,7 @@
       "partOfSpeech": "noun",
       "example": "Do you have any ice?",
       "exampleTranslation": "¿Tienes tú hielo?",
+      "exampleOrder": "one",
       "audio": "audio/ice.word.m4a",
       "exampleAudio": "audio/ice.sentence.m4a",
       "exampleSlowAudio": "audio/ice.slow.m4a"
@@ -7708,6 +8264,7 @@
       "partOfSpeech": "noun",
       "example": "Have you had your tea yet?",
       "exampleTranslation": "¿Ya tomaste tú tu té?",
+      "exampleOrder": "one",
       "audio": "audio/tea.word.m4a",
       "exampleAudio": "audio/tea.sentence.m4a",
       "exampleSlowAudio": "audio/tea.slow.m4a"
@@ -7721,6 +8278,7 @@
       "partOfSpeech": "noun",
       "example": "Is there a bottle of water?",
       "exampleTranslation": "¿Hay una botella de agua?",
+      "exampleOrder": "one",
       "audio": "audio/bottle.word.m4a",
       "exampleAudio": "audio/bottle.sentence.m4a",
       "exampleSlowAudio": "audio/bottle.slow.m4a"
@@ -7734,6 +8292,7 @@
       "partOfSpeech": "noun",
       "example": "I eat fruit every day.",
       "exampleTranslation": "Yo como fruta todos los días.",
+      "exampleOrder": "free",
       "audio": "audio/fruit.word.m4a",
       "exampleAudio": "audio/fruit.sentence.m4a",
       "exampleSlowAudio": "audio/fruit.slow.m4a"
@@ -7748,6 +8307,7 @@
       "partOfSpeech": "noun",
       "example": "My ear hurts.",
       "exampleTranslation": "Me duele el oído.",
+      "exampleOrder": "one",
       "audio": "audio/ear.word.m4a",
       "exampleAudio": "audio/ear.sentence.m4a",
       "exampleSlowAudio": "audio/ear.slow.m4a"
@@ -7761,6 +8321,7 @@
       "partOfSpeech": "noun",
       "example": "The cat's asleep.",
       "exampleTranslation": "El gato está dormido.",
+      "exampleOrder": "one",
       "audio": "audio/cat.word.m4a",
       "exampleAudio": "audio/cat.sentence.m4a",
       "exampleSlowAudio": "audio/cat.slow.m4a"
@@ -7775,6 +8336,7 @@
       "partOfSpeech": "noun",
       "example": "Give me a kiss.",
       "exampleTranslation": "Dame un beso.",
+      "exampleOrder": "one",
       "audio": "audio/kiss.word.m4a",
       "exampleAudio": "audio/kiss.sentence.m4a",
       "exampleSlowAudio": "audio/kiss.slow.m4a"
@@ -7788,6 +8350,7 @@
       "partOfSpeech": "noun",
       "example": "Can I take your plate?",
       "exampleTranslation": "¿Puedo yo llevarme tu plato?",
+      "exampleOrder": "one",
       "audio": "audio/plate.word.m4a",
       "exampleAudio": "audio/plate.sentence.m4a",
       "exampleSlowAudio": "audio/plate.slow.m4a"
@@ -7801,6 +8364,7 @@
       "partOfSpeech": "adjective",
       "example": "Why are you sad?",
       "exampleTranslation": "¿Por qué estás tú triste?",
+      "exampleOrder": "one",
       "audio": "audio/sad.word.m4a",
       "exampleAudio": "audio/sad.sentence.m4a",
       "exampleSlowAudio": "audio/sad.slow.m4a"
@@ -7814,6 +8378,7 @@
       "partOfSpeech": "noun",
       "example": "Draw a circle.",
       "exampleTranslation": "Dibuja un círculo.",
+      "exampleOrder": "one",
       "audio": "audio/circle.word.m4a",
       "exampleAudio": "audio/circle.sentence.m4a",
       "exampleSlowAudio": "audio/circle.slow.m4a"
@@ -7827,6 +8392,7 @@
       "partOfSpeech": "adjective",
       "example": "I am sick today.",
       "exampleTranslation": "Yo estoy enfermo hoy.",
+      "exampleOrder": "free",
       "audio": "audio/sick.word.m4a",
       "exampleAudio": "audio/sick.sentence.m4a",
       "exampleSlowAudio": "audio/sick.slow.m4a"
@@ -7841,6 +8407,7 @@
       "partOfSpeech": "noun",
       "example": "That was a funny joke.",
       "exampleTranslation": "Ese fue un chiste gracioso.",
+      "exampleOrder": "one",
       "audio": "audio/joke.word.m4a",
       "exampleAudio": "audio/joke.sentence.m4a",
       "exampleSlowAudio": "audio/joke.slow.m4a"
@@ -7854,6 +8421,7 @@
       "partOfSpeech": "noun",
       "example": "The sky is very blue today.",
       "exampleTranslation": "El cielo está muy azul hoy.",
+      "exampleOrder": "free",
       "audio": "audio/sky.word.m4a",
       "exampleAudio": "audio/sky.sentence.m4a",
       "exampleSlowAudio": "audio/sky.slow.m4a"
@@ -7868,6 +8436,7 @@
       "partOfSpeech": "noun",
       "example": "I like your hat.",
       "exampleTranslation": "A mí me gusta tu sombrero.",
+      "exampleOrder": "one",
       "audio": "audio/hat.word.m4a",
       "exampleAudio": "audio/hat.sentence.m4a",
       "exampleSlowAudio": "audio/hat.slow.m4a"
@@ -7881,6 +8450,7 @@
       "partOfSpeech": "noun",
       "example": "I drink whole milk.",
       "exampleTranslation": "Yo bebo leche entera.",
+      "exampleOrder": "one",
       "audio": "audio/milk.word.m4a",
       "exampleAudio": "audio/milk.sentence.m4a",
       "exampleSlowAudio": "audio/milk.slow.m4a"
@@ -7895,6 +8465,7 @@
       "partOfSpeech": "adjective",
       "example": "I'm never angry.",
       "exampleTranslation": "Yo nunca estoy enojado.",
+      "exampleOrder": "one",
       "audio": "audio/angry.word.m4a",
       "exampleAudio": "audio/angry.sentence.m4a",
       "exampleSlowAudio": "audio/angry.slow.m4a"
@@ -7908,6 +8479,7 @@
       "partOfSpeech": "noun",
       "example": "What do you eat for breakfast?",
       "exampleTranslation": "¿Qué comes tú en el desayuno?",
+      "exampleOrder": "one",
       "audio": "audio/breakfast.word.m4a",
       "exampleAudio": "audio/breakfast.sentence.m4a",
       "exampleSlowAudio": "audio/breakfast.slow.m4a"
@@ -7921,6 +8493,7 @@
       "partOfSpeech": "adjective",
       "example": "The sun is yellow.",
       "exampleTranslation": "El sol es amarillo.",
+      "exampleOrder": "one",
       "audio": "audio/yellow.word.m4a",
       "exampleAudio": "audio/yellow.sentence.m4a",
       "exampleSlowAudio": "audio/yellow.slow.m4a"
@@ -7934,6 +8507,7 @@
       "partOfSpeech": "adjective",
       "example": "The sky is gray today.",
       "exampleTranslation": "El cielo está gris hoy.",
+      "exampleOrder": "free",
       "audio": "audio/gray.word.m4a",
       "exampleAudio": "audio/gray.sentence.m4a",
       "exampleSlowAudio": "audio/gray.slow.m4a"
@@ -7948,6 +8522,7 @@
       "partOfSpeech": "noun",
       "example": "I never see my boss.",
       "exampleTranslation": "Yo nunca veo a mi jefe.",
+      "exampleOrder": "one",
       "audio": "audio/boss.word.m4a",
       "exampleAudio": "audio/boss.sentence.m4a",
       "exampleSlowAudio": "audio/boss.slow.m4a"
@@ -7961,6 +8536,7 @@
       "partOfSpeech": "noun",
       "example": "Take your coat, it's cold.",
       "exampleTranslation": "Lleva tu abrigo, hace frío.",
+      "exampleOrder": "free",
       "audio": "audio/coat.word.m4a",
       "exampleAudio": "audio/coat.sentence.m4a",
       "exampleSlowAudio": "audio/coat.slow.m4a"
@@ -7974,6 +8550,7 @@
       "partOfSpeech": "noun",
       "example": "My phone is in my pocket.",
       "exampleTranslation": "Mi teléfono está en mi bolsillo.",
+      "exampleOrder": "one",
       "audio": "audio/pocket.word.m4a",
       "exampleAudio": "audio/pocket.sentence.m4a",
       "exampleSlowAudio": "audio/pocket.slow.m4a"
@@ -7988,6 +8565,7 @@
       "partOfSpeech": "adjective",
       "example": "You are very lucky.",
       "exampleTranslation": "Tú eres muy afortunado.",
+      "exampleOrder": "one",
       "audio": "audio/lucky.word.m4a",
       "exampleAudio": "audio/lucky.sentence.m4a",
       "exampleSlowAudio": "audio/lucky.slow.m4a"
@@ -8001,6 +8579,7 @@
       "partOfSpeech": "noun",
       "example": "I don't eat meat.",
       "exampleTranslation": "Yo no como carne.",
+      "exampleOrder": "one",
       "audio": "audio/meat.word.m4a",
       "exampleAudio": "audio/meat.sentence.m4a",
       "exampleSlowAudio": "audio/meat.slow.m4a"
@@ -8014,6 +8593,7 @@
       "partOfSpeech": "noun",
       "example": "Put on a shirt.",
       "exampleTranslation": "Ponte una camisa.",
+      "exampleOrder": "one",
       "audio": "audio/shirt.word.m4a",
       "exampleAudio": "audio/shirt.sentence.m4a",
       "exampleSlowAudio": "audio/shirt.slow.m4a"
@@ -8027,6 +8607,7 @@
       "partOfSpeech": "adjective",
       "example": "She has brown eyes.",
       "exampleTranslation": "Ella tiene los ojos marrones.",
+      "exampleOrder": "one",
       "audio": "audio/brown.word.m4a",
       "exampleAudio": "audio/brown.sentence.m4a",
       "exampleSlowAudio": "audio/brown.slow.m4a"
@@ -8041,6 +8622,7 @@
       "partOfSpeech": "noun",
       "example": "Children love the snow.",
       "exampleTranslation": "A los niños les encanta la nieve.",
+      "exampleOrder": "one",
       "audio": "audio/snow.word.m4a",
       "exampleAudio": "audio/snow.sentence.m4a",
       "exampleSlowAudio": "audio/snow.slow.m4a"
@@ -8055,6 +8637,7 @@
       "partOfSpeech": "noun",
       "example": "The boy doesn't have a bike.",
       "exampleTranslation": "El chico no tiene bicicleta.",
+      "exampleOrder": "one",
       "audio": "audio/bike.word.m4a",
       "exampleAudio": "audio/bike.sentence.m4a",
       "exampleSlowAudio": "audio/bike.slow.m4a"
@@ -8068,6 +8651,7 @@
       "partOfSpeech": "noun",
       "example": "A big storm is coming.",
       "exampleTranslation": "Viene una gran tormenta.",
+      "exampleOrder": "one",
       "audio": "audio/storm.word.m4a",
       "exampleAudio": "audio/storm.sentence.m4a",
       "exampleSlowAudio": "audio/storm.slow.m4a"
@@ -8081,6 +8665,7 @@
       "partOfSpeech": "noun",
       "example": "This tooth hurts.",
       "exampleTranslation": "Me duele este diente.",
+      "exampleOrder": "one",
       "audio": "audio/tooth.word.m4a",
       "exampleAudio": "audio/tooth.sentence.m4a",
       "exampleSlowAudio": "audio/tooth.slow.m4a"
@@ -8094,6 +8679,7 @@
       "partOfSpeech": "noun",
       "example": "There is not a cloud in the sky.",
       "exampleTranslation": "No hay ni una nube en el cielo.",
+      "exampleOrder": "one",
       "audio": "audio/cloud.word.m4a",
       "exampleAudio": "audio/cloud.sentence.m4a",
       "exampleSlowAudio": "audio/cloud.slow.m4a"
@@ -8107,6 +8693,7 @@
       "partOfSpeech": "noun",
       "example": "My nose is cold.",
       "exampleTranslation": "Mi nariz está fría.",
+      "exampleOrder": "one",
       "audio": "audio/nose.word.m4a",
       "exampleAudio": "audio/nose.sentence.m4a",
       "exampleSlowAudio": "audio/nose.slow.m4a"
@@ -8121,6 +8708,7 @@
       "partOfSpeech": "adjective",
       "example": "I like the pink dress.",
       "exampleTranslation": "A mí me gusta el vestido rosa.",
+      "exampleOrder": "one",
       "audio": "audio/pink.word.m4a",
       "exampleAudio": "audio/pink.sentence.m4a",
       "exampleSlowAudio": "audio/pink.slow.m4a"
@@ -8136,6 +8724,7 @@
       "partOfSpeech": "adjective",
       "example": "I heard a loud thud.",
       "exampleTranslation": "Yo oí un golpe fuerte.",
+      "exampleOrder": "one",
       "audio": "audio/loud.word.m4a",
       "exampleAudio": "audio/loud.sentence.m4a",
       "exampleSlowAudio": "audio/loud.slow.m4a"
@@ -8150,6 +8739,7 @@
       "partOfSpeech": "noun",
       "example": "This jacket is too big.",
       "exampleTranslation": "Esta chaqueta es demasiado grande.",
+      "exampleOrder": "one",
       "audio": "audio/jacket.word.m4a",
       "exampleAudio": "audio/jacket.sentence.m4a",
       "exampleSlowAudio": "audio/jacket.slow.m4a"
@@ -8163,6 +8753,7 @@
       "partOfSpeech": "noun",
       "example": "I want some bread, please.",
       "exampleTranslation": "Yo quiero pan, por favor.",
+      "exampleOrder": "one",
       "audio": "audio/bread.word.m4a",
       "exampleAudio": "audio/bread.sentence.m4a",
       "exampleSlowAudio": "audio/bread.slow.m4a"
@@ -8176,6 +8767,7 @@
       "partOfSpeech": "noun",
       "example": "I like chicken.",
       "exampleTranslation": "A mí me gusta el pollo.",
+      "exampleOrder": "one",
       "audio": "audio/chicken.word.m4a",
       "exampleAudio": "audio/chicken.sentence.m4a",
       "exampleSlowAudio": "audio/chicken.slow.m4a"
@@ -8190,6 +8782,7 @@
       "partOfSpeech": "noun",
       "example": "My cousin lives in another city.",
       "exampleTranslation": "Mi primo vive en otra ciudad.",
+      "exampleOrder": "one",
       "audio": "audio/cousin.word.m4a",
       "exampleAudio": "audio/cousin.sentence.m4a",
       "exampleSlowAudio": "audio/cousin.slow.m4a"
@@ -8203,6 +8796,7 @@
       "partOfSpeech": "adjective",
       "example": "My bag is orange.",
       "exampleTranslation": "Mi bolso es naranja.",
+      "exampleOrder": "one",
       "audio": "audio/orange.word.m4a",
       "exampleAudio": "audio/orange.sentence.m4a",
       "exampleSlowAudio": "audio/orange.slow.m4a"
@@ -8216,6 +8810,7 @@
       "partOfSpeech": "noun",
       "example": "My grandmother is a beautiful woman.",
       "exampleTranslation": "Mi abuela es una mujer hermosa.",
+      "exampleOrder": "one",
       "audio": "audio/grandmother.word.m4a",
       "exampleAudio": "audio/grandmother.sentence.m4a",
       "exampleSlowAudio": "audio/grandmother.slow.m4a"
@@ -8229,6 +8824,7 @@
       "partOfSpeech": "noun",
       "example": "I don't see my uncle very often.",
       "exampleTranslation": "Yo no veo a mi tío muy a menudo.",
+      "exampleOrder": "one",
       "audio": "audio/uncle.word.m4a",
       "exampleAudio": "audio/uncle.sentence.m4a",
       "exampleSlowAudio": "audio/uncle.slow.m4a"
@@ -8242,6 +8838,7 @@
       "partOfSpeech": "noun",
       "example": "My aunt makes great food.",
       "exampleTranslation": "Mi tía hace una comida estupenda.",
+      "exampleOrder": "one",
       "audio": "audio/aunt.word.m4a",
       "exampleAudio": "audio/aunt.sentence.m4a",
       "exampleSlowAudio": "audio/aunt.slow.m4a"
