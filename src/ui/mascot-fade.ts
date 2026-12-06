@@ -16,14 +16,22 @@ export function fadeStops(
   rgb = '0,0,0',
   peak = 1,
 ): { positions: number[]; colors: string[] } {
-  const positions: number[] = [];
-  const colors: string[] = [];
+  const stops: [number, number][] = [];
   for (let i = 0; i <= steps; i += 1) {
     const position = i / steps;
     const t = Math.min(1, Math.max(0, (position - solidUntil) / (1 - solidUntil)));
-    const alpha = peak * (1 - t * t * t * (t * (t * 6 - 15) + 10));
-    positions.push(position);
-    colors.push(`rgba(${rgb},${alpha.toFixed(4)})`);
+    stops.push([position, peak * (1 - t * t * t * (t * (t * 6 - 15) + 10))]);
   }
-  return { positions, colors };
+  return alphaStops(stops, rgb);
+}
+
+/** Gradient stops of one color `rgb` (`r,g,b`) at the given opacity at each position. Also how a mask is written. */
+export function alphaStops(
+  stops: readonly (readonly [position: number, alpha: number])[],
+  rgb = '0,0,0',
+): { positions: number[]; colors: string[] } {
+  return {
+    positions: stops.map(([position]) => position),
+    colors: stops.map(([, alpha]) => `rgba(${rgb},${alpha.toFixed(4)})`),
+  };
 }

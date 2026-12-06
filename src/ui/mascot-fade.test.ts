@@ -1,4 +1,6 @@
-import { fadeStops, rgbOf } from './mascot-fade';
+import { lightPalette } from '@/ui/theme/colors';
+
+import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
 
 describe('fadeStops', () => {
   const { positions, colors } = fadeStops(16, 0.45);
@@ -20,10 +22,25 @@ describe('fadeStops', () => {
 });
 
 describe('glow colors', () => {
+  const rgb = rgbOf(lightPalette.primary);
+
   it('keeps one color and scales only the opacity by the peak', () => {
-    const { colors } = fadeStops(8, 0.1, rgbOf('#6F5CFF'), 0.7);
-    expect(colors[0]).toBe('rgba(111,92,255,0.7000)');
-    expect(colors.every((color) => color.startsWith('rgba(111,92,255,'))).toBe(true);
-    expect(colors[colors.length - 1]).toBe('rgba(111,92,255,0.0000)');
+    const { colors } = fadeStops(8, 0.1, rgb, 0.7);
+    expect(colors[0]).toBe(`rgba(${rgb},0.7000)`);
+    expect(colors.every((color) => color.startsWith(`rgba(${rgb},`))).toBe(true);
+    expect(colors[colors.length - 1]).toBe(`rgba(${rgb},0.0000)`);
+  });
+
+  it('writes a mask from positions and opacities', () => {
+    expect(alphaStops([[0, 1], [0.5, 0.25]], rgb)).toEqual({
+      positions: [0, 0.5],
+      colors: [`rgba(${rgb},1.0000)`, `rgba(${rgb},0.2500)`],
+    });
+  });
+});
+
+describe('rgbOf', () => {
+  it('reads a hex color as r,g,b', () => {
+    expect(rgbOf(lightPalette.primary)).toMatch(/^\d{1,3},\d{1,3},\d{1,3}$/);
   });
 });

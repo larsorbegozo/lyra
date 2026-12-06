@@ -11,7 +11,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { fadeStops, rgbOf } from './mascot-fade';
+import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
 import { mascotArtwork } from './mascot-poses';
 import type { MascotFraming, MascotPose } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
@@ -33,7 +33,11 @@ const AVATAR_DROP = 0.08;
 const GLOW_PEAK = 0.8;
 const GLOW_SOLID = 0.1;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
-const NECK_FADE: [number, number] = [0.62, 0.96];
+const NECK_MASK = alphaStops([
+  [0, 1],
+  [0.62, 1],
+  [0.96, 0],
+]);
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
 const animations = new Map<MascotFraming, SkSkottieAnimation | null>();
@@ -129,8 +133,8 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
                 <LinearGradient
                   start={vec(0, 0)}
                   end={vec(0, side)}
-                  colors={['#000000', '#000000', 'rgba(0,0,0,0)']}
-                  positions={[0, NECK_FADE[0], NECK_FADE[1]]}
+                  colors={NECK_MASK.colors}
+                  positions={NECK_MASK.positions}
                 />
               </Rect>
             )}
