@@ -1481,7 +1481,8 @@ no other game does. A recognition game (the words are given, the learner only or
 **Tiles** are a new shared component, `WordTile` (§11): `AnswerTile`'s look at word size, since an `AnswerTile` (64dp,
 reserved icon slots on both sides) is too big for eight tiles in a row. `surface`, `radius.md`, `elevation1`, at least
 48dp high and 48dp wide, the word in `bodyStrong`, never truncated (a long word makes a wide tile, and a tile wider than
-the row wraps its text). Its states are `AnswerTile`'s (idle, pressed, correct, wrong, locked as selected), and 🔒 the
+the row wraps its text). Its states are `AnswerTile`'s (idle, pressed, correct, wrong, locked as selected), taken from
+`AnswerTile`'s own state looks (`lookFor` in `src/ui/answer-tile.tsx`, shared, never copied), and 🔒 the
 same rule holds: a tile never changes size with its state, so the check or X is a small badge on its top-right corner,
 outside the text. A tile is one word as it is written in the example, with the punctuation that touches it ("Yes," is
 one tile; "doesn't" is one tile).
