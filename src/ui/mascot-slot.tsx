@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Canvas, Group, Rect, rect, rrect, Skia, Skottie } from '@shopify/react-native-skia';
+import { Canvas, Group, RadialGradient, Rect, Skia, Skottie, vec } from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -11,6 +11,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
+import { fadeStops } from './mascot-fade';
 import { mascotArtwork } from './mascot-poses';
 import type { MascotFraming, MascotPose } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
@@ -19,6 +20,12 @@ import { useFrameWatchdog } from './use-frame-watchdog';
 
 /** The width of a Dominada word's star as `StarMark` draws it, in its own dp (design/DESIGN.md §9). */
 const STAR_WIDTH = 20;
+
+/** How much of the slot the head takes on Home, so it sits inside the part of the disc that is still solid. */
+const AVATAR_ART = 0.78;
+/** The violet is solid up to this share of the radius and then dissolves, along a smooth curve, into the night. */
+const AVATAR_SOLID = 0.42;
+const AVATAR_FADE = fadeStops(16, AVATAR_SOLID);
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
 const animations = new Map<MascotFraming, SkSkottieAnimation | null>();
@@ -34,8 +41,8 @@ interface MascotSlotProps {
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
   /**
-   * Her head only, on a violet disc (`primary`, the app icon's color): the art is dark like the night sky it sits on, so the
-   * disc gives it contrast and the head fills the slot. For Home, where the whole dog came out too small (asked by Lars,
+   * Her head only, on a violet glow (`primary`, the app icon's color) that dissolves into the night band: the art is dark like
+   * the sky it sits on, so the violet gives it contrast, and the fade keeps the edge from showing. For Home, where the whole dog came out too small (asked by Lars,
    * 6 December 2026).
    */
   avatar?: boolean;
@@ -88,11 +95,22 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
           />
         </Group>
       ) : (
-        <Group clip={avatar ? rrect(rect(0, 0, side, side), side / 2, side / 2) : undefined}>
+        <Group layer={avatar}>
           {avatar && <Rect x={0} y={0} width={side} height={side} color={colors.primary} />}
-          <Group transform={[{ scale: side / art.side }]}>
+          <Group
+            transform={
+              avatar
+                ? [{ translateX: (side * (1 - AVATAR_ART)) / 2 }, { translateY: (side * (1 - AVATAR_ART)) / 2 }, { scale: (side * AVATAR_ART) / art.side }]
+                : [{ scale: side / art.side }]
+            }
+          >
             <Skottie animation={animation} frame={frame} />
           </Group>
+          {avatar && (
+            <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
+              <RadialGradient c={vec(side / 2, side / 2)} r={side / 2} colors={AVATAR_FADE.colors} positions={AVATAR_FADE.positions} />
+            </Rect>
+          )}
         </Group>
       )}
     </Canvas>
