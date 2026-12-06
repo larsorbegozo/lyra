@@ -128,3 +128,19 @@ export function transitionTo(art: MascotArtwork, frame: number, target: MascotPo
   if (enter) steps.push(lastFrame(enter));
   return { steps: steps.filter((step) => step.to > step.from), loop: art.segments[target] };
 }
+
+/**
+ * The frame to show `ms` after a plan began: the steps in order, then the loop, which runs `from` to `to - 1` and starts
+ * again. A worklet: the UI thread calls it for every frame, and the JS side calls it to know where she is when the pose
+ * changes (reading the derived frame there can return a stale value).
+ */
+export function frameAt(plan: Transition, ms: number, fps: number): number {
+  'worklet';
+  let left = ms;
+  for (const step of plan.steps) {
+    const length = ((step.to - step.from) / fps) * 1000;
+    if (left < length) return step.from + (left / 1000) * fps;
+    left -= length;
+  }
+  return plan.loop.from + (left / 1000) * fps;
+}

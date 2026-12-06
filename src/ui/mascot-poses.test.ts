@@ -1,7 +1,7 @@
 import avatarFile from '../../assets/mascot/Lyra_Avatar.json';
 import bodyFile from '../../assets/mascot/Lyra.json';
 
-import { MASCOT_POSES, readArtwork, transitionTo } from './mascot-poses';
+import { MASCOT_POSES, frameAt, readArtwork, transitionTo } from './mascot-poses';
 import type { MascotArtwork, MascotSegment } from './mascot-poses';
 
 /** Every segment of the art: each pose's loop, and the ways in and out. */
@@ -87,5 +87,27 @@ describe('transitionTo', () => {
     const { steps } = transitionTo(art, leaving.from + 4, 'happy');
     expect(steps[0]).toEqual({ from: leaving.from + 4, to: last(leaving) });
     expect(steps[1]).toEqual({ from: art.enters.happy!.from, to: last(art.enters.happy!) });
+  });
+});
+
+describe('frameAt', () => {
+  const art = readArtwork(avatarFile);
+  const plan = transitionTo(art, art.segments.idle.from + 10, 'celebrating');
+  const fps = art.fps;
+  const ms = (frames: number) => (frames / fps) * 1000;
+
+  it('plays the steps in order, then loops the pose from its first frame to its last and starts again', () => {
+    const [tail, enter] = plan.steps;
+    expect(frameAt(plan, 0, fps)).toBe(tail.from);
+    expect(frameAt(plan, ms(tail.to - tail.from) + ms(2), fps)).toBeCloseTo(enter.from + 2);
+    const lead = ms(tail.to - tail.from) + ms(enter.to - enter.from);
+    expect(frameAt(plan, lead, fps)).toBeCloseTo(plan.loop.from);
+    expect(frameAt(plan, lead + ms(5), fps)).toBeCloseTo(plan.loop.from + 5);
+  });
+
+  it('is on the loop start frame again at the end of a loop, so the wrap shows nothing twice', () => {
+    const lead = plan.steps.reduce((total, step) => total + ms(step.to - step.from), 0);
+    const end = frameAt(plan, lead + ms(plan.loop.to - 1 - plan.loop.from), fps);
+    expect(end).toBeCloseTo(plan.loop.to - 1);
   });
 });
