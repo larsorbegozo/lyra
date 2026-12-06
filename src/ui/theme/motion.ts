@@ -17,6 +17,8 @@ export const duration = {
   countStep: 700,
   answerRight: 300,
   answerWrong: 800,
+  /** Home (§14): how long Lyra celebrates after a session before she settles and says something new. */
+  lyraCelebrates: 10_000,
 } as const;
 
 /** Cubic-bezier control points [x1, y1, x2, y2], for `Easing.bezier(...)`. */

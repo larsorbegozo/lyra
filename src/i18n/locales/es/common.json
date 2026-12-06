@@ -78,6 +78,11 @@
       "learn": "¿Aprendemos algo nuevo?",
       "review": "¿Repasamos un poco?",
       "reached": "¡Buen trabajo hoy!",
+      "afterGoal": {
+        "a": "Meta cumplida. Lo demás es extra.",
+        "b": "Hoy ya brillaste. ¿Un poquito más?",
+        "c": "Aquí sigo, cuando quieras seguir."
+      },
       "clear": "Todo al día. A descansar.",
       "said": "“{{line}}”"
     },
