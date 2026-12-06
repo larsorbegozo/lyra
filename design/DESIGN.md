@@ -1104,7 +1104,7 @@ Inicio in the middle (§13).
   a smootherstep curve to nothing at the square's edge;
   the head takes 72% of the square (187dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
   leaves through the
-  bottom fading out over its last third. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
+  bottom, solid down to 64% of the slot's height (her muzzle stays at full opacity, Lars, 6 December 2026) and fading to nothing at 84%, where the art ends. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
   4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
   Her place is the left of the band and her line is to her right (Lars, 6 December 2026, as at the start), in quotes (`home.lyra.said`), in the
   tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws

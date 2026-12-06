@@ -68,8 +68,8 @@ const UNDER_PEAK = 0.55;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([
   [0, 1],
-  [0.52, 1],
-  [0.77, 0],
+  [0.64, 1],
+  [0.84, 0],
 ]);
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
