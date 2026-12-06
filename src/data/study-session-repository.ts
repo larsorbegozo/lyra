@@ -68,6 +68,12 @@ export async function listStudyDates(db: SqlDatabase, without: string | null = n
   return new Set(rows.map((row) => row.local_date));
 }
 
+/** How many sessions were finished on a local date. */
+export async function countStudySessionsOn(db: SqlDatabase, date: string): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM study_sessions WHERE local_date = ?', [date]);
+  return row?.n ?? 0;
+}
+
 /** The local date of every finished session, one entry per session. */
 export async function listSessionDates(db: SqlDatabase): Promise<string[]> {
   const rows = await db.getAllAsync<{ local_date: string }>('SELECT local_date FROM study_sessions', []);
