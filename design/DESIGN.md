@@ -1280,7 +1280,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
   Escribe la palabra and Escucha y elige joined later (26 November 2026), and Escucha y escribe after them (decided
-  and built 2 December 2026).
+  and built 2 December 2026). Ordena la frase is specified (6 December 2026) and not built yet.
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -1457,6 +1457,100 @@ A22 5G at the largest font size.
   typing games share one board: Escribe la palabra's state (`submitTyped`, `giveUp`, `hintsUsed`), field, buttons,
   keyboard following and feedback become one typing board that each game gives its prompt (the translation, or the
   `AudioButton`) and its alternatives with their notice. Never a copy of `type-word-board.tsx`.
+
+### Ordena la frase (seventh game; decided by Lars, 6 December 2026; spec only, not built)
+
+Sentence building, one word per round: the word's example sentence in the target language, cut into shuffled tiles, to
+be put back in order with the example's translation as the clue. It puts a known word back into a whole sentence, which
+no other game does. A recognition game (the words are given, the learner only orders them): exercise type
+`build-sentence`, so it never earns Easy. It changes nothing in `src/core`.
+
+**Layout**, top to bottom:
+
+- The example's translation in the learner's language (`title` type), the clue. Nothing in the target language is on
+  screen before the first tap except the tiles.
+- **The answer line:** where placed tiles go, left to right in reading order, wrapping onto more rows as needed. Before
+  the first tap it shows one empty row with a dashed baseline (`border`), so the learner sees where tiles go. The
+  sentence's closing punctuation (". ? !") sits fixed after the last slot; it is never a tile. Opening punctuation
+  ("¿", "¡", for target languages that use it) sits fixed before the first slot.
+- **The tile bank**, within thumb reach: the tiles, shuffled, wrapping onto rows. A placed tile leaves its outline
+  behind as an empty slot (`surfaceSunken`, no text), so the bank never reflows while the learner is aiming (as matched
+  tiles keep their space in Word Match).
+- "Comprobar" (`primary`, full width) and "Pista" (`ghost`) at the bottom.
+
+**Tiles** are a new shared component, `WordTile` (§11): `AnswerTile`'s look at word size, since an `AnswerTile` (64dp,
+reserved icon slots on both sides) is too big for eight tiles in a row. `surface`, `radius.md`, `elevation1`, at least
+48dp high and 48dp wide, the word in `bodyStrong`, never truncated (a long word makes a wide tile, and a tile wider than
+the row wraps its text). Its states are `AnswerTile`'s (idle, pressed, correct, wrong, locked as selected), and 🔒 the
+same rule holds: a tile never changes size with its state, so the check or X is a small badge on its top-right corner,
+outside the text. A tile is one word as it is written in the example, with the punctuation that touches it ("Yes," is
+one tile; "doesn't" is one tile).
+
+- **Case is kept as written.** The first word keeps its capital, which gives a small clue. Lowering it would need rules
+  per language (English "I", German nouns, names), and a game never branches on a language.
+- **No distractor tiles** in the first version: every tile belongs in the sentence. Extra tiles may come later, from
+  data, once the base game has been tried.
+
+**Playing:**
+
+- Tap a bank tile: it flies to the next free slot of the answer line (`duration.base`, ease-out, on the UI thread;
+  with reduce motion it appears there at once). Tap a placed tile: it flies back to its outline in the bank, and the
+  tiles after it on the line close the gap. At most eight tiles move, so the A22 holds 60 fps.
+- "Comprobar" answers once every tile is on the line. Before that it stays enabled (§11, avoid disabled buttons) and a
+  tap says "Coloca todas las palabras" under the line, rating nothing. Checking is never automatic, so the learner can
+  fix the order first.
+- **One try:** the first "Comprobar" is the answer, rated like any first attempt.
+- **Checking** compares the text of the tiles in order, never which tile was tapped: two tiles that read the same ("the"
+  twice) are interchangeable. Only the order written in the pack is right; sentences with more than one right order are
+  never used (below).
+- **"Pista"** (once per round): takes back any placed tiles after the longest right beginning of the line, places the
+  next right tile and locks it (it cannot be tapped back). A right answer after it counts as correct with one hint (Hard).
+  The button disappears once used, or when one tile is left in the bank.
+- **Response time** runs from the round's start to "Comprobar". No clock is shown.
+
+**Feedback:**
+
+- **Right:** the tiles on the line pop one after another from left to right (`springPop`, 40 ms apart; all at once with
+  reduce motion) and show the check of the session's answer feedback (§7, sound and haptic).
+- **Wrong:** each tile in the wrong place shows its X (never color alone) and the line does its small shake (none with
+  reduce motion). The right sentence appears under it, with the word being reviewed in `primaryText`.
+- Then the `FeedbackSheet`, as in every game: the full sentence with the reviewed word in bold, its translation, the
+  word and its translation, and the sentence's `AudioButton` with its slow version (the clips the pack already has).
+  The sentence plays once by itself when "Audio de palabras nuevas" is on (§7, a courtesy); never before the answer,
+  since it would say the order.
+- A wrong answer comes back later in the session as a retry through Elige el significado, like every game.
+
+**Accessibility:** a bank tile reads "Añadir: {{word}}" and a placed one "Quitar: {{word}}, posición {{n}} de {{total}}";
+after each tap TalkBack announces the line so far. A locked tile reads "{{word}}, colocada con la pista". The layout must
+hold on the A22 5G at the largest system font with 8 tiles: the bank and the line scroll inside the screen rather than
+push "Comprobar" off it.
+
+- **Used for:** reviews only (never new words or retries) of the words Completa la frase can show. The two take turns:
+  this game takes a word whose latest stored answer is a correct Completa la frase; every other such review goes to
+  Completa la frase. So a word goes: blank filled, sentence built, blank filled, and so on, and a wrong answer in
+  either game sends it back to filling the blank. In the registry it comes just before Completa la frase. The rule reads
+  `lastAnswer` from the word's progress and names Completa la frase through its definition (as Escucha y escribe names
+  Escucha y elige), so no new field or query is needed.
+- **Which sentences:** the example needs a translation, splits into 3 to 8 tiles (two tiles is no puzzle, more than
+  eight crowds the A22), and the pack has checked it has **only one right order** ("Please stand here" / "Stand here,
+  please" has two, so it is never used). Checking every example is a content task (`docs/ARCHITECTURE.md`, Example word
+  order); an example nobody has checked is not used either, so the first pack needs that review before the game shows
+  up at all. A word whose example fails any of these stays with Completa la frase.
+- **Splitting** cuts the example at spaces. A pack whose target language does not write spaces between words gives the
+  tiles of each example in its data instead (`docs/ARCHITECTURE.md`, Data); either way the game reads data, never a
+  language code. Until such a pack exists, its examples simply split into fewer than 3 tiles and are not used.
+- **Shuffling** never deals the tiles in the right order (compared by text).
+- Events gain no field and nothing the learner builds is kept beyond the answer, so the privacy policy does not change.
+- **Copy (es):** the game's name "Ordena la frase" (`exercise.buildSentence`; first choice, Lars may rename it before it
+  ships); the prompt above the translation, "Ordena la frase:" (`textMuted`); "Coloca todas las palabras";
+  "Comprobar" (shared with the typing games); "Pista"; the accessibility labels above. Every string goes through i18n,
+  with `{{placeholders}}`.
+- **Build**, in three pull requests after this spec: (1) the pure round in `src/features/games/build-sentence/round.ts`
+  (splitting, shuffling, checking, the hint, which words qualify), unit-tested; (2) the word-order data
+  (`word-order.txt`, the build step, the column and its migration); (3) the board, the game definition, the registry
+  line, the Spanish strings, `CLAUDE.md`'s list of games, and screenshots and a 60 fps check from the A22 5G. The first
+  pack's review can land in pieces: only the checked examples are used, so a few dozen are enough to try (3) on the
+  phone.
 
 ### Contrarreloj (timed practice; decided by Lars, 29 November 2026; built; the Recarga values are first guesses)
 
