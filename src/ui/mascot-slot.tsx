@@ -26,7 +26,7 @@ import {
 } from 'react-native-reanimated';
 
 import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
-import { mascotArtwork, transitionTo } from './mascot-poses';
+import { frameAt, mascotArtwork, transitionTo } from './mascot-poses';
 import type { MascotFraming, MascotPose, Transition } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
 import { useTheme } from './theme';
@@ -214,38 +214,39 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   // Time, in ms, since the plan began. The frame is worked out from it, so segments chain with no jump between them.
   const clock = useSharedValue(0);
   const frame = useDerivedValue(() => {
-    const { steps, loop } = plan.value;
+    const { loop } = plan.value;
     if (reduceMotion || stopped.value) return Math.round((loop.from + loop.to) / 2);
-    let ms = clock.value;
-    for (const step of steps) {
-      const length = ((step.to - step.from) / fps) * 1000;
-      if (ms < length) return step.from + (ms / 1000) * fps;
-      ms -= length;
-    }
-    return loop.from + (ms / 1000) * fps;
+    return frameAt(plan.value, clock.value, fps);
   });
-  // The pose the plan leads to. A ref, not state: nothing is drawn from it.
-  const target = useRef<MascotPose | null>(null);
+  // The plan and the pose it leads to, as the JS side knows them. Refs, not state: nothing is drawn from them. They are
+  // read instead of the shared value because `plan.get()` right after `plan.set()` still returns the old plan: a set reaches
+  // the UI thread a moment later (found on a device, 6 December 2026).
+  const current = useRef<{ pose: MascotPose; plan: Transition } | null>(null);
 
   useEffect(() => {
     if (animation === null) return;
     // On a change of pose, work out the way from wherever she is; otherwise the plan stands (and restarts, as it does
     // when reduce motion is switched).
-    if (target.current !== null && target.current !== pose) plan.set(transitionTo(art, frame.get(), pose));
-    else if (target.current === null) plan.set({ steps: [], loop: art.segments[pose] });
-    target.current = pose;
+    const previous = current.current;
+    const next: Transition =
+      previous === null
+        ? { steps: [], loop: art.segments[pose] }
+        : previous.pose === pose
+          ? previous.plan
+          : transitionTo(art, frameAt(previous.plan, clock.get(), fps), pose);
+    current.current = { pose, plan: next };
+    plan.set(next);
     if (reduceMotion) return;
-    const { steps, loop } = plan.get();
-    const lead = steps.reduce((total, step) => total + ((step.to - step.from) / fps) * 1000, 0);
+    const lead = next.steps.reduce((total, step) => total + ((step.to - step.from) / fps) * 1000, 0);
     // A loop's last frame is its first, so it runs `from` to `to - 1` and starts again without showing either twice.
-    const loopMs = ((loop.to - 1 - loop.from) / fps) * 1000;
+    const loopMs = ((next.loop.to - 1 - next.loop.from) / fps) * 1000;
     const looping = withRepeat(withTiming(lead + loopMs, { duration: loopMs, easing: Easing.linear }), -1);
     clock.set(0);
     clock.set(
       lead === 0 ? looping : withSequence(withTiming(lead, { duration: lead, easing: Easing.linear }), looping),
     );
     return () => cancelAnimation(clock);
-  }, [pose, reduceMotion, animation, art, plan, clock, frame, fps]);
+  }, [pose, reduceMotion, animation, art, plan, clock, fps]);
 
   return (
     <Canvas
