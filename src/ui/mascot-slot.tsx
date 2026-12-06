@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   Blur,
   Canvas,
@@ -21,12 +21,13 @@ import {
   useReducedMotion,
   useSharedValue,
   withRepeat,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
 import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
-import { mascotArtwork } from './mascot-poses';
-import type { MascotFraming, MascotPose } from './mascot-poses';
+import { mascotArtwork, transitionTo } from './mascot-poses';
+import type { MascotFraming, MascotPose, Transition } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
 import { useTheme } from './theme';
 import { useFrameWatchdog } from './use-frame-watchdog';
@@ -193,8 +194,10 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
 /**
  * The mascot's fixed-size frame (design/DESIGN.md §10, §11): Lyra playing one of her poses on a loop. The smallest size
  * (48dp) shows only her head. She is a Lottie file played by Skia on the UI thread; it stops if frames average over
- * 22 ms (§6), and with reduce motion she holds the middle of the pose. If the art cannot be read, the slot falls back to
- * a Dominada word's star, as before her art existed. Decoration, so a screen reader skips it.
+ * 22 ms (§6), and with reduce motion she holds the middle of the pose. A change of pose is never a cut or a blend: the art
+ * has, for every pose, a way in from rest and a way out to rest, and she plays what is playing to its end, leaves it,
+ * and enters the next (`transitionTo`). If the art cannot be read, the slot falls back to a Dominada word's star, as
+ * before her art existed. Decoration, so a screen reader skips it.
  */
 export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {
   const { colors, size } = useTheme();
@@ -202,22 +205,47 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);
-  const { from, to } = art.segments[pose];
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
-  const clock = useSharedValue(from);
-  const held = Math.round((from + to) / 2);
-  const frame = useDerivedValue(() => (reduceMotion || stopped.value ? held : clock.value));
+
+  // What she plays now: the steps to the pose, then its loop. A shared value, so the UI thread reads it without React.
+  const plan = useSharedValue<Transition>({ steps: [], loop: art.segments[pose] });
+  const fps = art.fps;
+  // Time, in ms, since the plan began. The frame is worked out from it, so segments chain with no jump between them.
+  const clock = useSharedValue(0);
+  const frame = useDerivedValue(() => {
+    const { steps, loop } = plan.value;
+    if (reduceMotion || stopped.value) return Math.round((loop.from + loop.to) / 2);
+    let ms = clock.value;
+    for (const step of steps) {
+      const length = ((step.to - step.from) / fps) * 1000;
+      if (ms < length) return step.from + (ms / 1000) * fps;
+      ms -= length;
+    }
+    return loop.from + (ms / 1000) * fps;
+  });
+  // The pose the plan leads to. A ref, not state: nothing is drawn from it.
+  const target = useRef<MascotPose | null>(null);
 
   useEffect(() => {
-    if (reduceMotion || animation === null) return;
-    clock.set(from);
-    // The last frame of a segment is the first of the next pose, so a loop ends one frame short of it.
+    if (animation === null) return;
+    // On a change of pose, work out the way from wherever she is; otherwise the plan stands (and restarts, as it does
+    // when reduce motion is switched).
+    if (target.current !== null && target.current !== pose) plan.set(transitionTo(art, frame.get(), pose));
+    else if (target.current === null) plan.set({ steps: [], loop: art.segments[pose] });
+    target.current = pose;
+    if (reduceMotion) return;
+    const { steps, loop } = plan.get();
+    const lead = steps.reduce((total, step) => total + ((step.to - step.from) / fps) * 1000, 0);
+    // A loop's last frame is its first, so it runs `from` to `to - 1` and starts again without showing either twice.
+    const loopMs = ((loop.to - 1 - loop.from) / fps) * 1000;
+    const looping = withRepeat(withTiming(lead + loopMs, { duration: loopMs, easing: Easing.linear }), -1);
+    clock.set(0);
     clock.set(
-      withRepeat(withTiming(to - 1, { duration: ((to - 1 - from) / art.fps) * 1000, easing: Easing.linear }), -1),
+      lead === 0 ? looping : withSequence(withTiming(lead, { duration: lead, easing: Easing.linear }), looping),
     );
     return () => cancelAnimation(clock);
-  }, [reduceMotion, animation, clock, from, to, art.fps]);
+  }, [pose, reduceMotion, animation, art, plan, clock, frame, fps]);
 
   return (
     <Canvas
@@ -235,21 +263,19 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
             flat
           />
         </Group>
+      ) : avatar ? (
+        <AvatarLayers
+          side={side}
+          art={art}
+          animation={animation}
+          frame={frame}
+          glowColor={colors.primary}
+          rimColor={colors.starLearning}
+        />
       ) : (
-        avatar ? (
-          <AvatarLayers
-            side={side}
-            art={art}
-            animation={animation}
-            frame={frame}
-            glowColor={colors.primary}
-            rimColor={colors.starLearning}
-          />
-        ) : (
-          <Group transform={[{ scale: side / art.side }]}>
-            <Skottie animation={animation} frame={frame} />
-          </Group>
-        )
+        <Group transform={[{ scale: side / art.side }]}>
+          <Skottie animation={animation} frame={frame} />
+        </Group>
       )}
     </Canvas>
   );

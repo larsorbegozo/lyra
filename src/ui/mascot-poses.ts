@@ -23,6 +23,9 @@ export interface MascotSegment {
   to: number;
 }
 
+/** Where a pose's frames are, one segment each (see `tooling/mascot/build.py`). */
+export type MascotSegments = Record<MascotPose, MascotSegment>;
+
 export interface MascotArtwork {
   /** The Lottie document, ready for Skottie. */
   json: string;
@@ -30,7 +33,15 @@ export interface MascotArtwork {
   fps: number;
   /** Square side of the composition: the animation draws at this size until scaled. */
   side: number;
-  segments: Record<MascotPose, MascotSegment>;
+  /**
+   * Each pose's loop. Its last frame is an exact copy of its first, so playing from `from` to `to - 1` and starting again
+   * is seamless. `idle` is the rest: her first frame is the one every pose enters from and leaves to.
+   */
+  segments: MascotSegments;
+  /** Plays once, from rest to the first frame of the pose's loop. None for `idle`. */
+  enters: Partial<MascotSegments>;
+  /** Plays once, from the pose's loop's first frame back to rest. None for `idle`. */
+  leaves: Partial<MascotSegments>;
 }
 
 interface Marker {
@@ -52,13 +63,21 @@ export function readArtwork(file: unknown): MascotArtwork {
     throw new Error('Mascot art must be a square Lottie with a frame rate');
   }
   const markers = Array.isArray(doc.markers) ? doc.markers.filter(isMarker) : [];
-  const segments = {} as Record<MascotPose, MascotSegment>;
+  const segmentOf = (cm: string) => {
+    const marker = markers.find((m) => m.cm === cm);
+    if (!marker || marker.dr <= 1) throw new Error(`Mascot art has no marker "${cm}"`);
+    return { from: marker.tm, to: marker.tm + marker.dr };
+  };
+  const segments = {} as MascotSegments;
+  const enters: Partial<MascotSegments> = {};
+  const leaves: Partial<MascotSegments> = {};
   for (const pose of MASCOT_POSES) {
-    const marker = markers.find((m) => m.cm === pose);
-    if (!marker || marker.dr <= 1) throw new Error(`Mascot art has no marker for the pose "${pose}"`);
-    segments[pose] = { from: marker.tm, to: marker.tm + marker.dr };
+    segments[pose] = segmentOf(pose);
+    if (pose === 'idle') continue;
+    enters[pose] = segmentOf(`${pose}:in`);
+    leaves[pose] = segmentOf(`${pose}:out`);
   }
-  return { json: JSON.stringify(file), fps: doc.fr, side: doc.w, segments };
+  return { json: JSON.stringify(file), fps: doc.fr, side: doc.w, segments, enters, leaves };
 }
 
 const artwork: Record<MascotFraming, MascotArtwork> = {
@@ -68,4 +87,44 @@ const artwork: Record<MascotFraming, MascotArtwork> = {
 
 export function mascotArtwork(framing: MascotFraming): MascotArtwork {
   return artwork[framing];
+}
+
+/** Frames `from` to `to` played in order, at the art's frame rate. */
+export interface PlayStep {
+  from: number;
+  to: number;
+}
+
+export interface Transition {
+  /** What to play first: out of where she is, back to rest, and into the new pose. */
+  steps: PlayStep[];
+  /** What loops once the steps are done. */
+  loop: MascotSegment;
+}
+
+const lastFrame = (segment: MascotSegment): PlayStep => ({ from: segment.from, to: segment.to - 1 });
+
+/**
+ * How she gets to `target` from `frame` without a cut. Every segment ends on the frame the next one starts on, so playing
+ * them back to back is seamless: finish what is playing (a loop is left at its end, where it is back at the frame the
+ * pose's way out starts from), leave the pose, and enter the new one. Pure, so it is tested in plain Node.
+ */
+export function transitionTo(art: MascotArtwork, frame: number, target: MascotPose): Transition {
+  const steps: PlayStep[] = [];
+  const within = (segment: MascotSegment | undefined) => segment !== undefined && frame >= segment.from && frame < segment.to;
+  for (const pose of MASCOT_POSES) {
+    const loop = art.segments[pose];
+    const enter = art.enters[pose];
+    const leave = art.leaves[pose];
+    if (within(loop) || within(enter)) {
+      // Straight from the end of what is playing: the first frame of a loop is also its last.
+      steps.push({ from: frame, to: lastFrame(within(loop) ? loop : (enter as MascotSegment)).to });
+      if (leave) steps.push(lastFrame(leave));
+    } else if (within(leave)) {
+      steps.push({ from: frame, to: lastFrame(leave as MascotSegment).to });
+    }
+  }
+  const enter = art.enters[target];
+  if (enter) steps.push(lastFrame(enter));
+  return { steps: steps.filter((step) => step.to > step.from), loop: art.segments[target] };
 }
