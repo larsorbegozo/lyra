@@ -231,7 +231,7 @@ describe('HomeScreen', () => {
     // The calm card says it, so the goal line gives the count.
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
     expect(screen.getByText('Meta: 10 de 10')).toBeOnTheScreen();
-    expect(screen.getByText('“¡Buen trabajo hoy!”')).toBeOnTheScreen();
+    expect(screen.getByText('“Meta cumplida. Lo demás es extra.”')).toBeOnTheScreen();
     // Only the lit card pulses.
     expect(rings()).toHaveLength(0);
     await fireEvent.press(screen.getByRole('button', { name: /^Otra sesión, Quedan \d+ / }));

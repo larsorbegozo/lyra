@@ -1110,7 +1110,7 @@ Inicio in the middle (§13).
   tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws
   her silhouette without the effect layers, so the question mark gets no edge light. Her line
   follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
-  nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, "¡Buen trabajo hoy!"; nothing due, "Todo al día.
+  nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, a short rotation ("Meta cumplida. Lo demás es extra."); right after a finished session she celebrates for 10 s (`duration.lyraCelebrates`) saying "¡Buen trabajo hoy!", then settles; nothing due, "Todo al día.
   A descansar." No line while the counts load or if they fail. Until the art
   exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
   Home no longer opens a group: Palabras (§14 Learn) is the way there.

@@ -124,7 +124,7 @@ function HomeContent() {
           {t('app.tagline')}
         </ThemedText>
       </View>
-      <HomeGreeting day={day} />
+      <HomeGreeting day={day} answered={today.status === 'ready' ? today.data.answered : null} />
     </>
   );
 
