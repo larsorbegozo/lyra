@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 import { parsePack } from '@/core/packs';
 import type { Pack } from '@/core/packs';
@@ -7,7 +8,7 @@ import { migrate } from '@/data/migrate';
 import { createTestDatabase } from '@/data/test-database';
 import { splitExample } from '@/features/games/complete-sentence/round';
 
-import { buildPack, bundledAudioModule, examplesTable, packFolders } from './scripts/pack-source.cjs';
+import { buildPack, bundledAudioModule, examplesTable, packFolders, readWordOrders } from './scripts/pack-source.cjs';
 
 // Runs from the repository root (npm test). Every pack in content/packs must be valid and must match its sources.
 const PACKS_DIR = 'content/packs';
@@ -141,5 +142,30 @@ describe('en-es pack', () => {
     for (const word of pack.words) {
       if (word.hint !== undefined) expect(word.hint).toMatch(/^\p{Lu}/u);
     }
+  });
+});
+
+describe('word-order.txt', () => {
+  const fileWith = (text: string): string => {
+    const path = `${mkdtempSync(`${tmpdir()}/word-order-`)}/word-order.txt`;
+    writeFileSync(path, text);
+    return path;
+  };
+
+  it('reads each checked example, skipping comments and blank lines', () => {
+    const orders = readWordOrders(fileWith('# checked\nen-es.stand | free\n\nen-es.man | one\n'));
+    expect([...orders]).toEqual([
+      ['en-es.stand', 'free'],
+      ['en-es.man', 'one'],
+    ]);
+  });
+
+  it('checks nothing when the file is missing', () => {
+    expect(readWordOrders(`${tmpdir()}/no-such-folder/word-order.txt`).size).toBe(0);
+  });
+
+  it('refuses an unknown verdict and a word checked twice', () => {
+    expect(() => readWordOrders(fileWith('en-es.man | two\n'))).toThrow('word-order.txt line 1: expected');
+    expect(() => readWordOrders(fileWith('en-es.man | one\nen-es.man | free\n'))).toThrow('line 2: "en-es.man" is already checked');
   });
 });

@@ -1,0 +1,5 @@
+# Examples of the en-es pack whose word order a person has checked, for Ordena la frase (design/DESIGN.md §14).
+# One per line:  word id | one   (its words go in only one right order)
+#                word id | free  (they also go in another: "Please stand here" / "Stand here, please")
+# A word not listed has not been checked, and the game never builds its example (docs/ARCHITECTURE.md, Example word order).
+# Checking an example means reading it as a learner would: could the same tiles make another correct sentence?

@@ -93,6 +93,24 @@ function readDefinitions(definitionsPath) {
 }
 
 /**
+ * One checked example per line: `word id | one` when its words go in only one right order, `word id | free` when they
+ * also go in another (docs/ARCHITECTURE.md, Example word order). `#` at the start of a line is a comment. The file is
+ * optional and need not cover every word: a word not listed has not been checked.
+ */
+function readWordOrders(wordOrdersPath) {
+  const orders = new Map();
+  eachLine(wordOrdersPath, (line, where) => {
+    const [id, order, ...extra] = line.split(' | ').map((part) => part.trim());
+    if (!id || !['one', 'free'].includes(order) || extra.length > 0) {
+      throw new Error(`${where}: expected "word id | one" or "word id | free"`);
+    }
+    if (orders.has(id)) throw new Error(`${where}: "${id}" is already checked`);
+    orders.set(id, order);
+  });
+  return orders;
+}
+
+/**
  * One group per line of terms that sound the same: `term | term`. `#` at the start of a line is a comment. The file is
  * optional. Returns term -> the other terms of its group.
  */
@@ -159,6 +177,7 @@ function buildPack(packDir) {
   const entries = readEntries(join(packDir, 'glosses.txt'));
   const examples = readExamples(join(packDir, 'examples.txt'));
   const definitions = readDefinitions(join(packDir, 'definitions.txt'));
+  const wordOrders = readWordOrders(join(packDir, 'word-order.txt'));
 
   for (const { term } of entries) {
     if (!ranks.has(term)) throw new Error(`"${term}" is not in ${wordList}, so its license is unknown. Remove it.`);
@@ -177,6 +196,7 @@ function buildPack(packDir) {
       // How the word is named on its own, from a template per part of speech in pack.meta.json ("to {term}").
       const citationForm = citationForms[partOfSpeech]?.replace('{term}', term);
       const definition = definitions.get(id);
+      const exampleOrder = wordOrders.get(id);
       return {
         id,
         term,
@@ -186,13 +206,14 @@ function buildPack(packDir) {
         ...(partOfSpeech ? { partOfSpeech } : {}),
         ...(citationForm ? { citationForm } : {}),
         ...example,
+        ...(exampleOrder ? { exampleOrder } : {}),
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
         ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),
       };
     });
 
   const wordIds = new Set(words.map((word) => word.id));
-  for (const [file, byId] of [['examples.txt', examples], ['definitions.txt', definitions]]) {
+  for (const [file, byId] of [['examples.txt', examples], ['definitions.txt', definitions], ['word-order.txt', wordOrders]]) {
     for (const id of byId.keys()) {
       if (!wordIds.has(id)) throw new Error(`${file}: "${id}" is not a word of this pack`);
     }
@@ -284,4 +305,4 @@ function bundledAudioModule(packsDir) {
   ].join('\n');
 }
 
-module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders, readEntries, readWordRanks };
+module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders, readEntries, readWordOrders, readWordRanks };

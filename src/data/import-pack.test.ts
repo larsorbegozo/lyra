@@ -5,6 +5,7 @@ import { importPack } from './import-pack';
 import { migrate } from './migrate';
 import type { SqlDatabase } from './sql-database';
 import { createTestDatabase } from './test-database';
+import { listWords } from './word-repository';
 
 const NOW = new Date('2026-02-01T09:00:00.000Z');
 const LATER = new Date('2026-03-01T09:00:00.000Z');
@@ -208,6 +209,21 @@ describe('importPack', () => {
     });
     await importPack(db, v3, LATER);
     expect((await hints()).map((r) => r.hint)).toEqual([null, null]);
+  });
+
+  it('stores the checked order of an example, and changes it with a newer version', async () => {
+    const db = await freshDatabase();
+    const withOrder = (version: number, exampleOrder: string) =>
+      pack({ version, words: [{ ...STARTER_WORDS[0], exampleOrder }, STARTER_WORDS[1]] });
+    const orders = async () => (await listWords(db, 10)).map((word) => [word.id, word.exampleOrder]);
+
+    await importPack(db, withOrder(1, 'one'), NOW);
+    expect(await orders()).toEqual([
+      ['w-cat', 'one'],
+      ['w-dog', null],
+    ]);
+    await importPack(db, withOrder(2, 'free'), LATER);
+    expect((await orders())[0]).toEqual(['w-cat', 'free']);
   });
 
   it('adds recordings to words already installed when a newer version brings them, and keeps the word ids', async () => {

@@ -6,22 +6,9 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { SessionResults } from './session-results';
 import type { SessionSummary } from './session-summary';
+import { testWord } from './test-words';
 
-const word = (id: string): StoredWord => ({
-  id,
-  term: id,
-  translations: ['x'],
-  hint: null,
-  definition: null,
-  example: null,
-  exampleTranslation: null,
-  audio: null,
-  exampleAudio: null,
-  exampleSlowAudio: null,
-  soundsLike: [], partOfSpeech: null, citationForm: null,
-  packId: 'en:es',
-  chapterId: 'c',
-});
+const word = (id: string): StoredWord => ({ ...testWord(id, id, ['x']), chapterId: 'c' });
 
 const NEW: StarLook = { state: 'new', due: false };
 const LEARNING: StarLook = { state: 'learning', due: false };

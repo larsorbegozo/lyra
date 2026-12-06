@@ -1,5 +1,5 @@
-import { PARTS_OF_SPEECH } from '@/core/packs/types';
-import type { PartOfSpeech } from '@/core/packs/types';
+import { EXAMPLE_ORDERS, PARTS_OF_SPEECH } from '@/core/packs/types';
+import type { ExampleOrder, PartOfSpeech } from '@/core/packs/types';
 import { parseSources } from '@/core/packs';
 import type { PackSource } from '@/core/packs';
 
@@ -18,6 +18,8 @@ export interface StoredWord {
   definition: string | null;
   example: string | null;
   exampleTranslation: string | null;
+  /** How many right orders a person found for the example's words, or null when nobody has checked. */
+  exampleOrder: ExampleOrder | null;
   /** Recording of the term, relative to the word's pack, or null when the pack has none. */
   audio: string | null;
   /** Recording of the example sentence, relative to the word's pack, or null. */
@@ -45,6 +47,7 @@ interface WordRow {
   definition: string | null;
   example: string | null;
   example_translation: string | null;
+  example_order: string | null;
   audio_uri: string | null;
   example_audio_uri: string | null;
   example_slow_audio_uri: string | null;
@@ -98,7 +101,7 @@ export async function countWords(db: SqlDatabase): Promise<number> {
 }
 
 const WORD_COLUMNS =
-  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form, example_slow_audio_uri, definition';
+  'id, term, translations, hint, example, example_translation, audio_uri, example_audio_uri, sounds_like, pack_id, chapter_id, part_of_speech, citation_form, example_slow_audio_uri, definition, example_order';
 
 function wordFromRow(row: WordRow): StoredWord {
   return {
@@ -111,6 +114,8 @@ function wordFromRow(row: WordRow): StoredWord {
     definition: row.definition,
     example: row.example,
     exampleTranslation: row.example_translation,
+    // An order this version does not know reads as unchecked: the game then leaves the example alone.
+    exampleOrder: EXAMPLE_ORDERS.find((order) => order === row.example_order) ?? null,
     audio: row.audio_uri,
     exampleAudio: row.example_audio_uri,
     exampleSlowAudio: row.example_slow_audio_uri,
