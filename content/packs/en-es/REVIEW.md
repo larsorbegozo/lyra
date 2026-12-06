@@ -194,7 +194,9 @@ Drafted by Claude for Elige la palabra (`definitions.txt`). Lars read all 50 in 
 
 ## Word order of the examples (6 December 2026, pack version 19)
 
-For Ordena la frase (`word-order.txt`). Claude proposed a verdict for each example (`one` or `free`) in the review sheet,
-and Lars reviewed the column. 581 verdicts are in the file: 397 `one` examples can be built from 3 to 8 tiles, so those
-are what the game can use. The 16 words whose English example Lars replaced in the same sheet have no verdict yet: it
-was about a sentence that is not in the pack, so they come with the review of the changed examples.
+For Ordena la frase (`word-order.txt`): whether the English tiles of an example go in only one right order (`one`) or
+also in another (`free`). Claude judged each example as English, leaning to `free` when unsure, since an unused example
+costs nothing and a wrong `one` marks a correct sentence wrong. 580 verdicts: 417 `one` and 163 `free`; 417 of the `one`
+have 3 to 8 words, so those are what the game can use. **Not yet reviewed by a person on the English side:** Lars's
+pass over the review sheet judged the Spanish sentence, so it was not used. The 16 words whose English example Lars
+replaced in the sheet have no verdict until the changed examples are applied.
