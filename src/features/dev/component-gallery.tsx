@@ -204,6 +204,9 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
             <MascotSlot key={pose} size="md" pose={pose} />
           ))}
         </View>
+        <NightSky style={styles.sky}>
+          <MascotSlot size="home" pose="curious" avatar />
+        </NightSky>
 
         <ThemedText variant="title">{t('dev.stars')}</ThemedText>
         <ThemedText variant="caption" color="textMuted">

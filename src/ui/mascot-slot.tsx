@@ -21,8 +21,11 @@ import { useFrameWatchdog } from './use-frame-watchdog';
 /** The width of a Dominada word's star as `StarMark` draws it, in its own dp (design/DESIGN.md §9). */
 const STAR_WIDTH = 20;
 
-/** How much of the slot the head takes on Home, so it sits inside the part of the disc that is still solid. */
-const AVATAR_ART = 0.78;
+/**
+ * The head is drawn at the slot's full size and pushed down by this share of it: her neck then leaves through the bottom,
+ * where the fade is already transparent, instead of ending in a flat cut inside the glow.
+ */
+const AVATAR_DROP = 0.1;
 /** The violet is solid up to this share of the radius and then dissolves, along a smooth curve, into the night. */
 const AVATAR_SOLID = 0.42;
 const AVATAR_FADE = fadeStops(16, AVATAR_SOLID);
@@ -100,7 +103,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
           <Group
             transform={
               avatar
-                ? [{ translateX: (side * (1 - AVATAR_ART)) / 2 }, { translateY: (side * (1 - AVATAR_ART)) / 2 }, { scale: (side * AVATAR_ART) / art.side }]
+                ? [{ translateY: side * AVATAR_DROP }, { scale: side / art.side }]
                 : [{ scale: side / art.side }]
             }
           >
