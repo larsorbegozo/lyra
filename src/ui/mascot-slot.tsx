@@ -30,7 +30,7 @@ function animationOf(framing: MascotFraming) {
 }
 
 interface MascotSlotProps {
-  size: 'sm' | 'md' | 'lg';
+  size: 'sm' | 'md' | 'lg' | 'home';
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
   /**
@@ -49,7 +49,7 @@ interface MascotSlotProps {
  */
 export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {
   const { colors, size } = useTheme();
-  const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg }[slot];
+  const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg, home: size.mascotHome }[slot];
   const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);

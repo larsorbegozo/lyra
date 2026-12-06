@@ -840,7 +840,7 @@ every state with real pack words, in light and dark.
 - **Constellation:** the Skia view from §9, with no background of its own (it draws on whatever sky it sits on, with its
   category glow), in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
   mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
-- **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a Dominada
+- **MascotSlot:** fixed-size frame (48, 96 or 200dp, and 150dp for Home) that shows a mascot pose or the placeholder, a Dominada
   word's star (§10). Decoration: screen readers skip it. It takes a pose once there is art to choose from.
 
 ## 12. Libraries this design needs
@@ -1095,7 +1095,7 @@ card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side
 Inicio in the middle (§13).
 
 - **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotLg`) as her head on a round
+  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 150dp) as her head on a round
   `primary` disc (`avatar`; the violet of the app icon: the whole dog came out too small and her dark coat vanished into the
   night; Lars, 6 December 2026), centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
   centered, `radiusXl`). Her line

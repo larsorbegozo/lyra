@@ -48,7 +48,7 @@ export function HomeGreeting({ day }: { day: HomeDay }) {
   const key = greetingKey(day);
   return (
     <View style={styles.column}>
-      <MascotSlot size="lg" pose={poseOf(day)} avatar />
+      <MascotSlot size="home" pose={poseOf(day)} avatar />
       {key !== null && (
         <View style={[styles.bubble, { backgroundColor: colors.starlight, borderRadius: radius.xl }]}>
           <ThemedText variant="bodyStrong" color="sky" style={styles.line}>
@@ -61,7 +61,7 @@ export function HomeGreeting({ day }: { day: HomeDay }) {
 }
 
 const styles = StyleSheet.create({
-  column: { alignItems: 'center', gap: space.s3, minHeight: size.mascotLg },
+  column: { alignItems: 'center', gap: space.s3, minHeight: size.mascotHome },
   bubble: { paddingHorizontal: space.s4, paddingVertical: space.s3, maxWidth: '100%' },
   line: { textAlign: 'center' },
 });

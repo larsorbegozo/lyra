@@ -60,6 +60,8 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
+  /** Lyra's head at the top of Home: three quarters of `mascotLg`, so the Aprender card stays near the top. */
+  mascotHome: 150,
 } as const;
 
 /** From this system font scale on, what sits side by side (tiles, cards, answers) stacks, so no word is split. */
