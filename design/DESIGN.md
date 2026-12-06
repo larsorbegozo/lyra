@@ -1298,8 +1298,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
   **Completa la frase** (the example with the word blanked, four words), both recognition and both for any language pair.
   Which game serves which item is in each game's section below; the registry's order is the order of preference.
   Escribe la palabra and Escucha y elige joined later (26 November 2026), and Escucha y escribe after them (decided
-  and built 2 December 2026), then Elige la palabra (3 December 2026). Ordena la frase is specified (6 December 2026)
-  and not built yet.
+  and built 2 December 2026), then Elige la palabra (3 December 2026). Ordena la frase followed (decided 6 December 2026; built, phone check pending).
 - New words are introduced on a GameCard (word, translation, audio, example) before their first game. A check of a
   word before the learner's start point shows it only after a wrong answer (§14, Prueba de nivel).
 - **Mistakes:** the correct answer is shown plainly with audio. The word comes back later in the same session in an easier
@@ -1491,7 +1490,7 @@ A22 5G at the largest font size.
   keyboard following and feedback become one typing board that each game gives its prompt (the translation, or the
   `AudioButton`) and its alternatives with their notice. Never a copy of `type-word-board.tsx`.
 
-### Ordena la frase (seventh game; decided by Lars, 6 December 2026; spec only, not built)
+### Ordena la frase (seventh game; decided by Lars, 6 December 2026; built, phone check pending)
 
 Sentence building, one word per round: the word's example sentence in the target language, cut into shuffled tiles, to
 be put back in order with the example's translation as the clue. It puts a known word back into a whole sentence, which
@@ -1579,6 +1578,8 @@ push "Comprobar" off it.
   ships); the prompt above the translation, "Ordena la frase:" (`textMuted`); "Coloca todas las palabras";
   "Comprobar" (shared with the typing games); "Pista"; the accessibility labels above. Every string goes through i18n,
   with `{{placeholders}}`.
+- **Built first version:** a tapped tile moves at once (no flight yet; a right line pops from left to right, a wrong one
+  shakes). The flight of a tile between the bank and the line, and the 60 fps check on the A22 5G, are still to do.
 - **Build**, in three pull requests after this spec: (1) the pure round in `src/features/games/build-sentence/round.ts`
   (splitting, shuffling, checking, the hint, which words qualify), unit-tested; (2) the word-order data
   (`word-order.txt`, the build step, the column and its migration); (3) the board, the game definition, the registry

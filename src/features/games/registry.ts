@@ -1,3 +1,4 @@
+import { buildSentence } from './build-sentence/game';
 import { chooseMeaning } from './choose-meaning/game';
 import { completeSentence } from './complete-sentence/game';
 import { definitionChoose } from './definition-choose/game';
@@ -19,6 +20,7 @@ export const GAMES: readonly Game[] = [
   typeWord,
   chooseMeaning,
   definitionChoose,
+  buildSentence,
   completeSentence,
   wordMatch,
 ];
