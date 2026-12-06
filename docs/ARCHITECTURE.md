@@ -120,7 +120,7 @@ longer be opened (another device, a double tap) the list is read again. The sess
 comparing the keys held before the session and after it (`PartsSky.keys`, read with the sky the results already
 compare; `SessionSummary.keysEarned`). The group screen's button spends a free pick too while one is left.
 
-Home's sky card and the session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
+The session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
 `src/features/constellation/parts-sky.ts`): of the open parts not finished, the one holding the word most recently taught
 (quick checks aside), else the first of them, else the last open part.
 

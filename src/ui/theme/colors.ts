@@ -115,8 +115,8 @@ export const darkPalette: Palette = {
  */
 export const horizon = {
   light: {
-    colors: [lightPalette.sky, '#2C2566', '#5446B0', '#A59BE6', '#E6E1F7', lightPalette.background],
-    positions: [0.66, 0.73, 0.8, 0.88, 0.95, 1],
+    colors: [lightPalette.sky, '#2C2566', '#2C2566', '#8D83D8', lightPalette.background, lightPalette.background],
+    positions: [0.66, 0.73, 0.81, 0.865, 0.915, 1],
   },
   dark: {
     colors: [darkPalette.sky, '#1B1648', '#3D2F94', '#2A2268', darkPalette.background],

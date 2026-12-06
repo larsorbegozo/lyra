@@ -60,6 +60,10 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
+  /** The square Lyra's glow fills at the top of Home; her head takes a little over three fifths of it (162dp). */
+  mascotHome: 260,
+  /** How far the glow reaches over what is above and below it on Home: it is see-through at its edges, so it costs no room. */
+  mascotHomeOverlap: 30,
 } as const;
 
 /** From this system font scale on, what sits side by side (tiles, cards, answers) stacks, so no word is split. */

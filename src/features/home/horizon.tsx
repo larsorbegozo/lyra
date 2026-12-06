@@ -28,7 +28,7 @@ interface HorizonProps {
 }
 
 /**
- * The top of Home (design/DESIGN.md §2, the horizon): the header and the constellation on a night band that turns into
+ * The top of Home (design/DESIGN.md §2, the horizon): the header and Lyra on a night band that turns into
  * the page under it through violet. It scrolls with them, and everything in it takes the dark palette.
  */
 export function Horizon(props: HorizonProps) {
@@ -98,7 +98,8 @@ function Backdrop({ stops, top, width, height, night }: BackdropProps) {
 }
 
 const styles = StyleSheet.create({
-  // The margin sets the lit card lower on the gradient: clear of the dark violet in light mode, on the glow in dark.
-  content: { gap: space.s6, marginBottom: space.s9 },
+  // The margin sets the lit card lower on the gradient: clear of the dark violet in light mode, on the glow in dark. It was
+  // `space.s9` until Lyra's glow arrived (6 December 2026); `space.s5` keeps both, with the card a little higher.
+  content: { gap: space.s6, marginBottom: space.s5 },
   backdrop: { position: 'absolute', left: -screenGutter },
 });

@@ -74,7 +74,13 @@
     "failed": "No se pudieron preparar tus palabras. Cierra la app y vuelve a abrirla."
   },
   "home": {
-    "skyOpen": "{{label}}. Toca para abrir el grupo.",
+    "lyra": {
+      "learn": "¿Aprendemos algo nuevo?",
+      "review": "¿Repasamos un poco?",
+      "reached": "¡Buen trabajo hoy!",
+      "clear": "Todo al día. A descansar.",
+      "said": "“{{line}}”"
+    },
     "learnTitle": "Aprender",
     "start": "Empezar",
     "counting": "Contando tus palabras…",

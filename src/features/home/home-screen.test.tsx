@@ -81,7 +81,7 @@ describe('HomeScreen', () => {
     expect(screen.getByText('2 flojas')).toBeOnTheScreen();
   });
 
-  it.each(['light', 'dark'] as const)('puts the brand and the sky on a night horizon in %s mode', async (scheme) => {
+  it.each(['light', 'dark'] as const)('puts the brand and Lyra on a night horizon in %s mode', async (scheme) => {
     await show(await database(true), scheme);
     expect(await horizonAfterLayout()).not.toBeNull();
   });
@@ -92,6 +92,7 @@ describe('HomeScreen', () => {
     // The number is drawn large, apart from its words.
     expect(screen.getByText('20', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(rings()).toHaveLength(2);
+    expect(screen.getByText('“¿Aprendemos algo nuevo?”')).toBeOnTheScreen();
     expect(screen.getByText(`${packSize} palabras en tu paquete`)).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 20 nuevas' }));
@@ -172,6 +173,17 @@ describe('HomeScreen', () => {
     expect(await screen.findByRole('button', { name: 'Empezar, 17 nuevas · 3 repasos' })).toBeOnTheScreen();
   });
 
+  it('has Lyra offer a review when no new word is waiting', async () => {
+    const db = await database(true);
+    await studyToday(db, 3, 3);
+    await db.runAsync('UPDATE words SET deleted_at = ? WHERE id NOT IN (SELECT word_id FROM cards)', [
+      new Date().toISOString(),
+    ]);
+    await db.runAsync('UPDATE cards SET due_at = ?', [new Date(0).toISOString()]);
+    await show(db);
+    expect(await screen.findByText('“¿Repasamos un poco?”')).toBeOnTheScreen();
+  });
+
   it('says there is nothing pending when no words are installed, and hides the pack size', async () => {
     await show(await database(false));
     expect(await screen.findByText('Nada pendiente por ahora.')).toBeOnTheScreen();
@@ -219,6 +231,7 @@ describe('HomeScreen', () => {
     // The calm card says it, so the goal line gives the count.
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
     expect(screen.getByText('Meta: 10 de 10')).toBeOnTheScreen();
+    expect(screen.getByText('“¡Buen trabajo hoy!”')).toBeOnTheScreen();
     // Only the lit card pulses.
     expect(rings()).toHaveLength(0);
     await fireEvent.press(screen.getByRole('button', { name: /^Otra sesión, Quedan \d+ / }));
@@ -236,6 +249,7 @@ describe('HomeScreen', () => {
     await show(db);
     expect(await screen.findByText('Nada pendiente por ahora.')).toBeOnTheScreen();
     expect(screen.getByText(/vuelven? \d+ repasos?$/)).toBeOnTheScreen();
+    expect(screen.getByText('“Todo al día. A descansar.”')).toBeOnTheScreen();
     expect(rings()).toHaveLength(0);
     expect(screen.queryByRole('button', { name: /^(Empezar|Otra sesión)/ })).toBeNull();
   });

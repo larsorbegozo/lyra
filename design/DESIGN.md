@@ -70,7 +70,7 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
 | `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
-| `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#5446B0` 80%, `#A59BE6` 88%, `#E6E1F7` 95%, `#FAF8F3` 100% | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
+| `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#2C2566` 81%, `#8D83D8` 86.5%, `#FAF8F3` 91.5%, `#FAF8F3` 100% (6 December 2026: the dark violet holds down to the Aprender card and the page is plain by the middle of it) | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
 | `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
 | `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
 | `starLearning` | `#B7A9FF` | `#B7A9FF` | Star of an Aprendiendo word, drawn on `sky` |
@@ -149,8 +149,8 @@ a sky card on paper:
 
 ### Home's horizon (30 November 2026)
 
-Home is not a night screen: only its top is night. A **night band** sits behind the header and the constellation, and the
-rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
+Home is not a night screen: only its top is night. A **night band** sits behind the header and Lyra (the constellation until
+3 December 2026), and the rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
 mode (the same day; both built).
 
 - The band **scrolls with the content** (decided by Lars): it is the top of the page, not a fixed backdrop. It is measured
@@ -163,15 +163,14 @@ mode (the same day; both built).
   - **Light:** night, indigo, violet, lavender, paper.
   - **Dark, "Aurora":** night, then a violet glow that lights up just before the Aprender card, then it fades into the
     dark `background`.
-- Everything in the band (header, chips, constellation, its caption) uses the dark palette. The status bar content is light;
-  in light mode it turns dark once the band has scrolled out from under it. The constellation's glow fades to nothing, so
-  it meets any sky without a seam. The pulse of the Aprender card (§14 Home) and the constellation's are the screen's
-  ambient animation.
+- Everything in the band (header, chips, brand, Lyra and her line) uses the dark palette. The status bar content is light;
+  in light mode it turns dark once the band has scrolled out from under it. The pulse of the Aprender card (§14 Home) is
+  the screen's ambient animation.
 - Everything under it (the Aprender card in its three states, the goal line, the tiles, what else Home shows) uses the
   **theme's palette** on `background`, with no star field. Light: `surface` cards, the plain tiles with `elevation1`, the
   lit card `primary` with its glow and pulse, the calm card `surface` with a 1dp `border`, the out card `surfaceSunken`.
   Dark: the same cards in the dark palette. The card's rules (§14 Home) do not change.
-- The Aprender card starts about 70dp under the constellation's caption, on the lavender end of the light gradient and on
+- The Aprender card starts about 70dp under Lyra, on the lavender end of the light gradient and on
   the violet of the dark one. Its glow and its white words set it apart there. In dark mode its edge against that violet is
   soft (`primary` on the glow is about 2.3 to 3:1), so the lit card relies on its fill, glow, pulse and white words, which
   are checked on the phone.
@@ -275,11 +274,11 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   one. Solid, heavy, rounded shapes in a single color on a 48dp grid, drawn by us and rendered with Skia. One per topic,
   chosen by the topic's data, so every language pair shares them. No letters or punctuation inside one (they would belong
   to a language), and never a four-pointed star, a key or a flame, which already mean something.
-- **App icon** (chosen by Lars, 30 November 2026): the splash's star (§14, Start-up) on `sky` (`#1C1A3A`), with a soft
-  gold halo and a few small stars, the same in both of the phone's modes. Android gets it in adaptive layers (the sky
-  behind, the star in front) and, for themed icons, the star's silhouette with a gap around its core; iOS and the web
-  favicon get it flat. `assets/images/draw-images.mjs` draws every one of these and the splash image: change the script,
-  not the PNGs.
+- **App icon** (Lars, 6 December 2026; it replaced the star he chose on 30 November): his drawing of Lyra's head, ears up
+  and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
+  foreground, padded to the safe zone, over a plain `#6F5CFF` background. Still the old star until redrawn from the new
+  art: the themed (monochrome) icon, the web favicon and the splash image. `draw-images.mjs` still draws the old icon
+  set, so it must not be run before it is updated.
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -423,8 +422,8 @@ Examples (es):
 The brand idea, and an honest map of what you know.
 
 - **A pack is a constellation.** A pack with more than 30 words is split into chapters of 10–30 words in its data; each
-  chapter is its own constellation, and the pack is a region of the sky. The Learn tab shows the whole sky; Home shows the
-  constellation you are working on.
+  chapter is its own constellation, and the pack is a region of the sky. The Learn tab shows the whole sky (Home showed the
+  constellation being worked on until 3 December 2026).
 - **A word is a star.** Its brightness comes from its derived FSRS state:
 
   | State | Star |
@@ -521,8 +520,8 @@ What was looked at and dismissed is a choice for this phone only (`local_setting
 the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
 
 **The language sky was taken out (decided by Lars, 2 December 2026).** The screen with one star per group, reached from
-Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now, and Home opens the group being
-studied. The key chip and the spend-a-key list (below) do not depend on it.
+Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now. The key chip and the spend-a-key
+list (below) do not depend on it.
 
 **Inside a group**
 
@@ -602,7 +601,7 @@ replaces the layout of "Inside a group" above; its key rules stay.
   una parte abierta para ganar una llave." when it is next in order, or "Cerrada. Las partes se abren en orden."
 - A group with studied words but no open part (only history from before parts existed) therefore has no Repasar here;
   its words still come up in Aprender and Home's Repaso.
-- Home's sky card and the session results draw the same preview (§14, Home and Session results).
+- The session results draw the same preview (§14, Session results).
 - Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
   at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
 
@@ -668,15 +667,15 @@ screen titled "Llaves", top to bottom:
 
 **Decided (Lars, 27 November 2026)**
 
-- Home's sky card and the session results show the **part being studied** (the language sky they were once opposed to was
-  taken out, 2 December 2026).
+- The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was
+  once opposed to was taken out on 2 December 2026).
 - The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
 
-**Home's sky card and the results show the part being studied** (built 28 November 2026): of the open parts not finished,
-the one with the word most recently taught, else the first of them, else the last open part. Redrawn on 2 December 2026
-as the preview of the group's screen (§9, "Inside a group, redesigned"): the part's small constellations from left to
-right, with a chip naming the group and the part. See §14, Home and Session results.
+**The results show the part being studied** (built 28 November 2026): of the open parts not finished, the one with the
+word most recently taught, else the first of them, else the last open part. Redrawn on 2 December 2026 as the preview of
+the group's screen (§9, "Inside a group, redesigned"): the part's small constellations from left to right, with a chip
+naming the group and the part. See §14, Session results. Home showed it too until 3 December 2026 (§14, Home).
 
 ## 10. The mascot: Lyra
 
@@ -684,8 +683,8 @@ Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars o
 live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
 is ready, and nothing waits on it.
 
-- **Where she appears:** onboarding, Misiones (§14), empty states, session results, streak and milestone moments, the
-  profile, loading longer than 1 s.
+- **Where she appears:** Home (since 3 December 2026, §14), onboarding, Misiones (§14), empty states, session results,
+  streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
 - Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
@@ -707,6 +706,14 @@ is ready, and nothing waits on it.
   the character centered and ~8% padding. Animation later, optional: Lottie JSON without expressions or image layers
   (Skottie plays it through Skia), ≤ 3 s loops, ≤ 100 KB each.
 - **Ownership:** a one-line note that Lars made it and grants Lyra the right to use it, for `assets/mascot/LICENSE.md`.
+- **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
+  dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
+  one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
+  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie, holds its middle frame with
+  reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner). Skottie cuts off whatever leaves the
+  512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
+  about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
+  `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
 
 ## 11. Components
 
@@ -836,7 +843,7 @@ every state with real pack words, in light and dark.
 - **Constellation:** the Skia view from §9, with no background of its own (it draws on whatever sky it sits on, with its
   category glow), in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
   mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
-- **MascotSlot:** fixed-size frame (48, 96 or 200dp) that shows a mascot pose or the placeholder, a Dominada
+- **MascotSlot:** fixed-size frame (48, 96 or 200dp, and 150dp for Home) that shows a mascot pose or the placeholder, a Dominada
   word's star (§10). Decoration: screen readers skip it. It takes a pose once there is art to choose from.
 
 ## 12. Libraries this design needs
@@ -857,7 +864,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | --- | --- | --- | --- |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), current constellation (opens the sky), daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), Lyra, daily goal, streak. Header: target language switch, profile (avatar) | Built |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
@@ -872,8 +879,8 @@ when the copy is reviewed; the routes are in English, the labels come from i18n.
 Cuenta, Créditos) opens from the avatar in Inicio's header, as §14 Profile already says. The Palabras, Estadísticas, Cuenta
 and Ajustes buttons at the bottom of Home leave when the bar arrives: Palabras becomes its tab, the others move into Perfil.
 
-**The sky stays on Inicio for now** (Lars, 29 November 2026): pressing the constellation opens it, as today. Inicio gets a
-redesign before 1.0.0 (§16), which decides whether the sky moves to Palabras as §14 Learn first planned.
+**The sky left Inicio** (Lars, 3 December 2026): Lyra took the constellation's place on Home (§14); Palabras is the way
+to the groups.
 
 ### The bar (decided with Lars, 29 November 2026)
 
@@ -1078,7 +1085,7 @@ changes only what is new.
 
 ### Home (Inicio)
 
-From top: header (language switch (below, "Language menu"), `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), the current constellation (live, small),
+From top: header (language switch (below, "Language menu"), `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), Lyra with a line about the day,
 the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
 words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
 fold. The Repaso row starts a Repaso of the whole pack's taught
@@ -1086,16 +1093,27 @@ words (§14, Session; decided 28 November 2026, built 29 November 2026).
 
 **Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; built except
 the middle tab and the swipe; the pulse not yet measured on the A22).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the screen,
-one row tall. It replaces the layout above with, from top: header, constellation, the **Aprender
+one row tall. It replaces the layout above with, from top: header, Lyra, the **Aprender
 card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
 Inicio in the middle (§13).
 
-- **The constellation** (redesigned with Lars, 2 December 2026; sketch "A. Franja de noche con el grupo"): a **chip** on
-  the night band names the part being studied, the group's icon and name in its tile color (§2, Tile tones) with
-  "Parte 2", and under it the part's **preview**: its small constellations from left to right, 3:1, on the band's own sky
-  with its soft glow (§2), drawn as on the group's screen (§9, "Inside a group, redesigned"). Pressing either opens the
-  group's screen on that part. A screen reader hears one button, "Verbos, parte 1: 2 de 20 estrellas encendidas. Toca
-  para abrir el grupo."; the chip is decoration. The caption with the count is gone: the chip says which part.
+- **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
+  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 260dp square that overlaps what is above and below it by `mascotHomeOverlap`, so it takes 200dp of room) as her head,
+  centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
+  an ambient haze (Lars's sketch 2, "Ambient Glow", 6 December 2026): 60% at the middle with no solid core, dissolving along
+  a smootherstep curve to nothing at the square's edge;
+  the head takes 72% of the square (187dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
+  leaves through the
+  bottom, solid down to 64% of the slot's height (her muzzle stays at full opacity, Lars, 6 December 2026) and fading to nothing at 84%, where the art ends. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
+  4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
+  Her place is the left of the band and her line is to her right (Lars, 6 December 2026, as at the start), in quotes (`home.lyra.said`), in the
+  tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws
+  her silhouette without the effect layers, so the question mark gets no edge light. Her line
+  follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
+  nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, "¡Buen trabajo hoy!"; nothing due, "Todo al día.
+  A descansar." No line while the counts load or if they fail. Until the art
+  exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
+  Home no longer opens a group: Palabras (§14 Learn) is the way there.
 - **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
   "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
   sides. What it looks like depends on the day (below).
@@ -1129,8 +1147,8 @@ Inicio in the middle (§13).
 - **The pulse ("apretable"), lit state only:** two rings of 2dp `primaryText` leave the card's border and fade out, each
   over 2.4 s (`easeEnter`), half a period apart so one is always on its way: about 9dp outward on every side, 85% to 0%
   opacity. Reanimated on the UI thread (§6). It is ambient animation: it pauses when Inicio is not the screen in view
-  (another tab, a screen over it, the app in the background), and it shares the constellation pulse's frame-time
-  watchdog, so if the frame time goes over budget both stop and show their still state. With reduce motion: one still
+  (another tab, a screen over it, the app in the background), and a frame-time watchdog
+  stops it, showing its still state, if the frame time goes over budget. With reduce motion: one still
   ring at 50%.
 
 - **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
@@ -1155,7 +1173,7 @@ the session: a Repaso asks the waiting words first, then these weak words (decid
 rest. The row is left out
 until a word is taught.
 
-**Night (27 November 2026; the horizon since 30 November 2026):** the constellation floats with no card on the night top of
+**Night (27 November 2026; the horizon since 30 November 2026):** Lyra sits with no card on the night top of
 Home, the horizon of §2, in both themes; the cards sit on the theme's page under it.
 
 **Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
@@ -1701,8 +1719,7 @@ phone starts at 20 again. Each segment reads as "20 respuestas al día" to a scr
 
 ### Constelación (removed 2 December 2026)
 
-It was a night screen with one star per group, reached from Home. Palabras (§14 Learn) is the map of the groups now, and
-pressing the sky on Home opens the group being studied.
+It was a night screen with one star per group, reached from Home. Palabras (§14 Learn) is the map of the groups now.
 
 ### Session results
 

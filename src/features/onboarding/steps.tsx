@@ -21,7 +21,7 @@ export function Welcome() {
   return (
     <>
       <NightSky style={styles.sky}>
-        <MascotSlot size="lg" />
+        <MascotSlot size="lg" pose="happy" />
       </NightSky>
       <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
         {APP_NAME}

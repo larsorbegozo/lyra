@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
 import { saveKeyNoticeHidden } from '@/data/settings-repository';
-import { SkyCard, useSkyCard } from '@/features/constellation/sky-card';
 import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
 import { LanguageSwitch, useCurrentLanguage } from '@/features/languages/language-switch';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
@@ -26,6 +25,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { AprenderCard } from './aprender-card';
 import { homeDay } from './home-day';
 import { HomeFrame } from './home-frame';
+import { HomeGreeting } from './home-greeting';
 import { useHomeKeys } from './home-keys';
 import type { HomeKeys } from './home-keys';
 import { KeyNotice } from './key-notice';
@@ -51,12 +51,12 @@ function goalLabel({ answered, goal }: Today, saidByCard: boolean, t: TFunction)
 }
 
 /**
- * Home (design/DESIGN.md §14): the brand, the constellation being worked on, the Aprender card as the one lit thing,
+ * Home (design/DESIGN.md §14): the brand, Lyra with a line about the day, the Aprender card as the one lit thing,
  * today's goal under it and the Repaso and Contrarreloj tiles, with the streak and the profile beside the brand, the
  * top of it on a night horizon (`HomeFrame`). Gems join it when they exist (no empty placeholders).
  */
 export function HomeScreen() {
-  // The constellation and the Aprender card's pulse share one watchdog (design/DESIGN.md §14).
+  // The Aprender card's pulse is ambient: a watchdog stops it if frames suffer (design/DESIGN.md §14).
   return (
     <AmbientScope>
       <HomeContent />
@@ -73,7 +73,6 @@ function HomeContent() {
   const streak = today.status === 'ready' ? today.data.streak : null;
   const [keysLoaded, reloadKeys] = useHomeKeys(db);
   const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
-  const skyCard = useSkyCard(db);
   const language = useCurrentLanguage(db);
   const profile = useProfile(db);
   const avatar = useAvatarLook(profile);
@@ -84,10 +83,10 @@ function HomeContent() {
   useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
   // else Home comes to load belongs in this list.
-  useRevealApp([next, today, keysLoaded, skyCard, language, profile, repaso, run, offer].every((piece) => piece.status !== 'loading'));
+  useRevealApp([next, today, keysLoaded, language, profile, repaso, run, offer].every((piece) => piece.status !== 'loading'));
   const number = new Intl.NumberFormat(i18n.language);
 
-  const sky = (
+  const night = (
     <>
       <View style={styles.brand}>
         <View style={styles.headerRow}>
@@ -125,12 +124,12 @@ function HomeContent() {
           {t('app.tagline')}
         </ThemedText>
       </View>
-      <SkyCard loaded={skyCard} />
+      <HomeGreeting day={day} />
     </>
   );
 
   return (
-    <HomeFrame sky={sky}>
+    <HomeFrame night={night}>
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={styles.learn}>
