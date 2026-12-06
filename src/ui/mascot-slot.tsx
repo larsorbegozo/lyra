@@ -26,9 +26,9 @@ const STAR_WIDTH = 20;
  * the part of the glow that is still solid (Lars's reference, 6 December 2026: the first version filled the slot and cut
  * them off).
  */
-const AVATAR_ART = 0.65;
+const AVATAR_ART = 0.623;
 /** Pushed down (up, when negative) by this share of the slot; her neck then fades out before the bottom edge. */
-const AVATAR_DROP = -0.04;
+const AVATAR_DROP = -0.02;
 /**
  * `Lyra_Avatar.json` has its camera pushed 34 of its 512 units to the right, because when her head tilts in `curious` her
  * question mark reaches past the composition's left edge, and Skottie cuts off everything outside the composition. The
@@ -38,13 +38,16 @@ const AVATAR_CAMERA_SHIFT = 34 / 512;
 /** The glow behind her: this strong at the middle, dissolving along a smooth curve into the night by the slot's edge. */
 const GLOW_PEAK = 0.85;
 const GLOW_SOLID = 0.5;
-/** Where the glow is centered, as a share of the slot's height: on her head, which sits above the middle. */
-const GLOW_CENTER_Y = 0.44;
+/**
+ * Where the glow is centered, as a share of the slot's height: on her head, which sits above the middle. Its radius is the
+ * same share, so it has faded to nothing by the time it reaches the top edge and is never cut there.
+ */
+const GLOW_CENTER_Y = 0.46;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([
   [0, 1],
-  [0.54, 1],
-  [0.8, 0],
+  [0.52, 1],
+  [0.77, 0],
 ]);
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
@@ -119,7 +122,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
         <>
           {avatar && (
             <Rect x={0} y={0} width={side} height={side}>
-              <RadialGradient c={vec(side / 2, side * GLOW_CENTER_Y)} r={side / 2} colors={glow.colors} positions={glow.positions} />
+              <RadialGradient c={vec(side / 2, side * GLOW_CENTER_Y)} r={side * GLOW_CENTER_Y} colors={glow.colors} positions={glow.positions} />
             </Rect>
           )}
           <Group layer={avatar}>
