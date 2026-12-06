@@ -709,7 +709,7 @@ is ready, and nothing waits on it.
 - **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
   dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
   one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
-  same frames in both. `MascotSlot` takes a `pose`, loops that segment through Skottie, holds its middle frame with
+  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie, holds its middle frame with
   reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner).
 
 ## 11. Components

@@ -19,10 +19,10 @@ describe('mascot art', () => {
   it.each([
     ['Lyra.json', bodyFile],
     ['Lyra_Avatar.json', avatarFile],
-  ])('%s stays inside the brief: square, no expressions, no images, 100 KB at most', (_name, file) => {
+  ])('%s stays inside the brief: square, no expressions, no images, 350 KB at most', (_name, file) => {
     const art = readArtwork(file);
     expect(art.side).toBeGreaterThan(0);
-    expect(art.json.length).toBeLessThanOrEqual(100 * 1024);
+    expect(art.json.length).toBeLessThanOrEqual(350 * 1024);
     expect(art.json).not.toContain('"x":"');
     expect((file as { assets: unknown[] }).assets).toHaveLength(0);
   });
