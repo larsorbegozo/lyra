@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
+import { Canvas, Group, Rect, rect, rrect, Skia, Skottie } from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -33,6 +33,11 @@ interface MascotSlotProps {
   size: 'sm' | 'md' | 'lg';
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
+  /**
+   * Her head only, in a light round frame: the art is dark like the night sky it sits on, so the disc gives it contrast and
+   * the head fills the slot. For Home, where the whole dog came out too small (asked by Lars, 6 December 2026).
+   */
+  avatar?: boolean;
 }
 
 /**
@@ -41,10 +46,10 @@ interface MascotSlotProps {
  * 22 ms (§6), and with reduce motion she holds the middle of the pose. If the art cannot be read, the slot falls back to
  * a Dominada word's star, as before her art existed. Decoration, so a screen reader skips it.
  */
-export function MascotSlot({ size: slot, pose = 'idle' }: MascotSlotProps) {
+export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {
   const { colors, size } = useTheme();
   const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg }[slot];
-  const framing: MascotFraming = slot === 'sm' ? 'head' : 'body';
+  const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);
   const { from, to } = art.segments[pose];
@@ -82,8 +87,11 @@ export function MascotSlot({ size: slot, pose = 'idle' }: MascotSlotProps) {
           />
         </Group>
       ) : (
-        <Group transform={[{ scale: side / art.side }]}>
-          <Skottie animation={animation} frame={frame} />
+        <Group clip={avatar ? rrect(rect(0, 0, side, side), side / 2, side / 2) : undefined}>
+          {avatar && <Rect x={0} y={0} width={side} height={side} color={colors.starlight} />}
+          <Group transform={[{ scale: side / art.side }]}>
+            <Skottie animation={animation} frame={frame} />
+          </Group>
         </Group>
       )}
     </Canvas>

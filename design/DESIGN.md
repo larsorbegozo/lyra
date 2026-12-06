@@ -1095,7 +1095,8 @@ card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side
 Inicio in the middle (§13).
 
 - **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotMd`) with a speech bubble
+  did not work for him on Home): on the night band, under the brand, the mascot (`mascotMd`) as her head in a round `starlight`
+  frame (`avatar`: the whole dog came out too small and her dark coat vanished into the night; Lars, 6 December 2026), with a speech bubble
   beside her (`starlight` fill, `sky` text in `bodyStrong`, `radiusXl` with its lower start corner `radiusSm`). Her line
   follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
   nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, "¡Buen trabajo hoy!"; nothing due, "Todo al día.

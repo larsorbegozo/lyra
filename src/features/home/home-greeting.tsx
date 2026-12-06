@@ -49,7 +49,7 @@ export function HomeGreeting({ day }: { day: HomeDay }) {
   const key = greetingKey(day);
   return (
     <View style={[styles.row, stacked && styles.stacked]}>
-      <MascotSlot size="md" pose={poseOf(day)} />
+      <MascotSlot size="md" pose={poseOf(day)} avatar />
       {key !== null && (
         <View
           style={[
