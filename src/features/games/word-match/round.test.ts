@@ -1,4 +1,4 @@
-import { isRoundComplete, pairsPerRound, shuffleTranslations, startRound, tap } from './round';
+import { isRoundComplete, pairsPerRound, startRound, tap } from './round';
 import type { MatchPair, RoundState } from './round';
 
 const pair = (wordId: string, rated = true): MatchPair => ({ wordId, term: wordId, translation: `t-${wordId}`, hint: null, rated });
@@ -47,18 +47,6 @@ describe('Word Match round', () => {
       state = tap(tap(state, 'term', wordId, 0).state, 'translation', wordId, 0).state;
     }
     expect(isRoundComplete(state)).toBe(true);
-  });
-});
-
-describe('shuffleTranslations', () => {
-  it('keeps every id and never leaves the column in the same order as the terms', () => {
-    const ids = ['a', 'b', 'c', 'd'];
-    const identity = () => 0.999;
-    for (const random of [identity, () => 0, Math.random]) {
-      const order = shuffleTranslations(ids, random);
-      expect([...order].sort()).toEqual(ids);
-      expect(order).not.toEqual(ids);
-    }
   });
 });
 

@@ -1,1 +1,1 @@
-export { hash, seeded, shuffle } from './random';
+export { hash, seeded, shuffle, shuffleOutOfOrder } from './random';
