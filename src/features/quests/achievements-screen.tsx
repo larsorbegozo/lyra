@@ -12,7 +12,7 @@ import { screenGutter, space, stackedFontScale, ThemeProvider, useTheme } from '
 import { ThemedText } from '@/ui/themed-text';
 
 import { earnedAchievements, pendingAchievements } from './achievement-order';
-import { Arrive } from './arrive';
+import { Arrive } from '@/ui/arrive';
 import { MedalDisc } from './medal';
 import { MedalGrid } from './medal-grid';
 import { useAchievements } from './use-achievements';
