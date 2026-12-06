@@ -45,6 +45,10 @@ describe('splitSentence', () => {
     expect(splitSentence('')).toBeNull();
   });
 
+  it('keeps a combining mark that ends a word as part of it', () => {
+    expect(splitSentence('मैं घर जा रहा हूँ।')).toEqual({ opening: '', words: ['मैं', 'घर', 'जा', 'रहा', 'हूँ'], closing: '।' });
+  });
+
   it('leaves a language written without spaces in one piece', () => {
     expect(splitSentence('私は学生です。')).toEqual({ opening: '', words: ['私は学生です'], closing: '。' });
   });

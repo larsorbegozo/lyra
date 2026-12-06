@@ -6,10 +6,9 @@ import { shuffleOutOfOrder } from '@/core/random';
 import type { StoredWord } from '@/data/word-repository';
 
 /** Fewer tiles is no puzzle; more crowds a phone screen (design/DESIGN.md §14, "Which sentences"). */
-export const MIN_TILES = 3;
-export const MAX_TILES = 8;
+const MIN_TILES = 3;
+const MAX_TILES = 8;
 
-/** One word of the sentence as it is written, with the punctuation that touches it. */
 export interface Tile {
   /** The tile's place in the sentence. Unique in a round; never shown. */
   id: number;
@@ -40,8 +39,9 @@ export interface LineState {
 
 export const EMPTY_LINE: LineState = { line: [], locked: 0, hintUsed: false };
 
-// Neither a letter, a digit nor a space, in any script: the punctuation a sentence may open or close with.
-const EDGE_PUNCTUATION = /^([^\p{L}\p{N}\s]*)(.*?)([^\p{L}\p{N}\s]*)$/su;
+// Punctuation and symbols, in any script, at the two ends of a sentence. Named by what they are, not by what they are
+// not: a combining mark (a Hindi vowel sign, say) is part of the word it ends.
+const EDGE_PUNCTUATION = /^([\p{P}\p{S}]*)(.*?)([\p{P}\p{S}]*)$/su;
 
 /**
  * The example cut into words at spaces, with the punctuation at its two ends set apart, or null when nothing is left
@@ -56,29 +56,25 @@ export function splitSentence(example: string): { opening: string; words: readon
 }
 
 /**
- * Whether Ordena la frase can show this word's example: it needs a translation, between MIN_TILES and MAX_TILES words,
- * and two words that read differently (otherwise no order could be wrong).
+ * What a round is built from, or null when Ordena la frase cannot show the word: it needs a translation, between
+ * MIN_TILES and MAX_TILES words, and two words that read differently (otherwise no order could be wrong).
  */
-export function canBuildSentence(word: StoredWord): boolean {
-  if (word.example === null || word.exampleTranslation === null) return false;
-  const words = splitSentence(word.example)?.words ?? [];
-  return words.length >= MIN_TILES && words.length <= MAX_TILES && new Set(words).size > 1;
+function sentenceOf(word: StoredWord): { translation: string; opening: string; words: readonly string[]; closing: string } | null {
+  if (word.example === null || word.exampleTranslation === null) return null;
+  const parts = splitSentence(word.example);
+  if (parts === null || parts.words.length < MIN_TILES || parts.words.length > MAX_TILES) return null;
+  return new Set(parts.words).size > 1 ? { translation: word.exampleTranslation, ...parts } : null;
 }
 
+/** Whether Ordena la frase can show this word's example. */
+export const canBuildSentence = (word: StoredWord): boolean => sentenceOf(word) !== null;
+
 export function planBuildRound(word: StoredWord, random?: () => number): BuildRound {
-  const parts = word.example === null ? null : splitSentence(word.example);
-  if (parts === null || word.exampleTranslation === null || !canBuildSentence(word)) {
-    throw new Error(`"${word.id}" has no example that can be built from tiles.`);
-  }
-  const tiles = parts.words.map((text, id) => ({ id, text }));
-  return {
-    word,
-    translation: word.exampleTranslation,
-    opening: parts.opening,
-    closing: parts.closing,
-    tiles,
-    bank: shuffleOutOfOrder(tiles, random, (tile) => tile.text),
-  };
+  const sentence = sentenceOf(word);
+  if (sentence === null) throw new Error(`"${word.id}" has no example that can be built from tiles.`);
+  const { words, ...rest } = sentence;
+  const tiles = words.map((text, id) => ({ id, text }));
+  return { word, ...rest, tiles, bank: shuffleOutOfOrder(tiles, random, (tile) => tile.text) };
 }
 
 const textOf = (round: BuildRound, id: number): string => {
