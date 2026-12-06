@@ -83,6 +83,11 @@
         "b": "Hoy ya brillaste. ¿Un poquito más?",
         "c": "Aquí sigo, cuando quieras seguir."
       },
+      "sad": {
+        "a": "Se hizo corto. Yo seguía por aquí.",
+        "b": "Lo dejamos a medias. Otro rato será.",
+        "c": "Aquí me quedo, esperando."
+      },
       "clear": "Todo al día. A descansar.",
       "said": "“{{line}}”"
     },
