@@ -1101,7 +1101,8 @@ Inicio in the middle (§13).
   did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 250dp square) as her head,
   centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
   85% at the middle, solid to 50% of the radius, and dissolves along a smootherstep curve to nothing at the square's edge;
-  the head takes 59% of the square (150dp) so her ears, the question mark and the lines of her notice are never cut, and her neck
+  the head takes 65% of the square (162dp) and the glow is centered at 44% of its height, on her head, which sits above
+  the middle (Lars, 6 December 2026: too much empty glow above her) so her ears, the question mark and the lines of her notice are never cut, and her neck
   leaves through the
   bottom fading out over its last third. Two drawing layers, not one: the glow, then the head masked only at the neck.
   centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
