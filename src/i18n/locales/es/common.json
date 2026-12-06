@@ -213,6 +213,17 @@
     "prompt": "Completa la frase.",
     "blank": "espacio en blanco"
   },
+  "buildSentence": {
+    "prompt": "Ordena la frase:",
+    "line": "Tu frase",
+    "fillAll": "Coloca todas las palabras",
+    "hint": "Pista",
+    "add": "Añadir: {{word}}",
+    "remove": "Quitar: {{word}}, posición {{position}} de {{total}}",
+    "locked": "{{word}}, colocada con la pista",
+    "lineSoFar": "Tu frase hasta ahora: {{sentence}}",
+    "rightOrder": "El orden correcto"
+  },
   "typing": {
     "field": "Tu respuesta",
     "check": "Comprobar",
@@ -328,6 +339,7 @@
     "chooseMeaning": "Elige el significado",
     "completeSentence": "Completa la frase",
     "definitionChoose": "Elige la palabra",
+    "buildSentence": "Ordena la frase",
     "typeWord": "Escribe la palabra",
     "listenChoose": "Escucha y elige",
     "listenType": "Escucha y escribe",

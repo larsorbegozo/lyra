@@ -6,6 +6,7 @@ const NAME_KEYS: ReadonlyMap<string, ParseKeys> = new Map<string, ParseKeys>([
   ['choose-meaning', 'exercise.chooseMeaning'],
   ['complete-sentence', 'exercise.completeSentence'],
   ['definition-choose', 'exercise.definitionChoose'],
+  ['build-sentence', 'exercise.buildSentence'],
   ['type-word', 'exercise.typeWord'],
   ['listen-choose', 'exercise.listenChoose'],
   ['listen-type', 'exercise.listenType'],

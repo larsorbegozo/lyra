@@ -37,7 +37,7 @@ const fitSteps = (fontScale: number) => [
 const MAX_LINES = 3;
 const DIMMED_CONTENT_OPACITY = 0.5;
 
-interface Look {
+export interface Look {
   background: string;
   borderColor: string;
   borderWidth: number;
@@ -46,7 +46,7 @@ interface Look {
   announce: ((text: string) => string) | null;
 }
 
-function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction): Look {
+export function lookFor(state: AnswerTileState, { colors, scheme }: Theme, t: TFunction): Look {
   // In dark mode surfaces separate by a 1dp border instead of a shadow (design/DESIGN.md §4).
   const resting: Look = {
     background: colors.surface,

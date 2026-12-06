@@ -63,6 +63,24 @@ describe('the game registry', () => {
     expect(gameFor(defined, 'review', true)).toBe('choose-meaning');
   });
 
+  it('builds the sentence of a checked example after a right Completa la frase, and fills the blank otherwise', () => {
+    const checked = { ...withExample, exampleOrder: 'one' as const };
+    const after = (word: StoredWord, exerciseType: string, correct = true) =>
+      pickGame(GAMES, testItem(word.id, 'review'), word, {
+        graduated: false,
+        lastAnswer: { exerciseType, correct, hintsUsed: 0 },
+        lastHeard: null,
+      }).exerciseType;
+    expect(after(checked, 'complete-sentence')).toBe('build-sentence');
+    expect(after(checked, 'complete-sentence', false)).toBe('complete-sentence');
+    expect(after(checked, 'build-sentence')).toBe('complete-sentence');
+    expect(after({ ...checked, exampleOrder: 'free' }, 'complete-sentence')).toBe('complete-sentence');
+    expect(after({ ...checked, exampleOrder: null }, 'complete-sentence')).toBe('complete-sentence');
+    expect(after({ ...checked, example: 'She wears.' }, 'complete-sentence')).toBe('word-match');
+    expect(gameFor(checked, 'new')).toBe('choose-meaning');
+    expect(gameFor(checked, 'review', true)).toBe('choose-meaning');
+  });
+
   it('gives every game a distinct exercise type, because it is stored on every event', () => {
     const types = GAMES.map((game) => game.exerciseType);
     expect(new Set(types).size).toBe(types.length);
