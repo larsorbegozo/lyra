@@ -1098,10 +1098,10 @@ card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side
 Inicio in the middle (§13).
 
 - **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 200dp square) as her head,
+  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 250dp square) as her head,
   centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
-  85% at the middle, solid to 30% of the radius, and dissolves along a smootherstep curve to nothing at the square's edge;
-  the head takes 74% of the square so her ears, the question mark and the lines of her notice are never cut, and her neck
+  85% at the middle, solid to 50% of the radius, and dissolves along a smootherstep curve to nothing at the square's edge;
+  the head takes 59% of the square (150dp) so her ears, the question mark and the lines of her notice are never cut, and her neck
   leaves through the
   bottom fading out over its last third. Two drawing layers, not one: the glow, then the head masked only at the neck.
   centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,

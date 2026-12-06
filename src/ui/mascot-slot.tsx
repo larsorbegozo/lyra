@@ -26,7 +26,7 @@ const STAR_WIDTH = 20;
  * the part of the glow that is still solid (Lars's reference, 6 December 2026: the first version filled the slot and cut
  * them off).
  */
-const AVATAR_ART = 0.74;
+const AVATAR_ART = 0.592;
 /** Pushed down by this share of the slot, so her neck leaves through the bottom where the fade is already transparent. */
 const AVATAR_DROP = 0.1;
 /**
@@ -37,12 +37,12 @@ const AVATAR_DROP = 0.1;
 const AVATAR_CAMERA_SHIFT = 34 / 512;
 /** The glow behind her: this strong at the middle, dissolving along a smooth curve into the night by the slot's edge. */
 const GLOW_PEAK = 0.85;
-const GLOW_SOLID = 0.3;
+const GLOW_SOLID = 0.5;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([
   [0, 1],
-  [0.62, 1],
-  [0.96, 0],
+  [0.66, 1],
+  [0.89, 0],
 ]);
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */

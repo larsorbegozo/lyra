@@ -60,8 +60,8 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
-  /** The square Lyra's glow fills at the top of Home; her head takes about two thirds of it. */
-  mascotHome: 200,
+  /** The square Lyra's glow fills at the top of Home; her head takes about three fifths of it (150dp). */
+  mascotHome: 250,
 } as const;
 
 /** From this system font scale on, what sits side by side (tiles, cards, answers) stacks, so no word is split. */
