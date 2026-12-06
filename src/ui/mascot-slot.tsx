@@ -13,6 +13,7 @@ import {
   vec,
 } from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   cancelAnimation,
   Easing,
@@ -72,27 +73,21 @@ const NECK_MASK = alphaStops([
   [0.84, 0],
 ]);
 
-/** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
-const animations = new Map<MascotFraming, SkSkottieAnimation | null>();
-function animationOf(framing: MascotFraming) {
-  if (!animations.has(framing)) {
-    animations.set(framing, Skia.Skottie.Make(mascotArtwork(framing).json));
-  }
-  return animations.get(framing) ?? null;
+/** The rim light's copy of her head has no effect layers (`FX_Question`, `FX_Joy_Lines`, ...): the edge light follows Lyra, not the question mark or the lines around her (Lars, 6 December 2026). */
+type ArtKey = MascotFraming | 'rim';
+
+function jsonOf(key: ArtKey) {
+  if (key !== 'rim') return mascotArtwork(key).json;
+  const doc = JSON.parse(mascotArtwork('head').json) as { layers: { nm?: string }[] };
+  doc.layers = doc.layers.filter((layer) => !layer.nm?.startsWith('FX_'));
+  return JSON.stringify(doc);
 }
 
-/**
- * The rim light's copy of her head, without the effect layers (`FX_Question`, `FX_Joy_Lines`, ...): the edge light follows
- * Lyra, not the question mark or the lines around her (Lars, 6 December 2026).
- */
-let rimAnimation: SkSkottieAnimation | null | undefined;
-function rimAnimationOf() {
-  if (rimAnimation === undefined) {
-    const doc = JSON.parse(mascotArtwork('head').json) as { layers: { nm?: string }[] };
-    doc.layers = doc.layers.filter((layer) => !layer.nm?.startsWith('FX_'));
-    rimAnimation = Skia.Skottie.Make(JSON.stringify(doc));
-  }
-  return rimAnimation;
+/** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
+const animations = new Map<ArtKey, SkSkottieAnimation | null>();
+function animationOf(key: ArtKey) {
+  if (!animations.has(key)) animations.set(key, Skia.Skottie.Make(jsonOf(key)));
+  return animations.get(key) ?? null;
 }
 
 interface MascotSlotProps {
@@ -107,6 +102,94 @@ interface MascotSlotProps {
   avatar?: boolean;
 }
 
+interface AvatarLayersProps {
+  side: number;
+  art: ReturnType<typeof mascotArtwork>;
+  animation: SkSkottieAnimation;
+  frame: SharedValue<number>;
+  /** Colors come in as props: nothing inside a Skia `Canvas` sees React context, so `useTheme` would throw there. */
+  glowColor: string;
+  rimColor: string;
+}
+
+/**
+ * Her head on Home, back to front: the ambient glow, the underlighting, her rim light and then the head with its neck faded
+ * out (Lars's sketch 5, 6 December 2026). Two drawing layers, not one: the glows, then the head masked only at the neck.
+ */
+function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: AvatarLayersProps) {
+  const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(glowColor), GLOW_PEAK), [glowColor]);
+  const under = useMemo(() => fadeStops(12, 0, rgbOf(glowColor), UNDER_PEAK), [glowColor]);
+  // Paints every pixel of her in one lilac and keeps her shape (alpha), ready to be blurred into an edge light.
+  const rim = useMemo(() => {
+    const [red, green, blue] = rgbOf(rimColor)
+      .split(',')
+      .map((channel) => Number(channel) / 255);
+    return [0, 0, 0, 0, red, 0, 0, 0, 0, green, 0, 0, 0, 0, blue, 0, 0, 0, 1, 0];
+  }, [rimColor]);
+  const rimArt = animationOf('rim');
+  const fit = [
+    { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
+    { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
+    { scale: (side * AVATAR_ART) / art.side },
+  ];
+  const aroundHead = [
+    { translateX: side / 2 },
+    { translateY: side * GLOW_CENTER_Y },
+    { scale: RIM_SCALE },
+    { translateX: -side / 2 },
+    { translateY: -side * GLOW_CENTER_Y },
+  ];
+  return (
+    <>
+      <Rect x={0} y={0} width={side} height={side}>
+        <RadialGradient
+          c={vec(side / 2, side * GLOW_CENTER_Y)}
+          r={side * GLOW_CENTER_Y}
+          colors={glow.colors}
+          positions={glow.positions}
+        />
+      </Rect>
+      <Rect x={0} y={0} width={side} height={side}>
+        <RadialGradient
+          c={vec(side / 2, side * UNDER_CENTER_Y)}
+          r={side * UNDER_RADIUS}
+          colors={under.colors}
+          positions={under.positions}
+        />
+      </Rect>
+      <Group layer>
+        {rimArt !== null && (
+          <Group
+            opacity={RIM_OPACITY}
+            transform={aroundHead}
+            layer={
+              <Paint>
+                <ColorMatrix matrix={rim} />
+                <Blur blur={RIM_BLUR} />
+              </Paint>
+            }
+          >
+            <Group transform={fit}>
+              <Skottie animation={rimArt} frame={frame} />
+            </Group>
+          </Group>
+        )}
+        <Group transform={fit}>
+          <Skottie animation={animation} frame={frame} />
+        </Group>
+        <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
+          <LinearGradient
+            start={vec(0, 0)}
+            end={vec(0, side)}
+            colors={NECK_MASK.colors}
+            positions={NECK_MASK.positions}
+          />
+        </Rect>
+      </Group>
+    </>
+  );
+}
+
 /**
  * The mascot's fixed-size frame (design/DESIGN.md §10, §11): Lyra playing one of her poses on a loop. The smallest size
  * (48dp) shows only her head. She is a Lottie file played by Skia on the UI thread; it stops if frames average over
@@ -118,17 +201,8 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg, home: size.mascotHome }[slot];
   const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
-  const rimArt = avatar ? rimAnimationOf() : null;
   const art = mascotArtwork(framing);
   const { from, to } = art.segments[pose];
-  const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(colors.primary), GLOW_PEAK), [colors.primary]);
-  const under = useMemo(() => fadeStops(12, 0, rgbOf(colors.primary), UNDER_PEAK), [colors.primary]);
-  // Paints every pixel of her in one lilac and keeps her shape (alpha), ready to be blurred into an edge light.
-  const rim = useMemo(() => {
-    const [red, green, blue] = rgbOf(colors.starLearning).split(',').map((channel) => Number(channel) / 255);
-    return [0, 0, 0, 0, red, 0, 0, 0, 0, green, 0, 0, 0, 0, blue, 0, 0, 0, 1, 0];
-  }, [colors.starLearning]);
-
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
   const clock = useSharedValue(from);
@@ -162,76 +236,20 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
           />
         </Group>
       ) : (
-        <>
-          {avatar && (
-            <Rect x={0} y={0} width={side} height={side}>
-              <RadialGradient c={vec(side / 2, side * GLOW_CENTER_Y)} r={side * GLOW_CENTER_Y} colors={glow.colors} positions={glow.positions} />
-            </Rect>
-          )}
-          {avatar && (
-            <Rect x={0} y={0} width={side} height={side}>
-              <RadialGradient
-                c={vec(side / 2, side * UNDER_CENTER_Y)}
-                r={side * UNDER_RADIUS}
-                colors={under.colors}
-                positions={under.positions}
-              />
-            </Rect>
-          )}
-          <Group layer={avatar}>
-            {avatar && (
-              <Group
-                opacity={RIM_OPACITY}
-                transform={[
-                  { translateX: side / 2 },
-                  { translateY: side * GLOW_CENTER_Y },
-                  { scale: RIM_SCALE },
-                  { translateX: -side / 2 },
-                  { translateY: -side * GLOW_CENTER_Y },
-                ]}
-                layer={
-                  <Paint>
-                    <ColorMatrix matrix={rim} />
-                    <Blur blur={RIM_BLUR} />
-                  </Paint>
-                }
-              >
-                <Group
-                  transform={[
-                    { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
-                    { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
-                    { scale: (side * AVATAR_ART) / art.side },
-                  ]}
-                >
-                  {rimArt !== null && <Skottie animation={rimArt} frame={frame} />}
-                </Group>
-              </Group>
-            )}
-            <Group
-              transform={
-                avatar
-                  ? [
-                      { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
-                      { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
-                      { scale: (side * AVATAR_ART) / art.side },
-                    ]
-                  : [{ scale: side / art.side }]
-              }
-            >
-              <Skottie animation={animation} frame={frame} />
-            </Group>
-            {avatar && (
-              <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
-                <LinearGradient
-                  start={vec(0, 0)}
-                  end={vec(0, side)}
-                  colors={NECK_MASK.colors}
-                  positions={NECK_MASK.positions}
-                />
-              </Rect>
-            )}
+        avatar ? (
+          <AvatarLayers
+            side={side}
+            art={art}
+            animation={animation}
+            frame={frame}
+            glowColor={colors.primary}
+            rimColor={colors.starLearning}
+          />
+        ) : (
+          <Group transform={[{ scale: side / art.side }]}>
+            <Skottie animation={animation} frame={frame} />
           </Group>
-        </>
+        )
       )}
     </Canvas>
   );
