@@ -6,7 +6,7 @@
     "starterGroupIds": ["verbs", "people", "food"],
     "targetLanguage": "en",
     "learnerLanguage": "es",
-    "version": 17,
+    "version": 18,
     "title": "English essentials for Spanish speakers",
     "flag": "us",
     "sources": [
@@ -19,7 +19,7 @@
       },
       {
         "kind": "translation",
-        "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
+        "description": "Spanish meanings and definitions written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
         "license": "CC BY-SA 4.0",
         "attribution": "The Lyra authors"
       },

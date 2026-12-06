@@ -40,6 +40,8 @@ export interface PackWord {
    */
   hint?: string;
   partOfSpeech?: PartOfSpeech;
+  /** What the word means, said in the learner's language without using its translations. Games ask for the word. */
+  definition?: string;
   /**
    * How the word is named on its own, when that differs from `term` (an English verb as `to eat`). `term` stays the form
    * used inside sentences.

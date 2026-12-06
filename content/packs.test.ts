@@ -62,6 +62,18 @@ describe('content packs', () => {
     expect(readFileSync('src/data/bundled-audio.ts', 'utf8')).toBe(bundledAudioModule(PACKS_DIR));
   });
 
+  it.each(packFolders(PACKS_DIR))('%s: no definition says its word or a translation of it, runs long or repeats', (folder) => {
+    const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const defined = loadPack(folder).words.filter((word) => word.definition !== undefined);
+    const givenAway = defined.filter((word) => {
+      const said = ` ${wordsOf(word.definition ?? '').join(' ')} `;
+      return [word.term, ...word.translations].some((answer) => said.includes(` ${wordsOf(answer).join(' ')} `));
+    });
+    expect(givenAway.map((word) => word.id)).toEqual([]);
+    expect(defined.filter((word) => wordsOf(word.definition ?? '').length > 12).map((word) => word.id)).toEqual([]);
+    expect(new Set(defined.map((word) => word.definition)).size).toBe(defined.length);
+  });
+
   it('names each folder after its language pair', () => {
     for (const folder of packFolders(PACKS_DIR)) {
       const pack = loadPack(folder);
@@ -88,6 +100,10 @@ describe('en-es pack', () => {
   it('keeps regional variants inside one word, so any of them is accepted', () => {
     const car = pack.words.find((w) => w.id === 'en-es.car');
     expect(car?.translations).toEqual(['coche', 'carro', 'auto']);
+  });
+
+  it('defines the first 50 words for Elige la palabra', () => {
+    expect(pack.words.filter((word) => word.definition !== undefined).length).toBeGreaterThanOrEqual(50);
   });
 
   it('gives every word an example that ends like a sentence and has a translation', () => {

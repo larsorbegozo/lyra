@@ -1,0 +1,63 @@
+# Definitions for the en-es pack, written in the learner's language and used by Elige la palabra. So far a first set of
+# 50 words (see REVIEW.md). One per line:  word id | definition
+# - Written for Lyra (drafted by Claude, reviewed by Lars). CC BY-SA 4.0, like the rest of the pack.
+# - One sentence, about 12 words at most. It never contains the word, its translations or a form of them.
+# - It must fit no other word that could be offered or typed in its place.
+
+# Verbs
+en-es.know | Tener en la mente un dato o la manera de hacer algo
+en-es.think | Usar la mente para formar ideas u opiniones
+en-es.want | Tener ganas de algo
+en-es.give | Poner algo tuyo en manos de otra persona
+en-es.find | Dar con algo que estaba perdido o que buscabas
+en-es.need | No poder estar bien sin una cosa
+en-es.write | Poner letras en un papel o una pantalla
+en-es.try | Hacer un esfuerzo por lograr algo, aunque quizá no salga
+en-es.help | Hacer más fácil la tarea de otra persona
+en-es.ask | Decir algo esperando una respuesta
+en-es.start | Hacer la primera parte de una actividad
+en-es.study | Dedicar tiempo a leer y practicar para aprender
+en-es.run | Moverte con las piernas mucho más rápido que al caminar
+en-es.hear | Percibir sonidos, aunque no prestes atención
+en-es.bring | Venir con algo y dejarlo donde está quien habla
+
+# Nouns
+en-es.year | Doce meses seguidos
+en-es.week | Siete días seguidos
+en-es.hour | Sesenta minutos
+en-es.child | Persona de pocos años
+en-es.woman | Persona adulta de sexo femenino
+en-es.friend | Persona que quieres y en quien confías, sin ser familia
+en-es.family | Padres, hijos, abuelos y demás parientes
+en-es.school | Lugar al que van los menores a recibir clases
+en-es.country | Territorio con su propio gobierno y bandera
+en-es.city | Lugar grande con muchos edificios, calles y habitantes
+en-es.money | Billetes y monedas que sirven para pagar
+en-es.book | Muchas hojas escritas, unidas dentro de una tapa
+en-es.question | Frase que dices para que alguien te responda
+en-es.hand | Parte del cuerpo al final del brazo, con cinco dedos
+en-es.head | Parte del cuerpo donde están los ojos y la boca
+en-es.name | Palabra con la que se llama a una persona o cosa
+en-es.age | Cantidad de años que tiene alguien
+en-es.price | Lo que hay que pagar para comprar algo
+en-es.night | Horas sin sol, cuando el cielo está oscuro
+
+# Adjectives
+en-es.new | Que se acaba de hacer o comprar y nunca se usó
+en-es.old | Que tiene muchos años
+en-es.big | Que ocupa mucho espacio
+en-es.small | Que ocupa poco espacio
+en-es.young | Que ha vivido todavía pocos años
+en-es.easy | Que se hace sin esfuerzo
+en-es.full | Que no admite nada más dentro
+en-es.important | Que tiene mucho valor o consecuencias y no se puede ignorar
+en-es.different | Que no se parece a otro
+en-es.high | Que está muy lejos del suelo
+
+# Adverbs and others
+en-es.now | En este mismo momento
+en-es.here | En el sitio donde está quien habla
+en-es.never | En ningún momento
+en-es.before | En un momento anterior a otro
+en-es.also | Se usa para sumar algo a lo que ya se dijo
+en-es.because | Se usa para explicar la causa de algo

@@ -139,8 +139,8 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
       await db.runAsync(
         `INSERT INTO words (id, pack_id, term, translations, hint, example, example_translation, audio_uri,
            example_audio_uri, image_uri, chapter_id, position, sounds_like, part_id, part_of_speech,
-           citation_form, example_slow_audio_uri)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           citation_form, example_slow_audio_uri, definition)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET
            term = excluded.term, translations = excluded.translations, hint = excluded.hint, example = excluded.example,
            example_translation = excluded.example_translation, audio_uri = excluded.audio_uri,
@@ -148,7 +148,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
            chapter_id = excluded.chapter_id, position = excluded.position, sounds_like = excluded.sounds_like,
            part_id = excluded.part_id, part_of_speech = excluded.part_of_speech,
            citation_form = excluded.citation_form,
-           example_slow_audio_uri = excluded.example_slow_audio_uri,
+           example_slow_audio_uri = excluded.example_slow_audio_uri, definition = excluded.definition,
            deleted_at = NULL`,
         [
           word.id,
@@ -168,6 +168,7 @@ export async function importPack(db: SqlDatabase, pack: Pack, now: Date): Promis
           word.partOfSpeech ?? null,
           word.citationForm ?? null,
           word.exampleSlowAudio ?? null,
+          word.definition ?? null,
         ],
       );
     }

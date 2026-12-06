@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 17,
+  "version": 18,
   "title": "English essentials for Spanish speakers",
   "flag": "us",
   "sources": [
@@ -20,7 +20,7 @@
     },
     {
       "kind": "translation",
-      "description": "Spanish meanings written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
+      "description": "Spanish meanings and definitions written for Lyra, drafted with Claude (Anthropic). Review status: content/packs/en-es/REVIEW.md",
       "license": "CC BY-SA 4.0",
       "attribution": "The Lyra authors"
     },
@@ -139,6 +139,7 @@
         "saber"
       ],
       "hint": "Tener información sobre algo",
+      "definition": "Tener en la mente un dato o la manera de hacer algo",
       "partOfSpeech": "verb",
       "citationForm": "to know",
       "example": "I still don't really know.",
@@ -208,6 +209,7 @@
       "translations": [
         "pensar"
       ],
+      "definition": "Usar la mente para formar ideas u opiniones",
       "partOfSpeech": "verb",
       "citationForm": "to think",
       "example": "I think about you.",
@@ -335,6 +337,7 @@
       "translations": [
         "año"
       ],
+      "definition": "Doce meses seguidos",
       "partOfSpeech": "noun",
       "example": "I was here last year.",
       "exampleTranslation": "Yo estuve aquí el año pasado.",
@@ -363,6 +366,7 @@
       "translations": [
         "porque"
       ],
+      "definition": "Se usa para explicar la causa de algo",
       "partOfSpeech": "other",
       "example": "I can't open it because it's locked.",
       "exampleTranslation": "Yo no puedo abrirlo porque está cerrado con llave.",
@@ -432,6 +436,7 @@
       "translations": [
         "ahora"
       ],
+      "definition": "En este mismo momento",
       "partOfSpeech": "adverb",
       "example": "Tom has to leave now.",
       "exampleTranslation": "Tom tiene que irse ahora.",
@@ -459,6 +464,7 @@
       "translations": [
         "también"
       ],
+      "definition": "Se usa para sumar algo a lo que ya se dijo",
       "partOfSpeech": "adverb",
       "example": "They'll also be there.",
       "exampleTranslation": "Ellos también estarán allí.",
@@ -500,6 +506,7 @@
       "translations": [
         "querer"
       ],
+      "definition": "Tener ganas de algo",
       "partOfSpeech": "verb",
       "citationForm": "to want",
       "example": "Where do you want to travel next?",
@@ -514,6 +521,7 @@
       "translations": [
         "dar"
       ],
+      "definition": "Poner algo tuyo en manos de otra persona",
       "partOfSpeech": "verb",
       "citationForm": "to give",
       "example": "Can you give me that?",
@@ -541,6 +549,7 @@
       "translations": [
         "nuevo"
       ],
+      "definition": "Que se acaba de hacer o comprar y nunca se usó",
       "partOfSpeech": "adjective",
       "example": "I need a new belt.",
       "exampleTranslation": "Yo necesito un cinturón nuevo.",
@@ -568,6 +577,7 @@
       "translations": [
         "encontrar"
       ],
+      "definition": "Dar con algo que estaba perdido o que buscabas",
       "partOfSpeech": "verb",
       "citationForm": "to find",
       "example": "I can't find it anymore.",
@@ -650,6 +660,7 @@
       "translations": [
         "necesitar"
       ],
+      "definition": "No poder estar bien sin una cosa",
       "partOfSpeech": "verb",
       "citationForm": "to need",
       "example": "I need a cat.",
@@ -782,6 +793,7 @@
       "translations": [
         "aquí"
       ],
+      "definition": "En el sitio donde está quien habla",
       "partOfSpeech": "adverb",
       "example": "Yes, I live here.",
       "exampleTranslation": "Sí, yo vivo aquí.",
@@ -825,6 +837,7 @@
         "niño",
         "niña"
       ],
+      "definition": "Persona de pocos años",
       "partOfSpeech": "noun",
       "example": "Every child needs time to play.",
       "exampleTranslation": "Todo niño necesita tiempo para jugar.",
@@ -881,6 +894,7 @@
       "translations": [
         "antes"
       ],
+      "definition": "En un momento anterior a otro",
       "partOfSpeech": "adverb",
       "example": "I'd been there before.",
       "exampleTranslation": "Yo había estado allí antes.",
@@ -1069,6 +1083,7 @@
       "translations": [
         "escribir"
       ],
+      "definition": "Poner letras en un papel o una pantalla",
       "partOfSpeech": "verb",
       "citationForm": "to write",
       "example": "They write books.",
@@ -1113,6 +1128,7 @@
       "translations": [
         "intentar"
       ],
+      "definition": "Hacer un esfuerzo por lograr algo, aunque quizá no salga",
       "partOfSpeech": "verb",
       "citationForm": "to try",
       "example": "I'll try to do that next.",
@@ -1195,6 +1211,7 @@
         "ayudar",
         "ayuda"
       ],
+      "definition": "Hacer más fácil la tarea de otra persona",
       "partOfSpeech": "verb",
       "citationForm": "to help",
       "example": "Help me pick a movie.",
@@ -1210,6 +1227,7 @@
         "preguntar",
         "pedir"
       ],
+      "definition": "Decir algo esperando una respuesta",
       "partOfSpeech": "verb",
       "citationForm": "to ask",
       "example": "I need to ask my mom.",
@@ -1240,6 +1258,7 @@
         "empezar",
         "comenzar"
       ],
+      "definition": "Hacer la primera parte de una actividad",
       "partOfSpeech": "verb",
       "citationForm": "to start",
       "example": "Do you want to start?",
@@ -1325,6 +1344,7 @@
       "translations": [
         "país"
       ],
+      "definition": "Territorio con su propio gobierno y bandera",
       "partOfSpeech": "noun",
       "example": "Germany is a big country.",
       "exampleTranslation": "Alemania es un país grande.",
@@ -1339,6 +1359,7 @@
         "viejo",
         "antiguo"
       ],
+      "definition": "Que tiene muchos años",
       "partOfSpeech": "adjective",
       "example": "My house is very old.",
       "exampleTranslation": "Mi casa es muy vieja.",
@@ -1366,6 +1387,7 @@
         "escuela",
         "colegio"
       ],
+      "definition": "Lugar al que van los menores a recibir clases",
       "partOfSpeech": "noun",
       "example": "My school is near here.",
       "exampleTranslation": "Mi escuela está cerca de aquí.",
@@ -1393,6 +1415,7 @@
       "translations": [
         "alto"
       ],
+      "definition": "Que está muy lejos del suelo",
       "partOfSpeech": "adjective",
       "example": "The wall is very high.",
       "exampleTranslation": "La pared es muy alta.",
@@ -1406,6 +1429,7 @@
       "translations": [
         "diferente"
       ],
+      "definition": "Que no se parece a otro",
       "partOfSpeech": "adjective",
       "example": "You guys are different.",
       "exampleTranslation": "Ustedes son diferentes.",
@@ -1500,6 +1524,7 @@
       "translations": [
         "semana"
       ],
+      "definition": "Siete días seguidos",
       "partOfSpeech": "noun",
       "example": "Can we talk this week?",
       "exampleTranslation": "¿Nosotros podemos hablar esta semana?",
@@ -1558,6 +1583,7 @@
       "translations": [
         "nunca"
       ],
+      "definition": "En ningún momento",
       "partOfSpeech": "adverb",
       "example": "I never see my boss.",
       "exampleTranslation": "Yo nunca veo a mi jefe.",
@@ -1598,6 +1624,7 @@
       "translations": [
         "mujer"
       ],
+      "definition": "Persona adulta de sexo femenino",
       "partOfSpeech": "noun",
       "example": "That woman is my teacher.",
       "exampleTranslation": "Esa mujer es mi profesora.",
@@ -1624,6 +1651,7 @@
       "translations": [
         "libro"
       ],
+      "definition": "Muchas hojas escritas, unidas dentro de una tapa",
       "partOfSpeech": "noun",
       "example": "The book is heavy.",
       "exampleTranslation": "El libro es pesado.",
@@ -1637,6 +1665,7 @@
       "translations": [
         "familia"
       ],
+      "definition": "Padres, hijos, abuelos y demás parientes",
       "partOfSpeech": "noun",
       "example": "No family is perfect.",
       "exampleTranslation": "Ninguna familia es perfecta.",
@@ -1719,6 +1748,7 @@
       "translations": [
         "oír"
       ],
+      "definition": "Percibir sonidos, aunque no prestes atención",
       "partOfSpeech": "verb",
       "citationForm": "to hear",
       "example": "Do you hear birds?",
@@ -1736,6 +1766,7 @@
       "translations": [
         "pregunta"
       ],
+      "definition": "Frase que dices para que alguien te responda",
       "partOfSpeech": "noun",
       "example": "Can you answer the question?",
       "exampleTranslation": "¿Tú puedes responder la pregunta?",
@@ -1775,6 +1806,7 @@
       "translations": [
         "grande"
       ],
+      "definition": "Que ocupa mucho espacio",
       "partOfSpeech": "adjective",
       "example": "Their dog is big.",
       "exampleTranslation": "Su perro es grande.",
@@ -1788,6 +1820,7 @@
       "translations": [
         "pequeño"
       ],
+      "definition": "Que ocupa poco espacio",
       "partOfSpeech": "adjective",
       "example": "The font is too small.",
       "exampleTranslation": "La letra es demasiado pequeña.",
@@ -1801,6 +1834,7 @@
       "translations": [
         "estudiar"
       ],
+      "definition": "Dedicar tiempo a leer y practicar para aprender",
       "partOfSpeech": "verb",
       "citationForm": "to study",
       "example": "They need more time to study.",
@@ -1829,6 +1863,7 @@
       "translations": [
         "importante"
       ],
+      "definition": "Que tiene mucho valor o consecuencias y no se puede ignorar",
       "partOfSpeech": "adjective",
       "example": "Money is important.",
       "exampleTranslation": "El dinero es importante.",
@@ -1855,6 +1890,7 @@
       "translations": [
         "correr"
       ],
+      "definition": "Moverte con las piernas mucho más rápido que al caminar",
       "partOfSpeech": "verb",
       "citationForm": "to run",
       "example": "I run every morning.",
@@ -1910,6 +1946,7 @@
       "translations": [
         "traer"
       ],
+      "definition": "Venir con algo y dejarlo donde está quien habla",
       "partOfSpeech": "verb",
       "citationForm": "to bring",
       "example": "Bring a friend.",
@@ -1937,6 +1974,7 @@
       "translations": [
         "mano"
       ],
+      "definition": "Parte del cuerpo al final del brazo, con cinco dedos",
       "partOfSpeech": "noun",
       "example": "She touched his hand gently.",
       "exampleTranslation": "Ella le tocó la mano con suavidad.",
@@ -1965,6 +2003,7 @@
       "translations": [
         "dinero"
       ],
+      "definition": "Billetes y monedas que sirven para pagar",
       "partOfSpeech": "noun",
       "example": "I need my money.",
       "exampleTranslation": "Yo necesito mi dinero.",
@@ -2005,6 +2044,7 @@
       "translations": [
         "nombre"
       ],
+      "definition": "Palabra con la que se llama a una persona o cosa",
       "partOfSpeech": "noun",
       "example": "Add your name to the list.",
       "exampleTranslation": "Añade tu nombre a la lista.",
@@ -2033,6 +2073,7 @@
         "amigo",
         "amiga"
       ],
+      "definition": "Persona que quieres y en quien confías, sin ser familia",
       "partOfSpeech": "noun",
       "example": "She is my best friend.",
       "exampleTranslation": "Ella es mi mejor amiga.",
@@ -2333,6 +2374,7 @@
       "translations": [
         "joven"
       ],
+      "definition": "Que ha vivido todavía pocos años",
       "partOfSpeech": "adjective",
       "example": "I'm young and healthy.",
       "exampleTranslation": "Yo soy joven y sano.",
@@ -2428,6 +2470,7 @@
       "translations": [
         "hora"
       ],
+      "definition": "Sesenta minutos",
       "partOfSpeech": "noun",
       "example": "I'm free for the next hour.",
       "exampleTranslation": "Yo estoy libre durante la próxima hora.",
@@ -2580,6 +2623,7 @@
       "translations": [
         "cabeza"
       ],
+      "definition": "Parte del cuerpo donde están los ojos y la boca",
       "partOfSpeech": "noun",
       "example": "Put your cap on your head.",
       "exampleTranslation": "Ponte la gorra en la cabeza.",
@@ -2700,6 +2744,7 @@
       "translations": [
         "ciudad"
       ],
+      "definition": "Lugar grande con muchos edificios, calles y habitantes",
       "partOfSpeech": "noun",
       "example": "What city are you from?",
       "exampleTranslation": "¿De qué ciudad eres tú?",
@@ -2714,6 +2759,7 @@
         "noche"
       ],
       "hint": "Cuando está oscuro",
+      "definition": "Horas sin sol, cuando el cielo está oscuro",
       "partOfSpeech": "noun",
       "example": "The night was very dark.",
       "exampleTranslation": "La noche estaba muy oscura.",
@@ -2796,6 +2842,7 @@
       "translations": [
         "edad"
       ],
+      "definition": "Cantidad de años que tiene alguien",
       "partOfSpeech": "noun",
       "example": "I used to lie about my age.",
       "exampleTranslation": "Yo antes mentía sobre mi edad.",
@@ -2903,6 +2950,7 @@
       "translations": [
         "precio"
       ],
+      "definition": "Lo que hay que pagar para comprar algo",
       "partOfSpeech": "noun",
       "example": "What is the price?",
       "exampleTranslation": "¿Cuál es el precio?",
@@ -3812,6 +3860,7 @@
       "translations": [
         "fácil"
       ],
+      "definition": "Que se hace sin esfuerzo",
       "partOfSpeech": "adjective",
       "example": "It's a pretty easy job.",
       "exampleTranslation": "Es un trabajo bastante fácil.",
@@ -3825,6 +3874,7 @@
       "translations": [
         "lleno"
       ],
+      "definition": "Que no admite nada más dentro",
       "partOfSpeech": "adjective",
       "example": "The bus is full.",
       "exampleTranslation": "El autobús está lleno.",
