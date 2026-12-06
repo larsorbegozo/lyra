@@ -706,6 +706,11 @@ is ready, and nothing waits on it.
   the character centered and ~8% padding. Animation later, optional: Lottie JSON without expressions or image layers
   (Skottie plays it through Skia), ≤ 3 s loops, ≤ 100 KB each.
 - **Ownership:** a one-line note that Lars made it and grants Lyra the right to use it, for `assets/mascot/LICENSE.md`.
+- **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
+  dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
+  one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
+  same frames in both. `MascotSlot` takes a `pose`, loops that segment through Skottie, holds its middle frame with
+  reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner).
 
 ## 11. Components
 

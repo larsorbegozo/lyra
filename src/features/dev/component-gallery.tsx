@@ -23,6 +23,7 @@ import type { SkyStar } from '@/ui/constellation';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
 import { GoalProgress } from '@/ui/goal-progress';
 import type { AnswerOutcome } from '@/ui/feedback-sheet';
+import { MASCOT_POSES } from '@/ui/mascot-poses';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { NightSky } from '@/ui/night-sky';
 import { SegmentedControl } from '@/ui/segmented-control';
@@ -197,6 +198,11 @@ function Gallery({ onScheme }: { onScheme: (scheme: ColorScheme) => void }) {
         <View style={styles.row}>
           <MascotSlot size="sm" />
           <MascotSlot size="md" />
+        </View>
+        <View style={styles.row}>
+          {MASCOT_POSES.map((pose) => (
+            <MascotSlot key={pose} size="md" pose={pose} />
+          ))}
         </View>
 
         <ThemedText variant="title">{t('dev.stars')}</ThemedText>

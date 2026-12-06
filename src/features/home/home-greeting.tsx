@@ -2,6 +2,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { MascotSlot } from '@/ui/mascot-slot';
+import type { MascotPose } from '@/ui/mascot-poses';
 import { size, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -22,6 +23,21 @@ function greetingKey(day: HomeDay) {
   }
 }
 
+/** How Lyra looks while she says it: curious about new words, calm about reviews, glad when the day is done. */
+function poseOf(day: HomeDay): MascotPose {
+  switch (day.kind) {
+    case 'due':
+      return day.first.kind === 'home.newWords' ? 'curious' : 'idle';
+    case 'reached':
+      return 'celebrating';
+    case 'clear':
+      return 'happy';
+    case 'loading':
+    case 'failed':
+      return 'idle';
+  }
+}
+
 /**
  * The top of Home (design/DESIGN.md §14, Home): the mascot and a line about how today stands, on the night horizon. At
  * large text the line goes under her.
@@ -33,7 +49,7 @@ export function HomeGreeting({ day }: { day: HomeDay }) {
   const key = greetingKey(day);
   return (
     <View style={[styles.row, stacked && styles.stacked]}>
-      <MascotSlot size="md" />
+      <MascotSlot size="md" pose={poseOf(day)} />
       {key !== null && (
         <View
           style={[

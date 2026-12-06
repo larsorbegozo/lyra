@@ -25,6 +25,9 @@ jest.mock('@shopify/react-native-skia', () => {
     Blur: () => null,
     BlurMask: () => null,
     ColorMatrix: () => null,
+    Skottie: () => null,
+    // No animation in Jest: the mascot falls back to its placeholder star.
+    Skia: { Skottie: { Make: () => null } },
   };
 });
 
