@@ -70,7 +70,7 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
 | `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
-| `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#4A3CA3` 82%, `#6A5CC4` 92%, `#CFC9EE` 97%, `#FAF8F3` 100% (6 December 2026: dark violet held longer, so the light violet Aprender card stands out) | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
+| `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#3A2F8A` 88%, `#4A3CA3` 95%, `#B8B0E6` 98.5%, `#FAF8F3` 100% (6 December 2026: dark violet held longer, so the light violet Aprender card stands out) | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
 | `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
 | `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
 | `starLearning` | `#B7A9FF` | `#B7A9FF` | Star of an Aprendiendo word, drawn on `sky` |
