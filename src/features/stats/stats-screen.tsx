@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WORD_STATES } from '@/core/learning';
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
+import { Arrive } from '@/ui/arrive';
 import { Card } from '@/ui/card';
 import { ScreenHeader } from '@/ui/screen-header';
 import { StateBadge } from '@/ui/state-badge';
@@ -57,39 +58,49 @@ export function StatsScreen() {
         {loaded.status === 'failed' && <ThemedText variant="body">{t('stats.failed')}</ThemedText>}
         {stats !== null && (
           <>
-            <Card title={t('stats.words', { count: stats.totalWords })}>
-              {WORD_STATES.map((state) => (
-                <View key={state} style={styles.stateRow}>
-                  <StateBadge state={state} />
-                  <ThemedText variant="bodyStrong">{stats.words[state]}</ThemedText>
-                </View>
-              ))}
-            </Card>
+            <Arrive index={0}>
+              <Card title={t('stats.words', { count: stats.totalWords })}>
+                {WORD_STATES.map((state) => (
+                  <View key={state} style={styles.stateRow}>
+                    <StateBadge state={state} />
+                    <ThemedText variant="bodyStrong">{stats.words[state]}</ThemedText>
+                  </View>
+                ))}
+              </Card>
+            </Arrive>
 
             {stats.answers === 0 ? (
-              <ThemedText variant="body" color="textMuted">
-                {t('stats.empty')}
-              </ThemedText>
+              <Arrive index={1}>
+                <ThemedText variant="body" color="textMuted">
+                  {t('stats.empty')}
+                </ThemedText>
+              </Arrive>
             ) : (
               <>
-                <Card title={t('stats.answers')}>
-                  <Figure
-                    value={rate(stats.accuracy)}
-                    label={t('stats.accuracy')}
-                    note={t('stats.accuracyNote', { correct: stats.accuracy.correct, total: stats.accuracy.total })}
-                  />
-                  <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} />
-                </Card>
-                <Card title={t('stats.streak')}>
-                  <Figure value={t('stats.days', { count: stats.streaks.current })} label={t('stats.currentStreak')} />
-                  <Figure value={t('stats.days', { count: stats.streaks.best })} label={t('stats.bestStreak')} />
-                </Card>
-                <Card title={t('stats.activity')}>
-                  <ActivityCalendar activity={stats.activity} today={stats.today} />
-                  <ThemedText variant="caption" color="textMuted">
-                    {t('stats.activityNote', { weeks: CALENDAR_WEEKS })}
-                  </ThemedText>
-                </Card>
+                <Arrive index={1}>
+                  <Card title={t('stats.answers')}>
+                    <Figure
+                      value={rate(stats.accuracy)}
+                      label={t('stats.accuracy')}
+                      note={t('stats.accuracyNote', { correct: stats.accuracy.correct, total: stats.accuracy.total })}
+                    />
+                    <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} />
+                  </Card>
+                </Arrive>
+                <Arrive index={2}>
+                  <Card title={t('stats.streak')}>
+                    <Figure value={t('stats.days', { count: stats.streaks.current })} label={t('stats.currentStreak')} />
+                    <Figure value={t('stats.days', { count: stats.streaks.best })} label={t('stats.bestStreak')} />
+                  </Card>
+                </Arrive>
+                <Arrive index={3}>
+                  <Card title={t('stats.activity')}>
+                    <ActivityCalendar activity={stats.activity} today={stats.today} />
+                    <ThemedText variant="caption" color="textMuted">
+                      {t('stats.activityNote', { weeks: CALENDAR_WEEKS })}
+                    </ThemedText>
+                  </Card>
+                </Arrive>
               </>
             )}
           </>

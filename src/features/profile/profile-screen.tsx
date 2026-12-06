@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
+import { Arrive } from '@/ui/arrive';
 import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
 import { horizon, screenGutter, space, useTheme } from '@/ui/theme';
@@ -62,32 +63,45 @@ export function ProfileScreen() {
           onClose={() => router.back()}
           onEdit={() => router.push('/edit-profile')}
         />
-        <StatTiles summary={summary} />
+        {/* The header is the screen's own sky, so it stays still; everything under it arrives. */}
+        <Arrive index={0}>
+          <StatTiles summary={summary} />
+        </Arrive>
         <View style={styles.groups}>
-          <RowGroup>
-            <SettingRow
-              icon="chart"
-              tone="sky"
-              title={t('profile.stats')}
-              note={t('profile.statsNote')}
-              onPress={open('/stats')}
-              chevron
-            />
-          </RowGroup>
-          <StudyGroup db={db} settings={settings} />
-          <LookGroup settings={settings} />
-          <AccountGroup />
-          <RowGroup title={t('profile.sectionMore')}>
-            <SettingRow
-              icon="steps"
-              tone="violet"
-              title={t('level.title')}
-              note={t('profile.levelNote')}
-              onPress={open('/level')}
-              chevron
-            />
-            <SettingRow icon="info" tone="cocoa" title={t('settings.credits')} onPress={open('/credits')} chevron />
-          </RowGroup>
+          <Arrive index={1}>
+            <RowGroup>
+              <SettingRow
+                icon="chart"
+                tone="sky"
+                title={t('profile.stats')}
+                note={t('profile.statsNote')}
+                onPress={open('/stats')}
+                chevron
+              />
+            </RowGroup>
+          </Arrive>
+          <Arrive index={2}>
+            <StudyGroup db={db} settings={settings} />
+          </Arrive>
+          <Arrive index={3}>
+            <LookGroup settings={settings} />
+          </Arrive>
+          <Arrive index={4}>
+            <AccountGroup />
+          </Arrive>
+          <Arrive index={5}>
+            <RowGroup title={t('profile.sectionMore')}>
+              <SettingRow
+                icon="steps"
+                tone="violet"
+                title={t('level.title')}
+                note={t('profile.levelNote')}
+                onPress={open('/level')}
+                chevron
+              />
+              <SettingRow icon="info" tone="cocoa" title={t('settings.credits')} onPress={open('/credits')} chevron />
+            </RowGroup>
+          </Arrive>
           {settings.failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
           <ThemedText variant="caption" color="textMuted" style={styles.version}>
             {t('profile.version', { version: Constants.expoConfig?.version ?? '' })}
