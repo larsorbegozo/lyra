@@ -1,17 +1,18 @@
 import { arrivalOf } from './arrive';
-import { arriveStaggered, duration } from './theme';
+import { arriveStaggered, duration, space } from './theme';
 
 describe('arrivalOf', () => {
+  const last = (arriveStaggered - 1) * duration.arriveStep;
+
   it('staggers the first blocks one step apart, each rising', () => {
-    expect(arrivalOf(0)).toEqual({ delay: 0, rises: true });
-    expect(arrivalOf(1)).toEqual({ delay: duration.arriveStep, rises: true });
-    expect(arrivalOf(arriveStaggered - 1)).toEqual({ delay: (arriveStaggered - 1) * duration.arriveStep, rises: true });
+    expect(arrivalOf(0)).toEqual({ delay: 0, rise: space.s3 });
+    expect(arrivalOf(1)).toEqual({ delay: duration.arriveStep, rise: space.s3 });
+    expect(arrivalOf(arriveStaggered - 1)).toEqual({ delay: last, rise: space.s3 });
   });
 
   it('lets every later block only fade in, with the last staggered one', () => {
-    const last = (arriveStaggered - 1) * duration.arriveStep;
-    expect(arrivalOf(arriveStaggered)).toEqual({ delay: last, rises: false });
-    expect(arrivalOf(40)).toEqual({ delay: last, rises: false });
+    expect(arrivalOf(arriveStaggered)).toEqual({ delay: last, rise: 0 });
+    expect(arrivalOf(40)).toEqual({ delay: last, rise: 0 });
   });
 
   it('settles a whole screen in under 0.7 s', () => {

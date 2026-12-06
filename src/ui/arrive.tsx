@@ -5,13 +5,13 @@ import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion, useReducedMotion } 
 import { arriveStaggered, duration, ease, space } from './theme';
 
 /**
- * When the block at `index` starts arriving, and whether it rises (design/DESIGN.md §6, Entrances): the first
+ * When the block at `index` starts arriving, and how far it rises (design/DESIGN.md §6, Entrances): the first
  * `arriveStaggered` blocks come one after another; any after them only fade in, as the last staggered one starts.
  */
-export function arrivalOf(index: number): { delay: number; rises: boolean } {
-  const rises = index < arriveStaggered;
-  const place = rises ? Math.max(0, index) : arriveStaggered - 1;
-  return { delay: place * duration.arriveStep, rises };
+export function arrivalOf(index: number): { delay: number; rise: number } {
+  return index < arriveStaggered
+    ? { delay: index * duration.arriveStep, rise: space.s3 }
+    : { delay: (arriveStaggered - 1) * duration.arriveStep, rise: 0 };
 }
 
 /**
@@ -21,15 +21,13 @@ export function arrivalOf(index: number): { delay: number; rises: boolean } {
  */
 export function Arrive({ index, fill = false, children }: { index: number; fill?: boolean; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
-  const { delay, rises } = arrivalOf(index);
+  const { delay, rise } = arrivalOf(index);
   const entering = reduceMotion
     ? FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)
-    : rises
-      ? FadeInDown.duration(duration.base)
-          .delay(delay)
-          .easing(Easing.bezier(...ease.enter))
-          .withInitialValues({ transform: [{ translateY: space.s3 }] })
-      : FadeIn.duration(duration.base).delay(delay).easing(Easing.bezier(...ease.enter));
+    : FadeInDown.duration(duration.base)
+        .delay(delay)
+        .easing(Easing.bezier(...ease.enter))
+        .withInitialValues({ transform: [{ translateY: rise }] });
   return (
     // `fill` for a block that must stretch, such as a medal as tall as the tallest in its row.
     <Animated.View entering={entering} style={fill && styles.fill}>
