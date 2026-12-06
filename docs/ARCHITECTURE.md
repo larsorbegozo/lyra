@@ -314,6 +314,17 @@ motion, the A22 5G at 60 fps).
 - **Citation form** (29 November 2026): `pack.meta.json` may name a template per part of speech (`"verb": "to {term}"`);
   the build writes each such word's `citationForm`, stored in `words.citation_form`. `term` stays the form used in
   sentences, so ids, examples and the typing check keep working on it.
+- **Example word order** (decided by Lars, 6 December 2026; not built): Ordena la frase (`design/DESIGN.md` §14) rebuilds
+  a word's example from its words and accepts only the order written in the pack, so an example whose words can also go
+  in another right order ("Please stand here" / "Stand here, please") must never be used by it. The pack folder records
+  each checked example in `word-order.txt`, one line per word, `word id | one` or `word id | free`, with `#` comments,
+  as `soundalikes.txt` does; the build refuses an unknown id or verdict. The build copies the verdict into the word as
+  `exampleOrder: 'one' | 'free'` and leaves it out for a word not listed. Stored in `words.example_order` (a new
+  nullable column, so a migration); content only, so nothing about it is synced. The game takes only words whose
+  example order is `one`, so an example nobody has checked is never used, and the review can land in pieces. Checking is a
+  human review, done in the word review sheet (one more column). A content script may suggest candidates (examples with a movable adverb or time phrase), but a person
+  decides. A pack whose target language does not write spaces between words gives each example's tiles in its data
+  (`exampleTiles`, the example cut into words); that field is specified only, and built with the first such pack.
 
 - **Word packs**: versioned content per (target language, learner's language): word, translations, example, audio, image,
   source and license for each. Word ids are stable across versions. A small starter pack ships inside the app so the very
