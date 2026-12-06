@@ -196,6 +196,8 @@ Drafted by Claude for Elige la palabra (`definitions.txt`). Lars read all 50 in 
 
 For Ordena la frase (`word-order.txt`): whether the English tiles of an example go in only one right order (`one`) or
 also in another (`free`). Claude proposed a verdict for each; Lars reviewed the column on the English sentence and his
-verdicts are the ones in the file (his first pass judged the Spanish sentence and was redone). 581 verdicts: 503 `one`
-and 78 `free`; 502 of the `one` have 3 to 8 words, so those are what the game can use. The 16 words whose English example
-Lars replaced in the sheet have no verdict until the changed examples are applied.
+verdicts are the ones in the file (his first pass judged the Spanish sentence and was redone). 597 verdicts: 511 `one`
+and 86 `free`; 510 of the `one` have 3 to 8 words, so those are what the game can use. The 16 words whose English example
+Lars replaced in the sheet are in the file too, but the pack still has their old example, so a verdict is `one` only
+where Claude judged the old sentence the same way (8 of them) and `free` otherwise. They get Lars's verdicts once the
+new examples are applied.

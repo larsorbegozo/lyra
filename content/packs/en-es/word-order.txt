@@ -585,3 +585,22 @@ en-es.coat | free
 en-es.pocket | one
 en-es.shirt | one
 en-es.jacket | one
+
+# Words whose example Lars replaced in the review sheet. The pack still has the old example, so `one` is written only
+# where Claude judged the old one the same way; any other is `free` (unused) until the new example is applied.
+en-es.much | one
+en-es.though | free
+en-es.leave | free
+en-es.support | one
+en-es.safe | free
+en-es.bank | free
+en-es.morning | free
+en-es.season | one
+en-es.hope | one
+en-es.mind | one
+en-es.happy | free
+en-es.patient | one
+en-es.fun | one
+en-es.bed | free
+en-es.square | one
+en-es.rain | free

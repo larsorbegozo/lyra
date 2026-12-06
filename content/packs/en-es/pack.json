@@ -722,6 +722,7 @@
       "partOfSpeech": "other",
       "example": "I love him so much.",
       "exampleTranslation": "Yo lo quiero mucho.",
+      "exampleOrder": "one",
       "audio": "audio/much.word.m4a",
       "exampleAudio": "audio/much.sentence.m4a",
       "exampleSlowAudio": "audio/much.slow.m4a"
@@ -1224,6 +1225,7 @@
       "citationForm": "to leave",
       "example": "Love it or leave it.",
       "exampleTranslation": "Ámalo o vete.",
+      "exampleOrder": "free",
       "audio": "audio/leave.word.m4a",
       "exampleAudio": "audio/leave.sentence.m4a",
       "exampleSlowAudio": "audio/leave.slow.m4a"
@@ -2421,6 +2423,7 @@
       "partOfSpeech": "other",
       "example": "It's small, though.",
       "exampleTranslation": "Es pequeño, aunque.",
+      "exampleOrder": "free",
       "audio": "audio/though.word.m4a",
       "exampleAudio": "audio/though.sentence.m4a",
       "exampleSlowAudio": "audio/though.slow.m4a"
@@ -2689,6 +2692,7 @@
       "citationForm": "to hope",
       "example": "I hope for peace.",
       "exampleTranslation": "Yo espero la paz.",
+      "exampleOrder": "one",
       "audio": "audio/hope.word.m4a",
       "exampleAudio": "audio/hope.sentence.m4a",
       "exampleSlowAudio": "audio/hope.slow.m4a"
@@ -2968,6 +2972,7 @@
       "citationForm": "to support",
       "example": "He offered his support.",
       "exampleTranslation": "Él ofreció su apoyo.",
+      "exampleOrder": "one",
       "audio": "audio/support.word.m4a",
       "exampleAudio": "audio/support.sentence.m4a",
       "exampleSlowAudio": "audio/support.slow.m4a"
@@ -3526,6 +3531,7 @@
       "partOfSpeech": "noun",
       "example": "Change my mind.",
       "exampleTranslation": "Hazme cambiar de opinión.",
+      "exampleOrder": "one",
       "audio": "audio/mind.word.m4a",
       "exampleAudio": "audio/mind.sentence.m4a",
       "exampleSlowAudio": "audio/mind.slow.m4a"
@@ -4354,6 +4360,7 @@
       "partOfSpeech": "noun",
       "example": "What gets you up in the morning?",
       "exampleTranslation": "¿Qué te levanta por la mañana?",
+      "exampleOrder": "free",
       "audio": "audio/morning.word.m4a",
       "exampleAudio": "audio/morning.sentence.m4a",
       "exampleSlowAudio": "audio/morning.slow.m4a"
@@ -4907,6 +4914,7 @@
       "partOfSpeech": "adjective",
       "example": "Can we ever be truly happy?",
       "exampleTranslation": "¿Nosotros podemos ser realmente felices?",
+      "exampleOrder": "free",
       "audio": "audio/happy.word.m4a",
       "exampleAudio": "audio/happy.sentence.m4a",
       "exampleSlowAudio": "audio/happy.slow.m4a"
@@ -5322,6 +5330,7 @@
       "partOfSpeech": "noun",
       "example": "Be patient with people.",
       "exampleTranslation": "Sé paciente con la gente.",
+      "exampleOrder": "one",
       "audio": "audio/patient.word.m4a",
       "exampleAudio": "audio/patient.sentence.m4a",
       "exampleSlowAudio": "audio/patient.slow.m4a"
@@ -5509,6 +5518,7 @@
       "partOfSpeech": "noun",
       "example": "Tom deposited some money into his bank account.",
       "exampleTranslation": "Tom depositó dinero en su cuenta bancaria.",
+      "exampleOrder": "free",
       "audio": "audio/bank.word.m4a",
       "exampleAudio": "audio/bank.sentence.m4a",
       "exampleSlowAudio": "audio/bank.slow.m4a"
@@ -5860,6 +5870,7 @@
       "partOfSpeech": "noun",
       "example": "I go to bed late.",
       "exampleTranslation": "Yo me acuesto tarde.",
+      "exampleOrder": "free",
       "audio": "audio/bed.word.m4a",
       "exampleAudio": "audio/bed.sentence.m4a",
       "exampleSlowAudio": "audio/bed.slow.m4a"
@@ -6066,6 +6077,7 @@
       "partOfSpeech": "noun",
       "example": "Let's finish the first season.",
       "exampleTranslation": "Terminemos la primera temporada.",
+      "exampleOrder": "one",
       "audio": "audio/season.word.m4a",
       "exampleAudio": "audio/season.sentence.m4a",
       "exampleSlowAudio": "audio/season.slow.m4a"
@@ -6821,6 +6833,7 @@
       "partOfSpeech": "noun",
       "example": "Dogs are fun.",
       "exampleTranslation": "Los perros son divertidos.",
+      "exampleOrder": "one",
       "audio": "audio/fun.word.m4a",
       "exampleAudio": "audio/fun.sentence.m4a",
       "exampleSlowAudio": "audio/fun.slow.m4a"
@@ -7475,6 +7488,7 @@
       "partOfSpeech": "adjective",
       "example": "Stay safe out there.",
       "exampleTranslation": "Cuídate ahí fuera.",
+      "exampleOrder": "free",
       "audio": "audio/safe.word.m4a",
       "exampleAudio": "audio/safe.sentence.m4a",
       "exampleSlowAudio": "audio/safe.slow.m4a"
@@ -7852,6 +7866,7 @@
       "partOfSpeech": "noun",
       "example": "Why does it rain so much here?",
       "exampleTranslation": "¿Por qué llueve tanto aquí?",
+      "exampleOrder": "free",
       "audio": "audio/rain.word.m4a",
       "exampleAudio": "audio/rain.sentence.m4a",
       "exampleSlowAudio": "audio/rain.slow.m4a"
@@ -8151,6 +8166,7 @@
       "partOfSpeech": "noun",
       "example": "This box is square.",
       "exampleTranslation": "Esta caja es cuadrada.",
+      "exampleOrder": "one",
       "audio": "audio/square.word.m4a",
       "exampleAudio": "audio/square.sentence.m4a",
       "exampleSlowAudio": "audio/square.slow.m4a"
