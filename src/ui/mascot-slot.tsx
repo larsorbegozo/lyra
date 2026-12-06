@@ -1,5 +1,17 @@
 import { useEffect, useMemo } from 'react';
-import { Canvas, Group, LinearGradient, RadialGradient, Rect, Skia, Skottie, vec } from '@shopify/react-native-skia';
+import {
+  Blur,
+  Canvas,
+  ColorMatrix,
+  Group,
+  LinearGradient,
+  Paint,
+  RadialGradient,
+  Rect,
+  Skia,
+  Skottie,
+  vec,
+} from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -26,7 +38,7 @@ const STAR_WIDTH = 20;
  * the part of the glow that is still solid (Lars's reference, 6 December 2026: the first version filled the slot and cut
  * them off).
  */
-const AVATAR_ART = 0.623;
+const AVATAR_ART = 0.72;
 /** Pushed down (up, when negative) by this share of the slot; her neck then fades out before the bottom edge. */
 const AVATAR_DROP = -0.02;
 /**
@@ -43,6 +55,16 @@ const GLOW_SOLID = 0;
  * same share, so it has faded to nothing by the time it reaches the top edge and is never cut there.
  */
 const GLOW_CENTER_Y = 0.5;
+/**
+ * Sketch 5, "rim light + ambient glow + underlighting" (Lars, 6 December 2026). The rim light is a lilac copy of her
+ * silhouette, a little larger and blurred, drawn behind her; the underlighting is a second, smaller glow under her neck.
+ */
+const RIM_SCALE = 1.04;
+const RIM_BLUR = 2.5;
+const RIM_OPACITY = 0.75;
+const UNDER_CENTER_Y = 0.78;
+const UNDER_RADIUS = 0.3;
+const UNDER_PEAK = 0.55;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([
   [0, 1],
@@ -85,6 +107,12 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const art = mascotArtwork(framing);
   const { from, to } = art.segments[pose];
   const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(colors.primary), GLOW_PEAK), [colors.primary]);
+  const under = useMemo(() => fadeStops(12, 0, rgbOf(colors.primary), UNDER_PEAK), [colors.primary]);
+  // Paints every pixel of her in one lilac and keeps her shape (alpha), ready to be blurred into an edge light.
+  const rim = useMemo(() => {
+    const [red, green, blue] = rgbOf(colors.starLearning).split(',').map((channel) => Number(channel) / 255);
+    return [0, 0, 0, 0, red, 0, 0, 0, 0, green, 0, 0, 0, 0, blue, 0, 0, 0, 1, 0];
+  }, [colors.starLearning]);
 
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
@@ -125,7 +153,45 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
               <RadialGradient c={vec(side / 2, side * GLOW_CENTER_Y)} r={side * GLOW_CENTER_Y} colors={glow.colors} positions={glow.positions} />
             </Rect>
           )}
+          {avatar && (
+            <Rect x={0} y={0} width={side} height={side}>
+              <RadialGradient
+                c={vec(side / 2, side * UNDER_CENTER_Y)}
+                r={side * UNDER_RADIUS}
+                colors={under.colors}
+                positions={under.positions}
+              />
+            </Rect>
+          )}
           <Group layer={avatar}>
+            {avatar && (
+              <Group
+                opacity={RIM_OPACITY}
+                transform={[
+                  { translateX: side / 2 },
+                  { translateY: side * GLOW_CENTER_Y },
+                  { scale: RIM_SCALE },
+                  { translateX: -side / 2 },
+                  { translateY: -side * GLOW_CENTER_Y },
+                ]}
+                layer={
+                  <Paint>
+                    <ColorMatrix matrix={rim} />
+                    <Blur blur={RIM_BLUR} />
+                  </Paint>
+                }
+              >
+                <Group
+                  transform={[
+                    { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
+                    { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
+                    { scale: (side * AVATAR_ART) / art.side },
+                  ]}
+                >
+                  <Skottie animation={animation} frame={frame} />
+                </Group>
+              </Group>
+            )}
             <Group
               transform={
                 avatar

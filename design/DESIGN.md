@@ -1102,9 +1102,10 @@ Inicio in the middle (§13).
   centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
   an ambient haze (Lars's sketch 2, "Ambient Glow", 6 December 2026): 60% at the middle with no solid core, dissolving along
   a smootherstep curve to nothing at the square's edge;
-  the head takes 62% of the square (162dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
+  the head takes 72% of the square (187dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
   leaves through the
-  bottom fading out over its last third. Two drawing layers, not one: the glow, then the head masked only at the neck.
+  bottom fading out over its last third. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
+  4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
   centered, with the speech bubble under her (`starlight` fill, `sky` text in `bodyStrong`,
   centered, `radiusXl`). Her line
   follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
