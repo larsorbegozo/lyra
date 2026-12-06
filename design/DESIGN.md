@@ -1578,8 +1578,10 @@ push "Comprobar" off it.
   ships); the prompt above the translation, "Ordena la frase:" (`textMuted`); "Coloca todas las palabras";
   "Comprobar" (shared with the typing games); "Pista"; the accessibility labels above. Every string goes through i18n,
   with `{{placeholders}}`.
-- **Built first version:** a tapped tile moves at once (no flight yet; a right line pops from left to right, a wrong one
-  shakes). The flight of a tile between the bank and the line, and the 60 fps check on the A22 5G, are still to do.
+- **Flight (built):** a tapped tile flies from where it was to its place (`duration.base`, `ease.enter`, on the UI thread;
+  none with reduce motion), found by measuring the tile where it was last seen. The tiles after one that leaves the
+  line slide over to close the gap. A right line pops from left to right and a wrong one shakes. The
+  60 fps check on the A22 5G is still to do.
 - **Build**, in three pull requests after this spec: (1) the pure round in `src/features/games/build-sentence/round.ts`
   (splitting, shuffling, checking, the hint, which words qualify), unit-tested; (2) the word-order data
   (`word-order.txt`, the build step, the column and its migration); (3) the board, the game definition, the registry

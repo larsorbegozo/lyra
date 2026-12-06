@@ -19,6 +19,7 @@ import type { BoardProps } from '../game';
 import { SheetDock } from '../sheet-dock';
 import { BankTile, LineTile } from './line-tile';
 import { applyHint, canHint, checkLine, EMPTY_LINE, isLineFull, placeTile, removeTile } from './round';
+import type { Spots } from './use-flight';
 import type { BuildRound, LineCheck, LineState } from './round';
 
 /** The example split around the word being reviewed, so it can be shown in color. Null when the word is not in it. */
@@ -42,6 +43,7 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
   const [state, setState] = useState<LineState>(EMPTY_LINE);
   const [checked, setChecked] = useState<LineCheck | null>(null);
   const [asked, setAsked] = useState(false);
+  const [spots] = useState<Spots>(() => new Map());
   const sentenceAudio = clips.clipFor(word.packId, word.exampleAudio);
 
   const textOf = (id: number) => tiles[id].text;
@@ -105,6 +107,8 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
           {state.line.map((id, slot) => (
             <LineTile
               key={id}
+              id={id}
+              spots={spots}
               text={textOf(id)}
               state={lineTileState(slot)}
               position={slot}
@@ -146,6 +150,8 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
             {bank.map((tile) => (
               <BankTile
                 key={tile.id}
+                id={tile.id}
+                spots={spots}
                 text={tile.text}
                 placed={state.line.includes(tile.id)}
                 accessibilityLabel={t('buildSentence.add', { word: tile.text })}
