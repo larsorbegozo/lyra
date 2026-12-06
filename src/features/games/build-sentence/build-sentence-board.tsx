@@ -100,9 +100,12 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
 
       <View style={styles.lineArea}>
         <Animated.View
-          style={[styles.line, shakeStyle, { borderBottomColor: theme.colors.border }, state.line.length === 0 && styles.baseline]}
+          style={[styles.line, shakeStyle]}
           accessibilityLabel={t('buildSentence.line')}
         >
+          {state.line.length === 0 && (
+            <View style={[styles.baseline, { borderColor: theme.colors.border }]} pointerEvents="none" />
+          )}
           {round.opening !== '' && <ThemedText variant="bodyStrong">{round.opening}</ThemedText>}
           {state.line.map((id, slot) => (
             <LineTile
@@ -188,7 +191,8 @@ const styles = StyleSheet.create({
   lineArea: { gap: space.s3 },
   line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2, minHeight: size.touchMin },
   // Before the first tap: where tiles will go, as one empty row with a baseline.
-  baseline: { borderBottomWidth: 2, borderStyle: 'dashed' },
+  // A dashed border draws on iOS only when all four sides are set, so the line is a strip with no height of its own.
+  baseline: { position: 'absolute', left: space.s0, right: space.s0, bottom: space.s0, height: space.s0, borderWidth: 1, borderStyle: 'dashed' },
   reveal: { gap: space.s1 },
   audio: { alignSelf: 'flex-start' },
   bank: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
