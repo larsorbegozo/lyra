@@ -28,6 +28,18 @@ describe('splitExample', () => {
     expect(splitExample('Compré café.', 'caf')).toBeNull();
   });
 
+  it('does not match when the term touches a combining mark, so a word is never cut in the middle', () => {
+    expect(splitExample('Cafe\u0301 is hot.', 'Cafe')).toBeNull();
+    expect(splitExample('Un e\u0301cole.', 'cole')).toBeNull();
+    expect(splitExample('वह कि\u0902 है।', 'कि')).toBeNull();
+    expect(splitExample('वह कि है।', 'कि')).toEqual({ before: 'वह ', after: ' है।' });
+  });
+
+  it('still matches next to punctuation and a whole decomposed word', () => {
+    expect(splitExample('"More," he said.', 'more')).toEqual({ before: '"', after: '," he said.' });
+    expect(splitExample('Cafe\u0301 is hot.', 'Cafe\u0301')).toEqual({ before: '', after: ' is hot.' });
+  });
+
   it('takes the term literally, not as a pattern', () => {
     expect(splitExample('Is it a.b?', 'a.b')).toEqual({ before: 'Is it ', after: '?' });
     expect(splitExample('Is it axb?', 'a.b')).toBeNull();
