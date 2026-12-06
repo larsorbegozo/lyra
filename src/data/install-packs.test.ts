@@ -50,6 +50,7 @@ describe('word repository', () => {
       definition: expectedFirst!.definition ?? null,
       example: expectedFirst!.example ?? null,
       exampleTranslation: expectedFirst!.exampleTranslation ?? null,
+      exampleOrder: expectedFirst!.exampleOrder ?? null,
       audio: expectedFirst!.audio ?? null,
       exampleAudio: expectedFirst!.exampleAudio ?? null,
       exampleSlowAudio: expectedFirst!.exampleSlowAudio ?? null,

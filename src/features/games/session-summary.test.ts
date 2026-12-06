@@ -3,24 +3,9 @@ import type { StoredWord } from '@/data/word-repository';
 import type { PartsSky } from '@/features/constellation/parts-sky';
 
 import { focusOnWord, summarizeSession } from './session-summary';
+import { testWord } from './test-words';
 
-const word = (id: string): StoredWord => ({
-  id,
-  term: id,
-  translations: ['x'],
-  hint: null,
-  definition: null,
-  example: null,
-  exampleTranslation: null,
-  audio: null,
-  exampleAudio: null,
-  exampleSlowAudio: null,
-  soundsLike: [],
-  partOfSpeech: null,
-  citationForm: null,
-  packId: 'en:es',
-  chapterId: 'c',
-});
+const word = (id: string): StoredWord => ({ ...testWord(id, id, ['x']), chapterId: 'c' });
 
 /** Open parts, each a list of [word id, state]. Every word is also in `states`, with `extra` words of closed parts. */
 function skyOf(

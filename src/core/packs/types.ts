@@ -23,6 +23,13 @@ export interface PackSource {
 export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb', 'other'] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 
+/**
+ * Whether a person checked that the words of a word's example go in only one right order (`one`) or also in another
+ * (`free`: "Please stand here" / "Stand here, please"). Ordena la frase only builds `one` examples (design/DESIGN.md §14).
+ */
+export const EXAMPLE_ORDERS = ['one', 'free'] as const;
+export type ExampleOrder = (typeof EXAMPLE_ORDERS)[number];
+
 export interface PackWord {
   /** Stable across pack versions: review events refer to it forever. Unique across all packs. */
   id: string;
@@ -50,6 +57,8 @@ export interface PackWord {
   example?: string;
   /** In the learner's language. Only allowed together with `example`. */
   exampleTranslation?: string;
+  /** How many right orders the example's words have, once a person checked. Only allowed together with `example`. */
+  exampleOrder?: ExampleOrder;
   /** Path of a recording of the term inside the pack, relative to the pack folder. */
   audio?: string;
   /** Path of a recording of the example sentence inside the pack. Only allowed together with `example`. */

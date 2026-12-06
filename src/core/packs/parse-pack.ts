@@ -1,4 +1,4 @@
-import { PACK_FORMAT_VERSION, PARTS_OF_SPEECH, SOURCE_KINDS } from './types';
+import { EXAMPLE_ORDERS, PACK_FORMAT_VERSION, PARTS_OF_SPEECH, SOURCE_KINDS } from './types';
 import type { Pack, PackChapter, PackGroup, PackPart, PackSource, PackWord, SourceKind } from './types';
 
 /** Thrown for a pack that breaks the format. `issues` lists every problem found, each with its path. */
@@ -118,6 +118,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     'partOfSpeech',
     'citationForm',
     'definition',
+    'exampleOrder',
   ]);
   if (!o) return null;
   const id = c.text(o.id, `${path}.id`);
@@ -140,6 +141,11 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
   if (exampleSlowAudio !== undefined && example === undefined) {
     c.fail(`${path}.exampleSlowAudio`, 'needs an "example" to record');
   }
+  const exampleOrder = EXAMPLE_ORDERS.find((order) => order === o.exampleOrder);
+  if (o.exampleOrder !== undefined && exampleOrder === undefined) {
+    c.fail(`${path}.exampleOrder`, `must be one of ${EXAMPLE_ORDERS.join(', ')}`);
+  }
+  if (o.exampleOrder !== undefined && example === undefined) c.fail(`${path}.exampleOrder`, 'needs an "example" to order');
   const image = c.optionalAsset(o.image, `${path}.image`);
   const soundsLike =
     o.soundsLike === undefined ? undefined : (parseTextList(o.soundsLike, `${path}.soundsLike`, c) ?? undefined);
@@ -148,7 +154,7 @@ function parseWord(raw: unknown, path: string, c: Checker): PackWord | null {
     c.fail(`${path}.partOfSpeech`, `must be one of ${PARTS_OF_SPEECH.join(', ')}`);
   }
   if (!id || !term || !translations) return null;
-  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, exampleSlowAudio, image, soundsLike, partOfSpeech, citationForm, definition };
+  return { id, term, translations, hint, example, exampleTranslation, audio, exampleAudio, exampleSlowAudio, image, soundsLike, partOfSpeech, citationForm, definition, exampleOrder };
 }
 
 function parseChapter(raw: unknown, path: string, c: Checker): PackChapter | null {

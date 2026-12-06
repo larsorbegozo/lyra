@@ -1,23 +1,7 @@
 import type { CardState } from '@/core/learning';
-import type { StoredWord } from '@/data/word-repository';
+import { testWord } from '@/features/games/test-words';
 
 import { buildEntries, filterEntries, searchKey } from './word-entries';
-
-const word = (id: string, term: string, translations: string[]): StoredWord => ({
-  id,
-  term,
-  translations,
-  hint: null,
-  definition: null,
-  example: null,
-  exampleTranslation: null,
-  audio: null,
-  exampleAudio: null,
-  exampleSlowAudio: null,
-  soundsLike: [], partOfSpeech: null, citationForm: null,
-  packId: 'en:es',
-  chapterId: null,
-});
 
 const card = (wordId: string, phase: CardState['phase'], stability: number, dueAt: string): CardState => ({
   wordId,
@@ -38,10 +22,10 @@ const card = (wordId: string, phase: CardState['phase'], stability: number, dueA
 
 const now = new Date('2026-02-01T00:00:00.000Z');
 const words = [
-  word('year', 'year', ['año']),
-  word('coffee', 'coffee', ['café']),
-  word('save', 'save', ['guardar', 'ahorrar']),
-  word('old', 'old', ['viejo']),
+  testWord('year', 'year', ['año']),
+  testWord('coffee', 'coffee', ['café']),
+  testWord('save', 'save', ['guardar', 'ahorrar']),
+  testWord('old', 'old', ['viejo']),
 ];
 const cards = new Map([
   ['year', card('year', 'review', 100, '2026-03-01T00:00:00.000Z')],

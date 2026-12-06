@@ -1,23 +1,12 @@
 import type { StoredWord } from '@/data/word-repository';
+import { testWord } from '@/features/games/test-words';
 
 import { chooseQuestion, yesNoQuestion } from './question';
 
 const word = (id: string): StoredWord => ({
-  id,
-  term: `term-${id}`,
-  translations: [`meaning-${id}`],
+  ...testWord(id, `term-${id}`, [`meaning-${id}`]),
   partOfSpeech: 'noun',
-  citationForm: null,
-  hint: null,
-  definition: null,
-  example: null,
-  exampleTranslation: null,
-  audio: null,
-  exampleAudio: null,
-  exampleSlowAudio: null,
-  soundsLike: [],
   packId: 'de:fr',
-  chapterId: null,
 });
 
 const words = Array.from({ length: 12 }, (_, i) => word(`w${i}`));

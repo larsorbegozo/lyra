@@ -415,4 +415,12 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN definition TEXT;
     `,
   },
+  {
+    version: 24,
+    sql: `
+      -- Whether a person checked that the words of the example go in one right order ('one') or also in another
+      -- ('free'), for Ordena la frase. Content: filled when a pack is installed; null for an example nobody has checked.
+      ALTER TABLE words ADD COLUMN example_order TEXT CHECK (example_order IN ('one', 'free'));
+    `,
+  },
 ];

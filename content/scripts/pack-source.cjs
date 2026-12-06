@@ -78,19 +78,28 @@ function readExamples(examplesPath) {
 }
 
 /**
- * One definition per line: `word id | definition`, in the learner's language. `#` at the start of a line is a comment.
- * The file is optional and need not cover every word.
+ * A pack file of one value per word, `word id | value`, optional and not covering every word. `expected` names the
+ * value in error messages; `isValid` says whether a value is allowed.
  */
-function readDefinitions(definitionsPath) {
-  const definitions = new Map();
-  eachLine(definitionsPath, (line, where) => {
-    const [id, definition, ...extra] = line.split(' | ').map((part) => part.trim());
-    if (!id || !definition || extra.length > 0) throw new Error(`${where}: expected "word id | definition"`);
-    if (definitions.has(id)) throw new Error(`${where}: "${id}" already has a definition`);
-    definitions.set(id, definition);
+function readWordValues(path, expected, isValid = Boolean) {
+  const values = new Map();
+  eachLine(path, (line, where) => {
+    const [id, value, ...extra] = line.split(' | ').map((part) => part.trim());
+    if (!id || !isValid(value) || extra.length > 0) throw new Error(`${where}: expected "word id | ${expected}"`);
+    if (values.has(id)) throw new Error(`${where}: "${id}" is listed twice`);
+    values.set(id, value);
   });
-  return definitions;
+  return values;
 }
+
+/** definitions.txt: `word id | definition`, in the learner's language. */
+const readDefinitions = (path) => readWordValues(path, 'definition');
+
+/**
+ * word-order.txt: `word id | one` when the words of its example go in only one right order, `word id | free` when they
+ * also go in another (docs/ARCHITECTURE.md, Example word order). A word not listed has not been checked.
+ */
+const readWordOrders = (path) => readWordValues(path, 'one|free', (value) => value === 'one' || value === 'free');
 
 /**
  * One group per line of terms that sound the same: `term | term`. `#` at the start of a line is a comment. The file is
@@ -159,6 +168,7 @@ function buildPack(packDir) {
   const entries = readEntries(join(packDir, 'glosses.txt'));
   const examples = readExamples(join(packDir, 'examples.txt'));
   const definitions = readDefinitions(join(packDir, 'definitions.txt'));
+  const wordOrders = readWordOrders(join(packDir, 'word-order.txt'));
 
   for (const { term } of entries) {
     if (!ranks.has(term)) throw new Error(`"${term}" is not in ${wordList}, so its license is unknown. Remove it.`);
@@ -177,6 +187,7 @@ function buildPack(packDir) {
       // How the word is named on its own, from a template per part of speech in pack.meta.json ("to {term}").
       const citationForm = citationForms[partOfSpeech]?.replace('{term}', term);
       const definition = definitions.get(id);
+      const exampleOrder = wordOrders.get(id);
       return {
         id,
         term,
@@ -186,13 +197,14 @@ function buildPack(packDir) {
         ...(partOfSpeech ? { partOfSpeech } : {}),
         ...(citationForm ? { citationForm } : {}),
         ...example,
+        ...(exampleOrder ? { exampleOrder } : {}),
         ...recordingsOf(packDir, id, idPrefix, example !== undefined),
         ...(soundsLike.has(term) ? { soundsLike: soundsLike.get(term) } : {}),
       };
     });
 
   const wordIds = new Set(words.map((word) => word.id));
-  for (const [file, byId] of [['examples.txt', examples], ['definitions.txt', definitions]]) {
+  for (const [file, byId] of [['examples.txt', examples], ['definitions.txt', definitions], ['word-order.txt', wordOrders]]) {
     for (const id of byId.keys()) {
       if (!wordIds.has(id)) throw new Error(`${file}: "${id}" is not a word of this pack`);
     }
@@ -284,4 +296,4 @@ function bundledAudioModule(packsDir) {
   ].join('\n');
 }
 
-module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders, readEntries, readWordRanks };
+module.exports = { buildPack, bundledAudioModule, examplesTable, packFolders, readEntries, readWordOrders, readWordRanks };

@@ -118,6 +118,16 @@ describe('parsePack', () => {
       ]);
     });
 
+    it('keeps the checked word order of an example, and needs it to be one or free with an example', () => {
+      const ordered = { id: 'a', term: 'a', translations: ['a'], example: 'A b c.', exampleOrder: 'one' };
+      const pack = { ...validPack(), words: [ordered], chapters: chapterOf(['a']), ...groupOf(['a']) };
+      expect(parsePack(pack).words[0].exampleOrder).toBe('one');
+      expect(issuesOf(withWord({ ...ordered, exampleOrder: 'two' }))).toEqual(['words[0].exampleOrder: must be one of one, free']);
+      expect(issuesOf(withWord({ id: 'a', term: 'a', translations: ['a'], exampleOrder: 'free' }))).toEqual([
+        'words[0].exampleOrder: needs an "example" to order',
+      ]);
+    });
+
     it('rejects an example recording without an example', () => {
       expect(issuesOf(withWord({ id: 'a', term: 'a', translations: ['a'], exampleAudio: 'audio/a.sentence.m4a' }))).toEqual([
         'words[0].exampleAudio: needs an "example" to record',
