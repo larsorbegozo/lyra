@@ -1,7 +1,7 @@
 // Word Match (design/DESIGN.md §14): the rules of one round, as plain data. The board renders this state; it decides
 // nothing itself. Kept free of React so every rule is unit-tested.
 
-import { shuffle } from '@/core/random';
+import { shuffleOutOfOrder } from '@/core/random';
 
 export interface MatchPair {
   wordId: string;
@@ -35,17 +35,10 @@ export type TapOutcome =
   | { kind: 'match'; pair: MatchPair; correct: boolean; responseTimeMs: number }
   | { kind: 'mismatch'; termWordId: string; translationWordId: string };
 
-/** A shuffle; if that happens to keep the terms' order, rotate it, so rows never line up with their pairs. */
-export function shuffleTranslations<T>(items: readonly T[], random: () => number = Math.random): T[] {
-  const order = shuffle(items, random);
-  const unchanged = order.length > 1 && order.every((item, i) => item === items[i]);
-  return unchanged ? [...order.slice(1), order[0]] : order;
-}
-
 export function startRound(pairs: readonly MatchPair[], now: number, random?: () => number): RoundState {
   return {
     pairs,
-    translationOrder: shuffleTranslations(pairs, random),
+    translationOrder: shuffleOutOfOrder(pairs, random),
     selected: null,
     matched: new Set(),
     mistakes: new Set(),

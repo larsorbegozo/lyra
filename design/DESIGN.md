@@ -1506,7 +1506,7 @@ one tile; "doesn't" is one tile).
   never used (below).
 - **"Pista"** (once per round): takes back any placed tiles after the longest right beginning of the line, places the
   next right tile and locks it (it cannot be tapped back). A right answer after it counts as correct with one hint (Hard).
-  The button disappears once used, or when one tile is left in the bank.
+  The button disappears once used, or when only one tile is left to place right (it would give the answer away).
 - **Response time** runs from the round's start to "Comprobar". No clock is shown.
 
 **Feedback:**

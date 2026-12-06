@@ -28,3 +28,18 @@ export function shuffle<T>(items: readonly T[], random: () => number = Math.rand
   }
   return order;
 }
+
+/**
+ * A shuffle that never reads the same as `items`, compared by `keyOf` (two items with the same key are
+ * interchangeable, like two tiles that both say "the"). If the shuffle happens to read the same, it is rotated by one,
+ * which reads differently unless every key is the same, and then no other order exists.
+ */
+export function shuffleOutOfOrder<T>(
+  items: readonly T[],
+  random: () => number = Math.random,
+  keyOf: (item: T) => unknown = (item) => item,
+): T[] {
+  const order = shuffle(items, random);
+  const unchanged = order.every((item, i) => keyOf(item) === keyOf(items[i]));
+  return unchanged && order.length > 1 ? [...order.slice(1), order[0]] : order;
+}
