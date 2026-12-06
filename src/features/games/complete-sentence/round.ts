@@ -16,15 +16,18 @@ export interface CompleteRound {
   options: readonly ChoiceOption[];
 }
 
+/** A letter, digit or combining mark (Hindi vowel signs, decomposed accents) of any script: a word never ends on one side of it. */
+const WORD_CHARACTER = '[\\p{L}\\p{N}\\p{M}]';
+
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * The example sentence split around the first whole-word, case-insensitive occurrence of the term, or null when the
- * term does not appear as written ("took" does not contain "take"). Whole word means not touching a letter or digit
+ * term does not appear as written ("took" does not contain "take"). Whole word means not touching a letter, digit or combining mark
  * of any script, so it works for every language the packs may use.
  */
 export function splitExample(example: string, term: string): { before: string; after: string } | null {
-  const match = new RegExp(`(?<![\\p{L}\\p{N}])${escapeForRegExp(term)}(?![\\p{L}\\p{N}])`, 'iu').exec(example);
+  const match = new RegExp(`(?<!${WORD_CHARACTER})${escapeForRegExp(term)}(?!${WORD_CHARACTER})`, 'iu').exec(example);
   if (match === null) return null;
   return { before: example.slice(0, match.index), after: example.slice(match.index + match[0].length) };
 }
