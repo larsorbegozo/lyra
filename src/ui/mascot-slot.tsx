@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Canvas, Group, RadialGradient, Rect, Skia, Skottie, vec } from '@shopify/react-native-skia';
+import { useEffect, useMemo } from 'react';
+import { Canvas, Group, LinearGradient, RadialGradient, Rect, Skia, Skottie, vec } from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
 import {
   cancelAnimation,
@@ -11,7 +11,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { fadeStops } from './mascot-fade';
+import { fadeStops, rgbOf } from './mascot-fade';
 import { mascotArtwork } from './mascot-poses';
 import type { MascotFraming, MascotPose } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
@@ -22,13 +22,18 @@ import { useFrameWatchdog } from './use-frame-watchdog';
 const STAR_WIDTH = 20;
 
 /**
- * The head is drawn at the slot's full size and pushed down by this share of it: her neck then leaves through the bottom,
- * where the fade is already transparent, instead of ending in a flat cut inside the glow.
+ * The head is drawn at this share of the slot, so her ears, the question mark and the lines of her notice stay inside
+ * the part of the glow that is still solid (Lars's reference, 6 December 2026: the first version filled the slot and cut
+ * them off).
  */
-const AVATAR_DROP = 0.1;
-/** The violet is solid up to this share of the radius and then dissolves, along a smooth curve, into the night. */
-const AVATAR_SOLID = 0.42;
-const AVATAR_FADE = fadeStops(16, AVATAR_SOLID);
+const AVATAR_ART = 0.88;
+/** Pushed down by this share of the slot, so her neck leaves through the bottom where the fade is already transparent. */
+const AVATAR_DROP = 0.08;
+/** The glow behind her: this strong at the middle, dissolving along a smooth curve into the night by the slot's edge. */
+const GLOW_PEAK = 0.8;
+const GLOW_SOLID = 0.1;
+/** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
+const NECK_FADE: [number, number] = [0.62, 0.96];
 
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
 const animations = new Map<MascotFraming, SkSkottieAnimation | null>();
@@ -64,6 +69,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);
   const { from, to } = art.segments[pose];
+  const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(colors.primary), GLOW_PEAK), [colors.primary]);
 
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
@@ -98,23 +104,38 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
           />
         </Group>
       ) : (
-        <Group layer={avatar}>
-          {avatar && <Rect x={0} y={0} width={side} height={side} color={colors.primary} />}
-          <Group
-            transform={
-              avatar
-                ? [{ translateY: side * AVATAR_DROP }, { scale: side / art.side }]
-                : [{ scale: side / art.side }]
-            }
-          >
-            <Skottie animation={animation} frame={frame} />
-          </Group>
+        <>
           {avatar && (
-            <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
-              <RadialGradient c={vec(side / 2, side / 2)} r={side / 2} colors={AVATAR_FADE.colors} positions={AVATAR_FADE.positions} />
+            <Rect x={0} y={0} width={side} height={side}>
+              <RadialGradient c={vec(side / 2, side / 2)} r={side / 2} colors={glow.colors} positions={glow.positions} />
             </Rect>
           )}
-        </Group>
+          <Group layer={avatar}>
+            <Group
+              transform={
+                avatar
+                  ? [
+                      { translateX: (side * (1 - AVATAR_ART)) / 2 },
+                      { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
+                      { scale: (side * AVATAR_ART) / art.side },
+                    ]
+                  : [{ scale: side / art.side }]
+              }
+            >
+              <Skottie animation={animation} frame={frame} />
+            </Group>
+            {avatar && (
+              <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
+                <LinearGradient
+                  start={vec(0, 0)}
+                  end={vec(0, side)}
+                  colors={['#000000', '#000000', 'rgba(0,0,0,0)']}
+                  positions={[0, NECK_FADE[0], NECK_FADE[1]]}
+                />
+              </Rect>
+            )}
+          </Group>
+        </>
       )}
     </Canvas>
   );
