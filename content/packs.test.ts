@@ -165,7 +165,7 @@ describe('word-order.txt', () => {
   });
 
   it('refuses an unknown verdict and a word checked twice', () => {
-    expect(() => readWordOrders(fileWith('en-es.man | two\n'))).toThrow('word-order.txt line 1: expected');
-    expect(() => readWordOrders(fileWith('en-es.man | one\nen-es.man | free\n'))).toThrow('line 2: "en-es.man" is already checked');
+    expect(() => readWordOrders(fileWith('en-es.man | two\n'))).toThrow('word-order.txt line 1: expected "word id | one|free"');
+    expect(() => readWordOrders(fileWith('en-es.man | one\nen-es.man | free\n'))).toThrow('line 2: "en-es.man" is listed twice');
   });
 });
