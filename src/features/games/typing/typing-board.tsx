@@ -1,7 +1,8 @@
 import { useContext, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Keyboard, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { KeyboardController } from 'react-native-keyboard-controller';
 import type { ParseKeys } from 'i18next';
 
 import { audioSource } from '@/data/audio-source';
@@ -62,7 +63,8 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
       hintsUsed: hintsUsed(next),
       responseTimeMs: clock() - shownAt,
     });
-    Keyboard.dismiss();
+    // Without its slide, so the feedback shows at once, as in every game, and not over a screen that is still moving.
+    void KeyboardController.dismiss({ animated: false });
     if (playsOnAnswer) audio.onPlay();
   };
   const submit = () => apply(submitTyped(round, state, typed));

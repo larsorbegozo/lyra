@@ -237,7 +237,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
     current.current = { pose, plan: next };
     plan.set(next);
     if (reduceMotion) return;
-    const lead = next.steps.reduce((total, step) => total + ((step.to - step.from) / fps) * 1000, 0);
+    const lead = next.steps.reduce((total, step) => total + step.ms, 0);
     // A loop's last frame is its first, so it runs `from` to `to - 1` and starts again without showing either twice.
     const loopMs = ((next.loop.to - 1 - next.loop.from) / fps) * 1000;
     const looping = withRepeat(withTiming(lead + loopMs, { duration: loopMs, easing: Easing.linear }), -1);

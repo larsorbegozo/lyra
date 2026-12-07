@@ -49,44 +49,48 @@ describe('mascot art', () => {
 describe('transitionTo', () => {
   const art = readArtwork(avatarFile);
   const last = (segment: MascotSegment) => segment.to - 1;
+  const ms = (from: number, to: number) => (Math.abs(to - from) / art.fps) * 1000;
+  const play = (from: number, to: number) => ({ from, to, ms: ms(from, to) });
+  const way = (segment: MascotSegment) => play(segment.from, last(segment));
   const curious = art.segments.curious;
   const celebrating = art.segments.celebrating;
 
-  it('leaves a loop at its end, then out of the pose and into the next', () => {
+  it('winds up a loop forward when its end is nearer, and never takes long over it', () => {
+    const [tail] = transitionTo(art, last(curious) - 3, 'idle').steps;
+    expect(tail).toEqual(play(last(curious) - 3, last(curious)));
+    const half = curious.from + Math.floor((curious.to - curious.from) / 2);
+    expect(transitionTo(art, half, 'idle').steps[0].ms).toBe(300);
+  });
+
+  it('winds up a loop, then out of the pose and into the next', () => {
     const { steps, loop } = transitionTo(art, curious.from + 10, 'celebrating');
     expect(steps).toEqual([
-      { from: curious.from + 10, to: last(curious) },
-      { from: art.leaves.curious!.from, to: last(art.leaves.curious!) },
-      { from: art.enters.celebrating!.from, to: last(art.enters.celebrating!) },
+      { from: curious.from + 10, to: curious.from, ms: 300 },
+      way(art.leaves.curious!),
+      way(art.enters.celebrating!),
     ]);
     expect(loop).toEqual(celebrating);
   });
 
   it('goes to rest and stays there for idle, and straight in from rest for a pose', () => {
-    expect(transitionTo(art, celebrating.from + 5, 'idle').steps.at(-1)).toEqual({
-      from: art.leaves.celebrating!.from,
-      to: last(art.leaves.celebrating!),
-    });
-    expect(transitionTo(art, art.segments.idle.from + 3, 'sad').steps[1]).toEqual({
-      from: art.enters.sad!.from,
-      to: last(art.enters.sad!),
-    });
+    expect(transitionTo(art, celebrating.from + 5, 'idle').steps.at(-1)).toEqual(way(art.leaves.celebrating!));
+    expect(transitionTo(art, art.segments.idle.from + 3, 'sad').steps[1]).toEqual(way(art.enters.sad!));
   });
 
   it('after the way in, leaves at once: the loop starts on the frame the way out starts from', () => {
     const entering = art.enters.curious!;
     const { steps } = transitionTo(art, entering.from + 2, 'idle');
     expect(steps).toEqual([
-      { from: entering.from + 2, to: last(entering) },
-      { from: art.leaves.curious!.from, to: last(art.leaves.curious!) },
+      play(entering.from + 2, last(entering)),
+      way(art.leaves.curious!),
     ]);
   });
 
   it('finishes the way out before entering something else', () => {
     const leaving = art.leaves.curious!;
     const { steps } = transitionTo(art, leaving.from + 4, 'happy');
-    expect(steps[0]).toEqual({ from: leaving.from + 4, to: last(leaving) });
-    expect(steps[1]).toEqual({ from: art.enters.happy!.from, to: last(art.enters.happy!) });
+    expect(steps[0]).toEqual(play(leaving.from + 4, last(leaving)));
+    expect(steps[1]).toEqual(way(art.enters.happy!));
   });
 });
 
@@ -99,14 +103,14 @@ describe('frameAt', () => {
   it('plays the steps in order, then loops the pose from its first frame to its last and starts again', () => {
     const [tail, enter] = plan.steps;
     expect(frameAt(plan, 0, fps)).toBe(tail.from);
-    expect(frameAt(plan, ms(tail.to - tail.from) + ms(2), fps)).toBeCloseTo(enter.from + 2);
-    const lead = ms(tail.to - tail.from) + ms(enter.to - enter.from);
+    expect(frameAt(plan, tail.ms + ms(2), fps)).toBeCloseTo(enter.from + 2);
+    const lead = tail.ms + enter.ms;
     expect(frameAt(plan, lead, fps)).toBeCloseTo(plan.loop.from);
     expect(frameAt(plan, lead + ms(5), fps)).toBeCloseTo(plan.loop.from + 5);
   });
 
   it('is on the loop start frame again at the end of a loop, so the wrap shows nothing twice', () => {
-    const lead = plan.steps.reduce((total, step) => total + ms(step.to - step.from), 0);
+    const lead = plan.steps.reduce((total, step) => total + step.ms, 0);
     const end = frameAt(plan, lead + ms(plan.loop.to - 1 - plan.loop.from), fps);
     expect(end).toBeCloseTo(plan.loop.to - 1);
   });
