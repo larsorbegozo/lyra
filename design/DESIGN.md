@@ -333,6 +333,8 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - **On a screen that opens over another, the first block waits `durationSlow`,** so the stagger starts as the screen's
   slide ends. Without the wait it played during the slide and went unseen (found on 7 December 2026). A tab has no wait.
   With reduce motion there is none either.
+- **A screen with a lot to draw draws it after the slide** (`useSlidIn`, 7 December 2026: the group screen's words and
+  sky, drawn during the slide, made it stutter on the A22), and its blocks then arrive with no further wait.
 
 - A **block** is what the eye reads as one thing: Lyra, a card, a section, a medal. Never each line of text.
 - Each block rises `space.s3` and fades in over `durationBase` with `easeEnter`, `durationArriveStep` (60 ms) after the

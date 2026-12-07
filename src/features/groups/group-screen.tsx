@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
-import { Arrive } from '@/ui/arrive';
+import { Arrive, ArrivalWait, useSlidIn } from '@/ui/arrive';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { Icon } from '@/ui/icon';
@@ -41,7 +41,9 @@ export function GroupScreen() {
 
   const load = useCallback(() => loadGroup(db, id, new Date()), [db, id]);
   const [loaded, reload] = useReloadableFocusLoad(load, 'The group');
-  const group = loaded.status === 'ready' ? loaded.data : null;
+  // The words and the sky are drawn once the screen has slid in: drawing them on the way made the slide stutter.
+  const slidIn = useSlidIn();
+  const group = slidIn && loaded.status === 'ready' ? loaded.data : null;
 
   const open = async (from: Group, { index, source }: NonNullable<Group['openable']>) => {
     if (opening.current) return;
@@ -74,13 +76,13 @@ export function GroupScreen() {
         <>
           <ScreenHeader closeLabel={t('group.back')} onClose={() => router.back()} />
           <ThemedText variant="body" style={styles.message}>
-            {loaded.status === 'loading' && t('group.loading')}
-            {loaded.status === 'failed' && t('group.failed')}
-            {loaded.status === 'ready' && t('group.missing')}
+            {!slidIn || loaded.status === 'loading'
+              ? t('group.loading')
+              : t(loaded.status === 'failed' ? 'group.failed' : 'group.missing')}
           </ThemedText>
         </>
       ) : (
-        <>
+        <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
             <Arrive index={0}>
               <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
@@ -113,7 +115,7 @@ export function GroupScreen() {
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
             <Action group={group} groupId={id} index={index} onOpen={(openable) => void open(group, openable)} />
           </View>
-        </>
+        </ArrivalWait>
       )}
     </View>
   );
