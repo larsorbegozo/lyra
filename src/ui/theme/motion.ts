@@ -11,6 +11,8 @@ export const duration = {
   slow: 360,
   /** How long Android's slide takes to bring a screen up, measured on the A22. */
   screenSlide: 500,
+  /** One pass of the lighter band across the silhouettes of something loading. */
+  shimmer: 900,
   /** Entrances (§6): each block of a screen arrives this long after the one above it. */
   arriveStep: 60,
   /** Results and milestone sequences: each step is 600–1200 ms, the whole sequence at most `celebrateMax`. */

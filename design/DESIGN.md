@@ -336,7 +336,8 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - **A screen with a lot to draw draws it after the slide** (`useSlidIn`, 7 December 2026: the group screen's words and
   sky, drawn during the slide, made it stutter on the A22), and its blocks then arrive with no further wait. Opened from Palabras it
   slides in with its top already on it (color, name and icon, the sky still empty) and the silhouettes of
-  its chips and words, running past the bottom edge and blinking gently (not with reduce motion), never a
+  its chips and words, running past the bottom edge, with a lighter band crossing them from left to right every
+  `durationShimmer` (900 ms; not with reduce motion), never a
   loading line; the content then fills them with a `durationInstant` fade.
 
 - A **block** is what the eye reads as one thing: Lyra, a card, a section, a medal. Never each line of text.
