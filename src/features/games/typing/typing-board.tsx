@@ -1,7 +1,8 @@
-import { useContext, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Keyboard, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { KeyboardController } from 'react-native-keyboard-controller';
 import type { ParseKeys } from 'i18next';
 
 import { audioSource } from '@/data/audio-source';
@@ -37,8 +38,8 @@ interface TypingBoardProps extends Pick<BoardProps<TypingRound>, 'round' | 'onAn
 }
 
 /**
- * A field for the word, whatever asks for it. The answer is reported once, when the round is decided; then the
- * feedback sheet's "Seguir" ends the round.
+ * A field for the word, whatever asks for it. The answer is reported once, when the round is decided; the feedback
+ * follows once the keyboard is gone (a sheet arriving while the screen still grows hops), and its "Seguir" ends the round.
  */
 export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, otherWordNotice }: TypingBoardProps) {
   const { t } = useTranslation();
@@ -53,17 +54,25 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
   const audio = clips.clipFor(word.packId, word.audio);
   const playsOnAnswer = isHint && audio !== null;
 
+  // Set as soon as the round is decided: the field and its buttons stay on screen while the keyboard closes.
+  const decided = useRef(false);
   const apply = (next: TypingState) => {
-    setState(next);
-    if (state.outcome !== null || next.outcome === null) return;
+    if (decided.current) return;
+    if (next.outcome === null) {
+      setState(next);
+      return;
+    }
+    decided.current = true;
     onAnswer({
       wordId: word.id,
       correct: next.outcome === 'correct',
       hintsUsed: hintsUsed(next),
       responseTimeMs: clock() - shownAt,
     });
-    Keyboard.dismiss();
-    if (playsOnAnswer) audio.onPlay();
+    void KeyboardController.dismiss().then(() => {
+      setState(next);
+      if (playsOnAnswer) audio.onPlay();
+    });
   };
   const submit = () => apply(submitTyped(round, state, typed));
   const listenAsHint = () => {
