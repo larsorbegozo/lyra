@@ -80,7 +80,7 @@ const shown = (number: number) =>
 // The opening covers the group's screen.
 const hidden = { includeHiddenElements: true };
 const unlockShown = () => screen.queryByTestId('part-unlock', hidden);
-const skipOpening = async () => fireEvent.press(await screen.findByTestId('part-unlock-skip', hidden));
+const goOn = async () => fireEvent.press(await screen.findByRole('button', { name: 'Siguiente' }));
 const loaded = () => screen.findByRole('header', { name: suggested.title });
 
 /** A finger sliding the stars sideways by `x` and lifting. */
@@ -141,7 +141,7 @@ describe('GroupScreen', () => {
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
     await fireEvent.press(chip('Parte 2, se puede abrir'));
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
-    await skipOpening();
+    await goOn();
     expect(await screen.findByRole('radio', { name: 'Parte 2, abierta' })).toBeOnTheScreen();
     shown(2);
     const [term] = await termsOf(db, second!.wordIds);
@@ -153,7 +153,7 @@ describe('GroupScreen', () => {
     expect(await db.getAllAsync('SELECT source FROM part_unlocks', [])).toEqual([{ source: 'key' }]);
   });
 
-  it('plays the opening of the part a key opened once, and a tap skips to its end', async () => {
+  it('plays the opening of the part a key opened once, and stays until Siguiente', async () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     const db = await database();
     await learn(db, first!.wordIds.slice(0, needed));
@@ -163,7 +163,10 @@ describe('GroupScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
     expect(await screen.findByTestId('part-unlock', hidden)).toBeOnTheScreen();
     expect(announce).toHaveBeenCalledWith('¡Parte 2 abierta!');
+    // A tap skips the movement but keeps the screen.
     await fireEvent.press(screen.getByTestId('part-unlock-skip', hidden));
+    expect(unlockShown()).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Siguiente' }));
     await waitFor(() => expect(unlockShown()).toBeNull());
     expect(giveFeedback).toHaveBeenCalledTimes(1);
     expect(giveFeedback).toHaveBeenCalledWith('milestone');
@@ -182,7 +185,7 @@ describe('GroupScreen', () => {
     jest.mocked(useLocalSearchParams).mockReturnValue({ id: `${packId}/${suggested.id}`, part: partId, unlocked: '1' });
     await renderThemed(<GroupScreen />);
     expect(await screen.findByText(`${second!.wordIds.length} palabras nuevas`)).toBeOnTheScreen();
-    await skipOpening();
+    await goOn();
     shown(2);
   });
 

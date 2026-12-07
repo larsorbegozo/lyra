@@ -701,11 +701,11 @@ own, over the group's, whichever way the part was opened (the group's button, or
 group on that part). Night (`sky`) with a still `StarField`; in the middle the padlock, `assets/padlock/Unlock_Padlock.json`
 (2 s at 60 fps) played by Skottie on a violet glow (`primary`), since its grays are close to the sky's. At the file's
 `click` marker come the `milestone` haptic and sound and the text: "¡Parte 2 abierta!", the group's name and how many new
-words it has. The lock fades at the end of the art and, `duration.slow` later, the screen fades away to the group with
-that part chosen and its words listed. No button.
+words it has, with a primary "Siguiente" pinned below. The open lock stays; "Siguiente" fades the screen away to the group
+with that part chosen and its words listed (asked by Lars, 7 December 2026: it must not leave by itself).
 
-A tap skips it. The frame watchdog ends the movement if the phone cannot keep 45 fps. With reduce motion there is no
-screen: the part simply shows open, with the haptic and sound. A screen reader hears the first line. It plays once.
+A tap elsewhere skips to the end. The frame watchdog ends the movement if the phone cannot keep 45 fps. With reduce
+motion the screen shows the open lock at once, still. A screen reader hears the first line. It plays once.
 
 **Decided (Lars, 27 November 2026)**
 
