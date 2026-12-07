@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from 'react';
+import { useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -38,8 +38,8 @@ interface TypingBoardProps extends Pick<BoardProps<TypingRound>, 'round' | 'onAn
 }
 
 /**
- * A field for the word, whatever asks for it. The answer is reported once, when the round is decided; the feedback
- * follows once the keyboard is gone (a sheet arriving while the screen still grows hops), and its "Seguir" ends the round.
+ * A field for the word, whatever asks for it. The answer is reported once, when the round is decided; then the
+ * feedback sheet's "Seguir" ends the round.
  */
 export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, otherWordNotice }: TypingBoardProps) {
   const { t } = useTranslation();
@@ -54,26 +54,18 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
   const audio = clips.clipFor(word.packId, word.audio);
   const playsOnAnswer = isHint && audio !== null;
 
-  // Set as soon as the round is decided: the field and its buttons stay on screen while the keyboard closes.
-  const decided = useRef(false);
   const apply = (next: TypingState) => {
-    if (decided.current) return;
-    if (next.outcome === null) {
-      setState(next);
-      return;
-    }
-    decided.current = true;
+    setState(next);
+    if (state.outcome !== null || next.outcome === null) return;
     onAnswer({
       wordId: word.id,
       correct: next.outcome === 'correct',
       hintsUsed: hintsUsed(next),
       responseTimeMs: clock() - shownAt,
     });
-    // Without its slide: the feedback is not kept waiting, and the screen jumps once instead of hopping under it.
-    void KeyboardController.dismiss({ animated: false }).then(() => {
-      setState(next);
-      if (playsOnAnswer) audio.onPlay();
-    });
+    // Without its slide, so the feedback shows at once, as in every game, and not over a screen that is still moving.
+    void KeyboardController.dismiss({ animated: false });
+    if (playsOnAnswer) audio.onPlay();
   };
   const submit = () => apply(submitTyped(round, state, typed));
   const listenAsHint = () => {
