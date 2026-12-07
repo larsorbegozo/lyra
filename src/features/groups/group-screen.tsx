@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
@@ -13,11 +14,12 @@ import { FilterChips } from '@/ui/filter-chips';
 import { Icon } from '@/ui/icon';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SwipePager } from '@/ui/swipe-pager';
-import { screenGutter, size, space, useTheme } from '@/ui/theme';
+import { duration, screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { WordRow } from '../vocabulary/word-row';
+import { GroupSilhouettes } from './group-silhouettes';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
@@ -43,6 +45,7 @@ export function GroupScreen() {
     color?: string;
     icon?: string;
     started?: string;
+    parts?: string;
   }>();
   const face: GroupFace | null = sent.title
     ? { title: sent.title, color: sent.color || null, icon: sent.icon || null, started: sent.started === '1' }
@@ -88,6 +91,7 @@ export function GroupScreen() {
       {face !== null && (!slidIn || loaded.status === 'loading') ? (
         <View style={styles.content}>
           <EmptyPartHeader face={face} />
+          <GroupSilhouettes parts={Number(sent.parts) || 0} />
         </View>
       ) : group === null || part === undefined ? (
         <>
@@ -101,17 +105,16 @@ export function GroupScreen() {
       ) : (
         <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
-            {/* A top that slid in with the screen stays put; fading it in again would blink. */}
-            <MaybeArrive arrive={face === null}>
+            <Block index={0} over={face === null ? null : 'top'}>
               <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
                 <PartHeader group={group} groupId={id} index={index} />
               </SwipePager>
-            </MaybeArrive>
-            <Arrive index={1}>
+            </Block>
+            <Block index={1} over={face === null ? null : 'silhouette'}>
               <PartChips group={group} index={index} onChange={setChosen} />
-            </Arrive>
+            </Block>
             {/* The words arrive as one block, not row by row. */}
-            <Arrive index={2}>
+            <Block index={2} over={face === null ? null : 'silhouette'}>
               {part.open ? (
                 <View style={styles.words}>
                   {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
@@ -127,7 +130,7 @@ export function GroupScreen() {
                   </ThemedText>
                 </View>
               )}
-            </Arrive>
+            </Block>
           </ScrollView>
           <View style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
@@ -139,8 +142,17 @@ export function GroupScreen() {
   );
 }
 
-function MaybeArrive({ arrive, children }: { arrive: boolean; children: ReactNode }) {
-  return arrive ? <Arrive index={0}>{children}</Arrive> : children;
+/** Takes over a silhouette in place: a rise from nothing would leave its spot empty for a moment. */
+const fillIn = FadeIn.duration(duration.instant).reduceMotion(ReduceMotion.Never);
+
+/**
+ * One block of the screen. It arrives as on any screen, unless something of it already slid in: the top stays put and
+ * the rest fills its silhouette.
+ */
+function Block({ index, over, children }: { index: number; over: 'top' | 'silhouette' | null; children: ReactNode }) {
+  if (over === 'top') return children;
+  if (over === null) return <Arrive index={index}>{children}</Arrive>;
+  return <Animated.View entering={fillIn}>{children}</Animated.View>;
 }
 
 /** One chip per part. A closed one shows a lock, or a key when it can be opened now. */

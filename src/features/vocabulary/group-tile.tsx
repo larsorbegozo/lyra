@@ -39,7 +39,7 @@ export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boole
         router.push({
           pathname: '/group',
           // Its looks go along, so its screen slides in already looking like itself.
-          params: { id: tile.id, title: tile.title, color: tile.color ?? '', icon: tile.icon ?? '', started: started ? '1' : '' },
+          params: { id: tile.id, title: tile.title, color: tile.color ?? '', icon: tile.icon ?? '', started: started ? '1' : '', parts: tile.parts.length },
         })
       }
       accessibilityRole="button"
