@@ -1,6 +1,8 @@
 // Which parts of a pack's word groups are open and what the learner can open next (docs/ARCHITECTURE.md, Word groups and
 // keys). Everything here is derived from the unlocks and the learned words; no balance is ever stored.
 
+import { compareText } from '../text/compare';
+
 export const UNLOCK_SOURCES = ['starter', 'key', 'placement'] as const;
 export type UnlockSource = (typeof UNLOCK_SOURCES)[number];
 
@@ -99,7 +101,7 @@ export function keyState(
 ): KeyState {
   // Two offline devices may open the same part: it counts once, as its earliest unlock says.
   const openedBy = new Map<string, UnlockSource>();
-  const oldestFirst = [...unlocks].sort((a, b) => a.unlockedAt.localeCompare(b.unlockedAt) || a.id.localeCompare(b.id));
+  const oldestFirst = [...unlocks].sort((a, b) => compareText(a.unlockedAt, b.unlockedAt) || compareText(a.id, b.id));
   for (const { partId, source } of oldestFirst) if (!openedBy.has(partId)) openedBy.set(partId, source);
 
   // Until the learner has chosen where to start (free picks, or the placement test), the first part of each suggested
