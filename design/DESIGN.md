@@ -338,6 +338,10 @@ slide. Built as `Arrive` (`src/ui/arrive.tsx`).
 - **A tab plays it once per run of the app** (Lars): tabs stay mounted, so coming back to one shows it as it was. A screen
   that opens over another plays it each time it opens.
 - Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).
+- **Inicio has none:** on a cold start it is built behind the splash, which is its entrance, and an entrance played there
+  would be over before the splash lifts. Lyra and the Aprender card have their own life.
+- The sky of a header (Perfil) stays still: it is the screen's own edge, and a block that rises would show the page
+  behind it. What is under it arrives.
 - A virtualized list staggers only the rows of its first screenful; rows mounted later by scrolling appear without it.
 - With reduce motion: one `durationFast` fade, with no rise and no stagger.
 

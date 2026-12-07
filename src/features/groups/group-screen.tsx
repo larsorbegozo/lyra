@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
+import { Arrive } from '@/ui/arrive';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { Icon } from '@/ui/icon';
@@ -81,25 +82,32 @@ export function GroupScreen() {
       ) : (
         <>
           <ScrollView contentContainerStyle={styles.content}>
-            <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
-              <PartHeader group={group} groupId={id} index={index} />
-            </SwipePager>
-            <PartChips group={group} index={index} onChange={setChosen} />
-            {part.open ? (
-              <View style={styles.words}>
-                {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
-                {part.entries.map((entry, place) => (
-                  <WordRow key={place} entry={entry} />
-                ))}
-              </View>
-            ) : (
-              <View style={styles.closed}>
-                <Icon name="lock" color={colors.textMuted} size={size.iconLg} />
-                <ThemedText variant="body" color="textMuted" style={styles.centered}>
-                  {t('group.wordsHidden')}
-                </ThemedText>
-              </View>
-            )}
+            <Arrive index={0}>
+              <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
+                <PartHeader group={group} groupId={id} index={index} />
+              </SwipePager>
+            </Arrive>
+            <Arrive index={1}>
+              <PartChips group={group} index={index} onChange={setChosen} />
+            </Arrive>
+            {/* The words arrive as one block, not row by row. */}
+            <Arrive index={2}>
+              {part.open ? (
+                <View style={styles.words}>
+                  {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
+                  {part.entries.map((entry, place) => (
+                    <WordRow key={place} entry={entry} />
+                  ))}
+                </View>
+              ) : (
+                <View style={styles.closed}>
+                  <Icon name="lock" color={colors.textMuted} size={size.iconLg} />
+                  <ThemedText variant="body" color="textMuted" style={styles.centered}>
+                    {t('group.wordsHidden')}
+                  </ThemedText>
+                </View>
+              )}
+            </Arrive>
           </ScrollView>
           <View style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
