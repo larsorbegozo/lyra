@@ -18,6 +18,9 @@ import { loadPlacementPack, recordPlacement } from '@/features/placement/start-p
 import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
 
+/** Leaves a session in the order it was planned, which is what most of these tests are about. */
+const asPlanned = () => 0.999999;
+
 let scheduler: Scheduler;
 
 beforeAll(async () => {
@@ -29,7 +32,7 @@ async function setUp(start: string): Promise<{ runner: SessionRunner; db: SqlDat
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   const clock = { at: new Date(start) };
-  return { db, clock, runner: await openSessionRunner({ db, now: () => clock.at }) };
+  return { db, clock, runner: await openSessionRunner({ db, now: () => clock.at, random: asPlanned }) };
 }
 
 const result = (wordId: string, correct: boolean): GameResult => ({

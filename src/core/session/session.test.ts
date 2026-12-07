@@ -1,4 +1,4 @@
-import { deferItem, isSessionComplete, planRepaso, planSession as plan, recordAnswer, REPASO_SIZE, RETRY_GAP, sessionProgress, startSession } from './session';
+import { deferItem, isSessionComplete, mixSession, planRepaso, planSession as plan, recordAnswer, REPASO_SIZE, RETRY_GAP, sessionProgress, startSession } from './session';
 import type { SessionCandidates, SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
@@ -208,5 +208,23 @@ describe('planRepaso', () => {
     const recorded = recordAnswer(startSession(planRepaso([taught('fresh', 0.99)])), 'fresh', false);
     expect(recorded.purpose).toBe('unrated');
     expect(recorded.state.queue).toEqual([{ wordId: 'fresh', kind: 'review', retry: true, purpose: 'unrated' }]);
+  });
+});
+
+describe('mixSession', () => {
+  const items = planSession({ dueWordIds: ids('due', 6), newWords: fresh('new', 4) }, 10);
+  /** Always picks the first place, so every block comes out in a known, different order. */
+  const first = () => 0;
+
+  it('mixes each block and keeps reviews before new words, with the same words', () => {
+    const mixed = mixSession(items, first);
+    expect(words(mixed)).not.toEqual(words(items));
+    expect(words(mixed.slice(0, 6)).sort()).toEqual(ids('due', 6));
+    expect(words(mixed.slice(6)).sort()).toEqual(ids('new', 4));
+  });
+
+  it('keeps the checks in the order they are to be checked', () => {
+    const checked = planSession({ dueWordIds: [], newWords: [], checkWordIds: ids('check', 5) }, 5);
+    expect(mixSession(checked, first)).toEqual(checked);
   });
 });

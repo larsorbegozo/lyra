@@ -174,6 +174,8 @@ today is answered there without a rating, so it is never a shortcut to keys or t
   learner's start point (Placement test, below) and new words from one group's open parts, in teaching order;
   reviews fill the space when both run out. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
+- **Order** (`mixSession`; Lars, 7 December 2026): the runner shuffles the reviews and the new words of a planned session
+  as it begins, each in its block, Repaso's too; checks keep their order. The planning rules above and Repaso's decide which words it holds.
 - **Runner** (`src/features/games/session-runner.ts`): plans from `loadSessionCandidates`, and for each first attempt
   saves the event and the card in one transaction (`saveAnswer`) before the session moves on. Retries store nothing.
 - **Ids and device**: every event id is a UUIDv7 made on the device; its random bits come from SQLite's `randomblob()`

@@ -1,6 +1,6 @@
 import { answer, createScheduler, unratedAnswer, wordState } from '@/core/learning';
 import type { GameResult } from '@/core/learning';
-import { isSessionComplete, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
+import { isSessionComplete, mixSession, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
 import type { FinishedSession, SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
@@ -49,10 +49,12 @@ interface RunnerOptions {
   db: SqlDatabase;
   /** The current time; injected so tests control "now". */
   now: () => Date;
+  /** Mixes the order of a session's words; injected so a test controls it. */
+  random?: () => number;
 }
 
 /** Loads what every answer needs once (the scheduler and this device's id) and returns the runner. */
-export async function openSessionRunner({ db, now }: RunnerOptions): Promise<SessionRunner> {
+export async function openSessionRunner({ db, now, random }: RunnerOptions): Promise<SessionRunner> {
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
@@ -71,7 +73,7 @@ export async function openSessionRunner({ db, now }: RunnerOptions): Promise<Ses
     async begin(plan) {
       const at = now();
       startedAt = at;
-      return startSession(await planItems(plan, at));
+      return startSession(mixSession(await planItems(plan, at), random));
     },
     async finish(state) {
       const [wordId] = state.firstAnswered;
