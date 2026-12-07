@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { onSyncFinished } from '@/features/sync/syncer';
 
@@ -17,6 +17,22 @@ export type Loaded<T> = { status: 'loading' } | { status: 'failed' } | { status:
  */
 export function useFocusLoad<T>(load: () => Promise<T>, what: string): Loaded<T> {
   return useReloadableFocusLoad(load, what)[0];
+}
+
+/** Long enough for the app to have opened, so loading ahead does not slow its start. */
+export const AHEAD_AFTER_MS = 1500;
+
+/**
+ * `useFocusLoad` for a tab, which is mounted as the app opens but not yet in view: it also loads shortly afterwards, so
+ * the first visit finds the screen drawn. Only for a load that remembers nothing as seen. `load` must be stable.
+ */
+export function useTabLoad<T>(load: () => Promise<T>, what: string): Loaded<T> {
+  const [loaded, reload] = useReloadableFocusLoad(load, what);
+  useEffect(() => {
+    const timer = setTimeout(() => void reload(), AHEAD_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [reload]);
+  return loaded;
 }
 
 /** `useFocusLoad` for a screen that also changes what it shows: the second value reads it again. */
