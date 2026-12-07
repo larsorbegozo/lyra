@@ -81,11 +81,15 @@ export function planSession({ dueWordIds, nextDayWordIds, newWords, checkWordIds
 
 /**
  * The order a session asks its items in, new each time one begins. Which words it holds does not change, and each kind
- * stays in its block (reviews, then checks, then new words).
+ * stays in its block (reviews, then checks, then new words). Checks keep their order, the part just before the start
+ * first: a word is checked only once, so it never repeats.
  */
 export function mixSession(items: readonly SessionItem[], random?: () => number): SessionItem[] {
   const kinds = [...new Set(items.map((item) => item.kind))];
-  return kinds.flatMap((kind) => shuffle(items.filter((item) => item.kind === kind), random));
+  return kinds.flatMap((kind) => {
+    const block = items.filter((item) => item.kind === kind);
+    return kind === 'check' ? block : shuffle(block, random);
+  });
 }
 
 /** The most items a Repaso asks (docs/ARCHITECTURE.md, Repaso). */

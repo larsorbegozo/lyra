@@ -222,4 +222,9 @@ describe('mixSession', () => {
     expect(words(mixed.slice(0, 6)).sort()).toEqual(ids('due', 6));
     expect(words(mixed.slice(6)).sort()).toEqual(ids('new', 4));
   });
+
+  it('keeps the checks in the order they are to be checked', () => {
+    const checked = planSession({ dueWordIds: [], newWords: [], checkWordIds: ids('check', 5) }, 5);
+    expect(mixSession(checked, first)).toEqual(checked);
+  });
 });
