@@ -22,8 +22,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/ui/button';
 import { giveFeedback } from '@/ui/feedback';
+import { fadeStops, rgbOf } from '@/ui/mascot-fade';
 import { StarField } from '@/ui/star-field';
-import { duration, invisible, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
+import { duration, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useFrameWatchdog } from '@/ui/use-frame-watchdog';
 
@@ -81,8 +82,14 @@ function useUnlock(active: boolean, announcement: string) {
   return { time: shown, skip, settled: skipped || reduceMotion };
 }
 
-/** The violet light behind the lock, whose grays are close to the sky's: its strength at the middle. */
-const GLOW_OPACITY = 0.85;
+/**
+ * The violet light behind the lock, whose grays are close to the sky's: its strength at the middle, how far out it stays
+ * solid, and its radius as a share of the art's side. It reaches well past the art and fades along a smooth curve, so no
+ * edge shows against the sky.
+ */
+const GLOW_PEAK = 0.85;
+const GLOW_SOLID = 0.1;
+const GLOW_REACH = 0.8;
 
 /** Parsing the art costs a few milliseconds, so it is parsed once, the first time a part opens. */
 let parsed: SkSkottieAnimation | null | undefined;
@@ -156,7 +163,11 @@ function Padlock({ time }: { time: SharedValue<number> }) {
   const onLayout = (event: LayoutChangeEvent) => setSide(event.nativeEvent.layout.width);
   const frame = useDerivedValue(() => Math.min(padlock.op - 1, (time.value / 1000) * padlock.fr));
   const art = padlockArt();
-  const middle = vec(side / 2, side / 2);
+  const radius = side * GLOW_REACH;
+  const middle = vec(radius, radius);
+  const glow = fadeStops(16, GLOW_SOLID, rgbOf(colors.primary), GLOW_PEAK);
+  /** How far the glow's canvas sticks out of the art's box on each side. */
+  const spill = side / 2 - radius;
 
   return (
     <View
@@ -168,9 +179,9 @@ function Padlock({ time }: { time: SharedValue<number> }) {
       {side > 0 && art !== null && (
         <>
           {/* Its own canvas: drawn in the art's, the glow vanished from the click on (iOS simulator). */}
-          <Canvas style={StyleSheet.absoluteFill}>
-            <Circle c={middle} r={side / 2} opacity={GLOW_OPACITY}>
-              <RadialGradient c={middle} r={side / 2} colors={[colors.primary, invisible(colors.primary)]} />
+          <Canvas style={[styles.glow, { top: spill, left: spill, width: radius * 2, height: radius * 2 }]}>
+            <Circle c={middle} r={radius}>
+              <RadialGradient c={middle} r={radius} colors={glow.colors} positions={glow.positions} />
             </Circle>
           </Canvas>
           <Canvas style={StyleSheet.absoluteFill}>
@@ -187,6 +198,7 @@ function Padlock({ time }: { time: SharedValue<number> }) {
 const styles = StyleSheet.create({
   content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.s4, paddingHorizontal: screenGutter },
   art: { width: '70%', aspectRatio: 1 },
+  glow: { position: 'absolute' },
   text: { alignItems: 'center', gap: space.s2 },
   centered: { textAlign: 'center' },
   footer: { paddingHorizontal: screenGutter },
