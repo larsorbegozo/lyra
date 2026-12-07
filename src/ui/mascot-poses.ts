@@ -133,15 +133,19 @@ export function transitionTo(art: MascotArtwork, frame: number, target: MascotPo
   const steps: PlayStep[] = [];
   const within = (segment: MascotSegment | undefined): segment is MascotSegment =>
     segment !== undefined && frame >= segment.from && frame < segment.to;
+  const restOf = (segment: MascotSegment) => stepOf(art, frame, segment.to - 1);
   for (const pose of MASCOT_POSES) {
     const loop = art.segments[pose];
     const enter = art.enters[pose];
     const leave = art.leaves[pose];
-    if (within(loop) || within(enter)) {
-      steps.push(within(loop) ? outOfLoop(art, loop, frame) : stepOf(art, frame, enter!.to - 1));
+    if (within(loop)) {
+      steps.push(outOfLoop(art, loop, frame));
+      if (leave) steps.push(wayOf(art, leave));
+    } else if (within(enter)) {
+      steps.push(restOf(enter));
       if (leave) steps.push(wayOf(art, leave));
     } else if (within(leave)) {
-      steps.push(stepOf(art, frame, leave.to - 1));
+      steps.push(restOf(leave));
     }
   }
   const enter = art.enters[target];
