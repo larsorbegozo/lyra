@@ -77,9 +77,10 @@ const chip = (name: string) => screen.getByRole('radio', { name });
 const next = () => fireEvent.press(screen.getByRole('radio', { name: /^Parte 2,/ }));
 const shown = (number: number) =>
   expect(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityState.checked).toBe(true);
-// The opening is drawing only, hidden from screen readers, which hear that the part opened instead.
+// The opening covers the group's screen.
 const hidden = { includeHiddenElements: true };
 const unlockShown = () => screen.queryByTestId('part-unlock', hidden);
+const skipOpening = async () => fireEvent.press(await screen.findByTestId('part-unlock-skip', hidden));
 const loaded = () => screen.findByRole('header', { name: suggested.title });
 
 /** A finger sliding the stars sideways by `x` and lifting. */
@@ -140,6 +141,7 @@ describe('GroupScreen', () => {
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
     await fireEvent.press(chip('Parte 2, se puede abrir'));
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
+    await skipOpening();
     expect(await screen.findByRole('radio', { name: 'Parte 2, abierta' })).toBeOnTheScreen();
     shown(2);
     const [term] = await termsOf(db, second!.wordIds);
@@ -160,8 +162,8 @@ describe('GroupScreen', () => {
     expect(unlockShown()).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
     expect(await screen.findByTestId('part-unlock', hidden)).toBeOnTheScreen();
-    expect(announce).toHaveBeenCalledWith('Parte 2 abierta');
-    await fireEvent.press(screen.getByTestId('part-unlock', hidden));
+    expect(announce).toHaveBeenCalledWith('¡Parte 2 abierta!');
+    await fireEvent.press(screen.getByTestId('part-unlock-skip', hidden));
     await waitFor(() => expect(unlockShown()).toBeNull());
     expect(giveFeedback).toHaveBeenCalledTimes(1);
     expect(giveFeedback).toHaveBeenCalledWith('milestone');
@@ -179,7 +181,8 @@ describe('GroupScreen', () => {
     await openChosenPart(db, { packId, packVersion: pack.version, partId, source: 'key' }, new Date());
     jest.mocked(useLocalSearchParams).mockReturnValue({ id: `${packId}/${suggested.id}`, part: partId, unlocked: '1' });
     await renderThemed(<GroupScreen />);
-    expect(await screen.findByTestId('part-unlock', hidden)).toBeOnTheScreen();
+    expect(await screen.findByText(`${second!.wordIds.length} palabras nuevas`)).toBeOnTheScreen();
+    await skipOpening();
     shown(2);
   });
 

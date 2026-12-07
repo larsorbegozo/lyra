@@ -23,7 +23,8 @@ import { GroupOpening, useOpening } from './group-opening';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
-import { afterUnlock, PartHeader } from './part-header';
+import { PartHeader } from './part-header';
+import { PartUnlockScreen } from './part-unlock';
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
@@ -42,10 +43,6 @@ export function GroupScreen() {
   const [chosen, setChosen] = useState<number | null>(null);
   // The part whose opening plays (design/DESIGN.md §9, "Opening a part"): once, and not after moving to another part.
   const [playing, setPlaying] = useState(unlocked === '1' ? (shownFirst ?? null) : null);
-  const choose = (place: number) => {
-    setPlaying(null);
-    setChosen(place);
-  };
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
   const unlocking = useRef(false);
@@ -84,6 +81,9 @@ export function GroupScreen() {
   const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
   const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
+  // The opening covers the screen from the start, empty until the group has been read with the part open.
+  const playingAt = group?.parts.findIndex((candidate) => candidate.id === playing) ?? -1;
+  const showUnlock = playing !== null && (group === null ? loaded.status !== 'failed' : playingAt >= 0);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -102,31 +102,24 @@ export function GroupScreen() {
         <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
             <Block index={0} over={opening && 'top'}>
-              <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={choose}>
-                <PartHeader
-                  group={group}
-                  groupId={id}
-                  index={index}
-                  unlocking={playing === part.id}
-                  onUnlocked={() => setPlaying(null)}
-                />
+              <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
+                <PartHeader group={group} groupId={id} index={index} />
               </SwipePager>
             </Block>
             <Block index={1} over={opening && 'silhouette'}>
-              <PartChips group={group} index={index} onChange={choose} />
+              <PartChips group={group} index={index} onChange={setChosen} />
             </Block>
             {/* The words arrive as one block, not row by row. */}
             <Block index={2} over={opening && 'silhouette'}>
               {part.open ? (
-                // Keyed, so a part that opens mounts its words and they can wait for the lock to open.
-                <Animated.View key="words" entering={playing === part.id ? afterUnlock : undefined} style={styles.words}>
+                <View style={styles.words}>
                   {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
                   {part.entries.map((entry, place) => (
                     <WordRow key={place} entry={entry} />
                   ))}
-                </Animated.View>
+                </View>
               ) : (
-                <View key="closed" style={styles.closed}>
+                <View style={styles.closed}>
                   <Icon name="lock" color={colors.textMuted} size={size.iconLg} />
                   <ThemedText variant="body" color="textMuted" style={styles.centered}>
                     {t('group.wordsHidden')}
@@ -140,6 +133,16 @@ export function GroupScreen() {
             <Action group={group} groupId={id} index={index} onOpen={(openable) => void open(group, openable)} />
           </View>
         </ArrivalWait>
+      )}
+      {showUnlock && (
+        <PartUnlockScreen
+          opened={
+            group?.parts[playingAt]?.open
+              ? { title: group.title, number: playingAt + 1, words: group.parts[playingAt].stars.length }
+              : null
+          }
+          onDone={() => setPlaying(null)}
+        />
       )}
     </View>
   );

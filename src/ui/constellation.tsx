@@ -2,14 +2,12 @@ import { Canvas, Circle, Group, Path, RadialGradient } from '@shopify/react-nati
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
-import type { SharedValue } from 'react-native-reanimated';
 
 import { lineKey, nearestStar } from '@/core/constellation';
 import type { StarLook } from '@/core/constellation';
 
 import { RevealedLines, RevealedStars } from './constellation-reveal';
 import type { Reveal } from './constellation-reveal';
-import { UnlockingStars } from './constellation-unlock';
 import { StarMark, starColorsOf } from './star-mark';
 import { invisible, useTheme } from './theme';
 import { useAmbientPulse } from './use-ambient-pulse';
@@ -37,11 +35,6 @@ interface ConstellationProps {
   reveal?: Reveal;
   /** A part that is still closed: every star is the same very faint dot, with no lines (design/DESIGN.md §9). */
   faint?: boolean;
-  /**
-   * A part being opened (design/DESIGN.md §9, "Opening a part"): as `unlock` runs from 0 to 1, the stars sweep in from left
-   * to right, each from the closed part's faint dot to how `stars` says it looks.
-   */
-  unlock?: SharedValue<number>;
   /** Width over height of the card; the layout's points stretch to it. */
   aspectRatio: number;
   /** Draws the stars smaller, for a card that holds them close together. */
@@ -54,7 +47,8 @@ const TAP_RADIUS = 32;
 
 const LINE_OPACITY = 0.28;
 /** A closed part's stars: smaller and much fainter than a new word's outline. */
-const FAINT = { radius: 2, opacity: 0.3 };
+const FAINT_RADIUS = 2;
+const FAINT_OPACITY = 0.3;
 /** How strong the glow behind the stars is at its middle; it fades to the bare sky at the edges. */
 const GLOW_OPACITY = 0.12;
 
@@ -70,7 +64,6 @@ export function Constellation({
   accessibilityLabel,
   reveal,
   faint = false,
-  unlock,
   aspectRatio,
   starScale = 1,
 }: ConstellationProps) {
@@ -122,18 +115,10 @@ export function Constellation({
         {reveal !== undefined && (
           <RevealedLines reveal={reveal} points={points} colors={starColors} width={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
-        {unlock !== undefined ? (
-          <UnlockingStars
-            stars={stars.map((star) => ({ ...star, ...at(star), across: star.x }))}
-            sweep={unlock}
-            colors={starColors}
-            faint={FAINT}
-            scale={starScale}
-          />
-        ) : faint ? (
+        {faint ? (
           stars.map((star) => {
             const { x, y } = at(star);
-            return <Circle key={star.id} cx={x} cy={y} r={FAINT.radius} color={starColors.line} opacity={FAINT.opacity} />;
+            return <Circle key={star.id} cx={x} cy={y} r={FAINT_RADIUS} color={starColors.line} opacity={FAINT_OPACITY} />;
           })
         ) : (
           <>

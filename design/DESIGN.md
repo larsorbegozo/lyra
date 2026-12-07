@@ -696,18 +696,16 @@ screen titled "Llaves", top to bottom:
   results, so closing it goes back to Home.
 - The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
 
-**Opening a part: the key turns (chosen by Lars, 7 December 2026, idea "A").** Spending a key or a free pick is a moment
-of its own, played on the group's screen over the sky of the part just opened, whichever way it was opened (the group's
-button, or the keys screen, which hands over to the group on that part). Lars's Lottie file
-`assets/padlock/Unlock_Padlock.json` (2 s at 60 fps; it replaced a version drawn in code, 7 December 2026) plays through
-Skottie, in a square as tall as the sky: the key turns in the lock and the lock opens, with a ring, a burst and sparkles.
-At the file's `click` marker come the `milestone` haptic and sound, the part's stars start sweeping in from left to
-right, each from the closed part's faint dot to how it looks open (`celebrateMin`), and the words and the bar toward the
-next key arrive. The lock fades out over the last `duration.base`.
+**Opening a part: the key turns (chosen by Lars, 7 December 2026).** Spending a key or a free pick has a screen of its
+own, over the group's, whichever way the part was opened (the group's button, or the keys screen, which hands over to the
+group on that part). Night (`sky`) with a still `StarField`; in the middle the padlock, `assets/padlock/Unlock_Padlock.json`
+(2 s at 60 fps) played by Skottie on a violet glow (`primary`), since its grays are close to the sky's. At the file's
+`click` marker come the `milestone` haptic and sound and the text: "¡Parte 2 abierta!", the group's name and how many new
+words it has. The lock fades at the end of the art and, `duration.slow` later, the screen fades away to the group with
+that part chosen and its words listed. No button.
 
-A tap on the sky skips to the end. The frame watchdog ends it if the phone cannot keep 45 fps. With reduce motion the
-part simply shows open, with the haptic and sound. A screen reader hears "Parte 2 abierta". It plays once: going back
-and into the group again shows the part open.
+A tap skips it. The frame watchdog ends the movement if the phone cannot keep 45 fps. With reduce motion there is no
+screen: the part simply shows open, with the haptic and sound. A screen reader hears the first line. It plays once.
 
 **Decided (Lars, 27 November 2026)**
 
