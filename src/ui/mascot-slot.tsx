@@ -25,7 +25,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
+import { alphaStops, fadeStops, rgbOf } from './radial-fade';
 import { frameAt, mascotArtwork, transitionTo } from './mascot-poses';
 import type { MascotFraming, MascotPose, Transition } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';

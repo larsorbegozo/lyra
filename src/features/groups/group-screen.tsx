@@ -81,9 +81,10 @@ export function GroupScreen() {
   const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
   const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
-  // The opening covers the screen from the start, empty until the group has been read with the part open.
+  // The opening covers the screen from the start, while the group is still on its way.
   const playingAt = group?.parts.findIndex((candidate) => candidate.id === playing) ?? -1;
-  const showUnlock = playing !== null && (group === null ? loaded.status !== 'failed' : playingAt >= 0);
+  const playingPart = group?.parts[playingAt];
+  const showUnlock = playing !== null && (!slidIn || loaded.status === 'loading' || playingPart !== undefined);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -137,8 +138,8 @@ export function GroupScreen() {
       {showUnlock && (
         <PartUnlockScreen
           opened={
-            group?.parts[playingAt]?.open
-              ? { title: group.title, number: playingAt + 1, words: group.parts[playingAt].stars.length }
+            group !== null && playingPart?.open
+              ? { title: group.title, number: playingAt + 1, words: playingPart.stars.length }
               : null
           }
           onDone={() => setPlaying(null)}

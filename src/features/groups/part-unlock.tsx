@@ -4,6 +4,7 @@
 import { Canvas, Circle, Group, RadialGradient, Skia, Skottie, vec } from '@shopify/react-native-skia';
 import type { SkSkottieAnimation } from '@shopify/react-native-skia';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +23,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/ui/button';
 import { giveFeedback } from '@/ui/feedback';
-import { fadeStops, rgbOf } from '@/ui/mascot-fade';
+import { fadeStops, rgbOf } from '@/ui/radial-fade';
 import { StarField } from '@/ui/star-field';
 import { duration, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -37,14 +38,14 @@ const CLICK = msOf(padlock.markers.find((marker) => marker.cm === 'click')?.tm ?
 const TOTAL = msOf(padlock.op);
 
 /**
- * Plays the opening of a part once `active` turns true: says `announcement` to a screen reader and gives the milestone
+ * Plays the opening of a part from the moment it mounts: says `announcement` to a screen reader and gives the milestone
  * haptic and sound as the lock opens. `skip` goes to the end at once. With reduce motion it is at the end from the start.
  */
-function useUnlock(active: boolean, announcement: string) {
+function useUnlock(announcement: string) {
   const reduceMotion = useReducedMotion();
   const [skipped, setSkipped] = useState(false);
   const time = useSharedValue(reduceMotion ? TOTAL : 0);
-  const stopped = useFrameWatchdog(active && !reduceMotion);
+  const stopped = useFrameWatchdog(!reduceMotion);
   const shown = useDerivedValue(() => (stopped.value ? TOTAL : time.value));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -54,7 +55,6 @@ function useUnlock(active: boolean, announcement: string) {
   }, []);
 
   useEffect(() => {
-    if (!active) return;
     AccessibilityInfo.announceForAccessibility(announcement);
     if (reduceMotion) {
       feel();
@@ -66,7 +66,7 @@ function useUnlock(active: boolean, announcement: string) {
       if (timer.current !== null) clearTimeout(timer.current);
       cancelAnimation(time);
     };
-  }, [active, announcement, reduceMotion, time, feel]);
+  }, [announcement, reduceMotion, time, feel]);
 
   const skip = () => {
     cancelAnimation(time);
@@ -83,7 +83,7 @@ function useUnlock(active: boolean, announcement: string) {
 }
 
 /**
- * The violet light behind the lock, whose grays are close to the sky's: its strength at the middle, how far out it stays
+ * The violet light behind the lock: its strength at the middle, how far out it stays
  * solid, and its radius as a share of the art's side. It reaches well past the art and fades along a smooth curve, so no
  * edge shows against the sky.
  */
@@ -95,7 +95,7 @@ const GLOW_REACH = 0.8;
 let parsed: SkSkottieAnimation | null | undefined;
 const padlockArt = () => (parsed === undefined ? (parsed = Skia.Skottie.Make(JSON.stringify(padlock))) : parsed);
 
-export interface OpenedPart {
+interface OpenedPart {
   title: string;
   number: number;
   words: number;
@@ -103,27 +103,19 @@ export interface OpenedPart {
 
 /**
  * The screen of a part opening, over the group's: night, stars, the padlock, what opened and the button that goes on. A
- * tap elsewhere skips to the end. `opened` is null while the group is still being read: the night waits, empty, so the
- * group does not show first.
+ * tap elsewhere skips to the end. `opened` is null until the group has been read with the part open: the night waits,
+ * empty, so the group does not show first.
  */
 export function PartUnlockScreen({ opened, onDone }: { opened: OpenedPart | null; onDone: () => void }) {
   return (
     <ThemeProvider scheme="dark">
-      <Night opened={opened} onDone={onDone} />
+      <Night>{opened !== null && <Opening opened={opened} onDone={onDone} />}</Night>
     </ThemeProvider>
   );
 }
 
-function Night({ opened, onDone }: { opened: OpenedPart | null; onDone: () => void }) {
-  const { t } = useTranslation();
+function Night({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
-  const title = opened === null ? '' : t('group.opened', { part: opened.number });
-  const { time, skip, settled } = useUnlock(opened !== null, title);
-  // What waits for the lock to open. Keyed by this where used, so a skip mounts it again without the wait.
-  const stage = settled ? 'now' : 'at-click';
-  const entering = FadeIn.duration(duration.base).delay(settled ? 0 : CLICK);
-
   return (
     <Animated.View
       testID="part-unlock"
@@ -132,30 +124,42 @@ function Night({ opened, onDone }: { opened: OpenedPart | null; onDone: () => vo
       accessibilityViewIsModal
     >
       <StarField seed="part-unlock" />
-      {opened !== null && (
-        <>
-          <Pressable testID="part-unlock-skip" onPress={skip} style={styles.content} accessible={false}>
-            <Animated.View key={`title-${stage}`} entering={entering}>
-              <ThemedText variant="display" color="star" style={styles.centered}>
-                {title}
-              </ThemedText>
-            </Animated.View>
-            <Padlock time={time} />
-            <Animated.View key={stage} entering={entering} style={styles.text}>
-              <ThemedText variant="body" color="textMuted" style={styles.centered}>
-                {opened.title}
-              </ThemedText>
-              <ThemedText variant="body" color="textMuted" style={styles.centered}>
-                {t('group.openedWords', { count: opened.words })}
-              </ThemedText>
-            </Animated.View>
-          </Pressable>
-          <Animated.View key={stage} entering={entering} style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
-            <Button variant="primary" label={t('group.next')} onPress={onDone} />
-          </Animated.View>
-        </>
-      )}
+      {children}
     </Animated.View>
+  );
+}
+
+function Opening({ opened, onDone }: { opened: OpenedPart; onDone: () => void }) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const title = t('group.opened', { part: opened.number });
+  const { time, skip, settled } = useUnlock(title);
+  // What waits for the lock to open. Keyed by this where used, so a skip mounts it again without the wait.
+  const stage = settled ? 'now' : 'at-click';
+  const entering = FadeIn.duration(duration.base).delay(settled ? 0 : CLICK);
+
+  return (
+    <>
+      <Pressable testID="part-unlock-skip" onPress={skip} style={styles.content} accessible={false}>
+        <Animated.View key={`title-${stage}`} entering={entering}>
+          <ThemedText variant="display" color="star" style={styles.centered}>
+            {title}
+          </ThemedText>
+        </Animated.View>
+        <Padlock time={time} />
+        <Animated.View key={stage} entering={entering} style={styles.text}>
+          <ThemedText variant="body" color="textMuted" style={styles.centered}>
+            {opened.title}
+          </ThemedText>
+          <ThemedText variant="body" color="textMuted" style={styles.centered}>
+            {t('group.openedWords', { count: opened.words })}
+          </ThemedText>
+        </Animated.View>
+      </Pressable>
+      <Animated.View key={stage} entering={entering} style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
+        <Button variant="primary" label={t('group.next')} onPress={onDone} />
+      </Animated.View>
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
 import { lightPalette } from '@/ui/theme/colors';
 
-import { alphaStops, fadeStops, rgbOf } from './mascot-fade';
+import { alphaStops, fadeStops, rgbOf } from './radial-fade';
 
 describe('fadeStops', () => {
   const { positions, colors } = fadeStops(16, 0.45);
