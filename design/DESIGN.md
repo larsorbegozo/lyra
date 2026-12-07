@@ -1299,6 +1299,9 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
 
 - Aprender: due reviews first (capped, up to 60% of the session), then new words. The session size is a fixed item count
   (10 / 20 / 30). After the last item, "Otra sesión" offers more.
+- Order (Lars, 7 December 2026): every session mixes the order of its words when it begins, so they are never learned
+  by their place in a list. Which words it holds does not change; in Aprender, reviews, checks and new words each stay
+  in their block.
 - Repaso: optional extra practice on the weakest words. If nothing qualifies, an empty state.
   **Decided by Lars (28 November 2026; built 29 November 2026; rules in `docs/ARCHITECTURE.md`, "Repaso"):**
   - Two ways in, one mode: "Repasar este grupo" on a group's screen (§9, built first) and Home's Repaso row (all the

@@ -3,6 +3,7 @@
 
 import type { TimedRun } from '../contrarreloj';
 import type { AnswerPurpose } from '../learning';
+import { shuffle } from '../random';
 
 /** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
 export type SessionItemKind = 'review' | 'new' | 'check';
@@ -76,6 +77,15 @@ export function planSession({ dueWordIds, nextDayWordIds, newWords, checkWordIds
   const items = (kind: SessionItemKind, wordIds: readonly string[]) =>
     wordIds.map((wordId): SessionItem => ({ wordId, kind, retry: false, purpose: 'study' }));
   return [...items('review', [...due, ...nextDay]), ...items('check', checks), ...items('new', fresh)];
+}
+
+/**
+ * The order a session asks its items in, new each time one begins. Which words it holds does not change, and each kind
+ * stays in its block (reviews, then checks, then new words).
+ */
+export function mixSession(items: readonly SessionItem[], random?: () => number): SessionItem[] {
+  const kinds = [...new Set(items.map((item) => item.kind))];
+  return kinds.flatMap((kind) => shuffle(items.filter((item) => item.kind === kind), random));
 }
 
 /** The most items a Repaso asks (docs/ARCHITECTURE.md, Repaso). */
