@@ -3,7 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { Achievement } from '@/core/quests';
 import { space, stackedFontScale } from '@/ui/theme';
 
-import { Arrive } from './arrive';
+import { Arrive } from '@/ui/arrive';
 import { Medal } from './medal';
 
 const ACROSS = 3;

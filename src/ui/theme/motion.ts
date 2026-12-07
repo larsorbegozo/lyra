@@ -9,6 +9,8 @@ export const duration = {
   base: 240,
   /** Large movement, constellation reveal steps. */
   slow: 360,
+  /** Entrances (§6): each block of a screen arrives this long after the one above it. */
+  arriveStep: 60,
   /** Results and milestone sequences: each step is 600–1200 ms, the whole sequence at most `celebrateMax`. */
   celebrateMin: 600,
   celebrateMax: 1200,
@@ -34,6 +36,9 @@ export const ease = {
   /** Letting go of something pressed: it goes a little past its size and comes back. */
   release: [0.34, 1.56, 0.64, 1],
 } as const;
+
+/** Entrances (§6): how many blocks of a screen arrive one after another; any after them only fade in. */
+export const arriveStaggered = 8;
 
 /** Leaving takes this share of the matching enter duration. */
 export const exitDurationShare = 0.7;

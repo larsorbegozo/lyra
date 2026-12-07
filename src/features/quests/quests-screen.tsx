@@ -12,7 +12,7 @@ import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { AchievementsPreview } from './achievements-preview';
-import { Arrive } from './arrive';
+import { Arrive } from '@/ui/arrive';
 import { LyraCard } from './lyra-card';
 import { QuestCard } from './quest-card';
 import type { QuestTier } from './quest-card';

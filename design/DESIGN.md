@@ -307,6 +307,7 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 | `durationFast` | 160 ms | Small fades, exits |
 | `durationBase` | 240 ms | Screen and sheet entry, most transitions |
 | `durationSlow` | 360 ms | Large movement, constellation reveal steps |
+| `durationArriveStep` | 60 ms | Gap between blocks arriving on a screen (Entrances, below) |
 | `durationCelebrate` | 600–1200 ms | Results and milestone sequences (whole sequence ≤ 2.5 s, skippable by tap) |
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
 | `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
@@ -323,6 +324,22 @@ when implementing.
 - Leaving is quicker than arriving.
 - 🔒 **Animations run on the UI thread** with Reanimated shared values and worklets, or inside Skia. Never React state per
   frame.
+
+### Entrances (decided with Lars, 6 December 2026)
+
+When a screen's content is ready, its blocks arrive one after another instead of all at once, under the screen's own
+slide. Built as `Arrive` (`src/ui/arrive.tsx`).
+
+- A **block** is what the eye reads as one thing: Lyra, a card, a section, a medal. Never each line of text.
+- Each block rises `space.s3` and fades in over `durationBase` with `easeEnter`, `durationArriveStep` (60 ms) after the
+  block above it.
+- **Only the first 8 blocks are staggered.** Any block after them only fades in, as the eighth starts, so a screen is
+  settled in under 0.7 s and nothing waits on blocks below the fold.
+- **A tab plays it once per run of the app** (Lars): tabs stay mounted, so coming back to one shows it as it was. A screen
+  that opens over another plays it each time it opens.
+- Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).
+- A virtualized list staggers only the rows of its first screenful; rows mounted later by scrolling appear without it.
+- With reduce motion: one `durationFast` fade, with no rise and no stagger.
 
 ### Performance budget on the A22 5G (🔒)
 
