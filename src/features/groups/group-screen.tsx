@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,7 +21,8 @@ import { WordRow } from '../vocabulary/word-row';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
-import { PartHeader } from './part-header';
+import { EmptyPartHeader, PartHeader } from './part-header';
+import type { GroupFace } from './part-header';
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
@@ -33,7 +35,18 @@ export function GroupScreen() {
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
-  const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
+  // Palabras also sends what the group looks like, to show before it is read.
+  const { id, part: shownFirst, ...sent } = useLocalSearchParams<{
+    id: string;
+    part?: string;
+    title?: string;
+    color?: string;
+    icon?: string;
+    started?: string;
+  }>();
+  const face: GroupFace | null = sent.title
+    ? { title: sent.title, color: sent.color || null, icon: sent.icon || null, started: sent.started === '1' }
+    : null;
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
@@ -72,7 +85,11 @@ export function GroupScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      {group === null || part === undefined ? (
+      {face !== null && (!slidIn || loaded.status === 'loading') ? (
+        <View style={styles.content}>
+          <EmptyPartHeader face={face} />
+        </View>
+      ) : group === null || part === undefined ? (
         <>
           <ScreenHeader closeLabel={t('group.back')} onClose={() => router.back()} />
           <ThemedText variant="body" style={styles.message}>
@@ -84,11 +101,12 @@ export function GroupScreen() {
       ) : (
         <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
-            <Arrive index={0}>
+            {/* A top that slid in with the screen stays put; fading it in again would blink. */}
+            <MaybeArrive arrive={face === null}>
               <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
                 <PartHeader group={group} groupId={id} index={index} />
               </SwipePager>
-            </Arrive>
+            </MaybeArrive>
             <Arrive index={1}>
               <PartChips group={group} index={index} onChange={setChosen} />
             </Arrive>
@@ -119,6 +137,10 @@ export function GroupScreen() {
       )}
     </View>
   );
+}
+
+function MaybeArrive({ arrive, children }: { arrive: boolean; children: ReactNode }) {
+  return arrive ? <Arrive index={0}>{children}</Arrive> : children;
 }
 
 /** One chip per part. A closed one shows a lock, or a key when it can be opened now. */
