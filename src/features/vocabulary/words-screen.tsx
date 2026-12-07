@@ -7,7 +7,7 @@ import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { WORD_STATES } from '@/core/learning';
-import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import { useTabLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
@@ -41,7 +41,7 @@ export function WordsScreen() {
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const load = useCallback(() => loadPalabras(db, new Date()), [db]);
-  const loaded = useFocusLoad(load, 'The words');
+  const loaded = useTabLoad(load, 'The words');
   const [filter, setFilter] = useState<StateFilter>('all');
   const [filtersShown, setFiltersShown] = useState(false);
   const [search, setSearch] = useState('');
