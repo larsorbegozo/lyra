@@ -19,12 +19,11 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { WordRow } from '../vocabulary/word-row';
-import { GroupSilhouettes } from './group-silhouettes';
+import { GroupOpening, useOpening } from './group-opening';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
-import { EmptyPartHeader, PartHeader } from './part-header';
-import type { GroupFace } from './part-header';
+import { PartHeader } from './part-header';
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
@@ -37,23 +36,13 @@ export function GroupScreen() {
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
+  const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
   // Palabras also sends what the group looks like, to show before it is read.
-  const { id, part: shownFirst, ...sent } = useLocalSearchParams<{
-    id: string;
-    part?: string;
-    title?: string;
-    color?: string;
-    icon?: string;
-    started?: string;
-    parts?: string;
-  }>();
-  const face: GroupFace | null = sent.title
-    ? { title: sent.title, color: sent.color || null, icon: sent.icon || null, started: sent.started === '1' }
-    : null;
+  const opening = useOpening();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
-  const opening = useRef(false);
+  const unlocking = useRef(false);
 
   const load = useCallback(() => loadGroup(db, id, new Date()), [db, id]);
   const [loaded, reload] = useReloadableFocusLoad(load, 'The group');
@@ -62,8 +51,8 @@ export function GroupScreen() {
   const group = slidIn && loaded.status === 'ready' ? loaded.data : null;
 
   const open = async (from: Group, { index, source }: NonNullable<Group['openable']>) => {
-    if (opening.current) return;
-    opening.current = true;
+    if (unlocking.current) return;
+    unlocking.current = true;
     setFailed(false);
     try {
       const partId = from.parts[index]?.id;
@@ -78,7 +67,7 @@ export function GroupScreen() {
       console.error('A part could not be opened.', error);
       setFailed(true);
     } finally {
-      opening.current = false;
+      unlocking.current = false;
     }
   };
 
@@ -88,11 +77,8 @@ export function GroupScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      {face !== null && (!slidIn || loaded.status === 'loading') ? (
-        <View style={[styles.content, styles.bleed]}>
-          <EmptyPartHeader face={face} />
-          <GroupSilhouettes parts={Number(sent.parts) || 0} />
-        </View>
+      {opening !== null && (!slidIn || loaded.status === 'loading') ? (
+        <GroupOpening opening={opening} />
       ) : group === null || part === undefined ? (
         <>
           <ScreenHeader closeLabel={t('group.back')} onClose={() => router.back()} />
@@ -105,16 +91,16 @@ export function GroupScreen() {
       ) : (
         <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
-            <Block index={0} over={face === null ? null : 'top'}>
+            <Block index={0} over={opening && 'top'}>
               <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
                 <PartHeader group={group} groupId={id} index={index} />
               </SwipePager>
             </Block>
-            <Block index={1} over={face === null ? null : 'silhouette'}>
+            <Block index={1} over={opening && 'silhouette'}>
               <PartChips group={group} index={index} onChange={setChosen} />
             </Block>
             {/* The words arrive as one block, not row by row. */}
-            <Block index={2} over={face === null ? null : 'silhouette'}>
+            <Block index={2} over={opening && 'silhouette'}>
               {part.open ? (
                 <View style={styles.words}>
                   {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
@@ -225,7 +211,6 @@ function Action({ group, groupId, index, onOpen }: ActionProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  bleed: { flex: 1, overflow: 'hidden', paddingBottom: 0 },
   message: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s3 },
   words: { gap: space.s2 },
