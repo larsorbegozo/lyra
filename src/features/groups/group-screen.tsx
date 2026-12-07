@@ -23,7 +23,7 @@ import { GroupOpening, useOpening } from './group-opening';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
-import { PartHeader } from './part-header';
+import { afterUnlock, PartHeader } from './part-header';
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
@@ -35,11 +35,17 @@ export function GroupScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
-  const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
+  // `part` is a part to show first: one just opened from the key list (`unlocked`), or the one closest to a key (Home).
+  const { id, part: shownFirst, unlocked } = useLocalSearchParams<{ id: string; part?: string; unlocked?: string }>();
   // Palabras also sends what the group looks like, to show before it is read.
   const opening = useOpening();
   const [chosen, setChosen] = useState<number | null>(null);
+  // The part whose opening plays (design/DESIGN.md §9, "Opening a part"): once, and not after moving to another part.
+  const [playing, setPlaying] = useState(unlocked === '1' ? (shownFirst ?? null) : null);
+  const choose = (place: number) => {
+    setPlaying(null);
+    setChosen(place);
+  };
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
   const unlocking = useRef(false);
@@ -59,9 +65,13 @@ export function GroupScreen() {
       if (partId === undefined) return;
       const part = { packId: from.packId, packVersion: from.packVersion, partId, source };
       const done = await openChosenPart(db, part, new Date());
+      // Set before the group is read again, so the part's first render open is already its opening.
+      if (done) {
+        setPlaying(partId);
+        setChosen(index);
+      }
       await reload();
       if (!done) return;
-      setChosen(index);
       requestSync();
     } catch (error) {
       console.error('A part could not be opened.', error);
@@ -92,24 +102,31 @@ export function GroupScreen() {
         <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
             <Block index={0} over={opening && 'top'}>
-              <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
-                <PartHeader group={group} groupId={id} index={index} />
+              <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={choose}>
+                <PartHeader
+                  group={group}
+                  groupId={id}
+                  index={index}
+                  unlocking={playing === part.id}
+                  onUnlocked={() => setPlaying(null)}
+                />
               </SwipePager>
             </Block>
             <Block index={1} over={opening && 'silhouette'}>
-              <PartChips group={group} index={index} onChange={setChosen} />
+              <PartChips group={group} index={index} onChange={choose} />
             </Block>
             {/* The words arrive as one block, not row by row. */}
             <Block index={2} over={opening && 'silhouette'}>
               {part.open ? (
-                <View style={styles.words}>
+                // Keyed, so a part that opens mounts its words and they can wait for the lock to open.
+                <Animated.View key="words" entering={playing === part.id ? afterUnlock : undefined} style={styles.words}>
                   {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
                   {part.entries.map((entry, place) => (
                     <WordRow key={place} entry={entry} />
                   ))}
-                </View>
+                </Animated.View>
               ) : (
-                <View style={styles.closed}>
+                <View key="closed" style={styles.closed}>
                   <Icon name="lock" color={colors.textMuted} size={size.iconLg} />
                   <ThemedText variant="body" color="textMuted" style={styles.centered}>
                     {t('group.wordsHidden')}

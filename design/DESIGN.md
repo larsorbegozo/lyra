@@ -696,6 +696,24 @@ screen titled "Llaves", top to bottom:
   results, so closing it goes back to Home.
 - The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
 
+**Opening a part: the key turns (chosen by Lars, 7 December 2026, idea "A").** Spending a key or a free pick is a moment
+of its own, played on the group's screen over the sky of the part just opened, whichever way it was opened (the group's
+button, or the keys screen, which hands over to the group on that part). One Skia canvas over the preview, one value on
+the UI thread, about 1.4 s in all (`celebrateSequenceMax` at most), in this order:
+1. A lock (the `lock` icon, large, `starlight`) fades in over the middle of the sky while a key (`key`, `star`) slides in
+   from the left until its tip is in the lock (`duration.slow`).
+2. The key turns: it flattens to a line and comes back the other way up, as a key turning in a lock seen from the front
+   (`duration.base`).
+3. The shackle lifts and the lock opens (`duration.base`), with the `milestone` haptic and sound; a ring of `star` light
+   widens from the keyhole and fades.
+4. Lock and key grow a little and fade (`duration.base`) while the part's stars sweep in from left to right, each from
+   the closed part's faint dot to how it looks open (`celebrateMin`). The words below arrive once the lock is open, and
+   the bar toward the next key with them.
+
+A tap on the sky skips to the end. The frame watchdog ends it if the phone cannot keep 45 fps. With reduce motion the
+part simply shows open, with the haptic and sound. A screen reader hears "Parte 2 abierta". It plays once: going back
+and into the group again shows the part open.
+
 **Decided (Lars, 27 November 2026)**
 
 - The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was

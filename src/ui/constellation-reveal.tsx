@@ -30,7 +30,7 @@ interface Point {
 const LINE_SHARE = 0.5;
 
 /** How far, from 0 to 1, `value` has got between `from` and `to`. */
-const between = (value: number, from: number, to: number): number => {
+export const between = (value: number, from: number, to: number): number => {
   'worklet';
   return Math.min(1, Math.max(0, (value - from) / (to - from)));
 };

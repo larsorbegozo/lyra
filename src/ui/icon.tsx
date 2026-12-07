@@ -3,7 +3,7 @@ import { Canvas, Group, Path } from '@shopify/react-native-skia';
 import { pointedStar, UP } from './pointed-star';
 import { size as sizes, useTheme } from './theme';
 
-interface IconShape {
+export interface IconShape {
   /** Duotone soft fill, drawn at 25% of the icon color unless `solid`. */
   fill?: string;
   /** Draw the fill at full strength (a filled star). */
@@ -152,9 +152,12 @@ const shapes = {
 
 export type IconName = keyof typeof shapes;
 
-const GRID = 24;
-const STROKE_WIDTH = 2;
-const FILL_OPACITY = 0.25;
+/** The paths of an icon on its 24dp grid, for a drawing that moves its parts (a part opening, §9). */
+export const iconShape = (name: IconName): IconShape => shapes[name];
+
+export const ICON_GRID = 24;
+export const ICON_STROKE_WIDTH = 2;
+export const ICON_FILL_OPACITY = 0.25;
 
 interface IconProps {
   name: IconName;
@@ -174,14 +177,14 @@ export function Flame({ lit, size = sizes.iconMd }: { lit: boolean; size?: numbe
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Group transform={[{ scale: size / GRID }]}>
+      <Group transform={[{ scale: size / ICON_GRID }]}>
         {lit ? (
           <>
             <Path path={FLAME} color={colors.star} />
             <Path path={FLAME_CORE} color={colors.starText} />
           </>
         ) : (
-          <Path path={FLAME} color={colors.textMuted} style="stroke" strokeWidth={STROKE_WIDTH} strokeJoin="round" />
+          <Path path={FLAME} color={colors.textMuted} style="stroke" strokeWidth={ICON_STROKE_WIDTH} strokeJoin="round" />
         )}
       </Group>
     </Canvas>
@@ -198,9 +201,9 @@ export function Icon({ name, color, size = sizes.iconMd, filled = false }: IconP
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Group transform={[{ scale: size / GRID }]}>
+      <Group transform={[{ scale: size / ICON_GRID }]}>
         {shape.fill !== undefined && (
-          <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />
+          <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : ICON_FILL_OPACITY} />
         )}
         {shape.strokes.map((path) => (
           <Path
@@ -208,7 +211,7 @@ export function Icon({ name, color, size = sizes.iconMd, filled = false }: IconP
             path={path}
             color={color}
             style="stroke"
-            strokeWidth={STROKE_WIDTH}
+            strokeWidth={ICON_STROKE_WIDTH}
             strokeCap="round"
             strokeJoin="round"
           />
