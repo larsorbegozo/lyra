@@ -21,6 +21,8 @@ export const duration = {
   answerWrong: 800,
   /** Home (§14): how long Lyra celebrates after a session before she settles and says something new. */
   lyraCelebrates: 10_000,
+  /** The longest Lyra takes to wind up the loop she is in before she changes pose. */
+  lyraHurries: 300,
   /** Home (§14): how long Lyra stays sad after a session was left unfinished, a little shorter than her celebration. */
   lyraSad: 8_000,
 } as const;

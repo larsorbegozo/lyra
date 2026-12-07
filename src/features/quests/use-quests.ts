@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { createScheduler } from '@/core/learning';
 import { achievements, dailyQuests, questHistory, weeklyQuests } from '@/core/quests';
 import type { Achievement } from '@/core/quests';
 import { localDateOf } from '@/core/time/local-date';
@@ -13,6 +12,7 @@ import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { QUEST_GAMES } from './quest-games';
 import { progressOf, shownQuests } from './quests-seen';
 import type { ShownQuest } from './quests-seen';
+import { sharedScheduler } from './shared-scheduler';
 
 export interface Quests {
   /** The local date these are for. */
@@ -28,7 +28,7 @@ export function useQuests(db: SqlDatabase): Loaded<Quests> {
   // What was remembered when the tab was first opened. Read once: after that, what is on screen is what was seen.
   const seenAtOpen = useRef<Record<string, number>>(undefined);
   const load = useCallback(async () => {
-    const [scheduler, facts] = await Promise.all([createScheduler(), loadQuestFacts(db, QUEST_GAMES)]);
+    const [scheduler, facts] = await Promise.all([sharedScheduler(), loadQuestFacts(db, QUEST_GAMES)]);
     seenAtOpen.current ??= await loadQuestsSeen(db);
     const history = questHistory(scheduler, facts);
     const today = localDateOf(new Date());

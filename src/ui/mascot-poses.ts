@@ -1,6 +1,8 @@
 import avatarFile from '../../assets/mascot/Lyra_Avatar.json';
 import bodyFile from '../../assets/mascot/Lyra.json';
 
+import { duration } from './theme/motion';
+
 /** Lyra's poses (design/DESIGN.md §10). Each is a labelled segment, a Lottie marker, on one timeline. */
 export const MASCOT_POSES = [
   'idle',
@@ -92,7 +94,9 @@ export function mascotArtwork(framing: MascotFraming): MascotArtwork {
 /** Frames `from` to `to` played in order, at the art's frame rate. */
 export interface PlayStep {
   from: number;
+  /** Lower than `from` when she rewinds a loop to its start. */
   to: number;
+  ms: number;
 }
 
 export interface Transition {
@@ -102,31 +106,47 @@ export interface Transition {
   loop: MascotSegment;
 }
 
-const lastFrame = (segment: MascotSegment): PlayStep => ({ from: segment.from, to: segment.to - 1 });
+const stepOf = (art: MascotArtwork, from: number, to: number, atMost = Infinity): PlayStep => ({
+  from,
+  to,
+  ms: Math.min((Math.abs(to - from) / art.fps) * 1000, atMost),
+});
+
+/** A whole way in or out: its first frame to its last. */
+const wayOf = (art: MascotArtwork, segment: MascotSegment) => stepOf(art, segment.from, segment.to - 1);
+
+/**
+ * Out of a loop: to whichever end is nearer, as its first and last frames are the same, and quickly, so a reaction is
+ * not kept waiting by a loop of several seconds.
+ */
+function outOfLoop(art: MascotArtwork, loop: MascotSegment, frame: number): PlayStep {
+  const last = loop.to - 1;
+  return stepOf(art, frame, frame - loop.from < last - frame ? loop.from : last, duration.lyraHurries);
+}
 
 /**
  * How she gets to `target` from `frame` without a cut. Every segment ends on the frame the next one starts on, so playing
- * them back to back is seamless: finish what is playing (a loop is left at its end, where it is back at the frame the
- * pose's way out starts from), leave the pose, and enter the new one. Pure, so it is tested in plain Node.
+ * them back to back is seamless: wind up the loop that is playing, leave the pose, and enter the new one. Pure, so it is
+ * tested in plain Node.
  */
 export function transitionTo(art: MascotArtwork, frame: number, target: MascotPose): Transition {
   const steps: PlayStep[] = [];
-  const within = (segment: MascotSegment | undefined) => segment !== undefined && frame >= segment.from && frame < segment.to;
+  const within = (segment: MascotSegment | undefined): segment is MascotSegment =>
+    segment !== undefined && frame >= segment.from && frame < segment.to;
   for (const pose of MASCOT_POSES) {
     const loop = art.segments[pose];
     const enter = art.enters[pose];
     const leave = art.leaves[pose];
     if (within(loop) || within(enter)) {
-      // Straight from the end of what is playing: the first frame of a loop is also its last.
-      steps.push({ from: frame, to: lastFrame(within(loop) ? loop : (enter as MascotSegment)).to });
-      if (leave) steps.push(lastFrame(leave));
+      steps.push(within(loop) ? outOfLoop(art, loop, frame) : stepOf(art, frame, enter!.to - 1));
+      if (leave) steps.push(wayOf(art, leave));
     } else if (within(leave)) {
-      steps.push({ from: frame, to: lastFrame(leave as MascotSegment).to });
+      steps.push(stepOf(art, frame, leave.to - 1));
     }
   }
   const enter = art.enters[target];
-  if (enter) steps.push(lastFrame(enter));
-  return { steps: steps.filter((step) => step.to > step.from), loop: art.segments[target] };
+  if (enter) steps.push(wayOf(art, enter));
+  return { steps: steps.filter((step) => step.ms > 0), loop: art.segments[target] };
 }
 
 /**
@@ -138,9 +158,8 @@ export function frameAt(plan: Transition, ms: number, fps: number): number {
   'worklet';
   let left = ms;
   for (const step of plan.steps) {
-    const length = ((step.to - step.from) / fps) * 1000;
-    if (left < length) return step.from + (left / 1000) * fps;
-    left -= length;
+    if (left < step.ms) return step.from + (step.to - step.from) * (left / step.ms);
+    left -= step.ms;
   }
   return plan.loop.from + (left / 1000) * fps;
 }
