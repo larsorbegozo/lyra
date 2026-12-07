@@ -3,6 +3,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { WORD_STATES } from '@/core/learning';
@@ -14,7 +15,7 @@ import { IconButton } from '@/ui/icon-button';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SearchField } from '@/ui/search-field';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { duration, exitDurationShare, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { GroupGrid } from './group-grid';
@@ -24,6 +25,10 @@ import type { StateFilter } from './word-entries';
 import { WordRow } from './word-row';
 
 const FILTERS: readonly StateFilter[] = ['all', ...WORD_STATES];
+
+// The state chips fade in and out instead of popping (design/DESIGN.md §6); leaving is quicker than arriving.
+const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System);
+const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
 
 /**
  * Palabras (design/DESIGN.md §14, Learn): a tile per group, and the word list while searching or filtering by state.
@@ -84,7 +89,9 @@ export function WordsScreen() {
           />
         </View>
         {filtersShown && (
-          <FilterChips options={options} value={filter} onChange={setFilter} accessibilityLabel={t('words.filterBy')} />
+          <Animated.View entering={chipsIn} exiting={chipsOut}>
+            <FilterChips options={options} value={filter} onChange={setFilter} accessibilityLabel={t('words.filterBy')} />
+          </Animated.View>
         )}
       </View>
 
