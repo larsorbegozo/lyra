@@ -80,17 +80,18 @@ describe('ContrarrelojRunScreen', () => {
     const words = await listAllWords(db);
     // A tile that could be confused with another carries its hint.
     const tile = (word: (typeof words)[number]) => (word.hint === null ? shownTerm(word) : `${shownTerm(word)} (${word.hint})`);
-    const onBoard = words.filter((word) => screen.queryByRole('button', { name: tile(word) }) !== null);
+    const onBoard = words.filter((word) => screen.queryAllByRole('button', { name: tile(word) }).length > 0);
     expect(onBoard.length).toBeGreaterThanOrEqual(3);
 
     for (const word of onBoard) {
-      await fireEvent.press(screen.getByRole('button', { name: tile(word) }));
-      await fireEvent.press(screen.getByRole('button', { name: shownTranslation(word) }));
+      // A word written the same in both languages has two tiles of one name: after the first, the other is not selected.
+      await fireEvent.press(screen.getAllByRole('button', { name: tile(word) })[0]!);
+      await fireEvent.press(screen.getByRole('button', { name: shownTranslation(word), selected: false }));
     }
 
     await waitFor(async () => expect(await runAnswers(db)).toHaveLength(onBoard.length));
     expect((await runAnswers(db)).every((event) => event.correct && event.exerciseType === 'contrarreloj-match')).toBe(true);
-    await waitFor(() => expect(screen.queryByRole('button', { name: tile(onBoard[0]!) })).toBeNull(), {
+    await waitFor(() => expect(screen.queryAllByRole('button', { name: tile(onBoard[0]!) })).toHaveLength(0), {
       timeout: 3000,
     });
     await screen.unmount();
