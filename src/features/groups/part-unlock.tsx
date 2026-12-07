@@ -87,7 +87,7 @@ function useUnlock(active: boolean, announcement: string) {
  * solid, and its radius as a share of the art's side. It reaches well past the art and fades along a smooth curve, so no
  * edge shows against the sky.
  */
-const GLOW_PEAK = 0.85;
+const GLOW_PEAK = 0.45;
 const GLOW_SOLID = 0.1;
 const GLOW_REACH = 0.8;
 
@@ -135,11 +135,13 @@ function Night({ opened, onDone }: { opened: OpenedPart | null; onDone: () => vo
       {opened !== null && (
         <>
           <Pressable testID="part-unlock-skip" onPress={skip} style={styles.content} accessible={false}>
-            <Padlock time={time} />
-            <Animated.View key={stage} entering={entering} style={styles.text}>
-              <ThemedText variant="title" style={styles.centered}>
+            <Animated.View key={`title-${stage}`} entering={entering}>
+              <ThemedText variant="display" color="star" style={styles.centered}>
                 {title}
               </ThemedText>
+            </Animated.View>
+            <Padlock time={time} />
+            <Animated.View key={stage} entering={entering} style={styles.text}>
               <ThemedText variant="body" color="textMuted" style={styles.centered}>
                 {opened.title}
               </ThemedText>
