@@ -1,6 +1,7 @@
 import { isRated } from '../learning';
 import type { ReviewEvent, WordState } from '../learning';
 import { hash, seeded } from '../random';
+import { compareText } from '../text/compare';
 
 // The constellation of design/DESIGN.md §9 as plain data: how bright each star is, the order words were learned in and
 // which star a tap picks; where a part's stars sit and which are joined is in clusters.ts. Pure and deterministic, so a
@@ -55,10 +56,10 @@ export function learningOrder(events: readonly ReviewEvent[]): string[] {
   const first = new Map<string, ReviewEvent>();
   for (const event of events.filter(isRated)) {
     const seen = first.get(event.wordId);
-    if (seen === undefined || event.answeredAt.localeCompare(seen.answeredAt) < 0) first.set(event.wordId, event);
+    if (seen === undefined || event.answeredAt < seen.answeredAt) first.set(event.wordId, event);
   }
   return [...first.values()]
-    .sort((a, b) => a.answeredAt.localeCompare(b.answeredAt) || a.id.localeCompare(b.id))
+    .sort((a, b) => compareText(a.answeredAt, b.answeredAt) || compareText(a.id, b.id))
     .map((event) => event.wordId);
 }
 

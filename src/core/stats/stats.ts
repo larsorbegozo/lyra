@@ -1,6 +1,7 @@
 import type { CardState, ReviewEvent, WordState } from '../learning';
 import { isRated, wordState } from '../learning';
 import { addDays, weekdayOf } from '../time/local-date';
+import { compareText } from '../text/compare';
 
 // Everything on the stats screen (design/DESIGN.md §14, Profile), derived from review events and cards. Nothing here is
 // stored: events are the source of truth (CLAUDE.md), so every number can be rebuilt on any device. Pure TypeScript.
@@ -37,7 +38,7 @@ export function retention(events: readonly ReviewEvent[]): Share {
   let correct = 0;
   let total = 0;
   for (const event of events.filter(isRated).sort(
-    (a, b) => a.answeredAt.localeCompare(b.answeredAt) || a.id.localeCompare(b.id),
+    (a, b) => compareText(a.answeredAt, b.answeredAt) || compareText(a.id, b.id),
   )) {
     if (seen.has(event.wordId)) {
       total += 1;

@@ -4,6 +4,7 @@
 import type { TimedRun } from '../contrarreloj';
 import type { AnswerPurpose } from '../learning';
 import { shuffle } from '../random';
+import { compareText } from '../text/compare';
 
 /** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
 export type SessionItemKind = 'review' | 'new' | 'check';
@@ -124,7 +125,7 @@ export function planRepaso(candidates: readonly RepasoCandidate[], size = REPASO
     .sort(
       (a, b) =>
         repasoTurn(a) - repasoTurn(b) ||
-        (a.waiting ? 0 : a.lastAnsweredAt.localeCompare(b.lastAnsweredAt)) ||
+        (a.waiting ? 0 : compareText(a.lastAnsweredAt, b.lastAnsweredAt)) ||
         a.retrievability - b.retrievability,
     )
     .slice(0, size)

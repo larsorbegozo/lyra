@@ -7,6 +7,7 @@ import { ACHIEVEMENTS, DAILY_TIERS, WEEKLY_COUNT, WEEKLY_QUESTS } from './catalo
 import type { AchievementTemplate, QuestTemplate } from './catalog';
 import { firstAnsweredAt } from './history';
 import type { Gain, QuestHistory } from './history';
+import { compareText } from '../text/compare';
 
 // Which quests are on and how far they are (docs/ARCHITECTURE.md, Misiones). Nothing is stored: the same history and
 // date give the same answer on every device.
@@ -32,7 +33,7 @@ interface Period {
 function measure(gains: readonly Gain[], target: number, { from, to }: Period) {
   const seen = new Set<string>();
   let completedOn: string | null = null;
-  const inPeriod = gains.filter(({ date }) => date >= from && date <= to).sort((a, b) => a.date.localeCompare(b.date));
+  const inPeriod = gains.filter(({ date }) => date >= from && date <= to).sort((a, b) => compareText(a.date, b.date));
   for (const { key, date } of inPeriod) {
     seen.add(key);
     if (seen.size >= target) {
