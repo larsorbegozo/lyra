@@ -8,6 +8,7 @@ import { PressDown } from '@/ui/press-down';
 import { categoryKeyOf, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { openingParams } from '../groups/group-opening';
 import type { GroupTile } from './palabras';
 
 /**
@@ -35,7 +36,13 @@ export function GroupTileCard({ tile, square }: { tile: GroupTile; square: boole
 
   return (
     <PressDown
-      onPress={() => router.push({ pathname: '/group', params: { id: tile.id } })}
+      onPress={() =>
+        router.push({
+          pathname: '/group',
+          // Its looks go along, so its screen slides in already looking like itself.
+          params: { id: tile.id, ...openingParams({ ...tile, parts: tile.parts.length }) },
+        })
+      }
       accessibilityRole="button"
       accessibilityLabel={label}
       surfaceStyle={() => [

@@ -1,22 +1,25 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
-import { Arrive } from '@/ui/arrive';
+import { Arrive, ArrivalWait, useSlidIn } from '@/ui/arrive';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { Icon } from '@/ui/icon';
 import { ScreenHeader } from '@/ui/screen-header';
 import { SwipePager } from '@/ui/swipe-pager';
-import { screenGutter, size, space, useTheme } from '@/ui/theme';
+import { duration, screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
 import { WordRow } from '../vocabulary/word-row';
+import { GroupOpening, useOpening } from './group-opening';
 import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
@@ -34,18 +37,22 @@ export function GroupScreen() {
   const { db } = useDatabase();
   // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
   const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
+  // Palabras also sends what the group looks like, to show before it is read.
+  const opening = useOpening();
   const [chosen, setChosen] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
-  const opening = useRef(false);
+  const unlocking = useRef(false);
 
   const load = useCallback(() => loadGroup(db, id, new Date()), [db, id]);
   const [loaded, reload] = useReloadableFocusLoad(load, 'The group');
-  const group = loaded.status === 'ready' ? loaded.data : null;
+  // The words and the sky are drawn once the screen has slid in: drawing them on the way made the slide stutter.
+  const slidIn = useSlidIn();
+  const group = slidIn && loaded.status === 'ready' ? loaded.data : null;
 
   const open = async (from: Group, { index, source }: NonNullable<Group['openable']>) => {
-    if (opening.current) return;
-    opening.current = true;
+    if (unlocking.current) return;
+    unlocking.current = true;
     setFailed(false);
     try {
       const partId = from.parts[index]?.id;
@@ -60,7 +67,7 @@ export function GroupScreen() {
       console.error('A part could not be opened.', error);
       setFailed(true);
     } finally {
-      opening.current = false;
+      unlocking.current = false;
     }
   };
 
@@ -70,28 +77,30 @@ export function GroupScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      {group === null || part === undefined ? (
+      {opening !== null && (!slidIn || loaded.status === 'loading') ? (
+        <GroupOpening opening={opening} />
+      ) : group === null || part === undefined ? (
         <>
           <ScreenHeader closeLabel={t('group.back')} onClose={() => router.back()} />
           <ThemedText variant="body" style={styles.message}>
-            {loaded.status === 'loading' && t('group.loading')}
-            {loaded.status === 'failed' && t('group.failed')}
-            {loaded.status === 'ready' && t('group.missing')}
+            {!slidIn || loaded.status === 'loading'
+              ? t('group.loading')
+              : t(loaded.status === 'failed' ? 'group.failed' : 'group.missing')}
           </ThemedText>
         </>
       ) : (
-        <>
+        <ArrivalWait value={0}>
           <ScrollView contentContainerStyle={styles.content}>
-            <Arrive index={0}>
+            <Block index={0} over={opening && 'top'}>
               <SwipePager testID="group-parts" page={index} count={group.parts.length} onPageChange={setChosen}>
                 <PartHeader group={group} groupId={id} index={index} />
               </SwipePager>
-            </Arrive>
-            <Arrive index={1}>
+            </Block>
+            <Block index={1} over={opening && 'silhouette'}>
               <PartChips group={group} index={index} onChange={setChosen} />
-            </Arrive>
+            </Block>
             {/* The words arrive as one block, not row by row. */}
-            <Arrive index={2}>
+            <Block index={2} over={opening && 'silhouette'}>
               {part.open ? (
                 <View style={styles.words}>
                   {/* Keyed by place, as on the sky screen: another part then updates the rows instead of mounting new ones. */}
@@ -107,16 +116,29 @@ export function GroupScreen() {
                   </ThemedText>
                 </View>
               )}
-            </Arrive>
+            </Block>
           </ScrollView>
           <View style={[styles.footer, { paddingBottom: insets.bottom + space.s3 }]}>
             {failed && <ThemedText variant="body">{t('group.openFailed')}</ThemedText>}
             <Action group={group} groupId={id} index={index} onOpen={(openable) => void open(group, openable)} />
           </View>
-        </>
+        </ArrivalWait>
       )}
     </View>
   );
+}
+
+/** Takes over a silhouette in place: a rise from nothing would leave its spot empty for a moment. */
+const fillIn = FadeIn.duration(duration.instant).reduceMotion(ReduceMotion.Never);
+
+/**
+ * One block of the screen. It arrives as on any screen, unless something of it already slid in: the top stays put and
+ * the rest fills its silhouette.
+ */
+function Block({ index, over, children }: { index: number; over: 'top' | 'silhouette' | null; children: ReactNode }) {
+  if (over === 'top') return children;
+  if (over === null) return <Arrive index={index}>{children}</Arrive>;
+  return <Animated.View entering={fillIn}>{children}</Animated.View>;
 }
 
 /** One chip per part. A closed one shows a lock, or a key when it can be opened now. */

@@ -78,7 +78,10 @@ describe('WordsScreen', () => {
     expect(screen.getByRole('header', { name: 'Estudiando' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Por abrir' })).toBeOnTheScreen();
     await fireEvent.press(open);
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/group', params: { id: expect.stringContaining(`/${starter}`) } });
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/group',
+      params: expect.objectContaining({ id: expect.stringContaining(`/${starter}`) }),
+    });
   });
 
   it('filters by state from the filter button, and a word that was answered is no longer new', async () => {

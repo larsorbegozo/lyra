@@ -1,4 +1,4 @@
-import { createContext, use } from 'react';
+import { createContext, use, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
@@ -10,6 +10,21 @@ import { arriveStaggered, duration, ease, space } from './theme';
  * (`exitLayout`), so its blocks do not arrive while it is still sliding in and go unseen.
  */
 export const ArrivalWait = createContext(0);
+
+/**
+ * False while a screen that opens over another is still sliding in, true at once anywhere else. A screen with a lot to
+ * draw waits for it, so drawing does not cost the slide its frames, and then gives its blocks no further wait.
+ */
+export function useSlidIn(): boolean {
+  const sliding = use(ArrivalWait) > 0;
+  const [slid, setSlid] = useState(false);
+  useEffect(() => {
+    if (!sliding) return;
+    const timer = setTimeout(() => setSlid(true), duration.screenSlide);
+    return () => clearTimeout(timer);
+  }, [sliding]);
+  return slid || !sliding;
+}
 
 /**
  * When the block at `index` starts arriving, and how far it rises (design/DESIGN.md §6, Entrances): the first
