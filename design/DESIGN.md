@@ -327,14 +327,18 @@ when implementing.
 
 ### Entrances (decided with Lars, 6 December 2026)
 
-When a screen's content is ready, its blocks arrive one after another instead of all at once, under the screen's own
-slide. Built as `Arrive` (`src/ui/arrive.tsx`).
+When a screen's content is ready, its blocks arrive one after another instead of all at once. Built as `Arrive`
+(`src/ui/arrive.tsx`).
+
+- **On a screen that opens over another, the first block waits `durationSlow`,** so the stagger starts as the screen's
+  slide ends. Without the wait it played during the slide and went unseen (found on 7 December 2026). A tab has no wait.
+  With reduce motion there is none either.
 
 - A **block** is what the eye reads as one thing: Lyra, a card, a section, a medal. Never each line of text.
 - Each block rises `space.s3` and fades in over `durationBase` with `easeEnter`, `durationArriveStep` (60 ms) after the
   block above it.
 - **Only the first 8 blocks are staggered.** Any block after them only fades in, as the eighth starts, so a screen is
-  settled in under 0.7 s and nothing waits on blocks below the fold.
+  settled in under 0.7 s, plus the wait for a slide, and nothing waits on blocks below the fold.
 - **A tab plays it once per run of the app** (Lars): tabs stay mounted, so coming back to one shows it as it was. A screen
   that opens over another plays it each time it opens.
 - Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).

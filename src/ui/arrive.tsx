@@ -1,8 +1,15 @@
+import { createContext, use } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
 
 import { arriveStaggered, duration, ease, space } from './theme';
+
+/**
+ * How long the entrances of a screen wait before the first block. A screen that opens over another provides it
+ * (`exitLayout`), so its blocks do not arrive while it is still sliding in and go unseen.
+ */
+export const ArrivalWait = createContext(0);
 
 /**
  * When the block at `index` starts arriving, and how far it rises (design/DESIGN.md §6, Entrances): the first
@@ -21,11 +28,12 @@ export function arrivalOf(index: number): { delay: number; rise: number } {
  */
 export function Arrive({ index, fill = false, children }: { index: number; fill?: boolean; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
+  const wait = use(ArrivalWait);
   const { delay, rise } = arrivalOf(index);
   const entering = reduceMotion
     ? FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never)
     : FadeInDown.duration(duration.base)
-        .delay(delay)
+        .delay(wait + delay)
         .easing(Easing.bezier(...ease.enter))
         .withInitialValues({ transform: [{ translateY: rise }] });
   return (

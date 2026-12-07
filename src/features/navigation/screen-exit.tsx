@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
 import { duration, ease, useTheme } from '@/ui/theme';
 
@@ -75,7 +76,12 @@ function ScreenExit({ children }: { children: ReactNode }) {
   const style = useAnimatedStyle(() =>
     reduceMotion ? { opacity: 1 - away.get() } : { transform: [{ translateY: away.get() * height }] },
   );
-  return <Animated.View style={[styles.screen, { backgroundColor: colors.background }, style]}>{children}</Animated.View>;
+  return (
+    <Animated.View style={[styles.screen, { backgroundColor: colors.background }, style]}>
+      {/* Its blocks wait for the slide that brings it in (design/DESIGN.md §6, Entrances). */}
+      <ArrivalWait value={duration.slow}>{children}</ArrivalWait>
+    </Animated.View>
+  );
 }
 
 /** The same for a route that shows a sheet: the sheet and its scrim leave each their own way (`BottomSheet`). */
