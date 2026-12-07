@@ -89,7 +89,7 @@ export function GroupScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
       {face !== null && (!slidIn || loaded.status === 'loading') ? (
-        <View style={styles.content}>
+        <View style={[styles.content, styles.bleed]}>
           <EmptyPartHeader face={face} />
           <GroupSilhouettes parts={Number(sent.parts) || 0} />
         </View>
@@ -225,6 +225,7 @@ function Action({ group, groupId, index, onOpen }: ActionProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  bleed: { flex: 1, overflow: 'hidden', paddingBottom: 0 },
   message: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s3 },
   words: { gap: space.s2 },
