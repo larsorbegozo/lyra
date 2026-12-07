@@ -69,7 +69,8 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
       hintsUsed: hintsUsed(next),
       responseTimeMs: clock() - shownAt,
     });
-    void KeyboardController.dismiss().then(() => {
+    // Without its slide: the feedback is not kept waiting, and the screen jumps once instead of hopping under it.
+    void KeyboardController.dismiss({ animated: false }).then(() => {
       setState(next);
       if (playsOnAnswer) audio.onPlay();
     });
