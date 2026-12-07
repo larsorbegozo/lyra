@@ -1,7 +1,10 @@
 import { act } from '@testing-library/react-native';
+import { use } from 'react';
 import { View } from 'react-native';
 
+import { ArrivalWait } from '@/ui/arrive';
 import { renderThemed } from '@/ui/render-themed';
+import { duration } from '@/ui/theme';
 
 import { exitLayout } from './screen-exit';
 
@@ -65,5 +68,22 @@ describe('closing a screen', () => {
   it('leaves the tabs alone', () => {
     const children = <View />;
     expect(exitLayout({ route: { name: '(tabs)' }, children })).toBe(children);
+  });
+});
+
+describe('the entrances of a screen', () => {
+  const waitOf = async (name: string) => {
+    let seen: number | undefined;
+    function Probe() {
+      seen = use(ArrivalWait);
+      return null;
+    }
+    await renderThemed(exitLayout({ route: { name }, children: <Probe /> }));
+    return seen;
+  };
+
+  it('wait for the slide on a screen that opens over another, and not on the tabs', async () => {
+    expect(await waitOf('profile')).toBe(duration.slow);
+    expect(await waitOf('(tabs)')).toBe(0);
   });
 });
