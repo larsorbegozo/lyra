@@ -61,9 +61,9 @@ function BurstParticle({ index, burst, color }: { index: number; burst: SharedVa
 }
 
 /**
- * The flame, flickering, with sparks rising from level 2, a pulsing halo from level 3 and a second flame at level 4 (on the left: Lyra sits on the right).
- * Reanimated on the UI thread; it stops flickering if frames average over 22 ms (§6) and with reduce motion shows one still
- * flame.
+ * The flame, flickering, with sparks rising from level 2, a pulsing halo from level 3 and a second flame at level 4 (on the left:
+ * Lyra sits on the right). Reanimated on the UI thread; it stops flickering if frames average over 22 ms (§6) and with
+ * reduce motion shows one still flame.
  */
 export function StreakFlame({ level, burst, size }: StreakFlameProps) {
   const { colors } = useTheme();

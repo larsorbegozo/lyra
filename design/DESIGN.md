@@ -1787,18 +1787,18 @@ straight on. A night screen (§2) that fades in over the games:
   99** and a thin halo ring pulsing; **100 or more** a second small flame at its left and a second, wider ring. On a
   **milestone** (7, 30, 100, 365) sparks also burst out from its heart once as the screen appears.
 - **Lyra's head** (`MascotSlot` `lg`, `avatar`) at the flame's lower right (decided with Lars, 8 December 2026; sketch "A ·
-  La llama y Lyra al lado"; built, phone check pending). The flame stays the centerpiece. Her pose follows the day
+  La llama y Lyra al lado"; built, OK on the A22). The flame stays the centerpiece. Her pose follows the day
   (`STREAK_POSE`): `curious` on a first day, `celebrating` on a milestone, `happy` otherwise, a restart included (§10:
   never sad at the learner).
 - Under it the **days**, big (`wordHero`), and "días de racha" in `heading`. The day before shows first and today's count
   pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count. The week's `WeekStrip` (§11) under that.
-- A line under the week, in quotes as something she says, for what has one of its own: a first day, a restart (naming the best streak) or a
-  milestone (copy §8). An ordinary day has none: the number says it. Neutral, never guilt (§1, principle 7): no loss is
+- A line under the week, in quotes as something she says, for what has one of its own: a first day, a restart (naming
+  the best streak) or a milestone (copy §8). An ordinary day has none: the number says it. Neutral, never guilt (§1, principle 7): no loss is
   ever shown here, only a day that counts.
 - **The reminder offer** (below) sits under the week, once. "Seguir" is the one `primary` button, pinned at the bottom.
 - Reduce motion: one still flame, no sparks, the final count at once. The flame and sparks are ambient animation (§6):
-  they stop and show the still flame if frames average over 22 ms (the shared watchdog), as she does. The only haptic is the existing
-  "session complete" one, or "milestone" on a milestone day (§7).
+  they stop and show the still flame if frames average over 22 ms (the shared watchdog), as she does. The only haptic is
+  the existing "session complete" one, or "milestone" on a milestone day (§7).
 - A screen reader hears one sentence: "Racha de 4 días. Esta semana: lunes, martes, miércoles, jueves".
 
 **2. The missions screen.** Whenever the session **completed** a daily or weekly quest or unlocked an achievement (the
