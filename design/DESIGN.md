@@ -1905,8 +1905,8 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   it, then the path. Scrolling the path slides the band up out of sight (a transform on the UI thread, never a height
   animated per frame) and the search stays pinned under the status bar; scrolling back down brings it back. While a
   search or a filter is on, the band stays out of sight.
-- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge, Lyra (`MascotSlot`, `md`, her head on its glow as on Home,
-  `happy` once a word is learned, `curious` before) and beside her "Has aprendido" over a large number of learned words
+- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge, Lyra (`MascotSlot`, `band`, 144dp, her head on its glow as on Home,
+  `happy` once a word is learned, `curious` before) and beside her, the two centered together, "Has aprendido" over a large number of learned words
   (right on two different days, as for keys: the same count the cards add up, so it never goes down). No percentage of
   the pack and no level (Lars, 8 December 2026: the pack's words have no CEFR level, and a share of the whole pack would
   read as a grade). A screen reader hears one sentence: "Has aprendido 312 palabras". From a system font scale of 1.3,

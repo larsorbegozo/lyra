@@ -55,8 +55,10 @@ export function PalabrasBand({ learned }: { learned: number }) {
           ))}
         </Group>
       </Canvas>
-      <MascotSlot size="md" avatar pose={learned > 0 ? 'happy' : 'curious'} />
-      <View style={!stacked && styles.words}>
+      <View style={{ marginVertical: -size.mascotBandOverlap }}>
+        <MascotSlot size="band" avatar pose={learned > 0 ? 'happy' : 'curious'} />
+      </View>
+      <View style={stacked ? styles.centered : styles.words}>
         <ThemedText variant="bodyStrong" color="starlight">
           {t('words.band.lead')}
         </ThemedText>
@@ -77,11 +79,13 @@ const styles = StyleSheet.create({
   band: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.s4,
+    justifyContent: 'center',
+    gap: space.s2,
     paddingHorizontal: screenGutter,
     paddingTop: space.s3,
   },
-  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
-  words: { flex: 1 },
+  stacked: { flexDirection: 'column' },
+  words: { flexShrink: 1 },
+  centered: { alignItems: 'center' },
   count: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: space.s2 },
 });

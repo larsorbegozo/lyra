@@ -92,7 +92,7 @@ function animationOf(key: ArtKey) {
 }
 
 interface MascotSlotProps {
-  size: 'sm' | 'md' | 'lg' | 'home';
+  size: 'sm' | 'md' | 'lg' | 'band' | 'home';
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
   /**
@@ -201,7 +201,7 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
  */
 export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {
   const { colors, size } = useTheme();
-  const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg, home: size.mascotHome }[slot];
+  const side = { sm: size.mascotSm, md: size.mascotMd, lg: size.mascotLg, band: size.mascotBand, home: size.mascotHome }[slot];
   const framing: MascotFraming = slot === 'sm' || avatar ? 'head' : 'body';
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);
