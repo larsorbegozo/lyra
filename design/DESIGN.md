@@ -984,7 +984,7 @@ to the groups.
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
   come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the
   A22 (§6). Screen readers move between tabs with the bar.
-- **Closing** (3 December 2026; Perfil checked on the A22): every screen opened over another moves out the way it came,
+- **Closing** (3 December 2026; the way out changed on 8 December 2026, phone check pending): every screen opened over another moves out the way it came,
   with its content on it (§6 Screens), and only then leaves the stack, because Android's own closing animation can start
   with the screen already emptied. A sheet (the language menu, editing the profile) slides down while its scrim fades
   (`durationBase`, `easeExit`). With reduce motion both are a `durationFast` fade. A replace is not a closing.
