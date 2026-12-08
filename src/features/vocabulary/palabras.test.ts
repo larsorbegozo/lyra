@@ -2,7 +2,7 @@ import { keyState } from '@/core/keys';
 import type { PartUnlock } from '@/core/keys';
 
 import type { InstalledPack } from '../constellation/load-installed-packs';
-import { buildPalabras } from './palabras';
+import { buildPalabras, groupStar } from './palabras';
 import type { WordEntry } from './word-entries';
 
 const groups = [
@@ -62,5 +62,44 @@ describe('buildPalabras', () => {
     const { tiles, closed } = buildPalabras([], []);
     expect(tiles).toEqual([]);
     expect(closed.size).toBe(0);
+  });
+
+  it('counts the learned words of every pack once', () => {
+    expect(buildPalabras([], [pack(['p1'], ['a', 'd'])]).learned).toBe(2);
+    expect(buildPalabras([], []).learned).toBe(0);
+  });
+
+  it('gives each group a star from its words’ states', () => {
+    const entry = (id: string, state: WordEntry['state'], due = false) =>
+      ({ word: { id }, state, due, toCheck: false }) as WordEntry;
+    const [food] = buildPalabras([entry('a', 'familiar'), entry('b', 'familiar', true)], [pack(['p1'], [])]).tiles;
+    expect(food.star).toEqual({ state: 'familiar', due: true });
+  });
+});
+
+describe('groupStar', () => {
+  it('is Nueva until a word is studied', () => {
+    expect(groupStar(['new', 'new'], false)).toEqual({ state: 'new', due: false });
+    expect(groupStar([], false).state).toBe('new');
+  });
+
+  it('is Aprendiendo once a word is studied, and Familiar from half the words Familiar or better', () => {
+    expect(groupStar(['learning', 'new', 'new'], false).state).toBe('learning');
+    expect(groupStar(['familiar', 'new', 'new'], false).state).toBe('learning');
+    expect(groupStar(['familiar', 'mastered', 'new', 'new'], false).state).toBe('familiar');
+  });
+
+  it('is Dominada only when every word is', () => {
+    expect(groupStar(['mastered', 'mastered'], false).state).toBe('mastered');
+    expect(groupStar(['mastered', 'familiar'], false).state).toBe('familiar');
+  });
+
+  it('goes down when words are forgotten', () => {
+    expect(groupStar(['mastered', 'learning'], false).state).toBe('familiar');
+    expect(groupStar(['learning', 'learning'], false).state).toBe('learning');
+  });
+
+  it('carries whether a review is waiting', () => {
+    expect(groupStar(['learning'], true)).toEqual({ state: 'learning', due: true });
   });
 });

@@ -1,7 +1,9 @@
-// What Palabras shows (design/DESIGN.md §14, Learn): a tile per group, and the words a search or a filter may list.
+// What Palabras shows (design/DESIGN.md §14, Learn): a card per group on one path, and the words a search or a filter may list.
 // A word of a closed part is never listed unless the learner has already studied it: it is still reviewed.
 
+import type { StarLook } from '@/core/constellation';
 import { openableParts } from '@/core/keys';
+import type { WordState } from '@/core/learning';
 import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -29,6 +31,8 @@ export interface GroupTile {
   due: number;
   /** A key or a free pick can open a part of it now. */
   openable: boolean;
+  /** Its node on the path, drawn as a word's star at the group's level. */
+  star: StarLook;
 }
 
 export interface Palabras {
@@ -40,10 +44,31 @@ export interface Palabras {
   groupOf: ReadonlyMap<string, string>;
   /** In the packs' order. Empty when no pack has groups. */
   tiles: GroupTile[];
+  /** Words learned in every installed pack (right on two different days, as for keys): it never goes down. */
+  learned: number;
+}
+
+/**
+ * The level of a group's star on the path (design/DESIGN.md §14, Learn), from its words' states now, so it goes down when
+ * they are forgotten: Nueva until a word is studied, Aprendiendo once one is, Familiar once half or more are Familiar or
+ * better, Dominada once all are Dominada. One step dimmer while any word is due, as a word's star is.
+ */
+export function groupStar(states: readonly WordState[], due: boolean): StarLook {
+  const known = states.filter((state) => state === 'familiar' || state === 'mastered').length;
+  const state: WordState =
+    states.length > 0 && states.every((each) => each === 'mastered')
+      ? 'mastered'
+      : states.length > 0 && known * 2 >= states.length
+        ? 'familiar'
+        : states.some((each) => each !== 'new')
+          ? 'learning'
+          : 'new';
+  return { state, due };
 }
 
 export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPack[]): Palabras {
   const due = new Set(entries.filter((entry) => entry.due).map((entry) => entry.word.id));
+  const stateOf = new Map(entries.map((entry) => [entry.word.id, entry.state]));
   const studied = new Set(entries.filter((entry) => entry.state !== 'new').map((entry) => entry.word.id));
   const closed = new Set<string>();
   const groupOf = new Map<string, string>();
@@ -56,6 +81,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
       }
       for (const id of wordIds) groupOf.set(id, group.title);
       const parts = group.parts.map((part) => state.openPartIds.has(part.id));
+      const dueCount = wordIds.filter((id) => due.has(id)).length;
       return {
         id: group.id,
         title: group.title,
@@ -65,12 +91,17 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         started: parts.some(Boolean) || wordIds.some((id) => studied.has(id)),
         learned: wordIds.filter((id) => learned.has(id)).length,
         total: wordIds.length,
-        due: wordIds.filter((id) => due.has(id)).length,
+        due: dueCount,
         openable: group.parts.some((part) => openable.has(part.id)),
+        star: groupStar(
+          wordIds.map((id) => stateOf.get(id) ?? 'new'),
+          dueCount > 0,
+        ),
       };
     });
   });
-  return { entries, closed, groupOf, tiles };
+  const learned = new Set(packs.flatMap((pack) => [...pack.learned])).size;
+  return { entries, closed, groupOf, tiles, learned };
 }
 
 /** Palabras as the database has it right now. */

@@ -40,6 +40,11 @@ export interface Palette {
   starFamiliar: string;
   /** Text and icons on a category's `tile` fill, the same in both schemes. */
   onTile: string;
+  /**
+   * The icon on a blob gradient in Palabras (design/DESIGN.md §2), the same in both schemes. Decoration next to the
+   * group's name, so no contrast pair is declared for it.
+   */
+  onBlob: string;
   /** Text and icons that must read as "Familiar", matching its star. */
   familiarText: string;
 }
@@ -73,6 +78,7 @@ export const lightPalette: Palette = {
   starLearning: '#B7A9FF',
   starFamiliar: '#8FD8FF',
   onTile: '#17152B',
+  onBlob: '#FFFFFF',
   familiarText: '#1A6E9A',
 };
 
@@ -105,6 +111,7 @@ export const darkPalette: Palette = {
   starLearning: '#B7A9FF',
   starFamiliar: '#8FD8FF',
   onTile: '#17152B',
+  onBlob: '#FFFFFF',
   familiarText: '#8FD8FF',
 };
 
@@ -144,7 +151,7 @@ export interface CategoryColor {
   soft: string;
   /** Readable text on `soft`. */
   text: string;
-  /** A group tile in Palabras, under `onTile`. */
+  /** Icon tiles and the group screen, under `onTile`; the pale end of a blob gradient in Palabras. */
   tile: string;
 }
 

@@ -351,8 +351,13 @@
     "also": "También: {{translations}}",
     "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
     "filterOn": "{{label}}. Activo: {{filter}}",
-    "studying": "Estudiando",
-    "toOpen": "Por abrir",
+    "band": {
+      "lead": "Has aprendido",
+      "unit_one": "palabra",
+      "unit_other": "palabras",
+      "label_one": "Has aprendido {{number}} palabra",
+      "label_other": "Has aprendido {{number}} palabras"
+    },
     "closedMatches": "También hay coincidencias en partes cerradas.",
     "tile": {
       "learned": "{{done}} de {{total}}",

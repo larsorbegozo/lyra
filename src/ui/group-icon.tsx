@@ -39,6 +39,35 @@ export const isGroupIcon = (name: string | null): name is GroupIconName => name 
 const GRID = 48;
 const OUTLINE_WIDTH = 2.5;
 
+/**
+ * A group's icon as Skia draws it, `side` dp square with its top left at the origin. Only for use inside a `Canvas`, so
+ * a card can draw it on the same canvas as what is behind it.
+ */
+export function GroupIconShape({
+  name,
+  color,
+  outline = false,
+  side,
+}: {
+  name: string | null;
+  color: string;
+  outline?: boolean;
+  side: number;
+}) {
+  return (
+    <Group transform={[{ scale: side / GRID }]}>
+      <Path
+        path={shapes[isGroupIcon(name) ? name : 'plain']}
+        color={color}
+        fillType="evenOdd"
+        style={outline ? 'stroke' : 'fill'}
+        strokeWidth={OUTLINE_WIDTH}
+        strokeJoin="round"
+      />
+    </Group>
+  );
+}
+
 /** A group's decorative icon, solid or as an outline. The tile around it carries the label. */
 export function GroupIcon({
   name,
@@ -58,16 +87,7 @@ export function GroupIcon({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Group transform={[{ scale: side / GRID }]}>
-        <Path
-          path={shapes[isGroupIcon(name) ? name : 'plain']}
-          color={color}
-          fillType="evenOdd"
-          style={outline ? 'stroke' : 'fill'}
-          strokeWidth={OUTLINE_WIDTH}
-          strokeJoin="round"
-        />
-      </Group>
+      <GroupIconShape name={name} color={color} outline={outline} side={side} />
     </Canvas>
   );
 }
