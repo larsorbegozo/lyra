@@ -23,6 +23,7 @@ jest.mock('expo-router', () => {
     router: { push: jest.fn(), back: jest.fn() },
     Stack: { Screen: () => null },
     useScrollToTop: jest.fn(),
+    useIsFocused: () => true,
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };
 });
@@ -69,14 +70,14 @@ const search = (text: string) => fireEvent.changeText(screen.getByLabelText('Bus
 describe('WordsScreen', () => {
   beforeEach(() => jest.mocked(router.push).mockClear());
 
-  it('opens on a tile per group, in two sections, with counts only on opened ones', async () => {
+  it('opens on a card per group under the learned count, with counts only on opened ones', async () => {
     const { db } = await database(true);
     await show(db);
     const open = await tile(titleOf(starter!));
     expect(open.props.accessibilityLabel).toMatch(/0 de \d+ aprendidas\. 1 de \d+ partes? abiertas?/);
     expect((await tile(unopened.title)).props.accessibilityLabel).not.toMatch(/aprendidas/);
-    expect(screen.getByRole('header', { name: 'Estudiando' })).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Por abrir' })).toBeOnTheScreen();
+    // One answer is not learned yet: that takes right answers on two different days.
+    expect(screen.getByLabelText(/^Tu progreso: 0\s*%\. 0 de \d+ palabras$/)).toBeOnTheScreen();
     await fireEvent.press(open);
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/group',

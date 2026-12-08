@@ -13,6 +13,14 @@ const COUNT = 80;
 const RADII = [0.6, 1, 1.4] as const;
 const OPACITIES = [0.15, 0.25, 0.35, 0.5] as const;
 
+/** The field's stars for `seed`: places in 0–1 of the area, each with a radius and a strength. */
+export const fieldStars = (seed: string, count = COUNT) =>
+  scatterStars(count, seed).map((point, index) => ({
+    ...point,
+    r: RADII[index % RADII.length],
+    opacity: OPACITIES[index % OPACITIES.length],
+  }));
+
 /**
  * The stars of the night screens and of Home's horizon (design/DESIGN.md §2): faint points at places seeded per screen, so
  * they never move between visits. It fills its parent behind the content. A still image: nothing in it animates. Decoration, so screen readers skip it.
@@ -20,15 +28,7 @@ const OPACITIES = [0.15, 0.25, 0.35, 0.5] as const;
 export function StarField({ seed, count = COUNT }: { seed: string; count?: number }) {
   const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const stars = useMemo(
-    () =>
-      scatterStars(count, seed).map((point, index) => ({
-        ...point,
-        r: RADII[index % RADII.length],
-        opacity: OPACITIES[index % OPACITIES.length],
-      })),
-    [seed, count],
-  );
+  const stars = useMemo(() => fieldStars(seed, count), [seed, count]);
 
   return (
     <View

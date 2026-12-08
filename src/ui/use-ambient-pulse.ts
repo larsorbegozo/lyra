@@ -12,7 +12,7 @@ import {
 import { useAmbientInView } from './ambient-scope';
 import { useFrameWatchdog } from './use-frame-watchdog';
 
-const PULSE_LOW = 0.45;
+export const PULSE_LOW = 0.45;
 const PULSE_HALF_MS = 1100;
 
 /**
@@ -21,9 +21,19 @@ const PULSE_HALF_MS = 1100;
  * motion, and stops by itself if the phone cannot keep 45 fps (the stars then hold full strength).
  */
 export function useAmbientPulse(active: boolean) {
+  const pulse = usePulse(active);
+  const stopped = useFrameWatchdog(active);
+  // Once stopped the stars hold full strength, so nothing about them changes and nothing redraws.
+  return useDerivedValue(() => (stopped.value ? 1 : pulse.value));
+}
+
+/**
+ * The same pulse without the frame watchdog: only for what moves a finished view (a transform or opacity), which costs
+ * too little for stopping it to give any frames back.
+ */
+export function usePulse(active: boolean) {
   const pulse = useSharedValue(1);
   const reduceMotion = useReducedMotion();
-  const stopped = useFrameWatchdog(active);
   const inView = useAmbientInView();
 
   useEffect(() => {
@@ -38,6 +48,5 @@ export function useAmbientPulse(active: boolean) {
     };
   }, [active, reduceMotion, inView, pulse]);
 
-  // Once stopped the stars hold full strength, so nothing about them changes and nothing redraws.
-  return useDerivedValue(() => (stopped.value ? 1 : pulse.value));
+  return pulse;
 }

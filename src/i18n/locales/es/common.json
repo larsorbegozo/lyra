@@ -351,8 +351,12 @@
     "also": "También: {{translations}}",
     "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
     "filterOn": "{{label}}. Activo: {{filter}}",
-    "studying": "Estudiando",
-    "toOpen": "Por abrir",
+    "band": {
+      "lead": "Tu progreso",
+      "counts_one": "{{learned}} de {{total}} palabra",
+      "counts_other": "{{learned}} de {{total}} palabras",
+      "label": "Tu progreso: {{percent}}. {{counts}}"
+    },
     "closedMatches": "También hay coincidencias en partes cerradas.",
     "tile": {
       "learned": "{{done}} de {{total}}",
@@ -362,7 +366,8 @@
       "due": "Para repasar: {{count}}",
       "dueLabel": "{{count}} para repasar",
       "open": "Abrir",
-      "openLabel": "Se puede abrir"
+      "openLabel": "Se puede abrir",
+      "openMoreLabel": "Se puede abrir otra parte"
     }
   },
   "wordDetail": {

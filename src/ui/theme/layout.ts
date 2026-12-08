@@ -45,9 +45,17 @@ export const size = {
   iconSm: 20,
   iconMd: 24,
   iconLg: 32,
-  /** A group's icon on its tile, and the dot of one of its parts. */
+  /** A group's icon: on a card of Palabras, the keys screen and a part's header. */
   groupIcon: 40,
-  partDot: 8,
+  /** A card on Palabras' path (design/DESIGN.md §14 Learn): its least height, its blob's width and a part's pill. */
+  groupCardMin: 88,
+  groupBlob: 88,
+  partPillWidth: 14,
+  partPillHeight: 6,
+  /** The column the path's line runs down, and the square its star is drawn in. */
+  pathRail: 28,
+  /** How far the middle of the band's bottom edge dips below its sides, on Palabras. */
+  bandCurve: 20,
   /** A language's flag on Inicio's language switch, and in a row of the language menu (design/DESIGN.md §14). */
   flagSm: 28,
   flagLg: 40,
@@ -63,6 +71,9 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
+  /** One of the ten bars of Palabras' band. */
+  bandBarWidth: 5,
+  bandBarHeight: 22,
   /** The square Lyra's glow fills at the top of Home; her head takes a little over three fifths of it (162dp). */
   mascotHome: 260,
   /** How far the glow reaches over what is above and below it on Home: it is see-through at its edges, so it costs no room. */
