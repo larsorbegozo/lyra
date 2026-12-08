@@ -4,14 +4,12 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { scatterStars } from '@/core/constellation';
 import { MascotSlot } from '@/ui/mascot-slot';
+import { fieldStars } from '@/ui/star-field';
 import { screenGutter, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 const STARS = 26;
-const STAR_RADII = [0.6, 1, 1.4] as const;
-const STAR_OPACITIES = [0.2, 0.3, 0.45] as const;
 
 /** The band's shape: a night rectangle whose bottom edge dips in a shallow curve, lowest in the middle. */
 const bandPath = (width: number, height: number, curve: number) =>
@@ -19,22 +17,15 @@ const bandPath = (width: number, height: number, curve: number) =>
 
 /**
  * The top of Palabras (design/DESIGN.md §14, Learn): a night band with Lyra and how many words the learner has learned.
- * Its stars are still and seeded, so they never move between visits. A screen reader hears it as one sentence.
+ * Its stars are `StarField`'s, still and seeded, so they never move between visits. A screen reader hears it as one sentence.
  */
 export function PalabrasBand({ learned }: { learned: number }) {
   const { t, i18n } = useTranslation();
   const { colors, size } = useTheme();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const stars = useMemo(
-    () =>
-      scatterStars(STARS, 'palabras-band').map((point, index) => ({
-        ...point,
-        r: STAR_RADII[index % STAR_RADII.length],
-        opacity: STAR_OPACITIES[index % STAR_OPACITIES.length],
-      })),
-    [],
-  );
+  // StarField's stars, drawn here so the band's curve can clip them.
+  const stars = useMemo(() => fieldStars('palabras-band', STARS), []);
   const number = new Intl.NumberFormat(i18n.language).format(learned);
 
   return (

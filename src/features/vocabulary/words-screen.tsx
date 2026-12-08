@@ -1,17 +1,9 @@
 import { useScrollToTop } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  ReduceMotion,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { WORD_STATES } from '@/core/learning';
@@ -29,6 +21,7 @@ import { GroupPath } from './group-path';
 import { loadPalabras } from './palabras';
 import type { GroupTile } from './palabras';
 import { PalabrasBand } from './palabras-band';
+import { useBandSlide } from './use-band-slide';
 import { filterEntries } from './word-entries';
 import type { StateFilter } from './word-entries';
 import { WordRow } from './word-row';
@@ -65,28 +58,8 @@ export function WordsScreen() {
   const grouped = palabras !== null && palabras.tiles.length > 0;
   const listing = palabras !== null && (!grouped || search.trim() !== '' || filter !== 'all');
 
-  // The band slides up by as much as the path has scrolled, up to its own height, and all the way while a list covers
-  // the path. Heights are measured; the slide runs on the UI thread.
-  const [bandHeight, setBandHeight] = useState(0);
+  const { bandHeight, onBandLayout, onScroll, headerStyle } = useBandSlide(listing);
   const [controlsHeight, setControlsHeight] = useState(0);
-  const band = useSharedValue(0);
-  const scrolled = useSharedValue(0);
-  const hidden = useSharedValue(0);
-  const onPathScroll = useAnimatedScrollHandler((event) => {
-    scrolled.set(event.contentOffset.y);
-  });
-  useEffect(() => {
-    hidden.set(withTiming(listing ? 1 : 0, { duration: duration.fast, reduceMotion: ReduceMotion.System }));
-  }, [hidden, listing]);
-  const headerSlide = useAnimatedStyle(() => {
-    const collapsed = Math.min(Math.max(scrolled.get(), 0), band.get());
-    return { transform: [{ translateY: -Math.max(collapsed, hidden.get() * band.get()) }] };
-  });
-  const measureBand = (event: LayoutChangeEvent) => {
-    const { height } = event.nativeEvent.layout;
-    setBandHeight(height);
-    band.set(height);
-  };
   const measureControls = (event: LayoutChangeEvent) => setControlsHeight(event.nativeEvent.layout.height);
 
   const { shown, closedMatches } = useMemo(() => {
@@ -123,7 +96,7 @@ export function WordsScreen() {
               tiles={palabras.tiles}
               topInset={bandHeight + controlsHeight}
               bottomClearance={clearance}
-              onScroll={onPathScroll}
+              onScroll={onScroll}
             />
           </View>
         )}
@@ -169,9 +142,9 @@ export function WordsScreen() {
           </ThemedText>
         )}
 
-        <Animated.View style={[styles.header, headerSlide]}>
+        <Animated.View style={[styles.header, headerStyle]}>
           {grouped && (
-            <View onLayout={measureBand}>
+            <View onLayout={onBandLayout}>
               <PalabrasBand learned={palabras.learned} />
             </View>
           )}

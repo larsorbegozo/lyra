@@ -54,16 +54,14 @@ export interface Palabras {
  * better, Dominada once all are Dominada. One step dimmer while any word is due, as a word's star is.
  */
 export function groupStar(states: readonly WordState[], due: boolean): StarLook {
+  return { state: groupState(states), due };
+}
+
+function groupState(states: readonly WordState[]): WordState {
+  if (!states.some((state) => state !== 'new')) return 'new';
+  if (states.every((state) => state === 'mastered')) return 'mastered';
   const known = states.filter((state) => state === 'familiar' || state === 'mastered').length;
-  const state: WordState =
-    states.length > 0 && states.every((each) => each === 'mastered')
-      ? 'mastered'
-      : states.length > 0 && known * 2 >= states.length
-        ? 'familiar'
-        : states.some((each) => each !== 'new')
-          ? 'learning'
-          : 'new';
-  return { state, due };
+  return known * 2 >= states.length ? 'familiar' : 'learning';
 }
 
 export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPack[]): Palabras {
