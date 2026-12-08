@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedRef, useAnimatedStyle } from 'react-native-reanimated';
 import type { AnimatedRef } from 'react-native-reanimated';
 
-import { homeMascotShown, setLandingSpot } from '@/features/startup/splash';
+import { homeMascotShown, setLandingSpot, useAwaitingLanding } from '@/features/startup/splash';
 import { avatarArtSquare, MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
 import { size, stackedFontScale } from '@/ui/theme';
@@ -90,12 +90,14 @@ export function HomeGreeting({ day, progress }: { day: HomeDay; progress: DayPro
   const { aftermath, cycle } = useSessionAftermath(progress);
   const key = greetingKey(day, aftermath, cycle);
   const slot = useAnimatedRef<View>();
+  // At rest while the splash's copy of her head flies to her, so it lands on the same drawing; then she reacts.
+  const awaitingLanding = useAwaitingLanding();
   useSplashLanding(slot, size.mascotHome);
   const shown = useAnimatedStyle(() => ({ opacity: homeMascotShown.get() }));
   return (
     <View style={[styles.row, stacked && styles.stacked]}>
       <Animated.View ref={slot} collapsable={false} style={[styles.mascot, shown]} pointerEvents="none">
-        <MascotSlot size="home" pose={poseOf(day, aftermath)} avatar />
+        <MascotSlot size="home" pose={awaitingLanding ? 'idle' : poseOf(day, aftermath)} avatar />
       </Animated.View>
       {key !== null && (
         <ThemedText variant="body" color="textMuted" style={[styles.line, stacked && styles.lineStacked]}>

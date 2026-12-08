@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -15,7 +15,15 @@ import { duration, ease, iconViolet } from '@/ui/theme';
 
 import splashArt from '../../../assets/images/splash-art.json';
 import splashHead from '../../../assets/images/splash-icon.png';
-import { findLandingSpot, homeMascotShown, isAppRevealed, NATIVE_FADE_MS, onAppRevealed } from './splash';
+import {
+  awaitLanding,
+  findLandingSpot,
+  finishLanding,
+  homeMascotShown,
+  isAppRevealed,
+  NATIVE_FADE_MS,
+  onAppRevealed,
+} from './splash';
 import type { WindowSquare } from './splash';
 
 /** How the head moves from the middle of the screen to `spot`. */
@@ -48,16 +56,19 @@ export function SplashHandoff() {
   const headShown = useSharedValue(1);
   const progress = useSharedValue(0);
   const flight = useSharedValue<Flight>({ dx: 0, dy: 0, scale: 1 });
+  const landed = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Home's own head waits unseen until this one has landed on it.
+  // Home's own head waits unseen, and at rest, until this one has landed on it.
   useLayoutEffect(() => {
     homeMascotShown.set(0);
+    awaitLanding();
   }, []);
 
   useEffect(() => {
     const finish = () => setGone(true);
     const fadeAway = () => {
       homeMascotShown.set(1);
+      finishLanding();
       const fade = { duration: duration.base, easing: Easing.bezier(...ease.exit) };
       headShown.set(withDelay(NATIVE_FADE_MS, withTiming(0, fade)));
       cover.set(
@@ -84,6 +95,8 @@ export function SplashHandoff() {
           }),
         ),
       );
+      // She takes her pose once she is the one on screen.
+      landed.current = setTimeout(finishLanding, NATIVE_FADE_MS + duration.splashFlight + duration.fast);
     };
     const start = () => {
       if (reduceMotion || head.current === null) {
@@ -102,11 +115,18 @@ export function SplashHandoff() {
         });
       });
     };
+    const stop = () => {
+      if (landed.current !== null) clearTimeout(landed.current);
+    };
     if (isAppRevealed()) {
       start();
-      return;
+      return stop;
     }
-    return onAppRevealed(start);
+    const unsubscribe = onAppRevealed(start);
+    return () => {
+      unsubscribe();
+      stop();
+    };
   }, [reduceMotion, head, cover, headShown, progress, flight]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: cover.get() }));

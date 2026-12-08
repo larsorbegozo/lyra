@@ -1,9 +1,9 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, render, renderHook, screen } from '@testing-library/react-native';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { duration } from '@/ui/theme';
 
-import { homeMascotShown, revealApp, setLandingSpot } from './splash';
+import { homeMascotShown, revealApp, setLandingSpot, useAwaitingLanding } from './splash';
 import { SplashHandoff } from './splash-handoff';
 
 // The splash module remembers that the app was revealed, as it does for the whole life of the app, so these tests are
@@ -24,6 +24,7 @@ describe('SplashHandoff', () => {
     await act(() => jest.advanceTimersByTime(LONG_ENOUGH_MS * 4));
     expect(cover()).not.toBeNull();
     expect(homeMascotShown.get()).toBe(0);
+    expect((await renderHook(useAwaitingLanding)).result.current).toBe(true);
     expect(measure).not.toHaveBeenCalled();
   });
 
@@ -36,6 +37,7 @@ describe('SplashHandoff', () => {
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
     expect(measure).toHaveBeenCalledTimes(1);
     expect(homeMascotShown.get()).toBe(1);
+    expect((await renderHook(useAwaitingLanding)).result.current).toBe(false);
     await act(() => jest.advanceTimersByTime(LONG_ENOUGH_MS));
     expect(cover()).toBeNull();
   });
