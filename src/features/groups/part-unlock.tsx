@@ -101,24 +101,32 @@ interface OpenedPart {
   words: number;
 }
 
+interface PartUnlockProps {
+  opened: OpenedPart | null;
+  /** True when it opens over a group already in view; arriving with its route, the route's fade is its way in. */
+  fadeIn: boolean;
+  onDone: () => void;
+}
+
 /**
  * The screen of a part opening, over the group's: night, stars, the padlock, what opened and the button that goes on. A
  * tap elsewhere skips to the end. `opened` is null until the group has been read with the part open: the night waits,
  * empty, so the group does not show first.
  */
-export function PartUnlockScreen({ opened, onDone }: { opened: OpenedPart | null; onDone: () => void }) {
+export function PartUnlockScreen({ opened, fadeIn, onDone }: PartUnlockProps) {
   return (
     <ThemeProvider scheme="dark">
-      <Night>{opened !== null && <Opening opened={opened} onDone={onDone} />}</Night>
+      <Night fadeIn={fadeIn}>{opened !== null && <Opening opened={opened} onDone={onDone} />}</Night>
     </ThemeProvider>
   );
 }
 
-function Night({ children }: { children: ReactNode }) {
+function Night({ fadeIn, children }: { fadeIn: boolean; children: ReactNode }) {
   const { colors } = useTheme();
   return (
     <Animated.View
       testID="part-unlock"
+      entering={fadeIn ? FadeIn.duration(duration.slow) : undefined}
       exiting={FadeOut.duration(duration.base)}
       style={[StyleSheet.absoluteFill, { backgroundColor: colors.sky }]}
       accessibilityViewIsModal

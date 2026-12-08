@@ -1,3 +1,4 @@
+import { movingScreen } from '@/features/navigation/screen-motion';
 import { StatsScreen } from '@/features/stats/stats-screen';
 
-export default StatsScreen;
+export default movingScreen(StatsScreen);

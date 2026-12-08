@@ -1,3 +1,4 @@
+import { movingScreen } from '@/features/navigation/screen-motion';
 import { ProfileScreen } from '@/features/profile/profile-screen';
 
-export default ProfileScreen;
+export default movingScreen(ProfileScreen, 'avatar');

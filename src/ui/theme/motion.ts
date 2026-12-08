@@ -9,8 +9,10 @@ export const duration = {
   base: 240,
   /** Large movement, constellation reveal steps. */
   slow: 360,
-  /** How long Android's slide takes to bring a screen up, measured on the A22. */
-  screenSlide: 500,
+  /** A screen arriving (§6, Screens); an activity takes `slow`. */
+  screen: 300,
+  /** Entrances (§6): how long the blocks of an arriving screen wait for it. */
+  screenBlocks: 200,
   /** One pass of the lighter band across the silhouettes of something loading. */
   shimmer: 900,
   /** Entrances (§6): each block of a screen arrives this long after the one above it. */
@@ -36,6 +38,8 @@ export const ease = {
   standard: [0.2, 0, 0, 1],
   /** Arriving. */
   enter: [0, 0, 0, 1],
+  /** Growing out of something small (§6, Screens): it starts gently, so where it comes from is seen. */
+  grow: [0.4, 0, 0.2, 1],
   /** Leaving. Use about 70% of the matching enter duration. */
   exit: [0.3, 0, 1, 1],
   /** Letting go of something pressed: it goes a little past its size and comes back. */

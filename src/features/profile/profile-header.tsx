@@ -98,6 +98,8 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: radius.xl,
     overflow: 'hidden',
     alignItems: 'center',
+    // The night is there from the first frame; the gradient is drawn over it once the band has been measured.
+    backgroundColor: NIGHT[0],
   },
   sky: StyleSheet.absoluteFill,
   close: { alignSelf: 'flex-end', paddingTop: space.s4 },

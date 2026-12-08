@@ -120,7 +120,7 @@ describe('KeyListScreen', () => {
     const opened = `${packId}/${suggested!.parts[1]!.id}`;
     expect(router.replace).toHaveBeenCalledWith({
       pathname: '/group',
-      params: { id: `${packId}/${suggested!.id}`, part: opened, unlocked: '1' },
+      params: { id: `${packId}/${suggested!.id}`, part: opened, unlocked: '1', inPlace: '1' },
     });
     expect((await sources(db)).at(-1)).toEqual({
       part_id: opened,

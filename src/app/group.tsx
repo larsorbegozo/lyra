@@ -1,3 +1,4 @@
 import { GroupScreen } from '@/features/groups/group-screen';
+import { movingScreen } from '@/features/navigation/screen-motion';
 
-export default GroupScreen;
+export default movingScreen(GroupScreen);

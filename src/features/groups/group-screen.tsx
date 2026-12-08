@@ -142,6 +142,7 @@ export function GroupScreen() {
               ? { title: group.title, number: playingAt + 1, words: playingPart.stars.length }
               : null
           }
+          fadeIn={unlocked !== '1'}
           onDone={() => setPlaying(null)}
         />
       )}

@@ -1,3 +1,4 @@
+import { movingScreen } from '@/features/navigation/screen-motion';
 import { AchievementsScreen } from '@/features/quests/achievements-screen';
 
-export default AchievementsScreen;
+export default movingScreen(AchievementsScreen);

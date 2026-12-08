@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { saveKeysSeen } from '@/data/settings-repository';
+import { IN_PLACE } from '@/features/navigation/screen-motion';
 import { useDatabase } from '@/features/startup/database-provider';
 import { requestSync } from '@/features/sync/syncer';
 import { Button } from '@/ui/button';
@@ -100,7 +101,9 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
       }
       // Kept set from here: the screen is replaced by the group, and a press before that must not spend another key.
       requestSync();
-      router.replace({ pathname: '/group', params: { id: item.groupId, part: item.partId, unlocked: '1' } });
+      router.replace({
+        pathname: '/group', params: { id: item.groupId, part: item.partId, unlocked: '1', ...IN_PLACE },
+      });
     } catch (error) {
       console.error('A part could not be opened from the key list.', error);
       opening.current = false;

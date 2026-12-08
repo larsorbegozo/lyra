@@ -7,20 +7,20 @@ import { arriveStaggered, duration, ease, space } from './theme';
 
 /**
  * How long the entrances of a screen wait before the first block. A screen that opens over another provides it
- * (`exitLayout`), so its blocks do not arrive while it is still sliding in and go unseen.
+ * (`movingScreen`), so its blocks do not arrive while it is still far from its place and go unseen.
  */
 export const ArrivalWait = createContext(0);
 
 /**
- * False while a screen that opens over another is still sliding in, true at once anywhere else. A screen with a lot to
- * draw waits for it, so drawing does not cost the slide its frames, and then gives its blocks no further wait.
+ * False while a screen that opens over another is still arriving, true at once anywhere else. A screen with a lot to
+ * draw waits for it, so drawing does not cost the way in its frames, and then gives its blocks no further wait.
  */
 export function useSlidIn(): boolean {
   const sliding = use(ArrivalWait) > 0;
   const [slid, setSlid] = useState(false);
   useEffect(() => {
     if (!sliding) return;
-    const timer = setTimeout(() => setSlid(true), duration.screenSlide);
+    const timer = setTimeout(() => setSlid(true), duration.screen);
     return () => clearTimeout(timer);
   }, [sliding]);
   return slid || !sliding;

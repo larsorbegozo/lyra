@@ -308,11 +308,14 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 | `durationFast` | 160 ms | Small fades, exits |
 | `durationBase` | 240 ms | Screen and sheet entry, most transitions |
 | `durationSlow` | 360 ms | Large movement |
+| `durationScreen` | 300 ms | A screen arriving (Screens, below) |
+| `durationScreenBlocks` | 200 ms | How long an arriving screen's blocks wait for it |
 | `durationArriveStep` | 60 ms | Gap between blocks arriving on a screen (Entrances, below) |
 | `durationCelebrate` | 600–1200 ms | Results and milestone sequences (whole sequence ≤ 2.5 s, skippable by tap) |
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
 | `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
 | `easeExit` | cubic-bezier(0.3, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
+| `easeGrow` | cubic-bezier(0.4, 0, 0.2, 1) | Growing out of something small: starts gently, so its origin is seen |
 | `easeRelease` | cubic-bezier(0.34, 1.56, 0.64, 1) | Letting go of something pressed: past its size and back |
 | `springPop` | dampingRatio 0.55, duration 350 ms | Correct match pop, badges appearing, stars brightening |
 | `springSettle` | dampingRatio 0.8, duration 400 ms | Tiles sliding into place, drag release |
@@ -326,14 +329,33 @@ when implementing.
 - 🔒 **Animations run on the UI thread** with Reanimated shared values and worklets, or inside Skia. Never React state per
   frame.
 
+### Screens (decided with Lars, 8 December 2026; sketch "Transiciones de Lyra"; built, phone check pending)
+
+**The movement says where you went.** A screen leaves the way it came (`easeStandard` both ways;
+an activity leaves on `easeExit`), in less time than it took to arrive. Where a screen fades as it moves, it is solid by halfway, so two screens are not read through each other.
+Built in `src/features/navigation/screen-motion.tsx` with Reanimated, because the navigator's own
+animations do not take our curves or durations. Each route file wraps its screen (`movingScreen`): the router only holds a
+screen for its way out when asked from inside it (a navigator's `screenLayout` is outside, and closing was a cut).
+
+| Kind | Screens | Arrives |
+| --- | --- | --- |
+| A step further in | Everything not below: Estadísticas, a group, a word, llaves, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
+| Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
+| Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Rises 12% of the height from 96%, fading in, `durationSlow` |
+| In another's place | A group whose part a key just opened, llaves from the results | Only fades in, over the screen it replaces. Nothing slides: the night of a part opening is never pushed up |
+| Sheets and tabs | §13 | As §13 says |
+
+With reduce motion every one is a `durationFast` fade. The night of a part opened from the group's own button fades in
+over the group (`durationSlow`).
+
 ### Entrances (decided with Lars, 6 December 2026)
 
 When a screen's content is ready, its blocks arrive one after another instead of all at once. Built as `Arrive`
 (`src/ui/arrive.tsx`).
 
-- **On a screen that opens over another, the first block waits `durationSlow`,** so the stagger starts as the screen's
-  slide ends. Without the wait it played during the slide and went unseen (found on 7 December 2026). A tab has no wait.
-  With reduce motion there is none either.
+- **On a screen that opens over another, the first block waits `durationScreenBlocks`,** so the stagger starts as the
+  screen reaches its place. Without a wait it played during the way in and went unseen (found on 7 December 2026). A tab
+  has no wait. With reduce motion there is none either.
 - **A screen with a lot to draw draws it after the slide** (`useSlidIn`, 7 December 2026: the group screen's words and
   sky, drawn during the slide, made it stutter on the A22), and its blocks then arrive with no further wait. Opened from Palabras it
   slides in with its top already on it (color, name and icon, the sky still empty) and the silhouettes of
@@ -964,10 +986,10 @@ to the groups.
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
   come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the
   A22 (§6). Screen readers move between tabs with the bar.
-- **Closing** (3 December 2026; Perfil checked on the A22): every screen opened over another slides down with its content
-  on it (`durationBase`, `easeExit`) and only then leaves the stack, because Android's own closing animation can start
-  with the screen already emptied. A sheet (the language menu, editing the profile) slides down while its scrim fades.
-  With reduce motion both are a `durationFast` fade. A replace (spending a key from the results) is not a closing.
+- **Closing** (3 December 2026; the way out changed on 8 December 2026, phone check pending): every screen opened over another moves out the way it came,
+  with its content on it (§6 Screens), and only then leaves the stack, because Android's own closing animation can start
+  with the screen already emptied. A sheet (the language menu, editing the profile) slides down while its scrim fades
+  (`durationBase`, `easeExit`). With reduce motion both are a `durationFast` fade. A replace is not a closing.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
 - **Switching tabs:** pressing a tab slides the row to it, so pressing and swiping move the same way; the newly active
