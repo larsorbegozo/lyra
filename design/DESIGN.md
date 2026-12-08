@@ -1145,12 +1145,12 @@ keep of a splash icon. The image is 240dp wide (`assets/images/splash-art.json`)
 `app.json` on that size and on `iconViolet`. The splash is native, so it does not follow Tema. Only a release build shows
 it as it is, not Expo Go or a development build.
 
-**The handoff** (`SplashHandoff`): from the first frame the app draws a copy of the splash over everything, the same
-violet and the same image at the same size and place. When the first screen is complete the native splash fades over
-`fast` with nothing changing on screen. Then, on Home, her head flies to where Home shows her (`splashFlight`, `standard`
-easing, scaling to her size there) while the violet clears, and once it lands the live head takes over from it in `fast`;
-Home's own head stays unseen until then, so she is never on screen twice. On onboarding, when the 3 s limit or a database
-failure lets the splash go, and with reduce motion, the copy only fades (`base`). It never takes a touch.
+**The intro** (`SplashIntro`; Lars, 8 December 2026): from the first frame the app draws a copy of the splash over
+everything, the same violet and the same head at the same size and place. When the first screen is complete the native
+splash fades over `fast` with nothing changing on screen. Then Lyra plays her intro once (`splashIntro`, 1.1 s,
+`assets/mascot/Lyra_Intro.json`, made from her rig by `tooling/mascot/intro.py`): she dips, lifts her head with a flick of
+both ears, her star eyes twinkle and she settles. Then the whole of it fades away (`base`) to the screen underneath; she
+does not move to her place on Home. With reduce motion there is no intro, only the fade. It never takes a touch.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for

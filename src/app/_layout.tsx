@@ -10,7 +10,7 @@ import { navigatorAnimation } from '@/features/navigation/screen-motion';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
-import { SplashHandoff } from '@/features/startup/splash-handoff';
+import { SplashIntro } from '@/features/startup/splash-intro';
 import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, invisible, ThemeProvider, useTheme } from '@/ui/theme';
 
@@ -91,7 +91,7 @@ export default function RootLayout() {
         </ThemeProvider>
       )}
       {/* Over everything from the first frame, so its image is ready long before the native splash goes. */}
-      <SplashHandoff />
+      <SplashIntro />
     </GestureHandlerRootView>
   );
 }
