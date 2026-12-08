@@ -100,7 +100,7 @@ function KeyListBody({ list, reload }: { list: KeyList; reload: () => Promise<vo
       }
       // Kept set from here: the screen is replaced by the group, and a press before that must not spend another key.
       requestSync();
-      router.replace({ pathname: '/group', params: { id: item.groupId, part: item.partId } });
+      router.replace({ pathname: '/group', params: { id: item.groupId, part: item.partId, unlocked: '1' } });
     } catch (error) {
       console.error('A part could not be opened from the key list.', error);
       opening.current = false;

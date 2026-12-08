@@ -1,5 +1,6 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { AccessibilityInfo } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
@@ -13,12 +14,18 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { getWords } from '@/data/word-repository';
 import { useDatabase } from '@/features/startup/database-provider';
+import { giveFeedback } from '@/ui/feedback';
 import { renderThemed } from '@/ui/render-themed';
 
 import { GroupScreen } from './group-screen';
+import { openChosenPart } from './open-chosen-part';
 import { shownTerm } from '@/features/vocabulary/word-text';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+jest.mock('@/ui/feedback', () => ({
+  ...jest.requireActual<typeof import('@/ui/feedback')>('@/ui/feedback'),
+  giveFeedback: jest.fn(),
+}));
 jest.mock('@/features/sync/syncer', () => ({
   ...jest.requireActual<typeof import('@/features/sync/syncer')>('@/features/sync/syncer'),
   requestSync: jest.fn(),
@@ -70,6 +77,10 @@ const chip = (name: string) => screen.getByRole('radio', { name });
 const next = () => fireEvent.press(screen.getByRole('radio', { name: /^Parte 2,/ }));
 const shown = (number: number) =>
   expect(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityState.checked).toBe(true);
+// The opening covers the group's screen.
+const hidden = { includeHiddenElements: true };
+const unlockShown = () => screen.queryByTestId('part-unlock', hidden);
+const goOn = async () => fireEvent.press(await screen.findByRole('button', { name: 'Siguiente' }));
 const loaded = () => screen.findByRole('header', { name: suggested.title });
 
 /** A finger sliding the stars sideways by `x` and lifting. */
@@ -83,7 +94,10 @@ const slide = (x: number) =>
   });
 
 describe('GroupScreen', () => {
-  beforeEach(() => jest.mocked(router.push).mockClear());
+  beforeEach(() => {
+    jest.mocked(router.push).mockClear();
+    jest.mocked(giveFeedback).mockClear();
+  });
 
   it('shows the part being studied: its stars, the way to its key and its words', async () => {
     const db = await database();
@@ -127,6 +141,7 @@ describe('GroupScreen', () => {
     expect(screen.queryByRole('button', { name: /llave/ })).toBeNull();
     await fireEvent.press(chip('Parte 2, se puede abrir'));
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
+    await goOn();
     expect(await screen.findByRole('radio', { name: 'Parte 2, abierta' })).toBeOnTheScreen();
     shown(2);
     const [term] = await termsOf(db, second!.wordIds);
@@ -136,6 +151,42 @@ describe('GroupScreen', () => {
       expect.arrayContaining([`${packId}/${first!.id}`, `${packId}/${second!.id}`]),
     );
     expect(await db.getAllAsync('SELECT source FROM part_unlocks', [])).toEqual([{ source: 'key' }]);
+  });
+
+  it('plays the opening of the part a key opened once, and stays until Siguiente', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    const db = await database();
+    await learn(db, first!.wordIds.slice(0, needed));
+    await renderThemed(<GroupScreen />);
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Parte 2, se puede abrir' }));
+    expect(unlockShown()).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Abrir parte 2 · 1 llave' }));
+    expect(await screen.findByTestId('part-unlock', hidden)).toBeOnTheScreen();
+    expect(announce).toHaveBeenCalledWith('¡Parte 2 abierta!');
+    // A tap skips the movement but keeps the screen.
+    await fireEvent.press(screen.getByTestId('part-unlock-skip', hidden));
+    expect(unlockShown()).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Siguiente' }));
+    await waitFor(() => expect(unlockShown()).toBeNull());
+    expect(giveFeedback).toHaveBeenCalledTimes(1);
+    expect(giveFeedback).toHaveBeenCalledWith('milestone');
+    // Another part and back: it is open, and plays nothing.
+    await fireEvent.press(chip('Parte 1, abierta'));
+    await fireEvent.press(chip('Parte 2, abierta'));
+    expect(unlockShown()).toBeNull();
+    announce.mockRestore();
+  });
+
+  it('plays the opening of the part the keys screen opened', async () => {
+    const db = await database();
+    await learn(db, first!.wordIds.slice(0, needed));
+    const partId = `${packId}/${second!.id}`;
+    await openChosenPart(db, { packId, packVersion: pack.version, partId, source: 'key' }, new Date());
+    jest.mocked(useLocalSearchParams).mockReturnValue({ id: `${packId}/${suggested.id}`, part: partId, unlocked: '1' });
+    await renderThemed(<GroupScreen />);
+    expect(await screen.findByText(`${second!.wordIds.length} palabras nuevas`)).toBeOnTheScreen();
+    await goOn();
+    shown(2);
   });
 
   it('keeps every part of a group not started closed, and offers it the key another group earned', async () => {

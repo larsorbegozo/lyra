@@ -439,6 +439,10 @@
     "waiting_other": "Acertaste {{count}} hoy: cuentan cuando las aciertes otro día.",
     "openPart": "Abrir parte {{part}} · 1 llave",
     "openFailed": "No se pudo abrir la parte. Inténtalo otra vez.",
+    "opened": "¡Parte {{part}} abierta!",
+    "next": "Siguiente",
+    "openedWords_one": "{{count}} palabra nueva",
+    "openedWords_other": "{{count}} palabras nuevas",
     "openPartFree": "Abrir parte {{part}} · gratis",
     "repaso": "Repasar este grupo"
   },

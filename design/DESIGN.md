@@ -696,6 +696,19 @@ screen titled "Llaves", top to bottom:
   results, so closing it goes back to Home.
 - The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
 
+**Opening a part: the key turns (chosen by Lars, 7 December 2026).** Spending a key or a free pick has a screen of its
+own, over the group's, whichever way the part was opened (the group's button, or the keys screen, which hands over to the
+group on that part). Night (`sky`) with a still `StarField`; in the middle the padlock, `assets/padlock/Unlock_Padlock.json`
+(2 s at 60 fps) played by Skottie. The lock is violet with a lilac shackle and a gold key (its first near-black version
+read as a hole in the light behind it), on a wide, soft violet glow (`primary`). At the file's `click` marker come the
+`milestone` haptic and sound and the text: above the lock, large and gold (`display`, `star`), "¡Parte 2 abierta!"; below
+it the group's name and how many new words it has; and a primary "Siguiente" pinned at the bottom. The open lock stays;
+"Siguiente" fades the screen away to the group
+with that part chosen and its words listed (asked by Lars, 7 December 2026: it must not leave by itself).
+
+A tap elsewhere skips to the end. The frame watchdog ends the movement if the phone cannot keep 45 fps. With reduce
+motion the screen shows the open lock at once, still. A screen reader hears the first line. It plays once.
+
 **Decided (Lars, 27 November 2026)**
 
 - The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was

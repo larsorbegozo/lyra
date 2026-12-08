@@ -24,6 +24,7 @@ import { loadGroup } from './load-group';
 import type { Group } from './load-group';
 import { openChosenPart } from './open-chosen-part';
 import { PartHeader } from './part-header';
+import { PartUnlockScreen } from './part-unlock';
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group, redesigned"): the group's color on top with the part in view as
@@ -35,11 +36,13 @@ export function GroupScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
-  // `part` is a part to show first: one just opened from the key list, or the one closest to a key (Home).
-  const { id, part: shownFirst } = useLocalSearchParams<{ id: string; part?: string }>();
+  // `part` is a part to show first: one just opened from the key list (`unlocked`), or the one closest to a key (Home).
+  const { id, part: shownFirst, unlocked } = useLocalSearchParams<{ id: string; part?: string; unlocked?: string }>();
   // Palabras also sends what the group looks like, to show before it is read.
   const opening = useOpening();
   const [chosen, setChosen] = useState<number | null>(null);
+  // The part whose opening plays (design/DESIGN.md §9, "Opening a part"): once, and not after moving to another part.
+  const [playing, setPlaying] = useState(unlocked === '1' ? (shownFirst ?? null) : null);
   const [failed, setFailed] = useState(false);
   // One opening at a time, until the group has been read again with what it spent: a press before that must not spend more.
   const unlocking = useRef(false);
@@ -59,9 +62,13 @@ export function GroupScreen() {
       if (partId === undefined) return;
       const part = { packId: from.packId, packVersion: from.packVersion, partId, source };
       const done = await openChosenPart(db, part, new Date());
+      // Set before the group is read again, so the part's first render open is already its opening.
+      if (done) {
+        setPlaying(partId);
+        setChosen(index);
+      }
       await reload();
       if (!done) return;
-      setChosen(index);
       requestSync();
     } catch (error) {
       console.error('A part could not be opened.', error);
@@ -74,6 +81,10 @@ export function GroupScreen() {
   const opened = group?.parts.findIndex((candidate) => candidate.id === shownFirst) ?? -1;
   const index = chosen ?? (opened >= 0 ? opened : (group?.studying ?? 0));
   const part = group?.parts[index];
+  // The opening covers the screen from the start, while the group is still on its way.
+  const playingAt = group?.parts.findIndex((candidate) => candidate.id === playing) ?? -1;
+  const playingPart = group?.parts[playingAt];
+  const showUnlock = playing !== null && (!slidIn || loaded.status === 'loading' || playingPart !== undefined);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -123,6 +134,16 @@ export function GroupScreen() {
             <Action group={group} groupId={id} index={index} onOpen={(openable) => void open(group, openable)} />
           </View>
         </ArrivalWait>
+      )}
+      {showUnlock && (
+        <PartUnlockScreen
+          opened={
+            group !== null && playingPart?.open
+              ? { title: group.title, number: playingAt + 1, words: playingPart.stars.length }
+              : null
+          }
+          onDone={() => setPlaying(null)}
+        />
       )}
     </View>
   );
