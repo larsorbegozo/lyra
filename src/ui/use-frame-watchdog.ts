@@ -9,10 +9,9 @@ const SLOW_FRAME_MS = 22;
 const SUSPENDED_MS = 1000;
 
 /**
- * A flag that turns true once frames average slower than 22 ms over one second while `active`. Ambient
+ * A flag that turns true, and stays true, once frames average slower than 22 ms over one second while `active`. Ambient
  * and celebration animation read it and settle on their final state instead of dropping frames. Inside an
- * `AmbientScope` the flag is the screen's shared one, and nothing is measured while the screen is not in view. It stays
- * true unless that scope retries.
+ * `AmbientScope` the flag is the screen's shared one, and nothing is measured while the screen is not in view.
  */
 export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
   const scope = useAmbientScope();
@@ -24,14 +23,13 @@ export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
   const frames = useSharedValue(0);
 
   useFrameCallback((frame) => {
-    // While stopped nothing counts, so a screen that tries again is judged on fresh frames.
-    if (!measuring || stopped.value) {
+    if (!measuring) {
       elapsed.value = 0;
       frames.value = 0;
       return;
     }
     const delta = frame.timeSincePreviousFrame;
-    if (delta === null || delta > SUSPENDED_MS) return;
+    if (stopped.value || delta === null || delta > SUSPENDED_MS) return;
     elapsed.value += delta;
     frames.value += 1;
     if (elapsed.value < 1000) return;

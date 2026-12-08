@@ -42,7 +42,7 @@ const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare))
 export function WordsScreen() {
   // The gold cards' glint pauses while another tab is in view.
   return (
-    <AmbientScope retries>
+    <AmbientScope>
       <Words />
     </AmbientScope>
   );

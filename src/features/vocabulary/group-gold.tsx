@@ -2,10 +2,10 @@ import { Canvas, Group, LinearGradient, Path, Rect, RoundedRect, vec } from '@sh
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
-import {
+import Animated, {
   cancelAnimation,
   Easing,
-  useDerivedValue,
+  useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withDelay,
@@ -15,14 +15,14 @@ import {
 } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
+import { useAmbientInView } from '@/ui/ambient-scope';
 import { pointedStar } from '@/ui/pointed-star';
 import { alphaStops, rgbOf } from '@/ui/radial-fade';
 import { invisible, useTheme } from '@/ui/theme';
-import { useFrameWatchdog } from '@/ui/use-frame-watchdog';
-
-import { useSettledInView } from './use-settled-in-view';
 
 const SPARKLE = pointedStar(4, 5, 1.4);
+/** The faintest a set of sparkles gets. */
+const DIM = 0.2;
 /** Twinkles in the gold: shares of the card, near its right edge, never touching, each with its turn in the cycle. */
 const SPARKLES = [
   { x: 0.76, y: 0.18, scale: 0.8, phase: 0.2 },
@@ -49,9 +49,6 @@ const REST_MS = 2400;
 const GLINT_OPACITY = 0.35;
 const SKEW = -0.3;
 const TWINKLE_MS = 2200;
-const roundedPath = (w: number, h: number, r: number) =>
-  `M${r} 0 H${w - r} A${r} ${r} 0 0 1 ${w} ${r} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} V${r} A${r} ${r} 0 0 1 ${r} 0 Z`;
-
 function useBox() {
   const [box, setBox] = useState({ width: 0, height: 0 });
   return { ...box, onLayout: (event: LayoutChangeEvent) => setBox(event.nativeEvent.layout) };
@@ -100,51 +97,45 @@ export function GroupGold({ corner }: { corner: number }) {
   );
 }
 
-function Twinkle({
-  x,
-  y,
-  scale,
-  phase,
-  clock,
-  stopped,
-  color,
-}: {
-  x: number;
-  y: number;
-  scale: number;
-  phase: number;
-  clock: SharedValue<number>;
-  stopped: SharedValue<boolean>;
-  color: string;
-}) {
-  // From nothing to full and back once a cycle; still (clock at 0, or the phone too slow) each stays partly lit.
-  const light = useDerivedValue(() => Math.sin(Math.PI * (((stopped.get() ? 0 : clock.get()) + phase) % 1)));
-  const transform = useDerivedValue(() => [
-    { translateX: x },
-    { translateY: y },
-    { scale: scale * (0.5 + light.get() * 0.7) },
-  ]);
+type Sparkle = { x: number; y: number; scale: number; phase: number; color: string };
+
+/**
+ * Half of the sparkles, drawn once on a canvas of their own that only fades: `turn` puts it half a cycle from the other
+ * half, so one set brightens while the other dims. With the clock still, both stay partly lit.
+ */
+function Twinkles({ sparkles, turn, clock }: { sparkles: Sparkle[]; turn: number; clock: SharedValue<number> }) {
+  const fade = useAnimatedStyle(() => ({
+    opacity: DIM + (1 - DIM) * Math.abs(Math.sin(Math.PI * (clock.get() + turn))),
+  }));
   return (
-    <Group transform={transform} opacity={light}>
-      <Path path={SPARKLE} color={color} />
-    </Group>
+    <Animated.View style={[StyleSheet.absoluteFill, fade]}>
+      <Canvas style={StyleSheet.absoluteFill}>
+        {sparkles.map((sparkle) => (
+          <Group
+            key={`${sparkle.x} ${sparkle.y}`}
+            transform={[{ translateX: sparkle.x }, { translateY: sparkle.y }, { scale: sparkle.scale }]}
+          >
+            <Path path={SPARKLE} color={sparkle.color} />
+          </Group>
+        ))}
+      </Canvas>
+    </Animated.View>
   );
 }
 
 /**
  * Over a completed group's card: a faint white glint that crosses all of it from left to right every few seconds, and
- * sparkles that twinkle in its gold and on its blob. Ambient motion (§6): on the UI thread, paused out of view, and left out with reduce motion or on a
- * phone too slow for it.
+ * sparkles that twinkle in its gold and on its blob. Ambient motion (§6): drawn once and only moved or faded, so it costs
+ * too little to need the frame watchdog, and a slow second never cuts a crossing short. Paused out of view; with reduce
+ * motion there is no glint and the sparkles stay still.
  */
 export function GroupShine({ corner, blobWidth }: { corner: number; blobWidth: number }) {
   const { colors } = useTheme();
   const { width, height, onLayout } = useBox();
   const reduceMotion = useReducedMotion();
-  const settled = useSettledInView();
-  const running = settled && !reduceMotion;
-  const stopped = useFrameWatchdog(running);
+  const running = useAmbientInView() && !reduceMotion;
   const crossing = useSharedValue(0);
-  const clock = useSharedValue(0);
+  const clock = useSharedValue(0.25);
 
   useEffect(() => {
     if (!running) return;
@@ -154,43 +145,54 @@ export function GroupShine({ corner, blobWidth }: { corner: number; blobWidth: n
         -1,
       ),
     );
-    clock.set(withRepeat(withTiming(1, { duration: TWINKLE_MS, easing: Easing.linear }), -1));
+    clock.set(withRepeat(withTiming(1.25, { duration: TWINKLE_MS, easing: Easing.linear }), -1));
     return () => {
       cancelAnimation(crossing);
       cancelAnimation(clock);
       crossing.set(0);
-      clock.set(0);
+      clock.set(0.25);
     };
   }, [running, crossing, clock]);
 
   const glint = width * GLINT_WIDTH;
-  // From wholly off the left edge to wholly off the right one, its slant included.
   const lean = height * -SKEW;
-  const transform = useDerivedValue(() => [
-    { translateX: -glint + crossing.get() * (width + glint + lean) },
-    { skewX: SKEW },
-  ]);
-  const opacity = useDerivedValue(() => (stopped.get() || crossing.get() === 0 ? 0 : GLINT_OPACITY));
+  // It rests wholly off the left edge and ends wholly off the right one, its slant included.
+  const sweep = useAnimatedStyle(() => ({
+    transform: [{ translateX: -(glint + lean) + crossing.get() * (width + glint + lean) }],
+  }));
+  const sparkles = [
+    ...SPARKLES.map((sparkle) => ({ ...sparkle, x: sparkle.x * width, y: sparkle.y * height, color: colors.starlight })),
+    ...BLOB_SPARKLES.map((sparkle) => ({ ...sparkle, x: sparkle.x * blobWidth, y: sparkle.y * height, color: colors.onBlob })),
+  ];
 
   return (
-    <CardCanvas onLayout={onLayout}>
-      <Group clip={roundedPath(width, height, corner)}>
-        <Group transform={transform} opacity={opacity}>
-          <Rect x={0} y={0} width={glint} height={height}>
-            <LinearGradient
-              start={vec(0, 0)}
-              end={vec(glint, 0)}
-              colors={[invisible(colors.onBlob), colors.onBlob, invisible(colors.onBlob)]}
-            />
-          </Rect>
-        </Group>
-      </Group>
-      {[
-        ...SPARKLES.map((sparkle) => ({ ...sparkle, span: width, color: colors.starlight })),
-        ...BLOB_SPARKLES.map((sparkle) => ({ ...sparkle, span: blobWidth, color: colors.onBlob })),
-      ].map(({ x, y, span, ...sparkle }) => (
-        <Twinkle key={sparkle.phase + sparkle.color + x} x={x * span} y={y * height} clock={clock} stopped={stopped} {...sparkle} />
-      ))}
-    </CardCanvas>
+    <View
+      style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: corner }]}
+      onLayout={onLayout}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      <Animated.View style={[styles.glint, { width: glint + lean }, sweep]}>
+        <Canvas style={StyleSheet.absoluteFill}>
+          <Group transform={[{ translateX: lean }, { skewX: SKEW }]}>
+            <Rect x={0} y={0} width={glint} height={height}>
+              <LinearGradient
+                start={vec(0, 0)}
+                end={vec(glint, 0)}
+                colors={[invisible(colors.onBlob), colors.onBlob, invisible(colors.onBlob)]}
+              />
+            </Rect>
+          </Group>
+        </Canvas>
+      </Animated.View>
+      <Twinkles sparkles={sparkles.filter((sparkle) => sparkle.phase < 0.5)} turn={0} clock={clock} />
+      <Twinkles sparkles={sparkles.filter((sparkle) => sparkle.phase >= 0.5)} turn={0.5} clock={clock} />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  clip: { overflow: 'hidden' },
+  glint: { position: 'absolute', top: 0, bottom: 0, left: 0, opacity: GLINT_OPACITY },
+});

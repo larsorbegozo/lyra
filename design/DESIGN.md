@@ -389,8 +389,7 @@ When a screen's content is ready, its blocks arrive one after another instead of
   don't, the change doesn't ship.
 - **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
   (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
-  its still final state for the rest of that screen visit. **Palabras is the exception** (Lars, 8 December 2026, after the
-  cards' animation stayed still on the A22): it tries again after 4 s, then twice as long each time, up to every 30 s.
+  its still final state for the rest of that screen visit.
 - **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
 - A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
 - Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
@@ -1934,8 +1933,8 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   there that twinkle, placed by hand so none touch (the one place a four-pointed shape is only decoration), and the pills
   in `onTile`. A faint white glint crosses the whole card from left to right for 1.8 s every few seconds, and four more
   sparkles twinkle on the blob, which drops its points of light: ambient motion (§6), paused out of view, off with reduce
-  motion, and started only once the screen has
-  settled. Learned is never lost for this count, so a card stays gold; its node on the path still shows what has since
+  motion. All of it is drawn once and only moved or faded (the sparkles in two sets that take turns), with no frame
+  watchdog, which cut the glint mid-card on the A22. Learned is never lost for this count, so a card stays gold; its node on the path still shows what has since
   been forgotten.
 - **A started group where a key or a free pick can open another part** shows a gold key on a small `onTile` disc before the
   pills (Lars, 8 December 2026). A screen reader hears "Se puede abrir otra parte".
