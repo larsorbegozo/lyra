@@ -28,6 +28,8 @@ export interface GroupTile {
   /** Learned words, out of every word of the group. */
   learned: number;
   total: number;
+  /** Every word of the group is learned. Learning is never lost for this count, so neither is this. */
+  complete: boolean;
   due: number;
   /** A key or a free pick can open a part of it now. */
   openable: boolean;
@@ -91,6 +93,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
       for (const id of wordIds) groupOf.set(id, group.title);
       const parts = group.parts.map((part) => state.openPartIds.has(part.id));
       const dueCount = wordIds.filter((id) => due.has(id)).length;
+      const learnedCount = wordIds.filter((id) => learned.has(id)).length;
       return {
         id: group.id,
         title: group.title,
@@ -98,8 +101,9 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         icon: group.icon,
         parts,
         started: parts.some(Boolean) || wordIds.some((id) => studied.has(id)),
-        learned: wordIds.filter((id) => learned.has(id)).length,
+        learned: learnedCount,
         total: wordIds.length,
+        complete: wordIds.length > 0 && learnedCount === wordIds.length,
         due: dueCount,
         openable: group.parts.some((part) => openable.has(part.id)),
         star: groupStar(

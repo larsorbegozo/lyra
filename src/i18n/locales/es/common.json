@@ -366,7 +366,8 @@
       "due": "Para repasar: {{count}}",
       "dueLabel": "{{count}} para repasar",
       "open": "Abrir",
-      "openLabel": "Se puede abrir"
+      "openLabel": "Se puede abrir",
+      "openMoreLabel": "Se puede abrir otra parte"
     }
   },
   "wordDetail": {

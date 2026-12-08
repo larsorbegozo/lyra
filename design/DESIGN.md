@@ -1926,6 +1926,12 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   `StarField` draws them (round, never the four-pointed star that means a word; seeded per group, so they never move) and the group's icon in `onBlob`. Then the name (up to three lines, never cut
   inside a word), with "23 de 40" under it once started. At the right, one short pill per part, filled with the
   category's `fill` for an open part and `border` for a closed one, with "Para repasar: 3" above them when words are due.
+- **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card turns to `sky` under the words
+  and `star` toward the right, with a few still gold sparkles (the one place a four-pointed shape is only decoration),
+  the words in `starlight` and the pills in `sky`. Learned is never lost for this count, so a card stays gold; its node on
+  the path still shows what has since been forgotten.
+- **A started group where a key or a free pick can open another part** shows a gold key on a small `sky` disc before the
+  pills (Lars, 8 December 2026). A screen reader hears "Se puede abrir otra parte".
 - **A group with no open part and no studied word** has its blob in `surfaceSunken` with the icon as an outline in the
   category color and no stars, the name in `textMuted`, no number, and "Abrir" with a key under the name only while the
   learner holds a key or a free pick. **A group with studied words counts as started** (decided by Lars, 1 December

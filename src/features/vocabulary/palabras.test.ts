@@ -77,6 +77,14 @@ describe('buildPalabras', () => {
   });
 });
 
+describe('a completed group', () => {
+  it('is one with every word learned, closed parts included', () => {
+    const [food, clothes] = buildPalabras([], [pack(['p1'], ['a', 'b', 'd'])]).tiles;
+    expect(food.complete).toBe(false);
+    expect(clothes.complete).toBe(true);
+  });
+});
+
 describe('groupStar', () => {
   it('is Nueva until a word is studied', () => {
     expect(groupStar(['new', 'new'], false)).toEqual({ state: 'new', due: false });
