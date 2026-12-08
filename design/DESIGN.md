@@ -2320,7 +2320,7 @@ gems are above). Rules already fixed for them:
   picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
 - Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
-  decides what fills it and whether the sky moves to Palabras (§13). Palabras as a path (§14 Learn, 8 December 2026) has only a night band with Lyra there.
+  decides what fills it and whether the sky moves to Palabras (§13). Palabras as a path (§14 Learn, 8 December 2026) has only a night band with the progress there.
   **Aprender card** (§14 Home, decided 30 November 2026): measure the pulse with the constellation, and the swipe between
   tabs (§13), on the A22 in a release-like build before they ship.
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their

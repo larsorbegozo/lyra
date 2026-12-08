@@ -34,7 +34,7 @@ const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System)
 const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
 
 /**
- * Palabras (design/DESIGN.md §14, Learn): a night band with Lyra and the learned count, the search, then a path with a
+ * Palabras (design/DESIGN.md §14, Learn): a night band with the learned count, the search, then a path with a
  * card per group; the word list covers the path while searching or filtering by state. Scrolling the path slides the band
  * up (a transform on the UI thread) and the search stays pinned. Both lists are virtualized. A pack without groups shows
  * the list alone.
