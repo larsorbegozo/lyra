@@ -33,20 +33,17 @@ export function MedalDisc({ metric, progress, earned, large = false }: DiscProps
   const middle = side / 2;
   const inset = middle - size.iconLg / 2;
   return (
-    <View
-      style={[
-        { width: side, height: side, borderRadius: radius.pill },
-        earned
-          ? { backgroundColor: colors.star }
-          : { backgroundColor: colors.surfaceSunken, borderColor: colors.border, borderWidth: size.medalRing },
-      ]}
-    >
-      <Canvas
-        // Over the whole disc: an absolute child would otherwise start inside the border.
-        style={{ position: 'absolute', width: side, height: side, margin: earned ? 0 : -size.medalRing }}
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      >
+    <View style={{ width: side, height: side }}>
+      <View
+        style={[
+          StyleSheet.absoluteFill,
+          { borderRadius: radius.pill },
+          earned
+            ? { backgroundColor: colors.star }
+            : { backgroundColor: colors.surfaceSunken, borderColor: colors.border, borderWidth: size.medalRing },
+        ]}
+      />
+      <Canvas style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {!earned && (
           <Path
             path={ringPath(middle, middle - size.medalRing / 2)}
