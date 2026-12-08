@@ -1926,11 +1926,13 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   `StarField` draws them (round, never the four-pointed star that means a word; seeded per group, so they never move) and the group's icon in `onBlob`. Then the name (up to three lines, never cut
   inside a word), with "23 de 40" under it once started. At the right, one short pill per part, filled with the
   category's `fill` for an open part and `border` for a closed one, with "Para repasar: 3" above them when words are due.
-- **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card turns to `sky` under the words
-  and `star` toward the right, with a few still gold sparkles (the one place a four-pointed shape is only decoration),
-  the words in `starlight` and the pills in `sky`. Learned is never lost for this count, so a card stays gold; its node on
-  the path still shows what has since been forgotten.
-- **A started group where a key or a free pick can open another part** shows a gold key on a small `sky` disc before the
+- **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card turns from `goldNight` (violet,
+  the same in both modes) under the words to `star` toward the right, with six `starlight` sparkles near the right edge,
+  placed by hand so none touch (the one place a four-pointed shape is only decoration), the words in `starlight` and the
+  pills in `goldNight`. A soft glint crosses the gold for 1.2 s every few seconds: ambient motion (§6), paused out of
+  view, off with reduce motion. Learned is never lost for this count, so a card stays gold; its node on the path still
+  shows what has since been forgotten.
+- **A started group where a key or a free pick can open another part** shows a gold key on a small `goldNight` disc before the
   pills (Lars, 8 December 2026). A screen reader hears "Se puede abrir otra parte".
 - **A group with no open part and no studied word** has its blob in `surfaceSunken` with the icon as an outline in the
   category color and no stars, the name in `textMuted`, no number, and "Abrir" with a key under the name only while the
@@ -1948,7 +1950,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   repasar". Blob, icon, stars, node and pills are hidden from it.
 - **Large text:** the card grows with its content; nothing else changes.
 - A pack without groups keeps the word list as it is today, under the band.
-- Nothing animates beyond the press and the band's slide. **To check on the A22 (release build):** the first frame, the
+- Nothing animates beyond the press, the band's slide and a completed card's glint. **To check on the A22 (release build):** the first frame, the
   tab swipe into it and scrolling the path, with two small canvases per card (blob and node) in a virtualized list.
 
 

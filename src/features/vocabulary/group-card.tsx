@@ -56,7 +56,7 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
         elevation[1],
       ]}
     >
-      {complete && <GroupGold id={tile.id} corner={radius.xl} />}
+      {complete && <GroupGold corner={radius.xl} />}
       <GroupBlob id={tile.id} color={tile.color} icon={tile.icon} started={started} corner={radius.xl} />
       <View style={styles.words}>
         <ThemedText variant="bodyStrong" color={complete ? 'starlight' : started ? 'text' : 'textMuted'}>
@@ -86,7 +86,7 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
           <View
             style={[
               styles.keyMark,
-              { width: size.iconMd, height: size.iconMd, borderRadius: radius.pill, backgroundColor: colors.sky },
+              { width: size.iconMd, height: size.iconMd, borderRadius: radius.pill, backgroundColor: colors.goldNight },
             ]}
           >
             <Icon name="key" color={colors.star} size={size.iconXs} />
@@ -99,7 +99,7 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
               width: size.partPillWidth,
               height: size.partPillHeight,
               borderRadius: radius.pill,
-              backgroundColor: complete ? colors.sky : isOpen ? look.fill : colors.border,
+              backgroundColor: complete ? colors.goldNight : isOpen ? look.fill : colors.border,
             }}
           />
         ))}

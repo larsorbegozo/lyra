@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WORD_STATES } from '@/core/learning';
 import { useTabLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
+import { AmbientScope } from '@/ui/ambient-scope';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { IconButton } from '@/ui/icon-button';
@@ -39,6 +40,15 @@ const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare))
  * the list alone.
  */
 export function WordsScreen() {
+  // The gold cards' glint pauses while another tab is in view.
+  return (
+    <AmbientScope>
+      <Words />
+    </AmbientScope>
+  );
+}
+
+function Words() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
