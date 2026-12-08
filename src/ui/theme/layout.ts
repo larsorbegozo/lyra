@@ -71,9 +71,6 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
-  /** Lyra's head and glow in Palabras' band, and how far the glow reaches over the band's padding (see-through there). */
-  mascotBand: 144,
-  mascotBandOverlap: 16,
   /** One of the ten bars of Palabras' band. */
   bandBarWidth: 5,
   bandBarHeight: 22,

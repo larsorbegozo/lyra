@@ -1902,18 +1902,17 @@ reference: a single column of wide cards on a vertical line, each led by a blob 
 read as a wall of squares; a column reads as a way forward, fits long names and large text without a second layout, and
 is virtualized. The learner still comes here mostly to look a word up, so search stays pinned.
 
-- **Top to bottom:** a night band with Lyra and the learned count, then the `SearchField` with the filter button beside
+- **Top to bottom:** a night band with the learned count, then the `SearchField` with the filter button beside
   it, then the path. Scrolling the path slides the band up out of sight (a transform on the UI thread, never a height
   animated per frame) and the search stays pinned under the status bar; scrolling back down brings it back. While a
   search or a filter is on, the band stays out of sight.
-- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge, Lyra (`MascotSlot`,
-  `band`, 144dp, her head on its glow as on Home, `happy` once a word is learned, `curious` before) and beside her, the
-  two centered together, "Tu progreso", a large percentage with ten bars (one filled in `star` per tenth reached) and
+- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge and, centered, "Tu progreso", a large percentage with ten bars (one filled in `star` per tenth reached) and
   "128 de 597 palabras" (Lars, 8 December 2026, sketch A, after the first version with only a count read as off balance;
   it replaces the same day's "no percentage" decision). Learned means right on two different days, as for keys, so none
   of it goes down. The percentage is rounded down, so 100% means every word, and under 1% with something learned reads
   "<1 %". No level (the pack's words have no CEFR level). A screen reader hears one sentence: "Tu progreso: 21 %. 128 de
-  597 palabras". From a system font scale of 1.3, Lyra sits above the words.
+  597 palabras". Lyra is not here (Lars, 8 December 2026):
+  her animation did not fit the A22's frame time on this screen, and the scroll stuttered a little in a release build.
 - **One path, in the pack's order** (decided by Lars, 8 December 2026; the sections *Estudiando* and *Por abrir* are
   gone). A thin vertical line in `border` runs down the left; each group has a node on it, level with its card.
 - **The node is a star** of the group's category `fill`, drawn as §9 draws a word's star at the group's level: no word
