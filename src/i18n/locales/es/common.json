@@ -319,7 +319,9 @@
     "movedUpStat": "Subieron",
     "keyStat": "Llave",
     "keyStatValue": "{{done}}/{{total}}",
-    "gainedHero": "+{{value}}"
+    "gainedHero": "+{{value}}",
+    "accuracyStat": "Aciertos",
+    "accuracySpoken": "{{value}} de aciertos a la primera"
   },
   "wordState": {
     "new": "Nueva",

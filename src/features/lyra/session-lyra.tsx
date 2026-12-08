@@ -39,7 +39,7 @@ export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
         // A screen reader hears the gain from its card below.
         <View style={styles.block} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={styles.hero}>
-            <ThemedText variant="giantNumber" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={[styles.centered, tabularNumbers]}>
+            <ThemedText variant="giantNumber" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={tabularNumbers}>
               {t('study.gainedHero', { value: new Intl.NumberFormat(i18n.language).format(gain.count) })}
             </ThemedText>
             <View style={styles.mascot}>{mascot}</View>
@@ -49,7 +49,13 @@ export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
           </ThemedText>
         </View>
       )}
-      <ThemedText variant="display" accessibilityRole="header" style={[styles.centered, styles.verdict]}>
+      <ThemedText
+        variant="display"
+        // Gold, the mastered star's color, only when every word was right the first time.
+        color={moment === 'flawless' ? 'starText' : 'text'}
+        accessibilityRole="header"
+        style={[styles.centered, styles.verdict]}
+      >
         {t(`study.lyra.${moment}.title`)}
       </ThemedText>
       <ThemedText variant="body" color="textMuted" style={styles.centered}>
@@ -61,8 +67,10 @@ export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
 
 const styles = StyleSheet.create({
   block: { alignSelf: 'stretch', alignItems: 'center', gap: space.s2 },
-  hero: { width: '100%', maxWidth: 320, paddingBottom: space.s10 },
-  mascot: { position: 'absolute', right: -space.s4, bottom: -space.s4 },
+  // Beside the number, not placed over the block, so she moves out as the number gets wider. The margins take back the
+  // empty room of her slot around her head.
+  hero: { flexDirection: 'row', justifyContent: 'center' },
+  mascot: { marginLeft: -space.s10, marginRight: -space.s9, marginTop: space.s7 },
   centered: { textAlign: 'center' },
   verdict: { marginTop: space.s4 },
 });

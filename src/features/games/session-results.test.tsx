@@ -49,6 +49,11 @@ describe('SessionResults', () => {
     expect(screen.getByText(/Sin un fallo|a la primera|tropiezo/)).toBeOnTheScreen();
   });
 
+  it('says the share of words right the first time, rounded down', async () => {
+    await render({ answers: { total: 6, correct: 5 }, summary: null });
+    expect(screen.getByLabelText(/83\s?% de aciertos/)).toBeOnTheScreen();
+  });
+
   it('shows the title it is given and its note', async () => {
     await render({ title: 'Repaso completo', note: 'Una nota.', summary: null });
     expect(screen.getByText('Repaso completo')).toBeOnTheScreen();

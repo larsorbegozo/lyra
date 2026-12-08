@@ -63,11 +63,10 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
               </ThemedText>
             )}
           </View>
-          <View style={styles.hero}>
+          {/* Centered as one block, so the cards stay right under her line instead of down by the buttons. */}
+          <View style={styles.body}>
             <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} gain={gain} />
-          </View>
-          <View style={styles.bottom}>
-            <Stats newWords={newWords} movedUp={movedUp} toKey={toKey} />
+            <Stats answers={answers} newWords={newWords} movedUp={movedUp} toKey={toKey} />
             {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
               <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
             )}
@@ -80,14 +79,34 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
   );
 }
 
-/** The session's numbers side by side, one under the other at large text. */
-function Stats({ newWords, movedUp, toKey }: { newWords: number; movedUp: number; toKey: PartProgress | null }) {
-  const { t } = useTranslation();
+interface StatsProps {
+  answers: SessionAnswers;
+  newWords: number;
+  movedUp: number;
+  toKey: PartProgress | null;
+}
+
+/**
+ * The session's numbers side by side, wrapping rather than splitting a word, and one under the other at large text.
+ */
+function Stats({ answers: { total, correct }, newWords, movedUp, toKey }: StatsProps) {
+  const { t, i18n } = useTranslation();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
-  if (newWords === 0 && movedUp === 0 && toKey === null) return null;
+  if (total === 0 && newWords === 0 && movedUp === 0 && toKey === null) return null;
+  // Rounded down, so it only reads 100% when nothing was missed.
+  const accuracy =
+    total === 0 ? null : new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(Math.floor((correct / total) * 100) / 100);
   return (
     <View style={styles.stats}>
       <View style={[styles.cards, stacked && styles.stacked]}>
+        {accuracy !== null && (
+          <StatCard
+            name={t('study.accuracyStat')}
+            value={accuracy}
+            ink="correct"
+            spoken={t('study.accuracySpoken', { value: accuracy })}
+          />
+        )}
         {newWords > 0 && (
           <StatCard
             name={t('study.newStat')}
@@ -169,15 +188,14 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
-  hero: { flexGrow: 1, justifyContent: 'center' },
-  bottom: { gap: space.s4 },
+  body: { flexGrow: 1, justifyContent: 'center', gap: space.s6 },
   stats: { gap: space.s2 },
-  cards: { flexDirection: 'row', gap: space.s2 },
-  stacked: { flexDirection: 'column' },
+  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
+  stacked: { flexDirection: 'column', flexWrap: 'nowrap' },
   card: { borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
-  share: { flex: 1 },
-  band: { paddingVertical: space.s1 },
-  value: { textAlign: 'center', paddingVertical: space.s2 },
+  share: { flexGrow: 1 },
+  band: { paddingVertical: space.s1, paddingHorizontal: space.s2 },
+  value: { textAlign: 'center', paddingVertical: space.s2, paddingHorizontal: space.s2 },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
   key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
