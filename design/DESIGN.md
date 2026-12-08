@@ -790,8 +790,7 @@ is ready, and nothing waits on it.
 ## 11. Components
 
 Each lives in `src/ui` and takes only tokens. Every component has light, dark, pressed, disabled (where it applies),
-largest-font and long-text states. In development builds, Home links to a component gallery (`/dev/components`) that shows
-every state with real pack words, in light and dark.
+largest-font and long-text states.
 
 - **ThemedText:** every piece of text, in one type-scale style and one palette color. Nothing sets `fontFamily` or a size
   by hand.

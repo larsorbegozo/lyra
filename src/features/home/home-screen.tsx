@@ -15,7 +15,6 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
-import { Button } from '@/ui/button';
 import { GoalProgress } from '@/ui/goal-progress';
 import { KeyChip } from '@/ui/key-chip';
 import { StreakChip } from '@/ui/streak-chip';
@@ -170,12 +169,9 @@ function HomeContent() {
       )}
 
       {__DEV__ && (
-        <View style={styles.dev}>
-          <Button variant="ghost" label={t('dev.open')} onPress={() => router.push('/dev/components')} />
-          <ThemedText variant="caption" color="textMuted">
-            {t('home.startedIn', { ms: startupMs })}
-          </ThemedText>
-        </View>
+        <ThemedText variant="caption" color="textMuted" style={styles.dev}>
+          {t('home.startedIn', { ms: startupMs })}
+        </ThemedText>
       )}
     </HomeFrame>
   );
@@ -188,5 +184,5 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2, marginStart: 'auto' },
   learn: { gap: space.s3 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
-  dev: { alignItems: 'center', gap: space.s1 },
+  dev: { textAlign: 'center' },
 });
