@@ -1925,7 +1925,9 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   the group's screen (§9, Inside a group). At its left edge, a blob 88dp wide with a soft curved right edge and a fainter
   echo of that edge, filled with the category's **blob gradient** (§2), a few faint points of light on it (round, never
   the four-pointed star that means a word; placed by hand so none touch, and still) and the group's icon in `onBlob`.
-  On a started group the echo pulses outward from under the blob (the ambient pulse, §6; Lars, 8 December 2026). Then the name (up to three lines, never cut
+  On a started group the echo pulses outward from under the blob (Lars, 8 December 2026). The echo is a drawing of its
+  own that the pulse only slides, never redraws, so it has no frame watchdog and does not stop on a slow second (it still
+  did on the A22 in a release build when it had one). Then the name (up to three lines, never cut
   inside a word), with "23 de 40" under it once started. At the right, one short pill per part, filled with the
   category's `fill` for an open part and `border` for a closed one, with "Para repasar: 3" above them when words are due.
 - **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card keeps its own color and words

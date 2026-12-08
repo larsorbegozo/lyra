@@ -2,13 +2,11 @@ import { Canvas, Circle, Group, LinearGradient, Path, vec } from '@shopify/react
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
-import { useDerivedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { GroupIconShape } from '@/ui/group-icon';
 import { categoryKeyOf, useTheme } from '@/ui/theme';
-import { PULSE_LOW, useAmbientPulse } from '@/ui/use-ambient-pulse';
-
-import { useSettledInView } from './use-settled-in-view';
+import { PULSE_LOW, usePulse } from '@/ui/use-ambient-pulse';
 
 /**
  * The points of light on a started group's blob: few, faint and round (a four-pointed star means a word, §5). Placed by
@@ -28,13 +26,13 @@ const ECHO_REACH = 7;
 const ECHO_OPACITY = 0.32;
 
 /** The blob's outline, `width` × `height`: straight on the left, its right edge a soft bulge out past the middle. */
-function blobPath(width: number, height: number, reach = 0) {
+function blobPath(width: number, height: number, reach = 0, from = 0) {
   const w = width - ECHO_REACH + reach;
   return [
-    `M0 0 H${w * 0.62}`,
+    `M${from} 0 H${w * 0.62}`,
     `C${w * 0.84} 0 ${w} ${height * 0.3} ${w} ${height * 0.55}`,
     `C${w} ${height * 0.8} ${w * 0.86} ${height} ${w * 0.7} ${height}`,
-    'H0 Z',
+    `H${from} Z`,
   ].join(' ');
 }
 
@@ -66,10 +64,11 @@ export function GroupBlob({
   const look = category[categoryKeyOf(color)];
   const width = size.groupBlob;
   const [height, setHeight] = useState<number>(size.groupCardMin);
-  const settled = useSettledInView();
-  const pulse = useAmbientPulse(started && settled);
+  const pulse = usePulse(started);
   // At full strength the echo reaches all the way out; at the pulse's low it has drawn back under the blob.
-  const echo = useDerivedValue(() => [{ translateX: ((pulse.get() - 1) / (1 - PULSE_LOW)) * ECHO_REACH }]);
+  const echo = useAnimatedStyle(() => ({
+    transform: [{ translateX: ((pulse.get() - 1) / (1 - PULSE_LOW)) * ECHO_REACH }],
+  }));
   const iconSide = size.groupIcon;
   const iconAt = { x: width * 0.42 - iconSide / 2, y: (height - iconSide) / 2 };
 
@@ -81,15 +80,21 @@ export function GroupBlob({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
+      {started && (
+        // A canvas of its own, drawn once: the pulse only slides it. It starts past the card's rounded corner, under
+        // the blob, so sliding never shows it there.
+        <Animated.View style={[StyleSheet.absoluteFill, styles.echo, echo]}>
+          <Canvas style={StyleSheet.absoluteFill}>
+            <Path path={blobPath(width, height, ECHO_REACH, corner)}>
+              <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
+            </Path>
+          </Canvas>
+        </Animated.View>
+      )}
       <Canvas style={StyleSheet.absoluteFill}>
         <Group clip={leftSide(width, height, corner)}>
           {started ? (
             <>
-              <Group transform={echo} opacity={ECHO_OPACITY}>
-                <Path path={blobPath(width, height, ECHO_REACH)}>
-                  <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
-                </Path>
-              </Group>
               <Path path={blobPath(width, height)}>
                 <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
               </Path>
@@ -119,4 +124,5 @@ export function GroupBlob({
 
 const styles = StyleSheet.create({
   blob: { alignSelf: 'stretch' },
+  echo: { opacity: ECHO_OPACITY },
 });
