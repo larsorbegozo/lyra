@@ -389,7 +389,8 @@ When a screen's content is ready, its blocks arrive one after another instead of
   don't, the change doesn't ship.
 - **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
   (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
-  its still final state for the rest of that screen visit.
+  its still final state for the rest of that screen visit. **Palabras is the exception** (Lars, 8 December 2026, after the
+  cards' animation stayed still on the A22): it tries again after 4 s, then twice as long each time, up to every 30 s.
 - **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
 - A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
 - Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
