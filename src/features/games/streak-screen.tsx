@@ -6,8 +6,10 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { flameLevel } from '@/core/stats';
+import { STREAK_POSE } from '@/features/lyra/session-moment';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
+import { MascotSlot } from '@/ui/mascot-slot';
 import { NightScreen } from '@/ui/night-screen';
 import { StreakFlame } from '@/ui/streak-flame';
 import { screenGutter, space, tabularNumbers } from '@/ui/theme';
@@ -31,7 +33,7 @@ interface StreakScreenProps {
 
 /**
  * The streak screen (design/DESIGN.md §14, Session results): the first finished session of a day gets a screen of its own
- * with the streak's flame, the days counting up and the week. A night screen.
+ * with the streak's flame, Lyra's head beside it, the days counting up and the week. A night screen.
  */
 export function StreakScreen({ day: { streak, week }, offer, onContinue }: StreakScreenProps) {
   const { t, i18n } = useTranslation();
@@ -65,7 +67,12 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             })}
             style={styles.block}
           >
-            <StreakFlame level={flameLevel(streak.days)} burst={streak.kind === 'milestone'} size={FLAME_SIZE} />
+            <View style={styles.hero}>
+              <StreakFlame level={flameLevel(streak.days)} burst={streak.kind === 'milestone'} size={FLAME_SIZE} />
+              <View style={styles.mascot}>
+                <MascotSlot size="lg" avatar pose={STREAK_POSE[streak.kind]} />
+              </View>
+            </View>
             <Animated.View style={style}>
               <ThemedText variant="wordHero" style={[styles.centered, tabularNumbers]}>
                 {new Intl.NumberFormat(i18n.language).format(shown)}
@@ -81,7 +88,7 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             </View>
             {line !== null && (
               <ThemedText variant="body" color="textMuted" style={styles.centered}>
-                {line}
+                {t('home.lyra.said', { line })}
               </ThemedText>
             )}
           </View>
@@ -100,6 +107,9 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, justifyContent: 'center', gap: space.s6, paddingHorizontal: screenGutter },
   block: { alignItems: 'center', gap: space.s2 },
   centered: { textAlign: 'center' },
+  hero: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  // Over the empty room of both canvases, so her head sits at the flame's lower right and the pair reads as centered.
+  mascot: { marginLeft: -(space.s10 * 2), marginRight: space.s4, marginBottom: -space.s4 },
   week: { alignSelf: 'stretch', marginTop: space.s4 },
   footer: { paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

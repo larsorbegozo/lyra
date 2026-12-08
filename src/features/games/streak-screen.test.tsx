@@ -31,9 +31,9 @@ describe('StreakScreen', () => {
 
   it('gives a milestone and a fresh start a line of their own', async () => {
     await show(day({ kind: 'milestone', days: 7 }));
-    expect(screen.getByText('7 días seguidos. Esto ya es un hábito.', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('“7 días seguidos. Esto ya es un hábito.”', { includeHiddenElements: true })).toBeTruthy();
     await show(day({ kind: 'again', days: 1, best: 23 }));
-    expect(screen.getByText('Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('“Día 1 otra vez. Tu mejor marca, 23 días, sigue ahí.”', { includeHiddenElements: true })).toBeTruthy();
   });
 
   it('shows the count of the day before at first, and then today\'s', async () => {
