@@ -18,8 +18,11 @@ const Root = () => (
 const Home = () => <Text>{`home ${use(ArrivalWait)}`}</Text>;
 const Other = () => <Text>{`other ${use(ArrivalWait)}`}</Text>;
 
+const Third = () => <Text>{`third`}</Text>;
+
 const open = async () => {
-  await renderRouter({ _layout: Root, index: Home, other: movingScreen(Other) as () => ReturnType<typeof Other> });
+  const route = (Screen: () => ReturnType<typeof Other>) => movingScreen(Screen) as () => ReturnType<typeof Other>;
+  await renderRouter({ _layout: Root, index: Home, other: route(Other), third: route(Third) });
   await act(async () => router.push('/other' as Href));
   await act(async () => {
     jest.runAllTimers();
@@ -38,6 +41,13 @@ describe('a screen that opens over another', () => {
     await act(async () => {
       jest.runAllTimers();
     });
+    expect(screen.queryByText(/other/)).toBeNull();
+  });
+
+  it('is replaced at once, as spending a key does', async () => {
+    await open();
+    await act(async () => router.replace('/third' as Href));
+    expect(screen.getByText('third')).toBeTruthy();
     expect(screen.queryByText(/other/)).toBeNull();
   });
 

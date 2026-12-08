@@ -7,7 +7,7 @@ import type { NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { homeTopSpace, screenGutter, space, useTheme } from '@/ui/theme';
 
 import { Horizon } from './horizon';
 
@@ -31,7 +31,7 @@ export function HomeFrame({ night, children }: HomeFrameProps) {
   const focused = useIsFocused();
   const depth = useRef(Infinity);
   // The screen's top padding, which the band reaches back over.
-  const top = insets.top + space.s6;
+  const top = insets.top + homeTopSpace;
   // State changes only when the scroll crosses the horizon.
   const [belowHorizon, setBelowHorizon] = useState(false);
   const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) =>

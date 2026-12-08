@@ -9,6 +9,9 @@ export const space = { s0: 0, s1: 4, s2: 8, s3: 12, s4: 16, s5: 20, s6: 24, s7: 
 /** Side gutter of a screen. */
 export const screenGutter = space.s5;
 
+/** Between the status bar and Home's top row. Perfil grows from the avatar there, so it needs it too. */
+export const homeTopSpace = space.s6;
+
 export const radius = { sm: 8, md: 12, lg: 16, tile: 22, xl: 24, pill: 999 } as const;
 
 export const size = {

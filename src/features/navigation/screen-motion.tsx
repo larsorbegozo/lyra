@@ -15,7 +15,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
-import { duration, ease, screenGutter, space, useTheme } from '@/ui/theme';
+import { duration, ease, homeTopSpace, screenGutter, useTheme } from '@/ui/theme';
 
 /** The routes that show a sheet over the screen below rather than a screen of their own. */
 const SHEETS = new Set(['languages', 'edit-profile']);
@@ -37,11 +37,30 @@ interface Leg {
  */
 const MOTIONS = {
   /** A step further into what the learner was reading. */
-  step: { enterMs: duration.screen, enterCurve: ease.standard, solidAt: 2, exit: { ms: duration.base, curve: ease.standard }, x: 0.25, y: 0, scale: 1 },
+  step: {
+    enter: { ms: duration.screen, curve: ease.standard },
+    exit: { ms: duration.base, curve: ease.standard },
+    from: { x: 0.25, y: 0, scale: 1 },
+    solidAt: 2,
+    fromAvatar: false,
+  },
   /** Perfil: it grows out of the avatar that opens it, as a round bubble that squares off as it fills the screen. */
-  avatar: { enterMs: duration.slow, enterCurve: ease.grow, solidAt: 5, exit: { ms: duration.base, curve: ease.standard }, x: 0, y: 0, scale: 0.1 },
+  avatar: {
+    enter: { ms: duration.slow, curve: ease.grow },
+    exit: { ms: duration.base, curve: ease.standard },
+    from: { x: 0, y: 0, scale: 0.1 },
+    // Solid sooner: the bubble has to be seen while it is small.
+    solidAt: 5,
+    fromAvatar: true,
+  },
   /** Starting to do something. */
-  activity: { enterMs: duration.slow, enterCurve: ease.standard, solidAt: 2, exit: { ms: duration.base, curve: ease.exit }, x: 0, y: 0.12, scale: 0.96 },
+  activity: {
+    enter: { ms: duration.slow, curve: ease.standard },
+    exit: { ms: duration.base, curve: ease.exit },
+    from: { x: 0, y: 0.12, scale: 0.96 },
+    solidAt: 2,
+    fromAvatar: false,
+  },
 };
 
 export type ScreenKind = keyof typeof MOTIONS;
@@ -74,9 +93,6 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
   const remove = useRef<() => void>(() => {});
   const away = useSharedValue(enter === undefined ? 0 : 1);
 
-  const enterMs = enter?.ms;
-  const enterCurve = enter?.curve;
-
   const timing = useCallback(
     (ms: number, [x1, y1, x2, y2]: Curve) =>
       reduceMotion
@@ -86,8 +102,8 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
   );
 
   useEffect(() => {
-    if (enterMs !== undefined) away.set(withTiming(0, timing(enterMs, enterCurve ?? ease.standard)));
-  }, [away, enterMs, enterCurve, timing]);
+    if (enter !== undefined) away.set(withTiming(0, timing(enter.ms, enter.curve)));
+  }, [away, enter, timing]);
 
   usePreventRemove(phase !== 'gone', ({ data, repeat }) => {
     if (phase !== 'open') return;
@@ -121,7 +137,7 @@ function useAvatarPoint(): [number, number, number] {
   const insets = useSafeAreaInsets();
   const { size } = useTheme();
   const inset = screenGutter + size.touchMin / 2;
-  return [I18nManager.isRTL ? inset : width - inset, insets.top + space.s6 + size.touchMin / 2, 0];
+  return [I18nManager.isRTL ? inset : width - inset, insets.top + homeTopSpace + size.touchMin / 2, 0];
 }
 
 /**
@@ -133,8 +149,7 @@ function useAvatarPoint(): [number, number, number] {
  * the stack for a `usePreventRemove` called from inside that screen.
  */
 export function movingScreen<Props extends object>(Screen: ComponentType<Props>, kind: ScreenKind = 'step') {
-  const { enterMs, enterCurve, solidAt, exit, x, y, scale } = MOTIONS[kind];
-  const enter = { ms: enterMs, curve: enterCurve };
+  const { enter, exit, from, solidAt, fromAvatar } = MOTIONS[kind];
   return function MovingScreen(props: Props) {
     const { colors } = useTheme();
     const reduceMotion = useReducedMotion();
@@ -148,14 +163,13 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
       const gone = away.get();
       if (reduceMotion) return { opacity: 1 - gone };
       return {
-        // Solid early (`solidAt` 2 is halfway), so the two screens are not read through each other for long. Perfil is
-        // solid sooner still: its bubble has to be seen while it is small.
+        // Solid early (`solidAt` 2 is halfway), so the two screens are not read through each other for long.
         opacity: Math.min(1, (1 - gone) * solidAt),
-        borderRadius: kind === 'avatar' ? (gone * width) / 2 : 0,
+        borderRadius: fromAvatar ? (gone * width) / 2 : 0,
         transform: [
-          { translateX: gone * x * width },
-          { translateY: gone * y * height },
-          { scale: 1 - gone * (1 - scale) },
+          { translateX: gone * from.x * width },
+          { translateY: gone * from.y * height },
+          { scale: 1 - gone * (1 - from.scale) },
         ],
       };
     });
@@ -164,7 +178,7 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
         style={[
           styles.screen,
           { backgroundColor: colors.background },
-          kind === 'avatar' && { transformOrigin: avatar },
+          fromAvatar && { transformOrigin: avatar },
           style,
         ]}
       >
