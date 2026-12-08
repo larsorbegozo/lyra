@@ -170,11 +170,3 @@ export function activityCalendar(
     }),
   );
 }
-
-/** How strongly a day is drawn on the calendar: 0 none, 1 a few answers, 2 a good session, 3 a long one. */
-export function activityLevel(count: number): 0 | 1 | 2 | 3 {
-  if (count <= 0) return 0;
-  if (count < 10) return 1;
-  if (count < 20) return 2;
-  return 3;
-}

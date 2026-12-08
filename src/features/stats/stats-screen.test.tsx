@@ -63,31 +63,30 @@ async function show(db: SqlDatabase) {
 }
 
 describe('StatsScreen', () => {
-  it('counts the words by state, and invites a first session when nothing was answered', async () => {
+  it('invites a first session when nothing was answered, over the words by state', async () => {
     await show(await database([]));
-    expect(await screen.findByText(`${packSize} palabras`)).toBeOnTheScreen();
+    expect(await screen.findByText(/Todavía no has respondido nada/)).toBeOnTheScreen();
+    expect(screen.getByText('palabras que ya sabes')).toBeOnTheScreen();
     expect(screen.getByText('Nueva')).toBeOnTheScreen();
-    expect(screen.getByText(String(packSize))).toBeOnTheScreen();
-    expect(screen.getByText(/Todavía no has respondido nada/)).toBeOnTheScreen();
-    expect(screen.queryByText('Racha actual')).toBeNull();
+    expect(screen.getByText(new Intl.NumberFormat('es').format(packSize))).toBeOnTheScreen();
+    expect(screen.queryByText('Esta semana')).toBeNull();
   });
 
-  it('shows accuracy from the first tries, no retention yet, today as a one-day streak and a calendar', async () => {
+  it('shows a one-day streak, the week, accuracy from the first tries and no retention yet', async () => {
     await show(await database([true, true, true, false]));
     expect(await screen.findByText('75 %', { exact: false })).toBeOnTheScreen();
     expect(screen.getByText('3 de 4 respuestas, a la primera')).toBeOnTheScreen();
     expect(screen.getAllByText('—').length).toBeGreaterThan(0); // no word seen twice: retention is unknown, not 0 %
-    expect(screen.getAllByText('1 día')).toHaveLength(2);
-    expect(
-      screen.getByRole('image', { name: 'Actividad de las últimas 12 semanas: 1 día con respuestas' }),
-    ).toBeOnTheScreen();
+    expect(screen.getByText('1 día')).toBeOnTheScreen();
+    expect(screen.getByText('Mejor: 1 día')).toBeOnTheScreen();
+    expect(screen.getByText('4 respuestas')).toBeOnTheScreen();
     expect(screen.getByText('Aprendiendo')).toBeOnTheScreen();
   });
 
   it('counts no streak day for answers of a session that was not finished', async () => {
     await show(await database([true, true], false));
-    expect(await screen.findByText('Racha actual')).toBeOnTheScreen();
-    expect(screen.getAllByText('0 días')).toHaveLength(2);
+    expect(await screen.findByText('0 días')).toBeOnTheScreen();
+    expect(screen.getByText('Mejor: 0 días')).toBeOnTheScreen();
   });
 
   it('closes back to Home', async () => {

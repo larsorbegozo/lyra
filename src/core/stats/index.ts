@@ -2,7 +2,6 @@ export {
   accuracy,
   activityByDate,
   activityCalendar,
-  activityLevel,
   countByState,
   DAILY_GOALS,
   DEFAULT_DAILY_GOAL,

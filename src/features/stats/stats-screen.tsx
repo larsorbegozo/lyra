@@ -3,37 +3,42 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { WORD_STATES } from '@/core/learning';
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
 import { Card } from '@/ui/card';
 import { ScreenHeader } from '@/ui/screen-header';
-import { StateBadge } from '@/ui/state-badge';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { Flame } from '@/ui/icon';
+import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { ActivityCalendar, CALENDAR_WEEKS } from './activity-calendar';
 import { useStats } from './use-stats';
+import { WeekCard } from './week-card';
+import { WordsCard } from './words-card';
 
-/** One figure: a big number, what it measures, and (when it is not obvious) how it is worked out. */
-function Figure({ value, label, note }: { value: string; label: string; note?: string }) {
+/** At least this wide, in dp, so at large text sizes the two figures stack instead of squeezing. */
+const FIGURE_BASIS = 140;
+
+/** One figure on its own card: a big number, what it measures and how it is worked out. */
+function Figure({ value, label, note }: { value: string; label: string; note: string }) {
+  const { colors, elevation, radius } = useTheme();
   return (
-    <View style={styles.figure}>
+    <View
+      accessible
+      style={[styles.figure, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}
+    >
       <ThemedText variant="display">{value}</ThemedText>
       <ThemedText variant="bodyStrong">{label}</ThemedText>
-      {note !== undefined && (
-        <ThemedText variant="caption" color="textMuted">
-          {note}
-        </ThemedText>
-      )}
+      <ThemedText variant="caption" color="textMuted">
+        {note}
+      </ThemedText>
     </View>
   );
 }
 
 /**
- * Stats (design/DESIGN.md §14, Profile): words by state, how often the learner is right, how often they remember a word
- * they had seen, their streak and a calendar of the last weeks. All of it is derived from the answers on this phone.
+ * Stats (design/DESIGN.md §14, Profile): the streak, this week's answers, how often the learner is right and remembers a
+ * word they had seen, and the words they know. All of it is derived from the answers on this phone.
  */
 export function StatsScreen() {
   const { t, i18n } = useTranslation();
@@ -58,48 +63,47 @@ export function StatsScreen() {
         {loaded.status === 'failed' && <ThemedText variant="body">{t('stats.failed')}</ThemedText>}
         {stats !== null && (
           <>
-            <Arrive index={0}>
-              <Card title={t('stats.words', { count: stats.totalWords })}>
-                {WORD_STATES.map((state) => (
-                  <View key={state} style={styles.stateRow}>
-                    <StateBadge state={state} />
-                    <ThemedText variant="bodyStrong">{stats.words[state]}</ThemedText>
-                  </View>
-                ))}
-              </Card>
-            </Arrive>
-
             {stats.answers === 0 ? (
-              <Arrive index={1}>
-                <ThemedText variant="body" color="textMuted">
-                  {t('stats.empty')}
-                </ThemedText>
-              </Arrive>
+              <>
+                <Arrive index={0}>
+                  <ThemedText variant="body" color="textMuted">
+                    {t('stats.empty')}
+                  </ThemedText>
+                </Arrive>
+                <Arrive index={1}>
+                  <WordsCard words={stats.words} />
+                </Arrive>
+              </>
             ) : (
               <>
+                <Arrive index={0}>
+                  <Card title={t('stats.streak')}>
+                    <View accessible style={styles.streak}>
+                      <View style={styles.streakText}>
+                        <ThemedText variant="display">{t('stats.days', { count: stats.streaks.current })}</ThemedText>
+                        <ThemedText variant="body" color="textMuted">
+                          {t('stats.bestStreak', { count: stats.streaks.best })}
+                        </ThemedText>
+                      </View>
+                      <Flame lit={stats.streaks.current > 0} size={size.iconLg} />
+                    </View>
+                  </Card>
+                </Arrive>
                 <Arrive index={1}>
-                  <Card title={t('stats.answers')}>
+                  <WeekCard activity={stats.activity} today={stats.today} />
+                </Arrive>
+                <Arrive index={2}>
+                  <View style={styles.figures}>
                     <Figure
                       value={rate(stats.accuracy)}
                       label={t('stats.accuracy')}
                       note={t('stats.accuracyNote', { correct: stats.accuracy.correct, total: stats.accuracy.total })}
                     />
                     <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} />
-                  </Card>
-                </Arrive>
-                <Arrive index={2}>
-                  <Card title={t('stats.streak')}>
-                    <Figure value={t('stats.days', { count: stats.streaks.current })} label={t('stats.currentStreak')} />
-                    <Figure value={t('stats.days', { count: stats.streaks.best })} label={t('stats.bestStreak')} />
-                  </Card>
+                  </View>
                 </Arrive>
                 <Arrive index={3}>
-                  <Card title={t('stats.activity')}>
-                    <ActivityCalendar activity={stats.activity} today={stats.today} />
-                    <ThemedText variant="caption" color="textMuted">
-                      {t('stats.activityNote', { weeks: CALENDAR_WEEKS })}
-                    </ThemedText>
-                  </Card>
+                  <WordsCard words={stats.words} />
                 </Arrive>
               </>
             )}
@@ -112,15 +116,9 @@ export function StatsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.s3,
-    paddingHorizontal: screenGutter,
-    paddingTop: space.s4,
-  },
-  title: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  stateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 32 },
-  figure: { gap: space.s1 },
+  figures: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s4 },
+  figure: { flexGrow: 1, flexBasis: FIGURE_BASIS, gap: space.s1, padding: space.s4 },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
+  streakText: { flex: 1, gap: space.s1 },
 });

@@ -1964,25 +1964,26 @@ Dominada (stability from 60 days). With the scheduler as it is, a word answered 
 after two reviews and Dominada after four. A forgotten word falls back to Aprendiendo while it is relearned. Stability is
 the days until the chance of recalling the word falls to 90%.
 
-**Phase 5 Stats (built 25 November 2026; the Home avatar, settings and account join the Profile later):** reached from an
-"Estadísticas" button in Perfil, or the streak on Home (§13). Cards, top to bottom, each derived from review events and cards (never stored):
+**Stats (built 25 November 2026, redesigned 8 December 2026):** reached from an "Estadísticas" button in Perfil, or the
+streak on Home (§13). Cards, top to bottom, each derived from review events and cards (never stored):
 
-- **Palabras:** how many words are in each state (§9), with the `StateBadge`.
-- **Respuestas:** *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
+- **Racha:** the current streak, large, and the best one under it, by the learner's local date, with the same rule as
+  Home's `StreakChip` (Home, "Racha y meta diaria": a day counts when a session was finished). The flame is lit while a
+  streak is alive. No loss copy (🔒 principle 7).
+- **Esta semana:** every answer of this week, a bar per day from Monday against the week's busiest day, and the total. It
+  shows effort, not the streak. A screen reader hears the total, not seven bars.
+- **Two figures side by side**, stacking at large text: *Aciertos* (right answers over all answers; only the first attempt at a word in a session is stored, so
   these are first tries) and *Recuerdo* (retention: of the answers to a word already seen before, how many were right; a
   first meeting is left out because it cannot be remembered). A figure with nothing to divide shows "—", never 0 %.
-- **Constancia:** the current streak and the best streak, by the learner's local date, with the same rule as Home's
-  `StreakChip` (Home, "Racha y meta diaria": a day counts when a session was finished; changed from "a day with an
-  answer" by Lars, 27 November 2026, so the two screens never disagree). Neutral, no flame and no loss copy (🔒
-  principle 7). The Actividad calendar still counts every answer: it shows effort, not the streak.
-- **Actividad:** a calendar of the last 12 weeks, one square per local day, a column per week (Monday at the top), in four
-  strengths of `primary` (none, 1–9, 10–19, 20 or more answers). A screen reader hears one sentence, not 84 squares.
+- **Tus palabras:** the words the learner knows (Familiar and Dominada, as in Perfil), large, a bar of the whole pack in
+  the state colors, and how many words are in each state (§9), most known first, with the `StateBadge`.
 
-With no answers yet, only the word counts and an invitation to start a session show.
+With no answers yet, only an invitation to start a session and the word card show. The 12-week activity calendar was
+removed on 8 December 2026.
 
 ### Profile (from the Home avatar)
 
-Stats (words by state, accuracy, retention, activity calendar by local date, best streak), settings (session size, theme,
+Stats (words by state, accuracy, retention, this week's answers, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
 
 **Built with the tab bar (29 November 2026):** Perfil opens from the avatar beside Home's brand: a `ScreenHeader` and
@@ -2005,7 +2006,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   least `listRowMin` (56) tall: a 32dp tile with an icon in a category `tile` tone (`onTile` icon), the title in
   `bodyStrong`, an optional `caption` note, and on the right a switch, a `SegmentedControl`, a value or a chevron. Rows
   with a switch toggle on the whole row. The tile tones are decoration only and never carry meaning on their own.
-  1. A card of one row: **Estadísticas**, with "Aciertos, recuerdo y actividad" as its note (`/stats`). The note is fixed
+  1. A card of one row: **Estadísticas**, with "Racha, aciertos y tus palabras" as its note (`/stats`). The note is fixed
      text: showing the accuracy here would read every answer ever given each time Perfil opens.
   2. **Estudio:** Meta diaria (the 10/20/30/50 `SegmentedControl` under the row's line), Recordatorio (the switch, with its
      permission, time and refused-permission states exactly as in Recordatorio diario below, expanding under the row),
