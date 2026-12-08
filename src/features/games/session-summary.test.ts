@@ -36,12 +36,7 @@ function skyOf(
 describe('summarizeSession', () => {
   it('counts a word of a closed part (a quick check) in the gains', () => {
     const summary = summarizeSession(skyOf([], 0, [], [['z', 'new']]), skyOf([], 0, [], [['z', 'learning']]), ['z']);
-    expect(summary).toEqual({ newWords: 1, movedUp: 0, sky: null, keysEarned: 0, firstKey: false });
-  });
-
-  it('lights every star of a part opened since the session began', () => {
-    const summary = summarizeSession(skyOf([]), skyOf([[['a', 'learning']]]), ['a']);
-    expect(summary.sky?.steps.map((step) => step.id)).toEqual(['a']);
+    expect(summary).toEqual({ newWords: 1, movedUp: 0, toKey: null, keysEarned: 0, firstKey: false });
   });
 
   const before = skyOf([
@@ -65,25 +60,21 @@ describe('summarizeSession', () => {
     [[['a', 'b']]],
   );
 
-  it('counts the new words and the known words that moved up, and picks the part it brightened', () => {
-    const summary = summarizeSession(before, after, ['b', 'a']);
+  /** Both parts with their key progress told apart by `done`. */
+  const marked = (sky: PartsSky): PartsSky => ({
+    ...sky,
+    parts: sky.parts.map((part) => ({ ...part, toKey: { done: part.number, needed: 20, waiting: 0 } })),
+  });
+
+  it('counts the new words and the known words that moved up, and takes the key of the part it brightened', () => {
+    const summary = summarizeSession(before, marked(after), ['b', 'a']);
     expect(summary.newWords).toBe(1);
     expect(summary.movedUp).toBe(1);
-    expect(summary.sky?.part.number).toBe(1);
-    expect(summary.sky?.steps.map((step) => [step.id, step.from.state, step.to.state])).toEqual([
-      ['b', 'new', 'learning'],
-      ['a', 'learning', 'familiar'],
-    ]);
+    expect(summary.toKey?.done).toBe(1);
   });
 
-  it('shows the part being studied, with nothing to light, after a session that brightened nothing', () => {
-    const summary = summarizeSession(before, before, ['d']);
-    expect(summary.sky?.part.number).toBe(1);
-    expect(summary.sky?.steps).toEqual([]);
-  });
-
-  it('has no sky when no part is open', () => {
-    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, sky: null, keysEarned: 0, firstKey: false });
+  it('has no key progress when no part is open', () => {
+    expect(summarizeSession(skyOf([]), skyOf([]), [])).toEqual({ newWords: 0, movedUp: 0, toKey: null, keysEarned: 0, firstKey: false });
   });
 
   it('counts the keys the session earned, and none when it earned none', () => {
@@ -99,10 +90,10 @@ describe('summarizeSession', () => {
     expect(summarizeSession(sky(0, 1), sky(1, 2), ['a']).firstKey).toBe(false);
   });
 
-  it('can show the part of a word asked when nothing brightened, as a Repaso does', () => {
-    const sky = skyOf([[['a', 'learning']], [['b', 'learning']]]);
+  it('can take the part of a word asked when nothing brightened, as a Repaso does', () => {
+    const sky = marked(skyOf([[['a', 'learning']], [['b', 'learning']]]));
     const focused = focusOnWord(sky, 'b');
-    expect(summarizeSession(focused, focused, ['b']).sky?.part.number).toBe(2);
+    expect(summarizeSession(focused, focused, ['b']).toKey?.done).toBe(2);
     expect(focusOnWord(sky, 'not-open')).toBe(sky);
     expect(focusOnWord(sky, undefined)).toBe(sky);
   });

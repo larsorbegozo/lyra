@@ -65,7 +65,7 @@ const RIM_SCALE = 1.04;
 const RIM_BLUR = 2.5;
 const RIM_OPACITY = 0.75;
 const UNDER_CENTER_Y = 0.78;
-const UNDER_RADIUS = 0.3;
+const UNDER_RADIUS = 0.22;
 const UNDER_PEAK = 0.55;
 /** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
 const NECK_MASK = alphaStops([

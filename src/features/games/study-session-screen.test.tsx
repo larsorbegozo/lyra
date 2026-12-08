@@ -18,7 +18,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
-import { FIRST_LESSON_PART, firstTaughtWord } from './test-first-lesson';
+import { firstTaughtWord } from './test-first-lesson';
 import type { SessionPlan } from './session-runner';
 import type { GuidedSession } from './study-session-screen';
 import { shownTerm } from '@/features/vocabulary/word-text';
@@ -130,13 +130,7 @@ describe('StudySessionScreen', () => {
     expect(await screen.findByLabelText(/^Logro\. /)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     // Then the summary. Every word of this first session was new; it shows the part being studied, its stars lit.
-    const firstPart = FIRST_LESSON_PART;
     expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
-    expect(
-      screen.getByRole('image', {
-        name: new RegExp(`^${firstPart.groupTitle}, parte ${firstPart.number}: \\d+ de ${firstPart.wordIds.length} estrellas encendidas$`),
-      }),
-    ).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
     expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);

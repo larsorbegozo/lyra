@@ -1,35 +1,30 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { PartProgress } from '@/core/keys';
-import { PartChip } from '@/features/constellation/part-chip';
-import { partLabel } from '@/features/constellation/part-label';
 import { SessionLyra } from '@/features/lyra/session-lyra';
 import type { SessionAnswers } from '@/features/lyra/session-moment';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
-import { StripConstellation } from '@/ui/strip-constellation';
-import { radius, screenGutter, space, tabularNumbers, ThemeProvider, useTheme } from '@/ui/theme';
+import { NightScreen } from '@/ui/night-screen';
+import { radius, screenGutter, space, stackedFontScale, tabularNumbers, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
-import { useReveal } from '@/ui/use-reveal';
-
-import { KeyProgress } from '../groups/key-progress';
 
 import type { SessionSummary } from './session-summary';
 
 interface SessionResultsProps {
   /** "Sesión completa" or "Repaso completo". */
   title: string;
-  /** One caption under the heading, or null for none: what the session's answers did not count for. */
+  /** One caption under the title, or null for none: what the session's answers did not count for. */
   note: string | null;
   /** How the first attempts went, which is what Lyra reacts to. */
   answers: SessionAnswers;
-  /** Null when the sky could not be read: the summary then shows no constellation or gains from it. */
+  /** Null when what the session changed could not be read: the summary is then only Lyra. */
   summary: SessionSummary | null;
-  /** Something to offer under what was gained, such as the daily reminder, when no streak screen carried it. */
+  /** Something to offer under the stats, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
   /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
   onSpendKey?: () => void;
@@ -38,99 +33,116 @@ interface SessionResultsProps {
 }
 
 /**
- * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: Lyra, what was gained, the part's
- * constellation with the stars this session lit, a key if it earned one, and the
- * buttons pinned under it. What is zero is left out.
+ * The summary of a session (design/DESIGN.md §14, Session results), a night screen: the gain and Lyra's verdict, the
+ * stats as cards, a key if it earned one, and the buttons pinned under it. What is zero is left out.
  */
 export function SessionResults({ title, note, answers, summary, offer, onSpendKey, actions }: SessionResultsProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { reveal, skip } = useReveal(summary?.sky?.steps ?? []);
-  const part = summary?.sky?.part;
-  const gained = summary !== null && (summary.newWords > 0 || summary.movedUp > 0);
+  const newWords = summary?.newWords ?? 0;
+  const movedUp = summary?.movedUp ?? 0;
+  const toKey = summary?.toKey ?? null;
+  const gain =
+    newWords > 0
+      ? { count: newWords, label: t('study.newWordsTile', { count: newWords }) }
+      : movedUp > 0
+        ? { count: movedUp, label: t('study.movedUpTile', { count: movedUp }) }
+        : null;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top + space.s6 }]}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View>
-          {gained && (
-            <ThemedText variant="label" color="textMuted">
+    <NightScreen seed="results">
+      <View style={[styles.screen, { paddingTop: insets.top + space.s6 }]}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <View>
+            <ThemedText variant="label" color="textMuted" style={styles.centered}>
               {title}
             </ThemedText>
-          )}
-          <ThemedText variant="display" accessibilityRole="header">
-            {gained ? t('study.gainedToday') : title}
-          </ThemedText>
-          {note !== null && (
-            <ThemedText variant="caption" color="textMuted" style={styles.note}>
-              {note}
-            </ThemedText>
-          )}
-        </View>
-        <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} />
-        {summary !== null && gained && (
-          <View style={styles.tiles}>
-            {summary.newWords > 0 && (
-              <Tile count={summary.newWords} label={t('study.newWordsTile', { count: summary.newWords })} fill="primarySoft" ink="primaryText" />
-            )}
-            {summary.movedUp > 0 && (
-              <Tile count={summary.movedUp} label={t('study.movedUpTile', { count: summary.movedUp })} fill="surfaceSunken" ink="familiarText" />
+            {note !== null && (
+              <ThemedText variant="caption" color="textMuted" style={styles.centered}>
+                {note}
+              </ThemedText>
             )}
           </View>
-        )}
-        {part !== undefined && (
-          // The tap only skips the animation, which a screen reader does not need: it reads the finished sky's label.
-          <Pressable onPress={skip} accessible={false}>
-            {/* The sky is night in both modes. */}
-            <ThemeProvider scheme="dark">
-              <SkyCard>
-                <PartChip part={part} />
-                <StripConstellation large stars={part.stars} lines={part.lines} reveal={reveal} accessibilityLabel={partLabel(t, part)} />
-              </SkyCard>
-            </ThemeProvider>
-          </Pressable>
-        )}
-        {part?.toKey != null && <KeyProgressCard progress={part.toKey} />}
-        {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
-          <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
-        )}
-        {offer}
-      </ScrollView>
-      <View style={[styles.actions, { paddingBottom: insets.bottom + space.s3 }]}>{actions}</View>
-    </View>
+          <View style={styles.hero}>
+            <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} gain={gain} />
+          </View>
+          <View style={styles.bottom}>
+            <Stats newWords={newWords} movedUp={movedUp} toKey={toKey} />
+            {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
+              <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
+            )}
+            {offer}
+          </View>
+        </ScrollView>
+        <View style={[styles.actions, { paddingBottom: insets.bottom + space.s3 }]}>{actions}</View>
+      </View>
+    </NightScreen>
   );
 }
 
-/** What the session gained, as a number and what it counts. */
-function Tile({ count, label, fill, ink }: { count: number; label: string; fill: keyof Palette; ink: keyof Palette }) {
-  const { colors } = useTheme();
+/** The session's numbers side by side, one under the other at large text. */
+function Stats({ newWords, movedUp, toKey }: { newWords: number; movedUp: number; toKey: PartProgress | null }) {
+  const { t } = useTranslation();
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
+  if (newWords === 0 && movedUp === 0 && toKey === null) return null;
   return (
-    <View accessible accessibilityLabel={`${count} ${label}`} style={[styles.tile, { backgroundColor: colors[fill] }]}>
-      <ThemedText variant="heroNumber" color={ink} style={tabularNumbers}>
-        {count}
-      </ThemedText>
-      <ThemedText variant="label" color={ink}>
-        {label}
-      </ThemedText>
+    <View style={styles.stats}>
+      <View style={[styles.cards, stacked && styles.stacked]}>
+        {newWords > 0 && (
+          <StatCard
+            name={t('study.newStat')}
+            value={String(newWords)}
+            ink="primaryText"
+            spoken={`${newWords} ${t('study.newWordsTile', { count: newWords })}`}
+          />
+        )}
+        {movedUp > 0 && (
+          <StatCard
+            name={t('study.movedUpStat')}
+            value={String(movedUp)}
+            ink="familiarText"
+            spoken={`${movedUp} ${t('study.movedUpTile', { count: movedUp })}`}
+          />
+        )}
+        {toKey !== null && (
+          <StatCard
+            name={t('study.keyStat')}
+            value={t('study.keyStatValue', { done: toKey.done, total: toKey.needed })}
+            ink="starText"
+            spoken={t('group.keyProgress', { done: toKey.done, total: toKey.needed })}
+          />
+        )}
+      </View>
+      {toKey !== null && toKey.waiting > 0 && (
+        // Why today's right answers have not moved the key yet (design/DESIGN.md §9, "Why a key has not come").
+        <ThemedText variant="caption" color="textMuted" style={styles.centered}>
+          {t('group.waiting', { count: toKey.waiting })}
+        </ThemedText>
+      )}
     </View>
   );
 }
 
-/** How near the part just studied is to its key. */
-function KeyProgressCard({ progress }: { progress: PartProgress }) {
+/** One number under its name on a band of its color. */
+function StatCard({ name, value, ink, spoken }: { name: string; value: string; ink: keyof Palette; spoken: string }) {
   const { colors } = useTheme();
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   return (
-    <View style={[styles.progress, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <KeyProgress progress={progress} heading="bodyStrong" />
+    <View
+      accessible
+      accessibilityLabel={spoken}
+      style={[styles.card, !stacked && styles.share, { borderColor: colors[ink], backgroundColor: colors.surface }]}
+    >
+      <View style={[styles.band, { backgroundColor: colors[ink] }]}>
+        <ThemedText variant="label" color="sky" style={styles.centered}>
+          {name}
+        </ThemedText>
+      </View>
+      <ThemedText variant="title" color={ink} style={[styles.value, tabularNumbers]}>
+        {value}
+      </ThemedText>
     </View>
   );
-}
-
-/** The night sky the constellation sits on. */
-function SkyCard({ children }: { children: ReactNode }) {
-  const { colors } = useTheme();
-  return <View style={[styles.sky, { backgroundColor: colors.sky }]}>{children}</View>;
 }
 
 /** A key the session earned, and the way to spend it (design/DESIGN.md §9, "Spending a key"). */
@@ -155,12 +167,17 @@ function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingBottom: space.s4 },
-  note: { marginTop: space.s1 },
-  tiles: { flexDirection: 'row', gap: space.s2 },
-  tile: { flex: 1, gap: space.s1, padding: space.s4, borderRadius: radius.lg },
-  progress: { gap: space.s2, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
-  sky: { gap: space.s2, padding: space.s2, borderRadius: radius.lg },
+  content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
+  centered: { textAlign: 'center' },
+  hero: { flexGrow: 1, justifyContent: 'center' },
+  bottom: { gap: space.s4 },
+  stats: { gap: space.s2 },
+  cards: { flexDirection: 'row', gap: space.s2 },
+  stacked: { flexDirection: 'column' },
+  card: { borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
+  share: { flex: 1 },
+  band: { paddingVertical: space.s1 },
+  value: { textAlign: 'center', paddingVertical: space.s2 },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
   key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
   keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
