@@ -43,7 +43,7 @@ const GOLD_FROM = 0.3;
 const FADE_STEPS = 12;
 /** The glint: its width as a share of the card, how long it takes to cross and how long it rests. */
 const GLINT_WIDTH = 0.22;
-const GLINT_MS = 1400;
+const GLINT_MS = 1800;
 const REST_MS = 2400;
 const GLINT_OPACITY = 0.4;
 const SKEW = -0.3;
@@ -116,6 +116,7 @@ function Twinkle({
   scale,
   phase,
   clock,
+  stopped,
   color,
 }: {
   x: number;
@@ -123,10 +124,12 @@ function Twinkle({
   scale: number;
   phase: number;
   clock: SharedValue<number>;
+  stopped: SharedValue<boolean>;
   color: string;
 }) {
-  // From nothing to full and back once a cycle; at rest (clock at 0) the first is dark and the others partly lit.
-  const light = useDerivedValue(() => Math.sin(Math.PI * ((clock.get() + phase) % 1)));
+  // From nothing to full and back once a cycle; still (clock at 0, or the phone too slow) the first is dark and the
+  // others partly lit.
+  const light = useDerivedValue(() => Math.sin(Math.PI * (((stopped.get() ? 0 : clock.get()) + phase) % 1)));
   const transform = useDerivedValue(() => [
     { translateX: x },
     { translateY: y },
@@ -168,7 +171,7 @@ export function GroupShine({ corner, blobWidth }: { corner: number; blobWidth: n
     if (!running) return;
     crossing.set(
       withRepeat(
-        withSequence(withDelay(REST_MS, withTiming(1, { duration: GLINT_MS })), withTiming(0, { duration: 0 })),
+        withSequence(withDelay(REST_MS, withTiming(1, { duration: GLINT_MS, easing: Easing.linear })), withTiming(0, { duration: 0 })),
         -1,
       ),
     );
@@ -212,6 +215,7 @@ export function GroupShine({ corner, blobWidth }: { corner: number; blobWidth: n
           scale={twinkle.scale}
           phase={twinkle.phase}
           clock={clock}
+          stopped={stopped}
           color={colors.onBlob}
         />
       ))}

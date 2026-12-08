@@ -1929,7 +1929,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
 - **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card keeps its own color and words
   on the left, like every other card, and fades smoothly into `star` toward the right, with six `starlight` sparkles near
   that edge, placed by hand so none touch (the one place a four-pointed shape is only decoration), and the pills in
-  `onTile`. A soft glint crosses the whole card from left to right for 1.4 s every few seconds, and four sparkles twinkle
+  `onTile`. A soft glint crosses the whole card from left to right for 1.8 s every few seconds, and four sparkles twinkle
   on the blob: ambient motion (§6), paused out of view, off with reduce motion, and started only once the screen has
   settled. Learned is never lost for this count, so a card stays gold; its node on the path still shows what has since
   been forgotten.
