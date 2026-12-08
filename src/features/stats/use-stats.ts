@@ -15,7 +15,6 @@ export interface Stats {
   /** The learner's local date when this was read. */
   today: string;
   words: Record<WordState, number>;
-  totalWords: number;
   /** Answers recorded in all, for the empty state. */
   answers: number;
   accuracy: Share;
@@ -42,7 +41,6 @@ export function useStats(db: SqlDatabase): Loaded<Stats> {
         words.map((word) => word.id),
         cards,
       ),
-      totalWords: words.length,
       answers: events.length,
       accuracy: accuracy(events),
       retention: retention(events),
