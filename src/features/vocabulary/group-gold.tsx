@@ -23,7 +23,7 @@ export function GroupGold({ id, corner }: { id: string; corner: number }) {
   const sparkles = useMemo(
     () =>
       scatterStars(SPARKLES, `palabras-gold-${id}`).map((point, index) => ({
-        x: 0.35 + point.x * 0.4,
+        x: 0.52 + point.x * 0.24,
         y: 0.12 + point.y * 0.76,
         scale: SPARKLE_SCALES[index % SPARKLE_SCALES.length],
       })),
