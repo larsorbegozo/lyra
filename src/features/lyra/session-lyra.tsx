@@ -36,17 +36,17 @@ export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
       {gain === null ? (
         mascot
       ) : (
-        // A screen reader hears the gain from its card below.
-        <View style={styles.block} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <View style={styles.hero}>
+        <View style={styles.hero}>
+          {/* The number and what it counts, read as one, with her beside them. */}
+          <View accessible accessibilityLabel={`${gain.count} ${gain.label}`} style={styles.gain}>
             <ThemedText variant="giantNumber" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={tabularNumbers}>
               {t('study.gainedHero', { value: new Intl.NumberFormat(i18n.language).format(gain.count) })}
             </ThemedText>
-            <View style={styles.mascot}>{mascot}</View>
+            <ThemedText variant="heading" style={[styles.centered, styles.label]}>
+              {gain.label}
+            </ThemedText>
           </View>
-          <ThemedText variant="bodyStrong" style={styles.centered}>
-            {gain.label}
-          </ThemedText>
+          <View style={styles.mascot}>{mascot}</View>
         </View>
       )}
       <ThemedText
@@ -70,7 +70,10 @@ const styles = StyleSheet.create({
   // Beside the number, not placed over the block, so she moves out as the number gets wider. The margins take back the
   // empty room of her slot around her head.
   hero: { flexDirection: 'row', justifyContent: 'center' },
-  mascot: { marginLeft: -space.s10, marginRight: -space.s9, marginTop: space.s7 },
+  gain: { flexShrink: 1, alignItems: 'center' },
+  // Up under the digits, past the room their line height leaves below them.
+  label: { marginTop: -space.s4 },
+  mascot: { marginLeft: -space.s10, marginRight: -space.s9, marginTop: space.s5, marginBottom: -space.s7 },
   centered: { textAlign: 'center' },
   verdict: { marginTop: space.s4 },
 });

@@ -17,10 +17,11 @@ const render = (props: Partial<Parameters<typeof SessionResults>[0]> & { summary
   renderThemed(<SessionResults title="Sesión completa" note={null} answers={{ total: 6, correct: 5 }} actions={null} {...props} />);
 
 describe('SessionResults', () => {
-  it('shows what was gained big and as cards', async () => {
+  it('shows the new words big, once, and the words that moved up as a card', async () => {
     await render({ summary: summary({ newWords: 5, movedUp: 1 }) });
     expect(screen.getByText('+5', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByLabelText('5 palabras nuevas')).toBeOnTheScreen();
+    expect(screen.queryByText('Nuevas')).toBeNull();
     expect(screen.getByLabelText('1 subió de estado')).toBeOnTheScreen();
   });
 
@@ -28,6 +29,7 @@ describe('SessionResults', () => {
     await render({ summary: summary({ newWords: 0, movedUp: 3 }) });
     expect(screen.getByText('+3', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.queryByLabelText(/nueva/)).toBeNull();
+    expect(screen.queryByText('Subieron')).toBeNull();
     await render({ summary: summary({ newWords: 0, movedUp: 0 }) });
     expect(screen.queryByText(/\+|nueva|subi/i, { includeHiddenElements: true })).toBeNull();
   });

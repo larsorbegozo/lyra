@@ -66,7 +66,8 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
           {/* Centered as one block, so the cards stay right under her line instead of down by the buttons. */}
           <View style={styles.body}>
             <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} gain={gain} />
-            <Stats answers={answers} newWords={newWords} movedUp={movedUp} toKey={toKey} />
+            {/* The words that moved up get a card only when the new words took the giant number. */}
+            <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} toKey={toKey} />
             {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
               <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
             )}
@@ -81,7 +82,6 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
 
 interface StatsProps {
   answers: SessionAnswers;
-  newWords: number;
   movedUp: number;
   toKey: PartProgress | null;
 }
@@ -89,10 +89,10 @@ interface StatsProps {
 /**
  * The session's numbers side by side, wrapping rather than splitting a word, and one under the other at large text.
  */
-function Stats({ answers: { total, correct }, newWords, movedUp, toKey }: StatsProps) {
+function Stats({ answers: { total, correct }, movedUp, toKey }: StatsProps) {
   const { t, i18n } = useTranslation();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
-  if (total === 0 && newWords === 0 && movedUp === 0 && toKey === null) return null;
+  if (total === 0 && movedUp === 0 && toKey === null) return null;
   // Rounded down, so it only reads 100% when nothing was missed.
   const accuracy =
     total === 0 ? null : new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(Math.floor((correct / total) * 100) / 100);
@@ -105,14 +105,6 @@ function Stats({ answers: { total, correct }, newWords, movedUp, toKey }: StatsP
             value={accuracy}
             ink="correct"
             spoken={t('study.accuracySpoken', { value: accuracy })}
-          />
-        )}
-        {newWords > 0 && (
-          <StatCard
-            name={t('study.newStat')}
-            value={String(newWords)}
-            ink="primaryText"
-            spoken={`${newWords} ${t('study.newWordsTile', { count: newWords })}`}
           />
         )}
         {movedUp > 0 && (

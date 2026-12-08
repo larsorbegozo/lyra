@@ -315,7 +315,6 @@
     "keyEarnedBody": "Una llave abre la parte siguiente de cualquier grupo.",
     "useKey": "Elegir qué abrir",
     "keyFirstBody": "Tu primera llave. Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo.",
-    "newStat": "Nuevas",
     "movedUpStat": "Subieron",
     "keyStat": "Llave",
     "keyStatValue": "{{done}}/{{total}}",

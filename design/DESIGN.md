@@ -1821,14 +1821,14 @@ or absent (the day's goal is not repeated here, and when reviews come back is no
 
 - The session's name in `label` ("Sesión completa", "Repaso completo"), and a Repaso's practice note under it.
 - **The gain, giant:** "+5" in `giantNumber` with Lyra's head (`MascotSlot` `lg`, `avatar`) just past its lower right corner so she barely covers it,
-  and what it counts under it: the new words, or the words that moved up when none are new. With neither, she is alone.
+  and what it counts right under the number in `heading`: the new words, or the words that moved up when none are new. With neither, she is alone.
 - **Her verdict** as the heading in `display` (gold, `starText`, when every first attempt was right), and one of three
   lines in quotes. A key earned: "¡Llave nueva!",
   celebrating. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
   sad (§10). Anything else: "¡Bien hecho!", celebrating. With fewer than 3 words, flawless and tough are not judged.
 - **Stat cards** right under her line (the block is centered, not pushed down to the buttons), side by side, one under the other at large text: a name on a band of the card's color and its number.
   "Aciertos" first (`correct`: the share of words right at the first attempt, rounded down, so 100% means none missed;
-  asked by Lars, 8 December 2026), then "Nuevas" (`primaryText`), "Subieron" (`familiarText`) and "Llave" (`starText`, "8/20": the part the session brightened
+  asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card) and "Llave" (`starText`, "8/20": the part the session brightened
   most, or the one being studied when that ties; left out when it is finished or can earn none). Under them, when today's
   right answers have not counted yet, the line of §9, "Why a key has not come".
 - **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
