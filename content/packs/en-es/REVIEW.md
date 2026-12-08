@@ -201,3 +201,13 @@ and 86 `free`; 510 of the `one` have 3 to 8 words, so those are what the game ca
 Lars replaced in the sheet are in the file too, but the pack still has their old example, so a verdict is `one` only
 where Claude judged the old sentence the same way (8 of them) and `free` otherwise. They get Lars's verdicts once the
 new examples are applied.
+
+## Reviewed sheet applied (8 December 2026, pack version 20)
+
+Lars's reviewed sheet of 6 December: meanings and accepted variants (mostly more variants, and a second sense of another
+word class removed, so "ayudar" no longer also accepts "ayuda"), a few hints, Spanish example translations, and 16 new
+English examples, now written for Lyra (`lyra` in `examples.txt`). Word ids are unchanged. Word-order verdicts of the 16
+are the sheet's.
+
+- [x] The 32 recordings of the 16 new examples (`.sentence` and `.slow`) were heard and approved by Lars (8 December
+      2026): much, though, leave, support, safe, bank, morning, season, hope, mind, happy, patient, fun, bed, square, rain.

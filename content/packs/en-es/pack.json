@@ -7,7 +7,7 @@
   ],
   "targetLanguage": "en",
   "learnerLanguage": "es",
-  "version": 19,
+  "version": 20,
   "title": "English essentials for Spanish speakers",
   "flag": "us",
   "sources": [
@@ -204,7 +204,8 @@
       "id": "en-es.when",
       "term": "when",
       "translations": [
-        "cuándo"
+        "cuándo",
+        "cuando"
       ],
       "partOfSpeech": "other",
       "example": "When is she leaving?",
@@ -297,7 +298,9 @@
       "term": "some",
       "translations": [
         "algunos",
-        "algunas"
+        "algunas",
+        "unos",
+        "unas"
       ],
       "partOfSpeech": "other",
       "example": "Some friends are coming tonight.",
@@ -311,9 +314,12 @@
       "id": "en-es.other",
       "term": "other",
       "translations": [
-        "otro"
+        "otro",
+        "otra",
+        "otros",
+        "otras"
       ],
-      "hint": "Los demás",
+      "hint": "Distinto, diferente",
       "partOfSpeech": "other",
       "example": "Is there really no other way?",
       "exampleTranslation": "¿De verdad no hay otra manera?",
@@ -326,7 +332,8 @@
       "id": "en-es.good",
       "term": "good",
       "translations": [
-        "bueno"
+        "bueno",
+        "buena"
       ],
       "partOfSpeech": "adjective",
       "example": "It's a good song.",
@@ -430,8 +437,7 @@
       "id": "en-es.work",
       "term": "work",
       "translations": [
-        "trabajar",
-        "trabajo"
+        "trabajar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to work",
@@ -628,7 +634,8 @@
       "id": "en-es.after",
       "term": "after",
       "translations": [
-        "después"
+        "después",
+        "después de"
       ],
       "partOfSpeech": "adverb",
       "example": "We can talk after class.",
@@ -656,7 +663,8 @@
       "id": "en-es.where",
       "term": "where",
       "translations": [
-        "dónde"
+        "dónde",
+        "donde"
       ],
       "partOfSpeech": "other",
       "example": "Where is my phone?",
@@ -687,7 +695,8 @@
       "id": "en-es.most",
       "term": "most",
       "translations": [
-        "la mayoría"
+        "la mayoría",
+        "la mayor parte"
       ],
       "partOfSpeech": "other",
       "example": "Most people like music.",
@@ -720,7 +729,7 @@
         "mucho"
       ],
       "partOfSpeech": "other",
-      "example": "I love him so much.",
+      "example": "I love him very much.",
       "exampleTranslation": "Yo lo quiero mucho.",
       "exampleOrder": "one",
       "audio": "audio/much.word.m4a",
@@ -749,10 +758,10 @@
       "id": "en-es.right.side",
       "term": "right",
       "translations": [
-        "derecho",
-        "derecha"
+        "derecha",
+        "a la derecha"
       ],
-      "hint": "Lo contrario de izquierdo",
+      "hint": "Lo contrario de izquierda",
       "partOfSpeech": "adverb",
       "example": "Gas on the right, brake on the left.",
       "exampleTranslation": "El acelerador a la derecha, el freno a la izquierda.",
@@ -768,7 +777,8 @@
       "id": "en-es.how",
       "term": "how",
       "translations": [
-        "cómo"
+        "cómo",
+        "como"
       ],
       "partOfSpeech": "other",
       "example": "How can I be sure?",
@@ -829,7 +839,9 @@
       "id": "en-es.even",
       "term": "even",
       "translations": [
-        "incluso"
+        "incluso",
+        "ni siquiera",
+        "hasta"
       ],
       "partOfSpeech": "adverb",
       "example": "It doesn't even hurt.",
@@ -843,7 +855,8 @@
       "id": "en-es.here",
       "term": "here",
       "translations": [
-        "aquí"
+        "aquí",
+        "acá"
       ],
       "definition": "En el sitio donde está quien habla",
       "partOfSpeech": "adverb",
@@ -861,7 +874,8 @@
       "id": "en-es.many",
       "term": "many",
       "translations": [
-        "muchos"
+        "muchos",
+        "muchas"
       ],
       "partOfSpeech": "other",
       "example": "I have many reasons.",
@@ -922,7 +936,9 @@
       "id": "en-es.really",
       "term": "really",
       "translations": [
-        "realmente"
+        "realmente",
+        "de verdad",
+        "en serio"
       ],
       "partOfSpeech": "adverb",
       "example": "I really love coffee.",
@@ -1039,8 +1055,7 @@
       "id": "en-es.change",
       "term": "change",
       "translations": [
-        "cambiar",
-        "cambio"
+        "cambiar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to change",
@@ -1114,6 +1129,7 @@
       "translations": [
         "demasiado"
       ],
+      "hint": "Más de lo necesario",
       "partOfSpeech": "adverb",
       "example": "It was too spicy.",
       "exampleTranslation": "Estaba demasiado picante.",
@@ -1126,7 +1142,8 @@
       "id": "en-es.still",
       "term": "still",
       "translations": [
-        "todavía"
+        "todavía",
+        "aún"
       ],
       "partOfSpeech": "adverb",
       "example": "I'm still in pain.",
@@ -1177,7 +1194,7 @@
       ],
       "partOfSpeech": "adjective",
       "example": "They mean the same thing.",
-      "exampleTranslation": "Ellos significan lo mismo.",
+      "exampleTranslation": "Significan lo mismo.",
       "exampleOrder": "one",
       "audio": "audio/same.word.m4a",
       "exampleAudio": "audio/same.sentence.m4a",
@@ -1219,12 +1236,13 @@
       "term": "leave",
       "translations": [
         "irse",
-        "marcharse"
+        "marcharse",
+        "salir"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to leave",
-      "example": "Love it or leave it.",
-      "exampleTranslation": "Ámalo o vete.",
+      "example": "I have to leave now.",
+      "exampleTranslation": "Yo tengo que irme ahora.",
       "exampleOrder": "free",
       "audio": "audio/leave.word.m4a",
       "exampleAudio": "audio/leave.sentence.m4a",
@@ -1248,7 +1266,10 @@
       "id": "en-es.both",
       "term": "both",
       "translations": [
-        "ambos"
+        "ambos",
+        "ambas",
+        "los dos",
+        "las dos"
       ],
       "partOfSpeech": "other",
       "example": "You both did very well.",
@@ -1262,7 +1283,8 @@
       "id": "en-es.own",
       "term": "own",
       "translations": [
-        "propio"
+        "propio",
+        "propia"
       ],
       "partOfSpeech": "adjective",
       "example": "I have my own room.",
@@ -1276,7 +1298,8 @@
       "id": "en-es.little",
       "term": "little",
       "translations": [
-        "poco"
+        "poco",
+        "pequeño"
       ],
       "partOfSpeech": "adjective",
       "example": "I speak a little English.",
@@ -1290,8 +1313,7 @@
       "id": "en-es.help",
       "term": "help",
       "translations": [
-        "ayudar",
-        "ayuda"
+        "ayudar"
       ],
       "definition": "Hacer más fácil la tarea de otra persona",
       "partOfSpeech": "verb",
@@ -1358,7 +1380,8 @@
       "term": "talk",
       "translations": [
         "charlar",
-        "conversar"
+        "conversar",
+        "hablar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to talk",
@@ -1402,7 +1425,9 @@
       "id": "en-es.another",
       "term": "another",
       "translations": [
-        "otro"
+        "otro",
+        "otra",
+        "uno más"
       ],
       "hint": "Uno más",
       "partOfSpeech": "other",
@@ -1524,7 +1549,8 @@
       "id": "en-es.different",
       "term": "different",
       "translations": [
-        "diferente"
+        "diferente",
+        "distinto"
       ],
       "definition": "Que no se parece a otro",
       "partOfSpeech": "adjective",
@@ -1539,7 +1565,9 @@
       "id": "en-es.next",
       "term": "next",
       "translations": [
-        "siguiente"
+        "siguiente",
+        "próximo",
+        "próxima"
       ],
       "partOfSpeech": "adjective",
       "example": "We'll go next time.",
@@ -1554,9 +1582,9 @@
       "term": "end",
       "translations": [
         "final",
-        "terminar"
+        "fin"
       ],
-      "hint": "El final, o terminar algo",
+      "hint": "La última parte de algo",
       "partOfSpeech": "noun",
       "example": "Death is the end.",
       "exampleTranslation": "La muerte es el final.",
@@ -1822,7 +1850,8 @@
       "id": "en-es.again",
       "term": "again",
       "translations": [
-        "otra vez"
+        "otra vez",
+        "de nuevo"
       ],
       "partOfSpeech": "adverb",
       "example": "Tom was drunk again.",
@@ -2064,7 +2093,8 @@
       "id": "en-es.few",
       "term": "few",
       "translations": [
-        "pocos"
+        "pocos",
+        "pocas"
       ],
       "partOfSpeech": "other",
       "example": "I have a few friends.",
@@ -2285,8 +2315,7 @@
       "id": "en-es.open",
       "term": "open",
       "translations": [
-        "abrir",
-        "abierto"
+        "abrir"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to open",
@@ -2421,8 +2450,8 @@
         "aunque"
       ],
       "partOfSpeech": "other",
-      "example": "It's small, though.",
-      "exampleTranslation": "Es pequeño, aunque.",
+      "example": "Though it's small, I like it.",
+      "exampleTranslation": "Aunque es pequeño, me gusta.",
       "exampleOrder": "free",
       "audio": "audio/though.word.m4a",
       "exampleAudio": "audio/though.sentence.m4a",
@@ -2446,8 +2475,7 @@
       "id": "en-es.love",
       "term": "love",
       "translations": [
-        "amor",
-        "amar"
+        "amor"
       ],
       "partOfSpeech": "noun",
       "example": "Love is very important.",
@@ -2462,7 +2490,8 @@
       "term": "job",
       "translations": [
         "empleo",
-        "puesto"
+        "puesto",
+        "trabajo"
       ],
       "partOfSpeech": "noun",
       "example": "I still don't have a job.",
@@ -2684,14 +2713,13 @@
       "id": "en-es.hope",
       "term": "hope",
       "translations": [
-        "esperar",
-        "esperanza"
+        "esperar"
       ],
       "hint": "Desear que algo pase",
       "partOfSpeech": "verb",
       "citationForm": "to hope",
-      "example": "I hope for peace.",
-      "exampleTranslation": "Yo espero la paz.",
+      "example": "I hope you're well.",
+      "exampleTranslation": "Yo espero que tú estés bien.",
       "exampleOrder": "one",
       "audio": "audio/hope.word.m4a",
       "exampleAudio": "audio/hope.sentence.m4a",
@@ -2715,8 +2743,7 @@
       "id": "en-es.cost",
       "term": "cost",
       "translations": [
-        "costar",
-        "costo"
+        "costar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to cost",
@@ -2906,7 +2933,8 @@
       "id": "en-es.enough",
       "term": "enough",
       "translations": [
-        "suficiente"
+        "suficiente",
+        "bastante"
       ],
       "partOfSpeech": "other",
       "example": "We might have enough.",
@@ -2965,13 +2993,12 @@
       "id": "en-es.support",
       "term": "support",
       "translations": [
-        "apoyar",
-        "apoyo"
+        "apoyar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to support",
-      "example": "He offered his support.",
-      "exampleTranslation": "Él ofreció su apoyo.",
+      "example": "I support your decision.",
+      "exampleTranslation": "Yo apoyo tu decisión.",
       "exampleOrder": "one",
       "audio": "audio/support.word.m4a",
       "exampleAudio": "audio/support.sentence.m4a",
@@ -3098,8 +3125,7 @@
       "id": "en-es.train",
       "term": "train",
       "translations": [
-        "tren",
-        "entrenar"
+        "tren"
       ],
       "partOfSpeech": "noun",
       "example": "The last train left the station.",
@@ -3231,7 +3257,8 @@
       "term": "story",
       "translations": [
         "cuento",
-        "relato"
+        "relato",
+        "historia"
       ],
       "partOfSpeech": "noun",
       "example": "This story is very weird.",
@@ -3275,7 +3302,8 @@
       "id": "en-es.whole",
       "term": "whole",
       "translations": [
-        "entero"
+        "entero",
+        "todo"
       ],
       "partOfSpeech": "adjective",
       "example": "I read the whole book.",
@@ -3304,7 +3332,7 @@
       "term": "fall",
       "translations": [
         "caer",
-        "caída"
+        "caerse"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to fall",
@@ -3367,7 +3395,7 @@
       ],
       "partOfSpeech": "adverb",
       "example": "Talk to you soon.",
-      "exampleTranslation": "Yo hablaré contigo pronto.",
+      "exampleTranslation": "Hablamos pronto.",
       "exampleOrder": "one",
       "audio": "audio/soon.word.m4a",
       "exampleAudio": "audio/soon.sentence.m4a",
@@ -3529,8 +3557,8 @@
         "mente"
       ],
       "partOfSpeech": "noun",
-      "example": "Change my mind.",
-      "exampleTranslation": "Hazme cambiar de opinión.",
+      "example": "Clear your mind.",
+      "exampleTranslation": "Despeja tu mente.",
       "exampleOrder": "one",
       "audio": "audio/mind.word.m4a",
       "exampleAudio": "audio/mind.sentence.m4a",
@@ -3585,7 +3613,8 @@
       "id": "en-es.several",
       "term": "several",
       "translations": [
-        "varios"
+        "varios",
+        "varias"
       ],
       "partOfSpeech": "other",
       "example": "Tom bought several dresses.",
@@ -3660,8 +3689,7 @@
       "id": "en-es.answer",
       "term": "answer",
       "translations": [
-        "respuesta",
-        "responder"
+        "respuesta"
       ],
       "partOfSpeech": "noun",
       "example": "I know the answer.",
@@ -4311,7 +4339,8 @@
       "id": "en-es.near",
       "term": "near",
       "translations": [
-        "cerca"
+        "cerca",
+        "cerca de"
       ],
       "partOfSpeech": "adverb",
       "example": "My city is near the sea.",
@@ -4358,8 +4387,8 @@
       ],
       "hint": "La parte del día antes del mediodía",
       "partOfSpeech": "noun",
-      "example": "What gets you up in the morning?",
-      "exampleTranslation": "¿Qué te levanta por la mañana?",
+      "example": "I study in the morning.",
+      "exampleTranslation": "Yo estudio por la mañana.",
       "exampleOrder": "free",
       "audio": "audio/morning.word.m4a",
       "exampleAudio": "audio/morning.sentence.m4a",
@@ -4411,7 +4440,9 @@
       "id": "en-es.above",
       "term": "above",
       "translations": [
-        "encima de"
+        "encima de",
+        "sobre",
+        "arriba de"
       ],
       "partOfSpeech": "other",
       "example": "The clock is above the door.",
@@ -4790,7 +4821,9 @@
       "term": "teacher",
       "translations": [
         "profesor",
-        "maestro"
+        "profesora",
+        "maestro",
+        "maestra"
       ],
       "partOfSpeech": "noun",
       "example": "My teacher is smart.",
@@ -4804,7 +4837,8 @@
       "id": "en-es.finally",
       "term": "finally",
       "translations": [
-        "finalmente"
+        "finalmente",
+        "por fin"
       ],
       "partOfSpeech": "adverb",
       "example": "We finally met in person.",
@@ -4912,9 +4946,9 @@
         "feliz"
       ],
       "partOfSpeech": "adjective",
-      "example": "Can we ever be truly happy?",
+      "example": "Can we be truly happy?",
       "exampleTranslation": "¿Nosotros podemos ser realmente felices?",
-      "exampleOrder": "free",
+      "exampleOrder": "one",
       "audio": "audio/happy.word.m4a",
       "exampleAudio": "audio/happy.sentence.m4a",
       "exampleSlowAudio": "audio/happy.slow.m4a"
@@ -4980,8 +5014,7 @@
       "id": "en-es.wish",
       "term": "wish",
       "translations": [
-        "desear",
-        "deseo"
+        "desear"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to wish",
@@ -5011,7 +5044,8 @@
       "term": "wear",
       "translations": [
         "llevar puesto",
-        "vestir"
+        "vestir",
+        "usar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to wear",
@@ -5116,7 +5150,9 @@
       "id": "en-es.instead",
       "term": "instead",
       "translations": [
-        "en lugar de"
+        "en lugar de eso",
+        "en cambio",
+        "en su lugar"
       ],
       "partOfSpeech": "other",
       "example": "Can I have tea instead?",
@@ -5130,7 +5166,8 @@
       "id": "en-es.realize",
       "term": "realize",
       "translations": [
-        "darse cuenta"
+        "darse cuenta",
+        "darse cuenta de"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to realize",
@@ -5145,7 +5182,8 @@
       "id": "en-es.usually",
       "term": "usually",
       "translations": [
-        "normalmente"
+        "normalmente",
+        "por lo general"
       ],
       "partOfSpeech": "adverb",
       "example": "I usually eat at home.",
@@ -5195,7 +5233,7 @@
       ],
       "partOfSpeech": "adjective",
       "example": "That sort of thing is very common here.",
-      "exampleTranslation": "Ese tipo de cosa es muy común aquí.",
+      "exampleTranslation": "Ese tipo de cosas es muy común aquí.",
       "exampleOrder": "free",
       "audio": "audio/common.word.m4a",
       "exampleAudio": "audio/common.sentence.m4a",
@@ -5267,6 +5305,7 @@
       "translations": [
         "mentir"
       ],
+      "hint": "Decir algo falso",
       "partOfSpeech": "verb",
       "citationForm": "to lie",
       "example": "Why would you lie about that?",
@@ -5328,8 +5367,8 @@
         "paciente"
       ],
       "partOfSpeech": "noun",
-      "example": "Be patient with people.",
-      "exampleTranslation": "Sé paciente con la gente.",
+      "example": "The patient is resting.",
+      "exampleTranslation": "El paciente está descansando.",
       "exampleOrder": "one",
       "audio": "audio/patient.word.m4a",
       "exampleAudio": "audio/patient.sentence.m4a",
@@ -5470,7 +5509,7 @@
       "term": "laugh",
       "translations": [
         "reír",
-        "risa"
+        "reírse"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to laugh",
@@ -5516,9 +5555,9 @@
         "banco"
       ],
       "partOfSpeech": "noun",
-      "example": "Tom deposited some money into his bank account.",
-      "exampleTranslation": "Tom depositó dinero en su cuenta bancaria.",
-      "exampleOrder": "free",
+      "example": "I need to go to the bank.",
+      "exampleTranslation": "Yo necesito ir al banco.",
+      "exampleOrder": "one",
       "audio": "audio/bank.word.m4a",
       "exampleAudio": "audio/bank.sentence.m4a",
       "exampleSlowAudio": "audio/bank.slow.m4a"
@@ -5643,8 +5682,7 @@
       "id": "en-es.worry",
       "term": "worry",
       "translations": [
-        "preocuparse",
-        "preocupación"
+        "preocuparse"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to worry",
@@ -5674,7 +5712,7 @@
       "term": "drink",
       "translations": [
         "beber",
-        "bebida"
+        "tomar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to drink",
@@ -5717,7 +5755,8 @@
       "id": "en-es.inside",
       "term": "inside",
       "translations": [
-        "dentro"
+        "dentro",
+        "adentro"
       ],
       "partOfSpeech": "adverb",
       "example": "Tom is trapped inside.",
@@ -5760,8 +5799,7 @@
       "id": "en-es.paint",
       "term": "paint",
       "translations": [
-        "pintar",
-        "pintura"
+        "pintar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to paint",
@@ -5868,9 +5906,9 @@
         "cama"
       ],
       "partOfSpeech": "noun",
-      "example": "I go to bed late.",
-      "exampleTranslation": "Yo me acuesto tarde.",
-      "exampleOrder": "free",
+      "example": "The bed is very comfortable.",
+      "exampleTranslation": "La cama es muy cómoda.",
+      "exampleOrder": "one",
       "audio": "audio/bed.word.m4a",
       "exampleAudio": "audio/bed.sentence.m4a",
       "exampleSlowAudio": "audio/bed.slow.m4a"
@@ -5895,7 +5933,9 @@
       "id": "en-es.guy",
       "term": "guy",
       "translations": [
-        "muchacho"
+        "muchacho",
+        "chico",
+        "tipo"
       ],
       "hint": "Un hombre, de manera informal",
       "partOfSpeech": "noun",
@@ -6075,8 +6115,8 @@
       ],
       "hint": "Primavera, verano, otoño o invierno",
       "partOfSpeech": "noun",
-      "example": "Let's finish the first season.",
-      "exampleTranslation": "Terminemos la primera temporada.",
+      "example": "Summer is my favorite season.",
+      "exampleTranslation": "El verano es mi estación favorita.",
       "exampleOrder": "one",
       "audio": "audio/season.word.m4a",
       "exampleAudio": "audio/season.sentence.m4a",
@@ -6129,7 +6169,9 @@
       "id": "en-es.below",
       "term": "below",
       "translations": [
-        "abajo"
+        "abajo",
+        "debajo",
+        "bajo"
       ],
       "hint": "Más abajo que otra cosa",
       "partOfSpeech": "adverb",
@@ -6274,8 +6316,7 @@
       "id": "en-es.fear",
       "term": "fear",
       "translations": [
-        "miedo",
-        "temer"
+        "miedo"
       ],
       "partOfSpeech": "noun",
       "example": "I have a fear of dogs.",
@@ -6362,11 +6403,12 @@
       "id": "en-es.village",
       "term": "village",
       "translations": [
-        "villa"
+        "aldea",
+        "pueblito"
       ],
       "partOfSpeech": "noun",
       "example": "My family lives in a village.",
-      "exampleTranslation": "Mi familia vive en una villa.",
+      "exampleTranslation": "Mi familia vive en una aldea.",
       "exampleOrder": "one",
       "audio": "audio/village.word.m4a",
       "exampleAudio": "audio/village.sentence.m4a",
@@ -6448,13 +6490,12 @@
       "id": "en-es.promise",
       "term": "promise",
       "translations": [
-        "prometer",
-        "promesa"
+        "prometer"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to promise",
       "example": "I'll be there. I promise.",
-      "exampleTranslation": "Yo estaré allí. Yo lo prometo.",
+      "exampleTranslation": "Yo estaré allí. Te lo prometo.",
       "exampleOrder": "one",
       "audio": "audio/promise.word.m4a",
       "exampleAudio": "audio/promise.sentence.m4a",
@@ -6466,7 +6507,7 @@
       "translations": [
         "tocar"
       ],
-      "hint": "Uno de los cinco sentidos, con la mano",
+      "hint": "Poner la mano sobre algo",
       "partOfSpeech": "verb",
       "citationForm": "to touch",
       "example": "Please don't touch the picture.",
@@ -6498,7 +6539,7 @@
       ],
       "partOfSpeech": "adjective",
       "example": "How deep is the pool?",
-      "exampleTranslation": "¿Qué profundidad tiene la piscina?",
+      "exampleTranslation": "¿Qué tan profunda es la piscina?",
       "exampleOrder": "one",
       "audio": "audio/deep.word.m4a",
       "exampleAudio": "audio/deep.sentence.m4a",
@@ -6524,7 +6565,7 @@
       "term": "clean",
       "translations": [
         "limpio",
-        "limpiar"
+        "limpia"
       ],
       "partOfSpeech": "adjective",
       "example": "My room is clean.",
@@ -6831,8 +6872,8 @@
         "diversión"
       ],
       "partOfSpeech": "noun",
-      "example": "Dogs are fun.",
-      "exampleTranslation": "Los perros son divertidos.",
+      "example": "It's just for fun.",
+      "exampleTranslation": "Es solo por diversión.",
       "exampleOrder": "one",
       "audio": "audio/fun.word.m4a",
       "exampleAudio": "audio/fun.sentence.m4a",
@@ -7132,8 +7173,7 @@
       "id": "en-es.dance",
       "term": "dance",
       "translations": [
-        "bailar",
-        "baile"
+        "bailar"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to dance",
@@ -7177,8 +7217,7 @@
       "id": "en-es.dream",
       "term": "dream",
       "translations": [
-        "sueño",
-        "soñar"
+        "sueño"
       ],
       "partOfSpeech": "noun",
       "example": "You were in my dream.",
@@ -7351,8 +7390,7 @@
       "id": "en-es.smile",
       "term": "smile",
       "translations": [
-        "sonreír",
-        "sonrisa"
+        "sonreír"
       ],
       "partOfSpeech": "verb",
       "citationForm": "to smile",
@@ -7486,9 +7524,9 @@
       ],
       "hint": "Sin peligro",
       "partOfSpeech": "adjective",
-      "example": "Stay safe out there.",
-      "exampleTranslation": "Cuídate ahí fuera.",
-      "exampleOrder": "free",
+      "example": "This area is safe.",
+      "exampleTranslation": "Esta zona es segura.",
+      "exampleOrder": "one",
       "audio": "audio/safe.word.m4a",
       "exampleAudio": "audio/safe.sentence.m4a",
       "exampleSlowAudio": "audio/safe.slow.m4a"
@@ -7860,13 +7898,12 @@
       "id": "en-es.rain",
       "term": "rain",
       "translations": [
-        "lluvia",
-        "llover"
+        "lluvia"
       ],
       "partOfSpeech": "noun",
-      "example": "Why does it rain so much here?",
-      "exampleTranslation": "¿Por qué llueve tanto aquí?",
-      "exampleOrder": "free",
+      "example": "I love the rain.",
+      "exampleTranslation": "A mí me encanta la lluvia.",
+      "exampleOrder": "one",
       "audio": "audio/rain.word.m4a",
       "exampleAudio": "audio/rain.sentence.m4a",
       "exampleSlowAudio": "audio/rain.slow.m4a"
@@ -8164,8 +8201,8 @@
         "cuadrado"
       ],
       "partOfSpeech": "noun",
-      "example": "This box is square.",
-      "exampleTranslation": "Esta caja es cuadrada.",
+      "example": "Draw a square.",
+      "exampleTranslation": "Dibuja un cuadrado.",
       "exampleOrder": "one",
       "audio": "audio/square.word.m4a",
       "exampleAudio": "audio/square.sentence.m4a",
@@ -8330,8 +8367,7 @@
       "id": "en-es.kiss",
       "term": "kiss",
       "translations": [
-        "beso",
-        "besar"
+        "beso"
       ],
       "partOfSpeech": "noun",
       "example": "Give me a kiss.",
@@ -8616,8 +8652,7 @@
       "id": "en-es.snow",
       "term": "snow",
       "translations": [
-        "nieve",
-        "nevar"
+        "nieve"
       ],
       "partOfSpeech": "noun",
       "example": "Children love the snow.",

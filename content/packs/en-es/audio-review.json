@@ -704,14 +704,14 @@
   "bank.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "e9d78d107c051ade5aef96ce037219e7ed1c9287",
-    "markedAt": "2026-11-27T00:37:47.953Z"
+    "sound": "6f6eced89940ef10bcf1c340c409c038d7e5421c",
+    "markedAt": "2026-12-08T22:58:16.332Z"
   },
   "bank.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "5f1eb9cae0c4fd9fc9dc8c394a684891a2b93175",
-    "markedAt": "2026-11-29T17:39:20.784Z"
+    "sound": "32f4fbc20d21366fb77dd8f5bba74ae53df62796",
+    "markedAt": "2026-12-08T22:58:17.207Z"
   },
   "bank.word.m4a": {
     "status": "ok",
@@ -794,14 +794,14 @@
   "bed.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "18e9f278f2c1267db43074e0847aac5137afc048",
-    "markedAt": "2026-11-27T00:38:13.177Z"
+    "sound": "a6ef31c59f92e9233d161a1f02d54ad2785f6d69",
+    "markedAt": "2026-12-08T22:58:18.682Z"
   },
   "bed.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "851d3e57584e911a9ad3394a2d334d99d6c02370",
-    "markedAt": "2026-11-29T17:40:22.070Z"
+    "sound": "8823d8f8a9f52dbd5b117645e0d8eebe5d83fae2",
+    "markedAt": "2026-12-08T22:58:19.475Z"
   },
   "bed.word.m4a": {
     "status": "ok",
@@ -3764,14 +3764,14 @@
   "fun.sentence.m4a": {
     "status": "ok",
     "note": "Wrong audio",
-    "sound": "b5cd693d355898dd26fd506c803c99ab56c1419d",
-    "markedAt": "2026-11-28T23:02:31.345Z"
+    "sound": "423345c0345ee22234dbc9547fef9c64a0ea9814",
+    "markedAt": "2026-12-08T22:58:22.805Z"
   },
   "fun.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "864c7641673a301f5ddaff23074d23813b643153",
-    "markedAt": "2026-11-29T17:42:14.820Z"
+    "sound": "620e5e43bc06b96edc49e26878e90a4c2f3b6954",
+    "markedAt": "2026-12-08T22:58:23.626Z"
   },
   "fun.word.m4a": {
     "status": "ok",
@@ -4196,14 +4196,14 @@
   "happy.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "3599ed76804be886ec256ef1e50241180e919765",
-    "markedAt": "2026-11-27T00:36:46.380Z"
+    "sound": "5f462092c8057c842bcc657766f37b18e5611a50",
+    "markedAt": "2026-12-08T22:58:11.390Z"
   },
   "happy.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "c265f8febd6d6089b835a332617977a87c7cda14",
-    "markedAt": "2026-11-29T17:37:52.374Z"
+    "sound": "5a6460649333286f7542cde44f19787f24f6fa39",
+    "markedAt": "2026-12-08T22:58:12.355Z"
   },
   "happy.word.m4a": {
     "status": "ok",
@@ -4466,14 +4466,14 @@
   "hope.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "229d6748a54e8f61a63e081cbf7eb77de949dc89",
-    "markedAt": "2026-11-27T00:31:35.814Z"
+    "sound": "52b61c94a3b9fcc52802e0f1003bf8e73a21f35e",
+    "markedAt": "2026-12-08T22:57:58.608Z"
   },
   "hope.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "5c669a3fda5b14c0c10629a4859eb3db359c0b45",
-    "markedAt": "2026-11-29T17:31:54.674Z"
+    "sound": "6e0127899e72a89a6354df2070a5cfccf26571fb",
+    "markedAt": "2026-12-08T22:58:00.557Z"
   },
   "hope.word.m4a": {
     "status": "ok",
@@ -5114,14 +5114,14 @@
   "leave.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "f2eabf653af0c11d9c81f94672deecac6b712190",
-    "markedAt": "2026-11-26T21:54:32.017Z"
+    "sound": "d1216a4c1cb2ef9bebad65e8d69c91485f4fface",
+    "markedAt": "2026-12-08T22:57:48.200Z"
   },
   "leave.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "7aa4cfeeaa3490fc4dc887799d208c1e5ff1d2c2",
-    "markedAt": "2026-11-29T17:28:40.745Z"
+    "sound": "95292af226259ecea58c8d4c169f5b2dd6845fcb",
+    "markedAt": "2026-12-08T22:57:50.097Z"
   },
   "leave.word.m4a": {
     "status": "ok",
@@ -5888,14 +5888,14 @@
   "mind.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "b8cd51d36adaa224710ef8a7b70811c6a23bbc5f",
-    "markedAt": "2026-11-27T00:55:14.431Z"
+    "sound": "9f3075ea9e84b921e487f5cbfe9664e26584b9f8",
+    "markedAt": "2026-12-08T22:58:05.386Z"
   },
   "mind.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "e366dac8636aab5f62dec6c1c4dd328e844ae430",
-    "markedAt": "2026-11-29T17:33:58.718Z"
+    "sound": "1fdaf5157a9d8b495da7108920a487391d5fba07",
+    "markedAt": "2026-12-08T22:58:06.474Z"
   },
   "mind.word.m4a": {
     "status": "ok",
@@ -5978,14 +5978,14 @@
   "morning.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "22b7dca2258ef629b268590d0b324557c2eb111f",
-    "markedAt": "2026-11-27T00:35:37.660Z"
+    "sound": "bf55843a32fa6d0070b03576fe1f8c66421878be",
+    "markedAt": "2026-12-08T22:58:07.949Z"
   },
   "morning.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "8a9892c966680856220cfee31630e9c730f0e9dc",
-    "markedAt": "2026-11-29T17:36:33.254Z"
+    "sound": "3b5214c7c87101b880b1f92f9d77058d13a26bdd",
+    "markedAt": "2026-12-08T22:58:10.012Z"
   },
   "morning.word.m4a": {
     "status": "ok",
@@ -6086,14 +6086,14 @@
   "much.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "6ee3e3a9e68e20be05dc8655aee931f75184f723",
-    "markedAt": "2026-11-26T21:51:37.613Z"
+    "sound": "b1257073dd0ce0492bd3236577d9c13a42e05265",
+    "markedAt": "2026-12-08T22:57:44.566Z"
   },
   "much.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "ce9fbc823e5a28a5628d160d07dde1aa21efc687",
-    "markedAt": "2026-11-29T16:24:21.505Z"
+    "sound": "24dab4d8c4d8cdd1cbbe610454b4ae947629ce08",
+    "markedAt": "2026-12-08T22:57:46.773Z"
   },
   "much.word.m4a": {
     "status": "ok",
@@ -6770,14 +6770,14 @@
   "patient.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "f182d02875033cd2d791a9b59643eb259616acbb",
-    "markedAt": "2026-11-28T22:44:26.608Z"
+    "sound": "600fdf22ec95b83d38b0f4ee5f8d771840e93dde",
+    "markedAt": "2026-12-08T22:58:13.650Z"
   },
   "patient.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "10ce8755b3bfd1b41956a4a8fc39a2cd8a8ab394",
-    "markedAt": "2026-11-29T17:38:52.594Z"
+    "sound": "9942ac1ac1fd8f858ac9d2f2a54ae3aa7490b01e",
+    "markedAt": "2026-12-08T22:58:15.004Z"
   },
   "patient.word.m4a": {
     "status": "ok",
@@ -7418,14 +7418,14 @@
   "rain.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "4cfe6202468bc2a8f4bb26fb0494a702e63e1f84",
-    "markedAt": "2026-11-28T22:49:45.175Z"
+    "sound": "b302dce20c9ec856299f33380e2e25f8abd2a0ce",
+    "markedAt": "2026-12-08T22:58:27.289Z"
   },
   "rain.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "b5c307863f50725bf27629565ea7560204c0186b",
-    "markedAt": "2026-11-29T17:44:28.509Z"
+    "sound": "a9c3fdc84b8c02b3f98a546778d65d971fc40bde",
+    "markedAt": "2026-12-08T22:58:28.559Z"
   },
   "rain.word.m4a": {
     "status": "ok",
@@ -7904,14 +7904,14 @@
   "safe.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "8464f8eed406658273044e5458b78601ba54d92d",
-    "markedAt": "2026-11-27T00:56:19.144Z"
+    "sound": "540ff28d407975e68640377e297f785e892cf2a6",
+    "markedAt": "2026-12-08T22:58:24.735Z"
   },
   "safe.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "c54df629f66199151eb4f1dca45431f8dc30a505",
-    "markedAt": "2026-11-29T17:43:46.779Z"
+    "sound": "527dc0e73ab0987a570fe55772146ef2c453f565",
+    "markedAt": "2026-12-08T22:58:26.433Z"
   },
   "safe.word.m4a": {
     "status": "ok",
@@ -8048,14 +8048,14 @@
   "season.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "90c8e0a6ed4ec793d487d6db15cbc318cc9e51e2",
-    "markedAt": "2026-11-27T00:38:20.470Z"
+    "sound": "43ffc816a9a787c4dac49ee3c16d87bb9305ad44",
+    "markedAt": "2026-12-08T22:58:20.683Z"
   },
   "season.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "8f9473e6849579df92c2b39c4ca85536a965886d",
-    "markedAt": "2026-11-29T17:40:49.125Z"
+    "sound": "c9506da5bd96118dd8dd6f389c6c691e2b80123d",
+    "markedAt": "2026-12-08T22:58:21.688Z"
   },
   "season.word.m4a": {
     "status": "ok",
@@ -8804,14 +8804,14 @@
   "square.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "368935ea73eb22b9cd6a3c4957c28ea9798e57c8",
-    "markedAt": "2026-11-28T22:51:58.769Z"
+    "sound": "135828447f43bf956f3848d7e535ada5b37e905b",
+    "markedAt": "2026-12-08T22:58:29.465Z"
   },
   "square.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "aaa896d5f9d94a5c137532b6633d89706266dacb",
-    "markedAt": "2026-11-29T17:44:58.049Z"
+    "sound": "071f10b4b8ff766249f559f1c4b262f85ac28f8f",
+    "markedAt": "2026-12-08T22:58:30.576Z"
   },
   "square.word.m4a": {
     "status": "ok",
@@ -9110,14 +9110,14 @@
   "support.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "9c8e52ce95642d77a813f87a4d282d93c53d7093",
-    "markedAt": "2026-11-27T00:32:14.688Z"
+    "sound": "2afb7a8259c9adcb36f6621f96659d7bdb1b3341",
+    "markedAt": "2026-12-08T22:58:01.879Z"
   },
   "support.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "e94d9086a28aa4de2653a4c2ac096a3febbd05ed",
-    "markedAt": "2026-11-29T17:32:34.175Z"
+    "sound": "6f46aacf9afd9da2a4b695018a296a44c3084147",
+    "markedAt": "2026-12-08T22:58:04.195Z"
   },
   "support.word.m4a": {
     "status": "ok",
@@ -9434,14 +9434,14 @@
   "though.sentence.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "d5eda317741dd3850de60da9f1336e9ebe4d7f6b",
-    "markedAt": "2026-11-27T00:54:46.735Z"
+    "sound": "c595eb98a8a0310dbe827926cce38845fccc0ce1",
+    "markedAt": "2026-12-08T22:57:52.084Z"
   },
   "though.slow.m4a": {
     "status": "ok",
     "note": "",
-    "sound": "ed01a20686f09c40ba0babf5d97cd4497f67cbe9",
-    "markedAt": "2026-11-29T17:31:17.836Z"
+    "sound": "5d5d9690d6ec297814b2cd5a1a31f2f202eae493",
+    "markedAt": "2026-12-08T22:57:55.370Z"
   },
   "though.word.m4a": {
     "status": "ok",

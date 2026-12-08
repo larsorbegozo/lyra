@@ -33,7 +33,7 @@ en-es.where | lyra | Where is my phone? | ¿Dónde está mi teléfono?
 en-es.thing | 11020859 | This thing is nice. | Esta cosa es bonita.
 en-es.most | lyra | Most people like music. | A la mayoría de la gente le gusta la música.
 en-es.need | 10066663 | I need a cat. | Yo necesito un gato.
-en-es.much | 10087376 | I love him so much. | Yo lo quiero mucho.
+en-es.much | lyra | I love him very much. | Yo lo quiero mucho.
 en-es.right.correct | lyra | Yes, that's right. | Sí, eso es correcto.
 en-es.right.side | 12147133 | Gas on the right, brake on the left. | El acelerador a la derecha, el freno a la izquierda.
 en-es.how | 9077047 | How can I be sure? | ¿Cómo puedo yo estar seguro?
@@ -62,9 +62,9 @@ en-es.too | 10156772 | It was too spicy. | Estaba demasiado picante.
 en-es.still | 10830068 | I'm still in pain. | Yo todavía tengo dolor.
 en-es.problem | 11019750 | That's a real problem. | Eso es un problema real.
 en-es.write | 10054548 | They write books. | Ellos escriben libros.
-en-es.same | 10543086 | They mean the same thing. | Ellos significan lo mismo.
+en-es.same | 10543086 | They mean the same thing. | Significan lo mismo.
 en-es.try | 10640403 | I'll try to do that next. | Yo intentaré hacer eso después.
-en-es.leave | 9043450 | Love it or leave it. | Ámalo o vete.
+en-es.leave | lyra | I have to leave now. | Yo tengo que irme ahora.
 en-es.number | 10795839 | Is your number still the same? | ¿Sigue siendo el mismo tu número?
 en-es.both | 10792476 | You both did very well. | Ustedes dos lo hicieron muy bien.
 en-es.own | lyra | I have my own room. | Yo tengo mi propia habitación.
@@ -131,7 +131,7 @@ en-es.hold | 11469298 | Could you hold this? | ¿Tú podrías sostener esto?
 en-es.against | 10510692 | It's not against the rules. | No va contra las reglas.
 en-es.believe | 12771292 | Do you believe in second chances? | ¿Crees tú en las segundas oportunidades?
 en-es.second | 8805540 | What's the second one? | ¿Cuál es el segundo?
-en-es.though | lyra | It's small, though. | Es pequeño, aunque.
+en-es.though | lyra | Though it's small, I like it. | Aunque es pequeño, me gusta.
 en-es.love | lyra | Love is very important. | El amor es muy importante.
 en-es.job | 12390985 | I still don't have a job. | Yo todavía no tengo empleo.
 en-es.plan | lyra | I have a plan. | Yo tengo un plan.
@@ -142,7 +142,7 @@ en-es.thank | lyra | I want to thank you for everything. | Yo quiero agradecerte
 en-es.far | lyra | Is your house far? | ¿Está lejos tu casa?
 en-es.today | lyra | Today is my birthday. | Hoy es mi cumpleaños.
 en-es.hour | 11817666 | I'm free for the next hour. | Yo estoy libre durante la próxima hora.
-en-es.hope | 12774710 | I hope for peace. | Yo espero la paz.
+en-es.hope | lyra | I hope you're well. | Yo espero que tú estés bien.
 en-es.less | lyra | I need to work less. | Yo necesito trabajar menos.
 en-es.room | 11479358 | I walked into the room. | Yo entré en la habitación.
 en-es.until | 10096228 | Wait until the page loads. | Espera hasta que cargue la página.
@@ -157,7 +157,7 @@ en-es.enough | 11027272 | We might have enough. | Quizás nosotros tengamos sufi
 en-es.bad | 11667102 | That's not a bad move. | Esa no es una mala jugada.
 en-es.city | 9806859 | What city are you from? | ¿De qué ciudad eres tú?
 en-es.night | 12128606 | The night was very dark. | La noche estaba muy oscura.
-en-es.support | 12774778 | He offered his support. | Él ofreció su apoyo.
+en-es.support | lyra | I support your decision. | Yo apoyo tu decisión.
 en-es.line | lyra | Draw a line here. | Dibuja una línea aquí.
 en-es.side | 12129569 | Who's on your side? | ¿Quién está de tu lado?
 en-es.quite | lyra | The movie is quite good. | La película es bastante buena.
@@ -180,7 +180,7 @@ en-es.fall | 10320577 | What if you fall? | ¿Y si tú te caes?
 en-es.water | 10092679 | The water is too cold. | El agua está demasiado fría.
 en-es.send | 10288800 | Send it back. | Envíalo de vuelta.
 en-es.allow | 12138494 | I will not allow this to continue. | Yo no voy a permitir que esto continúe.
-en-es.soon | 8986410 | Talk to you soon. | Yo hablaré contigo pronto.
+en-es.soon | 8986410 | Talk to you soon. | Hablamos pronto.
 en-es.watch | 11889115 | What should I watch? | ¿Qué debería ver yo?
 en-es.visit | 9045965 | Why would Tom visit Boston? | ¿Por qué visitaría Tom Boston?
 en-es.center | lyra | The hotel is in the center. | El hotel está en el centro.
@@ -188,7 +188,7 @@ en-es.grow | 10092667 | Did you grow up here? | ¿Creciste tú aquí?
 en-es.nothing | 11265998 | There's nothing good on. | No hay nada bueno.
 en-es.mother | 8424582 | My mother loves football. | A mi madre le encanta el fútbol.
 en-es.walk | lyra | I walk to work. | Yo voy caminando al trabajo.
-en-es.mind | 11040335 | Change my mind. | Hazme cambiar de opinión.
+en-es.mind | lyra | Clear your mind. | Despeja tu mente.
 en-es.office | 11601022 | Tom decided to leave the office. | Tom decidió dejar la oficina.
 en-es.stay | 10111322 | I always stay up late. | Yo siempre me quedo despierto hasta tarde.
 en-es.stop | 10123264 | Stop spying on me. | Deja de espiarme.
@@ -241,7 +241,7 @@ en-es.paper | 12026477 | We need more toilet paper. | Nosotros necesitamos más 
 en-es.near | 10108826 | My city is near the sea. | Mi ciudad está cerca del mar.
 en-es.computer | 10143666 | The computer is on. | La computadora está encendida.
 en-es.film | 10159533 | That film was terrible. | Esa película fue terrible.
-en-es.morning | 9805663 | What gets you up in the morning? | ¿Qué te levanta por la mañana?
+en-es.morning | lyra | I study in the morning. | Yo estudio por la mañana.
 en-es.war | 10450965 | We don't want a war. | Nosotros no queremos una guerra.
 en-es.someone | 10109259 | Tell someone who cares. | Díselo a alguien a quien le importe.
 en-es.above | lyra | The clock is above the door. | El reloj está encima de la puerta.
@@ -271,7 +271,7 @@ en-es.death | lyra | He talked about death. | Él habló de la muerte.
 en-es.nice | lyra | Your friends are very nice. | Tus amigos son muy agradables.
 en-es.picture | 10161824 | The picture is fuzzy. | La imagen está borrosa.
 en-es.boy | 10159486 | The boy doesn't have a bike. | El chico no tiene bicicleta.
-en-es.happy | 12777635 | Can we ever be truly happy? | ¿Nosotros podemos ser realmente felices?
+en-es.happy | lyra | Can we be truly happy? | ¿Nosotros podemos ser realmente felices?
 en-es.road | 10092554 | This is a private road. | Este es un camino privado.
 en-es.wish | lyra | I wish you were here. | Yo desearía que tú estuvieras aquí.
 en-es.therefore | lyra | It's late, therefore we must go. | Es tarde, por lo tanto debemos irnos.
@@ -298,7 +298,7 @@ en-es.poor | 12421888 | My mom grew up very poor. | Mi mamá creció siendo muy 
 en-es.laugh | 10300289 | I like how you make me laugh. | A mí me gusta cómo tú me haces reír.
 en-es.arm | 9841929 | My arm is sore. | Me duele el brazo.
 en-es.heart | lyra | You have a good heart. | Tú tienes un buen corazón.
-en-es.bank | 10152874 | Tom deposited some money into his bank account. | Tom depositó dinero en su cuenta bancaria.
+en-es.bank | lyra | I need to go to the bank. | Yo necesito ir al banco.
 en-es.fast | 10147169 | How fast are you? | ¿Qué tan rápido eres tú?
 en-es.art | lyra | I like modern art. | A mí me gusta el arte moderno.
 en-es.everyone | lyra | Everyone is here. | Todos están aquí.
@@ -311,13 +311,13 @@ en-es.plant | lyra | This plant needs more light. | Esta planta necesita más lu
 en-es.paint | lyra | We need to paint the kitchen. | Nosotros tenemos que pintar la cocina.
 en-es.evening | 12768101 | The ocean was calm that evening. | El océano estaba en calma esa tarde.
 en-es.son | 12305035 | Tom is your son. | Tom es tu hijo.
-en-es.bed | 10111317 | I go to bed late. | Yo me acuesto tarde.
+en-es.bed | lyra | The bed is very comfortable. | La cama es muy cómoda.
 en-es.yesterday | 11855939 | It was colder yesterday. | Ayer hizo más frío.
 en-es.tomorrow | 12774906 | What will we eat tomorrow? | ¿Qué comeremos nosotros mañana?
 en-es.window | 10114101 | Could you shut the window? | ¿Tú podrías cerrar la ventana?
 en-es.tree | lyra | The tree is very old. | El árbol es muy viejo.
 en-es.church | 11236504 | We didn't have a church wedding. | Nosotros no tuvimos una boda por la iglesia.
-en-es.season | 11627115 | Let's finish the first season. | Terminemos la primera temporada.
+en-es.season | lyra | Summer is my favorite season. | El verano es mi estación favorita.
 en-es.floor | 10795588 | What's this on the floor? | ¿Qué es esto en el suelo?
 en-es.below | 12775773 | They watched the sun dip below the horizon. | Ellos vieron el sol hundirse bajo el horizonte.
 en-es.doctor | 8737570 | Is the doctor in? | ¿Está el doctor?
@@ -339,7 +339,7 @@ en-es.sleep | 8787802 | Cats sleep a lot. | Los gatos duermen mucho.
 en-es.fish | 12467620 | I'm not a fish. | Yo no soy un pez.
 en-es.touch | lyra | Please don't touch the picture. | Por favor, no toques el cuadro.
 en-es.middle | lyra | He is in the middle. | Él está en el medio.
-en-es.deep | 10257437 | How deep is the pool? | ¿Qué profundidad tiene la piscina?
+en-es.deep | 10257437 | How deep is the pool? | ¿Qué tan profunda es la piscina?
 en-es.clean | lyra | My room is clean. | Mi habitación está limpia.
 en-es.star | 11982706 | That bright star there is Vega. | Esa estrella brillante de ahí es Vega.
 en-es.seat | lyra | Is this seat free? | ¿Está libre este asiento?
@@ -379,7 +379,7 @@ en-es.sea | lyra | I want to see the sea. | Yo quiero ver el mar.
 en-es.smile | 12770953 | Whenever I see her, I smile. | Cada vez que yo la veo, yo sonrío.
 en-es.suddenly | 12768419 | The sky turned gray suddenly. | El cielo se volvió gris de repente.
 en-es.rich | lyra | His family is very rich. | La familia de él es muy rica.
-en-es.safe | 12389980 | Stay safe out there. | Cuídate ahí fuera.
+en-es.safe | lyra | This area is safe. | Esta zona es segura.
 en-es.heavy | 10147198 | My phone is heavy. | Mi teléfono es pesado.
 en-es.expensive | 10741556 | Why is it so expensive? | ¿Por qué es tan caro?
 en-es.cheap | 12247062 | This is super cheap. | Esto es baratísimo.
@@ -390,7 +390,7 @@ en-es.dangerous | 9712193 | It's a dangerous time. | Es una época peligrosa.
 en-es.sick | lyra | I am sick today. | Yo estoy enfermo hoy.
 en-es.loud | 12110943 | I heard a loud thud. | Yo oí un golpe fuerte.
 en-es.guy | 10112479 | Does anyone here know this guy? | ¿Alguien aquí conoce a este muchacho?
-en-es.village | lyra | My family lives in a village. | Mi familia vive en una villa.
+en-es.village | lyra | My family lives in a village. | Mi familia vive en una aldea.
 en-es.run | lyra | I run every morning. | Yo corro todas las mañanas.
 en-es.however | lyra | I like it. However, it is expensive. | Me gusta. Sin embargo, es caro.
 en-es.shop | lyra | The shop is closed today. | La tienda está cerrada hoy.
@@ -441,7 +441,7 @@ en-es.say | 10355842 | Say that again! | ¡Dilo otra vez!
 en-es.explain | 12773250 | Could you explain it one more time? | ¿Podrías tú explicarlo una vez más?
 en-es.describe | 9478355 | I can't describe it. | Yo no puedo describirlo.
 en-es.mention | lyra | Did she mention me? | ¿Me mencionó ella?
-en-es.promise | 10147473 | I'll be there. I promise. | Yo estaré allí. Yo lo prometo.
+en-es.promise | 10147473 | I'll be there. I promise. | Yo estaré allí. Te lo prometo.
 en-es.invite | lyra | I want to invite you to my party. | Yo quiero invitarte a mi fiesta.
 en-es.message | 11019152 | That's a great message. | Ese es un gran mensaje.
 en-es.conversation | lyra | We had a long conversation. | Nosotros tuvimos una conversación larga.
@@ -467,7 +467,7 @@ en-es.face | lyra | Wash your face. | Lávate la cara.
 en-es.leg | lyra | My leg hurts. | Me duele la pierna.
 en-es.blood | 11585911 | Blood is mostly water. | La sangre es casi toda agua.
 en-es.health | 9165928 | Your own health is also important. | Tu propia salud también es importante.
-en-es.patient | 12128439 | Be patient with people. | Sé paciente con la gente.
+en-es.patient | lyra | The patient is resting. | El paciente está descansando.
 en-es.hospital | lyra | My mother works at a hospital. | Mi madre trabaja en un hospital.
 en-es.pain | 10830068 | I'm still in pain. | Yo todavía tengo dolor.
 en-es.mouth | lyra | Open your mouth, please. | Abre la boca, por favor.
@@ -505,7 +505,7 @@ en-es.pocket | 10147191 | My phone is in my pocket. | Mi teléfono está en mi b
 en-es.jacket | lyra | This jacket is too big. | Esta chaqueta es demasiado grande.
 en-es.weather | 10108823 | The weather is nice here. | Aquí hace buen tiempo.
 en-es.wind | lyra | The wind is very cold today. | El viento está muy frío hoy.
-en-es.rain | 12774889 | Why does it rain so much here? | ¿Por qué llueve tanto aquí?
+en-es.rain | lyra | I love the rain. | A mí me encanta la lluvia.
 en-es.snow | lyra | Children love the snow. | A los niños les encanta la nieve.
 en-es.sun | 9110480 | What time does the sun set? | ¿A qué hora se pone el sol?
 en-es.cloud | lyra | There is not a cloud in the sky. | No hay ni una nube en el cielo.
@@ -560,7 +560,7 @@ en-es.band | 8805555 | I love that band, too. | A mí también me encanta esa ba
 en-es.match | lyra | We won the match. | Nosotros ganamos el partido.
 en-es.win | 9938080 | You can't win if you don't play. | Tú no puedes ganar si no juegas.
 en-es.player | lyra | He is a good player. | Él es un buen jugador.
-en-es.fun | 10279395 | Dogs are fun. | Los perros son divertidos.
+en-es.fun | lyra | It's just for fun. | Es solo por diversión.
 en-es.gift | lyra | This gift is for you. | Este regalo es para ti.
 en-es.yellow | lyra | The sun is yellow. | El sol es amarillo.
 en-es.brown | lyra | She has brown eyes. | Ella tiene los ojos marrones.
@@ -568,7 +568,7 @@ en-es.orange | lyra | My bag is orange. | Mi bolso es naranja.
 en-es.pink | lyra | I like the pink dress. | A mí me gusta el vestido rosa.
 en-es.gray | lyra | The sky is gray today. | El cielo está gris hoy.
 en-es.circle | lyra | Draw a circle. | Dibuja un círculo.
-en-es.square | lyra | This box is square. | Esta caja es cuadrada.
+en-es.square | lyra | Draw a square. | Dibuja un cuadrado.
 en-es.round | lyra | The table is round. | La mesa es redonda.
 en-es.size | lyra | What size is your room? | ¿De qué tamaño es tu habitación?
 en-es.flat | lyra | The ground here is flat. | El terreno aquí es plano.
@@ -592,7 +592,7 @@ en-es.actually | 9802561 | I'm not actually from here. | En realidad, yo no soy 
 en-es.except | lyra | Everyone came except Tom. | Todos vinieron excepto Tom.
 en-es.great | 10093149 | Have a great class! | ¡Que tengas una clase genial!
 en-es.low | lyra | The table is too low. | La mesa es demasiado baja.
-en-es.common | 10116948 | That sort of thing is very common here. | Ese tipo de cosa es muy común aquí.
+en-es.common | 10116948 | That sort of thing is very common here. | Ese tipo de cosas es muy común aquí.
 en-es.foreign | lyra | I like foreign films. | A mí me gustan las películas extranjeras.
 en-es.simple | 12318990 | This is too simple. | Esto es demasiado simple.
 en-es.normal | lyra | Is this normal? | ¿Es esto normal?
