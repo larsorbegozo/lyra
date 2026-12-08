@@ -125,7 +125,7 @@ carrying `onTile` (`#17152B` in both modes) at 7.7:1 or more. `contrast.test.ts`
 
 ### Night screens (decided with Lars, 27 November 2026)
 
-The screens where the learner's sky is the point are **night screens**: the streak and missions screens of the session results
+The screens where the learner's sky is the point are **night screens**: the three screens of the session results
 (§14) and the full-screen sky of a part (§9) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
 it took the horizon below). On them the whole screen is the sky, in light mode too, instead of
 a sky card on paper:
@@ -199,6 +199,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 
 | Token | Family / weight | Size / line height | Use |
 | --- | --- | --- | --- |
+| `giantNumber` | Bricolage 700 | 128 / 140 | The gain on the session summary (§14), follows the system font up to 1.2× |
 | `heroNumber` | Bricolage 700 | 40 / 44 | The count on Home's Aprender card (§14 Home), tabular figures |
 | `wordHero` | Bricolage 700 | 48 / 54 | The word being studied on a game card |
 | `display` | Bricolage 700 | 34 / 40 | Results headline, onboarding titles, big stats |
@@ -306,7 +307,7 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 | `durationInstant` | 100 ms | Press feedback, toggles |
 | `durationFast` | 160 ms | Small fades, exits |
 | `durationBase` | 240 ms | Screen and sheet entry, most transitions |
-| `durationSlow` | 360 ms | Large movement, constellation reveal steps |
+| `durationSlow` | 360 ms | Large movement |
 | `durationArriveStep` | 60 ms | Gap between blocks arriving on a screen (Entrances, below) |
 | `durationCelebrate` | 600–1200 ms | Results and milestone sequences (whole sequence ≤ 2.5 s, skippable by tap) |
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
@@ -541,7 +542,7 @@ to go on. Four things say so, none of them a price or a prompt to buy (🔒 abov
 
 **Why a key has not come (decided by Lars, 2 December 2026).** A word counts for a key once it is right on two different
 days, so a learner who studies a lot in one day can see a part stand still at "faltan 2". Three places say so:
-- **Under the bar** of an open part (the group's header and the session summary, one `KeyProgress` component), a
+- **Under the bar** of an open part (the group's header, `KeyProgress`; on the session summary, under the stat cards and only for today's words), a
   `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
   cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
 - **The keys screen** (below) shows every open part on its way to a key, the closest first, with the line about today.
@@ -589,8 +590,8 @@ list (below) do not depend on it.
   group is the whole pack, for Home's row.
 - It practises the group's taught words of every open part, not only the part in view (the parts are pages of one
   group, and a 10-item session would often not fill from one part).
-- Its results show the group's part the session brightened most, as Aprender's do (§14, Session results); practice-only
-  answers brighten nothing, so a Repaso of only those shows the part with no reveal.
+- Its results show the key progress of the group's part the session brightened most, as Aprender's do (§14, Session
+  results); practice-only answers brighten nothing, so a Repaso of only those shows the part being studied.
 
 **Inside a group, redesigned (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
 on the A22).** The stars looked random and the screen
@@ -711,7 +712,7 @@ motion the screen shows the open lock at once, still. A screen reader hears the 
 
 **Decided (Lars, 27 November 2026)**
 
-- The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was
+- The session results count the key of the **part being studied** (Home did too until 3 December 2026; the language sky it was
   once opposed to was taken out on 2 December 2026).
 - The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
@@ -1005,7 +1006,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
 5. First session: 5–8 new words through Aprender, as a guest.
-6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
+6. Results: the summary (§14, Session results). Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 
 **Built 26 November 2026, as decided with Lars** (steps 1 and 3 to 6):
@@ -1380,8 +1381,8 @@ Decided when building it (phase 4):
   "other (Los demás)". This is not a "hint used" for the rating.
 - **New words** get their GameCard (word, translation, hint, example, both recordings, "Seguir") right before the round
   they first appear in. The word's recording plays once when its card appears (§7); everything else waits for a tap.
-- **Session end:** the results screen (§14, "Session results"): "Sesión completa", the chapter's constellation lighting up,
-  how many words were right on the first try, "Listo" and "Otra sesión" (renamed from "Seguir", 26 November 2026).
+- **Session end:** the results screen (§14, "Session results"): what was gained, Lyra and her verdict,
+  "Listo" and "Otra sesión" (renamed from "Seguir", 26 November 2026).
 
 ### Elige el significado (second game)
 
@@ -1813,30 +1814,27 @@ at a time between frames (`warmQuestHistory`), and the calculation reuses them. 
   achievement have no bar. Progress that did not complete anything is not shown here.
 - "Seguir", pinned. Nothing completed, no screen.
 
-**3. The summary.** On the theme's page (`background`, as Palabras; only the constellation card is night), **always**, with
-the buttons pinned at the bottom. From the top, leaving out what is zero or absent (the day's goal is not repeated here,
-and when reviews come back is not shown: Lars, 2 December 2026):
+**3. The summary (redesigned with Lars, 8 December 2026; sketch "D · Mezcla"; built, phone check pending).** A night
+screen (§2), **always**, with the buttons pinned at the bottom. It replaces the page with tiles and the part's
+constellation (2 December 2026): the constellation is not on the results any more. From the top, leaving out what is zero
+or absent (the day's goal is not repeated here, and when reviews come back is not shown):
 
-- A `label` with the session's name ("Sesión completa", "Repaso completo") and the heading "Ganaste hoy" in `display`;
-  when nothing was gained, the heading is the session's name and the label is left out. The practice note of a Repaso
-  stays under the heading.
-- **What was gained:** up to two tiles side by side (`radiusLg`): the **new words** (the number in `heroNumber` and "palabras
-  nuevas", on `primarySoft`) and the words that **moved up a state** ("subieron de estado", `familiarText`, on
-  `surfaceSunken`).
-- **The constellation:** a night card (`sky`, `radiusLg`) with the part's chip and its preview (§9, "Inside a group,
-  redesigned"), **bigger than elsewhere (2.5:1, stars a little larger)** since it is the moment the summary is about, and since
-  a session of only new words leaves little else (Lars, 2 December 2026). The stars the session brightened light one by one, in the order the words were first answered, each
-  taking a step of `duration.slow`, the whole reveal between `celebrateMin` and 2.5 s (`celebrateSequenceMax`); a small
-  constellation's lines are drawn together when its last star lights (lines are earned, §9). Tapping the card jumps to the
-  end; reduce motion shows the end at once; the 22 ms watchdog ends it early. The part shown is the one the session
-  brightened most, or the one being studied when that ties. If the sky cannot be read, the card is left out.
-- **How near the part is to its key** (decided with Lars, 2 December 2026): a card with "Faltan 12 palabras para la
-  llave" and its bar, for the part shown, left out when it is finished or can earn none.
+- The session's name in `label` ("Sesión completa", "Repaso completo"), and a Repaso's practice note under it.
+- **The gain, giant:** "+5" in `giantNumber` with Lyra's head (`MascotSlot` `lg`, `avatar`) just past its lower right corner so she barely covers it,
+  and what it counts right under the number in `heading`: the new words, or the words that moved up when none are new. With neither, she is alone.
+- **Her verdict** as the heading in `display` (gold, `starText`, when every first attempt was right), and one of three
+  lines in quotes. A key earned: "¡Llave nueva!",
+  celebrating. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
+  sad (§10). Anything else: "¡Bien hecho!", celebrating. With fewer than 3 words, flawless and tough are not judged.
+- **Stat cards** right under her line (the block is centered, not pushed down to the buttons), side by side, one under the other at large text: a name on a band of the card's color and its number.
+  "Aciertos" first (`correct`: the share of words right at the first attempt, rounded down, so 100% means none missed;
+  asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card) and "Llave" (`starText`, "8/20": the part the session brightened
+  most, or the one being studied when that ties; left out when it is finished or can earn none). Under them, when today's
+  right answers have not counted yet, the line of §9, "Why a key has not come".
 - **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
 - The reminder offer when no streak screen carried it.
 - **Buttons**, pinned in a row, **large** (64dp, `bodyStrong` type, the colors unchanged): "Otra sesión" (`secondary`;
   "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a guided session (onboarding's first) has one, "Seguir".
-  Lars found the usual 56dp ones small to hit at the end of a session (2 December 2026).
 - No score ("7 de 10"), no streak block and no week strip: the streak has its screen. The summary scrolls above its
   buttons at large text.
 

@@ -247,6 +247,21 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starlight', 'sky'),
   // The gold key chip on Home (design/DESIGN.md §9): its key and count on the star fill.
   textOn('sky', 'star'),
+  // The session results' stat cards: the card's name on its colored band, and its number on the card.
+  pair(
+    'night correct on surface',
+    'text',
+    () => darkPalette.correct,
+    () => darkPalette.surface,
+  ),
+  ...(['correct', 'primaryText', 'familiarText', 'starText'] as const).map((key) =>
+    pair(
+      `night sky on ${key}`,
+      'text',
+      () => darkPalette.sky,
+      () => darkPalette[key],
+    ),
+  ),
   // Answer feedback: text and icons on their soft background, and icons and borders on cards.
   textOn('correct', 'correctSoft'),
   textOn('wrong', 'wrongSoft'),

@@ -18,7 +18,6 @@ export const duration = {
   /** Results and milestone sequences: each step is 600–1200 ms, the whole sequence at most `celebrateMax`. */
   celebrateMin: 600,
   celebrateMax: 1200,
-  celebrateSequenceMax: 2500,
   /** Contrarreloj (§14): one number of the start count, and how long an answer stays before the next card. */
   countStep: 700,
   answerRight: 300,

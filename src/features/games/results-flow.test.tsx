@@ -32,6 +32,7 @@ const completed: Completed = {
 };
 const phase: Extract<StudyPhase, { kind: 'results' }> = {
   kind: 'results',
+  answers: { total: 5, correct: 5 },
   summary: null,
   day,
   practiceOnly: false,

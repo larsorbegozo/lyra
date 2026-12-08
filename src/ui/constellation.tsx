@@ -3,11 +3,9 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
-import { lineKey, nearestStar } from '@/core/constellation';
+import { nearestStar } from '@/core/constellation';
 import type { StarLook } from '@/core/constellation';
 
-import { RevealedLines, RevealedStars } from './constellation-reveal';
-import type { Reveal } from './constellation-reveal';
 import { StarMark, starColorsOf } from './star-mark';
 import { invisible, useTheme } from './theme';
 import { useAmbientPulse } from './use-ambient-pulse';
@@ -28,11 +26,6 @@ interface ConstellationProps {
   onStarPress?: (id: string) => void;
   /** What a screen reader says: the stars themselves are not focusable, so say what the sky shows. */
   accessibilityLabel: string;
-  /**
-   * The results screen's animation: the stars a session brightened light one by one as `progress` runs from 0 to 1, each
-   * after the line that joins it is drawn. `stars` and `lines` are how the sky looks at the end.
-   */
-  reveal?: Reveal;
   /** A part that is still closed: every star is the same very faint dot, with no lines (design/DESIGN.md §9). */
   faint?: boolean;
   /** Width over height of the card; the layout's points stretch to it. */
@@ -62,7 +55,6 @@ export function Constellation({
   lines,
   onStarPress,
   accessibilityLabel,
-  reveal,
   faint = false,
   aspectRatio,
   starScale = 1,
@@ -82,13 +74,9 @@ export function Constellation({
       })
       .join(' ');
 
-  // While revealing, the stars and lines the session changed are animated and every other one is drawn as it is.
-  const revealedStars = new Set(reveal?.steps.map((step) => step.id));
-  const revealedLines = new Set(reveal?.steps.flatMap((step) => step.lines.map(lineKey)));
-  const linePath = pathOf(lines.filter((line) => !revealedLines.has(lineKey(line))));
+  const linePath = pathOf(lines);
   const starColors = starColorsOf(colors);
   const drawStar = (star: SkyStar) => <StarMark key={star.id} {...at(star)} look={star} colors={starColors} scale={starScale} />;
-  const fixedStars = stars.filter((star) => !revealedStars.has(star.id));
 
   const onPress = (x: number, y: number) => {
     const id = nearestStar(
@@ -112,9 +100,6 @@ export function Constellation({
         {linePath !== '' && (
           <Path path={linePath} color={starColors.line} style="stroke" strokeWidth={LINE_WIDTH} opacity={LINE_OPACITY} />
         )}
-        {reveal !== undefined && (
-          <RevealedLines reveal={reveal} points={points} colors={starColors} width={LINE_WIDTH} opacity={LINE_OPACITY} />
-        )}
         {faint ? (
           stars.map((star) => {
             const { x, y } = at(star);
@@ -122,11 +107,10 @@ export function Constellation({
           })
         ) : (
           <>
-            {fixedStars.filter((star) => !star.due).map(drawStar)}
-            <Group opacity={pulse}>{fixedStars.filter((star) => star.due).map(drawStar)}</Group>
+            {stars.filter((star) => !star.due).map(drawStar)}
+            <Group opacity={pulse}>{stars.filter((star) => star.due).map(drawStar)}</Group>
           </>
         )}
-        {reveal !== undefined && <RevealedStars reveal={reveal} points={points} colors={starColors} />}
       </Canvas>
     </View>
   );
@@ -164,4 +148,3 @@ function Glow({ width, height, color }: GlowProps) {
 const styles = StyleSheet.create({
   canvas: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 });
-export type { Reveal } from './constellation-reveal';

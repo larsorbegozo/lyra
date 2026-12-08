@@ -256,8 +256,33 @@
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
     "continue": "Seguir",
+    "lyra": {
+      "key": {
+        "title": "¡Llave nueva!",
+        "a": "¡Una llave! ¿Qué abrimos?",
+        "b": "Te la ganaste. Ahora toca elegir.",
+        "c": "Llave nueva. Qué curiosidad."
+      },
+      "flawless": {
+        "title": "¡Impecable!",
+        "a": "Sin un fallo. Eso no pasa todos los días.",
+        "b": "Todas a la primera. Se nota el trabajo.",
+        "c": "Ni un tropiezo. Así da gusto."
+      },
+      "tough": {
+        "title": "¡Buen esfuerzo!",
+        "a": "Esas vuelven pronto. Así se quedan.",
+        "b": "Las difíciles son las que más enseñan.",
+        "c": "Había algunas duras. Volveremos a ellas."
+      },
+      "done": {
+        "title": "¡Bien hecho!",
+        "a": "Sesión hecha. Se va notando.",
+        "b": "Otra más. Bien jugado.",
+        "c": "Listo. Aquí queda lo aprendido."
+      }
+    },
     "complete": "Sesión completa",
-    "gainedToday": "Ganaste hoy",
     "streakLabel_one": "día de racha",
     "streakLabel_other": "días de racha",
     "streakContinue": "Seguir",
@@ -289,7 +314,13 @@
     "keyEarned_other": "Has ganado {{count}} llaves",
     "keyEarnedBody": "Una llave abre la parte siguiente de cualquier grupo.",
     "useKey": "Elegir qué abrir",
-    "keyFirstBody": "Tu primera llave. Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
+    "keyFirstBody": "Tu primera llave. Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo.",
+    "movedUpStat": "Subieron",
+    "keyStat": "Llave",
+    "keyStatValue": "{{done}}/{{total}}",
+    "gainedHero": "+{{value}}",
+    "accuracyStat": "Aciertos",
+    "accuracySpoken": "{{value}} de aciertos a la primera"
   },
   "wordState": {
     "new": "Nueva",
