@@ -209,5 +209,5 @@ word class removed, so "ayudar" no longer also accepts "ayuda"), a few hints, Sp
 English examples, now written for Lyra (`lyra` in `examples.txt`). Word ids are unchanged. Word-order verdicts of the 16
 are the sheet's.
 
-- [ ] The 32 recordings of the 16 new examples (`.sentence` and `.slow`) are rendered but not yet heard: much, though,
-      leave, support, safe, bank, morning, season, hope, mind, happy, patient, fun, bed, square, rain.
+- [x] The 32 recordings of the 16 new examples (`.sentence` and `.slow`) were heard and approved by Lars (8 December
+      2026): much, though, leave, support, safe, bank, morning, season, hope, mind, happy, patient, fun, bed, square, rain.
