@@ -1930,7 +1930,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   the same in both modes) under the words to `star` toward the right, with six `starlight` sparkles near the right edge,
   placed by hand so none touch (the one place a four-pointed shape is only decoration), the words in `starlight` and the
   pills in `goldNight`. A soft glint crosses the gold for 1.2 s every few seconds: ambient motion (§6), paused out of
-  view, off with reduce motion. Learned is never lost for this count, so a card stays gold; its node on the path still
+  view, off with reduce motion, and started only once the screen has settled. Learned is never lost for this count, so a card stays gold; its node on the path still
   shows what has since been forgotten.
 - **A started group where a key or a free pick can open another part** shows a gold key on a small `goldNight` disc before the
   pills (Lars, 8 December 2026). A screen reader hears "Se puede abrir otra parte".
