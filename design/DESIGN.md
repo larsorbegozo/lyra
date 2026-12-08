@@ -542,7 +542,7 @@ to go on. Four things say so, none of them a price or a prompt to buy (🔒 abov
 
 **Why a key has not come (decided by Lars, 2 December 2026).** A word counts for a key once it is right on two different
 days, so a learner who studies a lot in one day can see a part stand still at "faltan 2". Three places say so:
-- **Under the bar** of an open part (the group's header and the session summary, one `KeyProgress` component), a
+- **Under the bar** of an open part (the group's header, `KeyProgress`; on the session summary, under the stat cards and only for today's words), a
   `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
   cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
 - **The keys screen** (below) shows every open part on its way to a key, the closest first, with the line about today.
@@ -712,7 +712,7 @@ motion the screen shows the open lock at once, still. A screen reader hears the 
 
 **Decided (Lars, 27 November 2026)**
 
-- The session results show the **part being studied** (Home did too until 3 December 2026; the language sky it was
+- The session results count the key of the **part being studied** (Home did too until 3 December 2026; the language sky it was
   once opposed to was taken out on 2 December 2026).
 - The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
 - The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
@@ -1006,7 +1006,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
 5. First session: 5–8 new words through Aprender, as a guest.
-6. Results: the first stars of the first constellation light up. Then the offer to create an account to keep progress
+6. Results: the summary (§14, Session results). Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 
 **Built 26 November 2026, as decided with Lars** (steps 1 and 3 to 6):

@@ -14,12 +14,9 @@ import { KeyBar } from './key-bar';
  */
 export function KeyProgress({
   progress,
-  heading = 'label',
   rule = true,
 }: {
   progress: PartProgress;
-  /** The text style of the first line: the part's header is quiet, the results are not. */
-  heading?: 'label' | 'bodyStrong';
   /** Whether to say the rule when nothing is waiting: a list of parts says it once, above. */
   rule?: boolean;
 }) {
@@ -27,7 +24,7 @@ export function KeyProgress({
   const { done, needed, waiting } = progress;
   return (
     <View style={styles.key}>
-      <ThemedText variant={heading}>{t('group.remaining', { count: needed - done })}</ThemedText>
+      <ThemedText variant="label">{t('group.remaining', { count: needed - done })}</ThemedText>
       <KeyBar progress={progress} />
       {(waiting > 0 || rule) && (
         <ThemedText variant="caption">

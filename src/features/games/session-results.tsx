@@ -92,7 +92,6 @@ interface StatsProps {
 function Stats({ answers: { total, correct }, movedUp, toKey }: StatsProps) {
   const { t, i18n } = useTranslation();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
-  if (total === 0 && movedUp === 0 && toKey === null) return null;
   // Rounded down, so it only reads 100% when nothing was missed.
   const accuracy =
     total === 0 ? null : new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(Math.floor((correct / total) * 100) / 100);
@@ -137,12 +136,11 @@ function Stats({ answers: { total, correct }, movedUp, toKey }: StatsProps) {
 /** One number under its name on a band of its color. */
 function StatCard({ name, value, ink, spoken }: { name: string; value: string; ink: keyof Palette; spoken: string }) {
   const { colors } = useTheme();
-  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   return (
     <View
       accessible
       accessibilityLabel={spoken}
-      style={[styles.card, !stacked && styles.share, { borderColor: colors[ink], backgroundColor: colors.surface }]}
+      style={[styles.card, { borderColor: colors[ink], backgroundColor: colors.surface }]}
     >
       <View style={[styles.band, { backgroundColor: colors[ink] }]}>
         <ThemedText variant="label" color="sky" style={styles.centered}>
@@ -184,8 +182,7 @@ const styles = StyleSheet.create({
   stats: { gap: space.s2 },
   cards: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   stacked: { flexDirection: 'column', flexWrap: 'nowrap' },
-  card: { borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
-  share: { flexGrow: 1 },
+  card: { flexGrow: 1, borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
   band: { paddingVertical: space.s1, paddingHorizontal: space.s2 },
   value: { textAlign: 'center', paddingVertical: space.s2, paddingHorizontal: space.s2 },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },

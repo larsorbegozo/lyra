@@ -17,13 +17,13 @@ const NUMBER_SCALE_CAP = 1.2;
 interface SessionLyraProps {
   answers: SessionAnswers;
   keysEarned: number;
-  /** What the session gained most visibly, drawn big behind her head, or null to show her alone. */
+  /** What the session gained most visibly, drawn big beside her head, or null to show her alone. */
   gain: { count: number; label: string } | null;
 }
 
 /**
  * The top of a session's results (design/DESIGN.md §14, Session results): the gain as a giant number with Lyra's head
- * over its corner, then her verdict and one of three lines, picked as the screen appears.
+ * just past its corner, then her verdict and one of three lines, picked as the screen appears.
  */
 export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
   const { t, i18n } = useTranslation();
