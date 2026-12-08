@@ -6,7 +6,7 @@ import { ArrivalWait } from '@/ui/arrive';
 import { renderThemed } from '@/ui/render-themed';
 import { duration } from '@/ui/theme';
 
-import { exitLayout } from './screen-exit';
+import { IN_PLACE, motionLayout, navigatorAnimation } from './screen-motion';
 
 type Blocked = (options: { data: { action: { type: string } }; repeat: () => void }) => void;
 
@@ -21,7 +21,7 @@ jest.mock('expo-router', () => ({
   },
 }));
 
-const open = () => renderThemed(exitLayout({ route: { name: 'profile' }, children: <View /> }));
+const open = () => renderThemed(motionLayout({ route: { name: 'profile' }, children: <View /> }));
 
 async function close(type: string, repeat: () => void) {
   await act(async () => {
@@ -67,7 +67,7 @@ describe('closing a screen', () => {
 
   it('leaves the tabs alone', () => {
     const children = <View />;
-    expect(exitLayout({ route: { name: '(tabs)' }, children })).toBe(children);
+    expect(motionLayout({ route: { name: '(tabs)' }, children })).toBe(children);
   });
 });
 
@@ -78,12 +78,24 @@ describe('the entrances of a screen', () => {
       seen = use(ArrivalWait);
       return null;
     }
-    await renderThemed(exitLayout({ route: { name }, children: <Probe /> }));
+    await renderThemed(motionLayout({ route: { name }, children: <Probe /> }));
     return seen;
   };
 
-  it('wait for the slide on a screen that opens over another, and not on the tabs', async () => {
-    expect(await waitOf('profile')).toBe(duration.slow);
+  it('wait for a screen to arrive on a screen that opens over another, and not on the tabs', async () => {
+    expect(await waitOf('profile')).toBe(duration.screenBlocks);
     expect(await waitOf('(tabs)')).toBe(0);
+  });
+});
+
+describe('the navigator animation of a screen', () => {
+  it('is none for a screen that moves itself in', () => {
+    expect(navigatorAnimation({ name: 'stats' })).toBe('none');
+    expect(navigatorAnimation({ name: 'group', params: { id: 'a' } })).toBe('none');
+  });
+
+  it('is a fade for sheets, the tabs and a screen that takes the place of another', () => {
+    for (const name of ['languages', 'edit-profile', '(tabs)']) expect(navigatorAnimation({ name })).toBe('fade');
+    expect(navigatorAnimation({ name: 'keys', params: IN_PLACE })).toBe('fade');
   });
 });

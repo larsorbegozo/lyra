@@ -13,7 +13,7 @@ describe('useSlidIn', () => {
   it('waits for the slide of a screen that opens over another', async () => {
     const { result, unmount } = await renderHook(() => useSlidIn(), { wrapper: opensOver });
     expect(result.current).toBe(false);
-    await act(() => jest.advanceTimersByTimeAsync(duration.screenSlide));
+    await act(() => jest.advanceTimersByTimeAsync(duration.screen));
     expect(result.current).toBe(true);
     await unmount();
   });
