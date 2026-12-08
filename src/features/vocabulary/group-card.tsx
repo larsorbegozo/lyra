@@ -9,7 +9,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { openingParams } from '../groups/group-opening';
 import { GroupBlob } from './group-blob';
-import { GroupGold } from './group-gold';
+import { GroupGold, GroupShine } from './group-gold';
 import type { GroupTile } from './palabras';
 
 /**
@@ -25,8 +25,6 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
   const openParts = tile.parts.filter(Boolean).length;
   const canOpenFirst = openParts === 0 && tile.openable;
   const canOpenMore = openParts > 0 && tile.openable;
-  // On a completed card the ground is night under the words and gold under the pills.
-  const ink = complete ? 'starlight' : 'textMuted';
 
   const label = [
     tile.title,
@@ -59,16 +57,16 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
       {complete && <GroupGold corner={radius.xl} />}
       <GroupBlob id={tile.id} color={tile.color} icon={tile.icon} started={started} corner={radius.xl} />
       <View style={styles.words}>
-        <ThemedText variant="bodyStrong" color={complete ? 'starlight' : started ? 'text' : 'textMuted'}>
+        <ThemedText variant="bodyStrong" color={started ? 'text' : 'textMuted'}>
           {tile.title}
         </ThemedText>
         {started && (
-          <ThemedText variant="label" color={ink}>
+          <ThemedText variant="label" color="textMuted">
             {t('words.tile.learned', { done: tile.learned, total: tile.total })}
           </ThemedText>
         )}
         {started && tile.due > 0 && (
-          <ThemedText variant="caption" color={ink}>
+          <ThemedText variant="caption" color="textMuted">
             {t('words.tile.due', { count: tile.due })}
           </ThemedText>
         )}
@@ -86,7 +84,7 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
           <View
             style={[
               styles.keyMark,
-              { width: size.iconMd, height: size.iconMd, borderRadius: radius.pill, backgroundColor: colors.goldNight },
+              { width: size.iconMd, height: size.iconMd, borderRadius: radius.pill, backgroundColor: colors.onTile },
             ]}
           >
             <Icon name="key" color={colors.star} size={size.iconXs} />
@@ -99,11 +97,12 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
               width: size.partPillWidth,
               height: size.partPillHeight,
               borderRadius: radius.pill,
-              backgroundColor: complete ? colors.goldNight : isOpen ? look.fill : colors.border,
+              backgroundColor: complete ? colors.onTile : isOpen ? look.fill : colors.border,
             }}
           />
         ))}
       </View>
+      {complete && <GroupShine corner={radius.xl} blobWidth={size.groupBlob} />}
     </PressDown>
   );
 }

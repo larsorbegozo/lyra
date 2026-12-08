@@ -45,8 +45,6 @@ export interface Palette {
    * group's name, so no contrast pair is declared for it.
    */
   onBlob: string;
-  /** The violet night a completed group's card starts from, the same in both schemes (`sky` is near black in dark). */
-  goldNight: string;
   /** Text and icons that must read as "Familiar", matching its star. */
   familiarText: string;
 }
@@ -81,7 +79,6 @@ export const lightPalette: Palette = {
   starFamiliar: '#8FD8FF',
   onTile: '#17152B',
   onBlob: '#FFFFFF',
-  goldNight: '#2E2370',
   familiarText: '#1A6E9A',
 };
 
@@ -115,7 +112,6 @@ export const darkPalette: Palette = {
   starFamiliar: '#8FD8FF',
   onTile: '#17152B',
   onBlob: '#FFFFFF',
-  goldNight: '#2E2370',
   familiarText: '#8FD8FF',
 };
 
