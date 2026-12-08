@@ -63,6 +63,7 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
       <SessionResults
         title={title}
         note={phase.practiceOnly ? t('repaso.practiceNote') : null}
+        answers={phase.answers}
         summary={phase.summary}
         // The reminder is offered on the streak screen when there was one.
         offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}

@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PartProgress } from '@/core/keys';
 import { PartChip } from '@/features/constellation/part-chip';
 import { partLabel } from '@/features/constellation/part-label';
+import { SessionLyra } from '@/features/lyra/session-lyra';
+import type { SessionAnswers } from '@/features/lyra/session-moment';
 import { Button } from '@/ui/button';
 import { Icon } from '@/ui/icon';
 import { StripConstellation } from '@/ui/strip-constellation';
@@ -23,6 +25,8 @@ interface SessionResultsProps {
   title: string;
   /** One caption under the heading, or null for none: what the session's answers did not count for. */
   note: string | null;
+  /** How the first attempts went, which is what Lyra reacts to. */
+  answers: SessionAnswers;
   /** Null when the sky could not be read: the summary then shows no constellation or gains from it. */
   summary: SessionSummary | null;
   /** Something to offer under what was gained, such as the daily reminder, when no streak screen carried it. */
@@ -34,11 +38,11 @@ interface SessionResultsProps {
 }
 
 /**
- * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: what was gained, the part's
+ * The summary of a session (design/DESIGN.md §14, Session results), on the theme's page: Lyra, what was gained, the part's
  * constellation with the stars this session lit, a key if it earned one, and the
  * buttons pinned under it. What is zero is left out.
  */
-export function SessionResults({ title, note, summary, offer, onSpendKey, actions }: SessionResultsProps) {
+export function SessionResults({ title, note, answers, summary, offer, onSpendKey, actions }: SessionResultsProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -64,6 +68,7 @@ export function SessionResults({ title, note, summary, offer, onSpendKey, action
             </ThemedText>
           )}
         </View>
+        <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} />
         {summary !== null && gained && (
           <View style={styles.tiles}>
             {summary.newWords > 0 && (

@@ -38,7 +38,7 @@ const summary = (gains: { newWords: number; movedUp: number }, steps = 1, keysEa
 });
 
 const render = (props: Partial<Parameters<typeof SessionResults>[0]> & { summary: SessionSummary | null }) =>
-  renderThemed(<SessionResults title="Sesión completa" note={null} actions={null} {...props} />);
+  renderThemed(<SessionResults title="Sesión completa" note={null} answers={{ total: 6, correct: 5 }} actions={null} {...props} />);
 
 describe('SessionResults', () => {
   it('leads with what was gained, then shows the part\'s sky as it ends', async () => {
@@ -67,6 +67,11 @@ describe('SessionResults', () => {
     expect(onSpendKey).toHaveBeenCalled();
     await render({ summary: summary({ newWords: 0, movedUp: 1 }, 1, 0), onSpendKey });
     expect(screen.queryByText(/llave/)).toBeNull();
+  });
+
+  it('has Lyra react to how the session went', async () => {
+    await render({ answers: { total: 6, correct: 6 }, summary: null });
+    expect(screen.getByText(/Sin un fallo|a la primera|Impecable/)).toBeOnTheScreen();
   });
 
   it('shows no sky when it could not be read', async () => {

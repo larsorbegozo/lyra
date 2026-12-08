@@ -13,6 +13,7 @@ import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import { loadPartsSky } from '@/features/constellation/load-parts-sky';
 import type { PartsSky } from '@/features/constellation/parts-sky';
+import type { SessionAnswers } from '@/features/lyra/session-moment';
 import { loadCompleted } from '@/features/quests/load-completed';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { requestReminders } from '@/features/reminders/request-reminders';
@@ -47,6 +48,7 @@ export type StudyPhase =
    */
   | {
       kind: 'results';
+      answers: SessionAnswers;
       summary: SessionSummary | null;
       day: DayResult | null;
       practiceOnly: boolean;
@@ -190,6 +192,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
       state.skyBefore === null || skyAfter === null ? null : summarizeSession(state.skyBefore, skyAfter, asked);
     const results: StudyPhase = {
       kind: 'results',
+      answers: { total: asked.length, correct: [...state.firstAnswers.values()].filter(Boolean).length },
       summary,
       day,
       practiceOnly: asked.some((wordId) => state.practiceOnly.has(wordId)),

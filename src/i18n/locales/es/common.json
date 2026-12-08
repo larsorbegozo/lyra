@@ -256,6 +256,28 @@
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
     "continue": "Seguir",
+    "lyra": {
+      "key": {
+        "a": "¡Una llave! ¿Qué abrimos?",
+        "b": "Te la ganaste. Ahora toca elegir.",
+        "c": "Llave nueva. Qué curiosidad."
+      },
+      "flawless": {
+        "a": "Sin un fallo. Eso no pasa todos los días.",
+        "b": "Todas a la primera. Me dejaste con la boca abierta.",
+        "c": "Impecable. Así, sin más."
+      },
+      "tough": {
+        "a": "Esas vuelven pronto. Así se quedan.",
+        "b": "Las difíciles son las que más enseñan.",
+        "c": "Había algunas duras. Volveremos a ellas."
+      },
+      "done": {
+        "a": "Sesión hecha. Se va notando.",
+        "b": "Otra más. Bien jugado.",
+        "c": "Listo. Aquí queda lo aprendido."
+      }
+    },
     "complete": "Sesión completa",
     "gainedToday": "Ganaste hoy",
     "streakLabel_one": "día de racha",

@@ -1817,6 +1817,10 @@ at a time between frames (`warmQuestHistory`), and the calculation reuses them. 
 the buttons pinned at the bottom. From the top, leaving out what is zero or absent (the day's goal is not repeated here,
 and when reviews come back is not shown: Lars, 2 December 2026):
 
+**Lyra on the summary** (7 December 2026): under the heading, the whole dog at 96dp with one line in quotes, picked from
+three, with a still violet halo behind her so her dark coat reads on a dark page. A key earned: celebrating. Every first attempt right: surprised. Under 60% right: curious, never sad (§10).
+Anything else: celebrating. With fewer than 3 words, flawless and tough are not judged.
+
 - A `label` with the session's name ("Sesión completa", "Repaso completo") and the heading "Ganaste hoy" in `display`;
   when nothing was gained, the heading is the session's name and the label is left out. The practice note of a Repaso
   stays under the heading.
