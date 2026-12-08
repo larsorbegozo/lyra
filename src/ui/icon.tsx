@@ -188,32 +188,41 @@ export function Flame({ lit, size = sizes.iconMd }: { lit: boolean; size?: numbe
   );
 }
 
-/** A decorative duotone icon. Hidden from screen readers: the control around it carries the label. */
-export function Icon({ name, color, size = sizes.iconMd, filled = false }: IconProps) {
+/**
+ * An icon as Skia draws it, `size` dp square with its top left at the origin. Only for use inside a `Canvas`, so what
+ * has other drawing behind the icon needs one canvas, not two.
+ */
+export function IconDrawing({ name, color, size = sizes.iconMd, filled = false }: IconProps) {
   const shape: IconShape = shapes[name];
   return (
+    <Group transform={[{ scale: size / GRID }]}>
+      {shape.fill !== undefined && <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />}
+      {shape.strokes.map((path) => (
+        <Path
+          key={path}
+          path={path}
+          color={color}
+          style="stroke"
+          strokeWidth={STROKE_WIDTH}
+          strokeCap="round"
+          strokeJoin="round"
+        />
+      ))}
+    </Group>
+  );
+}
+
+/** A decorative duotone icon. Hidden from screen readers: the control around it carries the label. */
+export function Icon(props: IconProps) {
+  const side = props.size ?? sizes.iconMd;
+  return (
     <Canvas
-      style={{ width: size, height: size }}
+      style={{ width: side, height: side }}
       pointerEvents="none"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Group transform={[{ scale: size / GRID }]}>
-        {shape.fill !== undefined && (
-          <Path path={shape.fill} color={color} opacity={filled || shape.solid ? 1 : FILL_OPACITY} />
-        )}
-        {shape.strokes.map((path) => (
-          <Path
-            key={path}
-            path={path}
-            color={color}
-            style="stroke"
-            strokeWidth={STROKE_WIDTH}
-            strokeCap="round"
-            strokeJoin="round"
-          />
-        ))}
-      </Group>
+      <IconDrawing {...props} />
     </Canvas>
   );
 }
