@@ -1,7 +1,6 @@
 export {
   accuracy,
   activityByDate,
-  activityCalendar,
   countByState,
   DAILY_GOALS,
   DEFAULT_DAILY_GOAL,
@@ -11,6 +10,7 @@ export {
   streakMoment,
   streaks,
   studyAnswersOn,
+  weekActivity,
   weekOf,
 } from './stats';
-export type { CalendarDay, DailyGoal, FlameLevel, Share, StreakMilestone, StreakMoment, Streaks, WeekDay } from './stats';
+export type { DailyGoal, FlameLevel, Share, StreakMilestone, StreakMoment, Streaks, DayActivity, WeekDay } from './stats';

@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent } from '../learning';
-import { accuracy, activityByDate, activityCalendar, countByState, retention, streakMoment, streaks, studyAnswersOn, weekOf, flameLevel } from './stats';
+import { accuracy, activityByDate, countByState, retention, streakMoment, streaks, studyAnswersOn, weekActivity, weekOf, flameLevel } from './stats';
 
 let counter = 0;
 const event = (
@@ -192,31 +192,20 @@ describe('countByState', () => {
   });
 });
 
-describe('activityCalendar', () => {
-  it('lays out whole weeks from Monday, oldest first, with nothing after today', () => {
+describe('weekActivity', () => {
+  it('counts each day of the week from Monday, the days to come included', () => {
     // 2026-11-25 is a Wednesday.
-    const grid = activityCalendar(new Map([['2026-11-24', 5]]), '2026-11-25', 2);
-    expect(grid).toHaveLength(2);
-    expect(grid[0]?.map((day) => day?.date)).toEqual([
-      '2026-11-16',
-      '2026-11-17',
-      '2026-11-18',
-      '2026-11-19',
-      '2026-11-20',
-      '2026-11-21',
-      '2026-11-22',
-    ]);
-    expect(grid[1]?.map((day) => day?.date ?? null)).toEqual([
+    const week = weekActivity(new Map([['2026-11-24', 5], ['2026-11-22', 9]]), '2026-11-25');
+    expect(week.map((day) => day.date)).toEqual([
       '2026-11-23',
       '2026-11-24',
       '2026-11-25',
-      null,
-      null,
-      null,
-      null,
+      '2026-11-26',
+      '2026-11-27',
+      '2026-11-28',
+      '2026-11-29',
     ]);
-    expect(grid[1]?.[1]).toEqual({ date: '2026-11-24', count: 5 });
-    expect(grid[0]?.[0]).toEqual({ date: '2026-11-16', count: 0 });
+    expect(week.map((day) => day.count)).toEqual([0, 5, 0, 0, 0, 0, 0]);
   });
 });
 

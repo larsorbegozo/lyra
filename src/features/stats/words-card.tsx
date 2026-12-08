@@ -20,7 +20,12 @@ export function WordsCard({ words }: { words: Record<WordState, number> }) {
   const { colors, radius } = useTheme();
   const number = new Intl.NumberFormat(i18n.language);
   const known = words.familiar + words.mastered;
-  const fills = { mastered: colors.star, familiar: colors.familiarText, learning: colors.primary } as const;
+  const fills: Record<WordState, string> = {
+    mastered: colors.star,
+    familiar: colors.familiarText,
+    learning: colors.primary,
+    new: colors.surfaceSunken,
+  };
 
   return (
     <Card title={t('stats.words')}>
@@ -29,15 +34,13 @@ export function WordsCard({ words }: { words: Record<WordState, number> }) {
         <ThemedText variant="bodyStrong">{t('stats.knownWords', { count: known })}</ThemedText>
       </View>
       <View
-        style={[styles.bar, { borderRadius: radius.pill, backgroundColor: colors.surfaceSunken }]}
+        style={[styles.bar, { borderRadius: radius.pill }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {MOST_KNOWN_FIRST.map(
-          (state) =>
-            state !== 'new' && <View key={state} style={{ flex: words[state], backgroundColor: fills[state] }} />,
-        )}
-        <View style={{ flex: words.new }} />
+        {MOST_KNOWN_FIRST.map((state) => (
+          <View key={state} style={{ flex: words[state], backgroundColor: fills[state] }} />
+        ))}
       </View>
       <View>
         {MOST_KNOWN_FIRST.map((state) => (

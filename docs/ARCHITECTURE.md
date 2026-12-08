@@ -240,7 +240,7 @@ daily goal. A wrong answer given in a hurry must never reset a word the learner 
 the time, so neither tells FSRS anything true. The rating policy, the scheduler wrapper and replay do not change.
 
 **Unlike a session, every answer is stored**, repeats included: a run asks every taught word once before asking any
-again, and the score is the count of right answers, so each one must be an event. The Actividad calendar counts them
+again, and the score is the count of right answers, so each one must be an event. Estadísticas' "Esta semana" counts them
 (it shows effort); nothing rated does.
 
 **It is not in the game registry.** The session runner must never choose a timed format, so Contrarreloj keeps its own

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { activityCalendar } from '@/core/stats';
+import { weekActivity } from '@/core/stats';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Card } from '@/ui/card';
 import { space, useTheme } from '@/ui/theme';
@@ -24,10 +24,9 @@ interface WeekCardProps {
 export function WeekCard({ activity, today }: WeekCardProps) {
   const { t, i18n } = useTranslation();
   const { colors, radius } = useTheme();
-  const [week = []] = activityCalendar(activity, today, 1);
-  const total = week.reduce((sum, day) => sum + (day?.count ?? 0), 0);
-  const busiest = Math.max(1, ...week.map((day) => day?.count ?? 0));
-  const monday = parseLocalDate(week[0]?.date ?? today);
+  const week = weekActivity(activity, today);
+  const total = week.reduce((sum, day) => sum + day.count, 0);
+  const busiest = Math.max(1, ...week.map((day) => day.count));
 
   return (
     <Card title={t('stats.week')}>
@@ -35,26 +34,22 @@ export function WeekCard({ activity, today }: WeekCardProps) {
         {t('stats.weekAnswers', { count: total })}
       </ThemedText>
       <View style={styles.week} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {week.map((day, weekday) => {
-          const count = day?.count ?? 0;
-          const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + weekday);
-          return (
-            <View key={weekday} style={styles.day}>
-              <View style={styles.track}>
-                <View
-                  style={{
-                    height: count === 0 ? space.s1 : Math.max(space.s2, (count / busiest) * TALLEST),
-                    borderRadius: radius.sm / 2,
-                    backgroundColor: count === 0 ? colors.surfaceSunken : colors.primary,
-                  }}
-                />
-              </View>
-              <ThemedText variant="caption" color={day?.date === today ? 'text' : 'textMuted'}>
-                {formatWeekday(i18n.language, date, 'narrow')}
-              </ThemedText>
+        {week.map(({ date, count }) => (
+          <View key={date} style={styles.day}>
+            <View style={styles.track}>
+              <View
+                style={{
+                  height: count === 0 ? space.s1 : Math.max(space.s2, (count / busiest) * TALLEST),
+                  borderRadius: radius.sm / 2,
+                  backgroundColor: count === 0 ? colors.surfaceSunken : colors.primary,
+                }}
+              />
             </View>
-          );
-        })}
+            <ThemedText variant="caption" color={date === today ? 'text' : 'textMuted'}>
+              {formatWeekday(i18n.language, parseLocalDate(date), 'narrow')}
+            </ThemedText>
+          </View>
+        ))}
       </View>
     </Card>
   );

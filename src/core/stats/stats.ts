@@ -147,26 +147,16 @@ export function weekOf(dates: ReadonlySet<string>, today: string): WeekDay[] {
   });
 }
 
-export interface CalendarDay {
+export interface DayActivity {
   date: string;
   count: number;
 }
 
-/**
- * The last `weeks` weeks of activity as a grid of weeks (oldest first), each a Monday-to-Sunday column. Days after
- * today are null, so the last week may be short.
- */
-export function activityCalendar(
-  activity: ReadonlyMap<string, number>,
-  today: string,
-  weeks: number,
-): (CalendarDay | null)[][] {
-  const lastMonday = addDays(today, -weekdayOf(today));
-  const firstMonday = addDays(lastMonday, -7 * (weeks - 1));
-  return Array.from({ length: weeks }, (_, week) =>
-    Array.from({ length: 7 }, (_, weekday) => {
-      const date = addDays(firstMonday, week * 7 + weekday);
-      return date > today ? null : { date, count: activity.get(date) ?? 0 };
-    }),
-  );
+/** The answers on each day of the Monday-to-Sunday week of `today`. Days still to come have none. */
+export function weekActivity(activity: ReadonlyMap<string, number>, today: string): DayActivity[] {
+  const monday = addDays(today, -weekdayOf(today));
+  return Array.from({ length: 7 }, (_, weekday) => {
+    const date = addDays(monday, weekday);
+    return { date, count: activity.get(date) ?? 0 };
+  });
 }

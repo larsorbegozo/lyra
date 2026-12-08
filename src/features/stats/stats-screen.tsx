@@ -64,16 +64,11 @@ export function StatsScreen() {
         {stats !== null && (
           <>
             {stats.answers === 0 ? (
-              <>
-                <Arrive index={0}>
-                  <ThemedText variant="body" color="textMuted">
-                    {t('stats.empty')}
-                  </ThemedText>
-                </Arrive>
-                <Arrive index={1}>
-                  <WordsCard words={stats.words} />
-                </Arrive>
-              </>
+              <Arrive index={0}>
+                <ThemedText variant="body" color="textMuted">
+                  {t('stats.empty')}
+                </ThemedText>
+              </Arrive>
             ) : (
               <>
                 <Arrive index={0}>
@@ -102,11 +97,11 @@ export function StatsScreen() {
                     <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} />
                   </View>
                 </Arrive>
-                <Arrive index={3}>
-                  <WordsCard words={stats.words} />
-                </Arrive>
               </>
             )}
+            <Arrive index={stats.answers === 0 ? 1 : 3}>
+              <WordsCard words={stats.words} />
+            </Arrive>
           </>
         )}
       </ScrollView>
