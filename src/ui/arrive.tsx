@@ -7,7 +7,7 @@ import { arriveStaggered, duration, ease, space } from './theme';
 
 /**
  * How long the entrances of a screen wait before the first block. A screen that opens over another provides it
- * (`motionLayout`), so its blocks do not arrive while it is still far from its place and go unseen.
+ * (`movingScreen`), so its blocks do not arrive while it is still far from its place and go unseen.
  */
 export const ArrivalWait = createContext(0);
 

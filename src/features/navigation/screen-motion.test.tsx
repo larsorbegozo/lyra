@@ -1,90 +1,50 @@
 import { act } from '@testing-library/react-native';
+import { router, Stack, type Href } from 'expo-router';
+import { renderRouter, screen } from 'expo-router/testing-library';
 import { use } from 'react';
-import { View } from 'react-native';
+import { Text } from 'react-native';
 
 import { ArrivalWait } from '@/ui/arrive';
-import { renderThemed } from '@/ui/render-themed';
-import { duration } from '@/ui/theme';
+import { duration, ThemeProvider } from '@/ui/theme';
 
-import { IN_PLACE, motionLayout, navigatorAnimation } from './screen-motion';
+import { IN_PLACE, movingScreen, navigatorAnimation } from './screen-motion';
 
-type Blocked = (options: { data: { action: { type: string } }; repeat: () => void }) => void;
+const Root = () => (
+  <ThemeProvider>
+    <Stack screenOptions={{ presentation: 'transparentModal', animation: 'none' }} />
+  </ThemeProvider>
+);
 
-let mockBlocked: Blocked = () => {};
-const mockSetOptions = jest.fn();
-let mockFocused = true;
+const Home = () => <Text>{`home ${use(ArrivalWait)}`}</Text>;
+const Other = () => <Text>{`other ${use(ArrivalWait)}`}</Text>;
 
-jest.mock('expo-router', () => ({
-  useNavigation: () => ({ setOptions: mockSetOptions, isFocused: () => mockFocused }),
-  usePreventRemove: (_prevent: boolean, callback: Blocked) => {
-    mockBlocked = callback;
-  },
-}));
-
-const open = () => renderThemed(motionLayout({ route: { name: 'profile' }, children: <View /> }));
-
-async function close(type: string, repeat: () => void) {
-  await act(async () => {
-    mockBlocked({ data: { action: { type } }, repeat });
-  });
+const open = async () => {
+  await renderRouter({ _layout: Root, index: Home, other: movingScreen(Other) as () => ReturnType<typeof Other> });
+  await act(async () => router.push('/other' as Href));
   await act(async () => {
     jest.runAllTimers();
   });
-}
+};
 
-describe('closing a screen', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-    mockSetOptions.mockClear();
-    mockFocused = true;
-  });
+describe('a screen that opens over another', () => {
+  beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('moves the screen out and then removes it, with no navigator animation', async () => {
+  // With the real router: it holds a screen only for a hook called from inside it, which a mock cannot show.
+  it('stays on the stack while it moves out, and is removed after', async () => {
     await open();
-    const repeat = jest.fn();
-    await close('GO_BACK', repeat);
-    expect(mockSetOptions).toHaveBeenCalledWith({ animation: 'none' });
-    expect(repeat).toHaveBeenCalledTimes(1);
+    await act(async () => router.back());
+    expect(screen.queryByText(/other/)).not.toBeNull();
+    await act(async () => {
+      jest.runAllTimers();
+    });
+    expect(screen.queryByText(/other/)).toBeNull();
   });
 
-  it('lets a replace go ahead as it is', async () => {
+  it('makes its entrances wait for it, unlike the screen at the bottom', async () => {
     await open();
-    const repeat = jest.fn();
-    await close('REPLACE', repeat);
-    expect(mockSetOptions).not.toHaveBeenCalled();
-    expect(repeat).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not animate a screen that is under another', async () => {
-    mockFocused = false;
-    await open();
-    const repeat = jest.fn();
-    await close('POP', repeat);
-    expect(mockSetOptions).not.toHaveBeenCalled();
-    expect(repeat).toHaveBeenCalledTimes(1);
-  });
-
-  it('leaves the tabs alone', () => {
-    const children = <View />;
-    expect(motionLayout({ route: { name: '(tabs)' }, children })).toBe(children);
-  });
-});
-
-describe('the entrances of a screen', () => {
-  const waitOf = async (name: string) => {
-    let seen: number | undefined;
-    function Probe() {
-      seen = use(ArrivalWait);
-      return null;
-    }
-    await renderThemed(motionLayout({ route: { name }, children: <Probe /> }));
-    return seen;
-  };
-
-  it('wait for a screen to arrive on a screen that opens over another, and not on the tabs', async () => {
-    expect(await waitOf('profile')).toBe(duration.screenBlocks);
-    expect(await waitOf('(tabs)')).toBe(0);
+    expect(screen.getByText(`other ${duration.screenBlocks}`, { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('home 0', { includeHiddenElements: true })).toBeTruthy();
   });
 });
 

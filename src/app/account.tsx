@@ -1,3 +1,4 @@
 import { AccountScreen } from '@/features/auth/account-screen';
+import { movingScreen } from '@/features/navigation/screen-motion';
 
-export default AccountScreen;
+export default movingScreen(AccountScreen);

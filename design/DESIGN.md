@@ -315,6 +315,7 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
 | `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
 | `easeExit` | cubic-bezier(0.3, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
+| `easeGrow` | cubic-bezier(0.4, 0, 0.2, 1) | Growing out of something small: starts gently, so its origin is seen |
 | `easeRelease` | cubic-bezier(0.34, 1.56, 0.64, 1) | Letting go of something pressed: past its size and back |
 | `springPop` | dampingRatio 0.55, duration 350 ms | Correct match pop, badges appearing, stars brightening |
 | `springSettle` | dampingRatio 0.8, duration 400 ms | Tiles sliding into place, drag release |
@@ -330,15 +331,16 @@ when implementing.
 
 ### Screens (decided with Lars, 8 December 2026; sketch "Transiciones de Lyra"; built, phone check pending)
 
-**The movement says where you went.** A screen leaves the way it came, in about 70% of the time (`easeStandard` in,
-`easeExit` out). Where a screen fades as it moves, it is solid by halfway, so two screens are not read through each other.
+**The movement says where you went.** A screen leaves the way it came (`easeStandard` both ways;
+an activity leaves on `easeExit`), in less time than it took to arrive. Where a screen fades as it moves, it is solid by halfway, so two screens are not read through each other.
 Built in `src/features/navigation/screen-motion.tsx` with Reanimated, because the navigator's own
-animations do not take our curves or durations.
+animations do not take our curves or durations. Each route file wraps its screen (`movingScreen`): the router only holds a
+screen for its way out when asked from inside it (a navigator's `screenLayout` is outside, and closing was a cut).
 
 | Kind | Screens | Arrives |
 | --- | --- | --- |
 | A step further in | Everything not below: Estadísticas, a group, a word, llaves, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
-| Perfil | Perfil | Grows from 90% out of the avatar, top right, fading in, `durationScreen` |
+| Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
 | Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Rises 12% of the height from 96%, fading in, `durationSlow` |
 | In another's place | A group whose part a key just opened, llaves from the results | Only fades in, over the screen it replaces. Nothing slides: the night of a part opening is never pushed up |
 | Sheets and tabs | §13 | As §13 says |

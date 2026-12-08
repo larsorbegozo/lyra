@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/i18n';
-import { motionLayout, navigatorAnimation } from '@/features/navigation/screen-motion';
+import { navigatorAnimation } from '@/features/navigation/screen-motion';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
@@ -46,13 +46,11 @@ function ThemedStack() {
           screen's own light bar wins while it is in view. */}
       <StatusBar style="auto" />
       <Stack
-        // A screen that opens over another moves itself in and out (design/DESIGN.md §6, Screens).
-        screenLayout={motionLayout}
         screenOptions={({ route }) => ({
           // A screen opens over the one below instead of replacing it, so that one stays attached and painted. With
           // the default push Android detaches the screen below and attaches it again when going back, and it is the
           // lists of Skia icons that make that slow: the screen left vanished and the root background showed until
-          // the one returned to was drawn. A screen paints its own page (`ScreenMotion`), so nothing shows through
+          // the one returned to was drawn. A screen paints its own page (`movingScreen`, in each route file), so nothing shows through
           // while it is still; the route itself is see-through.
           headerShown: false,
           presentation: 'transparentModal',

@@ -38,6 +38,8 @@ export const ease = {
   standard: [0.2, 0, 0, 1],
   /** Arriving. */
   enter: [0, 0, 0, 1],
+  /** Growing out of something small (§6, Screens): it starts gently, so where it comes from is seen. */
+  grow: [0.4, 0, 0.2, 1],
   /** Leaving. Use about 70% of the matching enter duration. */
   exit: [0.3, 0, 1, 1],
   /** Letting go of something pressed: it goes a little past its size and comes back. */

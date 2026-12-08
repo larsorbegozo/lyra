@@ -1,3 +1,4 @@
 import { ContrarrelojRunScreen } from '@/features/contrarreloj/run-screen';
+import { movingScreen } from '@/features/navigation/screen-motion';
 
-export default ContrarrelojRunScreen;
+export default movingScreen(ContrarrelojRunScreen, 'activity');
