@@ -61,7 +61,7 @@ function BurstParticle({ index, burst, color }: { index: number; burst: SharedVa
 }
 
 /**
- * The flame, flickering, with sparks rising from level 2, a pulsing halo from level 3 and a second flame at level 4.
+ * The flame, flickering, with sparks rising from level 2, a pulsing halo from level 3 and a second flame at level 4 (on the left: Lyra sits on the right).
  * Reanimated on the UI thread; it stops flickering if frames average over 22 ms (§6) and with reduce motion shows one still
  * flame.
  */
@@ -95,7 +95,7 @@ export function StreakFlame({ level, burst, size }: StreakFlameProps) {
         {level >= 3 && <Circle cx={CENTER.x} cy={CENTER.y} r={12.2} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
         {level >= 4 && <Circle cx={CENTER.x} cy={CENTER.y} r={14.8} color={colors.star} style="stroke" strokeWidth={0.4} opacity={halo} />}
         {level >= 4 && (
-          <Group transform={[{ translateX: MARGIN + 11 }, { translateY: MARGIN + 3 }, { scale: 0.5 }]}>
+          <Group transform={[{ translateX: MARGIN + 1 }, { translateY: MARGIN + 3 }, { scale: 0.5 }]}>
             <Path path={FLAME} color={colors.star} opacity={0.75} />
           </Group>
         )}
