@@ -282,9 +282,9 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   to a language), and never a four-pointed star, a key or a flame, which already mean something.
 - **App icon** (Lars, 6 December 2026; it replaced the star he chose on 30 November): his drawing of Lyra's head, ears up
   and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
-  foreground, padded to the safe zone, over a plain `#6F5CFF` background. Still the old star until redrawn from the new
-  art: the themed (monochrome) icon, the web favicon and the splash image. `draw-images.mjs` still draws the old icon
-  set, so it must not be run before it is updated.
+  foreground, padded to the safe zone, over a plain `#6F5CFF` background (`iconViolet`). Still the old star until redrawn
+  from the new art: the themed (monochrome) icon and the web favicon. `draw-images.mjs` still draws the old icon set, so
+  it must not be run before it is updated. The splash image is Lyra's head (§14, Start-up).
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -759,9 +759,9 @@ is ready, and nothing waits on it.
   streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
-- Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
-  of the splash (§14, Start-up) and the app icon (§5), so the app opens on one shape (asked by Lars, 30 November 2026; it
-  was a five-pointed star).
+- If her art cannot be read, a placeholder fills the slot at the same size: a Dominada word's star (§9) without its glow
+  (asked by Lars, 30 November 2026, when it was also the splash and the icon). The splash and the icon are her head now
+  (§5, §14 Start-up).
 
 ### Art brief (what the art needs, when Lars starts on it)
 
@@ -1137,13 +1137,20 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 ### Start-up (cold start; asked by Lars, 30 November 2026)
 
-**The native splash** (approved by Lars, 30 November 2026): the night sky with one star in the middle, and no text. The
-background is `sky` (`#1C1A3A` with the phone in light mode, `#0A0918` in dark), so it matches the top of Home in both. The
-star is a Dominada word's (§9) without its glow, in the dark palette's `star` and `starlight`, the same image in both
-modes, 128dp wide (inside the circle Android 12 and later keep of a splash icon). The splash is native, so it follows the
-phone's theme and not Tema. Someone who has not started goes from it to onboarding, which in light mode is paper. Colors
-and size live in `app.json`, which cannot read theme tokens: `tooling/native-art.test.ts` keeps the colors equal to
-`sky`. Only a release build shows it as it is, not Expo Go or a development build.
+**The native splash** (Lars, 8 December 2026; it replaced the night sky and star of 30 November): the icon's violet
+(`iconViolet`, `#6F5CFF`) with Lyra's head in the middle, and no text, the same in both of the phone's modes, so tapping
+the icon opens on the icon. The head is her rest frame exactly as Home draws it (`assets/images/draw-splash.mjs` renders
+the first frame of `Lyra_Avatar.json` with Skia's Skottie), her neck fading out before the circle Android 12 and later
+keep of a splash icon. The image is 240dp wide (`assets/images/splash-art.json`); `tooling/native-art.test.ts` keeps
+`app.json` on that size and on `iconViolet`. The splash is native, so it does not follow Tema. Only a release build shows
+it as it is, not Expo Go or a development build.
+
+**The handoff** (`SplashHandoff`): from the first frame the app draws a copy of the splash over everything, the same
+violet and the same image at the same size and place. When the first screen is complete the native splash fades over
+`fast` with nothing changing on screen. Then, on Home, her head flies to where Home shows her (`splashFlight`, `standard`
+easing, scaling to her size there) while the violet clears, and once it lands the live head takes over from it in `fast`;
+Home's own head stays unseen until then, so she is never on screen twice. On onboarding, when the 3 s limit or a database
+failure lets the splash go, and with reduce motion, the copy only fades (`base`). It never takes a touch.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for

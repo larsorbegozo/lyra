@@ -103,6 +103,18 @@ interface MascotSlotProps {
   avatar?: boolean;
 }
 
+/**
+ * Where the head's whole composition is drawn inside an avatar slot of `side`, in the slot's own dp: the square its
+ * 512 units fill. The splash lands its copy of her head on this square (`src/features/startup/splash-handoff.tsx`).
+ */
+export function avatarArtSquare(side: number) {
+  return {
+    x: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT),
+    y: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP),
+    size: side * AVATAR_ART,
+  };
+}
+
 interface AvatarLayersProps {
   side: number;
   art: ReturnType<typeof mascotArtwork>;
@@ -128,11 +140,8 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
     return [0, 0, 0, 0, red, 0, 0, 0, 0, green, 0, 0, 0, 0, blue, 0, 0, 0, 1, 0];
   }, [rimColor]);
   const rimArt = animationOf('rim');
-  const fit = [
-    { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
-    { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
-    { scale: (side * AVATAR_ART) / art.side },
-  ];
+  const square = avatarArtSquare(side);
+  const fit = [{ translateX: square.x }, { translateY: square.y }, { scale: square.size / art.side }];
   const aroundHead = [
     { translateX: side / 2 },
     { translateY: side * GLOW_CENTER_Y },

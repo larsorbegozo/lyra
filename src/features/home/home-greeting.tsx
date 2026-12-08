@@ -1,11 +1,16 @@
+import { useEffect } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { useAnimatedRef, useAnimatedStyle } from 'react-native-reanimated';
+import type { AnimatedRef } from 'react-native-reanimated';
 
-import { MascotSlot } from '@/ui/mascot-slot';
+import { homeMascotShown, setLandingSpot } from '@/features/startup/splash';
+import { avatarArtSquare, MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
 import { size, stackedFontScale } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import splashArt from '../../../assets/images/splash-art.json';
 import type { HomeDay } from './home-day';
 import { useSessionAftermath } from './use-session-aftermath';
 import type { Aftermath, DayProgress } from './use-session-aftermath';
@@ -52,6 +57,30 @@ function poseOf(day: HomeDay, aftermath: Aftermath | null): MascotPose {
 }
 
 /**
+ * Tells the splash where her head is (design/DESIGN.md §14, Start-up), so its copy of her head can fly there and hand
+ * over. The splash image shows the composition from `artTop` of its 512 units down, so its square starts that far down.
+ */
+function useSplashLanding(slot: AnimatedRef<View>, side: number) {
+  useEffect(() => {
+    setLandingSpot((found) => {
+      if (slot.current === null) {
+        found(null);
+        return;
+      }
+      slot.current.measureInWindow((x, y, width) => {
+        if (width === 0) {
+          found(null);
+          return;
+        }
+        const square = avatarArtSquare(side);
+        found({ x: x + square.x, y: y + square.y + (splashArt.artTop / 512) * square.size, size: square.size });
+      });
+    });
+    return () => setLandingSpot(null);
+  }, [slot, side]);
+}
+
+/**
  * The top of Home (design/DESIGN.md §14, Home): Lyra's head on the left of the night band and, to her right, a line about
  * how today stands, in quotes and in the tagline's type. At large text the line goes under her.
  */
@@ -60,11 +89,14 @@ export function HomeGreeting({ day, progress }: { day: HomeDay; progress: DayPro
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   const { aftermath, cycle } = useSessionAftermath(progress);
   const key = greetingKey(day, aftermath, cycle);
+  const slot = useAnimatedRef<View>();
+  useSplashLanding(slot, size.mascotHome);
+  const shown = useAnimatedStyle(() => ({ opacity: homeMascotShown.get() }));
   return (
     <View style={[styles.row, stacked && styles.stacked]}>
-      <View style={styles.mascot} pointerEvents="none">
+      <Animated.View ref={slot} collapsable={false} style={[styles.mascot, shown]} pointerEvents="none">
         <MascotSlot size="home" pose={poseOf(day, aftermath)} avatar />
-      </View>
+      </Animated.View>
       {key !== null && (
         <ThemedText variant="body" color="textMuted" style={[styles.line, stacked && styles.lineStacked]}>
           {t('home.lyra.said', { line: t(key) })}

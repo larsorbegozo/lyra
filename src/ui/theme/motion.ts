@@ -28,6 +28,8 @@ export const duration = {
   lyraCelebrates: 10_000,
   /** The longest Lyra takes to wind up the loop she is in before she changes pose. */
   lyraHurries: 300,
+  /** Start-up (§14): Lyra's head flies from the splash to her place on Home while the violet clears. */
+  splashFlight: 520,
   /** Home (§14): how long Lyra stays sad after a session was left unfinished, a little shorter than her celebration. */
   lyraSad: 8_000,
 } as const;
