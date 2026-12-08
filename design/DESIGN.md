@@ -1905,12 +1905,14 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   it, then the path. Scrolling the path slides the band up out of sight (a transform on the UI thread, never a height
   animated per frame) and the search stays pinned under the status bar; scrolling back down brings it back. While a
   search or a filter is on, the band stays out of sight.
-- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge, Lyra (`MascotSlot`, `band`, 144dp, her head on its glow as on Home,
-  `happy` once a word is learned, `curious` before) and beside her, the two centered together, "Has aprendido" over a large number of learned words
-  (right on two different days, as for keys: the same count the cards add up, so it never goes down). No percentage of
-  the pack and no level (Lars, 8 December 2026: the pack's words have no CEFR level, and a share of the whole pack would
-  read as a grade). A screen reader hears one sentence: "Has aprendido 312 palabras". From a system font scale of 1.3,
-  Lyra sits above the words.
+- **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge, Lyra (`MascotSlot`,
+  `band`, 144dp, her head on its glow as on Home, `happy` once a word is learned, `curious` before) and beside her, the
+  two centered together, "Tu progreso", a large percentage with ten bars (one filled in `star` per tenth reached) and
+  "128 de 597 palabras" (Lars, 8 December 2026, sketch A, after the first version with only a count read as off balance;
+  it replaces the same day's "no percentage" decision). Learned means right on two different days, as for keys, so none
+  of it goes down. The percentage is rounded down, so 100% means every word, and under 1% with something learned reads
+  "<1 %". No level (the pack's words have no CEFR level). A screen reader hears one sentence: "Tu progreso: 21 %. 128 de
+  597 palabras". From a system font scale of 1.3, Lyra sits above the words.
 - **One path, in the pack's order** (decided by Lars, 8 December 2026; the sections *Estudiando* and *Por abrir* are
   gone). A thin vertical line in `border` runs down the left; each group has a node on it, level with its card.
 - **The node is a star** of the group's category `fill`, drawn as §9 draws a word's star at the group's level: no word
@@ -1929,7 +1931,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   learner holds a key or a free pick. **A group with studied words counts as started** (decided by Lars, 1 December
   2026), even with no part open.
 - **Word counts (asked for by Lars, 1 December 2026):** a started card is the one place that shows a group's size; §9's
-  rule holds everywhere else. The band's number is the learner's own, not a group's size.
+  rule holds everywhere else. The band's total is the pack's, the other place a size shows.
 - **Searching and filtering** are as before: text in the field or any chip but *Todas* covers the path with the word
   list (virtualized `ListRow`s, each naming its group), and clearing them brings the path back where it was. The filter
   button shows that a filter is on by its filled icon and its screen reader label, not by color alone.

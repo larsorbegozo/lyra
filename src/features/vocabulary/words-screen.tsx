@@ -145,7 +145,7 @@ export function WordsScreen() {
         <Animated.View style={[styles.header, headerStyle]}>
           {grouped && (
             <View onLayout={onBandLayout}>
-              <PalabrasBand learned={palabras.learned} />
+              <PalabrasBand learned={palabras.learned} total={palabras.total} />
             </View>
           )}
           <View onLayout={measureControls} style={[styles.controls, { backgroundColor: colors.background }]}>

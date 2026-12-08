@@ -46,6 +46,17 @@ export interface Palabras {
   tiles: GroupTile[];
   /** Words learned in every installed pack (right on two different days, as for keys): it never goes down. */
   learned: number;
+  /** Every word of every group, closed parts included: what `learned` is a share of. */
+  total: number;
+}
+
+/**
+ * How far along the learner is, as the band shows it. Rounded down to whole percents, so it reads 100% only when every
+ * word is learned; `underOne` when something is learned but not yet 1%, so it never reads as nothing.
+ */
+export function bandProgress(learned: number, total: number): { share: number; underOne: boolean; segments: number } {
+  const percent = total > 0 ? Math.floor((Math.min(learned, total) * 100) / total) : 0;
+  return { share: percent / 100, underOne: percent === 0 && learned > 0, segments: Math.floor(percent / 10) };
 }
 
 /**
@@ -99,7 +110,8 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
     });
   });
   const learned = new Set(packs.flatMap((pack) => [...pack.learned])).size;
-  return { entries, closed, groupOf, tiles, learned };
+  const total = tiles.reduce((sum, tile) => sum + tile.total, 0);
+  return { entries, closed, groupOf, tiles, learned, total };
 }
 
 /** Palabras as the database has it right now. */

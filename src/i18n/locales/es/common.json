@@ -352,11 +352,10 @@
     "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
     "filterOn": "{{label}}. Activo: {{filter}}",
     "band": {
-      "lead": "Has aprendido",
-      "unit_one": "palabra",
-      "unit_other": "palabras",
-      "label_one": "Has aprendido {{number}} palabra",
-      "label_other": "Has aprendido {{number}} palabras"
+      "lead": "Tu progreso",
+      "counts_one": "{{learned}} de {{total}} palabra",
+      "counts_other": "{{learned}} de {{total}} palabras",
+      "label": "Tu progreso: {{percent}}. {{counts}}"
     },
     "closedMatches": "También hay coincidencias en partes cerradas.",
     "tile": {

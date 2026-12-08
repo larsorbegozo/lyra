@@ -74,6 +74,9 @@ export const size = {
   /** Lyra's head and glow in Palabras' band, and how far the glow reaches over the band's padding (see-through there). */
   mascotBand: 144,
   mascotBandOverlap: 16,
+  /** One of the ten bars of Palabras' band. */
+  bandBarWidth: 5,
+  bandBarHeight: 22,
   /** The square Lyra's glow fills at the top of Home; her head takes a little over three fifths of it (162dp). */
   mascotHome: 260,
   /** How far the glow reaches over what is above and below it on Home: it is see-through at its edges, so it costs no room. */

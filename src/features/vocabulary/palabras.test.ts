@@ -2,7 +2,7 @@ import { keyState } from '@/core/keys';
 import type { PartUnlock } from '@/core/keys';
 
 import type { InstalledPack } from '../constellation/load-installed-packs';
-import { buildPalabras, groupStar } from './palabras';
+import { bandProgress, buildPalabras, groupStar } from './palabras';
 import type { WordEntry } from './word-entries';
 
 const groups = [
@@ -101,5 +101,19 @@ describe('groupStar', () => {
 
   it('carries whether a review is waiting', () => {
     expect(groupStar(['learning'], true)).toEqual({ state: 'learning', due: true });
+  });
+});
+
+describe('bandProgress', () => {
+  it('rounds down, so only a finished pack reads 100%', () => {
+    expect(bandProgress(128, 597)).toEqual({ share: 0.21, underOne: false, segments: 2 });
+    expect(bandProgress(596, 597)).toEqual({ share: 0.99, underOne: false, segments: 9 });
+    expect(bandProgress(597, 597)).toEqual({ share: 1, underOne: false, segments: 10 });
+  });
+
+  it('never reads as nothing once a word is learned', () => {
+    expect(bandProgress(1, 597)).toEqual({ share: 0, underOne: true, segments: 0 });
+    expect(bandProgress(0, 597).underOne).toBe(false);
+    expect(bandProgress(0, 0).share).toBe(0);
   });
 });
