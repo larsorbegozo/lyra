@@ -1922,15 +1922,17 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   from screen readers.
 - **A card:** `surface`, elevation 1, radius `xl`, at least 88dp tall, the whole card pressable (`PressDown`), opening
   the group's screen (§9, Inside a group). At its left edge, a blob 88dp wide with a soft curved right edge and a fainter
-  echo of that edge, filled with the category's **blob gradient** (§2), a few faint points of light scattered on it as
-  `StarField` draws them (round, never the four-pointed star that means a word; seeded per group, so they never move) and the group's icon in `onBlob`. Then the name (up to three lines, never cut
+  echo of that edge, filled with the category's **blob gradient** (§2), a few faint points of light on it (round, never
+  the four-pointed star that means a word; placed by hand so none touch, and still) and the group's icon in `onBlob`.
+  On a started group the echo pulses outward from under the blob (the ambient pulse, §6; Lars, 8 December 2026). Then the name (up to three lines, never cut
   inside a word), with "23 de 40" under it once started. At the right, one short pill per part, filled with the
   category's `fill` for an open part and `border` for a closed one, with "Para repasar: 3" above them when words are due.
 - **A completed group** (every word learned, "78 de 78"; Lars, 8 December 2026): the card keeps its own color and words
-  on the left, like every other card, and fades smoothly into `star` toward the right, with six `starlight` sparkles near
-  that edge, placed by hand so none touch (the one place a four-pointed shape is only decoration), and the pills in
-  `onTile`. A soft glint crosses the whole card from left to right for 1.8 s every few seconds, and four sparkles twinkle
-  on the blob: ambient motion (§6), paused out of view, off with reduce motion, and started only once the screen has
+  on the left, like every other card, and fades smoothly into `star` over its right part, with six `starlight` sparkles
+  there that twinkle, placed by hand so none touch (the one place a four-pointed shape is only decoration), and the pills
+  in `onTile`. A faint white glint crosses the whole card from left to right for 1.8 s every few seconds, and four more
+  sparkles twinkle on the blob, which drops its points of light: ambient motion (§6), paused out of view, off with reduce
+  motion, and started only once the screen has
   settled. Learned is never lost for this count, so a card stays gold; its node on the path still shows what has since
   been forgotten.
 - **A started group where a key or a free pick can open another part** shows a gold key on a small `onTile` disc before the
@@ -1951,7 +1953,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   repasar". Blob, icon, stars, node and pills are hidden from it.
 - **Large text:** the card grows with its content; nothing else changes.
 - A pack without groups keeps the word list as it is today, under the band.
-- Nothing animates beyond the press, the band's slide and a completed card's glint. **To check on the A22 (release build):** the first frame, the
+- Nothing animates beyond the press, the band's slide, a started blob's echo and a completed card's glint and sparkles. **To check on the A22 (release build):** the first frame, the
   tab swipe into it and scrolling the path, with two small canvases per card (blob and node) in a virtualized list.
 
 

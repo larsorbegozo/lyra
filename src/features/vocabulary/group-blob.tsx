@@ -1,19 +1,31 @@
 import { Canvas, Circle, Group, LinearGradient, Path, vec } from '@shopify/react-native-skia';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+import { useDerivedValue } from 'react-native-reanimated';
 
-import { scatterStars } from '@/core/constellation';
 import { GroupIconShape } from '@/ui/group-icon';
 import { categoryKeyOf, useTheme } from '@/ui/theme';
+import { PULSE_LOW, useAmbientPulse } from '@/ui/use-ambient-pulse';
 
-/** The points of light on a started group's blob: few, faint and round (a four-pointed star means a word, §5). */
-const LIGHTS = 7;
-const LIGHT_RADII = [1, 1.6, 2.2] as const;
-const LIGHT_OPACITIES = [0.25, 0.4, 0.55] as const;
+import { useSettledInView } from './use-settled-in-view';
+
+/**
+ * The points of light on a started group's blob: few, faint and round (a four-pointed star means a word, §5). Placed by
+ * hand in shares of the blob, clear of its icon, its curved edge and each other.
+ */
+const LIGHTS = [
+  { x: 0.1, y: 0.28, r: 1, opacity: 0.4 },
+  { x: 0.28, y: 0.14, r: 2.2, opacity: 0.4 },
+  { x: 0.55, y: 0.12, r: 1, opacity: 0.55 },
+  { x: 0.09, y: 0.58, r: 1.6, opacity: 0.25 },
+  { x: 0.3, y: 0.86, r: 1, opacity: 0.55 },
+  { x: 0.52, y: 0.83, r: 2.2, opacity: 0.4 },
+  { x: 0.68, y: 0.7, r: 1.6, opacity: 0.25 },
+] as const;
 /** The echo of the blob's edge: this far beyond it, this see-through. */
 const ECHO_REACH = 7;
-const ECHO_OPACITY = 0.28;
+const ECHO_OPACITY = 0.32;
 
 /** The blob's outline, `width` × `height`: straight on the left, its right edge a soft bulge out past the middle. */
 function blobPath(width: number, height: number, reach = 0) {
@@ -32,20 +44,21 @@ const leftSide = (width: number, height: number, r: number) =>
 
 /**
  * The blob at the left of a card on Palabras' path (design/DESIGN.md §14 Learn): the category's blob gradient with an
- * echo of its edge, a few points of light and the group's icon, all on one canvas. A group not started gets a sunken
+ * echo of its edge that pulses outward, a few points of light and the group's icon, all on one canvas. A group not started gets a sunken
  * blob with the icon as an outline in its color, and no lights. It stretches to the card's height; decoration only.
  */
 export function GroupBlob({
-  id,
   color,
   icon,
   started,
+  lit,
   corner,
 }: {
-  id: string;
   color: string | null;
   icon: string | null;
   started: boolean;
+  /** Whether it wears its points of light: a completed group's has twinkles over it instead. */
+  lit: boolean;
   /** The card's corner radius, so the blob follows its rounded left side. */
   corner: number;
 }) {
@@ -53,17 +66,10 @@ export function GroupBlob({
   const look = category[categoryKeyOf(color)];
   const width = size.groupBlob;
   const [height, setHeight] = useState<number>(size.groupCardMin);
-  const lights = useMemo(
-    () =>
-      scatterStars(LIGHTS, `palabras-blob-${id}`).map((point, index) => ({
-        // Kept to the left part of the blob, clear of its curved edge.
-        x: (0.08 + point.x * 0.5) * width,
-        y: (0.1 + point.y * 0.8) * height,
-        r: LIGHT_RADII[index % LIGHT_RADII.length],
-        opacity: LIGHT_OPACITIES[index % LIGHT_OPACITIES.length],
-      })),
-    [id, width, height],
-  );
+  const settled = useSettledInView();
+  const pulse = useAmbientPulse(started && settled);
+  // At full strength the echo reaches all the way out; at the pulse's low it has drawn back under the blob.
+  const echo = useDerivedValue(() => [{ translateX: ((pulse.get() - 1) / (1 - PULSE_LOW)) * ECHO_REACH }]);
   const iconSide = size.groupIcon;
   const iconAt = { x: width * 0.42 - iconSide / 2, y: (height - iconSide) / 2 };
 
@@ -79,15 +85,25 @@ export function GroupBlob({
         <Group clip={leftSide(width, height, corner)}>
           {started ? (
             <>
-              <Path path={blobPath(width, height, ECHO_REACH)} opacity={ECHO_OPACITY}>
-                <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
-              </Path>
+              <Group transform={echo} opacity={ECHO_OPACITY}>
+                <Path path={blobPath(width, height, ECHO_REACH)}>
+                  <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
+                </Path>
+              </Group>
               <Path path={blobPath(width, height)}>
                 <LinearGradient start={vec(0, 0)} end={vec(width, height)} colors={[look.fill, look.tile]} />
               </Path>
-              {lights.map((light, index) => (
-                <Circle key={index} cx={light.x} cy={light.y} r={light.r} color={colors.onBlob} opacity={light.opacity} />
-              ))}
+              {lit &&
+                LIGHTS.map((light) => (
+                  <Circle
+                    key={light.x}
+                    cx={light.x * width}
+                    cy={light.y * height}
+                    r={light.r}
+                    color={colors.onBlob}
+                    opacity={light.opacity}
+                  />
+                ))}
             </>
           ) : (
             <Path path={blobPath(width, height)} color={colors.surfaceSunken} />

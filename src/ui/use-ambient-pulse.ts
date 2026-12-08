@@ -12,7 +12,7 @@ import {
 import { useAmbientInView } from './ambient-scope';
 import { useFrameWatchdog } from './use-frame-watchdog';
 
-const PULSE_LOW = 0.45;
+export const PULSE_LOW = 0.45;
 const PULSE_HALF_MS = 1100;
 
 /**

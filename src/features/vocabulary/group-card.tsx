@@ -55,7 +55,7 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
       ]}
     >
       {complete && <GroupGold corner={radius.xl} />}
-      <GroupBlob id={tile.id} color={tile.color} icon={tile.icon} started={started} corner={radius.xl} />
+      <GroupBlob color={tile.color} icon={tile.icon} started={started} lit={!complete} corner={radius.xl} />
       <View style={styles.words}>
         <ThemedText variant="bodyStrong" color={started ? 'text' : 'textMuted'}>
           {tile.title}
