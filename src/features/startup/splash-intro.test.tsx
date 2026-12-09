@@ -23,6 +23,11 @@ describe('SplashIntro', () => {
     expect(cover()).not.toBeNull();
   });
 
+  it('takes every touch so nothing underneath can be tapped', async () => {
+    await render(<SplashIntro />);
+    expect(cover()?.props.pointerEvents).toBe('auto');
+  });
+
   it('plays once revealed and then gets out of the way', async () => {
     jest.mocked(SplashScreen.hide).mockClear();
     await render(<SplashIntro />);
