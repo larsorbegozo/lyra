@@ -1,4 +1,4 @@
-export type LegalConfig = Record<string, string | number>;
+export type LegalConfig = Record<string, string | number | string[]>;
 
 /** Replaces every {{name}} with its value; a name with no value throws. */
 export function fill(text: string, values: LegalConfig, where: string): string;

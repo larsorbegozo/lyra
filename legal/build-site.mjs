@@ -11,8 +11,9 @@ const folder = dirname(fileURLToPath(import.meta.url));
 const out = join(folder, 'dist');
 const { config, template, css, pages } = readLegalFolder(folder);
 const site = renderSite({ config, template, pages });
-const es = readTranslation(folder, 'es', config);
-for (const [file, html] of Object.entries(renderSite(es))) site[`es/${file}`] = html;
+for (const code of config.termsTranslations) {
+  for (const [file, html] of Object.entries(renderSite(readTranslation(folder, code, config)))) site[`${code}/${file}`] = html;
+}
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

@@ -27,35 +27,35 @@ function renderSite({ config, template, pages }) {
   return site;
 }
 
-/** Reads the legal folder: its config, template, pages and stylesheet. */
-function readLegalFolder(folder) {
-  const pagesDir = join(folder, 'pages');
+/** The `.html` fragments of a pages folder, as file name to source. */
+function readPages(pagesDir) {
   const pages = {};
   for (const file of readdirSync(pagesDir).filter((name) => name.endsWith('.html')).sort()) {
     pages[file] = readFileSync(join(pagesDir, file), 'utf8');
   }
+  return pages;
+}
+
+/** Reads the legal folder: its config, template, pages and stylesheet. */
+function readLegalFolder(folder) {
   return {
     config: JSON.parse(readFileSync(join(folder, 'legal.json'), 'utf8')),
     template: readFileSync(join(folder, 'template.html'), 'utf8'),
     css: readFileSync(join(folder, 'style.css'), 'utf8'),
-    pages,
+    pages: readPages(join(folder, 'pages')),
   };
 }
 
 /**
  * Reads one translation of the site from `legal/<code>/`: its template, its pages and its own values (`legal.json`,
- * which only lists what differs from the English values, such as the written date). Its pages are served from `<code>/`.
+ * which only lists what differs from the base values, such as the written date). Its pages are served from `<code>/`.
  */
 function readTranslation(folder, code, baseConfig) {
   const dir = join(folder, code);
-  const pages = {};
-  for (const file of readdirSync(join(dir, 'pages')).filter((name) => name.endsWith('.html')).sort()) {
-    pages[file] = readFileSync(join(dir, 'pages', file), 'utf8');
-  }
   return {
     config: { ...baseConfig, ...JSON.parse(readFileSync(join(dir, 'legal.json'), 'utf8')) },
     template: readFileSync(join(dir, 'template.html'), 'utf8'),
-    pages,
+    pages: readPages(join(dir, 'pages')),
   };
 }
 
