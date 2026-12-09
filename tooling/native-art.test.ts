@@ -5,7 +5,7 @@ import { duration } from '@/ui/theme/motion';
 
 import appConfig from '../app.json';
 import splashArt from '../assets/images/splash-art.json';
-import intro from '../assets/mascot/Lyra_Intro.json';
+import intro from '../assets/mascot/Lyra_Splash.json';
 
 const splash = appConfig.expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen');
 

@@ -284,7 +284,7 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
   foreground, padded to the safe zone, over a plain `#6F5CFF` background (`iconViolet`). Still the old star until redrawn
   from the new art: the themed (monochrome) icon and the web favicon. `draw-images.mjs` still draws the old icon set, so
-  it must not be run before it is updated. The splash image is Lyra's head (§14, Start-up).
+  it must not be run before it is updated. The splash image is Lyra asleep (§14, Start-up).
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -1138,19 +1138,16 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 ### Start-up (cold start; asked by Lars, 30 November 2026)
 
 **The native splash** (Lars, 8 December 2026; it replaced the night sky and star of 30 November): the icon's violet
-(`iconViolet`, `#6F5CFF`) with Lyra's head in the middle, and no text, the same in both of the phone's modes, so tapping
-the icon opens on the icon. The head is her rest frame exactly as Home draws it (`assets/images/draw-splash.mjs` renders
-the first frame of `Lyra_Avatar.json` with Skia's Skottie), her neck fading out before the circle Android 12 and later
-keep of a splash icon. The image is 240dp wide (`assets/images/splash-art.json`); `tooling/native-art.test.ts` keeps
-`app.json` on that size and on `iconViolet`. The splash is native, so it does not follow Tema. Only a release build shows
-it as it is, not Expo Go or a development build.
+(`iconViolet`, `#6F5CFF`) with Lyra asleep in the middle, and no text, the same in both of the phone's modes. The image
+is the first frame of Lars's animation `assets/mascot/Lyra_Splash.json` (drawn by `assets/images/draw-splash.mjs`),
+288dp wide (`assets/images/splash-art.json`), so she sits inside the circle Android 12 and later keep of a splash icon.
+`tooling/native-art.test.ts` keeps `app.json` on that size and on `iconViolet`. The splash is native, so it does not
+follow Tema. Only a release build shows it as it is, not Expo Go or a development build.
 
-**The intro** (`SplashIntro`; Lars, 8 December 2026): from the first frame the app draws a copy of the splash over
-everything, the same violet and the same head at the same size and place. When the first screen is complete the native
-splash fades over `fast` with nothing changing on screen. Then Lyra plays her intro once (`splashIntro`, 1.1 s,
-`assets/mascot/Lyra_Intro.json`, made from her rig by `tooling/mascot/intro.py`): she dips, lifts her head with a flick of
-both ears, her star eyes twinkle and she settles. Then the whole of it fades away (`base`) to the screen underneath; she
-does not move to her place on Home. With reduce motion there is no intro, only the fade. It never takes a touch.
+**The animation** (`SplashIntro`): from the first frame the app draws a copy of the splash over everything. When the
+first screen is complete the native splash fades over `fast` with nothing changing on screen. Then `Lyra_Splash.json`
+plays once (`splashIntro`, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then it all fades away (`base`) to the
+screen underneath. With reduce motion nothing plays, it only fades. It never takes a touch.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for

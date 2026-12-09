@@ -10,6 +10,5 @@ the foreground is padded to the Android adaptive icon's safe zone over a plain `
 `android-icon-monochrome.png` and `favicon.png` are still the old star, and `draw-images.mjs` would overwrite the two
 icons, so do not run it until it is updated.
 
-Since 8 December 2026 `splash-icon.png` is Lyra's head at rest, the first frame of `assets/mascot/Lyra_Avatar.json`
-(Lars's art, see `assets/mascot/LICENSE.md`), drawn by `draw-splash.mjs` with Skia's Skottie and the numbers in
-`splash-art.json`.
+Since 8 December 2026 `splash-icon.png` is the first frame of `assets/mascot/Lyra_Splash.json` (Lars's art, see
+`assets/mascot/LICENSE.md`), drawn by `draw-splash.mjs`.

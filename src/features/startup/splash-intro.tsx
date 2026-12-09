@@ -1,4 +1,4 @@
-import { Canvas, Group, LinearGradient, Paint, Rect, Skia, Skottie, vec } from '@shopify/react-native-skia';
+import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -11,23 +11,21 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { duration, ease, iconViolet, invisible } from '@/ui/theme';
+import { duration, ease, iconViolet } from '@/ui/theme';
 
 import splashArt from '../../../assets/images/splash-art.json';
 import splashHead from '../../../assets/images/splash-icon.png';
-import intro from '../../../assets/mascot/Lyra_Intro.json';
+import intro from '../../../assets/mascot/Lyra_Splash.json';
 import { isAppRevealed, NATIVE_FADE_MS, onAppRevealed } from './splash';
 
 const animation = Skia.Skottie.Make(JSON.stringify(intro));
 /** dp per unit of the art's composition. */
 const SCALE = splashArt.imageWidth / intro.w;
-/** Her neck fades out as in the splash image (`assets/images/draw-splash.mjs`); only its alpha counts. */
-const NECK_FADE = [iconViolet, invisible(iconViolet)];
 
 /**
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
  * frame and looks exactly like the native splash. When the app is ready the native splash goes and nothing changes on
- * screen; then Lyra plays her intro and it all fades away to the screen underneath. With reduce motion it only fades.
+ * screen; then Lyra wakes up (`Lyra_Splash.json`) and it all fades away to the screen underneath. With reduce motion it only fades.
  */
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
@@ -78,17 +76,8 @@ export function SplashIntro() {
       <View style={styles.head}>
         {animation !== null && (
           <Canvas style={styles.head}>
-            <Group layer={<Paint />}>
-              <Group transform={[{ scale: SCALE }, { translateY: -splashArt.artTop }]}>
-                <Skottie animation={animation} frame={frame} />
-                <Rect x={0} y={0} width={intro.w} height={intro.h * 2} blendMode="dstIn">
-                  <LinearGradient
-                    start={vec(0, splashArt.neckFadeFrom)}
-                    end={vec(0, splashArt.neckFadeTo)}
-                    colors={NECK_FADE}
-                  />
-                </Rect>
-              </Group>
+            <Group transform={[{ scale: SCALE }]}>
+              <Skottie animation={animation} frame={frame} />
             </Group>
           </Canvas>
         )}
