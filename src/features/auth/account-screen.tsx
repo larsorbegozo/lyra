@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { recordTermsAcceptance } from '@/data/terms-acceptance';
+import { IN_PLACE } from '@/features/navigation/screen-motion';
+import { openRestoreWhenWorthShowing } from '@/features/sync/restore-gate';
 import { requestSync } from '@/features/sync/syncer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -229,6 +231,8 @@ export function AccountPanel() {
     recordTermsAcceptance(db, userId, TERMS_VERSION, new Date())
       .then(requestSync)
       .catch((error: unknown) => console.warn('The terms acceptance could not be saved.', error));
+    // The first sync of this sign-in: its own screen unless it is over in a blink (design/DESIGN.md §14).
+    void openRestoreWhenWorthShowing(() => router.push({ pathname: '/restoring', params: IN_PLACE }));
   };
   return client === null ? (
     <ThemedText variant="body" color="textMuted">

@@ -23,6 +23,7 @@ import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { useDatabase } from '@/features/startup/database-provider';
 
+import { syncProgress } from './sync-progress';
 import { notifySyncFinished, setSyncRequest } from './syncer';
 
 /**
@@ -55,8 +56,13 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const now = () => new Date();
     const scheduler = createScheduler();
     const request = coalesce(async () => {
+      syncProgress.begin();
       try {
         await syncEverything();
+        syncProgress.finish();
+      } catch (error) {
+        syncProgress.fail();
+        throw error;
       } finally {
         // What was restored, even by a pass that stopped partway, is on the phone: screens read it again.
         notifySyncFinished();
@@ -65,15 +71,18 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     const syncEverything = async () => {
       // First what the learner agreed to, so the server has it before any of their answers.
       await uploadPendingTerms(db, userId, sendTerms, now);
-      await restoreEvents(db, await scheduler, userId, fetchPage, now);
-      await uploadPendingEvents(db, send, now);
+      const restored = await restoreEvents(db, await scheduler, userId, fetchPage, now);
+      syncProgress.count({ restored: restored.added });
+      syncProgress.count({ sent: await uploadPendingEvents(db, send, now) });
       // After the answers, so that trouble with placements or sessions never holds them back.
+      syncProgress.reach('journey');
       await uploadPendingPlacements(db, sendPlacements, now);
       await restorePlacements(db, fetchPlacements, now);
       await uploadPendingStudySessions(db, sendSessions, now);
       await restoreStudySessions(db, userId, fetchSessions, now);
       await uploadPendingPartUnlocks(db, sendUnlocks, now);
       await restorePartUnlocks(db, userId, fetchUnlocks, now);
+      syncProgress.reach('profile');
       await syncProfile(db, fetchProfile, sendProfile, photos);
       // What was restored, opened parts included, can change what there is to remind about.
       requestReminders();
@@ -86,6 +95,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
     return () => {
       subscription.remove();
       setSyncRequest(null);
+      syncProgress.reset();
     };
   }, [userId, db, client]);
 

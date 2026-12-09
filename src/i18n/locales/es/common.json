@@ -503,6 +503,34 @@
     "infoClose": "Entendido",
     "wayOpen": "Ver {{group}}, parte {{part}}"
   },
+  "restore": {
+    "bringingTitle": "Trayendo tu progreso",
+    "bringingLine": "Lyra va a buscar tus estrellas.",
+    "steps": {
+      "answers": "Respuestas",
+      "journey": "Racha y partes",
+      "profile": "Perfil"
+    },
+    "answersCount_one": "{{count}} respuesta",
+    "answersCount_other": "{{count}} respuestas",
+    "stepLabel": "{{step}}: {{state}}",
+    "state": {
+      "waiting": "esperando",
+      "running": "en curso",
+      "done": "hecho"
+    },
+    "doneTitle": "Todo en su sitio",
+    "doneWords_one": "{{count}} palabra conocida",
+    "doneWords_other": "{{count}} palabras conocidas",
+    "doneStreak_one": "Racha de {{count}} día",
+    "doneStreak_other": "Racha de {{count}} días",
+    "doneEmpty": "Tu progreso se guardará en tu cuenta.",
+    "doneSent": "Lo que estudiaste en este teléfono ya está en tu cuenta.",
+    "failedTitle": "Ahora no se pudo",
+    "failedLine": "Tu cuenta está lista y lo de este teléfono está a salvo. El resto llegará en la próxima sincronización, cuando haya conexión.",
+    "continue": "Seguir",
+    "continueWhileWaiting": "Seguir mientras termina"
+  },
   "account": {
     "title": "Cuenta",
     "close": "Cerrar cuenta",
