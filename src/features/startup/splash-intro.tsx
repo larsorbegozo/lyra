@@ -1,6 +1,6 @@
 import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -13,34 +13,34 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { duration, ease, iconViolet } from '@/ui/theme';
 
-import splashArt from '../../../assets/images/splash-art.json';
-import splashHead from '../../../assets/images/splash-icon.png';
 import intro from '../../../assets/mascot/Lyra_Splash.json';
 import { isAppRevealed, NATIVE_FADE_MS, onAppRevealed } from './splash';
 
 const animation = Skia.Skottie.Make(JSON.stringify(intro));
-/** dp per unit of the art's composition. */
-const SCALE = splashArt.imageWidth / intro.w;
+/**
+ * The side of the square she plays in, in dp. Bigger than a native splash icon may be (Android keeps only a small circle
+ * of one), which is why the native splash is bare violet. Any more and her Z's leave a narrow phone.
+ */
+const CANVAS = 432;
+const SCALE = CANVAS / intro.w;
 
 /**
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
- * frame and looks exactly like the native splash. When the app is ready the native splash goes and nothing changes on
- * screen; then Lyra wakes up (`Lyra_Splash.json`) and it all fades away to the screen underneath. With reduce motion it only fades.
+ * frame: the native splash's violet with Lyra asleep on it. When the app is ready the native splash fades and she is
+ * there; then she wakes up (`Lyra_Splash.json`) and it all fades away to the screen underneath. With reduce motion she
+ * does not move.
  */
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
   const reduceMotion = useReducedMotion();
   const cover = useSharedValue(1);
   const frame = useSharedValue(0);
-  // The splash image stands in until the intro moves, in case the canvas has not drawn yet.
-  const still = useSharedValue(1);
 
   useEffect(() => {
     const finish = () => setGone(true);
     const start = () => {
       const plays = !reduceMotion && animation !== null;
       if (plays) {
-        still.set(withDelay(NATIVE_FADE_MS, withTiming(0, { duration: 0 })));
         frame.set(
           withDelay(NATIVE_FADE_MS, withTiming(intro.op - 1, { duration: duration.splashIntro, easing: Easing.linear })),
         );
@@ -59,10 +59,9 @@ export function SplashIntro() {
       return;
     }
     return onAppRevealed(start);
-  }, [reduceMotion, cover, frame, still]);
+  }, [reduceMotion, cover, frame]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: cover.get() }));
-  const stillStyle = useAnimatedStyle(() => ({ opacity: still.get() }));
 
   if (gone) return null;
   return (
@@ -73,24 +72,18 @@ export function SplashIntro() {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <View style={styles.head}>
-        {animation !== null && (
-          <Canvas style={styles.head}>
-            <Group transform={[{ scale: SCALE }]}>
-              <Skottie animation={animation} frame={frame} />
-            </Group>
-          </Canvas>
-        )}
-        {/* No fade-in (Android's default is 300 ms): it must be there, whole, before the native splash goes. */}
-        <Animated.View style={[StyleSheet.absoluteFill, stillStyle]}>
-          <Image source={splashHead} style={styles.head} fadeDuration={0} />
-        </Animated.View>
-      </View>
+      {animation !== null && (
+        <Canvas style={styles.canvas}>
+          <Group transform={[{ scale: SCALE }]}>
+            <Skottie animation={animation} frame={frame} />
+          </Group>
+        </Canvas>
+      )}
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   cover: { backgroundColor: iconViolet, alignItems: 'center', justifyContent: 'center' },
-  head: { width: splashArt.imageWidth, height: splashArt.imageWidth },
+  canvas: { width: CANVAS, height: CANVAS },
 });

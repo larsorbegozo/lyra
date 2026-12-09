@@ -1,5 +1,4 @@
-// Draws the old star app icons and the favicon (design/DESIGN.md §5): `node assets/images/draw-images.mjs`. The splash is
-// drawn by `draw-splash.mjs`.
+// Draws the old star app icons and the favicon (design/DESIGN.md §5): `node assets/images/draw-images.mjs`.
 // Artwork coordinates are a 100 by 100 square, the part of an icon the learner sees.
 import { writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';

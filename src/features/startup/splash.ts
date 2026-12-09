@@ -6,7 +6,7 @@ import { duration } from '@/ui/theme';
 /** The longest the splash stays after the fonts are ready, so a slow or stuck start is never hidden behind it. */
 export const SPLASH_LIMIT_MS = 3000;
 
-/** The native splash fades out over this long; `SplashIntro`, the copy under it, stays still until it has gone. */
+/** The native splash fades out over this long; `SplashIntro`, under it, holds still until it has gone. */
 export const NATIVE_FADE_MS = duration.fast;
 
 type Listener = () => void;
@@ -20,7 +20,7 @@ export function holdSplash(): void {
 }
 
 /**
- * Lets the splash go: the native one disappears over `SplashIntro`, which looks the same, and that one then clears
+ * Lets the splash go: the native one fades into `SplashIntro`, on the same violet, and that one then clears
  * the way to the app. Hiding twice does nothing, and the intro starts only once.
  */
 export function revealApp(): void {
