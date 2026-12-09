@@ -2,7 +2,7 @@ import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
 import { useAmbientInView, useAmbientScope } from './ambient-scope';
-import { freshBudget, stepBudget } from './frame-budget';
+import { GRACE_MS, freshBudget, stepBudget } from './frame-budget';
 import type { BudgetState } from './frame-budget';
 
 /**
@@ -24,7 +24,7 @@ export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
       // Off screen or inactive: the next time it shows, it gets its grace period again.
       const was = budget.value;
       if (was.stopped) stopped.set(false);
-      if (was.stopped || was.grace < freshBudget().grace) budget.value = freshBudget();
+      if (was.stopped || was.grace < GRACE_MS) budget.value = freshBudget();
       return;
     }
     const delta = frame.timeSincePreviousFrame;
