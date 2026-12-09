@@ -9,6 +9,10 @@ const folder = readLegalFolder('legal');
 const site = renderSite({ config: folder.config, template: folder.template, pages: folder.pages });
 const { controllerName, contactEmail, effectiveDate, minimumAge } = folder.config;
 
+// Every file the site serves, translations included, so a link from an English page to a Spanish one counts as existing.
+const spanish = renderSite(readTranslation('legal', 'es', folder.config));
+const published = [...Object.keys(site), 'style.css', ...Object.keys(spanish).map((file) => `es/${file}`)];
+
 describe('legal pages', () => {
   it('has the pages Google Play and the app link to', () => {
     expect(Object.keys(site).sort()).toEqual(['delete-account.html', 'index.html', 'privacy.html', 'terms.html']);
@@ -25,7 +29,7 @@ describe('legal pages', () => {
   it.each(Object.keys(site))('%s only links to pages that exist', (file) => {
     const targets = [...(site[file] ?? '').matchAll(/href="([^"#:]+)"/g)].map((match) => match[1] ?? '');
     for (const target of targets) {
-      expect([...Object.keys(site), 'style.css']).toContain(target);
+      expect(published).toContain(target);
     }
   });
 
@@ -65,7 +69,6 @@ describe('legal pages', () => {
 });
 
 describe('Spanish legal pages', () => {
-  const spanish = renderSite(readTranslation('legal', 'es', folder.config));
   const pages: [file: string, title: string][] = [
     ['terms.html', 'Términos de uso'],
     ['privacy.html', 'Política de privacidad'],
@@ -87,7 +90,6 @@ describe('Spanish legal pages', () => {
   });
 
   it.each(files)('%s only links to files that exist, counting the English pages one folder up', (file) => {
-    const published = [...Object.keys(site), 'style.css', ...Object.keys(spanish).map((name) => `es/${name}`)];
     const targets = [...(spanish[file] ?? '').matchAll(/href="([^"#:]+)"/g)].map((match) => match[1] ?? '');
     for (const target of targets) expect(published).toContain(target.startsWith('../') ? target.slice(3) : `es/${target}`);
   });
