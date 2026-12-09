@@ -1,5 +1,5 @@
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 import { duration } from '@/ui/theme';
 
@@ -30,13 +30,16 @@ export function revealApp(): void {
   listeners.forEach((listener) => listener());
 }
 
-export function isAppRevealed(): boolean {
-  return revealed;
+function subscribe(listener: Listener) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
-export function onAppRevealed(listener: Listener): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+/** Whether the splash has been let go, which happens once in the life of the app. */
+export function useAppRevealed(): boolean {
+  return useSyncExternalStore(subscribe, () => revealed);
 }
 
 /** Lets the splash go `SPLASH_LIMIT_MS` after `started`, whether or not a screen said it was ready. */

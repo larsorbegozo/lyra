@@ -4,12 +4,12 @@ import * as SplashScreen from 'expo-splash-screen';
 import { duration } from '@/ui/theme';
 
 import { revealApp } from './splash';
-import { SplashIntro } from './splash-intro';
+import { INTRO_MS, SplashIntro } from './splash-intro';
 
 // The splash module remembers that the app was revealed, as it does for the whole life of the app, so these tests are
 // one cold start told in order.
 
-const LONG_ENOUGH_MS = duration.fast + duration.splashIntro + duration.base + duration.fast;
+const LONG_ENOUGH_MS = duration.fast + INTRO_MS + duration.base + duration.fast;
 
 const cover = () => screen.queryByTestId('splash-intro', { includeHiddenElements: true });
 

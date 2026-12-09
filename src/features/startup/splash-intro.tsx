@@ -14,9 +14,11 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { duration, ease, iconViolet } from '@/ui/theme';
 
 import intro from '../../../assets/mascot/Lyra_Splash.json';
-import { isAppRevealed, NATIVE_FADE_MS, onAppRevealed } from './splash';
+import { NATIVE_FADE_MS, useAppRevealed } from './splash';
 
 const animation = Skia.Skottie.Make(JSON.stringify(intro));
+/** How long the animation lasts, as the art itself says. */
+export const INTRO_MS = (intro.op / intro.fr) * 1000;
 /**
  * The side of the square she plays in, in dp. Bigger than a native splash icon may be (Android keeps only a small circle
  * of one), which is why the native splash is bare violet. Any more and her Z's leave a narrow phone.
@@ -33,33 +35,26 @@ const SCALE = CANVAS / intro.w;
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
   const reduceMotion = useReducedMotion();
+  const revealed = useAppRevealed();
   const cover = useSharedValue(1);
   const frame = useSharedValue(0);
 
   useEffect(() => {
+    if (!revealed) return;
     const finish = () => setGone(true);
-    const start = () => {
-      const plays = !reduceMotion && animation !== null;
-      if (plays) {
-        frame.set(
-          withDelay(NATIVE_FADE_MS, withTiming(intro.op - 1, { duration: duration.splashIntro, easing: Easing.linear })),
-        );
-      }
-      cover.set(
-        withDelay(
-          NATIVE_FADE_MS + (plays ? duration.splashIntro : 0),
-          withTiming(0, { duration: duration.base, easing: Easing.bezier(...ease.exit) }, (finished) => {
-            if (finished) scheduleOnRN(finish);
-          }),
-        ),
-      );
-    };
-    if (isAppRevealed()) {
-      start();
-      return;
+    const plays = !reduceMotion && animation !== null;
+    if (plays) {
+      frame.set(withDelay(NATIVE_FADE_MS, withTiming(intro.op - 1, { duration: INTRO_MS, easing: Easing.linear })));
     }
-    return onAppRevealed(start);
-  }, [reduceMotion, cover, frame]);
+    cover.set(
+      withDelay(
+        NATIVE_FADE_MS + (plays ? INTRO_MS : 0),
+        withTiming(0, { duration: duration.base, easing: Easing.bezier(...ease.exit) }, (finished) => {
+          if (finished) scheduleOnRN(finish);
+        }),
+      ),
+    );
+  }, [revealed, reduceMotion, cover, frame]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: cover.get() }));
 

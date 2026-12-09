@@ -1145,7 +1145,7 @@ Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
 432dp square. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
-`assets/mascot/Lyra_Splash.json` plays once (`splashIntro`, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
+`assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
 it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It never takes a
 touch.
 
@@ -1153,9 +1153,10 @@ The app appears complete. The native splash stays until the first screen has eve
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
 someone who has not started, the onboarding step is known. Nothing is seen popping in or pushing other things down.
 
-It never hangs: 3 s after the fonts are ready the splash goes whatever the state, and what is underneath shows as it
+It never hangs: 3 s after the fonts are ready the splash is let go whatever the state, the animation plays, and what is
+underneath shows as it
 loads (the loading line on the app's background, then Home's own loading states). If the database cannot be prepared,
-the splash goes at once so the message can be read. Returning to Home is not part of this: it keeps what it showed and
+the splash is let go at once, and the message can be read after the animation. Returning to Home is not part of this: it keeps what it showed and
 changes only what is new.
 
 ### Home (Inicio)

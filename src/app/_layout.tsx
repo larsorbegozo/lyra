@@ -90,7 +90,7 @@ export default function RootLayout() {
           </DatabaseProvider>
         </ThemeProvider>
       )}
-      {/* Over everything from the first frame, so its image is ready long before the native splash goes. */}
+      {/* Over everything from the first frame, so she is drawn long before the native splash goes. */}
       <SplashIntro />
     </GestureHandlerRootView>
   );
