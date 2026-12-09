@@ -69,7 +69,7 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hint` | `#9E5A00` | `#FFB547` | Hint used: icon, text |
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
-| `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
+| `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens (the sky is always night, also in light mode) |
 | `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#2C2566` 81%, `#8D83D8` 86.5%, `#FAF8F3` 91.5%, `#FAF8F3` 100% (6 December 2026: the dark violet holds down to the Aprender card and the page is plain by the middle of it) | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
 | `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
 | `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
@@ -886,9 +886,6 @@ largest-font and long-text states.
 - **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background and the stars of Home's horizon (§2): one still Skia canvas filling its
   parent behind the content, seeded per screen. Decoration: screen readers skip it.
-- **NightSky:** a decorative sky card (`sky`, `radiusXl`) with 70 stars of three sizes at fixed places, a quarter of them
-  twinkling with the ambient pulse (§9: 100% to 45% every 2.2 s; still with reduce motion, stops below 45 fps). It shows
-  no data, so it is never used where a learner's own stars belong (that is the Constellation). One Skia canvas.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
   **StreakChip (specified 27 November 2026):** a pill (`surface` with a 1dp `border`, at least 48dp tall) holding the
@@ -1156,7 +1153,8 @@ and later keep only a small circle of a splash icon, and Lars wants Lyra big fro
 Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
-432dp square. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
+a square of 432dp, or of the screen's width on a phone narrower than that, so her Z's never leave it (9 December 2026, seen on
+another phone). When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
 `assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
 it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It never takes a
 touch.
