@@ -347,7 +347,7 @@ screen for its way out when asked from inside it (a navigator's `screenLayout` i
 | A step further in | Everything not below: Estadísticas, a group, a word, llaves, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
 | Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
 | Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Rises 12% of the height from 96%, fading in, `durationSlow` |
-| In another's place | A group whose part a key just opened, llaves from the results | Only fades in, over the screen it replaces. Nothing slides: the night of a part opening is never pushed up |
+| In another's place | A group whose part a key just opened, llaves from the results, Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides: the night of a part opening is never pushed up |
 | Sheets and tabs | §13 | As §13 says |
 
 With reduce motion every one is a `durationFast` fade. The night of a part opened from the group's own button fades in
@@ -2156,6 +2156,53 @@ Signing in is optional and never needed to study. It uses an emailed code, never
 
 An address Lyra has not seen creates the account with the same code. Learners signed in before the checkbox existed are
 not asked (§16).
+
+Once a code works, the first sync of that sign-in plays on its own night screen, "Trayendo tu progreso" (below), before
+the card shows the signed-in state.
+
+### Trayendo tu progreso (after signing in; decided with Lars, 9 December 2026; not built)
+
+**Why:** signing in after studying as a guest flipped the card to "Sesión iniciada" at once while the sync carried on
+unseen; a couple of seconds later Home read everything again and its stars, streak and avatar changed in one jump
+(Notion, "Loading account screen after sign-in"). This screen lets the learner see their progress arrive, and Home is
+already up to date when they reach it.
+
+**When:** only right after a code works, wherever the code was typed (Cuenta, the end of onboarding, the welcome's
+sign-in), and only for that sign-in's first sync pass. Every later pass (coming back to the foreground, a session ending)
+stays invisible, as now. Signing out and in again on the same phone shows it again.
+
+- **No flash:** if the first pass ends within 400 ms the screen is never shown and the flow goes on as below. Once shown
+  it stays at least 800 ms, so a fast pass still reads.
+- **It never holds the learner** ("Studying never waits for it", `SyncRunner`): after 4 s a `ghost` button
+  "Seguir mientras termina" appears (it fades in, nothing jumps), and leaving lets the pass finish in the background as
+  any other. Android back does the same as that button.
+
+**Layout:** a night screen (§2, `NightScreen`, dark palette whatever the theme, the still star field), with one column
+centered on it: Lyra at 200dp (`MascotSlot`), a title, one line, the steps, and the button at the bottom over the safe
+area. It fades in over the screen it replaces (§6, "In another's place") and fades into Home when it ends; with reduce
+motion both are the usual `durationFast` fade.
+
+| State | Lyra | Title (draft) | Below it |
+| --- | --- | --- | --- |
+| Bringing | `listening` | "Trayendo tu progreso" | "Lyra va a buscar tus estrellas." and the three steps |
+| Done | `happy` | "Todo en su sitio" | What came back, then the `primary` button "Seguir" |
+| Offline or failed | `sleepy` | "Sin conexión" or "Ahora no se pudo" | That the account is ready, what is on this phone is safe and the rest comes with the next sync; "Seguir" |
+
+- **The steps are the sync's own, never a made-up bar (principle 1):** "Respuestas" (terms and events), "Racha y partes"
+  (placements, sessions, opened parts) and "Perfil". Each is waiting, running or done, with an icon as well as its color
+  (principle 3), and a done step can carry a real count read from what the pass stored ("412 respuestas"). A step moves
+  only when the pass reaches it. No percentage and no countdown.
+- **Done says what came back, from the database after the pass:** the words learned and the streak, as Home shows them
+  ("286 palabras, racha de 12 días."). When this phone studied as a guest, one more line says that what was learned here
+  joins the account (it does: events are append-only and both sides are kept). A new account with nothing on the server
+  and nothing here skips the numbers: "Tu progreso se guardará en tu cuenta."
+- **Offline is not an error dialog:** it is an expected state (§10: Lyra may appear), plainly worded with no joke (§8:
+  account text). Nothing is lost and the next pass carries on.
+- **Copy:** the strings above are drafts for the native-speaker review (§16). At most one exclamation mark; none is used.
+- **Accessibility:** the title is the header; each step change is announced politely; "Seguir" and "Seguir mientras
+  termina" are 48dp; the column scrolls at the largest font and with text 30% longer.
+- **Built from:** the sync runner says when the first pass of a sign-in starts, which step it is on and when it ends
+  (today it only says when a pass ends, `onSyncFinished`); the screen reads the counts from SQLite. No new dependency.
 
 ### Borrar cuenta (built 25 November 2026, from "Borrar cuenta" in Cuenta while signed in)
 
