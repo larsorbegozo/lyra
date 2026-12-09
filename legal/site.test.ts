@@ -70,6 +70,7 @@ describe('Spanish legal pages', () => {
     ['terms.html', 'Términos de uso'],
     ['privacy.html', 'Política de privacidad'],
     ['delete-account.html', 'Elimina tu cuenta de Lyra'],
+    ['index.html', 'Lyra: información legal'],
   ];
   const files = pages.map(([file]) => file);
   const numbers = (html: string) => [...html.matchAll(/<h2>(\d+)\./g)].map((match) => match[1]);

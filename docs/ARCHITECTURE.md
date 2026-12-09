@@ -752,7 +752,7 @@ collects or who receives it means changing these pages in the same pull request.
 written effective date, the jurisdiction in that language). The build writes them to `dist/<code>/`, and the code is listed
 once in `translations` in `legal/legal.json`; the app's `legalUrl` (`src/features/auth/terms.ts`) opens the page in the
 learner's interface language when its code is listed there, and the English page otherwise. Spanish (`es`) has the terms of
-use, the privacy policy and the account deletion page; the legal index page is still English only. A
+use, the privacy policy, the account deletion page and the index page, so every English page has one. A
 translation follows its English page section by section (the tests compare the numbered sections), adds no clause and
 drops none, and has had no legal review. Any change to an English page, such as a new data field in the privacy policy,
 changes every translation of it in the same pull request, and the effective date is changed in each language's
