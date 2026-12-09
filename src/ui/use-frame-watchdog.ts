@@ -2,16 +2,14 @@ import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
 import { useAmbientInView, useAmbientScope } from './ambient-scope';
-
-/** Animation stops if frames average slower than this over a second: below 45 fps (design/DESIGN.md §6). */
-const SLOW_FRAME_MS = 22;
-/** A gap this long means the app was suspended, not that a frame was slow. */
-const SUSPENDED_MS = 1000;
+import { freshBudget, stepBudget } from './frame-budget';
+import type { BudgetState } from './frame-budget';
 
 /**
- * A flag that turns true, and stays true, once frames average slower than 22 ms over one second while `active`. Ambient
- * and celebration animation read it and settle on their final state instead of dropping frames. Inside an
- * `AmbientScope` the flag is the screen's shared one, and nothing is measured while the screen is not in view.
+ * A flag that turns true once frames average slower than 22 ms over two seconds in a row while `active`, and goes
+ * false again to retry after a few seconds (`frame-budget.ts`). Ambient and celebration animation read it and settle
+ * on their final state instead of dropping frames. Inside an `AmbientScope` the flag is the screen's shared one, and
+ * nothing is measured while the screen is not in view.
  */
 export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
   const scope = useAmbientScope();
@@ -19,25 +17,21 @@ export function useFrameWatchdog(active: boolean): SharedValue<boolean> {
   const stopped = scope?.stopped ?? own;
   const inView = useAmbientInView();
   const measuring = active && inView;
-  const elapsed = useSharedValue(0);
-  const frames = useSharedValue(0);
+  const budget = useSharedValue<BudgetState>(freshBudget());
 
   useFrameCallback((frame) => {
     if (!measuring) {
-      elapsed.value = 0;
-      frames.value = 0;
+      // Off screen or inactive: the next time it shows, it gets its grace period again.
+      const was = budget.value;
+      if (was.stopped) stopped.set(false);
+      if (was.stopped || was.grace < freshBudget().grace) budget.value = freshBudget();
       return;
     }
     const delta = frame.timeSincePreviousFrame;
-    if (stopped.value || delta === null || delta > SUSPENDED_MS) return;
-    elapsed.value += delta;
-    frames.value += 1;
-    if (elapsed.value < 1000) return;
-    if (elapsed.value / frames.value > SLOW_FRAME_MS) {
-      stopped.set(true);
-    }
-    elapsed.value = 0;
-    frames.value = 0;
+    if (delta === null) return;
+    const next = stepBudget(budget.value, delta);
+    budget.value = next;
+    if (stopped.value !== next.stopped) stopped.set(next.stopped);
   });
 
   return stopped;

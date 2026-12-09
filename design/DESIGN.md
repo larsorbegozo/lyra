@@ -388,8 +388,10 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - **Touch is 60 fps:** game interactions, answer feedback, drag, scrolling and screen transitions hold 60 fps. If they
   don't, the change doesn't ship.
 - **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
-  (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
-  its still final state for the rest of that screen visit.
+  (Reanimated `useFrameCallback`); if the average frame time goes above 22 ms in two one-second windows in a row, it stops
+  itself and shows its still final state. The first 1.5 s after a screen shows it are not measured (mounting, art parsing
+  and the first pop are slow on the A22 and froze Lyra for good, 9 December 2026), and a stopped animation tries again
+  after 4 s; after a second stop it stays still for the rest of the visit (`src/ui/frame-budget.ts`).
 - **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
 - A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
 - Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
