@@ -46,7 +46,7 @@ export function SettingRow({
   accessibilityState,
   below,
 }: SettingRowProps) {
-  const { colors, size } = useTheme();
+  const { colors, radius, size } = useTheme();
   const line = (
     <>
       <IconTile icon={icon} tone={tone} />
@@ -74,7 +74,7 @@ export function SettingRow({
           accessibilityState={accessibilityState}
           surfaceStyle={(pressed) => [
             styles.line,
-            { minHeight: size.listRowMin, backgroundColor: pressed ? colors.primarySoft : invisible(colors.primarySoft) },
+            { minHeight: size.listRowMin, borderRadius: radius.xl, backgroundColor: pressed ? colors.primarySoft : invisible(colors.primarySoft) },
           ]}
         >
           {line}

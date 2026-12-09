@@ -63,7 +63,7 @@ function RestoreContent() {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + space.s6 }]}
         showsVerticalScrollIndicator={false}
       >
-        <MascotSlot size="lg" pose={POSES[view.phase]} />
+        <MascotSlot size="lg" avatar pose={POSES[view.phase]} />
         {/* A new phase fades in under its key, and is announced when it arrives. */}
         <Animated.View key={view.phase} entering={fade} style={styles.column} accessibilityLiveRegion="polite">
           {view.phase === 'bringing' && <Bringing view={view} />}
