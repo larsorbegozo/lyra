@@ -30,7 +30,7 @@ const SCALE = CANVAS / intro.w;
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
  * frame: the native splash's violet with Lyra asleep on it. When the app is ready the native splash fades and she is
  * there; then she wakes up (`Lyra_Splash.json`) and it all fades away to the screen underneath. With reduce motion she
- * does not move.
+ * does not move. It takes every touch until it is gone, so nothing underneath can be tapped while she wakes up.
  */
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
@@ -63,7 +63,7 @@ export function SplashIntro() {
     <Animated.View
       testID="splash-intro"
       style={[StyleSheet.absoluteFill, styles.cover, coverStyle]}
-      pointerEvents="none"
+      pointerEvents="auto"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
