@@ -60,7 +60,7 @@ export function LyraCard({ daily, date, celebrated }: { daily: readonly Quest[];
             <Glow />
           </Animated.View>
         )}
-        <MascotSlot size="md" pose={allDone ? 'celebrating' : mood === 'notStarted' ? 'curious' : 'happy'} />
+        <MascotSlot size="md" avatar pose={allDone ? 'celebrating' : mood === 'notStarted' ? 'curious' : 'happy'} />
       </Animated.View>
       <View style={[styles.words, !stacked && styles.fill]}>
         <ThemedText variant="bodyStrong" color="starlight">
