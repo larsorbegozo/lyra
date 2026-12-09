@@ -64,34 +64,50 @@ describe('legal pages', () => {
   });
 });
 
-describe('Spanish terms of use', () => {
+describe('Spanish legal pages', () => {
   const spanish = renderSite(readTranslation('legal', 'es', folder.config));
-  const page = spanish['terms.html'] ?? '';
+  const pages: [file: string, title: string][] = [
+    ['terms.html', 'Términos de uso'],
+    ['privacy.html', 'Política de privacidad'],
+  ];
+  const files = pages.map(([file]) => file);
+  const numbers = (html: string) => [...html.matchAll(/<h2>(\d+)\./g)].map((match) => match[1]);
 
-  it('builds a complete Spanish page with no placeholder left', () => {
-    expect(Object.keys(spanish)).toEqual(['terms.html']);
-    expect(page).not.toMatch(/\{\{|\}\}/);
-    expect(page).toContain('<html lang="es">');
-    expect(page).toContain('<h1>Términos de uso</h1>');
+  it('has the pages the app links to', () => {
+    expect(Object.keys(spanish).sort()).toEqual([...files].sort());
   });
 
-  it('only links to files that exist, counting the English pages one folder up', () => {
-    const published = [...Object.keys(site), 'style.css', ...Object.keys(spanish).map((file) => `es/${file}`)];
-    const targets = [...page.matchAll(/href="([^"#:]+)"/g)].map((match) => match[1] ?? '');
+  it.each(pages)('%s is complete, with no placeholder left', (file, title) => {
+    const html = spanish[file] ?? '';
+    expect(html).not.toMatch(/\{\{|\}\}/);
+    expect(html).toContain('<html lang="es">');
+    expect(html).toContain(`<h1>${title}</h1>`);
+  });
+
+  it.each(files)('%s only links to files that exist, counting the English pages one folder up', (file) => {
+    const published = [...Object.keys(site), 'style.css', ...Object.keys(spanish).map((name) => `es/${name}`)];
+    const targets = [...(spanish[file] ?? '').matchAll(/href="([^"#:]+)"/g)].map((match) => match[1] ?? '');
     for (const target of targets) expect(published).toContain(target.startsWith('../') ? target.slice(3) : `es/${target}`);
   });
 
-  it('says who is responsible, how to reach them and the same age and date as the English terms', () => {
-    expect(page).toContain(String(controllerName));
-    expect(page).toContain(String(contactEmail));
-    expect(page).toContain(`${minimumAge} años`);
+  it.each(files)('%s says who is responsible, how to reach them, the age and the date', (file) => {
+    const html = spanish[file] ?? '';
+    expect(html).toContain(String(controllerName));
+    expect(html).toContain(String(contactEmail));
+    expect(html).toContain(`${minimumAge} años`);
     const written = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-    expect(page).toContain(written.format(new Date(TERMS_VERSION)));
+    expect(html).toContain(written.format(new Date(TERMS_VERSION)));
   });
 
-  it('keeps the same numbered sections as the English terms', () => {
-    const numbers = (html: string) => [...html.matchAll(/<h2>(\d+)\./g)].map((match) => match[1]);
-    expect(numbers(page)).toEqual(numbers(site['terms.html'] ?? ''));
+  it.each(files)('%s keeps the same numbered sections as the English page', (file) => {
+    expect(numbers(spanish[file] ?? '')).toEqual(numbers(site[file] ?? ''));
+  });
+
+  it('names every company that receives data in the privacy policy, and the in-app deletion path', () => {
+    const html = spanish['privacy.html'] ?? '';
+    for (const company of ['Supabase', 'Zoho', 'Google Play']) expect(html).toContain(company);
+    expect(html).toContain(es.account.title);
+    expect(html).toContain(es.account.delete);
   });
 });
 
