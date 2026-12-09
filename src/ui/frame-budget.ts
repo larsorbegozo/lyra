@@ -30,15 +30,19 @@ export interface BudgetState {
   stopped: boolean;
 }
 
-export const freshBudget = (): BudgetState => ({
-  elapsed: 0,
-  frames: 0,
-  grace: GRACE_MS,
-  strikes: 0,
-  stoppedFor: 0,
-  stops: 0,
-  stopped: false,
-});
+/** A worklet: the watchdog calls it on the UI thread, where a plain function does not exist. */
+export function freshBudget(): BudgetState {
+  'worklet';
+  return {
+    elapsed: 0,
+    frames: 0,
+    grace: GRACE_MS,
+    strikes: 0,
+    stoppedFor: 0,
+    stops: 0,
+    stopped: false,
+  };
+}
 
 /**
  * Takes one frame's duration and returns the new state. Pure and a worklet: the UI thread calls it for every frame, and
@@ -47,14 +51,16 @@ export const freshBudget = (): BudgetState => ({
  */
 export function stepBudget(state: BudgetState, delta: number): BudgetState {
   'worklet';
-  if (delta > SUSPENDED_MS) return { ...state, elapsed: 0, frames: 0, grace: GRACE_MS, strikes: 0 };
+  if (delta > SUSPENDED_MS)
+    return { ...state, elapsed: 0, frames: 0, grace: GRACE_MS, strikes: 0 };
   if (state.stopped) {
     if (state.stops >= MAX_STOPS) return state;
     const stoppedFor = state.stoppedFor + delta;
     if (stoppedFor < RETRY_AFTER_MS) return { ...state, stoppedFor };
     return { ...freshBudget(), stops: state.stops };
   }
-  if (state.grace > 0) return { ...state, grace: Math.max(0, state.grace - delta) };
+  if (state.grace > 0)
+    return { ...state, grace: Math.max(0, state.grace - delta) };
   const elapsed = state.elapsed + delta;
   const frames = state.frames + 1;
   if (elapsed < WINDOW_MS) return { ...state, elapsed, frames };
