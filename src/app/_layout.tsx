@@ -10,6 +10,7 @@ import { navigatorAnimation } from '@/features/navigation/screen-motion';
 import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
+import { SplashIntro } from '@/features/startup/splash-intro';
 import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, invisible, ThemeProvider, useTheme } from '@/ui/theme';
 
@@ -77,18 +78,20 @@ export default function RootLayout() {
   }, [fontError]);
   useSplashLimit(fontsSettled);
 
-  if (!fontsSettled) return null;
-
   return (
     // Gestures (swiping between parts) only work below this view.
     <GestureHandlerRootView>
-      <ThemeProvider>
-        <DatabaseProvider>
-          <SyncRunner />
-          <ReminderRunner />
-          <ThemedStack />
-        </DatabaseProvider>
-      </ThemeProvider>
+      {fontsSettled && (
+        <ThemeProvider>
+          <DatabaseProvider>
+            <SyncRunner />
+            <ReminderRunner />
+            <ThemedStack />
+          </DatabaseProvider>
+        </ThemeProvider>
+      )}
+      {/* Over everything from the first frame, so she is drawn long before the native splash goes. */}
+      <SplashIntro />
     </GestureHandlerRootView>
   );
 }

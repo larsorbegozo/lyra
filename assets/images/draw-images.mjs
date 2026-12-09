@@ -1,4 +1,4 @@
-// Draws the app icons, the favicon and the splash star (design/DESIGN.md §5, §14 Start-up): `node assets/images/draw-images.mjs`.
+// Draws the old star app icons and the favicon (design/DESIGN.md §5): `node assets/images/draw-images.mjs`.
 // Artwork coordinates are a 100 by 100 square, the part of an icon the learner sees.
 import { writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
@@ -125,5 +125,3 @@ draw('favicon.png', 48, [...sky, ...iconStar], { fill: SKY });
 draw('android-icon-background.png', 1024, sky, { ...adaptive, fill: SKY });
 draw('android-icon-foreground.png', 1024, iconStar, adaptive);
 draw('android-icon-monochrome.png', 1024, monochrome, adaptive);
-// The splash shows the star alone, filling its image.
-draw('splash-icon.png', 1024, star(500 / 10.24));

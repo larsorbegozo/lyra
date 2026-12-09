@@ -49,6 +49,12 @@ export interface Palette {
   familiarText: string;
 }
 
+/**
+ * The violet of the app icon and of the splash behind it (design/DESIGN.md §5, §14 Start-up). The icon does not follow
+ * the theme, so it is one value; `app.json` repeats it because it cannot read tokens (`tooling/native-art.test.ts`).
+ */
+export const iconViolet = '#6F5CFF';
+
 export const lightPalette: Palette = {
   background: '#FAF8F3',
   surface: '#FFFFFF',

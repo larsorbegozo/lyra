@@ -282,9 +282,9 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   to a language), and never a four-pointed star, a key or a flame, which already mean something.
 - **App icon** (Lars, 6 December 2026; it replaced the star he chose on 30 November): his drawing of Lyra's head, ears up
   and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
-  foreground, padded to the safe zone, over a plain `#6F5CFF` background. Still the old star until redrawn from the new
-  art: the themed (monochrome) icon, the web favicon and the splash image. `draw-images.mjs` still draws the old icon
-  set, so it must not be run before it is updated.
+  foreground, padded to the safe zone, over a plain `#6F5CFF` background (`iconViolet`). Still the old star until redrawn
+  from the new art: the themed (monochrome) icon and the web favicon. `draw-images.mjs` still draws the old icon set, so
+  it must not be run before it is updated. The splash shows no image of its own (§14, Start-up).
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
   that have one. When images arrive, they follow one illustration style per pack, on a soft category-colored backdrop.
@@ -759,9 +759,9 @@ is ready, and nothing waits on it.
   streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
-- Until Lars's art is ready, a simple placeholder fills each slot at the same size: a Dominada word's star (§9) without its glow, the one
-  of the splash (§14, Start-up) and the app icon (§5), so the app opens on one shape (asked by Lars, 30 November 2026; it
-  was a five-pointed star).
+- If her art cannot be read, a placeholder fills the slot at the same size: a Dominada word's star (§9) without its glow
+  (asked by Lars, 30 November 2026, when it was also the splash and the icon). The splash and the icon are her now
+  (§5, §14 Start-up).
 
 ### Art brief (what the art needs, when Lars starts on it)
 
@@ -1137,21 +1137,26 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 ### Start-up (cold start; asked by Lars, 30 November 2026)
 
-**The native splash** (approved by Lars, 30 November 2026): the night sky with one star in the middle, and no text. The
-background is `sky` (`#1C1A3A` with the phone in light mode, `#0A0918` in dark), so it matches the top of Home in both. The
-star is a Dominada word's (§9) without its glow, in the dark palette's `star` and `starlight`, the same image in both
-modes, 128dp wide (inside the circle Android 12 and later keep of a splash icon). The splash is native, so it follows the
-phone's theme and not Tema. Someone who has not started goes from it to onboarding, which in light mode is paper. Colors
-and size live in `app.json`, which cannot read theme tokens: `tooling/native-art.test.ts` keeps the colors equal to
-`sky`. Only a release build shows it as it is, not Expo Go or a development build.
+**The native splash** (Lars, 8 December 2026; it replaced the night sky and star of 30 November): the icon's violet
+(`iconViolet`, `#6F5CFF`) and nothing else, the same in both of the phone's modes. It holds no picture because Android 12
+and later keep only a small circle of a splash icon, and Lars wants Lyra big from the first moment she is seen (9 December
+2026). `tooling/native-art.test.ts` keeps `app.json` on `iconViolet`. The splash is native, so it does not follow Tema.
+Only a release build shows it as it is, not Expo Go or a development build.
+
+**The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
+432dp square. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
+`assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
+it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It never takes a
+touch.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
 someone who has not started, the onboarding step is known. Nothing is seen popping in or pushing other things down.
 
-It never hangs: 3 s after the fonts are ready the splash goes whatever the state, and what is underneath shows as it
+It never hangs: 3 s after the fonts are ready the splash is let go whatever the state, the animation plays, and what is
+underneath shows as it
 loads (the loading line on the app's background, then Home's own loading states). If the database cannot be prepared,
-the splash goes at once so the message can be read. Returning to Home is not part of this: it keeps what it showed and
+the splash is let go at once, and the message can be read after the animation. Returning to Home is not part of this: it keeps what it showed and
 changes only what is new.
 
 ### Home (Inicio)
