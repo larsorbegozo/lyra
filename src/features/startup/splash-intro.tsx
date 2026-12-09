@@ -1,10 +1,9 @@
 import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
-  useDerivedValue,
   useReducedMotion,
   useSharedValue,
   withDelay,
@@ -22,12 +21,6 @@ import { isAppRevealed, NATIVE_FADE_MS, onAppRevealed } from './splash';
 const animation = Skia.Skottie.Make(JSON.stringify(intro));
 /** dp per unit of the art's composition. */
 const SCALE = splashArt.imageWidth / intro.w;
-/**
- * How much bigger than on the native splash she plays. Android keeps only a small circle of a splash icon, so she cannot
- * be bigger there; she grows into this size as the animation starts. Any more and her Z's leave a narrow phone.
- */
-const GROWN = 1.5;
-const CANVAS = splashArt.imageWidth * GROWN;
 
 /**
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
@@ -41,13 +34,6 @@ export function SplashIntro() {
   const frame = useSharedValue(0);
   // The splash image stands in until the intro moves, in case the canvas has not drawn yet.
   const still = useSharedValue(1);
-  const grow = useSharedValue(1);
-  // Scaled inside the canvas, not the view, so she stays sharp. About the middle, where the native splash has her.
-  const transform = useDerivedValue(() => {
-    const scale = SCALE * grow.get();
-    const offset = (CANVAS - intro.w * scale) / 2;
-    return [{ translateX: offset }, { translateY: offset }, { scale }];
-  });
 
   useEffect(() => {
     const finish = () => setGone(true);
@@ -55,12 +41,6 @@ export function SplashIntro() {
       const plays = !reduceMotion && animation !== null;
       if (plays) {
         still.set(withDelay(NATIVE_FADE_MS, withTiming(0, { duration: 0 })));
-        grow.set(
-          withDelay(
-            NATIVE_FADE_MS,
-            withTiming(GROWN, { duration: duration.slow, easing: Easing.bezier(...ease.grow) }),
-          ),
-        );
         frame.set(
           withDelay(NATIVE_FADE_MS, withTiming(intro.op - 1, { duration: duration.splashIntro, easing: Easing.linear })),
         );
@@ -79,7 +59,7 @@ export function SplashIntro() {
       return;
     }
     return onAppRevealed(start);
-  }, [reduceMotion, cover, frame, still, grow]);
+  }, [reduceMotion, cover, frame, still]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: cover.get() }));
   const stillStyle = useAnimatedStyle(() => ({ opacity: still.get() }));
@@ -93,24 +73,24 @@ export function SplashIntro() {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {animation !== null && (
-        <Canvas style={styles.canvas}>
-          <Group transform={transform}>
-            <Skottie animation={animation} frame={frame} />
-          </Group>
-        </Canvas>
-      )}
-      {/* No fade-in (Android's default is 300 ms): it must be there, whole, before the native splash goes. */}
-      <Animated.View style={[StyleSheet.absoluteFill, styles.middle, stillStyle]}>
-        <Image source={splashHead} style={styles.head} fadeDuration={0} />
-      </Animated.View>
+      <View style={styles.head}>
+        {animation !== null && (
+          <Canvas style={styles.head}>
+            <Group transform={[{ scale: SCALE }]}>
+              <Skottie animation={animation} frame={frame} />
+            </Group>
+          </Canvas>
+        )}
+        {/* No fade-in (Android's default is 300 ms): it must be there, whole, before the native splash goes. */}
+        <Animated.View style={[StyleSheet.absoluteFill, stillStyle]}>
+          <Image source={splashHead} style={styles.head} fadeDuration={0} />
+        </Animated.View>
+      </View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   cover: { backgroundColor: iconViolet, alignItems: 'center', justifyContent: 'center' },
-  middle: { alignItems: 'center', justifyContent: 'center' },
-  canvas: { width: CANVAS, height: CANVAS },
   head: { width: splashArt.imageWidth, height: splashArt.imageWidth },
 });
