@@ -1146,7 +1146,8 @@ follow Tema. Only a release build shows it as it is, not Expo Go or a developmen
 
 **The animation** (`SplashIntro`): from the first frame the app draws a copy of the splash over everything. When the
 first screen is complete the native splash fades over `fast` with nothing changing on screen. Then `Lyra_Splash.json`
-plays once (`splashIntro`, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then it all fades away (`base`) to the
+plays once (`splashIntro`, 2.5 s), and as it starts she grows to one and a half times her size
+on the native splash (`slow`; Lars, 8 December 2026: she looked too small, and Android allows no more there): she sleeps, wakes, and ends as on the app icon. Then it all fades away (`base`) to the
 screen underneath. With reduce motion nothing plays, it only fades. It never takes a touch.
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
