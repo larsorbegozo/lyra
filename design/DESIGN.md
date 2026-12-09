@@ -388,8 +388,10 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - **Touch is 60 fps:** game interactions, answer feedback, drag, scrolling and screen transitions hold 60 fps. If they
   don't, the change doesn't ship.
 - **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
-  (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
-  its still final state for the rest of that screen visit.
+  (Reanimated `useFrameCallback`); if the average frame time goes above 22 ms in two one-second windows in a row, it stops
+  itself and shows its still final state. The first 1.5 s after a screen shows it are not measured (mounting, art parsing
+  and the first pop are slow on the A22 and froze Lyra for good, 9 December 2026), and a stopped animation tries again
+  after 4 s; after a second stop it stays still for the rest of the visit (`src/ui/frame-budget.ts`).
 - **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
 - A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
 - Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
@@ -781,7 +783,7 @@ is ready, and nothing waits on it.
 - **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
   dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
   one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
-  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (poses never cut or blend: every pose has a way in from rest and a way out to rest, and every loop's last frame is a copy of its first; `tooling/mascot/build.py` makes these from the exported files in `tooling/mascot/source/`, and `transitionTo` in `mascot-poses.ts` chains the segments: she winds up the loop she is in, forward or back to whichever end is nearer and in 300 ms at most (`duration.lyraHurries`), leaves it, and enters the next, so a change takes under a second (7 December 2026: finishing the whole loop first made her celebrate seconds late)), holds its middle frame with
+  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (poses never cut or blend: every pose has a way in from rest and a way out to rest, and every loop's last frame is a copy of its first; `tooling/mascot/build.py` makes these from the exported files in `tooling/mascot/source/`, and `transitionTo` in `mascot-poses.ts` chains the segments: she winds up the loop she is in, forward or back to whichever end is nearer, at twice her own speed and in 500 ms at most (`duration.lyraHurries`, `lyraHurrySpeed`; it was 300 ms at any speed, which read as a scrub, softened 9 December 2026), leaves it, and enters the next, so a change takes under a second (7 December 2026: finishing the whole loop first made her celebrate seconds late)), holds its middle frame with
   reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner). Skottie cuts off whatever leaves the
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
