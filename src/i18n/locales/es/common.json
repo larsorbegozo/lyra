@@ -32,7 +32,8 @@
     "close": "Cerrar"
   },
   "onboarding": {
-    "tagline": "Vocabulario que se queda. Unos minutos al día.",
+    "welcomeTitle": "Palabras que no se escapan.",
+    "tagline": "Unos minutos al día. Lyra se acuerda por ti de cuándo toca repasar.",
     "start": "Empezar",
     "haveAccount": "Ya tengo cuenta",
     "back": "Atrás",

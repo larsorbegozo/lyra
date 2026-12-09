@@ -1029,7 +1029,8 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 ### Onboarding (guest first)
 
-1. Welcome: Lyra (mascot) under a night sky, one line, "Empezar". Sign-in link for returning learners.
+1. Welcome: a headline and one line, "Empezar", a sign-in link for returning learners, and Lyra peeking over a violet hill
+   (redesigned 9 December 2026, direction A of Lars's sketches; see "Welcome" below).
 2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
@@ -1041,12 +1042,21 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with four steps, each fading in: welcome (`NightSky` with the `MascotSlot` filling the room above "Lyra",
-  one line, `primary` "Empezar" and `ghost` "Ya tengo cuenta"), level (`ChoiceList`, "Empiezo de cero" already chosen),
+- One screen with four steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen),
   the groups to start with (§9, "Choosing the starting groups"; left out for a pack without groups)
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
+- **Welcome** (Lars, 9 December 2026; direction A of the sketches "Bienvenida, bocetos A y B"; its own layout, not `StepFrame`,
+  because its buttons are not at the bottom). On `background`, light and dark, not a night screen. Top to bottom:
+  a sky of three flat shapes cut by the screen's edges (a big `iconViolet` circle in the top left corner, a `star` moon, a
+  `starLearning` planet on the right edge), the headline in `display` ("Palabras que no se escapan."), one line in
+  `textMuted`, `primary` "Empezar" and `ghost` "Ya tengo cuenta", and at the bottom Lyra's head (`MascotSlot` `home`
+  with `avatar`, pose `happy`) peeking over a hill, a circle of `iconViolet` 1.4 times the screen's width of which only the
+  top arc shows. The sizes are the `welcome*` tokens in `src/ui/theme/layout.ts`. The three blocks (text, buttons, Lyra)
+  arrive with `Arrive` (§6); the shapes and the hill are still. The shapes, the hill and Lyra are decoration and hidden
+  from a screen reader, and do not take touches. The text and buttons scroll when the system font is large enough that
+  they would not fit; the sky above them gives way.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,
   the size step, or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the

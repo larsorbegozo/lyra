@@ -71,6 +71,16 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
+  /**
+   * The welcome screen (design/DESIGN.md §14 Onboarding): the three shapes of its sky (a big violet one cut by the corner,
+   * a gold moon and a lavender planet cut by the edge), the height of the block Lyra peeks from and how far down the
+   * hill that hides her body starts in it.
+   */
+  welcomeBigShape: 280,
+  welcomeMoon: 80,
+  welcomePlanet: 168,
+  welcomePeek: 232,
+  welcomeHillTop: 150,
   /** One of the ten bars of Palabras' band. */
   bandBarWidth: 5,
   bandBarHeight: 22,

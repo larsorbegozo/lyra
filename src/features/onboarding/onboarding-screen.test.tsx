@@ -132,7 +132,7 @@ describe('OnboardingScreen', () => {
 
   it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
-    expect(await screen.findByText('Vocabulario que se queda. Unos minutos al día.')).toBeOnTheScreen();
+    expect(await screen.findByText('Palabras que no se escapan.')).toBeOnTheScreen();
     await press('Empezar');
 
     expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
