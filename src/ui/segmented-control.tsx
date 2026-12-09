@@ -23,12 +23,12 @@ export function SegmentedControl<Value extends string | number>({
   onChange,
   accessibilityLabel,
 }: SegmentedControlProps<Value>) {
-  const { colors, radius, size } = useTheme();
+  const { colors, size } = useTheme();
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
-      style={[styles.track, { backgroundColor: colors.surfaceSunken, borderRadius: radius.xl }]}
+      style={[styles.track, { backgroundColor: colors.surfaceSunken, borderRadius: size.touchMin / 2 + space.s1 }]}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -44,7 +44,7 @@ export function SegmentedControl<Value extends string | number>({
               styles.surface,
               {
                 minHeight: size.touchMin,
-                borderRadius: radius.pill,
+                borderRadius: size.touchMin / 2,
                 // The border carries the choice, so it never depends on the fill's color alone.
                 backgroundColor: selected ? colors.primarySoft : invisible(colors.primarySoft),
                 borderColor: selected ? colors.primary : invisible(colors.primary),
