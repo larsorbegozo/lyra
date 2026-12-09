@@ -11,3 +11,9 @@ export function readLegalFolder(folder: string): {
   css: string;
   pages: Record<string, string>;
 };
+/** Reads one translation of the site from `legal/<code>/`; its config is the base config with its own values on top. */
+export function readTranslation(
+  folder: string,
+  code: string,
+  baseConfig: LegalConfig,
+): { config: LegalConfig; template: string; pages: Record<string, string> };

@@ -42,4 +42,21 @@ function readLegalFolder(folder) {
   };
 }
 
-module.exports = { fill, renderSite, readLegalFolder };
+/**
+ * Reads one translation of the site from `legal/<code>/`: its template, its pages and its own values (`legal.json`,
+ * which only lists what differs from the English values, such as the written date). Its pages are served from `<code>/`.
+ */
+function readTranslation(folder, code, baseConfig) {
+  const dir = join(folder, code);
+  const pages = {};
+  for (const file of readdirSync(join(dir, 'pages')).filter((name) => name.endsWith('.html')).sort()) {
+    pages[file] = readFileSync(join(dir, 'pages', file), 'utf8');
+  }
+  return {
+    config: { ...baseConfig, ...JSON.parse(readFileSync(join(dir, 'legal.json'), 'utf8')) },
+    template: readFileSync(join(dir, 'template.html'), 'utf8'),
+    pages,
+  };
+}
+
+module.exports = { fill, renderSite, readLegalFolder, readTranslation };

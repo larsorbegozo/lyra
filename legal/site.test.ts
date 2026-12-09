@@ -1,7 +1,7 @@
 import { TERMS_VERSION } from '../src/features/auth/terms';
 import es from '../src/i18n/locales/es/common.json';
 
-import { fill, readLegalFolder, renderSite } from './site-source.cjs';
+import { fill, readLegalFolder, readTranslation, renderSite } from './site-source.cjs';
 
 // Runs from the repository root (npm test). The legal pages are published for Google Play, so they must build cleanly,
 // link to each other, and keep saying who is responsible and how to reach them.
@@ -61,6 +61,37 @@ describe('legal pages', () => {
     }
     const page = site['delete-account.html'] ?? '';
     for (const step of steps) expect(page).toContain(step);
+  });
+});
+
+describe('Spanish terms of use', () => {
+  const spanish = renderSite(readTranslation('legal', 'es', folder.config));
+  const page = spanish['terms.html'] ?? '';
+
+  it('builds a complete Spanish page with no placeholder left', () => {
+    expect(Object.keys(spanish)).toEqual(['terms.html']);
+    expect(page).not.toMatch(/\{\{|\}\}/);
+    expect(page).toContain('<html lang="es">');
+    expect(page).toContain('<h1>Términos de uso</h1>');
+  });
+
+  it('only links to files that exist, counting the English pages one folder up', () => {
+    const published = [...Object.keys(site), 'style.css', ...Object.keys(spanish).map((file) => `es/${file}`)];
+    const targets = [...page.matchAll(/href="([^"#:]+)"/g)].map((match) => match[1] ?? '');
+    for (const target of targets) expect(published).toContain(target.startsWith('../') ? target.slice(3) : `es/${target}`);
+  });
+
+  it('says who is responsible, how to reach them and the same age and date as the English terms', () => {
+    expect(page).toContain(String(controllerName));
+    expect(page).toContain(String(contactEmail));
+    expect(page).toContain(`${minimumAge} años`);
+    const written = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    expect(page).toContain(written.format(new Date(TERMS_VERSION)));
+  });
+
+  it('keeps the same numbered sections as the English terms', () => {
+    const numbers = (html: string) => [...html.matchAll(/<h2>(\d+)\./g)].map((match) => match[1]);
+    expect(numbers(page)).toEqual(numbers(site['terms.html'] ?? ''));
   });
 });
 
