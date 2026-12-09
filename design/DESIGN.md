@@ -2251,8 +2251,8 @@ No timer anywhere. The screen pads its bottom for the floating bar (§13). State
 cannot be read, one line saying so (studying is not affected); offline it works fully, since everything is on the phone.
 Quest cards and medals are not tappable; "Ver todos" is the screen's only control.
 
-**Lyra's card.** A card on the night `sky` (`radiusXl`, a few still stars), also in light mode: the `MascotSlot` at 96dp
-(her placeholder until the art exists, §10) beside one line in `bodyStrong` `starlight`, and under the line three short
+**Lyra's card.** A card on the night `sky` (`radiusXl`, a few still stars), also in light mode: the `MascotSlot` at 96dp,
+her head only (`avatar`, as on Home; Lars, 9 December 2026), beside one line in `bodyStrong` `starlight`, and under the line three short
 pills, one per quest of today, gold (`star`) for each one completed, with "1 de 3 hoy" in `caption`, also `starlight`.
 
 The line says how today stands, and only that: it names no quest and quotes no number, never mocks, never sounds sad and
