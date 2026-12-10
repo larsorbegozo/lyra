@@ -27,7 +27,9 @@ export const duration = {
   /** Home (§14): how long Lyra celebrates after a session before she settles and says something new. */
   lyraCelebrates: 10_000,
   /** The longest Lyra takes to wind up the loop she is in before she changes pose. */
-  lyraHurries: 300,
+  lyraHurries: 500,
+  /** How much faster than the art's own speed she may wind up a loop: more reads as a scrub, not as her moving. */
+  lyraHurrySpeed: 2,
   /** Home (§14): how long Lyra stays sad after a session was left unfinished, a little shorter than her celebration. */
   lyraSad: 8_000,
 } as const;

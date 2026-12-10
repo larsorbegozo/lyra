@@ -69,7 +69,7 @@ else. Category colors identify packs. Semantic colors are reserved for answers a
 | `hint` | `#9E5A00` | `#FFB547` | Hint used: icon, text |
 | `hintSoft` | `#FFF1D6` | `#3A2A0C` | Hint used: background |
 | `scrim` | `#17152B` at 48% | `#000000` at 60% | Behind sheets and dialogs |
-| `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens and of `NightSky` (the sky is always night, also in light mode) |
+| `sky` | `#1C1A3A` | `#0A0918` | Background of the night screens (the sky is always night, also in light mode) |
 | `horizon` | `#1C1A3A` 66%, `#2C2566` 73%, `#2C2566` 81%, `#8D83D8` 86.5%, `#FAF8F3` 91.5%, `#FAF8F3` 100% (6 December 2026: the dark violet holds down to the Aprender card and the page is plain by the middle of it) | `#0A0918` 66%, `#1B1648` 74%, `#3D2F94` 83%, `#2A2268` 91%, `#121027` 100% | Stops of Home's horizon (§2, Home's horizon), from the top: `sky` through violet into `background` |
 | `starlight` | `#F5F3FF` | `#EDEBFF` | Background stars and the lines between a constellation's stars, drawn on `sky` |
 | `starNew` | `#8E8AB8` | `#8E8AB8` | Star of a Nueva word (outline), drawn on `sky` |
@@ -388,8 +388,10 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - **Touch is 60 fps:** game interactions, answer feedback, drag, scrolling and screen transitions hold 60 fps. If they
   don't, the change doesn't ship.
 - **Ambient and celebration animation may dip, never below 45 fps.** Each ambient animation watches its own frame time
-  (Reanimated `useFrameCallback`); if the average frame time over one second goes above 22 ms, it stops itself and shows
-  its still final state for the rest of that screen visit.
+  (Reanimated `useFrameCallback`); if the average frame time goes above 22 ms in two one-second windows in a row, it stops
+  itself and shows its still final state. The first 1.5 s after a screen shows it are not measured (mounting, art parsing
+  and the first pop are slow on the A22 and froze Lyra for good, 9 December 2026), and a stopped animation tries again
+  after 4 s; after a second stop it stays still for the rest of the visit (`src/ui/frame-budget.ts`).
 - **At most 8 views animating at once** on a game screen, and **at most one ambient Skia canvas** per screen.
 - A star field draws at most **150 stars**; a particle burst at most **60 particles**, gone within 1.2 s.
 - Ambient animation **pauses** on game screens while an answer is being given, when the app is in the background, and when
@@ -781,7 +783,7 @@ is ready, and nothing waits on it.
 - **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
   dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
   one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
-  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (poses never cut or blend: every pose has a way in from rest and a way out to rest, and every loop's last frame is a copy of its first; `tooling/mascot/build.py` makes these from the exported files in `tooling/mascot/source/`, and `transitionTo` in `mascot-poses.ts` chains the segments: she winds up the loop she is in, forward or back to whichever end is nearer and in 300 ms at most (`duration.lyraHurries`), leaves it, and enters the next, so a change takes under a second (7 December 2026: finishing the whole loop first made her celebrate seconds late)), holds its middle frame with
+  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (poses never cut or blend: every pose has a way in from rest and a way out to rest, and every loop's last frame is a copy of its first; `tooling/mascot/build.py` makes these from the exported files in `tooling/mascot/source/`, and `transitionTo` in `mascot-poses.ts` chains the segments: she winds up the loop she is in, forward or back to whichever end is nearer, at twice her own speed and in 500 ms at most (`duration.lyraHurries`, `lyraHurrySpeed`; it was 300 ms at any speed, which read as a scrub, softened 9 December 2026), leaves it, and enters the next, so a change takes under a second (7 December 2026: finishing the whole loop first made her celebrate seconds late)), holds its middle frame with
   reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner). Skottie cuts off whatever leaves the
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
@@ -884,9 +886,6 @@ largest-font and long-text states.
 - **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background and the stars of Home's horizon (§2): one still Skia canvas filling its
   parent behind the content, seeded per screen. Decoration: screen readers skip it.
-- **NightSky:** a decorative sky card (`sky`, `radiusXl`) with 70 stars of three sizes at fixed places, a quarter of them
-  twinkling with the ambient pulse (§9: 100% to 45% every 2.2 s; still with reduce motion, stops below 45 fps). It shows
-  no data, so it is never used where a learner's own stars belong (that is the Constellation). One Skia canvas.
 - **Chips:** `StreakChip` (streak count + icon), `GemChip` (gem balance), `XpChip`. Tabular numbers, `label` type,
   animated count-up with `springPop` when they change.
   **StreakChip (specified 27 November 2026):** a pill (`surface` with a 1dp `border`, at least 48dp tall) holding the
@@ -1027,7 +1026,8 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 ### Onboarding (guest first)
 
-1. Welcome: Lyra (mascot) under a night sky, one line, "Empezar". Sign-in link for returning learners.
+1. Welcome: a headline and one line, "Empezar", a sign-in link for returning learners, and Lyra peeking over a violet hill
+   (redesigned 9 December 2026, direction A of Lars's sketches; see "Welcome" below).
 2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
@@ -1039,12 +1039,21 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with four steps, each fading in: welcome (`NightSky` with the `MascotSlot` filling the room above "Lyra",
-  one line, `primary` "Empezar" and `ghost` "Ya tengo cuenta"), level (`ChoiceList`, "Empiezo de cero" already chosen),
+- One screen with four steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen),
   the groups to start with (§9, "Choosing the starting groups"; left out for a pack without groups)
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
+- **Welcome** (Lars, 9 December 2026; direction A of the sketches "Bienvenida, bocetos A y B"; its own layout, not `StepFrame`,
+  because its buttons are not at the bottom). On `background`, light and dark, not a night screen. Top to bottom:
+  a sky of three flat shapes cut by the screen's edges (a big `iconViolet` circle in the top left corner, a `star` moon, a
+  `starLearning` planet on the right edge), the headline in `display` ("Palabras que no se escapan."), one line in
+  `textMuted`, `primary` "Empezar" and `ghost` "Ya tengo cuenta", and at the bottom Lyra's head (`MascotSlot` `home`
+  with `avatar`, pose `happy`) peeking over a hill, a circle of `iconViolet` 1.4 times the screen's width of which only the
+  top arc shows. The sizes are the `welcome*` tokens in `src/ui/theme/layout.ts`. The three blocks (text, buttons, Lyra)
+  arrive with `Arrive` (§6); the shapes and the hill are still. The shapes, the hill and Lyra are decoration and hidden
+  from a screen reader, and do not take touches. The text and buttons scroll when the system font is large enough that
+  they would not fit; the sky above them gives way.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,
   the size step, or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
@@ -1144,7 +1153,8 @@ and later keep only a small circle of a splash icon, and Lars wants Lyra big fro
 Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
-432dp square. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
+a square of 432dp, or of the screen's width on a phone narrower than that, so her Z's never leave it (9 December 2026, seen on
+another phone). When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
 `assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
 it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It never takes a
 touch.
