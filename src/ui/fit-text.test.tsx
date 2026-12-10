@@ -42,7 +42,7 @@ describe('FitText', () => {
     for (let step = 0; step < 4; step += 1) await layOut('Comunida', 'd');
     expect(sizeOf()).toBe(20);
     expect(capOf()).toBeUndefined();
-    for (const cap of [...splitWordFontScaleCaps, 1.15]) {
+    for (const cap of [...splitWordFontScaleCaps, 1]) {
       await layOut('Comunida', 'd');
       expect(capOf()).toBe(cap);
     }

@@ -221,7 +221,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
   than the tile and would be split, it steps down from `bodyStrong` to `body` and then `label`. A tile's side padding is
   `space.s2` and the gap to its icon slots `space.s1`, so two tiles in a row still hold a long word (changed 26 November
   2026: with the wider padding "preocupación" split at normal text size). A word still wider than the tile at
-  `label` makes that tile alone follow the system font size less: up to 1.6, then 1.35, then 1.15, stopping at the first
+  `label` makes that tile alone follow the system font size less: up to 1.6, then 1.35, 1.15 and finally 1 (no scaling; added 10 December 2026, "responsabilidad" still split at 1.15 at the largest text size), stopping at the first
   that keeps the word whole (decided by Lars, 26 November 2026). A screen title with a word still wider than the screen
   at its smallest size does the same, with the same steps (decided by Lars, 29 November 2026). Every other text follows
   the system font size fully, except the tab labels (§13).

@@ -68,7 +68,7 @@ describe('AnswerTile', () => {
       expect(screen.getByText('preocupación').props.maxFontSizeMultiplier).toBeUndefined();
     }
     // Still split at the smallest style: the tile follows the system font size less, one cap at a time, then stays.
-    for (const cap of [...splitWordFontScaleCaps, 1.15]) {
+    for (const cap of [...splitWordFontScaleCaps, 1]) {
       await layOut('preocupación', 'preocupaci', 'ón');
       expectStyle('preocupación', 'label');
       expect(screen.getByText('preocupación').props.maxFontSizeMultiplier).toBe(cap);
