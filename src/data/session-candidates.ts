@@ -1,16 +1,17 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
+import { buildPath, doneNodeIds, pathState } from '@/core/path';
 import { isDue } from '@/core/learning';
 import type { CardState } from '@/core/learning';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
-import { RIGHT_DAYS } from './learned-words';
+import { RIGHT_DAYS, loadIntroducedWordIds } from './learned-words';
 import { loadPackKeys } from './part-unlock-repository';
 import { listCards } from './review-repository';
 import type { SqlDatabase } from './sql-database';
 
-// What the next study session or Repaso can draw from, read from cards, words and opened parts.
+// What the next study session or Repaso can draw from, read from cards, words and the path.
 
 /** The exercise type of a quick check, stored on its events: how its part's checks are judged. Never renamed. */
 export const QUICK_CHECK_EXERCISE = 'quick-check';
@@ -36,7 +37,7 @@ interface UnansweredRow {
 
 interface Unanswered {
   checkWordIds: string[];
-  /** The words that may be taught now: those of open parts, in teaching order. */
+  /** The words that may be taught now: those of the path's next step, in teaching order. */
   newWords: NewWordCandidate[];
 }
 
@@ -55,8 +56,19 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
     listFailedPartIds(db),
   ]);
   const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
-  const packs = await Promise.all(packIds.map((packId) => loadPackKeys(db, packId)));
-  const open = new Set(packs.flatMap(({ state }) => [...state.openPartIds]));
+  const packs = await Promise.all(
+    packIds.map(async (packId) => ({ ...(await loadPackKeys(db, packId)), introduced: await loadIntroducedWordIds(db, packId) })),
+  );
+  // The words to teach now are those of the path's next step (docs/path-without-keys.md). A part whose placement checks
+  // failed is not skipped: its steps are taught.
+  const nextStepWordIds = new Set(
+    packs.flatMap(({ groups, state, introduced }) => {
+      const nodes = buildPath(groups);
+      const placedParts = new Set([...state.placedPartIds].filter((partId) => !failed.has(partId)));
+      const { nextNode } = pathState(nodes, doneNodeIds(nodes, { introducedWordIds: introduced, placedPartIds: placedParts }));
+      return nextNode?.kind === 'step' ? nextNode.wordIds : [];
+    }),
+  );
   const placed = new Set(packs.flatMap(({ state }) => [...state.placedPartIds]));
   const order = new Map(
     packs.flatMap(({ groups }) => partsInTeachingOrder(groups).map((part, index) => [part.id, index] as const)),
@@ -73,9 +85,9 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   );
   return {
     checkWordIds: checks.map((word) => word.wordId),
-    // A word with no part (a pack without groups) is never locked.
+    // A word with no part (a pack without groups) is never held back.
     newWords: taught
-      .filter((word) => word.partId === null || open.has(word.partId))
+      .filter((word) => word.partId === null || nextStepWordIds.has(word.wordId))
       .map(({ wordId, groupId }) => ({ wordId, groupId })),
   };
 }
@@ -133,7 +145,7 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
 
 /**
  * What a session can draw from: words due by `now` (most overdue first), words not due that wait for their second day,
- * words never studied to teach (from open parts, in pack order) and to check (parts the placement test opened), at most
+ * words never studied to teach (the path's next step) and to check (parts the placement test opened), at most
  * `limit` of each. Words dropped from their pack are left out.
  */
 export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {

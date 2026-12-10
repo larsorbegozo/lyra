@@ -9,7 +9,7 @@ import { createTestDatabase } from '@/data/test-database';
 import { listPackLanguages } from '@/data/word-repository';
 import { openStarterParts } from '@/data/part-unlock-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
-import { firstTaughtWord } from '@/features/games/test-first-lesson';
+import { FIRST_LESSON_PART, firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
@@ -30,8 +30,9 @@ jest.mock('expo-router', () => {
 
 const pack = BUNDLED_PACKS[0]!;
 const titleOf = (id: string) => pack.groups.find((group) => group.id === id)!.title;
-const [starter] = pack.starterGroupIds;
-const unopened = pack.groups.find((group) => !pack.starterGroupIds.includes(group.id))!;
+// The path teaches the first part of the pack's first group; that is the group the learner has opened here.
+const starter = FIRST_LESSON_PART.groupId;
+const unopened = pack.groups.find((group) => group.id !== starter)!;
 
 /** A database with the pack installed, and the first new word answered once (so it is Aprendiendo). */
 async function database(install: boolean): Promise<{ db: SqlDatabase; learned: string }> {
@@ -42,7 +43,7 @@ async function database(install: boolean): Promise<{ db: SqlDatabase; learned: s
   const [pack] = await listPackLanguages(db);
   await openStarterParts(
     db,
-    { packId: pack!.packId, packVersion: pack!.packVersion, groupIds: BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack!.packId}/${id}`) },
+    { packId: pack!.packId, packVersion: pack!.packVersion, groupIds: [`${pack!.packId}/${starter}`] },
     new Date(),
   );
   const runner = await openSessionRunner({ db, now: () => new Date() });

@@ -9,6 +9,7 @@ import { saveDailyGoal } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
 import { openSessionRunner } from '@/features/games/session-runner';
+import { FIRST_LESSON_NEW_WORDS } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 import type { ColorScheme } from '@/ui/theme';
@@ -88,14 +89,14 @@ describe('HomeScreen', () => {
 
   it('offers a first session of new words and opens it', async () => {
     await show(await database(true));
-    expect(await screen.findByRole('button', { name: 'Empezar, 6 nuevas' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: `Empezar, ${FIRST_LESSON_NEW_WORDS} nuevas` })).toBeOnTheScreen();
     // The number is drawn large, apart from its words.
-    expect(screen.getByText('6', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText(String(FIRST_LESSON_NEW_WORDS), { includeHiddenElements: true })).toBeOnTheScreen();
     expect(rings()).toHaveLength(2);
     expect(screen.getByText('“¿Aprendemos algo nuevo?”')).toBeOnTheScreen();
     expect(screen.getByText(`${packSize} palabras en tu paquete`)).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 6 nuevas' }));
+    await fireEvent.press(screen.getByRole('button', { name: `Empezar, ${FIRST_LESSON_NEW_WORDS} nuevas` }));
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
@@ -104,7 +105,7 @@ describe('HomeScreen', () => {
     const pack = BUNDLED_PACKS[0]!;
     const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
-    await screen.findByRole('button', { name: /^Empezar, 6 nuevas/ });
+    await screen.findByRole('button', { name: new RegExp(`^Empezar, ${FIRST_LESSON_NEW_WORDS} nuevas`) });
     // Before any key, the chip says how close the next one is and opens the list of parts on their way to one.
     await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
     expect(router.push).toHaveBeenCalledWith('/keys');
@@ -170,7 +171,8 @@ describe('HomeScreen', () => {
     }
 
     await show(db);
-    expect(await screen.findByRole('button', { name: 'Empezar, 6 nuevas · 1 repaso' })).toBeOnTheScreen();
+    // The word just studied leaves its step, which is still the next one.
+    expect(await screen.findByRole('button', { name: `Empezar, ${FIRST_LESSON_NEW_WORDS - 1} nuevas · 1 repaso` })).toBeOnTheScreen();
   });
 
   it('has Lyra offer a review when no new word is waiting', async () => {
@@ -256,7 +258,7 @@ describe('HomeScreen', () => {
 
   it('leaves the Repaso tile out until a word is taught', async () => {
     await show(await database(true));
-    await screen.findByRole('button', { name: /^Empezar, 6 nuevas/ });
+    await screen.findByRole('button', { name: new RegExp(`^Empezar, ${FIRST_LESSON_NEW_WORDS} nuevas`) });
     expect(screen.queryByRole('button', { name: /Repaso/ })).toBeNull();
   });
 
