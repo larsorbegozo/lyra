@@ -46,15 +46,15 @@ describe('SplashIntro', () => {
 
 describe('introSide', () => {
   it('is 432dp on a screen wide and tall enough', () => {
-    expect(introSide(440, 956)).toBe(432);
+    expect(introSide(700, 956)).toBe(432);
   });
 
-  it('shrinks to the width of a narrower phone, so her Z\'s are not cut off', () => {
-    expect(introSide(360, 800)).toBe(360);
+  it('leaves a margin on a narrower phone, so her Z\'s are not near the edge', () => {
+    expect(introSide(360, 800)).toBeCloseTo(234);
   });
 
-  it('shrinks to the height when the phone is turned on its side', () => {
-    expect(introSide(800, 360)).toBe(360);
+  it('shrinks with the height when the phone is turned on its side', () => {
+    expect(introSide(800, 360)).toBeCloseTo(234);
   });
 });
 
