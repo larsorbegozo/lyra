@@ -36,8 +36,11 @@ already knew, so a key stops feeling like something spent. One rule has to repla
   (short-term) defaults, relevant only if the rule is dropped.
 - **Reviews ignore topic.** Due words come from any earlier part, most overdue first, so adjectives return inside a verbs
   step. Mixing topics is good for memory and needs no filter.
-- **A step is a session.** It is done when its session is finished (a row of `study_sessions` that carries the step), not
-  when words reach some memory level. Progress is predictable, like a course, and never stuck on "faltan 2".
+- **A step is done when its words are taught.** Every word of the step has a rated answer. This is read from the events,
+  so it needs no new column and no sync, works on every device, and counts what a learner studied before the path
+  existed. It does not wait for a word to reach some memory level, so progress is predictable, like a course, and never
+  stuck on "faltan 2". Review nodes are not tracked yet: they count as done once the parts they review are, so they never
+  hold the learner back (to design later).
 - **The rest of the session is FSRS.** Besides the step's new words, the session holds the reviews due that day (words of
   earlier parts, up to the planner's 60% share) and the next-day words. Session size (10/20/30) changes only the review
   share, never the step's new words. Few reviews due means a session of mostly new words; many means more review.
@@ -100,12 +103,11 @@ in the pack beyond a zone's name and art. By the pack's numbers, first parts are
 
 ## Data
 
-- **No new tables, one new column.** Open, completed and mastered are derived from `part_unlocks`, `review_events` and the cards, as keys
-  were. The key balance disappears with nothing stored to undo. The one addition is the step a finished session carries
-  (`study_sessions`, below).
-- **One new `source` value, `path`.** Both CHECK constraints name the allowed sources, so this needs a SQLite migration
-  (rebuild of `part_unlocks`, as the `event_uploads` one did) and a new Supabase migration. Rows with `starter`, `key` and
-  `placement` stay valid and open their parts as before; the app just never writes `key` or `starter` again.
+- **No new tables and no new columns.** Open, completed and mastered are derived from `part_unlocks`, `review_events` and the cards, as keys
+  were. The key balance disappears with nothing stored to undo.
+- **No new unlock source and no migration (revised 10 Dec 2026).** Where the learner is on the path is read from the
+  answers (`doneNodeIds`) and from the `placement` rows of `part_unlocks`, so the path never writes an unlock. Rows with
+  `starter` and `key` stay as history; the app just never writes them again.
 - `core/keys` is replaced by `core/path`: `pathState(groups, unlocks, history)` returns open, completed, stars, the
   default next part and the fork options. Unit-tested, including determinism from synced rows alone.
 - The privacy policy changes only if the sources list is described there (check in the same PR).
@@ -120,7 +122,7 @@ parts.
 ## Milestones (one PR each)
 
 1. `core/path` with its tests, beside `core/keys`, nothing wired yet.
-2. Data: the `path` source (two migrations), auto-open on "Empezar", the planner reads `pathState`.
+2. Data: read the path from answers (`loadIntroducedWordIds`), the planner teaches the next step's words and `pathState` replaces `keyState` there. No migration.
 3. Camino screen from the spike, with real data, steps, review nodes, the completion sheet and the fork.
 4. Inicio, results and group screen move from keys to the path; remove the key screens.
 5. Onboarding and placement; remove the free-pick chooser.
@@ -155,6 +157,6 @@ Still open:
   come with milestone 2.
 - Three groups have a single part, so late forks may offer only one or two choices.
 - With ~155 steps, the Camino is long: the tile art and the fork sheet must stay cheap to draw (the spike measured 48 parts).
-- A finished session must name its step (a new column on `study_sessions`, in the same migration as the `path` source),
-  so a step done on one device counts on every device. Not designed in detail yet.
+- A learner who answered all the words of a step in a session they then abandoned has that step done. That is the cost of
+  reading progress from answers instead of from finished sessions.
 - The art is placeholder: Lyra in the pin is a smiley, the gift is a plain box.

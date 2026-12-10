@@ -71,6 +71,43 @@ export function buildPath(groups: readonly GroupParts[]): PathNode[] {
   return nodes;
 }
 
+/** How many steps of each part are not done yet (Hermes has no `Map.groupBy`, so they are counted by hand). */
+function stepsToDoByPart(nodes: readonly PathNode[], doneNodeIds: ReadonlySet<string>): Map<string, number> {
+  const stepsToDo = new Map<string, number>();
+  for (const node of nodes) {
+    if (node.kind === 'step') stepsToDo.set(node.partId, (stepsToDo.get(node.partId) ?? 0) + (doneNodeIds.has(node.id) ? 0 : 1));
+  }
+  return stepsToDo;
+}
+
+/** What the learner's history says about the path: the words taught so far and the parts the placement test skipped. */
+export interface PathHistory {
+  /** Words with at least one rated answer. Placement answers are unrated, so they never count. */
+  introducedWordIds: ReadonlySet<string>;
+  /** Parts opened by the placement test: the learner already knew them, so their steps are skipped. */
+  placedPartIds: ReadonlySet<string>;
+}
+
+/**
+ * The nodes done, read from the answers and nothing else, so it works on every device and for learners who studied
+ * before the path existed. A step is done once all its words have a rated answer, or its part was placed. A review node
+ * is not tracked yet: it counts as done once the steps of the parts it reviews are, so it never holds the learner back.
+ */
+export function doneNodeIds(nodes: readonly PathNode[], { introducedWordIds, placedPartIds }: PathHistory): Set<string> {
+  const done = new Set(
+    nodes.flatMap((node) =>
+      node.kind === 'step' && (placedPartIds.has(node.partId) || node.wordIds.every((id) => introducedWordIds.has(id)))
+        ? [node.id]
+        : [],
+    ),
+  );
+  const stepsToDo = stepsToDoByPart(nodes, done);
+  for (const node of nodes) {
+    if (node.kind === 'review' && node.partIds.every((id) => stepsToDo.get(id) === 0)) done.add(node.id);
+  }
+  return done;
+}
+
 export interface PathState {
   /** The node "Empezar" plays: the first one not done, or null when the whole path is done. */
   nextNode: PathNode | null;
@@ -83,13 +120,9 @@ export interface PathState {
 /** Where the learner is on the path, given the ids of the nodes whose session is finished. */
 export function pathState(nodes: readonly PathNode[], doneNodeIds: ReadonlySet<string>): PathState {
   const nextNode = nodes.find((node) => !doneNodeIds.has(node.id)) ?? null;
-  const stepsLeft = new Map<string, number>();
-  for (const node of nodes) {
-    if (node.kind === 'step') stepsLeft.set(node.partId, (stepsLeft.get(node.partId) ?? 0) + (doneNodeIds.has(node.id) ? 0 : 1));
-  }
   return {
     nextNode,
-    completedPartIds: new Set([...stepsLeft].flatMap(([partId, left]) => (left === 0 ? [partId] : []))),
+    completedPartIds: new Set([...stepsToDoByPart(nodes, doneNodeIds)].flatMap(([partId, left]) => (left === 0 ? [partId] : []))),
     openZoneCount: nextNode === null ? ZONE_COUNT : nextNode.zone + 1,
   };
 }

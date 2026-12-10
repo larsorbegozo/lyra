@@ -1,4 +1,4 @@
-import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, masteryStars, pathState, splitSteps } from './path';
+import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, doneNodeIds, masteryStars, pathState, splitSteps } from './path';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
 const group = (id: string, sizes: readonly number[]) => ({
@@ -141,5 +141,34 @@ describe('masteryStars', () => {
   it('rounds the share up: one word of one needs that word', () => {
     expect(masteryStars(['x'], { learned: new Set(['x']), familiar: none, mastered: none })).toBe(1);
     expect(masteryStars([], { learned: none, familiar: none, mastered: none })).toBe(0);
+  });
+});
+
+describe('doneNodeIds', () => {
+  const nodes = buildPath([group('a', [8]), group('b', [4])]);
+  const history = (introduced: readonly string[], placed: readonly string[] = []) => ({
+    introducedWordIds: new Set(introduced),
+    placedPartIds: new Set(placed),
+  });
+
+  it('marks nothing done for a learner with no answers', () => {
+    expect(doneNodeIds(nodes, history([])).size).toBe(0);
+  });
+
+  it('marks a step done only when every one of its words has been answered', () => {
+    const [first, second] = splitSteps(words('a1', 8));
+    expect([...doneNodeIds(nodes, history(first.slice(1)))]).toEqual([]);
+    expect([...doneNodeIds(nodes, history(first))]).toEqual(['a.1#0']);
+    expect(pathState(nodes, doneNodeIds(nodes, history([...first, ...second]))).nextNode?.id).toBe('b.1#0');
+  });
+
+  it('skips the steps of a placed part', () => {
+    expect(pathState(nodes, doneNodeIds(nodes, history([], ['a.1']))).nextNode?.id).toBe('b.1#0');
+  });
+
+  it('counts a review node done once the parts it reviews are, and not before', () => {
+    const partial = doneNodeIds(nodes, history(words('a1', 8)));
+    expect(partial.has('review#b.1')).toBe(false);
+    expect(doneNodeIds(nodes, history([...words('a1', 8), ...words('b1', 4)])).has('review#b.1')).toBe(true);
   });
 });
