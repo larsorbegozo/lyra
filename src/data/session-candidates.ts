@@ -1,7 +1,9 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
-import { buildPath, doneNodeIds, pathState } from '@/core/path';
+import type { GroupParts } from '@/core/keys';
 import { isDue } from '@/core/learning';
 import type { CardState } from '@/core/learning';
+import { buildPath, doneNodeIds, pathState } from '@/core/path';
+import type { PathNode } from '@/core/path';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
@@ -17,7 +19,7 @@ import type { SqlDatabase } from './sql-database';
 export const QUICK_CHECK_EXERCISE = 'quick-check';
 
 /** The parts where the placement proved too high: their checks failed, so what is left of them is taught. */
-async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
+export async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
   const rows = await db.getAllAsync<{ part_id: string; answered: number; correct: number }>(
     `SELECT w.part_id, COUNT(*) AS answered, SUM(e.correct) AS correct
      FROM review_events e JOIN words w ON w.id = e.word_id
@@ -25,6 +27,21 @@ async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
     [QUICK_CHECK_EXERCISE],
   );
   return new Set(rows.filter((row) => failedChecks(row.answered, row.correct)).map((row) => row.part_id));
+}
+
+/**
+ * The first node of the path not done. A part whose placement checks failed is not skipped: its steps are taught.
+ * Null when the whole path is done.
+ */
+export function nextPathNode(
+  groups: readonly GroupParts[],
+  placedPartIds: ReadonlySet<string>,
+  introducedWordIds: ReadonlySet<string>,
+  failedPartIds: ReadonlySet<string>,
+): PathNode | null {
+  const nodes = buildPath(groups);
+  const placed = new Set([...placedPartIds].filter((partId) => !failedPartIds.has(partId)));
+  return pathState(nodes, doneNodeIds(nodes, { introducedWordIds, placedPartIds: placed })).nextNode;
 }
 
 interface UnansweredRow {
@@ -66,9 +83,7 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   // failed is not skipped: its steps are taught.
   const nextStepWordIds = new Set(
     packs.flatMap(({ groups, state, introduced }) => {
-      const nodes = buildPath(groups);
-      const placedPartIds = new Set([...state.placedPartIds].filter((partId) => !failed.has(partId)));
-      const { nextNode } = pathState(nodes, doneNodeIds(nodes, { introducedWordIds: introduced, placedPartIds }));
+      const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
       return nextNode?.kind === 'step' ? nextNode.wordIds : [];
     }),
   );
