@@ -1153,7 +1153,7 @@ and later keep only a small circle of a splash icon, and Lars wants Lyra big fro
 Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
-a square of 432dp, or of 85% of the screen's width (or height) where that is less, so her Z's keep a margin to the screen's
+a square of 432dp, or of 65% of the screen's width (or height) where that is less, so her Z's keep a margin to the screen's
 edge (9 and 10 December 2026, seen on another phone). The art's own violet square is left out: the violet behind her is
 the screen's, so no box shows around her while it fades. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
 `assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then

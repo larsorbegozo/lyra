@@ -35,7 +35,7 @@ export const INTRO_MS = (intro.op / intro.fr) * 1000;
  */
 const CANVAS = 432;
 /** The most of the screen's width she may take, so her Z's keep a margin to the screen's edge (reported on 10 December 2026). */
-const SCREEN_SHARE = 0.85;
+const SCREEN_SHARE = 0.65;
 
 /** The side of the square on a screen of this size: the most it may be, or less where the screen would cut it off. */
 export const introSide = (screenWidth: number, screenHeight: number) => Math.min(CANVAS, screenWidth * SCREEN_SHARE, screenHeight * SCREEN_SHARE);
