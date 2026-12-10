@@ -71,6 +71,8 @@ interface Live {
   change: { seconds: number; answer: number } | null;
   startedAt: number | null;
   endsAtMs: number;
+  /** Until when a wrong answer that emptied the clock keeps the run open, so its right translation can be read. */
+  holdUntilMs: number;
   score: number;
   ended: boolean;
   /** Answers are saved one after another, in the order they were given. */
@@ -115,6 +117,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
         change: null,
         startedAt: null,
         endsAtMs: 0,
+        holdUntilMs: 0,
         score: 0,
         ended: false,
         saving: Promise.resolve(),
@@ -206,7 +209,9 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
   const endsAtMs = phase.kind === 'playing' ? phase.endsAtMs : null;
   useEffect(() => {
     if (endsAtMs === null) return;
-    const timer = setTimeout(() => void end(true).catch(fail), Math.max(0, endsAtMs - clock()));
+    // `answer` sets holdUntilMs and endsAtMs together before this effect re-runs, so the ref is never stale here.
+    const closesAtMs = Math.max(endsAtMs, live.current?.holdUntilMs ?? 0);
+    const timer = setTimeout(() => void end(true).catch(fail), Math.max(0, closesAtMs - clock()));
     return () => clearTimeout(timer);
   }, [endsAtMs, end, fail]);
 
@@ -235,6 +240,8 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
     run.answers += 1;
     const endsBefore = run.endsAtMs;
     run.endsAtMs = endAfterAnswer(run.rules, endsBefore, { answeredAtMs: now, correct: given.correct });
+    // Only a wrong answer can empty the clock; it still shows its right translation (the card's own pause) before the end.
+    run.holdUntilMs = run.endsAtMs <= now ? now + duration.answerWrong : 0;
     const seconds = Math.round((run.endsAtMs - endsBefore) / 1000);
     run.change = seconds === 0 ? null : { seconds, answer: run.answers };
     const { score, combo, endsAtMs, change } = run;
@@ -244,6 +251,10 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
   const next = () => {
     const run = live.current;
     if (run === null || run.ended) return;
+    if (clock() >= run.endsAtMs) {
+      end(true).catch(fail);
+      return;
+    }
     run.position += run.card.size;
     run.number += 1;
     run.card = planCard[format.id]({ seed: run.store.id, words: run.words, position: run.position, fontScale: PixelRatio.getFontScale() });
