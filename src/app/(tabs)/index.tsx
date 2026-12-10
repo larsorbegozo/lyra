@@ -1,3 +1,3 @@
-import { HomeScreen } from '@/features/home/home-screen';
+import { CaminoScreen } from '@/features/camino/camino-screen';
 
-export default HomeScreen;
+export default CaminoScreen;
