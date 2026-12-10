@@ -113,10 +113,10 @@ describe('review repository', () => {
       return db;
     }
 
-    it('checks their words, the last part first, and teaches nothing from a closed part', async () => {
+    it('checks their words, the last part first, and teaches the first step after them', async () => {
       const candidates = await loadSessionCandidates(await placed(), now, 10);
       expect(candidates.checkWordIds).toEqual(['dog', 'cat']);
-      expect(candidates.newWords).toEqual([]);
+      expect(candidates.newWords.map((word) => word.wordId)).toEqual(['sun']);
     });
 
     it('teaches what is left of a part once its checks fail', async () => {

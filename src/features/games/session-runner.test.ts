@@ -1,5 +1,6 @@
 import { createScheduler, replayEvents, wordState } from '@/core/learning';
 import type { GameResult, Scheduler } from '@/core/learning';
+import { NEW_PER_STEP } from '@/core/path';
 import { DEFAULT_SESSION_SIZE, isSessionComplete, SESSION_ROUNDS } from '@/core/session';
 import type { SessionState } from '@/core/session';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -62,8 +63,10 @@ describe('session runner', () => {
   it('runs a 20-item session: three rounds per new word, retries unrated, and only round 3 schedules a word', async () => {
     const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
     const state = await runner.begin({ kind: 'aprender' });
-    const newWords = Math.floor(DEFAULT_SESSION_SIZE / SESSION_ROUNDS.length);
-    expect(state.queue).toHaveLength(newWords * SESSION_ROUNDS.length);
+    // Aprender teaches one step of the path: its words, at most NEW_PER_STEP, even when the session has room for more.
+    const newWords = state.queue.length / SESSION_ROUNDS.length;
+    expect(newWords).toBeGreaterThan(0);
+    expect(newWords).toBeLessThanOrEqual(Math.min(NEW_PER_STEP, DEFAULT_SESSION_SIZE / SESSION_ROUNDS.length));
     expect(state.queue.every((item) => item.kind === 'new')).toBe(true);
     expect(state.queue.slice(0, newWords).every((item) => item.round === 1)).toBe(true);
 
@@ -101,13 +104,14 @@ describe('session runner', () => {
 
   it('brings the words that are due back between the rounds of the new ones', async () => {
     const { runner, clock } = await setUp('2026-02-01T09:00:00.000Z');
-    await play(runner, clock, await runner.begin({ kind: 'aprender' }));
+    const first = await runner.begin({ kind: 'aprender' });
+    await play(runner, clock, first);
 
     clock.at = new Date('2026-03-01T09:00:00.000Z');
     const next = await runner.begin({ kind: 'aprender' });
     const reviews = next.queue.filter((item) => item.kind === 'review');
     // Every word of the first session is due, and they are all the words there are to review.
-    expect(reviews).toHaveLength(Math.floor(DEFAULT_SESSION_SIZE / SESSION_ROUNDS.length));
+    expect(reviews).toHaveLength(new Set(first.queue.map((item) => item.wordId)).size);
     const kinds = next.queue.map((item) => item.kind);
     expect(kinds[0]).toBe('new');
     expect(kinds.indexOf('review')).toBeGreaterThan(0);

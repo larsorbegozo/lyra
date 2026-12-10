@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
-import { DEFAULT_SESSION_SIZE, SESSION_ROUNDS } from '@/core/session';
+import { SESSION_ROUNDS } from '@/core/session';
 import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -18,7 +18,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { openSessionRunner } from './session-runner';
 import { StudySessionScreen } from './study-session-screen';
-import { firstTaughtWord } from './test-first-lesson';
+import { FIRST_LESSON_NEW_WORDS, firstTaughtWord } from './test-first-lesson';
 import type { SessionPlan } from './session-runner';
 import type { GuidedSession } from './study-session-screen';
 import { shownTerm } from '@/features/vocabulary/word-text';
@@ -138,7 +138,7 @@ describe('StudySessionScreen', () => {
     expect(await screen.findByLabelText(/^Logro\. /)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     // Then the summary. Every word of this first session was new; it shows the part being studied, its stars lit.
-    const newWords = Math.floor(DEFAULT_SESSION_SIZE / SESSION_ROUNDS.length);
+    const newWords = FIRST_LESSON_NEW_WORDS;
     expect(screen.getByLabelText(`${newWords} palabras nuevas`)).toBeOnTheScreen();
     // Three events per word, one for each round: the first round of each is Elige el significado, and only the last rates.
     const events = await listReviewEvents(db);

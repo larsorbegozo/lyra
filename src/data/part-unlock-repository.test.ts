@@ -93,16 +93,12 @@ describe('openPart', () => {
     expect((await loadKeyState(db, PACK)).nextPartIds).toEqual([`${PACK}/a.2`, `${PACK}/b.1`]);
   });
 
-  it('keeps teaching the suggested part after a key is spent on it', async () => {
+  it('teaches the next step of the path once every word of a step has a rated answer', async () => {
     const db = await installed();
-    for (const id of parts['a.1']) {
-      await answer(db, id, '2026-01-01');
-      await answer(db, id, '2026-01-02');
-    }
-    expect(await openPart(db, unlock('a.2', 'key'))).toBe(true);
-    expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/a.1`, `${PACK}/a.2`]);
-    // a.1 has no cards here, so its words are still new and come before a.2's.
-    expect(await newIds(db)).toEqual([...parts['a.1'], ...parts['a.2']]);
+    expect(await newIds(db)).toEqual(parts['a.1']);
+    for (const id of parts['a.1']) await answer(db, id, '2026-01-01');
+    // The path moves on to the first part of the next group (teaching order) without any key.
+    expect(await newIds(db)).toEqual(parts['b.1']);
   });
 
   it('keeps the suggested part open for a learner who studied it before spending a free pick', async () => {
@@ -181,12 +177,18 @@ describe('loadSessionCandidates: open parts', () => {
     expect(await newIds(db)).toEqual(parts['a.1']);
   });
 
-  it('teaches from the opened parts only, once there are any', async () => {
+  it('teaches the first step of the path, not the parts that were opened', async () => {
     const db = await installed();
     await openPart(db, unlock('b.1', 'starter'));
-    expect(await newIds(db)).toEqual(parts['b.1']);
+    expect(await newIds(db)).toEqual(parts['a.1']);
     const [first] = (await candidates(db, '2026-01-02T12:00:00.000Z')).newWords;
-    expect(first.groupId).toBe(`${PACK}/b`);
+    expect(first.groupId).toBe(`${PACK}/a`);
+  });
+
+  it('does not count an unrated answer as having introduced a word, so its step is still taught', async () => {
+    const db = await installed();
+    await answer(db, parts['a.1'][0], '2026-01-01', 1, null);
+    expect(await newIds(db)).toEqual(parts['a.1']);
   });
 });
 
