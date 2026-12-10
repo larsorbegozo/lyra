@@ -178,7 +178,7 @@ describe('AccountView', () => {
     await fireEvent.press(screen.getByText('Política de privacidad'));
     expect(jest.mocked(openBrowserAsync).mock.calls).toEqual([
       ['https://larsorbegozo.github.io/lyra-legal/es/terms.html'],
-      ['https://larsorbegozo.github.io/lyra-legal/privacy.html'],
+      ['https://larsorbegozo.github.io/lyra-legal/es/privacy.html'],
     ]);
   });
 });

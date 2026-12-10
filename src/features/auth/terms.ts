@@ -6,18 +6,15 @@ import legal from '../../../legal/legal.json';
  */
 export const TERMS_VERSION = '2026-12-02';
 
-/** Where the pages in `legal/` are published. */
-export const TERMS_URL = `${legal.siteUrl}/terms.html`;
-
 /**
- * The terms in the learner's interface language when `legal/<code>/` has a translation of them (listed in
- * `legal/legal.json`), otherwise the English original. A regional code such as `es-MX` uses its base language.
+ * Where a legal page is published, in the learner's interface language when `legal/<code>/` has a translation of it
+ * (listed in `legal/legal.json`), otherwise the English original. A regional code such as `es-MX` uses its base language.
  */
-export function termsUrl(language: string | undefined): string {
+export function legalUrl(page: 'terms' | 'privacy', language: string | undefined): string {
   const base = language?.split('-')[0]?.toLowerCase() ?? '';
-  return legal.termsTranslations.includes(base) ? `${legal.siteUrl}/${base}/terms.html` : TERMS_URL;
+  const folder = legal.translations.includes(base) ? `${base}/` : '';
+  return `${legal.siteUrl}/${folder}${page}.html`;
 }
-export const PRIVACY_URL = `${legal.siteUrl}/privacy.html`;
 
 /** The youngest age that may create an account, as the pages state it. */
 export const MINIMUM_AGE = legal.minimumAge;

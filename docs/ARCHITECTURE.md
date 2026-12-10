@@ -743,9 +743,23 @@ deletion URL that work without the app) live in `legal/`: HTML fragments in `leg
 the effective date, the minimum age, the jurisdiction) in `legal/legal.json`. `npm run build:legal` fills the
 `{{placeholders}}` (an unknown one fails the build) and writes static files to `legal/dist` (not committed). They are
 published from a separate **public** repository (`lyra-legal`, at the `siteUrl` in `legal/legal.json`) through GitHub Pages, so the Lyra repository stays private: copy
-`legal/dist` there. The pages are in English, as decided by Lars. `legal/site.test.ts` checks that they build, link to each
+`legal/dist` there. The English pages are the source. `legal/site.test.ts` checks that they build, link to each
 other and name the responsible person, the contact address and every company that receives data. Changing what the app
 collects or who receives it means changing these pages in the same pull request.
+
+**Translations (9 December 2026).** A language with translated pages has a folder `legal/<code>/` holding its own
+`template.html`, its pages in `pages/` and a `legal.json` with only the values that differ from the base ones (the
+written effective date, the jurisdiction in that language). The build writes them to `dist/<code>/`, and the code is listed
+once in `translations` in `legal/legal.json`; the app's `legalUrl` (`src/features/auth/terms.ts`) opens the page in the
+learner's interface language when its code is listed there, and the English page otherwise. Spanish (`es`) has the terms of
+use and the privacy policy; the account deletion page is still English only, and the translated pages link to it. A
+translation follows its English page section by section (the tests compare the numbered sections), adds no clause and
+drops none, and has had no legal review. Any change to an English page, such as a new data field in the privacy policy,
+changes every translation of it in the same pull request, and the effective date is changed in each language's
+`legal.json` together with `effectiveDate` and `TERMS_VERSION`. Which version prevails when two differ is not decided.
+
+To publish: `npm run build:legal`, clone `lyra-legal` outside this repository, copy `legal/dist/.` into it (the `.` keeps its
+`.nojekyll`), check `git status`, then commit and push to `main`; GitHub Pages republishes within a few minutes.
 
 ## Web
 

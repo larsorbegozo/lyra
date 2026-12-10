@@ -11,7 +11,7 @@ const folder = dirname(fileURLToPath(import.meta.url));
 const out = join(folder, 'dist');
 const { config, template, css, pages } = readLegalFolder(folder);
 const site = renderSite({ config, template, pages });
-for (const code of config.termsTranslations) {
+for (const code of config.translations) {
   for (const [file, html] of Object.entries(renderSite(readTranslation(folder, code, config)))) site[`${code}/${file}`] = html;
 }
 
