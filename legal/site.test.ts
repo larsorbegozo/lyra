@@ -69,6 +69,7 @@ describe('Spanish legal pages', () => {
   const pages: [file: string, title: string][] = [
     ['terms.html', 'Términos de uso'],
     ['privacy.html', 'Política de privacidad'],
+    ['delete-account.html', 'Elimina tu cuenta de Lyra'],
   ];
   const files = pages.map(([file]) => file);
   const numbers = (html: string) => [...html.matchAll(/<h2>(\d+)\./g)].map((match) => match[1]);
@@ -90,11 +91,10 @@ describe('Spanish legal pages', () => {
     for (const target of targets) expect(published).toContain(target.startsWith('../') ? target.slice(3) : `es/${target}`);
   });
 
-  it.each(files)('%s says who is responsible, how to reach them, the age and the date', (file) => {
+  it.each(files)('%s says who is responsible, how to reach them and the date', (file) => {
     const html = spanish[file] ?? '';
     expect(html).toContain(String(controllerName));
     expect(html).toContain(String(contactEmail));
-    expect(html).toContain(`${minimumAge} años`);
     const written = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     expect(html).toContain(written.format(new Date(TERMS_VERSION)));
   });
@@ -103,11 +103,19 @@ describe('Spanish legal pages', () => {
     expect(numbers(spanish[file] ?? '')).toEqual(numbers(site[file] ?? ''));
   });
 
-  it('names every company that receives data in the privacy policy, and the in-app deletion path', () => {
+  it.each(['privacy.html', 'terms.html'])('%s states the minimum age', (file) => {
+    expect(spanish[file]).toContain(`${minimumAge} años`);
+  });
+
+  it('names every company that receives data in the privacy policy', () => {
     const html = spanish['privacy.html'] ?? '';
     for (const company of ['Supabase', 'Zoho', 'Google Play']) expect(html).toContain(company);
-    expect(html).toContain(es.account.title);
-    expect(html).toContain(es.account.delete);
+  });
+
+  it('names the buttons of the in-app deletion flow with the words the app shows', () => {
+    const steps = [es.account.title, es.account.delete, es.deleteAccount.sendCode, es.deleteAccount.confirm];
+    for (const step of steps) expect(spanish['delete-account.html']).toContain(step);
+    expect(spanish['privacy.html']).toContain(es.account.delete);
   });
 });
 
