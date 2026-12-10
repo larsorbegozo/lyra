@@ -10,5 +10,6 @@ export {
   recommendedPart,
   starterPartIds,
   usableFreePicks,
+  wordsToFinish,
 } from './keys';
 export type { GroupParts, KeyState, OpenablePart, PackHistory, PartProgress, PartUnlock, UnlockSource } from './keys';
