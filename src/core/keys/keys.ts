@@ -31,7 +31,7 @@ export const FREE_PICKS = 3;
 /** A word is learned once it has been answered right on this many different local dates. */
 export const LEARNED_DATES = 2;
 /** The share of a part's words that must be learned to finish it: four in five, rounded up. */
-const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
+export const wordsToFinish = (words: number): number => Math.ceil((words * 4) / 5);
 
 export interface PartProgress {
   done: number;
