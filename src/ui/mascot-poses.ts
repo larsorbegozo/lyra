@@ -106,22 +106,22 @@ export interface Transition {
   loop: MascotSegment;
 }
 
-const stepOf = (art: MascotArtwork, from: number, to: number, atMost = Infinity): PlayStep => ({
+const stepOf = (art: MascotArtwork, from: number, to: number, atMost = Infinity, speed = 1): PlayStep => ({
   from,
   to,
-  ms: Math.min((Math.abs(to - from) / art.fps) * 1000, atMost),
+  ms: Math.min((Math.abs(to - from) / art.fps / speed) * 1000, atMost),
 });
 
 /** A whole way in or out: its first frame to its last. */
 const wayOf = (art: MascotArtwork, segment: MascotSegment) => stepOf(art, segment.from, segment.to - 1);
 
 /**
- * Out of a loop: to whichever end is nearer, as its first and last frames are the same, and quickly, so a reaction is
- * not kept waiting by a loop of several seconds.
+ * Out of a loop: to whichever end is nearer, as its first and last frames are the same, at twice her own speed and in half a second
+ * at most, so a reaction is not kept waiting by a loop of several seconds and the winding up does not read as a scrub.
  */
 function outOfLoop(art: MascotArtwork, loop: MascotSegment, frame: number): PlayStep {
   const last = loop.to - 1;
-  return stepOf(art, frame, frame - loop.from < last - frame ? loop.from : last, duration.lyraHurries);
+  return stepOf(art, frame, frame - loop.from < last - frame ? loop.from : last, duration.lyraHurries, duration.lyraHurrySpeed);
 }
 
 /**

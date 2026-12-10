@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { duration } from '@/ui/theme';
 
 import { revealApp } from './splash';
-import { INTRO_MS, SplashIntro } from './splash-intro';
+import { INTRO_MS, introSide, SplashIntro } from './splash-intro';
 
 // The splash module remembers that the app was revealed, as it does for the whole life of the app, so these tests are
 // one cold start told in order.
@@ -41,5 +41,31 @@ describe('SplashIntro', () => {
     await render(<SplashIntro />);
     await act(() => jest.advanceTimersByTime(LONG_ENOUGH_MS));
     expect(cover()).toBeNull();
+  });
+});
+
+describe('introSide', () => {
+  it('is 432dp on a screen wide and tall enough', () => {
+    expect(introSide(440, 956)).toBe(432);
+  });
+
+  it('shrinks to the width of a narrower phone, so her Z\'s are not cut off', () => {
+    expect(introSide(360, 800)).toBe(360);
+  });
+
+  it('shrinks to the height when the phone is turned on its side', () => {
+    expect(introSide(800, 360)).toBe(360);
+  });
+});
+
+describe('importing the splash module', () => {
+  it('does not touch Skia, which the server export does not have', () => {
+    const { Skia } = jest.requireMock('@shopify/react-native-skia');
+    const make = jest.spyOn(Skia.Skottie, 'Make');
+    jest.isolateModules(() => {
+      jest.requireActual('./splash-intro');
+    });
+    expect(make).not.toHaveBeenCalled();
+    make.mockRestore();
   });
 });
