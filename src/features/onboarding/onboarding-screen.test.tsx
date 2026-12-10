@@ -159,7 +159,7 @@ describe('OnboardingScreen', () => {
     expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
     await press('Empezar');
 
-    expect(await screen.findByText('session of 8')).toBeOnTheScreen();
+    expect(await screen.findByText('session of 12')).toBeOnTheScreen();
     expect(await loadSessionSize(db)).toBe(10);
     expect((await starterParts(db)).map(({ part_id }) => part_id)).toEqual(
       pack.starterGroupIds.map((id) => `en:es/${pack.groups.find((group) => group.id === id)!.parts[0]!.id}`).sort(),

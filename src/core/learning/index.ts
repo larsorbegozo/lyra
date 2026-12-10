@@ -1,6 +1,7 @@
 export { answer, unratedAnswer } from './answer';
 export type { Answer, AnswerContext } from './answer';
 export { isRated, rateResult } from './rating-policy';
+export type { EarlierRounds } from './rating-policy';
 export { compareEvents, replayEvents } from './replay';
 export { memoizeScheduler } from './memoized-scheduler';
 export { createScheduler } from './scheduler';

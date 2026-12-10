@@ -56,7 +56,7 @@ async function horizonAfterLayout() {
 describe('HomeScreen', () => {
   it('lets the splash go only once everything on it has loaded', async () => {
     const db = await database(true);
-    await studyToday(db, 2, 2);
+    await studyToday(db, 2);
     jest.mocked(SplashScreen.hide).mockClear();
     // One read that does not come back: the last piece of Home is still missing.
     let answer = () => {};
@@ -88,14 +88,14 @@ describe('HomeScreen', () => {
 
   it('offers a first session of new words and opens it', async () => {
     await show(await database(true));
-    expect(await screen.findByRole('button', { name: 'Empezar, 20 nuevas' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Empezar, 6 nuevas' })).toBeOnTheScreen();
     // The number is drawn large, apart from its words.
-    expect(screen.getByText('20', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText('6', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(rings()).toHaveLength(2);
     expect(screen.getByText('“¿Aprendemos algo nuevo?”')).toBeOnTheScreen();
     expect(screen.getByText(`${packSize} palabras en tu paquete`)).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 20 nuevas' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar, 6 nuevas' }));
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
@@ -104,7 +104,7 @@ describe('HomeScreen', () => {
     const pack = BUNDLED_PACKS[0]!;
     const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
-    await screen.findByRole('button', { name: /^Empezar, 20 nuevas/ });
+    await screen.findByRole('button', { name: /^Empezar, 6 nuevas/ });
     // Before any key, the chip says how close the next one is and opens the list of parts on their way to one.
     await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
     expect(router.push).toHaveBeenCalledWith('/keys');
@@ -170,12 +170,12 @@ describe('HomeScreen', () => {
     }
 
     await show(db);
-    expect(await screen.findByRole('button', { name: 'Empezar, 17 nuevas · 3 repasos' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Empezar, 6 nuevas · 1 repaso' })).toBeOnTheScreen();
   });
 
   it('has Lyra offer a review when no new word is waiting', async () => {
     const db = await database(true);
-    await studyToday(db, 3, 3);
+    await studyToday(db, 3);
     await db.runAsync('UPDATE words SET deleted_at = ? WHERE id NOT IN (SELECT word_id FROM cards)', [
       new Date().toISOString(),
     ]);
@@ -190,11 +190,11 @@ describe('HomeScreen', () => {
     expect(screen.queryByText(/en tu paquete/)).toBeNull();
   });
 
-  /** Answers `count` words today in a session of `size`, finishing it when all were answered. */
-  async function studyToday(db: SqlDatabase, size: number, count: number) {
+  /** Teaches `words` new words today (three rounds each), answering the first `answered` items and finishing when all were. */
+  async function studyToday(db: SqlDatabase, words: number, answered = words * 3) {
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    let session = await runner.begin({ kind: 'aprender', size: size });
-    for (const item of session.queue.slice(0, count)) {
+    let session = await runner.begin({ kind: 'aprender', size: words * 3 });
+    for (const item of session.queue.slice(0, answered)) {
       session = await runner.submit(session, {
         wordId: item.wordId,
         exerciseType: 'word-match',
@@ -209,15 +209,15 @@ describe('HomeScreen', () => {
 
   it('shows the daily goal and no streak before a session was finished', async () => {
     const db = await database(true);
-    await studyToday(db, 3, 2);
+    await studyToday(db, 3, 8);
     await show(db);
-    expect(await screen.findByText('Meta: 2 de 20')).toBeOnTheScreen();
+    expect(await screen.findByText('Meta: 6 de 20')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Racha/ })).toBeNull();
   });
 
   it('shows the streak once a session is finished, and opens the stats from it', async () => {
     const db = await database(true);
-    await studyToday(db, 3, 3);
+    await studyToday(db, 3);
     await show(db);
     await fireEvent.press(await screen.findByRole('button', { name: 'Racha de 1 día, hoy cuenta' }));
     expect(router.push).toHaveBeenCalledWith('/stats');
@@ -226,7 +226,7 @@ describe('HomeScreen', () => {
   it('says the goal is met', async () => {
     const db = await database(true);
     await saveDailyGoal(db, 10, new Date());
-    await studyToday(db, 10, 10);
+    await studyToday(db, 10);
     await show(db);
     // The calm card says it, so the goal line gives the count.
     expect(await screen.findByText('Meta de hoy cumplida')).toBeOnTheScreen();
@@ -240,7 +240,7 @@ describe('HomeScreen', () => {
 
   it('puts the card out when nothing is due, saying when the reviews come back', async () => {
     const db = await database(true);
-    await studyToday(db, 20, 20);
+    await studyToday(db, 20);
     // Every other word is left out, so the taught ones are all there is and none is due today.
     await db.runAsync('UPDATE words SET deleted_at = ? WHERE id NOT IN (SELECT word_id FROM cards)', [
       new Date().toISOString(),
@@ -256,7 +256,7 @@ describe('HomeScreen', () => {
 
   it('leaves the Repaso tile out until a word is taught', async () => {
     await show(await database(true));
-    await screen.findByRole('button', { name: /^Empezar, 20 nuevas/ });
+    await screen.findByRole('button', { name: /^Empezar, 6 nuevas/ });
     expect(screen.queryByRole('button', { name: /Repaso/ })).toBeNull();
   });
 
@@ -264,10 +264,10 @@ describe('HomeScreen', () => {
     const db = await database(true);
     // Answered wrong, so both words stay Aprendiendo.
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    let session = await runner.begin({ kind: 'aprender', size: 2 });
-    for (const item of [...session.queue]) {
+    let session = await runner.begin({ kind: 'aprender', size: 6 });
+    while (session.queue.length > 0) {
       session = await runner.submit(session, {
-        wordId: item.wordId,
+        wordId: session.queue[0]!.wordId,
         exerciseType: 'word-match',
         recallKind: 'recognition',
         correct: false,
@@ -284,7 +284,7 @@ describe('HomeScreen', () => {
 
   it('keeps the Repaso tile when no word is weak', async () => {
     const db = await database(true);
-    await studyToday(db, 2, 2);
+    await studyToday(db, 2);
     await db.runAsync(`UPDATE cards SET phase = 'review', memory = json_set(memory, '$.stability', 30)`, []);
 
     await show(db);

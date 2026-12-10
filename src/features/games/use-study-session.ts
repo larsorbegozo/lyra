@@ -250,7 +250,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     state.allWords = allWords;
     state.others = distractorPool(allWords, new Set(ids), OTHERS_PER_KIND);
     state.firstAnswers = new Map();
-    state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated').map((item) => item.wordId));
+    state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated' && item.round === undefined).map((item) => item.wordId));
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
     state.skyBefore = await readSky(db);

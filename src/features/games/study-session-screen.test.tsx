@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
-import { DEFAULT_SESSION_SIZE } from '@/core/session';
+import { DEFAULT_SESSION_SIZE, SESSION_ROUNDS } from '@/core/session';
 import { audioSource } from '@/data/audio-source';
 import { listReviewEvents } from '@/data/review-repository';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
@@ -47,6 +47,8 @@ async function openWith(install: boolean, guided?: GuidedSession, startsAt?: num
   const db = createTestDatabase();
   await migrate(db);
   if (install) await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  // Listening is its own test: here every round is read, chosen or written.
+  if (install) await savePreference(db, 'listeningGames', false, new Date());
   if (startsAt !== undefined) {
     const pack = await loadPlacementPack(db);
     await recordPlacement(db, pack, startsAt, new Date());
@@ -76,6 +78,12 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
       await fireEvent.press(screen.getByRole('button', { name: asked.translations[0]! }));
       continue;
     }
+    if (screen.queryByText('Completa la frase.')) {
+      const asked = words.find((word) => word.exampleTranslation !== null && screen.queryByText(word.exampleTranslation));
+      if (!asked) throw new Error('Completa la frase shows no known sentence.');
+      await fireEvent.press(screen.getByRole('button', { name: asked.term }));
+      continue;
+    }
     if (screen.queryByLabelText('Tu respuesta') && screen.queryByRole('button', { name: 'Comprobar' })) {
       const asked = words.find((word) => screen.queryByRole('header', { name: word.translations[0] }));
       if (!asked) throw new Error('Escribe la palabra shows no known meaning.');
@@ -86,7 +94,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
     const prompt = screen.queryByText('Une cada palabra con su traducción.');
     if (!prompt) {
       await waitFor(() =>
-        expect(screen.queryByText(new RegExp(`Seguir|¿Qué significa|Une cada palabra|Escribe la palabra|${done}`))).toBeTruthy(),
+        expect(screen.queryByText(new RegExp(`Seguir|¿Qué significa|Completa la frase|Une cada palabra|Escribe la palabra|${done}`))).toBeTruthy(),
       );
       continue;
     }
@@ -130,15 +138,18 @@ describe('StudySessionScreen', () => {
     expect(await screen.findByLabelText(/^Logro\. /)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     // Then the summary. Every word of this first session was new; it shows the part being studied, its stars lit.
-    expect(screen.getByLabelText(`${DEFAULT_SESSION_SIZE} palabras nuevas`)).toBeOnTheScreen();
+    const newWords = Math.floor(DEFAULT_SESSION_SIZE / SESSION_ROUNDS.length);
+    expect(screen.getByLabelText(`${newWords} palabras nuevas`)).toBeOnTheScreen();
+    // Three events per word, one for each round: the first round of each is Elige el significado, and only the last rates.
     const events = await listReviewEvents(db);
-    expect(events).toHaveLength(DEFAULT_SESSION_SIZE);
-    expect(events.every((event) => event.exerciseType === 'choose-meaning' && event.rating === 'good')).toBe(true);
+    expect(events).toHaveLength(newWords * SESSION_ROUNDS.length);
+    expect(events.filter((event) => event.exerciseType === 'choose-meaning')).toHaveLength(newWords);
+    expect(events.filter((event) => event.rating !== null).map((event) => event.rating)).toEqual(Array(newWords).fill('good'));
     // The day's goal is not repeated on the summary.
     expect(screen.queryByText('Meta de hoy cumplida')).toBeNull();
     // The finished session is recorded, which is what counts the day.
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([
-      expect.objectContaining({ answers: DEFAULT_SESSION_SIZE }),
+      expect.objectContaining({ answers: newWords * SESSION_ROUNDS.length }),
     ]);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
@@ -198,14 +209,14 @@ describe('StudySessionScreen', () => {
 });
 
 describe('Repaso', () => {
-  /** Teaches `size` words right now, as an Aprender session would, with listening games off. */
-  async function taught(size: number): Promise<SqlDatabase> {
+  /** Teaches `words` words right now (three rounds each), as an Aprender session would, with listening games off. */
+  async function taught(words: number): Promise<SqlDatabase> {
     const db = createTestDatabase();
     await migrate(db);
     await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
     await savePreference(db, 'listeningGames', false, new Date());
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    let session = await runner.begin({ kind: 'aprender', size });
+    let session = await runner.begin({ kind: 'aprender', size: words * 3 });
     for (const item of session.queue) {
       session = await runner.submit(session, {
         wordId: item.wordId,
@@ -232,7 +243,7 @@ describe('Repaso', () => {
       screen.getByText('Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.'),
     ).toBeOnTheScreen();
     const events = await listReviewEvents(db);
-    expect(events.slice(2).map((event) => event.rating)).toEqual([null, null]);
+    expect(events.slice(6).map((event) => event.rating)).toEqual([null, null]);
     // It still counts the day.
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([expect.objectContaining({ answers: 2 })]);
 
@@ -253,19 +264,20 @@ describe('listening in a session', () => {
     await migrate(db);
     await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
     const past = new Date(Date.now() - 400 * 24 * 60 * 60 * 1000);
-    const runner = await openSessionRunner({ db, now: () => past });
-    const session = await runner.begin({ kind: 'aprender', size: 1 });
-    await runner.submit(session, {
-      wordId: session.queue[0]!.wordId,
-      exerciseType: 'type-word',
-      recallKind: 'production',
-      correct: true,
-      hintsUsed: 0,
-      responseTimeMs: 900,
-    });
+    // The word is taught in three rounds, then reviewed and typed right, which graduates it.
+    const taught = await openSessionRunner({ db, now: () => past });
+    let session = await taught.begin({ kind: 'aprender', size: 3 });
+    const wordId = session.queue[0]!.wordId;
+    while (session.queue.length > 0) {
+      session = await taught.submit(session, { wordId, exerciseType: 'choose-meaning', recallKind: 'recognition', correct: true, hintsUsed: 0, responseTimeMs: 900 });
+    }
+    const later = new Date(past.getTime() + 10 * 24 * 60 * 60 * 1000);
+    const runner = await openSessionRunner({ db, now: () => later });
+    const review = await runner.begin({ kind: 'aprender', size: 3 });
+    await runner.submit(review, { wordId, exerciseType: 'type-word', recallKind: 'production', correct: true, hintsUsed: 0, responseTimeMs: 900 });
     if (!listeningGames) await savePreference(db, 'listeningGames', false, new Date());
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-    await renderThemed(<StudySessionScreen plan={{ kind: 'aprender', size: 2 }} guided={{ onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() }} />);
+    await renderThemed(<StudySessionScreen plan={{ kind: 'aprender', size: 1 }} guided={{ onClose: jest.fn(), onResults: jest.fn(), onContinue: jest.fn() }} />);
     return db;
   }
 
@@ -273,9 +285,9 @@ describe('listening in a session', () => {
     const db = await openOnListening();
     await fireEvent.press(await screen.findByRole('button', { name: 'Ahora no puedo escuchar' }));
     expect(screen.queryByText('¿Qué significa lo que oyes?')).toBeNull();
-    // The new word is next, and the skipped review is still to come: nothing was rated.
-    expect(screen.getByText('Palabra nueva')).toBeOnTheScreen();
-    expect(await listReviewEvents(db)).toHaveLength(1);
+    // The review comes back to be written, and nothing was answered.
+    expect(await screen.findByText('Escribe la palabra.', { exact: false })).toBeOnTheScreen();
+    expect(await listReviewEvents(db)).toHaveLength(4);
   });
 
   it('asks to write the word instead when listening games are off', async () => {

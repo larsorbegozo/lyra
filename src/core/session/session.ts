@@ -2,16 +2,26 @@
 // Pure data in, data out. The runner in src/features/games stores the answers; this file only decides.
 
 import type { TimedRun } from '../contrarreloj';
-import type { AnswerPurpose } from '../learning';
+import type { AnswerPurpose, EarlierRounds } from '../learning';
 import { shuffle } from '../random';
 import { compareText } from '../text/compare';
 
 /** A check is a word before the learner's start point: asked with no card first (Placement test, docs/ARCHITECTURE.md). */
 export type SessionItemKind = 'review' | 'new' | 'check';
 
+/**
+ * A new word is asked three times in a session, harder each time (docs/path-without-keys.md): recognise it, meet it in
+ * context or by ear, then produce it. Only the last round schedules the word.
+ */
+export const SESSION_ROUNDS = [1, 2, 3] as const;
+export type SessionRound = (typeof SESSION_ROUNDS)[number];
+const LAST_ROUND: SessionRound = 3;
+
 export interface SessionItem {
   wordId: string;
   kind: SessionItemKind;
+  /** Which of its three rounds a new word's item is; absent on every other item. */
+  round?: SessionRound;
   /** True for the second chance after a wrong answer; a game uses it to pick an easier exercise. */
   retry: boolean;
   /** Whether the first answer schedules the word. Set when the session is planned; a game never sees it. */
@@ -32,10 +42,10 @@ export const START_LEVELS = ['from-zero', 'know-some'] as const;
 export type StartLevel = (typeof START_LEVELS)[number];
 
 /**
- * Onboarding's first session is short, 5 to 8 words (design/DESIGN.md §14): longer for someone who knows some, half of
- * whose words are quick checks.
+ * Onboarding's first session is short (design/DESIGN.md §14), in items: 3 new words in their three rounds, or for someone
+ * who knows some, 6 quick checks and 2 new words.
  */
-export const firstSessionSize = (level: StartLevel): number => (level === 'know-some' ? 8 : 6);
+export const firstSessionSize = (level: StartLevel): number => (level === 'know-some' ? 12 : 9);
 
 /** Due reviews take at most this share of a session, so new words always get room. */
 export const REVIEW_SHARE = 0.6;
@@ -62,7 +72,8 @@ export interface SessionCandidates {
 /**
  * Picks a session of `size` items: due reviews first (at most REVIEW_SHARE of the session), then the words waiting for
  * their second day, then checks and new words with what is left. Checks take at most half of that, and more only when
- * there are too few new words. New words are all from one group: the first that still has a word to teach. When there are
+ * there are too few new words. A new word is three items, one per round, so a session holds a third as many new words
+ * as it has room for items. New words are all from one group: the first that still has a word to teach. When there are
  * too few of both, more reviews fill the space rather than words of the next group; when there is not enough of any, the
  * session is shorter.
  */
@@ -72,25 +83,48 @@ export function planSession({ dueWordIds, nextDayWordIds, newWords, checkWordIds
   const free = size - cappedDue - nextDay.length;
   const groupId = newWords[0]?.groupId;
   const groupWords = newWords.filter((candidate) => candidate.groupId === groupId);
-  const checks = checkWordIds.slice(0, Math.max(Math.floor(free / 2), free - groupWords.length));
-  const fresh = groupWords.slice(0, free - checks.length).map((candidate) => candidate.wordId);
-  const due = dueWordIds.slice(0, size - nextDay.length - checks.length - fresh.length);
+  const checks = checkWordIds.slice(0, Math.max(Math.floor(free / 2), free - groupWords.length * SESSION_ROUNDS.length));
+  const fresh = groupWords
+    .slice(0, Math.floor((free - checks.length) / SESSION_ROUNDS.length))
+    .map((candidate) => candidate.wordId);
+  const due = dueWordIds.slice(0, size - nextDay.length - checks.length - fresh.length * SESSION_ROUNDS.length);
   const items = (kind: SessionItemKind, wordIds: readonly string[]) =>
     wordIds.map((wordId): SessionItem => ({ wordId, kind, retry: false, purpose: 'study' }));
-  return [...items('review', [...due, ...nextDay]), ...items('check', checks), ...items('new', fresh)];
+  const rounds = SESSION_ROUNDS.flatMap((round) =>
+    fresh.map(
+      (wordId): SessionItem => ({
+        wordId,
+        kind: 'new',
+        round,
+        retry: false,
+        purpose: round === LAST_ROUND ? 'study' : 'unrated',
+      }),
+    ),
+  );
+  return [...items('review', [...due, ...nextDay]), ...items('check', checks), ...rounds];
 }
 
 /**
- * The order a session asks its items in, new each time one begins. Which words it holds does not change, and each kind
- * stays in its block (reviews, then checks, then new words). Checks keep their order, the part just before the start
- * first: a word is checked only once, so it never repeats.
+ * The order a session asks its items in, new each time one begins. Which words it holds does not change. Without new
+ * words: reviews, then checks. With them: the checks, round 1 of every new word, the first half of the reviews, round 2,
+ * the rest of the reviews, round 3, so each word comes back harder after other words. Each block is shuffled, except
+ * the checks, which keep their order, the part just before the start first: a word is checked only once, so it never
+ * repeats.
  */
 export function mixSession(items: readonly SessionItem[], random?: () => number): SessionItem[] {
-  const kinds = [...new Set(items.map((item) => item.kind))];
-  return kinds.flatMap((kind) => {
-    const block = items.filter((item) => item.kind === kind);
-    return kind === 'check' ? block : shuffle(block, random);
-  });
+  const of = (kind: SessionItemKind) => items.filter((item) => item.kind === kind);
+  const reviews = shuffle(of('review'), random);
+  const checks = of('check');
+  const fresh = of('new');
+  if (fresh.length === 0) return [...reviews, ...checks];
+  const [first, second, third] = SESSION_ROUNDS.map((round) =>
+    shuffle(
+      fresh.filter((item) => (item.round ?? 1) === round),
+      random,
+    ),
+  );
+  const half = Math.ceil(reviews.length / 2);
+  return [...checks, ...first, ...reviews.slice(0, half), ...second, ...reviews.slice(half), ...third];
 }
 
 /** The most items a Repaso asks (docs/ARCHITECTURE.md, Repaso). */
@@ -159,12 +193,17 @@ export interface SessionState {
   queue: readonly SessionItem[];
   /** Answers given so far, retries included. */
   answered: number;
-  /** Words whose first answer in this session was already taken, to be stored once. */
-  firstAnswered: ReadonlySet<string>;
+  /** Questions (a word, and its round when it has one) whose first answer was already taken, to be stored once, with their word. */
+  firstAnswered: ReadonlyMap<string, string>;
+  /** New words with a first answer in an earlier round that was wrong or used a hint: they cannot be rated easy. */
+  rough: ReadonlySet<string>;
 }
 
+/** What `firstAnswered` holds for an item. */
+const questionOf = ({ wordId, round }: SessionItem): string => (round === undefined ? wordId : `${wordId}#${round}`);
+
 export function startSession(items: readonly SessionItem[]): SessionState {
-  return { queue: items, answered: 0, firstAnswered: new Set() };
+  return { queue: items, answered: 0, firstAnswered: new Map(), rough: new Set() };
 }
 
 export interface RecordedAnswer {
@@ -173,23 +212,31 @@ export interface RecordedAnswer {
   firstAttempt: boolean;
   /** The item's purpose: whether that first attempt is rated. */
   purpose: AnswerPurpose;
+  /** For a new word's item: how the word's earlier rounds went, which its rating takes into account. */
+  earlier?: EarlierRounds;
 }
 
 /**
- * Takes the learner's answer for one queued word off the queue. A wrong first try brings the word back once, RETRY_GAP
- * items later, marked as a retry.
+ * Takes the learner's answer for one queued word off the queue: the first item the word has, which is its current
+ * round. A wrong first try brings the word back once, RETRY_GAP items later (never past the word's next round), marked
+ * as a retry.
  */
-export function recordAnswer(state: SessionState, wordId: string, correct: boolean): RecordedAnswer {
+export function recordAnswer(state: SessionState, wordId: string, correct: boolean, hinted = false): RecordedAnswer {
   const index = state.queue.findIndex((item) => item.wordId === wordId);
   if (index === -1) throw new Error(`"${wordId}" is not waiting in this session.`);
   const item = state.queue[index];
   const queue = state.queue.filter((_, i) => i !== index);
   if (!correct && !item.retry) {
-    queue.splice(Math.min(index + RETRY_GAP, queue.length), 0, { ...item, retry: true });
+    const nextRound = queue.findIndex((queued) => queued.wordId === wordId);
+    const limit = nextRound === -1 ? queue.length : nextRound;
+    queue.splice(Math.min(index + RETRY_GAP, limit), 0, { ...item, retry: true });
   }
-  const firstAttempt = !state.firstAnswered.has(wordId);
-  const firstAnswered = firstAttempt ? new Set([...state.firstAnswered, wordId]) : state.firstAnswered;
-  return { state: { queue, answered: state.answered + 1, firstAnswered }, firstAttempt, purpose: item.purpose };
+  const question = questionOf(item);
+  const firstAttempt = !state.firstAnswered.has(question);
+  const firstAnswered = firstAttempt ? new Map([...state.firstAnswered, [question, wordId]]) : state.firstAnswered;
+  const earlier: EarlierRounds | undefined = item.round === undefined ? undefined : state.rough.has(wordId) ? 'rough' : 'clean';
+  const rough = firstAttempt && item.round !== undefined && (!correct || hinted) ? new Set([...state.rough, wordId]) : state.rough;
+  return { state: { queue, answered: state.answered + 1, firstAnswered, rough }, firstAttempt, purpose: item.purpose, earlier };
 }
 
 /** Share of the session done, 0 to 1. A retry adds an item, so the bar can step back a little after a mistake. */
@@ -200,9 +247,12 @@ export function sessionProgress(state: SessionState): number {
 
 export const isSessionComplete = (state: SessionState): boolean => state.queue.length === 0;
 
-/** Moves a queued word, unanswered, to the end of the session: it cannot be asked the way it would be right now. */
+/**
+ * Moves a queued word, unanswered, to the end of the session: it cannot be asked the way it would be right now. Its
+ * later rounds go with it, in order, so a round never comes before an earlier one.
+ */
 export function deferItem(state: SessionState, wordId: string): SessionState {
-  const item = state.queue.find((queued) => queued.wordId === wordId);
-  if (!item) throw new Error(`"${wordId}" is not waiting in this session.`);
-  return { ...state, queue: [...state.queue.filter((queued) => queued !== item), item] };
+  if (!state.queue.some((queued) => queued.wordId === wordId)) throw new Error(`"${wordId}" is not waiting in this session.`);
+  const [kept, moved] = [state.queue.filter((queued) => queued.wordId !== wordId), state.queue.filter((queued) => queued.wordId === wordId)];
+  return { ...state, queue: [...kept, ...moved] };
 }

@@ -29,31 +29,22 @@ async function database(answers: boolean[], finish = true): Promise<SqlDatabase>
   await migrate(db);
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   const runner = await openSessionRunner({ db, now: () => new Date() });
-  let state = await runner.begin({ kind: 'aprender', size: answers.length });
-  for (const [index, item] of [...state.queue].entries()) {
+  // Each word is asked in three rounds, and `answers` says how its first try of each went.
+  let state = await runner.begin({ kind: 'aprender', size: answers.length * 3 });
+  const words = [...new Set(state.queue.map((item) => item.wordId))];
+  // An unfinished session stops after two answers.
+  for (let given = 0; state.queue.length > 0 && (finish || given < 2); given += 1) {
+    const item = state.queue[0]!;
     state = await runner.submit(state, {
       wordId: item.wordId,
       exerciseType: 'choose-meaning',
       recallKind: 'recognition',
-      correct: answers[index] ?? false,
+      correct: item.retry || (answers[words.indexOf(item.wordId)] ?? false),
       hintsUsed: 0,
       responseTimeMs: 800,
     });
   }
-  if (finish) {
-    // A wrong answer comes back once; answering the retries is what ends the session.
-    for (const item of state.queue) {
-      state = await runner.submit(state, {
-        wordId: item.wordId,
-        exerciseType: 'choose-meaning',
-        recallKind: 'recognition',
-        correct: true,
-        hintsUsed: 0,
-        responseTimeMs: 800,
-      });
-    }
-    await runner.finish(state);
-  }
+  if (finish) await runner.finish(state);
   return db;
 }
 
@@ -79,7 +70,7 @@ describe('StatsScreen', () => {
     expect(screen.getAllByText('—').length).toBeGreaterThan(0); // no word seen twice: retention is unknown, not 0 %
     expect(screen.getByText('1 día')).toBeOnTheScreen();
     expect(screen.getByText('Mejor: 1 día')).toBeOnTheScreen();
-    expect(screen.getByText('4 respuestas')).toBeOnTheScreen();
+    expect(screen.getByText('12 respuestas')).toBeOnTheScreen();
     expect(screen.getByText('Aprendiendo')).toBeOnTheScreen();
   });
 

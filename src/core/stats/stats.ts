@@ -61,9 +61,18 @@ export const DAILY_GOALS = [10, 20, 30, 50] as const;
 export type DailyGoal = (typeof DAILY_GOALS)[number];
 export const DEFAULT_DAILY_GOAL: DailyGoal = 20;
 
-/** Study answers given on `date`: what the daily goal counts. A placement answer has no rating and does not count. */
-export const studyAnswersOn = (events: readonly ReviewEvent[], date: string): number =>
-  events.filter((event) => isRated(event) && event.localDate === date).length;
+/**
+ * Study answers given on `date`: what the daily goal counts. Every round of a new word counts, though only its last is
+ * rated: an unrated answer counts when its word's first rated answer came that same day. A placement or practice answer
+ * of any other word has no rating and does not count.
+ */
+export function studyAnswersOn(events: readonly ReviewEvent[], date: string): number {
+  const taughtOn = new Map<string, string>();
+  for (const event of events) {
+    if (isRated(event) && (taughtOn.get(event.wordId) ?? event.localDate) >= event.localDate) taughtOn.set(event.wordId, event.localDate);
+  }
+  return events.filter((event) => event.localDate === date && (isRated(event) || taughtOn.get(event.wordId) === date)).length;
+}
 
 export interface Streaks {
   /** Days in a row up to today. A streak that reached yesterday is still alive today, until today ends without an answer. */

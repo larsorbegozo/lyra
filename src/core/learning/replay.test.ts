@@ -102,4 +102,16 @@ describe('replayEvents', () => {
     const other = await createScheduler();
     expect(replayEvents(other, [...mixed].reverse())).toEqual(replayEvents(scheduler, mixed));
   });
+
+  it("replays a new word's three rounds like the card the session saved", async () => {
+    // Rounds 1 and 2 are unrated; only round 3 schedules the word.
+    const rounds = [
+      event('fig', null, '2026-02-01T09:00:00.000Z'),
+      event('fig', null, '2026-02-01T09:05:00.000Z'),
+      event('fig', 'good', '2026-02-01T09:10:00.000Z'),
+    ];
+    const other = await createScheduler();
+    expect(replayEvents(other, [...rounds].reverse())).toEqual(replayEvents(scheduler, rounds));
+    expect(replayEvents(scheduler, rounds)).toEqual(replayEvents(scheduler, rounds.slice(2)));
+  });
 });

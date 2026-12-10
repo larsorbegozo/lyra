@@ -32,7 +32,7 @@ export function useNextSession(db: SqlDatabase): Loaded<NextSession> {
     const now = new Date();
     const [plan, totalWords] = await Promise.all([planNextSession(db, now), countWords(db)]);
     return {
-      newWords: plan.filter((item) => item.kind === 'new').length,
+      newWords: new Set(plan.filter((item) => item.kind === 'new').map((item) => item.wordId)).size,
       checks: plan.filter((item) => item.kind === 'check').length,
       reviews: plan.filter((item) => item.kind === 'review').length,
       totalWords,

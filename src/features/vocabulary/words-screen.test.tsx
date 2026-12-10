@@ -46,17 +46,20 @@ async function database(install: boolean): Promise<{ db: SqlDatabase; learned: s
     new Date(),
   );
   const runner = await openSessionRunner({ db, now: () => new Date() });
-  const state = await runner.begin({ kind: 'aprender', size: 1 });
-  const [item] = state.queue;
-  await runner.submit(state, {
-    wordId: item.wordId,
-    exerciseType: 'choose-meaning',
-    recallKind: 'recognition',
-    correct: true,
-    hintsUsed: 0,
-    responseTimeMs: 800,
-  });
-  return { db, learned: item.wordId };
+  // One new word is asked in three rounds; the last one gives it its card.
+  let state = await runner.begin({ kind: 'aprender', size: 3 });
+  const learned = state.queue[0]!.wordId;
+  while (state.queue.length > 0) {
+    state = await runner.submit(state, {
+      wordId: learned,
+      exerciseType: 'choose-meaning',
+      recallKind: 'recognition',
+      correct: true,
+      hintsUsed: 0,
+      responseTimeMs: 800,
+    });
+  }
+  return { db, learned };
 }
 
 async function show(db: SqlDatabase) {

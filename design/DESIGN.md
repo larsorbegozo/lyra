@@ -1031,7 +1031,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
-5. First session: 5–8 new words through Aprender, as a guest.
+5. First session: 3 new words, each in three rounds, through Aprender, as a guest.
 6. Results: the summary (§14, Session results). Then the offer to create an account to keep progress
    ("Guardar mi progreso"), which can be skipped. Guest events move to the account when it is created.
 

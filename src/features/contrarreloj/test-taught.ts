@@ -13,8 +13,9 @@ export async function databaseWithTaughtWords(count: number): Promise<SqlDatabas
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
   if (count === 0) return db;
   const runner = await openSessionRunner({ db, now: () => new Date('2026-01-02T10:00:00.000Z') });
-  let session = await runner.begin({ kind: 'aprender', size: 20 });
-  for (let i = 0; i < count; i += 1) {
+  // Each new word is asked in three rounds; the last one schedules it.
+  let session = await runner.begin({ kind: 'aprender', size: count * 3 });
+  while (session.queue.length > 0) {
     const [item] = session.queue;
     if (item === undefined) throw new Error('Not enough new words for the test.');
     session = await runner.submit(session, {

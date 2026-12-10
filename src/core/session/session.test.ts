@@ -2,7 +2,8 @@ import { deferItem, isSessionComplete, mixSession, planRepaso, planSession as pl
 import type { SessionCandidates, SessionItem } from './session';
 
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i + 1}`);
-const words = (items: readonly SessionItem[]) => items.map((item) => item.wordId);
+/** The words of the items, each once: a new word is three items. */
+const words = (items: readonly SessionItem[]) => [...new Set(items.map((item) => item.wordId))];
 /** `n` new words, numbered from 1, all of one group. */
 const fresh = (prefix: string, n: number, groupId: string | null = 'g1') =>
   ids(prefix, n).map((wordId) => ({ wordId, groupId }));
@@ -15,17 +16,18 @@ const planSession = (candidates: Omit<SessionCandidates, Optional> & Partial<Pic
 describe('planSession', () => {
   it('puts due reviews first, capped at 60% of the session, then new words', () => {
     const plan = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 30) }, 20);
+    // 8 free items hold two new words (three rounds each); the 2 left over go to more reviews.
     expect(plan).toHaveLength(20);
-    expect(plan.filter((item) => item.kind === 'review')).toHaveLength(12);
-    expect(words(plan).slice(0, 12)).toEqual(ids('due', 12));
-    expect(words(plan).slice(12)).toEqual(ids('new', 8));
+    expect(plan.filter((item) => item.kind === 'review')).toHaveLength(14);
+    expect(words(plan)).toEqual([...ids('due', 14), ...ids('new', 2)]);
     expect(plan.every((item) => !item.retry)).toBe(true);
   });
 
   it('takes next-day words after the due reviews and before new words', () => {
-    const plan = planSession({ dueWordIds: ids('due', 30), nextDayWordIds: ids('next', 3), newWords: fresh('new', 30) }, 10);
-    expect(words(plan)).toEqual([...ids('due', 6), ...ids('next', 3), ...ids('new', 1)]);
-    expect(plan.slice(0, 9).every((item) => item.kind === 'review')).toBe(true);
+    const plan = planSession({ dueWordIds: ids('due', 30), nextDayWordIds: ids('next', 3), newWords: fresh('new', 30) }, 20);
+    expect(words(plan)).toEqual([...ids('due', 14), ...ids('next', 3), ...ids('new', 1)]);
+    expect(plan).toHaveLength(20);
+    expect(plan.slice(0, 17).every((item) => item.kind === 'review')).toBe(true);
   });
 
   it('leaves no room for new words when the next-day words fill the session', () => {
@@ -35,31 +37,32 @@ describe('planSession', () => {
 
   it('fills with new words when few reviews are due', () => {
     const plan = planSession({ dueWordIds: ids('due', 3), newWords: fresh('new', 30) }, 10);
-    expect(words(plan)).toEqual([...ids('due', 3), ...ids('new', 7)]);
+    expect(words(plan)).toEqual([...ids('due', 3), ...ids('new', 2)]);
+    expect(plan).toHaveLength(9);
   });
 
   it('fills with more reviews when new words run out', () => {
     const plan = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 2) }, 10);
-    expect(words(plan)).toEqual([...ids('due', 8), ...ids('new', 2)]);
+    expect(words(plan)).toEqual([...ids('due', 7), ...ids('new', 1)]);
   });
 
   it('takes every new word from the chapter of the first one, never mixing in the next chapter', () => {
     const newWords = [...fresh('a', 4, 'c1'), ...fresh('b', 30, 'c2')];
-    expect(words(planSession({ dueWordIds: [], newWords }, 10))).toEqual(ids('a', 4));
+    expect(words(planSession({ dueWordIds: [], newWords }, 10))).toEqual(ids('a', 3));
   });
 
   it('fills the rest of the session with reviews when the chapter has few words left', () => {
     const newWords = [...fresh('a', 3, 'c1'), ...fresh('b', 30, 'c2')];
     const plan = planSession({ dueWordIds: ids('due', 30), newWords }, 10);
-    expect(words(plan)).toEqual([...ids('due', 7), ...ids('a', 3)]);
+    expect(words(plan)).toEqual([...ids('due', 7), ...ids('a', 1)]);
   });
 
   it('treats words with no chapter as one chapter, so a pack installed before chapters still works', () => {
-    expect(words(planSession({ dueWordIds: [], newWords: fresh('old', 5, null) }, 3))).toEqual(ids('old', 3));
+    expect(words(planSession({ dueWordIds: [], newWords: fresh('old', 5, null) }, 6))).toEqual(ids('old', 2));
   });
 
   it('is shorter when there is not enough to study, and empty when there is nothing', () => {
-    expect(planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 1) }, 20)).toHaveLength(3);
+    expect(planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 1) }, 20)).toHaveLength(5);
     expect(planSession({ dueWordIds: [], newWords: [] }, 20)).toEqual([]);
   });
 });
@@ -70,35 +73,35 @@ describe('planSession with checks', () => {
 
   it('gives checks half of what reviews leave free, and new words the rest', () => {
     const items = planSession({ dueWordIds: ids('due', 2), newWords: fresh('new', 30), checkWordIds: ids('check', 30) }, 10);
-    expect(words(items)).toEqual([...ids('due', 2), ...ids('check', 4), ...ids('new', 4)]);
+    expect(words(items)).toEqual([...ids('due', 2), ...ids('check', 4), ...ids('new', 1)]);
   });
 
   it('splits a first session of 8 in half', () => {
     const items = planSession({ dueWordIds: [], newWords: fresh('new', 20), checkWordIds: ids('check', 100) }, 8);
     expect(kinds(items, 'check')).toHaveLength(4);
-    expect(kinds(items, 'new')).toHaveLength(4);
+    expect(kinds(items, 'new')).toHaveLength(1);
   });
 
   it('keeps the review share, checks taking at most half of the rest', () => {
     const items = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 30), checkWordIds: ids('check', 30) }, 20);
-    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([12, 4, 4]);
+    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([13, 4, 1]);
   });
 
   it('lets checks fill the gap when the chapter runs out of new words, before more reviews', () => {
     const items = planSession({ dueWordIds: ids('due', 30), newWords: fresh('new', 1), checkWordIds: ids('check', 30) }, 20);
-    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([12, 7, 1]);
+    expect([kinds(items, 'review').length, kinds(items, 'check').length, kinds(items, 'new').length]).toEqual([12, 5, 1]);
   });
 
   it('gives new words the room checks do not need, and reviews what neither fills', () => {
     const few = planSession({ dueWordIds: [], newWords: fresh('new', 30), checkWordIds: ids('check', 2) }, 10);
-    expect([kinds(few, 'check').length, kinds(few, 'new').length]).toEqual([2, 8]);
+    expect([kinds(few, 'check').length, kinds(few, 'new').length]).toEqual([2, 2]);
     const empty = planSession({ dueWordIds: ids('due', 30), newWords: [], checkWordIds: ids('check', 1) }, 10);
     expect([kinds(empty, 'review').length, kinds(empty, 'check').length]).toEqual([9, 1]);
   });
 });
 
 describe('session queue', () => {
-  const plan = planSession({ dueWordIds: [], newWords: fresh('w', 6) }, 6);
+  const plan: SessionItem[] = ids('w', 6).map((wordId) => ({ wordId, kind: 'new', retry: false, purpose: 'study' }));
 
   it('removes answered words and counts progress', () => {
     const { state, firstAttempt } = recordAnswer(startSession(plan), 'w1', true);
@@ -212,19 +215,77 @@ describe('planRepaso', () => {
 });
 
 describe('mixSession', () => {
-  const items = planSession({ dueWordIds: ids('due', 6), newWords: fresh('new', 4) }, 10);
+  const items = planSession({ dueWordIds: ids('due', 6), newWords: fresh('new', 2) }, 12);
   /** Always picks the first place, so every block comes out in a known, different order. */
   const first = () => 0;
 
-  it('mixes each block and keeps reviews before new words, with the same words', () => {
+  it('asks round 1 of every new word, then half the reviews, round 2, the other half, then round 3', () => {
     const mixed = mixSession(items, first);
-    expect(words(mixed)).not.toEqual(words(items));
-    expect(words(mixed.slice(0, 6)).sort()).toEqual(ids('due', 6));
-    expect(words(mixed.slice(6)).sort()).toEqual(ids('new', 4));
+    expect(mixed).toHaveLength(12);
+    expect(mixed.map((item) => item.round ?? 0)).toEqual([1, 1, 0, 0, 0, 2, 2, 0, 0, 0, 3, 3]);
+    expect(words(mixed.filter((item) => item.kind === 'review')).sort()).toEqual(ids('due', 6));
+    for (const round of [1, 2, 3]) {
+      expect(words(mixed.filter((item) => item.round === round)).sort()).toEqual(ids('new', 2));
+    }
+  });
+
+  it('rates only the last round of a new word', () => {
+    const rounds = items.filter((item) => item.kind === 'new');
+    expect(rounds.map((item) => [item.round, item.purpose])).toEqual(
+      [1, 2, 3].flatMap((round) => ids('new', 2).map(() => [round, round === 3 ? 'study' : 'unrated'])),
+    );
+  });
+
+  it('puts the checks before the first round and keeps reviews before checks when there are no new words', () => {
+    const checks = planSession({ dueWordIds: ids('due', 2), newWords: [], checkWordIds: ids('check', 2) }, 4);
+    expect(words(mixSession(checks, first)).slice(2)).toEqual(ids('check', 2));
+    const withNew = planSession({ dueWordIds: [], newWords: fresh('new', 2), checkWordIds: ids('check', 2) }, 9);
+    expect(words(mixSession(withNew, first)).slice(0, 2)).toEqual(ids('check', 2));
   });
 
   it('keeps the checks in the order they are to be checked', () => {
     const checked = planSession({ dueWordIds: [], newWords: [], checkWordIds: ids('check', 5) }, 5);
     expect(mixSession(checked, first)).toEqual(checked);
+  });
+});
+
+describe('a new word asked in three rounds', () => {
+  const rounds = (wordId: string) =>
+    [1, 2, 3].map((round): SessionItem => ({ wordId, kind: 'new', round: round as 1 | 2 | 3, retry: false, purpose: round === 3 ? 'study' : 'unrated' }));
+  const queue = [...rounds('a'), ...rounds('b')].sort((x, y) => x.round! - y.round!);
+
+  it('stores each round once, and reports how the earlier rounds went', () => {
+    let state = startSession(queue);
+    const one = recordAnswer(state, 'a', true);
+    expect([one.firstAttempt, one.purpose, one.earlier]).toEqual([true, 'unrated', 'clean']);
+    state = recordAnswer(one.state, 'b', true).state;
+    const two = recordAnswer(state, 'a', true);
+    expect([two.firstAttempt, two.purpose]).toEqual([true, 'unrated']);
+    state = recordAnswer(two.state, 'b', true).state;
+    const three = recordAnswer(state, 'a', true);
+    expect([three.firstAttempt, three.purpose, three.earlier]).toEqual([true, 'study', 'clean']);
+    expect(three.state.firstAnswered.size).toBe(5);
+  });
+
+  it('calls the earlier rounds rough after a mistake or a hint, in that word only', () => {
+    const wrong = recordAnswer(startSession(queue), 'a', false).state;
+    const hinted = recordAnswer(wrong, 'b', true, true).state;
+    // a's retry of round 1 is not a first attempt, so it adds nothing; round 2 of each word carries what happened.
+    const retry = recordAnswer(hinted, 'a', true);
+    expect(retry.firstAttempt).toBe(false);
+    const second = recordAnswer(retry.state, 'a', true);
+    expect([second.firstAttempt, second.earlier]).toEqual([true, 'rough']);
+    expect(recordAnswer(second.state, 'b', true).earlier).toBe('rough');
+    expect(recordAnswer(startSession(queue), 'b', true).earlier).toBe('clean');
+  });
+
+  it('brings a missed round back before the same word\'s next round', () => {
+    const state = recordAnswer(startSession(rounds('a')), 'a', false).state;
+    expect(state.queue.map((item) => [item.round, item.retry])).toEqual([[1, true], [2, false], [3, false]]);
+  });
+
+  it('defers the rest of a word\'s rounds with the one that cannot be asked', () => {
+    const state = deferItem(startSession(queue), 'a');
+    expect(state.queue.slice(-3).map((item) => [item.wordId, item.round])).toEqual([['a', 1], ['a', 2], ['a', 3]]);
   });
 });

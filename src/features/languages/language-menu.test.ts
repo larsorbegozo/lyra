@@ -17,8 +17,8 @@ async function database(install: boolean): Promise<SqlDatabase> {
 /** Answers the first `count` words of an Aprender session right. */
 async function answer(db: SqlDatabase, count: number) {
   const runner = await openSessionRunner({ db, now: () => new Date() });
-  let session = await runner.begin({ kind: 'aprender', size: count });
-  for (const item of session.queue.slice(0, count)) {
+  let session = await runner.begin({ kind: 'aprender', size: count * 3 });
+  for (const item of session.queue) {
     session = await runner.submit(session, {
       wordId: item.wordId,
       exerciseType: 'word-match',

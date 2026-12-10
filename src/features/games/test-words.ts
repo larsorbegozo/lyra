@@ -21,11 +21,17 @@ export const testWord = (id: string, term = id, translations: readonly string[] 
   chapterId: null,
 });
 
-export const testItem = (wordId: string, kind: SessionItem['kind'] = 'new', retry = false): SessionItem => ({
+export const testItem = (
+  wordId: string,
+  kind: SessionItem['kind'] = 'new',
+  retry = false,
+  round?: SessionItem['round'],
+): SessionItem => ({
   wordId,
   kind,
   retry,
   purpose: 'study',
+  ...(round === undefined ? {} : { round }),
 });
 
 export const dictionary = (list: readonly StoredWord[]): Map<string, StoredWord> => new Map(list.map((w) => [w.id, w]));

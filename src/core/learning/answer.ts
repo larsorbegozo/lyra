@@ -1,4 +1,5 @@
 import { rateResult } from './rating-policy';
+import type { EarlierRounds } from './rating-policy';
 import type { Scheduler } from './scheduler';
 import type { CardState, GameResult, Rating, ReviewEvent } from './types';
 
@@ -45,8 +46,14 @@ function eventOf(result: GameResult, rating: Rating | null, context: AnswerConte
  * rating policy; the card is advanced exactly as `replayEvents` would, so the cached card can always be rebuilt from
  * events. Pass `card: null` for a word that has never been answered.
  */
-export function answer(scheduler: Scheduler, card: CardState | null, result: GameResult, context: AnswerContext): Answer {
-  const rating = rateResult(result, 'study');
+export function answer(
+  scheduler: Scheduler,
+  card: CardState | null,
+  result: GameResult,
+  context: AnswerContext,
+  earlier?: EarlierRounds,
+): Answer {
+  const rating = rateResult(result, 'study', earlier);
   const before = card ?? scheduler.newCard(result.wordId, context.at);
   return { event: eventOf(result, rating, context), card: scheduler.review(before, rating, context.at) };
 }
