@@ -118,11 +118,16 @@ describe('recordPlacement', () => {
   it('leaves the free picks to use, each on a part beyond what the test opened', async () => {
     const { db } = await show();
     const pack = await loadPlacementPack(db);
-    await recordPlacement(db, pack, 5, new Date('2026-02-01T00:00:00.000Z'));
+    // The test goes through the suggested groups' first parts first, so the picks go to groups beyond them.
+    const { starterGroupIds, groups } = BUNDLED_PACKS[0]!;
+    await recordPlacement(db, pack, starterGroupIds.length, new Date('2026-02-01T00:00:00.000Z'));
     const before = await loadKeyState(db, pack.packId);
     expect(before.freePicks).toBe(3);
 
-    const groupIds = BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack.packId}/${id}`);
+    const groupIds = groups
+      .filter((group) => !starterGroupIds.includes(group.id))
+      .slice(0, 3)
+      .map((group) => `${pack.packId}/${group.id}`);
     await openStarterParts(db, { ...pack, groupIds }, new Date('2026-02-02T00:00:00.000Z'));
     const after = await loadKeyState(db, pack.packId);
     expect(after.freePicks).toBe(0);
