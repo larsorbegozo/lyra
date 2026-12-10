@@ -1743,7 +1743,8 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
   and the run ends at 0; the score is the right answers. First values, to tune on the A22: Sí o no +1 s / −3 s; Elige
   entre 4 +2 s / −3 s; Une las parejas +2 s per word matched cleanly / −1 s per word matched after being in a wrong pair
   (so one wrong pair costs up to 2 s). The time changes when the answer is stored, which in Une las parejas is when the
-  word is matched.
+  word is matched. A wrong answer that empties the clock still gets its pause, with the right translation on screen,
+  before the results.
 
 **Results.** A night screen (§2) with one centered block, like the session results were before 2 December 2026 but with no constellation (nothing
 brightens): "Contrarreloj" as a `label` in `starText`, the score as a big number ("34" in `wordHero`, "palabras" under it,
@@ -2374,8 +2375,7 @@ gems are above). Rules already fixed for them:
 - Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.
 - Contrarreloj (§14): tune the Recarga values and the 800 ms wrong-answer pause on the A22; check that the correct sound
   at one answer a second is not tiring (if it is, a quieter variant for this mode); check that the card on Inicio stands
-  apart without competing with Aprender, in dark and in light mode. Also open: on the Recarga clock, a wrong
-  answer that empties it ends the run at once, so its right translation is never shown.
+  apart without competing with Aprender, in dark and in light mode.
 - The state thresholds (7 and 60 days) were set with the scheduler's measured numbers in phase 5; revisit them with real
   learner data.
 - Tab labels and all copy get a native-speaker review before the closed test.
