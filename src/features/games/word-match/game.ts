@@ -49,7 +49,7 @@ export function planWordMatchRound(words: readonly StoredWord[], others: readonl
 export const wordMatch = defineGame<WordMatchRound>({
   exerciseType: 'word-match',
   recallKind: 'recognition',
-  roles: ['new', 'review', 'retry'],
+  roles: ['new-recognize', 'new-context', 'review', 'retry'],
   accepts: () => true,
   roundSize: wordMatchRoundSize,
   planRound: planWordMatchRound,

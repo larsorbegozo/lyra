@@ -10,10 +10,10 @@ import type { WordProgress } from '@/data/review-repository';
 import type { StoredWord } from '@/data/word-repository';
 
 /**
- * What a session item asks of a game: a word met for the first time, a due review, a quick check of a word before the
- * start point, or the second chance after a mistake.
+ * What a session item asks of a game: one of the three rounds of a new word (recognise it, meet it in context or by ear,
+ * produce it), a due review, a quick check of a word before the start point, or the second chance after a mistake.
  */
-export type ItemRole = 'new' | 'review' | 'check' | 'retry';
+export type ItemRole = 'new-recognize' | 'new-context' | 'new-produce' | 'review' | 'check' | 'retry';
 
 /** What a game may take into account when sizing and planning a round. */
 export interface RoundContext {

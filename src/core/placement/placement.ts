@@ -151,3 +151,6 @@ export function placementStep(
   const nextWordId = nextWord(parts, posterior, new Set(answers.map((answered) => answered.wordId)));
   return nextWordId === null ? finish() : { done: false, nextWordId };
 }
+
+/** The exercise type stored on every placement answer, which is history and never study. Never renamed once shipped. */
+export const PLACEMENT_EXERCISE = 'placement-test';

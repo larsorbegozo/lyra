@@ -34,15 +34,18 @@ async function open(answerFirst: 'none' | 'right' | 'wrong', wordId?: string) {
   const word = await firstTaughtWord(db);
   if (answerFirst !== 'none') {
     const runner = await openSessionRunner({ db, now: () => new Date() });
-    const state = await runner.begin({ kind: 'aprender', size: 1 });
-    await runner.submit(state, {
-      wordId: word.id,
-      exerciseType: 'choose-meaning',
-      recallKind: 'recognition',
-      correct: answerFirst === 'right',
-      hintsUsed: 0,
-      responseTimeMs: 800,
-    });
+    // One new word is asked in three rounds; the last one gives it its card.
+    let state = await runner.begin({ kind: 'aprender', size: 3 });
+    while (state.queue.length > 0) {
+      state = await runner.submit(state, {
+        wordId: word.id,
+        exerciseType: 'choose-meaning',
+        recallKind: 'recognition',
+        correct: answerFirst === 'right',
+        hintsUsed: 0,
+        responseTimeMs: 800,
+      });
+    }
   }
   jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
   await renderThemed(<WordDetailScreen wordId={wordId ?? word.id} />);
@@ -62,13 +65,13 @@ describe('WordDetailScreen', () => {
     await open('right');
     expect(await screen.findByText('Aprendiendo')).toBeOnTheScreen();
     expect(screen.getByText(/^Próximo repaso: |^Toca repasarla ahora\.$/)).toBeOnTheScreen();
-    expect(screen.getByText('Elige el significado')).toBeOnTheScreen();
-    expect(screen.getByText('Acierto')).toBeOnTheScreen();
+    expect(screen.getAllByText('Elige el significado')).toHaveLength(3); // one per round
+    expect(screen.getAllByText('Acierto')).toHaveLength(3);
   });
 
   it('marks a mistake with a word, not only a color', async () => {
     await open('wrong');
-    expect(await screen.findByText('Fallo')).toBeOnTheScreen();
+    expect((await screen.findAllByText('Fallo')).length).toBeGreaterThan(0);
   });
 
   it('says so when the word is not in the pack any more', async () => {

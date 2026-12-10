@@ -16,11 +16,36 @@ describe('the game registry', () => {
   const plain = testWord('jacket');
   const withExample = { ...plain, example: 'She wears a jacket.', exampleTranslation: 'Ella lleva una chaqueta.' };
   const gameFor = (word: StoredWord, kind: 'new' | 'review' | 'check', retry = false, graduated = false) =>
-    pickGame(GAMES, testItem(word.id, kind, retry), word, { graduated, lastAnswer: null, lastHeard: null }).exerciseType;
+    pickGame(GAMES, testItem(word.id, kind, retry), word, {
+      graduated,
+      // A word being reviewed has been answered before.
+      lastAnswer: kind === 'review' ? { exerciseType: 'word-match', correct: true, hintsUsed: 0 } : null,
+      lastHeard: null,
+    }).exerciseType;
+  /** The game for a round of a new word, which has never been answered. */
+  const roundGame = (word: StoredWord, round: 1 | 2 | 3) =>
+    pickGame(GAMES, testItem(word.id, 'new', false, round), word, { graduated: false, lastAnswer: null, lastHeard: null })
+      .exerciseType;
 
   it('shows new words and retries through Elige el significado', () => {
     expect(gameFor(plain, 'new')).toBe('choose-meaning');
     expect(gameFor(withExample, 'review', true)).toBe('choose-meaning');
+  });
+
+  it('asks a new word to be recognised, then met in a sentence, then typed', () => {
+    expect([1, 2, 3].map((round) => roundGame(withExample, round as 1 | 2 | 3))).toEqual([
+      'choose-meaning',
+      'complete-sentence',
+      'type-word',
+    ]);
+  });
+
+  it('asks a new word with no sentence to be heard in round 2, and falls back to Word Match without a recording', () => {
+    const recorded = { ...plain, audio: 'jacket.mp3' };
+    expect(roundGame(recorded, 2)).toBe('listen-choose');
+    expect(roundGame({ ...recorded, ...withExample }, 2)).toBe('complete-sentence');
+    expect(roundGame(plain, 2)).toBe('word-match');
+    expect(roundGame(plain, 3)).toBe('type-word');
   });
 
   it('checks a word with its own exercise type, and retries it like any missed word', () => {

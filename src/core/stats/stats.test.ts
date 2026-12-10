@@ -40,6 +40,9 @@ const placement = (wordId: string, correct: boolean, answeredAt: string): Review
   rating: null,
 });
 
+/** A round of a new word that does not rate: stored like any answer, without a rating. */
+const unrated = (wordId: string, answeredAt: string): ReviewEvent => ({ ...event(wordId, true, answeredAt), rating: null });
+
 describe('streakMoment', () => {
   const dates = (...list: string[]) => new Set(list);
 
@@ -84,6 +87,33 @@ describe('studyAnswersOn', () => {
       event('d', true, '2026-01-02T10:00:00Z'),
     ];
     expect(studyAnswersOn(events, '2026-01-01')).toBe(2);
+  });
+
+  it("counts every round of a word taught that day, but not practice of a word taught before", () => {
+    const events = [
+      unrated('a', '2026-01-01T10:00:00Z'),
+      unrated('a', '2026-01-01T10:01:00Z'),
+      event('a', true, '2026-01-01T10:02:00Z'),
+      unrated('b', '2026-01-02T10:00:00Z'),
+      unrated('a', '2026-01-02T10:01:00Z'),
+      placement('c', true, '2026-01-02T10:02:00Z'),
+    ];
+    expect(studyAnswersOn(events, '2026-01-01')).toBe(3);
+    expect(studyAnswersOn(events, '2026-01-02')).toBe(0);
+  });
+});
+
+describe('accuracy', () => {
+  it('counts every round of a word taught that day, and leaves placement and older practice out', () => {
+    const events = [
+      { ...unrated('a', '2026-01-01T10:00:00Z'), correct: false },
+      unrated('a', '2026-01-01T10:01:00Z'),
+      event('a', true, '2026-01-01T10:02:00Z'),
+      { ...unrated('a', '2026-01-02T10:00:00Z'), correct: false },
+      placement('c', false, '2026-01-02T10:02:00Z'),
+    ];
+    expect(accuracy(events)).toEqual(accuracy(events.slice(0, 3)));
+    expect(accuracy(events.slice(0, 3))).toMatchObject({ correct: 2, total: 3 });
   });
 });
 

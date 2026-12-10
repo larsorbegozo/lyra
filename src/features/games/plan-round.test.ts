@@ -52,8 +52,8 @@ function boardProps(round: ReturnType<typeof planRound>['round'], onResult: (res
 
 describe('pickGame', () => {
   const easy = fakeGame('easy', ['retry'], 3);
-  const choice = fakeGame('choice', ['new', 'review', 'retry'], 3, (word) => word.term !== 'w2');
-  const fallback = fakeGame('fallback', ['new', 'review', 'retry'], 3);
+  const choice = fakeGame('choice', ['new-recognize', 'review', 'retry'], 3, (word) => word.term !== 'w2');
+  const fallback = fakeGame('fallback', ['new-recognize', 'review', 'retry'], 3);
   const games = [easy, choice, fallback];
 
   it('takes the first game, in registry order, used for the item role', () => {
@@ -81,14 +81,14 @@ describe('pickGame', () => {
 describe('planRound', () => {
   it('takes as many items from the head of the queue as the game says fit, and introduces new words not yet seen', () => {
     const session = startSession([testItem('w1', 'review'), ...ids.slice(1).map((id) => testItem(id))]);
-    const plan = planRound([fakeGame('g', ['new', 'review'], 4)], session, words, [], new Set(['w2']), context);
+    const plan = planRound([fakeGame('g', ['new-recognize', 'review'], 4)], session, words, [], new Set(['w2']), context);
     expect(plan.round.wordIds).toEqual(['w1', 'w2', 'w3', 'w4']);
     expect(plan.intro.map((w) => w.id)).toEqual(['w3', 'w4']);
   });
 
   it('ends a round where the next item needs a different game', () => {
     const session = startSession([testItem('w1'), testItem('w2', 'new', true), testItem('w3')]);
-    const games = [fakeGame('retries', ['retry'], 5), fakeGame('main', ['new'], 5)];
+    const games = [fakeGame('retries', ['retry'], 5), fakeGame('main', ['new-recognize'], 5)];
     expect(planRound(games, session, words, [], new Set(), context).round.wordIds).toEqual(['w1']);
     const afterFirst = startSession(session.queue.slice(1));
     const retryRound = planRound(games, afterFirst, words, [], new Set(), context);
@@ -132,7 +132,7 @@ describe('planRound', () => {
 
   it('refuses a queued word that was not loaded', () => {
     const session = startSession([testItem('missing')]);
-    expect(() => planRound([fakeGame('g', ['new'], 3)], session, words, [], new Set(), context)).toThrow('not loaded');
+    expect(() => planRound([fakeGame('g', ['new-recognize'], 3)], session, words, [], new Set(), context)).toThrow('not loaded');
   });
 });
 
@@ -156,7 +156,7 @@ describe('defineGame', () => {
 });
 
 describe('planRound with checks', () => {
-  const games = [fakeGame('g', ['new', 'check', 'retry'], 1)];
+  const games = [fakeGame('g', ['new-recognize', 'check', 'retry'], 1)];
   const session = startSession([testItem('w1', 'check'), testItem('w2', 'check')]);
 
   it('asks a check without introducing its word', () => {

@@ -22,9 +22,10 @@ export interface SessionRunner {
   /** Plans the session right now. */
   begin(plan: SessionPlan): Promise<SessionState>;
   /**
-   * Takes a game's result for one word. The first attempt at a word in the session becomes a review event, saved before
+   * Takes a game's result for one word. The first attempt at a word in a round becomes a review event, saved before
    * the session moves on, so an answer the learner saw confirmed is never lost. A study answer is saved together with
-   * its updated card; an unrated one changes no card.
+   * its updated card; an unrated one changes no card (the first two rounds of a new word are unrated; its last is
+   * rated knowing how they went).
    * A retry after a mistake is practice only: it moves the session forward but stores nothing.
    */
   submit(state: SessionState, result: GameResult): Promise<SessionState>;
@@ -76,7 +77,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
       return startSession(mixSession(await planItems(plan, at), random));
     },
     async finish(state) {
-      const [wordId] = state.firstAnswered;
+      const [wordId] = state.firstAnswered.values();
       const began = startedAt;
       if (began === null || !isSessionComplete(state) || wordId === undefined) return null;
       startedAt = null;
@@ -97,14 +98,14 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
     },
     async submit(state, result) {
       const at = now();
-      const recorded = recordAnswer(state, result.wordId, result.correct);
+      const recorded = recordAnswer(state, result.wordId, result.correct, result.hintsUsed > 0);
       if (recorded.firstAttempt) {
         const [pack, eventId] = await Promise.all([loadWordPackInfo(db, result.wordId), newId(db, at)]);
         const context = { eventId, at, localDate: localDateOf(at), deviceId, ...pack };
         if (recorded.purpose === 'unrated') {
           await saveUnratedAnswer(db, unratedAnswer(result, context));
         } else {
-          const next = answer(scheduler, await loadCard(db, result.wordId), result, context);
+          const next = answer(scheduler, await loadCard(db, result.wordId), result, context, recorded.earlier);
           await saveAnswer(db, next.event, next.card);
         }
       }

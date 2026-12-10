@@ -10,7 +10,7 @@ import type { MeaningRound } from './round';
 export const chooseMeaning = defineGame<MeaningRound>({
   exerciseType: 'choose-meaning',
   recallKind: 'recognition',
-  roles: ['new', 'retry'],
+  roles: ['new-recognize', 'retry'],
   accepts: () => true,
   roundSize: () => 1,
   planRound: ([word], others) => planMeaningRound(word, others),

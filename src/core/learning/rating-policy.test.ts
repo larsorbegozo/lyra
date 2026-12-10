@@ -32,6 +32,24 @@ describe('rateResult', () => {
     expect(rateResult(result({ recallKind: 'production' }), 'study')).toBe('easy');
   });
 
+  describe("a new word's last round, rated with its earlier rounds known", () => {
+    const typed = result({ recallKind: 'production' });
+
+    it('is good when every earlier round was clean, never easy', () => {
+      expect(rateResult(typed, 'study', 'clean')).toBe('good');
+    });
+
+    it('is hard when an earlier round was wrong or used a hint', () => {
+      expect(rateResult(typed, 'study', 'rough')).toBe('hard');
+    });
+
+    it('is hard with a hint in the round itself, and again when wrong, whatever came before', () => {
+      expect(rateResult({ ...typed, hintsUsed: 1 }, 'study', 'clean')).toBe('hard');
+      expect(rateResult({ ...typed, correct: false }, 'study', 'clean')).toBe('again');
+      expect(rateResult({ ...typed, correct: false }, 'study', 'rough')).toBe('again');
+    });
+  });
+
   it('gives a placement answer no rating, right or wrong, whatever the exercise', () => {
     expect(rateResult(result({}), 'unrated')).toBeNull();
     expect(rateResult(result({ correct: false }), 'unrated')).toBeNull();

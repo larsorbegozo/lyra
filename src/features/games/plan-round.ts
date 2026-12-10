@@ -17,7 +17,10 @@ export interface PlannedRound {
 
 const NEVER_ANSWERED: WordProgress = { graduated: false, lastAnswer: null, lastHeard: null };
 
-const roleOf = (item: SessionItem): ItemRole => (item.retry ? 'retry' : item.kind);
+const NEW_ROLES = { 1: 'new-recognize', 2: 'new-context', 3: 'new-produce' } as const;
+
+const roleOf = (item: SessionItem): ItemRole =>
+  item.retry ? 'retry' : item.kind === 'new' ? NEW_ROLES[item.round ?? 1] : item.kind;
 
 /**
  * The game for one queued word: the first in `games` that is used for the item's role and can show the word. The

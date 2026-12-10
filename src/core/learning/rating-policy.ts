@@ -7,13 +7,19 @@ import type { AnswerPurpose, GameResult, Rating, ReviewEvent } from './types';
  *  - correct with any hint -> hard
  *  - correct, recognition exercise -> good (recognition is capped at good)
  *  - correct, unaided, production exercise -> easy
+ *
+ * A new word's last round (docs/path-without-keys.md) is rated knowing how its earlier rounds of the session went
+ * (`earlier`): it is never easy on its first day, and an earlier mistake or hint caps it at hard.
  */
-export function rateResult(result: GameResult, purpose: 'study'): Rating;
+export type EarlierRounds = 'clean' | 'rough';
+
+export function rateResult(result: GameResult, purpose: 'study', earlier?: EarlierRounds): Rating;
 export function rateResult(result: GameResult, purpose: 'unrated'): null;
-export function rateResult(result: GameResult, purpose: AnswerPurpose): Rating | null {
+export function rateResult(result: GameResult, purpose: AnswerPurpose, earlier?: EarlierRounds): Rating | null {
   if (purpose === 'unrated') return null;
   if (!result.correct) return 'again';
-  if (result.hintsUsed > 0) return 'hard';
+  if (result.hintsUsed > 0 || earlier === 'rough') return 'hard';
+  if (earlier === 'clean') return 'good';
   if (result.recallKind === 'production') return 'easy';
   return 'good';
 }
