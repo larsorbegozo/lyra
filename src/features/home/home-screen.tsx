@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
-import { saveKeyNoticeHidden } from '@/data/settings-repository';
 import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
 import { LanguageSwitch, useCurrentLanguage } from '@/features/languages/language-switch';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
@@ -16,7 +15,6 @@ import { useRevealApp } from '@/features/startup/splash';
 import { AmbientScope } from '@/ui/ambient-scope';
 import { APP_NAME } from '@/ui/brand';
 import { GoalProgress } from '@/ui/goal-progress';
-import { KeyChip } from '@/ui/key-chip';
 import { StreakChip } from '@/ui/streak-chip';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -25,21 +23,12 @@ import { AprenderCard } from './aprender-card';
 import { homeDay } from './home-day';
 import { HomeFrame } from './home-frame';
 import { HomeGreeting } from './home-greeting';
-import { useHomeKeys } from './home-keys';
-import type { HomeKeys } from './home-keys';
-import { KeyNotice } from './key-notice';
-import { NoNewWords } from './no-new-words';
+import { useHomePath } from './home-path';
+import { PathNext } from './path-next';
 import { RepasoTile, useRepasoWords } from './repaso-tile';
 import { useNextSession } from './use-next-session';
 import { useToday } from './use-today';
 import type { Today } from './use-today';
-
-/** The key chip in words: the keys held, or how close the next one is. */
-function keyChipLabel({ keys, next, fresh }: HomeKeys, t: TFunction): string {
-  if (keys > 0) return t(fresh ? 'home.keysNew' : 'keys.chipLabel', { count: keys });
-  if (next === null) return t('keys.chipLabel', { count: 0 });
-  return t('home.nextKey', { group: next.groupTitle, part: next.number, done: next.done, needed: next.needed });
-}
 
 /**
  * Today's goal in words. Under the calm card, which already says the goal is met, the line gives the count instead.
@@ -70,8 +59,8 @@ function HomeContent() {
   const today = useToday(db);
   const day = homeDay(next, today);
   const streak = today.status === 'ready' ? today.data.streak : null;
-  const [keysLoaded, reloadKeys] = useHomeKeys(db);
-  const keys = keysLoaded.status === 'ready' ? keysLoaded.data : null;
+  const pathLoaded = useHomePath(db);
+  const path = pathLoaded.status === 'ready' ? pathLoaded.data : null;
   const language = useCurrentLanguage(db);
   const profile = useProfile(db);
   const avatar = useAvatarLook(profile);
@@ -82,7 +71,7 @@ function HomeContent() {
   useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Home has its answer, so none is seen popping in. Whatever
   // else Home comes to load belongs in this list.
-  useRevealApp([next, today, keysLoaded, language, profile, repaso, run, offer].every((piece) => piece.status !== 'loading'));
+  useRevealApp([next, today, pathLoaded, language, profile, repaso, run, offer].every((piece) => piece.status !== 'loading'));
   const number = new Intl.NumberFormat(i18n.language);
 
   const night = (
@@ -90,18 +79,7 @@ function HomeContent() {
       <View style={styles.brand}>
         <View style={styles.headerRow}>
           <LanguageSwitch loaded={language} />
-          {/* The keys sit next to the streak while there is one to hold or earn (design/DESIGN.md §9). */}
           <View style={styles.chips}>
-            {keys !== null && keys.chip && (
-              <KeyChip
-                quiet
-                count={number.format(keys.keys)}
-                progress={keys.next === null ? null : keys.next.done / keys.next.needed}
-                fresh={keys.fresh}
-                accessibilityLabel={keyChipLabel(keys, t)}
-                onPress={() => router.push('/keys')}
-              />
-            )}
             {streak !== null && (
               <StreakChip
                 quiet
@@ -133,7 +111,7 @@ function HomeContent() {
 
       <View style={styles.learn}>
         <AprenderCard day={day} />
-        {keys?.noNewWords != null && <NoNewWords reason={keys.noNewWords} />}
+        {path !== null && <PathNext path={path} />}
       </View>
 
       {today.status === 'ready' && (
@@ -148,17 +126,6 @@ function HomeContent() {
         <RepasoTile lit={day.kind === 'clear'} loaded={repaso} />
         <ContrarrelojTile invite={day.kind === 'reached'} loaded={run} />
       </View>
-
-      {keys !== null && keys.notice && (
-        <KeyNotice
-          keys={keys.keys}
-          onHide={() => {
-            saveKeyNoticeHidden(db, keys.earned, new Date())
-              .then(reloadKeys)
-              .catch((error: unknown) => console.error('Hiding the key notice could not be saved.', error));
-          }}
-        />
-      )}
 
       <PlacementOffer loaded={offer} />
 

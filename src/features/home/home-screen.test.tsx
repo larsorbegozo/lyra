@@ -100,44 +100,16 @@ describe('HomeScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/session');
   });
 
-  it('shows how close the next key is, gold once one is earned, and opens the key list', async () => {
+  it('shows the path\'s next step, and moves to the next one once a step\'s words are taught', async () => {
     const db = await database(true);
-    const pack = BUNDLED_PACKS[0]!;
-    const part = pack.groups.find((group) => group.id === pack.starterGroupIds[0])!.parts[0]!;
     await show(db);
-    await screen.findByRole('button', { name: new RegExp(`^Empezar, ${FIRST_LESSON_NEW_WORDS} nuevas`) });
-    // Before any key, the chip says how close the next one is and opens the list of parts on their way to one.
-    await fireEvent.press(screen.getByRole('button', { name: /^Sin llaves\. Próxima llave: 0 de \d+ palabras de / }));
-    expect(router.push).toHaveBeenCalledWith('/keys');
-    // Finishing a part (80% of its words learned on two days) earns a key.
-    for (const wordId of part.wordIds) {
-      for (const day of ['2026-01-01', '2026-01-02']) {
-        await db.runAsync(
-          `INSERT INTO review_events (id, word_id, exercise_type, rating, correct, hints_used, response_time_ms,
-             answered_at, local_date, device_id, target_language, learner_language, pack_version)
-           VALUES (?, ?, 'word-match', 'good', 1, 0, 900, ?, ?, 'd', ?, ?, ?)`,
-          [
-            `${wordId}-${day}`,
-            wordId,
-            `${day}T10:00:00.000Z`,
-            day,
-            pack.targetLanguage,
-            pack.learnerLanguage,
-            pack.version,
-          ],
-        );
-      }
-    }
+    expect(await screen.findByText(/ · parte 1 · paso 1 de \d+ · Zona 1$/)).toBeOnTheScreen();
+    // No keys on Home any more.
+    expect(screen.queryByRole('button', { name: /llave/i })).toBeNull();
+
+    await studyToday(db, FIRST_LESSON_NEW_WORDS);
     await show(db);
-    // A key not looked at yet: the chip says so, and a notice offers to use it until it is hidden.
-    await fireEvent.press(await screen.findByRole('button', { name: '1 llave nueva. Elegir qué abrir' }));
-    expect(router.push).toHaveBeenCalledWith('/keys');
-    expect(screen.getByText('Tienes una llave')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Ocultar hasta la próxima llave' }));
-    await waitFor(() => expect(screen.queryByText('Tienes una llave')).toBeNull());
-    await show(db);
-    expect(await screen.findByRole('button', { name: '1 llave nueva. Elegir qué abrir' })).toBeOnTheScreen();
-    expect(screen.queryByText('Tienes una llave')).toBeNull();
+    expect(await screen.findByText(/ · parte 1 · paso 2 de \d+ · Zona 1$/)).toBeOnTheScreen();
   });
 
   it('opens the profile from beside the brand', async () => {
