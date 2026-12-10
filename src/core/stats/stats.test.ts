@@ -103,6 +103,20 @@ describe('studyAnswersOn', () => {
   });
 });
 
+describe('accuracy', () => {
+  it('counts every round of a word taught that day, and leaves placement and older practice out', () => {
+    const events = [
+      { ...unrated('a', '2026-01-01T10:00:00Z'), correct: false },
+      unrated('a', '2026-01-01T10:01:00Z'),
+      event('a', true, '2026-01-01T10:02:00Z'),
+      { ...unrated('a', '2026-01-02T10:00:00Z'), correct: false },
+      placement('c', false, '2026-01-02T10:02:00Z'),
+    ];
+    expect(accuracy(events)).toEqual(accuracy(events.slice(0, 3)));
+    expect(accuracy(events.slice(0, 3))).toMatchObject({ correct: 2, total: 3 });
+  });
+});
+
 describe('placement answers', () => {
   it('count as activity but not in accuracy or retention', () => {
     const events = [

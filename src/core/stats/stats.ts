@@ -1,5 +1,6 @@
 import type { CardState, ReviewEvent, WordState } from '../learning';
 import { isRated, wordState } from '../learning';
+import { PLACEMENT_EXERCISE } from '../placement';
 import { addDays, weekdayOf } from '../time/local-date';
 import { compareText } from '../text/compare';
 
@@ -20,12 +21,28 @@ const share = (correct: number, total: number): Share => ({
 });
 
 /**
- * How many answers were right. Only the first attempt at a word in a session is ever stored, so this is first tries.
- * Accuracy and retention count rated answers only: a placement answer is asked at the edge of what the learner knows on
- * purpose, so it would drag both down without saying anything about their memory.
+ * The answers that are study: the rated ones, and the earlier rounds of a new word, which are stored unrated and count
+ * when the word's first rated answer came the same day. A placement answer, or practice of a word taught before, has no
+ * rating and is not study.
+ */
+export function studyEvents(events: readonly ReviewEvent[]): ReviewEvent[] {
+  const taughtOn = new Map<string, string>();
+  for (const event of events) {
+    if (isRated(event) && (taughtOn.get(event.wordId) ?? event.localDate) >= event.localDate) taughtOn.set(event.wordId, event.localDate);
+  }
+  return events.filter(
+    (event) =>
+      isRated(event) || (event.exerciseType !== PLACEMENT_EXERCISE && taughtOn.get(event.wordId) === event.localDate),
+  );
+}
+
+/**
+ * How many answers were right. Only the first attempt at a word in a session (and round) is ever stored, so this is
+ * first tries. Study answers only: a placement answer is asked at the edge of what the learner knows on purpose, so it
+ * would drag this down without saying anything about their memory.
  */
 export function accuracy(events: readonly ReviewEvent[]): Share {
-  const counted = events.filter(isRated);
+  const counted = studyEvents(events);
   return share(counted.filter((event) => event.correct).length, counted.length);
 }
 
@@ -61,18 +78,9 @@ export const DAILY_GOALS = [10, 20, 30, 50] as const;
 export type DailyGoal = (typeof DAILY_GOALS)[number];
 export const DEFAULT_DAILY_GOAL: DailyGoal = 20;
 
-/**
- * Study answers given on `date`: what the daily goal counts. Every round of a new word counts, though only its last is
- * rated: an unrated answer counts when its word's first rated answer came that same day. A placement or practice answer
- * of any other word has no rating and does not count.
- */
-export function studyAnswersOn(events: readonly ReviewEvent[], date: string): number {
-  const taughtOn = new Map<string, string>();
-  for (const event of events) {
-    if (isRated(event) && (taughtOn.get(event.wordId) ?? event.localDate) >= event.localDate) taughtOn.set(event.wordId, event.localDate);
-  }
-  return events.filter((event) => event.localDate === date && (isRated(event) || taughtOn.get(event.wordId) === date)).length;
-}
+/** Study answers given on `date`: what the daily goal counts (see `studyEvents`). */
+export const studyAnswersOn = (events: readonly ReviewEvent[], date: string): number =>
+  studyEvents(events).filter((event) => event.localDate === date).length;
 
 export interface Streaks {
   /** Days in a row up to today. A streak that reached yesterday is still alive today, until today ends without an answer. */

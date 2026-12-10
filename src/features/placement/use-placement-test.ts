@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { unratedAnswer } from '@/core/learning';
-import { placementStep } from '@/core/placement';
+import { PLACEMENT_EXERCISE, placementStep } from '@/core/placement';
 import type { PlacementProbe } from '@/core/placement';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
@@ -16,9 +16,6 @@ import { duration } from '@/ui/theme';
 
 import { loadPlacementPack, recordPlacement } from './start-point';
 import type { PlacementPack } from './start-point';
-
-/** Stored on every event the test produces. Never renamed once shipped. */
-const PLACEMENT_EXERCISE = 'placement-test';
 
 export interface PlacementResult {
   /** Index of the start part in the teaching order; 0 means from the beginning. */

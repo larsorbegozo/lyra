@@ -66,7 +66,7 @@ describe('StatsScreen', () => {
   it('shows a one-day streak, the week, accuracy from the first tries and no retention yet', async () => {
     await show(await database([true, true, true, false]));
     expect(await screen.findByText('75 %', { exact: false })).toBeOnTheScreen();
-    expect(screen.getByText('3 de 4 respuestas, a la primera')).toBeOnTheScreen();
+    expect(screen.getByText('9 de 12 respuestas, a la primera')).toBeOnTheScreen();
     expect(screen.getAllByText('—').length).toBeGreaterThan(0); // no word seen twice: retention is unknown, not 0 %
     expect(screen.getByText('1 día')).toBeOnTheScreen();
     expect(screen.getByText('Mejor: 1 día')).toBeOnTheScreen();
