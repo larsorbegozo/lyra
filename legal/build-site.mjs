@@ -5,15 +5,21 @@ import { fileURLToPath } from 'node:url';
 
 import siteSource from './site-source.cjs';
 
-const { readLegalFolder, renderSite } = siteSource;
+const { readLegalFolder, readTranslation, renderSite } = siteSource;
 
 const folder = dirname(fileURLToPath(import.meta.url));
 const out = join(folder, 'dist');
 const { config, template, css, pages } = readLegalFolder(folder);
 const site = renderSite({ config, template, pages });
+for (const code of config.termsTranslations) {
+  for (const [file, html] of Object.entries(renderSite(readTranslation(folder, code, config)))) site[`${code}/${file}`] = html;
+}
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const [file, html] of Object.entries(site)) writeFileSync(join(out, file), html);
+for (const [file, html] of Object.entries(site)) {
+  mkdirSync(dirname(join(out, file)), { recursive: true });
+  writeFileSync(join(out, file), html);
+}
 writeFileSync(join(out, 'style.css'), css);
 console.log(`Wrote ${Object.keys(site).length} pages and style.css to legal/dist`);
