@@ -1,6 +1,6 @@
 import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -21,10 +21,13 @@ const animation = Skia.Skottie.Make(JSON.stringify(intro));
 export const INTRO_MS = (intro.op / intro.fr) * 1000;
 /**
  * The side of the square she plays in, in dp. Bigger than a native splash icon may be (Android keeps only a small circle
- * of one), which is why the native splash is bare violet. Any more and her Z's leave a narrow phone.
+ * of one), which is why the native splash is bare violet. It never exceeds the screen's width: a phone narrower than this
+ * would cut off her Z's, which reach 94% of the way across it (seen on a phone, 9 December 2026).
  */
 const CANVAS = 432;
-const SCALE = CANVAS / intro.w;
+
+/** The side of the square on a screen of this size: the most it may be, or less where the screen would cut it off. */
+export const introSide = (screenWidth: number, screenHeight: number) => Math.min(CANVAS, screenWidth, screenHeight);
 
 /**
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
@@ -34,6 +37,8 @@ const SCALE = CANVAS / intro.w;
  */
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
+  const { width, height } = useWindowDimensions();
+  const side = introSide(width, height);
   const reduceMotion = useReducedMotion();
   const revealed = useAppRevealed();
   const cover = useSharedValue(1);
@@ -68,8 +73,8 @@ export function SplashIntro() {
       importantForAccessibility="no-hide-descendants"
     >
       {animation !== null && (
-        <Canvas style={styles.canvas}>
-          <Group transform={[{ scale: SCALE }]}>
+        <Canvas style={{ width: side, height: side }}>
+          <Group transform={[{ scale: side / intro.w }]}>
             <Skottie animation={animation} frame={frame} />
           </Group>
         </Canvas>
@@ -80,5 +85,4 @@ export function SplashIntro() {
 
 const styles = StyleSheet.create({
   cover: { backgroundColor: iconViolet, alignItems: 'center', justifyContent: 'center' },
-  canvas: { width: CANVAS, height: CANVAS },
 });
