@@ -26,6 +26,9 @@ export const INTRO_MS = (intro.op / intro.fr) * 1000;
  */
 const CANVAS = 432;
 
+/** The side of the square on a screen of this size: the most it may be, or less where the screen would cut it off. */
+export const introSide = (screenWidth: number, screenHeight: number) => Math.min(CANVAS, screenWidth, screenHeight);
+
 /**
  * The splash's last moment, drawn by the app (design/DESIGN.md §14, Start-up). It sits over everything from the first
  * frame: the native splash's violet with Lyra asleep on it. When the app is ready the native splash fades and she is
@@ -35,7 +38,7 @@ const CANVAS = 432;
 export function SplashIntro() {
   const [gone, setGone] = useState(false);
   const { width, height } = useWindowDimensions();
-  const side = Math.min(CANVAS, width, height);
+  const side = introSide(width, height);
   const reduceMotion = useReducedMotion();
   const revealed = useAppRevealed();
   const cover = useSharedValue(1);
