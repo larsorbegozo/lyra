@@ -11,7 +11,7 @@ import { ABOVE, BELOW, LIFT, NEXT_THICK, PIN_PATH, tileFaces, tilePosition } fro
  * The only part of the path that moves: the pin bounces on the next step, the tile it stands on pulses and the gift
  * sparkles, in a loop. Everything else is drawn once. With reduce motion the pin stands still and the rest is not drawn.
  */
-export function CaminoLive({ slots, start, nextIndex, width, height, animate }: { slots: number; start: number; nextIndex: number; width: number; height: number; animate: boolean }) {
+export function CaminoLive({ slots, start, nextIndex, width, height, animate, hasGift }: { hasGift: boolean; slots: number; start: number; nextIndex: number; width: number; height: number; animate: boolean }) {
   const { colors } = useTheme();
   const bounce = useSharedValue(0);
   const loop = useSharedValue(0);
@@ -36,7 +36,7 @@ export function CaminoLive({ slots, start, nextIndex, width, height, animate }: 
           <Circle cx={-4.5} cy={-34} r={2.2} color={colors.onPrimary} />
           <Circle cx={4.5} cy={-34} r={2.2} color={colors.onPrimary} />
         </Group>
-        {animate && slots > 1 && nextIndex < slots - 1
+        {animate && hasGift
           ? [0, 1, 2, 3, 4, 5].map((k) => <Sparkle key={k} angle={(k * Math.PI) / 3} cx={gift.cx} cy={gift.cy - 16} progress={loop} color={colors.star} />)
           : null}
       </Group>

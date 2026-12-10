@@ -153,7 +153,7 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, ani
           {tilesOf(slice, width, palette)}
         </Group>
       </Canvas>
-      {next !== null ? <CaminoLive slots={slots} start={slice.start} nextIndex={nextIndex} width={width} height={height} animate={animate} /> : null}
+      {next !== null ? <CaminoLive slots={slots} start={slice.start} nextIndex={nextIndex} width={width} height={height} animate={animate} hasGift={slice.kind === 'part'} /> : null}
       {next !== null ? (
         <Pressable
           onPress={onStart}

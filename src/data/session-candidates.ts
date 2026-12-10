@@ -30,18 +30,29 @@ export async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
 }
 
 /**
- * The first node of the path not done. A part whose placement checks failed is not skipped: its steps are taught.
- * Null when the whole path is done.
+ * The path and how far the learner is on it. A part whose placement checks failed is not skipped: its steps are taught,
+ * so only the placed parts that passed count as placed.
  */
+export function pathProgress(
+  groups: readonly GroupParts[],
+  placedPartIds: ReadonlySet<string>,
+  introducedWordIds: ReadonlySet<string>,
+  failedPartIds: ReadonlySet<string>,
+): { nodes: PathNode[]; placed: Set<string>; done: Set<string> } {
+  const nodes = buildPath(groups);
+  const placed = new Set([...placedPartIds].filter((partId) => !failedPartIds.has(partId)));
+  return { nodes, placed, done: doneNodeIds(nodes, { introducedWordIds, placedPartIds: placed }) };
+}
+
+/** The first node of the path not done, or null when the whole path is done. */
 export function nextPathNode(
   groups: readonly GroupParts[],
   placedPartIds: ReadonlySet<string>,
   introducedWordIds: ReadonlySet<string>,
   failedPartIds: ReadonlySet<string>,
 ): PathNode | null {
-  const nodes = buildPath(groups);
-  const placed = new Set([...placedPartIds].filter((partId) => !failedPartIds.has(partId)));
-  return pathState(nodes, doneNodeIds(nodes, { introducedWordIds, placedPartIds: placed })).nextNode;
+  const { nodes, done } = pathProgress(groups, placedPartIds, introducedWordIds, failedPartIds);
+  return pathState(nodes, done).nextNode;
 }
 
 interface UnansweredRow {
