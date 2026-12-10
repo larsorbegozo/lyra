@@ -57,15 +57,18 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
   ]);
   const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
   const packs = await Promise.all(
-    packIds.map(async (packId) => ({ ...(await loadPackKeys(db, packId)), introduced: await loadIntroducedWordIds(db, packId) })),
+    packIds.map(async (packId) => {
+      const [keys, introduced] = await Promise.all([loadPackKeys(db, packId), loadIntroducedWordIds(db, packId)]);
+      return { ...keys, introduced };
+    }),
   );
   // The words to teach now are those of the path's next step (docs/path-without-keys.md). A part whose placement checks
   // failed is not skipped: its steps are taught.
   const nextStepWordIds = new Set(
     packs.flatMap(({ groups, state, introduced }) => {
       const nodes = buildPath(groups);
-      const placedParts = new Set([...state.placedPartIds].filter((partId) => !failed.has(partId)));
-      const { nextNode } = pathState(nodes, doneNodeIds(nodes, { introducedWordIds: introduced, placedPartIds: placedParts }));
+      const placedPartIds = new Set([...state.placedPartIds].filter((partId) => !failed.has(partId)));
+      const { nextNode } = pathState(nodes, doneNodeIds(nodes, { introducedWordIds: introduced, placedPartIds }));
       return nextNode?.kind === 'step' ? nextNode.wordIds : [];
     }),
   );
