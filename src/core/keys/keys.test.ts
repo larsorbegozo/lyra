@@ -281,4 +281,9 @@ describe('partsInTeachingOrder', () => {
   it("lists every group's first part, then the second parts", () => {
     expect(partsInTeachingOrder(groups).map((part) => part.id)).toEqual(['a.1', 'b.1', 'c.1', 'd.1', 'a.2']);
   });
+
+  it('puts the suggested groups first within each round, keeping the pack order otherwise', () => {
+    const suggested = groups.map((group) => ({ ...group, suggested: group.id === 'c' || group.id === 'a' }));
+    expect(partsInTeachingOrder(suggested).map((part) => part.id)).toEqual(['a.1', 'c.1', 'b.1', 'd.1', 'a.2']);
+  });
 });

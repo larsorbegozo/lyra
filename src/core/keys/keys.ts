@@ -221,10 +221,11 @@ export function canOpen(state: KeyState, partId: string, source: UnlockSource): 
 }
 
 /**
- * The parts of every group in teaching order: every group's first part, in the pack's order of groups, then the second
- * parts, and so on. The placement test searches them in this order.
+ * The parts of every group in teaching order: every group's first part, the groups the pack suggests first and then the
+ * pack's order, then the second parts, and so on. The path and the placement test go through them in this order.
  */
 export function partsInTeachingOrder(groups: readonly GroupParts[]): { id: string; wordIds: readonly string[] }[] {
-  const longest = Math.max(0, ...groups.map((group) => group.parts.length));
-  return Array.from({ length: longest }, (_, number) => groups.flatMap((group) => group.parts[number] ?? [])).flat();
+  const ordered = [...groups.filter((group) => group.suggested), ...groups.filter((group) => !group.suggested)];
+  const longest = Math.max(0, ...ordered.map((group) => group.parts.length));
+  return Array.from({ length: longest }, (_, number) => ordered.flatMap((group) => group.parts[number] ?? [])).flat();
 }
