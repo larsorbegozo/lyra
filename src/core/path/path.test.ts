@@ -9,10 +9,10 @@ const group = (id: string, sizes: readonly number[]) => ({
 
 describe('splitSteps', () => {
   it('cuts a part into steps of at most NEW_PER_STEP words, the longer ones first', () => {
-    expect(splitSteps(words('w', 11)).map((step) => step.length)).toEqual([4, 4, 3]);
-    expect(splitSteps(words('w', 5)).map((step) => step.length)).toEqual([3, 2]);
-    expect(splitSteps(words('w', 8)).map((step) => step.length)).toEqual([4, 4]);
-    expect(splitSteps(words('w', 4)).map((step) => step.length)).toEqual([4]);
+    expect(splitSteps(words('w', 13)).map((step) => step.length)).toEqual([5, 4, 4]);
+    expect(splitSteps(words('w', 11)).map((step) => step.length)).toEqual([6, 5]);
+    expect(splitSteps(words('w', 7)).map((step) => step.length)).toEqual([4, 3]);
+    expect(splitSteps(words('w', 6)).map((step) => step.length)).toEqual([6]);
     expect(splitSteps(words('w', 1)).map((step) => step.length)).toEqual([1]);
   });
 
@@ -54,9 +54,8 @@ describe('buildPath', () => {
   it('numbers each step and its siblings, with stable ids', () => {
     const steps = nodes.flatMap((node) => (node.kind === 'step' && node.partId === 'a.2' ? [node] : []));
     expect(steps.map((node) => [node.id, node.stepIndex, node.stepCount])).toEqual([
-      ['a.2#0', 0, 3],
-      ['a.2#1', 1, 3],
-      ['a.2#2', 2, 3],
+      ['a.2#0', 0, 2],
+      ['a.2#1', 1, 2],
     ]);
   });
 

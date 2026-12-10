@@ -6,13 +6,13 @@ import { partsInTeachingOrder, wordsToFinish } from '../keys';
 import type { GroupParts } from '../keys';
 
 /** New words one step teaches, at most. A part with more is cut into several steps of near-equal size. */
-export const NEW_PER_STEP = 4;
+export const NEW_PER_STEP = 6;
 /** A review node follows every this many parts on the path. */
 export const REVIEW_EVERY_PARTS = 2;
 /** Zones by difficulty: the first parts of every group, the second parts, and everything after. */
 export const ZONE_COUNT = 3;
 
-/** Cuts a part's words into `ceil(n / NEW_PER_STEP)` steps, in order, the longer ones first (11 words = 4, 4, 3). */
+/** Cuts a part's words into `ceil(n / NEW_PER_STEP)` steps, in order, the longer ones first (11 words = 6, 5). */
 export function splitSteps(wordIds: readonly string[]): string[][] {
   const count = Math.ceil(wordIds.length / NEW_PER_STEP);
   const base = count === 0 ? 0 : Math.floor(wordIds.length / count);

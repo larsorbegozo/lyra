@@ -16,13 +16,13 @@ already knew, so a key stops feeling like something spent. One rule has to repla
 
 **The path is fixed; the review is not.** Every learner walks the same path. What FSRS decides is what fills each step.
 
-- **Steps (fixed).** A part is cut into steps of `NEW_PER_STEP` new words (4, D7), in the pack's
-  word order: 12 words = 3 steps. Words are spread evenly over `ceil(words / NEW_PER_STEP)` steps. A step always teaches the same new
+- **Steps (fixed).** A part is cut into steps of `NEW_PER_STEP` new words (6, D7), in the pack's
+  word order: 12 words = 2 steps. Words are spread evenly over `ceil(words / NEW_PER_STEP)` steps. A step always teaches the same new
   words to everyone. Steps are computed from the pack, never stored.
 - **A step has three rounds (D8).** The same new words come back three times, harder each time: 1 recognise
   (Word Match, Elige el significado), 2 in context or by ear (Completa la frase, Ordena la frase, Escucha y elige),
-  3 produce (Escribe la palabra, Escucha y escribe). Reviews due are mixed between the rounds. 4 words x 3 rounds = 12
-  exercises, so the session is near a normal size even with no reviews. No clock: difficulty comes from the exercise type
+  3 produce (Escribe la palabra, Escucha y escribe). Reviews due are mixed between the rounds. 6 words x 3 rounds = 18
+  exercises, so the session is near a normal size (20) even with no reviews. No clock: difficulty comes from the exercise type
   (a clock exists only in Contrarreloj).
 - **One FSRS rating per word per step.** All rounds are stored as events with their exercise type, but the rating policy
   turns them into one rating per word: rounds 1 and 2 are stored unrated (`rating: null`, like Repaso practice), and
@@ -135,8 +135,8 @@ Decided by Lars on 10 December 2026:
 - **D1** the Camino opens from Inicio; Palabras stays as it is.
 - **D2** stars follow the current state of the words and can drop.
 - **D3** the review-only pacing guard is in.
-- **D7** `NEW_PER_STEP` = 4 and `REVIEW_EVERY_PARTS` = 2. Parts hold 10 to 20 words (`pack.json`: 48 parts, median 11), so a
-  part is `ceil(words / 4)` steps (3 to 5), words spread evenly (11 words = 4, 4, 3), never a step of one: about 155
+- **D7** `NEW_PER_STEP` = 6 (it was 4 at first; Lars chose 6 so 3 rounds fill a session of 20) and `REVIEW_EVERY_PARTS` = 2. Parts hold 10 to 20 words (`pack.json`: 48 parts, median 11), so a
+  part is `ceil(words / 6)` steps (2 to 4), words spread evenly (11 words = 6, 5), never a step of one: about 119
   steps and 24 review nodes in the pack.
 - **D8** a step is three rounds, and one FSRS rating per word, carried by round 3.
 - **D9** three zones.
@@ -156,7 +156,7 @@ Still open:
 - Pacing is argued from the planner's rules, not simulated. A replay test with a heavy learner (two sessions a day) should
   come with milestone 2.
 - Three groups have a single part, so late forks may offer only one or two choices.
-- With ~155 steps, the Camino is long: the tile art and the fork sheet must stay cheap to draw (the spike measured 48 parts).
+- With ~119 steps, the Camino is long: the tile art and the fork sheet must stay cheap to draw (the spike measured 48 parts).
 - A learner who answered all the words of a step in a session they then abandoned has that step done. That is the cost of
   reading progress from answers instead of from finished sessions.
 - The art is placeholder: Lyra in the pin is a smiley, the gift is a plain box.
