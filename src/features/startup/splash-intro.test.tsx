@@ -57,3 +57,15 @@ describe('introSide', () => {
     expect(introSide(800, 360)).toBe(360);
   });
 });
+
+describe('importing the splash module', () => {
+  it('does not touch Skia, which the server export does not have', () => {
+    const { Skia } = jest.requireMock('@shopify/react-native-skia');
+    const make = jest.spyOn(Skia.Skottie, 'Make');
+    jest.isolateModules(() => {
+      jest.requireActual('./splash-intro');
+    });
+    expect(make).not.toHaveBeenCalled();
+    make.mockRestore();
+  });
+});

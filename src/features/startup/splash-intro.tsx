@@ -1,4 +1,4 @@
-import { Canvas, Group, Skia, Skottie } from '@shopify/react-native-skia';
+import { Canvas, Group, Skia, Skottie, type SkSkottieAnimation } from '@shopify/react-native-skia';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
@@ -16,7 +16,12 @@ import { duration, ease, iconViolet } from '@/ui/theme';
 import intro from '../../../assets/mascot/Lyra_Splash.json';
 import { NATIVE_FADE_MS, useAppRevealed } from './splash';
 
-const animation = Skia.Skottie.Make(JSON.stringify(intro));
+/**
+ * Made the first time the splash renders, never when this file is imported: the server export loads every route module
+ * in Node, where Skia's native side does not exist. It is made in the first render, before the first frame is drawn.
+ */
+let parsed: SkSkottieAnimation | null | undefined;
+const introArt = () => (parsed === undefined ? (parsed = Skia.Skottie.Make(JSON.stringify(intro))) : parsed);
 /** How long the animation lasts, as the art itself says. */
 export const INTRO_MS = (intro.op / intro.fr) * 1000;
 /**
@@ -41,6 +46,7 @@ export function SplashIntro() {
   const side = introSide(width, height);
   const reduceMotion = useReducedMotion();
   const revealed = useAppRevealed();
+  const animation = introArt();
   const cover = useSharedValue(1);
   const frame = useSharedValue(0);
 
@@ -59,7 +65,7 @@ export function SplashIntro() {
         }),
       ),
     );
-  }, [revealed, reduceMotion, cover, frame]);
+  }, [revealed, reduceMotion, animation, cover, frame]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: cover.get() }));
 
