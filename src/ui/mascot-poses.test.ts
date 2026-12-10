@@ -57,15 +57,17 @@ describe('transitionTo', () => {
 
   it('winds up a loop forward when its end is nearer, and never takes long over it', () => {
     const [tail] = transitionTo(art, last(curious) - 3, 'idle').steps;
-    expect(tail).toEqual(play(last(curious) - 3, last(curious)));
+    expect([tail.from, tail.to]).toEqual([last(curious) - 3, last(curious)]);
     const half = curious.from + Math.floor((curious.to - curious.from) / 2);
-    expect(transitionTo(art, half, 'idle').steps[0].ms).toBe(300);
+    expect(transitionTo(art, half, 'idle').steps[0].ms).toBeLessThanOrEqual(500);
+    // Near the end it plays at twice her own speed, not faster.
+    expect(tail.ms).toBeCloseTo(ms(last(curious) - 3, last(curious)) / 2);
   });
 
   it('winds up a loop, then out of the pose and into the next', () => {
     const { steps, loop } = transitionTo(art, curious.from + 10, 'celebrating');
     expect(steps).toEqual([
-      { from: curious.from + 10, to: curious.from, ms: 300 },
+      { from: curious.from + 10, to: curious.from, ms: ms(curious.from + 10, curious.from) / 2 },
       way(art.leaves.curious!),
       way(art.enters.celebrating!),
     ]);

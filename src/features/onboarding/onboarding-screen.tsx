@@ -29,7 +29,8 @@ import { ThemedText } from '@/ui/themed-text';
 import { FirstSession } from './first-session';
 import { StepFrame } from '@/ui/step-frame';
 import { openStartingGroups, startingGroupCount, useGroupChoice } from './starting-groups';
-import { GroupsChoice, LevelChoice, SizeChoice, Welcome } from './steps';
+import { GroupsChoice, LevelChoice, SizeChoice } from './steps';
+import { Welcome } from './welcome';
 
 type Step = 'welcome' | 'level' | 'placement' | 'groups' | 'size' | 'session';
 /**
@@ -193,13 +194,17 @@ function Steps({ start }: { start: Start }) {
   }
 
   const previous = previousStep(step, hasGroups);
-  const actions = {
-    welcome: (
+  // The welcome has its own layout, with the sign-in watcher beside it.
+  if (step === 'welcome') {
+    return (
       <>
-        <Button variant="primary" label={t('onboarding.start')} onPress={() => setStep('level')} />
-        <Button variant="ghost" label={t('onboarding.haveAccount')} onPress={() => router.push('/account')} />
+        {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
+        <Welcome onStart={() => setStep('level')} onHaveAccount={() => router.push('/account')} />
       </>
-    ),
+    );
+  }
+
+  const actions = {
     level: <Button variant="primary" label={t('onboarding.next')} onPress={chooseLevel} />,
     groups: (
       <>
@@ -217,9 +222,7 @@ function Steps({ start }: { start: Start }) {
 
   return (
     <>
-      {client !== null && step === 'welcome' && <SignInWatcher client={client} onSignIn={onSignIn} />}
       <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
-        {step === 'welcome' && <Welcome />}
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
         {step === 'groups' && (
           <GroupsChoice
