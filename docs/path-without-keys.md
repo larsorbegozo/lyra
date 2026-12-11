@@ -1,8 +1,12 @@
 # Proposal: the path replaces keys
 
-**Status: proposal for Lars to decide (10 December 2026). Nothing here is built. The spike that shows the look and its
-scroll cost is on `lars/iso-path-spike` (90 fps on the A22 in Expo Go).** Once decided, this folds into
-`docs/ARCHITECTURE.md` ("Word groups and keys" is replaced), `design/DESIGN.md` §9 and §14, and the rules in `CLAUDE.md`.
+**Status: decided by Lars on 10 December 2026 and built, apart from what the sections below mark as open.** The rules
+now live in `docs/ARCHITECTURE.md` ("Word groups and the path"), `design/DESIGN.md` §9 and `CLAUDE.md`; this document keeps
+the reasoning, the decisions D1 to D10 and the risks. Built: `core/path`, steps of 6 new words, three rounds with one rating,
+the planner, the Camino as Inicio, and the removal of keys from the screens, onboarding, quests and copy (#206 to #219).
+Not built: review nodes tracked for real, crossroads (D4, D5) and the gift sheet, the pacing guard (D3), and what the
+`/panel` buttons become. The spike that shows the look and its scroll cost was on `lars/iso-path-spike` (90 fps on the A22
+in Expo Go).
 
 ## Why
 
