@@ -85,25 +85,23 @@ function Stats({ answers: { total, correct }, movedUp }: StatsProps) {
   const accuracy =
     total === 0 ? null : new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(Math.floor((correct / total) * 100) / 100);
   return (
-    <View style={styles.stats}>
-      <View style={[styles.cards, stacked && styles.stacked]}>
-        {accuracy !== null && (
-          <StatCard
-            name={t('study.accuracyStat')}
-            value={accuracy}
-            ink="correct"
-            spoken={t('study.accuracySpoken', { value: accuracy })}
-          />
-        )}
-        {movedUp > 0 && (
-          <StatCard
-            name={t('study.movedUpStat')}
-            value={String(movedUp)}
-            ink="familiarText"
-            spoken={`${movedUp} ${t('study.movedUpTile', { count: movedUp })}`}
-          />
-        )}
-      </View>
+    <View style={[styles.cards, stacked && styles.stacked]}>
+      {accuracy !== null && (
+        <StatCard
+          name={t('study.accuracyStat')}
+          value={accuracy}
+          ink="correct"
+          spoken={t('study.accuracySpoken', { value: accuracy })}
+        />
+      )}
+      {movedUp > 0 && (
+        <StatCard
+          name={t('study.movedUpStat')}
+          value={String(movedUp)}
+          ink="familiarText"
+          spoken={`${movedUp} ${t('study.movedUpTile', { count: movedUp })}`}
+        />
+      )}
     </View>
   );
 }
@@ -134,7 +132,6 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
   body: { flexGrow: 1, justifyContent: 'center', gap: space.s6 },
-  stats: { gap: space.s2 },
   cards: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   stacked: { flexDirection: 'column', flexWrap: 'nowrap' },
   card: { flexGrow: 1, borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
