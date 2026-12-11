@@ -10,7 +10,7 @@ import { categoryKeyOf, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { openingParams } from '../groups/group-opening';
-import { bandProgress } from './palabras';
+import { learnedShare } from './palabras';
 import type { GroupTile } from './palabras';
 
 /**
@@ -21,7 +21,7 @@ export function TopicRow({ tile }: { tile: GroupTile }) {
   const { t, i18n } = useTranslation();
   const { colors, category, radius, size } = useTheme();
   const key = categoryKeyOf(tile.color);
-  const { share } = bandProgress(tile.learned, tile.total);
+  const share = learnedShare(tile.learned, tile.total);
   const percent = new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(share);
   const words = t('words.total', { count: tile.total });
 

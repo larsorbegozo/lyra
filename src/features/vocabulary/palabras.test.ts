@@ -2,7 +2,7 @@ import { keyState } from '@/core/keys';
 import type { PartUnlock } from '@/core/keys';
 
 import type { InstalledPack } from '../constellation/load-installed-packs';
-import { bandProgress, buildPalabras, groupStar } from './palabras';
+import { buildPalabras, learnedShare } from './palabras';
 import type { WordEntry } from './word-entries';
 
 const groups = [
@@ -55,7 +55,7 @@ describe('buildPalabras', () => {
     const studied = { word: { id: 'd' }, state: 'learning', due: true, toCheck: false } as WordEntry;
     const { closed, tiles } = buildPalabras([studied], [pack(['p1'], [])]);
     expect([...closed]).toEqual(['c']);
-    expect(tiles[1]).toMatchObject({ parts: [false], started: true, due: 1 });
+    expect(tiles[1]).toMatchObject({ parts: [false], started: true });
   });
 
   it('has no tiles and hides nothing without groups', () => {
@@ -68,60 +68,16 @@ describe('buildPalabras', () => {
     expect(buildPalabras([], [pack(['p1'], ['a', 'd'])]).learned).toBe(2);
     expect(buildPalabras([], []).learned).toBe(0);
   });
-
-  it('gives each group a star from its words’ states', () => {
-    const entry = (id: string, state: WordEntry['state'], due = false) =>
-      ({ word: { id }, state, due, toCheck: false }) as WordEntry;
-    const [food] = buildPalabras([entry('a', 'familiar'), entry('b', 'familiar', true)], [pack(['p1'], [])]).tiles;
-    expect(food.star).toEqual({ state: 'familiar', due: true });
-  });
 });
 
-describe('a completed group', () => {
-  it('is one with every word learned, closed parts included', () => {
-    const [food, clothes] = buildPalabras([], [pack(['p1'], ['a', 'b', 'd'])]).tiles;
-    expect(food.complete).toBe(false);
-    expect(clothes.complete).toBe(true);
-  });
-});
-
-describe('groupStar', () => {
-  it('is Nueva until a word is studied', () => {
-    expect(groupStar(['new', 'new'], false)).toEqual({ state: 'new', due: false });
-    expect(groupStar([], false).state).toBe('new');
+describe('learnedShare', () => {
+  it('rounds down, so only a finished group reads 100%', () => {
+    expect(learnedShare(128, 597)).toBe(0.21);
+    expect(learnedShare(596, 597)).toBe(0.99);
+    expect(learnedShare(597, 597)).toBe(1);
   });
 
-  it('is Aprendiendo once a word is studied, and Familiar from half the words Familiar or better', () => {
-    expect(groupStar(['learning', 'new', 'new'], false).state).toBe('learning');
-    expect(groupStar(['familiar', 'new', 'new'], false).state).toBe('learning');
-    expect(groupStar(['familiar', 'mastered', 'new', 'new'], false).state).toBe('familiar');
-  });
-
-  it('is Dominada only when every word is', () => {
-    expect(groupStar(['mastered', 'mastered'], false).state).toBe('mastered');
-    expect(groupStar(['mastered', 'familiar'], false).state).toBe('familiar');
-  });
-
-  it('goes down when words are forgotten', () => {
-    expect(groupStar(['mastered', 'learning'], false).state).toBe('familiar');
-    expect(groupStar(['learning', 'learning'], false).state).toBe('learning');
-  });
-
-  it('carries whether a review is waiting', () => {
-    expect(groupStar(['learning'], true)).toEqual({ state: 'learning', due: true });
-  });
-});
-
-describe('bandProgress', () => {
-  it('rounds down, so only a finished pack reads 100%', () => {
-    expect(bandProgress(128, 597)).toEqual({ share: 0.21, underOne: false, segments: 2 });
-    expect(bandProgress(596, 597)).toEqual({ share: 0.99, underOne: false, segments: 9 });
-    expect(bandProgress(597, 597)).toEqual({ share: 1, underOne: false, segments: 10 });
-  });
-
-  it('never reads as nothing once a word is learned', () => {
-    expect(bandProgress(1, 597)).toEqual({ share: 0, underOne: true, segments: 0 });
-    expect(bandProgress(0, 597).underOne).toBe(false);
-    expect(bandProgress(0, 0).share).toBe(0);
+  it('is nothing for a group without words', () => {
+    expect(learnedShare(0, 0)).toBe(0);
   });
 });
