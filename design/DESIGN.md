@@ -1901,6 +1901,11 @@ one, else on the summary.
 
 ### Learn
 
+> **Redesign (11 December 2026, built; design/REDESIGN-2026-12.md):** Palabras is now Lyra with a line in a bubble, the title
+> with the number of words, the search, and **a row per topic** (icon tile, name, words, percent learned with a bar,
+> chevron) instead of the path below. The part-by-part view stays inside the group screen. The sections below describe the
+> earlier path and are kept for the group screen and the word list until they are rewritten.
+
 The sky (all packs and chapters, by category color), a pack view with its chapters, the word list (virtualized, filter by
 state, search), and the word detail: word, translation, audio, example with audio, state badge, next review date, history of
 answers (date, exercise type, right or wrong).
