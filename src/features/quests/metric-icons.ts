@@ -10,7 +10,7 @@ export const METRIC_ICONS: Record<QuestMetric | AchievementMetric, IconName> = {
   newWords: 'stateLearning',
   statesUp: 'stateFamiliar',
   games: 'target',
-  partsFinished: 'key',
+  partsFinished: 'steps',
   wordsLearned: 'stateMastered',
   wholeParts: 'trophy',
 };

@@ -551,7 +551,7 @@
   "repaso": {
     "complete": "Repaso completo",
     "again": "Repasar otra vez",
-    "practiceNote": "Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.",
+    "practiceNote": "Las palabras que aún no tocaban se practican sin contar para la meta.",
     "emptyTitle": "Nada que repasar",
     "empty": "Cuando aprendas palabras, podrás repasarlas aquí.",
     "row": "Repaso",
@@ -707,7 +707,7 @@
     "achievement": {
       "sessions_one": "Primera sesión",
       "sessions_other": "{{count}} sesiones",
-      "partsFinished_one": "Primera llave",
+      "partsFinished_one": "Primera parte completada",
       "partsFinished_other": "{{count}} partes completadas",
       "streak_one": "Racha de {{count}} día",
       "streak_other": "Racha de {{count}} días",
