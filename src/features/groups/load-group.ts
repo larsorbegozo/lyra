@@ -2,7 +2,8 @@
 
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards } from '@/data/review-repository';
-import { loadCheckWordIds } from '@/data/session-candidates';
+import { loadIntroducedWordIds } from '@/data/learned-words';
+import { listFailedPartIds, loadCheckWordIds, nextPathNode } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
@@ -23,6 +24,8 @@ export interface GroupPart {
   /** How many stars are lit: the words started. */
   lit: number;
   finished: boolean;
+  /** The path's next step is in this part. */
+  next: boolean;
 }
 
 export interface Group {
@@ -43,11 +46,14 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const [{ groups, state }, cards, checks] = await Promise.all([
+  const [{ groups, state }, cards, checks, introduced, failed] = await Promise.all([
     loadPackKeys(db, info.packId),
     listCards(db),
     loadCheckWordIds(db),
+    loadIntroducedWordIds(db, info.packId),
+    listFailedPartIds(db),
   ]);
+  const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
@@ -70,6 +76,7 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       lines: open ? lines : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       finished,
+      next: nextNode?.kind === 'step' && nextNode.partId === id,
     };
   });
 

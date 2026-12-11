@@ -144,7 +144,7 @@ interface ActionProps {
 
 /**
  * What the part in view offers, pinned at the bottom: Repaso of the group for an open part once a word is taught; for a
- * closed one, only that it is closed.
+ * closed one, whether the path reaches it next, with the way to the path.
  */
 function Action({ group, groupId, index }: ActionProps) {
   const { t } = useTranslation();
@@ -161,9 +161,12 @@ function Action({ group, groupId, index }: ActionProps) {
     );
   }
   return (
-    <ThemedText variant="body" color="textMuted" style={styles.centered}>
-      {t('group.closed')}
-    </ThemedText>
+    <>
+      <ThemedText variant="body" color="textMuted" style={styles.centered}>
+        {t(part?.next ? 'group.nextOnPath' : 'group.closed')}
+      </ThemedText>
+      {part?.next && <Button variant="primary" label={t('group.viewPath')} onPress={() => router.navigate('/')} />}
+    </>
   );
 }
 

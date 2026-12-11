@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
+import { partsInTeachingOrder } from '@/core/keys';
 import { createScheduler } from '@/core/learning';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
@@ -22,7 +23,7 @@ jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn(
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
-    router: { push: jest.fn(), back: jest.fn() },
+    router: { push: jest.fn(), back: jest.fn(), navigate: jest.fn() },
     useLocalSearchParams: jest.fn(),
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
     useIsFocused: () => true,
@@ -103,7 +104,7 @@ describe('GroupScreen', () => {
     await next();
     expect(closedPart(2)).toBeOnTheScreen();
     expect(screen.getByText('Las palabras aparecen al abrir la parte.')).toBeOnTheScreen();
-    expect(screen.getByText('Cerrada. Las partes se abren en orden.')).toBeOnTheScreen();
+    expect(screen.getByText('Cerrada. Llegarás a ella por el camino.')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Ver la constelación en grande' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
     expect(screen.queryByRole('progressbar')).toBeNull();
@@ -125,6 +126,19 @@ describe('GroupScreen', () => {
     await renderThemed(<GroupScreen />);
     await screen.findByRole('header', { name: other.title });
     expect(closedPart(1)).toBeOnTheScreen();
+  });
+
+  it('sends a closed part the path reaches next to the path, and says nothing of the others', async () => {
+    const db = await database(other.id);
+    const order = partsInTeachingOrder(pack.groups.map((group) => ({ ...group, suggested: pack.starterGroupIds.includes(group.id) })));
+    const target = other.parts[0]!.id;
+    await learn(db, order.slice(0, order.findIndex((part) => part.id === target)).flatMap((part) => part.wordIds));
+    await renderThemed(<GroupScreen />);
+    expect(await screen.findByText('Es la siguiente en tu camino.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver el camino' }));
+    expect(router.navigate).toHaveBeenCalledWith('/');
+    await next();
+    expect(screen.queryByText('Es la siguiente en tu camino.')).toBeNull();
   });
 
   it('shows the part it is asked to show first', async () => {
