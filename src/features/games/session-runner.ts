@@ -7,6 +7,7 @@ import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
 import { loadCard, loadWordPackInfo, saveAnswer, saveUnratedAnswer } from '@/data/review-repository';
 import { loadReviewNodeWordIds, loadSessionCandidates, loadTaughtWords } from '@/data/session-candidates';
+import type { TaughtWord } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { saveStudySession } from '@/data/study-session-repository';
@@ -45,25 +46,20 @@ export async function planNextSession(db: SqlDatabase, now: Date, size?: number)
   const items = size ?? (await loadSessionSize(db));
   // When the path's next node is a review, Aprender teaches nothing: it is a Repaso of the words that node's parts taught.
   const reviewWordIds = await loadReviewNodeWordIds(db);
-  if (reviewWordIds !== null) return planTaughtReview(db, now, await createScheduler(), reviewWordIds, items);
+  if (reviewWordIds !== null) {
+    const inReview = new Set(reviewWordIds);
+    const taught = (await loadTaughtWords(db, now, null)).filter(({ wordId }) => inReview.has(wordId));
+    return repasoOf(taught, await createScheduler(), now, items);
+  }
   return planSession(await loadSessionCandidates(db, now, items), items);
 }
 
 /**
- * A Repaso over the taught words of one group, of the given words, or of all of them: waiting words first (they are
- * rated, as in Aprender), then the weak ones, the rest unrated (docs/ARCHITECTURE.md, Repaso).
+ * A Repaso of the given taught words: waiting words first (they are rated, as in Aprender), then the weak ones, the rest
+ * unrated (docs/ARCHITECTURE.md, Repaso).
  */
-async function planTaughtReview(
-  db: SqlDatabase,
-  at: Date,
-  scheduler: Scheduler,
-  wordIds: readonly string[] | null,
-  size: number,
-  groupId: string | null = null,
-): Promise<SessionItem[]> {
-  const only = wordIds === null ? null : new Set(wordIds);
-  const taught = (await loadTaughtWords(db, at, groupId)).filter(({ wordId }) => only === null || only.has(wordId));
-  return planRepaso(
+const repasoOf = (taught: readonly TaughtWord[], scheduler: Scheduler, at: Date, size: number): SessionItem[] =>
+  planRepaso(
     taught.map(({ card, ...word }) => ({
       ...word,
       weak: wordState(card) === 'learning',
@@ -71,7 +67,6 @@ async function planTaughtReview(
     })),
     size,
   );
-}
 
 interface RunnerOptions {
   db: SqlDatabase;
@@ -88,7 +83,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
   let startedAt: Date | null = null;
   const planItems = async (plan: SessionPlan, at: Date): Promise<SessionItem[]> => {
     if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
-    return planTaughtReview(db, at, scheduler, null, REPASO_SIZE, plan.groupId);
+    return repasoOf(await loadTaughtWords(db, at, plan.groupId), scheduler, at, REPASO_SIZE);
   };
   return {
     async begin(plan) {
