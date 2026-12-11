@@ -10,6 +10,8 @@ import { ThemeProvider } from '@/ui/theme';
 jest.mock('@/features/onboarding/start-gate', () => ({
   StartGate: ({ children }: { children: React.ReactNode }) => children,
 }));
+// The header reads the learner's profile and streak; its own test covers that.
+jest.mock('./tab-header', () => ({ TabHeader: () => null }));
 
 createI18n('es');
 
