@@ -1,4 +1,4 @@
-import { UNLOCK_SOURCES, canOpen, keyState, starterPartIds } from '@/core/keys';
+import { UNLOCK_SOURCES, keyState, starterPartIds } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
 import type { Placement } from '@/core/placement';
 import { localDateOf } from '@/core/time/local-date';
@@ -126,20 +126,6 @@ export async function loadPackKeys(
 
 export const loadKeyState = async (db: SqlDatabase, packId: string): Promise<KeyState> =>
   (await loadPackKeys(db, packId)).state;
-
-/**
- * Opens a part when the rules allow it and says whether it did. Checked and written in one transaction, so a double tap
- * cannot spend one key twice.
- */
-export async function openPart(db: SqlDatabase, unlock: PartUnlock): Promise<boolean> {
-  let opened = false;
-  await withWriteTransaction(db, async () => {
-    if (!canOpen(await loadKeyState(db, unlock.packId), unlock.partId, unlock.source)) return;
-    await insertPartUnlock(db, unlock);
-    opened = true;
-  });
-  return opened;
-}
 
 /** Adds one unlock per part, each with its own id, otherwise alike. Runs inside the caller's transaction. */
 async function insertUnlocks(

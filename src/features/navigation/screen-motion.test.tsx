@@ -44,7 +44,7 @@ describe('a screen that opens over another', () => {
     expect(screen.queryByText(/other/)).toBeNull();
   });
 
-  it('is replaced at once, as spending a key does', async () => {
+  it('is replaced at once, as a screen opened with replace does', async () => {
     await open();
     await act(async () => router.replace('/third' as Href));
     expect(screen.getByText('third')).toBeTruthy();
@@ -66,6 +66,6 @@ describe('the navigator animation of a screen', () => {
 
   it('is a fade for sheets, the tabs and a screen that takes the place of another', () => {
     for (const name of ['languages', 'edit-profile', '(tabs)']) expect(navigatorAnimation({ name })).toBe('fade');
-    expect(navigatorAnimation({ name: 'keys', params: IN_PLACE })).toBe('fade');
+    expect(navigatorAnimation({ name: 'restoring', params: IN_PLACE })).toBe('fade');
   });
 });

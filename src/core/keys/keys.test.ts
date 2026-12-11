@@ -1,4 +1,4 @@
-import { canOpen, keyState, openableParts, partsInTeachingOrder, recommendedPart, starterPartIds, usableFreePicks } from './keys';
+import { keyState, partsInTeachingOrder, starterPartIds } from './keys';
 import type { PartUnlock, UnlockSource } from './keys';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
@@ -112,10 +112,6 @@ describe('suggested parts, before the learner has chosen', () => {
     expect(state.nextPartIds).toEqual(['a.2', 'c.1', 'd.1']);
     expect(state).toMatchObject({ freePicks: 3, keys: 1, canEarnKey: true });
     expect(state.progress.get('a.1')).toEqual({ done: 8, needed: 8, waiting: 0 });
-    expect(canOpen(state, 'a.1', 'starter')).toBe(true);
-    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
-    expect(canOpen(state, 'a.1', 'key')).toBe(false);
-    expect(canOpen(state, 'a.2', 'key')).toBe(true);
   });
 
   it('stay open when a key is spent', () => {
@@ -144,17 +140,6 @@ describe('suggested parts, before the learner has chosen', () => {
   });
 });
 
-describe('canOpen', () => {
-  const state = keyState(groups, starters, history(new Set(words('a1', 8))));
-
-  it('allows only the next part of a group, with what the source needs', () => {
-    expect(canOpen(state, 'a.2', 'key')).toBe(true);
-    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
-    expect(canOpen(state, 'a.1', 'key')).toBe(false);
-    expect(canOpen(keyState(groups, [], history(new Set())), 'a.1', 'placement')).toBe(false);
-  });
-});
-
 describe('starterPartIds', () => {
   it('opens the next free part of each chosen group, in order, up to the free picks', () => {
     const fresh = keyState(groups, [], history(new Set()));
@@ -168,112 +153,6 @@ describe('starterPartIds', () => {
     expect([...placed.placedPartIds]).toEqual(['a.1']);
     expect(starterPartIds(groups, placed, ['x', 'a', 'b'])).toEqual(['a.2', 'b.1']);
     expect(starterPartIds(groups, keyState(groups, starters, history(new Set())), ['d'])).toEqual([]);
-  });
-});
-
-describe('openableParts', () => {
-  it('offers the first part of a group not opened for a free pick, and the next part of the others for a key', () => {
-    const groupsWithSuggested = groups.map((group) => ({
-      ...group,
-      suggested: group.id === 'a',
-    }));
-    // a.1 is open by suggestion and finished: one key, three free picks.
-    const state = keyState(groupsWithSuggested, [], history(new Set(words('a1', 8))));
-    expect(openableParts(state)).toEqual([
-      { partId: 'a.2', source: 'key' },
-      { partId: 'b.1', source: 'starter' },
-      { partId: 'c.1', source: 'starter' },
-      { partId: 'd.1', source: 'starter' },
-    ]);
-  });
-
-  it('leaves out what needs a key while the learner has none', () => {
-    expect(openableParts(keyState(groups, starters, history(new Set())))).toEqual([]);
-  });
-
-  it('offers every next part for a key once the free picks are used', () => {
-    const state = keyState(groups, starters, history(new Set(words('a1', 8))));
-    expect(openableParts(state)).toEqual([
-      { partId: 'a.2', source: 'key' },
-      { partId: 'd.1', source: 'key' },
-    ]);
-  });
-
-  it('never offers a free pick a second part of a group a free pick opened', () => {
-    const state = keyState(groups, [unlock('a.1', 'starter')], history(new Set()));
-    expect(state.freePicks).toBe(2);
-    expect(openableParts(state)).toEqual([
-      { partId: 'b.1', source: 'starter' },
-      { partId: 'c.1', source: 'starter' },
-      { partId: 'd.1', source: 'starter' },
-    ]);
-    expect(canOpen(state, 'a.2', 'starter')).toBe(false);
-  });
-
-  it('counts only the free picks something can still use', () => {
-    const allSuggested = groups.map((group) => ({ ...group, suggested: true }));
-    // Every first part is open by suggestion: three picks, nothing left for them to open.
-    const state = keyState(allSuggested, [], history(new Set(), '2025-12-31T10:00:00.000Z'));
-    expect(state.freePicks).toBe(3);
-    expect(usableFreePicks(state)).toBe(0);
-    expect(usableFreePicks(keyState(groups, [unlock('a.1', 'starter')], history(new Set())))).toBe(2);
-  });
-});
-
-describe('recommendedPart', () => {
-  const longer = [
-    ...groups,
-    {
-      id: 'e',
-      suggested: false,
-      parts: [
-        { id: 'e.1', wordIds: words('e1', 10) },
-        { id: 'e.2', wordIds: words('e2', 10) },
-      ],
-    },
-  ];
-
-  it('recommends going on in a group whose open parts are all finished', () => {
-    // a.1 and c.1 finished; e.1 open but not finished. a.2 comes first in the pack's order.
-    const learned = new Set([...words('a1', 8), ...words('c1', 8)]);
-    const state = keyState(longer, [...starters, unlock('e.1', 'key')], history(learned));
-    expect(recommendedPart(longer, state)).toEqual({
-      partId: 'a.2',
-      source: 'key',
-    });
-  });
-
-  it('recommends a group not started when no open group is finished', () => {
-    // c.1 finished gives the key, but c has nothing left; a.1 is not finished, so a.2 is not the pick.
-    const state = keyState(longer, starters, history(new Set(words('c1', 8))));
-    expect(recommendedPart(longer, state)).toEqual({
-      partId: 'd.1',
-      source: 'key',
-    });
-  });
-
-  it('recommends a free pick before a key', () => {
-    const groupsWithSuggested = groups.map((group) => ({
-      ...group,
-      suggested: group.id === 'a',
-    }));
-    // a.1 is open by suggestion and finished, so a.2 would be the pick for its key; b.1 is free.
-    const state = keyState(groupsWithSuggested, [], history(new Set(words('a1', 8))));
-    expect(recommendedPart(groupsWithSuggested, state)).toEqual({
-      partId: 'b.1',
-      source: 'starter',
-    });
-  });
-
-  it('recommends the first openable part when nothing else fits, and nothing when nothing can be opened', () => {
-    const started = longer.filter((group) => group.id !== 'd');
-    const learned = new Set([...words('b1', 12), ...words('c1', 8)]);
-    const state = keyState(started, [...starters, unlock('e.1', 'key')], history(learned));
-    expect(recommendedPart(started, state)).toEqual({
-      partId: 'a.2',
-      source: 'key',
-    });
-    expect(recommendedPart(groups, keyState(groups, starters, history(new Set())))).toBeNull();
   });
 });
 

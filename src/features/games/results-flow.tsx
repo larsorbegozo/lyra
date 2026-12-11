@@ -1,11 +1,10 @@
-import { router, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
-import { IN_PLACE } from '@/features/navigation/screen-motion';
 import { ReminderOffer } from '@/features/reminders/reminder-offer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -68,8 +67,6 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
         summary={phase.summary}
         // The reminder is offered on the streak screen when there was one.
         offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}
-        // Onboarding's first session cannot earn one (a word is learned on its second day), and has its own exit.
-        onSpendKey={onContinue === undefined ? () => router.replace({ pathname: '/keys', params: IN_PLACE }) : undefined}
         actions={
           onContinue !== undefined ? (
             <Action>

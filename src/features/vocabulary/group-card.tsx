@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { categoryKeyOf, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -23,16 +22,12 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
   const { started, complete } = tile;
   const look = category[categoryKeyOf(tile.color)];
   const openParts = tile.parts.filter(Boolean).length;
-  const canOpenFirst = openParts === 0 && tile.openable;
-  const canOpenMore = openParts > 0 && tile.openable;
 
   const label = [
     tile.title,
     started && t('words.tile.learnedLabel', { done: tile.learned, total: tile.total }),
     t('words.tile.parts', { open: openParts, count: tile.parts.length }),
     started && tile.due > 0 && t('words.tile.dueLabel', { count: tile.due }),
-    canOpenFirst && t('words.tile.openLabel'),
-    canOpenMore && t('words.tile.openMoreLabel'),
   ]
     .filter(Boolean)
     .join('. ');
@@ -70,26 +65,8 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
             {t('words.tile.due', { count: tile.due })}
           </ThemedText>
         )}
-        {canOpenFirst && (
-          <View style={styles.openMark}>
-            <Icon name="key" color={colors.textMuted} size={size.iconXs} />
-            <ThemedText variant="label" color="textMuted">
-              {t('words.tile.open')}
-            </ThemedText>
-          </View>
-        )}
       </View>
       <View style={styles.pills}>
-        {canOpenMore && (
-          <View
-            style={[
-              styles.keyMark,
-              { width: size.iconMd, height: size.iconMd, borderRadius: radius.pill, backgroundColor: colors.onTile },
-            ]}
-          >
-            <Icon name="key" color={colors.star} size={size.iconXs} />
-          </View>
-        )}
         {tile.parts.map((isOpen, index) => (
           <View
             key={index}
@@ -110,7 +87,5 @@ export function GroupCard({ tile }: { tile: GroupTile }) {
 const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center' },
   words: { flex: 1, gap: space.s1, paddingVertical: space.s3, paddingHorizontal: space.s3 },
-  openMark: { flexDirection: 'row', alignItems: 'center', gap: space.s1 },
   pills: { flexDirection: 'row', alignItems: 'center', gap: space.s1, paddingRight: space.s4 },
-  keyMark: { alignItems: 'center', justifyContent: 'center', marginRight: space.s1 },
 });

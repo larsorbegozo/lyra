@@ -3,17 +3,13 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { PartProgress } from '@/core/keys';
+import type { SessionGains } from '@/core/constellation';
 import { SessionLyra } from '@/features/lyra/session-lyra';
 import type { SessionAnswers } from '@/features/lyra/session-moment';
-import { Button } from '@/ui/button';
-import { Icon } from '@/ui/icon';
 import { NightScreen } from '@/ui/night-screen';
 import { radius, screenGutter, space, stackedFontScale, tabularNumbers, useTheme } from '@/ui/theme';
 import type { Palette } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
-
-import type { SessionSummary } from './session-summary';
 
 interface SessionResultsProps {
   /** "Sesión completa" or "Repaso completo". */
@@ -23,25 +19,22 @@ interface SessionResultsProps {
   /** How the first attempts went, which is what Lyra reacts to. */
   answers: SessionAnswers;
   /** Null when what the session changed could not be read: the summary is then only Lyra. */
-  summary: SessionSummary | null;
+  summary: SessionGains | null;
   /** Something to offer under the stats, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
-  /** Opens the spend-a-key list, offered when the session earned a key. Without it no key is offered. */
-  onSpendKey?: () => void;
   /** The buttons, pinned under the summary. */
   actions: ReactNode;
 }
 
 /**
  * The summary of a session (design/DESIGN.md §14, Session results), a night screen: the gain and Lyra's verdict, the
- * stats as cards, a key if it earned one, and the buttons pinned under it. What is zero is left out.
+ * stats as cards and the buttons pinned under it. What is zero is left out.
  */
-export function SessionResults({ title, note, answers, summary, offer, onSpendKey, actions }: SessionResultsProps) {
+export function SessionResults({ title, note, answers, summary, offer, actions }: SessionResultsProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const newWords = summary?.newWords ?? 0;
   const movedUp = summary?.movedUp ?? 0;
-  const toKey = summary?.toKey ?? null;
   const gain =
     newWords > 0
       ? { count: newWords, label: t('study.newWordsTile', { count: newWords }) }
@@ -65,12 +58,9 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
           </View>
           {/* Centered as one block, so the cards stay right under her line instead of down by the buttons. */}
           <View style={styles.body}>
-            <SessionLyra answers={answers} keysEarned={summary?.keysEarned ?? 0} gain={gain} />
+            <SessionLyra answers={answers} gain={gain} />
             {/* The words that moved up get a card only when the new words took the giant number. */}
-            <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} toKey={toKey} />
-            {summary !== null && summary.keysEarned > 0 && onSpendKey !== undefined && (
-              <KeyEarned count={summary.keysEarned} first={summary.firstKey} onSpendKey={onSpendKey} />
-            )}
+            <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} />
             {offer}
           </View>
         </ScrollView>
@@ -83,13 +73,12 @@ export function SessionResults({ title, note, answers, summary, offer, onSpendKe
 interface StatsProps {
   answers: SessionAnswers;
   movedUp: number;
-  toKey: PartProgress | null;
 }
 
 /**
  * The session's numbers side by side, wrapping rather than splitting a word, and one under the other at large text.
  */
-function Stats({ answers: { total, correct }, movedUp, toKey }: StatsProps) {
+function Stats({ answers: { total, correct }, movedUp }: StatsProps) {
   const { t, i18n } = useTranslation();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
   // Rounded down, so it only reads 100% when nothing was missed.
@@ -114,21 +103,7 @@ function Stats({ answers: { total, correct }, movedUp, toKey }: StatsProps) {
             spoken={`${movedUp} ${t('study.movedUpTile', { count: movedUp })}`}
           />
         )}
-        {toKey !== null && (
-          <StatCard
-            name={t('study.keyStat')}
-            value={t('study.keyStatValue', { done: toKey.done, total: toKey.needed })}
-            ink="starText"
-            spoken={t('group.keyProgress', { done: toKey.done, total: toKey.needed })}
-          />
-        )}
       </View>
-      {toKey !== null && toKey.waiting > 0 && (
-        // Why today's right answers have not moved the key yet (design/DESIGN.md §9, "Why a key has not come").
-        <ThemedText variant="caption" color="textMuted" style={styles.centered}>
-          {t('group.waiting', { count: toKey.waiting })}
-        </ThemedText>
-      )}
     </View>
   );
 }
@@ -154,26 +129,6 @@ function StatCard({ name, value, ink, spoken }: { name: string; value: string; i
   );
 }
 
-/** A key the session earned, and the way to spend it (design/DESIGN.md §9, "Spending a key"). */
-function KeyEarned({ count, first, onSpendKey }: { count: number; first: boolean; onSpendKey: () => void }) {
-  const { t } = useTranslation();
-  const { colors, size } = useTheme();
-  return (
-    <View style={[styles.key, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.keyTitle}>
-        <Icon name="key" color={colors.star} size={size.iconMd} />
-        <ThemedText variant="bodyStrong" color="starText" style={styles.keyTitleText}>
-          {t('study.keyEarned', { count })}
-        </ThemedText>
-      </View>
-      <ThemedText variant="body" color="textMuted">
-        {t(first ? 'study.keyFirstBody' : 'study.keyEarnedBody')}
-      </ThemedText>
-      <Button variant="secondary" label={t('study.useKey')} onPress={onSpendKey} />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
@@ -186,7 +141,4 @@ const styles = StyleSheet.create({
   band: { paddingVertical: space.s1, paddingHorizontal: space.s2 },
   value: { textAlign: 'center', paddingVertical: space.s2, paddingHorizontal: space.s2 },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
-  key: { gap: space.s3, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
-  keyTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
-  keyTitleText: { flex: 1 },
 });

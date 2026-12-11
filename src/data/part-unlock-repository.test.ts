@@ -3,7 +3,7 @@ import { parsePack } from '@/core/packs';
 
 import { importPack } from './import-pack';
 import { migrate } from './migrate';
-import { listUnuploadedPartUnlocks, loadKeyState, openPart, openStarterParts } from './part-unlock-repository';
+import { insertPartUnlock, listUnuploadedPartUnlocks, loadKeyState, openStarterParts } from './part-unlock-repository';
 import { listStartingGroups } from './word-repository';
 import { loadSessionCandidates, loadWaitingWork } from './session-candidates';
 import type { SqlDatabase } from './sql-database';
@@ -65,7 +65,7 @@ const finishedParts = async (db: SqlDatabase) => [...(await loadKeyState(db, PAC
 describe('loadKeyState', () => {
   it('learns a word only from right, rated answers on two different dates', async () => {
     const db = await installed();
-    await openPart(db, unlock('a.1', 'starter'));
+    await insertPartUnlock(db, unlock('a.1', 'starter'));
     for (const id of parts['a.1'].slice(0, 3)) {
       await answer(db, id, '2026-01-01');
       await answer(db, id, '2026-01-03');
@@ -83,16 +83,7 @@ describe('loadKeyState', () => {
   });
 });
 
-describe('openPart', () => {
-  it('stores an unlock the rules allow and refuses the rest', async () => {
-    const db = await installed();
-    expect(await openPart(db, unlock('a.2', 'starter'))).toBe(false);
-    expect(await openPart(db, unlock('a.1', 'starter'))).toBe(true);
-    expect(await openPart(db, unlock('a.2', 'key'))).toBe(false);
-    expect((await listUnuploadedPartUnlocks(db, 10)).map((row) => row.id)).toEqual(['a.1-starter']);
-    expect((await loadKeyState(db, PACK)).nextPartIds).toEqual([`${PACK}/a.2`, `${PACK}/b.1`]);
-  });
-
+describe('opening a part', () => {
   it('teaches the next step of the path once every word of a step has a rated answer', async () => {
     const db = await installed();
     expect(await newIds(db)).toEqual(parts['a.1']);
@@ -106,14 +97,14 @@ describe('openPart', () => {
     // Unrated answers (the placement test) are not studying.
     await answer(db, parts['a.1'][0], '2025-12-30', 1, null);
     await answer(db, parts['a.1'][0], '2025-12-31');
-    expect(await openPart(db, unlock('b.1', 'starter'))).toBe(true);
+    await insertPartUnlock(db, unlock('b.1', 'starter'));
     expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/a.1`, `${PACK}/b.1`]);
   });
 
   it('closes the suggested part nobody chose when the first rated answer came after the pick', async () => {
     const db = await installed();
     await answer(db, parts['a.1'][0], '2025-12-31', 1, null);
-    expect(await openPart(db, unlock('b.1', 'starter'))).toBe(true);
+    await insertPartUnlock(db, unlock('b.1', 'starter'));
     expect([...(await loadKeyState(db, PACK)).openPartIds]).toEqual([`${PACK}/b.1`]);
   });
 });
@@ -179,7 +170,7 @@ describe('loadSessionCandidates: open parts', () => {
 
   it('teaches the first step of the path, not the parts that were opened', async () => {
     const db = await installed();
-    await openPart(db, unlock('b.1', 'starter'));
+    await insertPartUnlock(db, unlock('b.1', 'starter'));
     expect(await newIds(db)).toEqual(parts['a.1']);
     const [first] = (await candidates(db, '2026-01-02T12:00:00.000Z')).newWords;
     expect(first.groupId).toBe(`${PACK}/a`);

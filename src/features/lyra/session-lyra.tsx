@@ -16,7 +16,6 @@ const NUMBER_SCALE_CAP = 1.2;
 
 interface SessionLyraProps {
   answers: SessionAnswers;
-  keysEarned: number;
   /** What the session gained most visibly, drawn big beside her head, or null to show her alone. */
   gain: { count: number; label: string } | null;
 }
@@ -25,10 +24,10 @@ interface SessionLyraProps {
  * The top of a session's results (design/DESIGN.md §14, Session results): the gain as a giant number with Lyra's head
  * just past its corner, then her verdict and one of three lines, picked as the screen appears.
  */
-export function SessionLyra({ answers, keysEarned, gain }: SessionLyraProps) {
+export function SessionLyra({ answers, gain }: SessionLyraProps) {
   const { t, i18n } = useTranslation();
   const [variant] = useState(() => LINES[Math.floor(Math.random() * LINES.length)] ?? 'a');
-  const moment = sessionMoment(answers, keysEarned);
+  const moment = sessionMoment(answers);
   const mascot = <MascotSlot size="lg" avatar pose={SESSION_POSE[moment]} />;
 
   return (
