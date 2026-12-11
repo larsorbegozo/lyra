@@ -1,8 +1,8 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars.
 
+import { loadIntroducedWordIds } from '@/data/learned-words';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards } from '@/data/review-repository';
-import { loadIntroducedWordIds } from '@/data/learned-words';
 import { listFailedPartIds, loadCheckWordIds, nextPathNode } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
@@ -53,9 +53,9 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
     loadIntroducedWordIds(db, info.packId),
     listFailedPartIds(db),
   ]);
-  const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
+  const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);
