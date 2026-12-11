@@ -5,7 +5,7 @@ Comunidad, Bienvenida + login). This file is the spec; `design/DESIGN.md` stays 
 accessibility and everything not changed here, and its 🔒 rules still bind. Where this file and DESIGN.md disagree,
 this file wins and DESIGN.md is updated in the PR that builds the change.
 
-The mockups are in Lars's hands (not in git yet). Every change ships one screen per pull request and passes
+The mockups are in `design/redesign/` (`inicio`, `palabras`, `misiones`, `ligas`, `comunidad`, `bienvenida-login`). Every change ships one screen per pull request and passes
 `design/SHIPPING.md`.
 
 ## Decisions (Lars, 11 December 2026)
