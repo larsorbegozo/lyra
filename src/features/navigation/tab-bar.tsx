@@ -105,7 +105,7 @@ function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
         style={[
           styles.pill,
           { backgroundColor: nightScene.tabBar, borderColor: nightScene.tabBarBorder },
-          { height: size.tabBarHeight, borderRadius: radius.pill },
+          { height: size.tabBarHeight, borderWidth: size.tabBarEdge, borderRadius: radius.pill },
         ]}
       />
       <View
@@ -191,7 +191,7 @@ function TabButton({ tab, index, position, active, onPress }: TabButtonProps) {
         {(lit) => (
           <ThemedText
             variant="tabLabel"
-            color={lit ? (tab.raised ? 'primaryText' : 'text') : restingText}
+            color={lit ? 'text' : restingText}
             numberOfLines={1}
             adjustsFontSizeToFit
             maxFontSizeMultiplier={LABEL_SCALE_CAP}
@@ -252,7 +252,7 @@ function RaisedMark({ tab, active, resting }: MarkProps) {
 const styles = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bar: { position: 'absolute', left: TAB_BAR_SIDE, right: TAB_BAR_SIDE },
-  pill: { position: 'absolute', left: 0, right: 0, bottom: 0, borderWidth: 1.5 },
+  pill: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   // Inside the tab's own box, a little in from its edges, behind the icon and the label.
   mark: { position: 'absolute', top: space.s1, bottom: space.s1, left: space.s1, right: space.s1, borderWidth: 1 },
   tabs: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: space.s1 },
