@@ -80,9 +80,15 @@ and from the answers, and nothing about the path is stored.
   evenly as possible (11 words = 6 and 5, never a step of one). A step always teaches the same new words to everyone.
   A step id is `<part id>#<index>`. About 119 steps for the first pack's 48 parts.
 - **Review nodes.** After every second part (`REVIEW_EVERY_PARTS` = 2) the path holds a review node (`review#<last part
-  id>`). It teaches nothing new: FSRS fills it with the weakest words of the parts just finished. **Not built yet:** a
-  review node is not tracked, so it counts as done once the steps of the parts it reviews are. It never holds the learner
-  back, and it still has to be designed and recorded for real.
+  id>`). It teaches nothing new and **blocks the next step until it is done** (decided by Lars, 11 December 2026; built in
+  #222). It is **done** once a session has begun after the first rated answer of the last word its parts taught
+  (`doneNodeIds`: the session that taught them began earlier, so it never counts; a session of any kind counts, but only
+  a finished one is stored), or when all its parts were placed, since there is nothing to review. It is derived from
+  `review_events` and `study_sessions`, so it needs no table, migration or sync, and a learner who studied before the
+  path existed has their old nodes done at once. **Its session** is a Repaso of the words its parts taught
+  (`reviewWordIds`, planned by `planRepaso` from `planNextSession`): words waiting today first and rated as in Aprender,
+  then the weak ones, the rest unrated. The reviews due of other parts are not mixed in; they return in the sessions of
+  the steps after it. A part without words never holds the path.
 - **Zones.** The path is cut into `ZONE_COUNT` = 3 zones by difficulty: the first parts of every group, the second parts,
   and everything after. A zone is a contiguous slice of the teaching order, so it needs no new data in the pack. A zone
   opens when every part of the one before is completed (D10); the screen shows the opened zones and, past the last one,
@@ -148,9 +154,11 @@ keep them), so no migration was needed. Unlocks name a part by its row id (`<pac
 **Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events. Done
 steps, completed parts and stars come from that and from the cards. Nothing about progress is cached as a source of truth.
 
-**Leftover code from keys** (to remove, tracked in the follow-up PRs): `keyState` and `src/core/keys` still carry the old
-key balance, `freePicks`, `picked`, `pickablePartIds` and `starterPartIds`; `partsFinished` in the quests keeps its old
-name for what is now completed parts.
+**Leftover from keys.** `keyState` lost the key balance, free picks and pickable parts (#221), but the module is still
+called `src/core/keys` (with `KeyState`, `loadPackKeys` and `loadKeyState`), and it still holds the open, finished and
+placed parts the screens read; renaming it is its own change. `partsFinished` in the quests is kept on purpose: it means
+80% of a part's words learned (the first star), which is not the path's "completed" (all its steps done). The path is read
+through `loadPackPath` / `loadFirstPackPath` in `src/data/session-candidates.ts`.
 
 **Practising any word whenever the learner likes** is Repaso (below, after Sessions): a word Aprender would not ask
 today is answered there without a rating, so it is never a shortcut to the path or to Familiar.

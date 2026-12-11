@@ -545,7 +545,7 @@ word's state or a part's medal (below), never a currency.
 - A group is every word of one topic. It is cut into **parts** of about 25%, easiest words first.
 - The path is one road for everyone: **finish a step and the next one opens; know a part well and it earns stars.** A step
   teaches up to 6 new words, each asked in three rounds (§14, Session).
-- Every part has 1 to 4 steps. A review node sits after every second part. The road runs through three **zones** of rising
+- Every part has 1 to 4 steps. A review node sits after every second part: the road stops there until the learner has done a review session. The road runs through three **zones** of rising
   difficulty; the next zone opens when the current one is done.
 - A part has **0 to 3 stars**, a medal that blocks nothing: 1 when most of its words are learned (right on two different
   days), 2 when most are Familiar, 3 when most are Dominada. Stars follow the words and can drop when words are forgotten.
