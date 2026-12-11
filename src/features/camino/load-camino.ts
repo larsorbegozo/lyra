@@ -18,7 +18,7 @@ export async function loadCamino(db: SqlDatabase): Promise<Camino | null> {
   const { groups, learned, nodes, placed, done } = path;
   const parts = new Map<string, PartFacts>(
     groups.flatMap((group) =>
-      group.parts.map((part, index) => [part.id, { groupTitle: group.title, number: index + 1, color: group.color, wordIds: part.wordIds }] as const),
+      group.parts.map((part, index) => [part.id, { groupTitle: group.title, number: index + 1, color: group.color, icon: group.icon, wordIds: part.wordIds }] as const),
     ),
   );
   const states = new Map([...cards].map(([wordId, card]) => [wordId, wordState(card)] as const));
