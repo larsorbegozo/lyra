@@ -7,6 +7,7 @@ import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { loadPackHistory } from '@/data/learned-words';
+import { loadPathPosition } from '@/data/path-position';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { saveSessionSize } from '@/data/settings-repository';
@@ -46,7 +47,7 @@ const result = (wordId: string, correct: boolean): GameResult => ({
 });
 
 /** Plays a whole session: every third word is wrong on the first try and right on the retry. */
-async function play(runner: SessionRunner, clock: { at: Date }, state: SessionState): Promise<number> {
+async function playToEnd(runner: SessionRunner, clock: { at: Date }, state: SessionState): Promise<{ answers: number; end: SessionState }> {
   let answers = 0;
   let current = state;
   while (!isSessionComplete(current)) {
@@ -56,8 +57,11 @@ async function play(runner: SessionRunner, clock: { at: Date }, state: SessionSt
     current = await runner.submit(current, result(item.wordId, correct));
     answers += 1;
   }
-  return answers;
+  return { answers, end: current };
 }
+
+const play = async (runner: SessionRunner, clock: { at: Date }, state: SessionState): Promise<number> =>
+  (await playToEnd(runner, clock, state)).answers;
 
 describe('session runner', () => {
   it('runs a 20-item session: three rounds per new word, retries unrated, and only round 3 schedules a word', async () => {
@@ -208,6 +212,45 @@ describe('session runner', () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
     await runner.finish(await runner.begin({ kind: 'aprender', size: 0 }));
     expect(await listUnuploadedStudySessions(db, 10)).toEqual([]);
+  });
+});
+
+describe('session runner: a review node on the path', () => {
+  /** Finishes sessions, one per step, until the path's next node is a review. Returns what was played. */
+  async function reachReviewNode() {
+    const context = await setUp('2026-02-01T09:00:00.000Z');
+    for (let played = 0; played < 12; played += 1) {
+      if ((await loadPathPosition(context.db))?.nextNode?.kind === 'review') return context;
+      const { end } = await playToEnd(context.runner, context.clock, await context.runner.begin({ kind: 'aprender' }));
+      await context.runner.finish(end);
+      context.clock.at = new Date(context.clock.at.getTime() + 60_000);
+    }
+    throw new Error('the path never reached a review node');
+  }
+
+  it('holds the path until a session reviews what was taught, and then teaches the next step', async () => {
+    const { runner, db, clock } = await reachReviewNode();
+    const position = await loadPathPosition(db);
+    const review = position?.nextNode;
+    if (review?.kind !== 'review') throw new Error('expected a review node');
+    const reviewed = new Set(position!.groups.flatMap((group) => group.parts).filter((part) => review.partIds.includes(part.id)).flatMap((part) => part.wordIds));
+
+    const state = await runner.begin({ kind: 'aprender' });
+    expect(state.queue.length).toBeGreaterThan(0);
+    expect(state.queue.every((item) => item.kind === 'review' && reviewed.has(item.wordId))).toBe(true);
+    // Nothing is done by planning alone: the node waits for a finished session.
+    expect((await loadPathPosition(db))?.nextNode?.id).toBe(review.id);
+
+    await runner.finish((await playToEnd(runner, clock, state)).end);
+    expect((await loadPathPosition(db))?.nextNode?.kind).toBe('step');
+  });
+
+  it('is not done by a session that is left unfinished', async () => {
+    const { runner, db, clock } = await reachReviewNode();
+    const state = await runner.begin({ kind: 'aprender' });
+    clock.at = new Date(clock.at.getTime() + 4000);
+    await runner.submit(state, result(state.queue[0].wordId, true));
+    expect((await loadPathPosition(db))?.nextNode?.kind).toBe('review');
   });
 });
 

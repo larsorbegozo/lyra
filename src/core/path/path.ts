@@ -80,30 +80,44 @@ function stepsToDoByPart(nodes: readonly PathNode[], doneNodeIds: ReadonlySet<st
   return stepsToDo;
 }
 
-/** What the learner's history says about the path: the words taught so far and the parts the placement test skipped. */
+/** What the learner's history says about the path: when each word was taught, the placement, and the latest session. */
 export interface PathHistory {
-  /** Words with at least one rated answer. Placement answers are unrated, so they never count. */
-  introducedWordIds: ReadonlySet<string>;
+  /** Words with at least one rated answer, each with the time of its first one (ISO 8601, UTC). Placement answers are unrated. */
+  introducedAt: ReadonlyMap<string, string>;
   /** Parts opened by the placement test: the learner already knew them, so their steps are skipped. */
   placedPartIds: ReadonlySet<string>;
+  /** When the latest finished session began (ISO 8601, UTC), or null before any. A session of any kind counts. */
+  lastSessionStartedAt: string | null;
+}
+
+/** The words a review node asks about: those its parts teach, leaving out the parts the placement test skipped. */
+export function reviewWordIds(node: ReviewNode, nodes: readonly PathNode[], placedPartIds: ReadonlySet<string>): string[] {
+  return nodes.flatMap((other) =>
+    other.kind === 'step' && node.partIds.includes(other.partId) && !placedPartIds.has(other.partId) ? other.wordIds : [],
+  );
 }
 
 /**
- * The nodes done, read from the answers and nothing else, so it works on every device and for learners who studied
- * before the path existed. A step is done once all its words have a rated answer, or its part was placed. A review node
- * is not tracked yet: it counts as done once the steps of the parts it reviews are, so it never holds the learner back.
+ * The nodes done, read from the answers and the sessions and nothing else, so it works on every device and for learners
+ * who studied before the path existed. A step is done once all its words have a rated answer, or its part was placed.
+ * A review node is done once a session has begun after the last of its words was taught (the session that taught them
+ * began earlier), or when all its parts were placed and there is nothing to review.
  */
-export function doneNodeIds(nodes: readonly PathNode[], { introducedWordIds, placedPartIds }: PathHistory): Set<string> {
+export function doneNodeIds(nodes: readonly PathNode[], { introducedAt, placedPartIds, lastSessionStartedAt }: PathHistory): Set<string> {
   const done = new Set(
     nodes.flatMap((node) =>
-      node.kind === 'step' && (placedPartIds.has(node.partId) || node.wordIds.every((id) => introducedWordIds.has(id)))
-        ? [node.id]
-        : [],
+      node.kind === 'step' && (placedPartIds.has(node.partId) || node.wordIds.every((id) => introducedAt.has(id))) ? [node.id] : [],
     ),
   );
   const stepsToDo = stepsToDoByPart(nodes, done);
   for (const node of nodes) {
-    if (node.kind === 'review' && node.partIds.every((id) => stepsToDo.get(id) === 0)) done.add(node.id);
+    if (node.kind !== 'review') continue;
+    const reviewed = node.partIds.filter((id) => !placedPartIds.has(id));
+    if (reviewed.some((id) => (stepsToDo.get(id) ?? 0) > 0)) continue;
+    // Every word is taught here, so each has its first answer; the node opens when the latest of them was given.
+    const taughtAt = reviewWordIds(node, nodes, placedPartIds).map((id) => introducedAt.get(id) ?? '');
+    const openedAt = taughtAt.reduce((latest, at) => (at > latest ? at : latest), '');
+    if (reviewed.length === 0 || (lastSessionStartedAt !== null && lastSessionStartedAt > openedAt)) done.add(node.id);
   }
   return done;
 }
