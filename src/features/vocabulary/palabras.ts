@@ -2,7 +2,6 @@
 // A word of a closed part is never listed unless the learner has already studied it: it is still reviewed.
 
 import type { StarLook } from '@/core/constellation';
-import { openableParts } from '@/core/keys';
 import type { WordState } from '@/core/learning';
 import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
@@ -31,8 +30,6 @@ export interface GroupTile {
   /** Every word of the group is learned. Learning is never lost for this count, so neither is this. */
   complete: boolean;
   due: number;
-  /** A key or a free pick can open a part of it now. */
-  openable: boolean;
   /** Its node on the path, drawn as a word's star at the group's level. */
   star: StarLook;
 }
@@ -84,7 +81,6 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
   const closed = new Set<string>();
   const groupOf = new Map<string, string>();
   const tiles = packs.flatMap(({ groups, state, learned }) => {
-    const openable = new Set(openableParts(state).map(({ partId }) => partId));
     return groups.map((group): GroupTile => {
       const wordIds = group.parts.flatMap((part) => part.wordIds);
       for (const part of group.parts) {
@@ -105,7 +101,6 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         total: wordIds.length,
         complete: wordIds.length > 0 && learnedCount === wordIds.length,
         due: dueCount,
-        openable: group.parts.some((part) => openable.has(part.id)),
         star: groupStar(
           wordIds.map((id) => stateOf.get(id) ?? 'new'),
           dueCount > 0,

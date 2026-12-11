@@ -67,7 +67,7 @@ describe('ProfileScreen', () => {
 
     it('says nothing about learning before there is a language and an answer', async () => {
       await show({ withPack: true });
-      await screen.findByRole('button', { name: /llaves?$/ });
+      await screen.findByRole('button', { name: /racha$/ });
       expect(screen.queryByText(/Aprendiendo .* desde/)).toBeNull();
     });
   });
@@ -79,8 +79,6 @@ describe('ProfileScreen', () => {
       expect(router.push).toHaveBeenLastCalledWith('/stats');
       await fireEvent.press(screen.getByRole('button', { name: '0 palabras' }));
       expect(router.push).toHaveBeenLastCalledWith('/words');
-      await fireEvent.press(screen.getByRole('button', { name: '0 llaves' }));
-      expect(router.push).toHaveBeenLastCalledWith('/keys');
     });
   });
 

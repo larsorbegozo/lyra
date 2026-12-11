@@ -66,8 +66,8 @@ const MOTIONS = {
 export type ScreenKind = keyof typeof MOTIONS;
 
 /**
- * Set by a screen that opens in the place of the one before it (`router.replace`), such as the group whose part a key
- * just opened: it only fades in, with the screen it replaces still behind it.
+ * Set by a screen that opens in the place of the one before it (such as the restore screen the account opens), so
+ * it only fades in, with the screen it replaces still behind it.
  */
 export const IN_PLACE = { inPlace: '1' } as const;
 

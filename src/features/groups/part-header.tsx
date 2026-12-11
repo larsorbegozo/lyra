@@ -11,7 +11,6 @@ import { StripConstellation } from '@/ui/strip-constellation';
 import { categoryKeyOf, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { KeyProgress } from './key-progress';
 import type { Group, GroupPart } from './load-group';
 
 /** What a group looks like before it has been read: what its tile in Palabras already knows. */
@@ -19,16 +18,17 @@ export type GroupFace = Pick<Group, 'title' | 'color' | 'icon' | 'started'>;
 
 /**
  * The top of a group's screen (design/DESIGN.md §9, "Inside a group, redesigned"): back and the group's icon, its name,
- * the preview of the part in view on a piece of night sky, and how near that part is to its key. It looks like the
+ * the preview of the part in view on a piece of night sky, and whether that part is finished. It looks like the
  * group's tile in Palabras.
  */
 export function PartHeader({ group, groupId, index }: { group: Group; groupId: string; index: number }) {
+  const { t } = useTranslation();
   const part = group.parts[index];
   if (part === undefined) return null;
   return (
     <GroupCard face={group}>
       <Preview group={group} groupId={groupId} index={index} part={part} />
-      {part.open && <PartKey part={part} />}
+      {part.open && part.finished && <ThemedText variant="label">{t('group.finished')}</ThemedText>}
     </GroupCard>
   );
 }
@@ -130,13 +130,6 @@ function Preview({ group, groupId, index, part }: PreviewProps) {
       {sky}
     </PressDown>
   );
-}
-
-/** How near an open part is to its key, or that it is finished. */
-function PartKey({ part }: { part: GroupPart }) {
-  const { t } = useTranslation();
-  if (part.toKey !== null) return <KeyProgress progress={part.toKey} />;
-  return part.finished ? <ThemedText variant="label">{t('group.finished')}</ThemedText> : null;
 }
 
 const styles = StyleSheet.create({

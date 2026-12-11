@@ -1,8 +1,5 @@
-// What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars, how far it is
-// from earning a key, and the part a key could open now.
+// What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars.
 
-import { openableParts } from '@/core/keys';
-import type { OpenablePart, PartProgress } from '@/core/keys';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
@@ -25,8 +22,6 @@ export interface GroupPart {
   lines: [string, string][];
   /** How many stars are lit: the words started. */
   lit: number;
-  /** How far an open part is toward its key, or null when it is closed, finished or can earn none. */
-  toKey: PartProgress | null;
   finished: boolean;
 }
 
@@ -42,11 +37,6 @@ export interface Group {
   parts: GroupPart[];
   /** The part being studied: the first open one not finished, else the last open one, else the first. */
   studying: number;
-  /**
-   * The part that can be opened now, as an index into `parts`, and what opening it spends (a key, or a free pick for a
-   * learner who has one); null when nothing here can be opened.
-   */
-  openable: { index: number; source: OpenablePart['source'] } | null;
 }
 
 /** The group as it is in the database right now, or null when no installed pack has it. */
@@ -63,7 +53,6 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);
-    const progress = state.progress.get(id);
     const finished = state.finishedPartIds.has(id);
     const entries = buildEntries(
       wordIds.flatMap((wordId) => words.get(wordId) ?? []),
@@ -80,15 +69,12 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       stars,
       lines: open ? lines : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
-      toKey: progress !== undefined && !finished && state.canEarnKey ? progress : null,
       finished,
     };
   });
 
   const unfinished = parts.findIndex((part) => part.open && !part.finished);
   const lastOpen = parts.map((part) => part.open).lastIndexOf(true);
-  const next = openableParts(state).find(({ partId }) => parts.some((part) => part.id === partId));
-  const nextIndex = parts.findIndex((part) => part.id === next?.partId);
   return {
     title: info.title,
     color: group.color,
@@ -98,6 +84,5 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
     packVersion: info.packVersion,
     parts,
     studying: unfinished >= 0 ? unfinished : Math.max(0, lastOpen),
-    openable: next === undefined ? null : { index: nextIndex, source: next.source },
   };
 }

@@ -8,7 +8,7 @@ export function rgbOf(hex: string): string {
  * Stops for a radial gradient that goes from `peak` opacity at the center to see-through at the edge along a smootherstep
  * curve, which has no corner at either end: with only two stops the eye sees a ring where the fade starts and another
  * where it ends. The color stays `rgb` all the way, so it never turns gray on the way out. Used for the glow behind Lyra's
- * head (design/DESIGN.md §14, Home) and behind the padlock of a part opening (§9).
+ * head (design/DESIGN.md §14, Home).
  */
 export function fadeStops(
   steps: number,

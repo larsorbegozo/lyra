@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 
-import type { GameResult } from '@/core/learning';
+import { sessionGains } from '@/core/constellation';
+import type { SessionGains } from '@/core/constellation';
+import type { GameResult, WordState } from '@/core/learning';
 import type { Completed } from '@/core/quests';
 import { deferItem, isSessionComplete, startSession } from '@/core/session';
 import type { FinishedSession, SessionState } from '@/core/session';
@@ -11,8 +13,6 @@ import { loadPreferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
-import { loadPartsSky } from '@/features/constellation/load-parts-sky';
-import type { PartsSky } from '@/features/constellation/parts-sky';
 import type { SessionAnswers } from '@/features/lyra/session-moment';
 import { loadCompleted } from '@/features/quests/load-completed';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
@@ -28,8 +28,7 @@ import { planRound } from './plan-round';
 import { GAMES, LISTENING_EXERCISES } from './registry';
 import { openSessionRunner } from './session-runner';
 import type { SessionPlan, SessionRunner } from './session-runner';
-import { focusOnWord, summarizeSession } from './session-summary';
-import type { SessionSummary } from './session-summary';
+import { loadWordStates } from './word-states';
 
 /** Pack words outside the session that games can use as distractors or unrated fillers. */
 const OTHERS_PER_KIND = 40;
@@ -49,7 +48,7 @@ export type StudyPhase =
   | {
       kind: 'results';
       answers: SessionAnswers;
-      summary: SessionSummary | null;
+      summary: SessionGains | null;
       day: DayResult | null;
       practiceOnly: boolean;
       /** The quests and achievements the session completed. Null until worked out, or when it could not be. */
@@ -88,19 +87,19 @@ interface Live {
   firstAnswers: Map<string, boolean>;
   /** The words whose answer is practice only: stored without a rating, so it moves nothing (Repaso). */
   practiceOnly: Set<string>;
-  /** The open parts as the session found them, for the results screen to show what the session changed. */
-  skyBefore: PartsSky | null;
+  /** The words' states as the session found them, for the results screen to show what the session changed. */
+  statesBefore: ReadonlyMap<string, WordState> | null;
   /** Answers are saved one after another, in the order they were given. */
   saving: Promise<void>;
   roundNumber: number;
 }
 
-/** The sky only decorates the results, so a sky that cannot be read costs the results their constellation, not the session. */
-async function readSky(db: SqlDatabase): Promise<PartsSky | null> {
+/** The states only decorate the results, so ones that cannot be read cost the results their summary, not the session. */
+async function readStates(db: SqlDatabase): Promise<ReadonlyMap<string, WordState> | null> {
   try {
-    return await loadPartsSky(db, new Date());
+    return await loadWordStates(db, new Date());
   } catch (error) {
-    console.error('The sky could not be read for the results.', error);
+    console.error('The word states could not be read for the results.', error);
     return null;
   }
 }
@@ -156,7 +155,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     listening: true,
     firstAnswers: new Map(),
     practiceOnly: new Set(),
-    skyBefore: null,
+    statesBefore: null,
     saving: Promise.resolve(),
     roundNumber: 0,
   });
@@ -179,17 +178,15 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
       console.error('The finished session could not be recorded.', error);
     }
     const asked = [...state.firstAnswers.keys()];
-    // The day it counted for, the sky and the quests it completed do not depend on each other, so they are worked out
+    // The day it counted for, the states and the quests it completed do not depend on each other, so they are worked out
     // together. A screen of its own comes before the summary when a session completed something.
-    const [day, read, completed] = await Promise.all([
+    const [day, statesAfter, completed] = await Promise.all([
       recorded === null ? null : dayWithin(db, recorded),
-      state.skyBefore === null ? null : readSky(db),
+      state.statesBefore === null ? null : readStates(db),
       recorded === null ? null : completedWithin(db, recorded),
     ]);
-    // A Repaso has no part being studied: with nothing brightened, it shows the part of the first word it asked.
-    const skyAfter = read !== null && plan.kind === 'repaso' ? focusOnWord(read, asked[0]) : read;
     const summary =
-      state.skyBefore === null || skyAfter === null ? null : summarizeSession(state.skyBefore, skyAfter, asked);
+      state.statesBefore === null || statesAfter === null ? null : sessionGains(state.statesBefore, statesAfter, asked);
     const results: StudyPhase = {
       kind: 'results',
       answers: { total: asked.length, correct: [...state.firstAnswers.values()].filter(Boolean).length },
@@ -204,7 +201,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();
-  }, [db, plan]);
+  }, [db]);
 
   const advance = useCallback(() => {
     const state = live.current;
@@ -253,7 +250,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated' && item.round === undefined).map((item) => item.wordId));
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
-    state.skyBefore = await readSky(db);
+    state.statesBefore = await readStates(db);
     // A session reached without passing Home still has its results' history worked out while it is played.
     warmQuestHistory(db);
     setSession(next);
