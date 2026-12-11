@@ -18,8 +18,6 @@ const REMINDER_OFFER_KEY = 'reminder_offer_seen_at';
 const OFF = 'off';
 const START_LEVEL_KEY = 'start_level';
 const PLACEMENT_OFFER_KEY = 'placement_offer_seen_at';
-const KEYS_SEEN_KEY = 'keys_seen_earned';
-const KEY_NOTICE_KEY = 'key_notice_hidden_earned';
 const PROFILE_NAME_KEY = 'profile_name';
 const PROFILE_AVATAR_KEY = 'profile_avatar';
 const PROFILE_PHOTO_KEY = 'profile_photo';
@@ -157,31 +155,6 @@ export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
 
 export const savePreference = (db: SqlDatabase, name: keyof Preferences, on: boolean, now: Date): Promise<void> =>
   write(db, PREFERENCE_KEYS[name], on ? 'on' : OFF, now);
-
-/**
- * How many keys had ever been earned when the learner last opened the spend-a-key list (`seen`) and last hid the key
- * notice (`hidden`), so Home can tell a key not yet looked at (design/DESIGN.md §9, Making keys visible). 0 until then.
- */
-export interface KeyMarks {
-  seen: number;
-  hidden: number;
-}
-
-const count = (stored: string | undefined): number => {
-  const value = Number(stored);
-  return Number.isInteger(value) && value >= 0 ? value : 0;
-};
-
-export async function loadKeyMarks(db: SqlDatabase): Promise<KeyMarks> {
-  const [seen, hidden] = await Promise.all([read(db, KEYS_SEEN_KEY), read(db, KEY_NOTICE_KEY)]);
-  return { seen: count(seen), hidden: count(hidden) };
-}
-
-export const saveKeysSeen = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
-  write(db, KEYS_SEEN_KEY, String(earned), now);
-
-export const saveKeyNoticeHidden = (db: SqlDatabase, earned: number, now: Date): Promise<void> =>
-  write(db, KEY_NOTICE_KEY, String(earned), now);
 
 /**
  * The learner's avatar: their initial drawn in stars (`auto`), their own photo (`photo`, which reads as `auto` while the
