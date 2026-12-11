@@ -25,7 +25,7 @@ The mockups are in `design/redesign/` (`inicio`, `palabras`, `misiones`, `ligas`
   painted once (nothing animates but the existing star twinkle budget, §6). Colors come from theme tokens; the pixel-art
   look is in the shapes, not in new literal colors.
 - **Header** on all five tabs, same height and position: avatar (opens Perfil) with the learner's name and a chevron
-  (opens the language menu, §14), the streak chip, and a settings gear (opens Ajustes). No balance chip (decision 1).
+  (what it opens is not decided; the mockup does not say, and today's language menu is §14), the streak chip, and a settings gear (opens Ajustes). No balance chip (decision 1).
   Today the header differs per tab; this makes it one component.
 - **Lyra on every tab.** A pose per tab on a grassy ledge at the top, with a speech bubble in Lyra's voice (§8) on
   Inicio, Palabras and Misiones; Ligas and Comunidad show her next to a banner / resting, with the tab title and a
