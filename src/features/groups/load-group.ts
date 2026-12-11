@@ -44,9 +44,8 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const failed = await listFailedPartIds(db);
   const [{ groups, state, nextNode }, cards, checks] = await Promise.all([
-    loadPackPath(db, info.packId, failed),
+    listFailedPartIds(db).then((failed) => loadPackPath(db, info.packId, failed)),
     listCards(db),
     loadCheckWordIds(db),
   ]);
