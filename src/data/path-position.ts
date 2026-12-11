@@ -1,9 +1,7 @@
 import type { PathNode } from '@/core/path';
 
-import { loadPackKeys } from './part-unlock-repository';
 import type { TitledGroup } from './part-unlock-repository';
-import { loadIntroducedWordIds } from './learned-words';
-import { listFailedPartIds, nextPathNode } from './session-candidates';
+import { listFailedPartIds, loadPackPath } from './session-candidates';
 import type { SqlDatabase } from './sql-database';
 import { listPackLanguages } from './word-repository';
 
@@ -13,8 +11,8 @@ import { listPackLanguages } from './word-repository';
 export async function loadPathPosition(db: SqlDatabase): Promise<{ nextNode: PathNode | null; groups: TitledGroup[] } | null> {
   const failed = await listFailedPartIds(db);
   for (const { packId } of await listPackLanguages(db)) {
-    const [{ groups, state }, introduced] = await Promise.all([loadPackKeys(db, packId), loadIntroducedWordIds(db, packId)]);
-    if (groups.length > 0) return { nextNode: nextPathNode(groups, state.placedPartIds, introduced, failed), groups };
+    const { groups, nextNode } = await loadPackPath(db, packId, failed);
+    if (groups.length > 0) return { nextNode, groups };
   }
   return null;
 }

@@ -1,5 +1,4 @@
 export {
-  FREE_PICKS,
   LEARNED_DATES,
   UNLOCK_SOURCES,
   keyState,

@@ -1,5 +1,6 @@
-// Which parts of a pack's word groups are open and what the learner can open next (docs/ARCHITECTURE.md, Word groups and
-// keys). Everything here is derived from the unlocks and the learned words; no balance is ever stored.
+// Which parts of a pack's word groups are open, finished and placed, and how the groups are put in teaching order
+// (docs/ARCHITECTURE.md, Word groups and the path). Derived from the unlocks and the learned words; nothing is stored.
+// The name is a leftover from the keys this module once counted; `src/core/path` is where the learner's way lives now.
 
 import { compareText } from '../text/compare';
 
@@ -26,8 +27,6 @@ export interface GroupParts {
   parts: readonly { id: string; wordIds: readonly string[] }[];
 }
 
-/** The groups a learner opens without a key. */
-export const FREE_PICKS = 3;
 /** A word is learned once it has been answered right on this many different local dates. */
 export const LEARNED_DATES = 2;
 /** The share of a part's words that must be learned to finish it: four in five, rounded up. */
@@ -49,21 +48,8 @@ export interface KeyState {
   /** How far each open part is toward finishing: its learned words, out of those it needs. */
   progress: ReadonlyMap<string, PartProgress>;
   finishedPartIds: ReadonlySet<string>;
-  /** The next locked part of each group that has one: what a key can open. */
-  nextPartIds: readonly string[];
-  /**
-   * What a free pick can open: the next part with nothing stored of each group no free pick has opened a part of. A free
-   * pick picks a group, so it never opens a second part of one.
-   */
-  pickablePartIds: readonly string[];
-  freePicks: number;
-  /** Whether a free pick has been used: onboarding's choice is then made. */
-  picked: boolean;
   /** The parts the placement test opened: their words are checked rather than taught. */
   placedPartIds: ReadonlySet<string>;
-  keys: number;
-  /** Whether finishing one more part would give a key: never when there is already one for every closed part. */
-  canEarnKey: boolean;
 }
 
 /**
@@ -84,7 +70,7 @@ export function learnedDates(
   return learnedOn;
 }
 
-/** What the learner's answers in a pack say for the keys. */
+/** What the learner's answers in a pack say about its parts. */
 export interface PackHistory {
   /** The words learned: answered right on LEARNED_DATES local dates. */
   learned: ReadonlySet<string>;
@@ -104,10 +90,10 @@ export function keyState(
   const oldestFirst = [...unlocks].sort((a, b) => compareText(a.unlockedAt, b.unlockedAt) || compareText(a.id, b.id));
   for (const { partId, source } of oldestFirst) if (!openedBy.has(partId)) openedBy.set(partId, source);
 
-  // Until the learner has chosen where to start (free picks, or the placement test), the first part of each suggested
-  // group is open, so there is something to learn. A key does not choose, so spending one closes none of these. Once
-  // they choose, these stay open only for a learner who studied before choosing (one who finished onboarding before the
-  // chooser existed), so a free pick never closes what they were studying.
+  // Until the learner has chosen where to start (a `starter` row from before the path, or the placement test), the first
+  // part of each suggested group is open, so there is something to learn. A `key` row does not choose, so it closes none
+  // of these. Once they choose, these stay open only for a learner who studied before choosing, so choosing never closes
+  // what they were studying.
   const chosenAt = oldestFirst.find(({ source }) => source !== 'key')?.unlockedAt ?? null;
   const chosen = chosenAt !== null;
   const studiedFirst = firstAnsweredAt !== null && chosenAt !== null && firstAnsweredAt < chosenAt;
@@ -134,27 +120,12 @@ export function keyState(
     ]),
   );
   const finished = [...progress].flatMap(([id, { done, needed }]) => (done >= needed ? [id] : []));
-  const opened = (source: UnlockSource) => open.filter((part) => openedBy.get(part.id) === source).length;
-  const locked = parts.length - open.length;
-  const firstOfEachGroup = (wanted: (id: string) => boolean, from = groups) =>
-    from.flatMap((group) => group.parts.find((part) => wanted(part.id))?.id ?? []);
-  const notPicked = groups.filter((group) => !group.parts.some((part) => openedBy.get(part.id) === 'starter'));
-  const pickablePartIds = firstOfEachGroup((id) => !openedBy.has(id), notPicked);
-
-  // No spare keys: never more than there are parts left to open.
-  const keys = Math.max(0, Math.min(finished.length - opened('key'), locked));
 
   return {
     openPartIds: new Set(progress.keys()),
     progress,
     finishedPartIds: new Set(finished),
-    nextPartIds: firstOfEachGroup((id) => !isOpen(id)),
-    pickablePartIds,
-    freePicks: Math.max(0, Math.min(FREE_PICKS - opened('starter'), pickablePartIds.length)),
-    picked: opened('starter') > 0,
     placedPartIds: new Set(open.flatMap((part) => (openedBy.get(part.id) === 'placement' ? [part.id] : []))),
-    keys,
-    canEarnKey: keys < locked,
   };
 }
 
