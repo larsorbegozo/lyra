@@ -999,6 +999,9 @@ to the groups.
   icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
   reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
+- **Night pill** (11 December 2026, built with the scene): the pill is opaque violet (`nightScene.tabBar`) with a 1.5dp lilac edge
+  and no shadow. The tab in view has a rounded mark behind its icon and label (`nightScene.tabActive`, a lilac edge), a layer
+  that fades in whole, with the icon filled and the label in `text`. Inicio's raised circle is unchanged.
 - **Night tabs** (11 December 2026, design/REDESIGN-2026-12.md): the five tabs are night screens in both schemes, so the
   pill is always the dark one. A screen opened over the tabs hides it as before.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
