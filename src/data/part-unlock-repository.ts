@@ -1,9 +1,7 @@
-import { UNLOCK_SOURCES, keyState, starterPartIds } from '@/core/keys';
+import { UNLOCK_SOURCES, keyState } from '@/core/keys';
 import type { GroupParts, KeyState, PartUnlock } from '@/core/keys';
 import type { Placement } from '@/core/placement';
-import { localDateOf } from '@/core/time/local-date';
 
-import { getDeviceId } from './device';
 import { loadPackHistory } from './learned-words';
 import { newId } from './new-id';
 import { insertPlacement } from './placement-repository';
@@ -136,30 +134,6 @@ async function insertUnlocks(
   for (const partId of partIds) {
     await insertPartUnlock(db, { ...shared, id: await newId(db, new Date(shared.unlockedAt)), partId });
   }
-}
-
-/**
- * Opens the next part of each chosen group with a free pick (`starter`), checked and written in one transaction. Does
- * nothing once a free pick was used for this pack, so running it again is harmless (`starterPartIds` has the rules).
- */
-export async function openStarterParts(
-  db: SqlDatabase,
-  choice: { packId: string; packVersion: number; groupIds: readonly string[] },
-  now: Date,
-): Promise<void> {
-  await withWriteTransaction(db, async () => {
-    const { groups, state } = await loadPackKeys(db, choice.packId);
-    if (state.picked) return;
-    const shared = {
-      packId: choice.packId,
-      packVersion: choice.packVersion,
-      source: 'starter' as const,
-      unlockedAt: now.toISOString(),
-      localDate: localDateOf(now),
-      deviceId: await getDeviceId(db, now),
-    };
-    await insertUnlocks(db, shared, starterPartIds(groups, state, choice.groupIds));
-  });
 }
 
 /**

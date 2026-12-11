@@ -50,16 +50,7 @@
     "finish": "Empezar",
     "saveFailed": "No se pudo guardar. Inténtalo otra vez.",
     "notNow": "Ahora no",
-    "done": "Listo",
-    "groupsTitle": "¿Con qué grupos empiezas?",
-    "groupsIntro_one": "Elige {{count}} grupo de palabras. Abrirás más con llaves, que se ganan aprendiendo.",
-    "groupsIntro_other": "Elige {{count}} grupos de palabras. Abrirás más con llaves, que se ganan aprendiendo.",
-    "groupsStart_one": "Empezar con este",
-    "groupsStart_other": "Empezar con estos {{count}}",
-    "groupsFull_one": "Ya tienes {{count}}. Quítalo para elegir otro.",
-    "groupsFull_other": "Ya tienes {{count}}. Quita uno para elegir otro.",
-    "groupsTooFew_one": "Elige {{count}} grupo para seguir.",
-    "groupsTooFew_other": "Elige {{count}} grupos para seguir."
+    "done": "Listo"
   },
   "app": {
     "tagline": "Aprende vocabulario jugando"
@@ -357,8 +348,8 @@
     "opened_one": "Hemos abierto 1 parte que parece que ya sabes.",
     "opened_other": "Hemos abierto {{count}} partes que parece que ya sabes.",
     "nothingNew": "Ya tenías abierto todo lo que la prueba habría abierto.",
-    "toCheck_one": "Comprobaremos {{count}} palabra en tus sesiones. Así también ganas llaves.",
-    "toCheck_other": "Comprobaremos {{count}} palabras poco a poco en tus sesiones. Así también ganas llaves.",
+    "toCheck_one": "Comprobaremos {{count}} palabra en tus sesiones.",
+    "toCheck_other": "Comprobaremos {{count}} palabras poco a poco en tus sesiones.",
     "continue": "Seguir"
   },
   "level": {

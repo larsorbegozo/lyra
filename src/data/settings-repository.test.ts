@@ -7,11 +7,9 @@ import {
   PROFILE_NAME_MAX,
   saveProfile,
   loadSessionSize,
-  loadStartingGroupIds,
   loadThemeChoice,
   savePreference,
   saveSessionSize,
-  saveStartingGroupIds,
   saveThemeChoice,
   loadQuestsSeen,
   saveQuestsSeen,
@@ -63,27 +61,6 @@ describe('theme choice', () => {
       `INSERT INTO local_settings (key, value, updated_at) VALUES ('theme', 'sepia', '2026-01-01T00:00:00.000Z')`,
     );
     expect(await loadThemeChoice(db)).toBe('system');
-  });
-});
-
-describe('starting groups draft', () => {
-  it('is null before choosing and keeps the latest choice', async () => {
-    const db = await database();
-    expect(await loadStartingGroupIds(db)).toBeNull();
-    await saveStartingGroupIds(db, ['en:es/a', 'en:es/b'], now);
-    expect(await loadStartingGroupIds(db)).toEqual(['en:es/a', 'en:es/b']);
-  });
-
-  it('reads a stored value that is not a list of ids as no choice', async () => {
-    const db = await database();
-    for (const value of ['nope', '[1, 2]', '{"a": 1}']) {
-      await db.runAsync(
-        `INSERT INTO local_settings (key, value, updated_at) VALUES ('starting_group_ids', ?, '2026-01-01T00:00:00.000Z')
-         ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
-        [value],
-      );
-      expect(await loadStartingGroupIds(db)).toBeNull();
-    }
   });
 });
 

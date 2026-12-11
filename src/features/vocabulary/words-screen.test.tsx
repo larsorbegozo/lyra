@@ -6,8 +6,6 @@ import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
-import { listPackLanguages } from '@/data/word-repository';
-import { openStarterParts } from '@/data/part-unlock-repository';
 import { openSessionRunner } from '@/features/games/session-runner';
 import { FIRST_LESSON_PART, firstTaughtWord } from '@/features/games/test-first-lesson';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -40,12 +38,6 @@ async function database(install: boolean): Promise<{ db: SqlDatabase; learned: s
   await migrate(db);
   if (!install) return { db, learned: '' };
   await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
-  const [pack] = await listPackLanguages(db);
-  await openStarterParts(
-    db,
-    { packId: pack!.packId, packVersion: pack!.packVersion, groupIds: [`${pack!.packId}/${starter}`] },
-    new Date(),
-  );
   const runner = await openSessionRunner({ db, now: () => new Date() });
   // One new word is asked in three rounds; the last one gives it its card.
   let state = await runner.begin({ kind: 'aprender', size: 3 });

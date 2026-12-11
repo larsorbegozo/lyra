@@ -33,7 +33,6 @@ export function ChoiceList<Value extends string>({ options, value, onChange, acc
       {options.map((option) => (
         <ChoiceCard
           key={option.value}
-          role="radio"
           option={option}
           selected={option.value === value}
           onPress={() => onChange(option.value)}
@@ -43,50 +42,18 @@ export function ChoiceList<Value extends string>({ options, value, onChange, acc
   );
 }
 
-interface MultiChoiceListProps<Value extends string> {
-  options: readonly ChoiceOption<Value>[];
-  /** The chosen values, in the order they were chosen. */
-  value: readonly Value[];
-  /** Pressing a card that is chosen unchooses it; pressing one that is not chooses it. */
-  onToggle: (value: Value) => void;
-  accessibilityLabel: string;
-}
-
-/** `ChoiceList` for choosing several: the same cards, each a checkbox. */
-export function MultiChoiceList<Value extends string>({
-  options,
-  value,
-  onToggle,
-  accessibilityLabel,
-}: MultiChoiceListProps<Value>) {
-  return (
-    <View accessibilityLabel={accessibilityLabel} style={styles.list}>
-      {options.map((option) => (
-        <ChoiceCard
-          key={option.value}
-          role="checkbox"
-          option={option}
-          selected={value.includes(option.value)}
-          onPress={() => onToggle(option.value)}
-        />
-      ))}
-    </View>
-  );
-}
-
 interface ChoiceCardProps {
-  role: 'radio' | 'checkbox';
   option: Omit<ChoiceOption<string>, 'value'>;
   selected: boolean;
   onPress: () => void;
 }
 
-function ChoiceCard({ role, option, selected, onPress }: ChoiceCardProps) {
+function ChoiceCard({ option, selected, onPress }: ChoiceCardProps) {
   const { colors, radius, size } = useTheme();
   return (
     <PressDown
       onPress={onPress}
-      accessibilityRole={role}
+      accessibilityRole="radio"
       accessibilityLabel={[option.badge, option.label, option.description].filter(Boolean).join('. ')}
       accessibilityState={{ checked: selected }}
       surfaceStyle={() => [

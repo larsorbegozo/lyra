@@ -159,17 +159,6 @@ export function keyState(
 }
 
 /**
- * The parts the free picks open for these groups, in the order chosen: the next part still free to pick in each, as many
- * as there are free picks. A group with nothing left to pick, or unknown, opens none.
- */
-export function starterPartIds(groups: readonly GroupParts[], state: KeyState, groupIds: readonly string[]): string[] {
-  const pickable = new Set(state.pickablePartIds);
-  return groupIds
-    .flatMap((groupId) => groups.find((group) => group.id === groupId)?.parts.find((part) => pickable.has(part.id))?.id ?? [])
-    .slice(0, state.freePicks);
-}
-
-/**
  * The parts of every group in teaching order: every group's first part, the groups the pack suggests first and then the
  * pack's order, then the second parts, and so on. The path and the placement test go through them in this order.
  */

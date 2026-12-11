@@ -7,7 +7,7 @@ import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { loadPackHistory } from '@/data/learned-words';
-import { loadPackKeys, openStarterParts } from '@/data/part-unlock-repository';
+import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { saveSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -162,9 +162,8 @@ describe('session runner', () => {
   it('runs a placed session: checks and new words rated like any answer, and cards equal to a replay', async () => {
     const { runner, db, clock } = await setUp('2026-02-01T09:00:00.000Z');
     const pack = await loadPlacementPack(db);
-    // As onboarding does: the test opens the parts below the learner, then they choose groups to go on with.
+    // As onboarding does: the test opens the parts below the learner.
     await recordPlacement(db, pack, 5, clock.at);
-    await openStarterParts(db, { ...pack, groupIds: BUNDLED_PACKS[0]!.starterGroupIds.map((id) => `${pack.packId}/${id}`) }, clock.at);
 
     const state = await runner.begin({ kind: 'aprender', size: 8 });
     expect(state.queue.map((item) => item.kind)).toEqual(['check', 'check', 'check', 'check', 'new', 'new', 'new']);

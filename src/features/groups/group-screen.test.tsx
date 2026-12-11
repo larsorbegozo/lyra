@@ -7,7 +7,6 @@ import { createScheduler } from '@/core/learning';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { openStarterParts } from '@/data/part-unlock-repository';
 import { saveCard } from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
@@ -167,7 +166,6 @@ describe('GroupScreen', () => {
   });
   it('offers a Repaso of the group once one of its words is taught, and not before', async () => {
     const db = await database();
-    await openStarterParts(db, { packId, packVersion: pack.version, groupIds: [`${packId}/${suggested.id}`] }, new Date());
     await renderThemed(<GroupScreen />);
     expect(await loaded()).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
