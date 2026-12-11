@@ -999,8 +999,8 @@ to the groups.
   icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
   reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
-- **Home and night screens:** on Inicio the pill follows the theme: the dark pill in dark mode, the light pill in light mode.
-  On night screens it is not shown.
+- **Night tabs** (11 December 2026, design/REDESIGN-2026-12.md): the five tabs are night screens in both schemes, so the
+  pill is always the dark one. A screen opened over the tabs hides it as before.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
   truncates: it shrinks if it must, and for now follows the system font size up to 1.15 only (open, §16).
 - **Keyboard:** the pill leaves while the keyboard is up (the search field on Palabras).

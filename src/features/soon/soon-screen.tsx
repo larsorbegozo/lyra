@@ -2,11 +2,11 @@ import { Blur, Canvas, Group, RoundedRect } from '@shopify/react-native-skia';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/ui/icon';
 import { ScreenHeader } from '@/ui/screen-header';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
+import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -57,10 +57,10 @@ function Sketch({ feature }: { feature: SoonFeature }) {
 function SoonScreen({ feature }: { feature: SoonFeature }) {
   const { t } = useTranslation();
   const { colors, elevation, radius, size } = useTheme();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useTabHeaderHeight();
   const clearance = useTabBarClearance();
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { paddingTop: headerHeight }]}>
       <ScreenHeader title={t(`tabs.${feature}`)} />
       <View style={[styles.body, { marginBottom: clearance }]}>
         <Sketch feature={feature} />

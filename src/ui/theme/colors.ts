@@ -138,6 +138,25 @@ export const horizon = {
 } as const satisfies Record<ColorScheme, { colors: readonly string[]; positions: readonly number[] }>;
 
 /**
+ * The night scene behind the five tabs (design/REDESIGN-2026-12.md): a violet sky with a moon, three ridges and pines. It
+ * is night in both schemes, so these are fixed values. The ground fades into the dark `background`, which the tab bar
+ * also fades into. Decoration only: no text is set on the ridges or pines, so no contrast pair is declared.
+ */
+export const nightScene = {
+  skyTop: '#1B1245',
+  skyMiddle: '#34207F',
+  skyHorizon: '#5E37BD',
+  moon: '#F7DCCB',
+  moonGlow: 'rgba(247, 220, 203, 0.16)',
+  ridgeFar: '#4A2D9E',
+  ridgeMiddle: '#37217F',
+  ridgeNear: '#27175F',
+  pine: '#190F46',
+  /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
+  groundClear: 'rgba(18, 16, 39, 0)',
+} as const;
+
+/**
  * The half width of the horizon's ellipse, in screen widths. Wide, so it curves gently: a tighter curve brings the light
  * up under the words at the screen's sides (`contrast.test.ts` checks them).
  */
