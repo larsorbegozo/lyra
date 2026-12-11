@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { estimateSessionMinutes, SESSION_SIZES } from '@/core/session';
 import type { SessionSize, StartLevel } from '@/core/session';
-import type { StartingGroup } from '@/data/word-repository';
-import { ChoiceList, MultiChoiceList } from '@/ui/choice-list';
+import { ChoiceList } from '@/ui/choice-list';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -39,39 +38,6 @@ export function LevelChoice({ language, value, onChange }: LevelChoiceProps) {
         value={value}
         onChange={onChange}
         accessibilityLabel={t('onboarding.levelTitle')}
-      />
-    </>
-  );
-}
-
-interface GroupsChoiceProps {
-  groups: readonly StartingGroup[];
-  /** How many to choose. */
-  count: number;
-  value: readonly string[];
-  onToggle: (groupId: string) => void;
-}
-
-/** Where to start (design/DESIGN.md §9): every group with its subtitle, and no word counts. */
-export function GroupsChoice({ groups, count, value, onToggle }: GroupsChoiceProps) {
-  const { t } = useTranslation();
-  return (
-    <>
-      <ThemedText variant="title" accessibilityRole="header">
-        {t('onboarding.groupsTitle')}
-      </ThemedText>
-      <ThemedText variant="body" color="textMuted">
-        {t('onboarding.groupsIntro', { count })}
-      </ThemedText>
-      <MultiChoiceList
-        options={groups.map((group) => ({
-          value: group.id,
-          label: group.title,
-          ...(group.subtitle === null ? {} : { description: group.subtitle }),
-        }))}
-        value={value}
-        onToggle={onToggle}
-        accessibilityLabel={t('onboarding.groupsTitle')}
       />
     </>
   );

@@ -1,4 +1,4 @@
-import { keyState, partsInTeachingOrder, starterPartIds } from './keys';
+import { keyState, partsInTeachingOrder } from './keys';
 import type { PartUnlock, UnlockSource } from './keys';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
@@ -137,22 +137,6 @@ describe('suggested parts, before the learner has chosen', () => {
       const state = keyState(suggested, [unlock('c.1', source)], history(new Set()));
       expect([...state.openPartIds]).toEqual(['c.1']);
     }
-  });
-});
-
-describe('starterPartIds', () => {
-  it('opens the next free part of each chosen group, in order, up to the free picks', () => {
-    const fresh = keyState(groups, [], history(new Set()));
-    expect(fresh.picked).toBe(false);
-    expect(starterPartIds(groups, fresh, ['d', 'a', 'b', 'c'])).toEqual(['d.1', 'a.1', 'b.1']);
-  });
-
-  it('skips a group it does not know or has nothing to pick, and opens none once the picks are used', () => {
-    const placed = keyState(groups, [unlock('a.1', 'placement')], history(new Set()));
-    expect(placed.picked).toBe(false);
-    expect([...placed.placedPartIds]).toEqual(['a.1']);
-    expect(starterPartIds(groups, placed, ['x', 'a', 'b'])).toEqual(['a.2', 'b.1']);
-    expect(starterPartIds(groups, keyState(groups, starters, history(new Set())), ['d'])).toEqual([]);
   });
 });
 
