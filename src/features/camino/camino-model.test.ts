@@ -30,7 +30,7 @@ const build = (introduced: string[], placed: string[] = [], zones = ZONE_COUNT) 
 };
 
 describe('buildCamino', () => {
-  it('cuts the path into one slice per part and one per review node, with the gift after a part\'s steps', () => {
+  it('cuts the path into one slice per part and one per review node, with the stars node after a part\'s steps', () => {
     const camino = build([...words('a', 12), ...words('c', 6)]);
     expect(camino.slices.map((s) => [s.id, s.kind, s.tiles.length])).toEqual([
       ['verbs.1', 'part', 2],
