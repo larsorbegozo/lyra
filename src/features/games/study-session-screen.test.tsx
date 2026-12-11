@@ -240,7 +240,7 @@ describe('Repaso', () => {
 
     expect(screen.queryByText('Palabra nueva')).toBeNull();
     expect(
-      screen.getByText('Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves.'),
+      screen.getByText('Las palabras que aún no tocaban se practican sin contar para la meta.'),
     ).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events.slice(6).map((event) => event.rating)).toEqual([null, null]);
