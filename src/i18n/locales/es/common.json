@@ -410,7 +410,9 @@
     "label_one": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendida",
     "label_other": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendidas",
     "closedLabel": "{{title}}, parte {{current}}: cerrada",
-    "closed": "Cerrada. Las partes se abren en orden.",
+    "closed": "Cerrada. Llegarás a ella por el camino.",
+    "nextOnPath": "Es la siguiente en tu camino.",
+    "viewPath": "Ver el camino",
     "finished": "Parte terminada.",
     "repaso": "Repasar este grupo"
   },
