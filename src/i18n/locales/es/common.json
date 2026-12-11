@@ -648,6 +648,24 @@
     "weakShort_one": "{{count}} floja",
     "weakShort_other": "{{count}} flojas"
   },
+  "camino": {
+    "zone": "Zona {{number}}",
+    "startStepOf": "Empezar · paso {{step}} de {{steps}}",
+    "startReview": "Empezar el repaso",
+    "startStep": "Empezar el paso",
+    "done": "Has recorrido todo el camino.",
+    "fog": "Termina esta zona para abrir la siguiente.",
+    "fogLabel": "La siguiente zona, cerrada. Termina esta zona para abrirla.",
+    "placed": "Ya lo sabías",
+    "partLabel_one": "{{group}}, parte {{number}}: {{done}} de {{count}} paso hecho, {{stars}} estrellas",
+    "partLabel_other": "{{group}}, parte {{number}}: {{done}} de {{count}} pasos hechos, {{stars}} estrellas",
+    "partPlacedLabel": "{{group}}, parte {{number}}: ya lo sabías",
+    "reviewLabel": "Repaso de las últimas partes",
+    "panel": "Repaso y más",
+    "back": "Volver al camino",
+    "none": "Aún no hay palabras instaladas.",
+    "failed": "No se pudo leer el camino."
+  },
   "tabs": {
     "label": "Secciones",
     "home": "Inicio",
