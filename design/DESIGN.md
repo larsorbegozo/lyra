@@ -2371,6 +2371,9 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
+- Redesign of December 2026 ("night scenes"; decided with Lars, 11 December 2026): the target look of every tab, the
+  login and the welcome screen is specified in `design/REDESIGN-2026-12.md`, which wins over this file where they
+  differ until each step is built and this file is updated. Nothing in it is built yet.
 - Perfil avatars (§14 Profile): check on the A22 that the letter constellations read at 36dp on Home; approve the 27 glyphs
   (A to Z and Ñ, drawn 1 December 2026 in `src/features/profile/letter-glyphs.ts`).
 - Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.
