@@ -293,21 +293,11 @@
     "also": "También: {{translations}}",
     "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
     "filterOn": "{{label}}. Activo: {{filter}}",
-    "band": {
-      "lead": "Tu progreso",
-      "counts_one": "{{learned}} de {{total}} palabra",
-      "counts_other": "{{learned}} de {{total}} palabras",
-      "label": "Tu progreso: {{percent}}. {{counts}}"
-    },
     "closedMatches": "También hay coincidencias en partes cerradas.",
-    "tile": {
-      "learned": "{{done}} de {{total}}",
-      "learnedLabel": "{{done}} de {{total}} aprendidas",
-      "parts_one": "{{open}} de {{count}} parte abierta",
-      "parts_other": "{{open}} de {{count}} partes abiertas",
-      "due": "Para repasar: {{count}}",
-      "dueLabel": "{{count}} para repasar"
-    }
+    "lyra": "Explora todas las palabras",
+    "total_one": "{{count}} palabra",
+    "total_other": "{{count}} palabras",
+    "topicLabel": "{{title}}. {{words}}. {{percent}} aprendido"
   },
   "wordDetail": {
     "neverStudied": "Aún no la has estudiado.",
