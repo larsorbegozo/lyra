@@ -7,11 +7,11 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
 import { TAB_BAR_GAP, TAB_BAR_RAISE, TAB_BAR_SIDE } from '@/ui/tab-bar-layout';
-import { duration, invisible, space, useTheme } from '@/ui/theme';
+import { duration, invisible, nightScene, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
-import { Crossfade } from './crossfade';
+import { Crossfade, FadeLayer } from './crossfade';
 import { TABS } from './tabs';
 
 type Tab = (typeof TABS)[number];
@@ -93,7 +93,7 @@ function Fade({ bottomInset }: { bottomInset: number }) {
  */
 function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
   const { t } = useTranslation();
-  const { colors, elevation, radius, size } = useTheme();
+  const { radius, size } = useTheme();
   return (
     <Animated.View
       entering={FadeIn.duration(duration.fast)}
@@ -104,9 +104,8 @@ function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
       <View
         style={[
           styles.pill,
-          { backgroundColor: colors.surface },
-          elevation[2],
-          { height: size.tabBarHeight, borderRadius: radius.pill },
+          { backgroundColor: nightScene.tabBar, borderColor: nightScene.tabBarBorder },
+          { height: size.tabBarHeight, borderWidth: size.tabBarEdge, borderRadius: radius.pill },
         ]}
       />
       <View
@@ -114,7 +113,7 @@ function Pill({ current, position, onPress, bottomInset }: TabBarProps) {
         accessibilityLabel={t('tabs.label')}
         pointerEvents="box-none"
         // As high as the pill under it, or Android draws the pill's shadow layer over the tabs.
-        style={[styles.tabs, { minHeight: size.tabBarHeight + TAB_BAR_RAISE, elevation: elevation[2].elevation }]}
+        style={[styles.tabs, { minHeight: size.tabBarHeight + TAB_BAR_RAISE }]}
       >
         {TABS.map((tab, index) => (
           <TabButton
@@ -142,7 +141,7 @@ interface TabButtonProps {
 
 function TabButton({ tab, index, position, active, onPress }: TabButtonProps) {
   const { t } = useTranslation();
-  const { colors, size } = useTheme();
+  const { colors, radius, size } = useTheme();
   const { style: popStyle, pop } = usePop();
   useEffect(() => {
     if (active) pop();
@@ -175,6 +174,16 @@ function TabButton({ tab, index, position, active, onPress }: TabButtonProps) {
       style={[styles.tab, !tab.raised && { height: size.tabBarHeight }]}
       surfaceStyle={() => [styles.surface, tab.raised ? styles.raisedSurface : styles.flatSurface]}
     >
+      {/* The mark behind the tab in view: a layer that fades in whole, never a background added to a mounted view. */}
+      {!tab.raised && (
+        <FadeLayer
+          shown={shown}
+          style={[
+            styles.mark,
+            { borderRadius: radius.xl, backgroundColor: nightScene.tabActive, borderColor: nightScene.tabActiveBorder },
+          ]}
+        />
+      )}
       <Animated.View style={popStyle}>
         <Crossfade shown={shown}>{(lit) => <Mark tab={tab} active={lit} resting={restingIcon} />}</Crossfade>
       </Animated.View>
@@ -182,7 +191,7 @@ function TabButton({ tab, index, position, active, onPress }: TabButtonProps) {
         {(lit) => (
           <ThemedText
             variant="tabLabel"
-            color={lit ? 'primaryText' : restingText}
+            color={lit ? 'text' : restingText}
             numberOfLines={1}
             adjustsFontSizeToFit
             maxFontSizeMultiplier={LABEL_SCALE_CAP}
@@ -202,12 +211,12 @@ interface MarkProps {
   resting: string;
 }
 
-/** A tab's icon over a soft pill when it is the one in view, with a lock while its feature is not built. */
+/** A tab's icon, filled and bright when it is the one in view, with a lock while its feature is not built. */
 function FlatMark({ tab, active, resting }: MarkProps) {
-  const { colors, radius, size } = useTheme();
-  const color = active ? colors.primary : resting;
+  const { colors, size } = useTheme();
+  const color = active ? colors.text : resting;
   return (
-    <View style={[styles.icon, { borderRadius: radius.pill }, active && { backgroundColor: colors.primarySoft }]}>
+    <View style={styles.icon}>
       <Icon name={tab.icon} color={color} size={size.iconMd} filled={active} />
       {tab.soon && (
         <View style={styles.lock}>
@@ -244,6 +253,8 @@ const styles = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bar: { position: 'absolute', left: TAB_BAR_SIDE, right: TAB_BAR_SIDE },
   pill: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  // Inside the tab's own box, a little in from its edges, behind the icon and the label.
+  mark: { position: 'absolute', top: space.s1, bottom: space.s1, left: space.s1, right: space.s1, borderWidth: 1 },
   tabs: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: space.s1 },
   tab: { flex: 1 },
   surface: { alignItems: 'center' },
