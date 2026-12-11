@@ -44,13 +44,16 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const [{ groups, state, nextNode }, cards, checks] = await Promise.all([
+  const [{ groups, state, nodes, done }, cards, checks] = await Promise.all([
     listFailedPartIds(db).then((failed) => loadPackPath(db, info.packId, failed)),
     listCards(db),
     loadCheckWordIds(db),
   ]);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
+  // A review node in between does not change which part the path teaches next.
+  const nextStep = nodes.find((node) => node.kind === 'step' && !done.has(node.id));
+  const nextPartId = nextStep?.kind === 'step' ? nextStep.partId : null;
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);
@@ -71,7 +74,7 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       lines: open ? lines : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       finished,
-      next: nextNode?.kind === 'step' && nextNode.partId === id,
+      next: nextPartId === id,
     };
   });
 

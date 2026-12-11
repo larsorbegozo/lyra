@@ -18,9 +18,14 @@ const facts = new Map<string, PartFacts>(
 );
 const none = new Set<string>();
 const levels = { learned: none, familiar: none, mastered: none };
+/** Every answer in these tests was given at this time; a session began after it, so a review node opens as soon as its parts are taught. */
+const taught = (ids: readonly string[]) => ({
+  introducedAt: new Map(ids.map((id) => [id, '2026-01-01T10:00:00.000Z'] as const)),
+  lastSessionStartedAt: '2026-01-02T10:00:00.000Z',
+});
 const build = (introduced: string[], placed: string[] = [], zones = ZONE_COUNT) => {
   const placedIds = new Set(placed);
-  const done = doneNodeIds(nodes, { introducedWordIds: new Set(introduced), placedPartIds: placedIds });
+  const done = doneNodeIds(nodes, { ...taught(introduced), placedPartIds: placedIds });
   return buildCamino(nodes, done, placedIds, facts, levels, zones);
 };
 
@@ -60,10 +65,10 @@ describe('buildCamino', () => {
 
   it('gives stars only to a completed part, never to a placed one', () => {
     const all = { learned: new Set(words('a', 12)), familiar: new Set(words('a', 12)), mastered: new Set<string>() };
-    const done = doneNodeIds(nodes, { introducedWordIds: new Set(words('a', 12)), placedPartIds: none });
+    const done = doneNodeIds(nodes, { ...taught(words('a', 12)), placedPartIds: none });
     const [first] = buildCamino(nodes, done, none, facts, all, ZONE_COUNT).slices;
     expect(first).toMatchObject({ completed: true, stars: 2, placed: false });
-    const placed = buildCamino(nodes, doneNodeIds(nodes, { introducedWordIds: none, placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
+    const placed = buildCamino(nodes, doneNodeIds(nodes, { ...taught([]), placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
     expect(placed.slices[0]).toMatchObject({ completed: true, stars: 0, placed: true });
   });
 

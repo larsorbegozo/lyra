@@ -1,12 +1,13 @@
 import { answer, createScheduler, unratedAnswer, wordState } from '@/core/learning';
-import type { GameResult } from '@/core/learning';
-import { isSessionComplete, mixSession, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
+import type { GameResult, Scheduler } from '@/core/learning';
+import { REPASO_SIZE, isSessionComplete, mixSession, planRepaso, planSession, recordAnswer, startSession } from '@/core/session';
 import type { FinishedSession, SessionItem, SessionState } from '@/core/session';
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
 import { loadCard, loadWordPackInfo, saveAnswer, saveUnratedAnswer } from '@/data/review-repository';
-import { loadSessionCandidates, loadTaughtWords } from '@/data/session-candidates';
+import { loadReviewNodeWordIds, loadSessionCandidates, loadTaughtWords } from '@/data/session-candidates';
+import type { TaughtWord } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { saveStudySession } from '@/data/study-session-repository';
@@ -43,8 +44,29 @@ export interface SessionRunner {
  */
 export async function planNextSession(db: SqlDatabase, now: Date, size?: number): Promise<SessionItem[]> {
   const items = size ?? (await loadSessionSize(db));
+  // When the path's next node is a review, Aprender teaches nothing: it is a Repaso of the words that node's parts taught.
+  const reviewWordIds = await loadReviewNodeWordIds(db);
+  if (reviewWordIds !== null) {
+    const inReview = new Set(reviewWordIds);
+    const taught = (await loadTaughtWords(db, now, null)).filter(({ wordId }) => inReview.has(wordId));
+    return repasoOf(taught, await createScheduler(), now, items);
+  }
   return planSession(await loadSessionCandidates(db, now, items), items);
 }
+
+/**
+ * A Repaso of the given taught words: waiting words first (they are rated, as in Aprender), then the weak ones, the rest
+ * unrated (docs/ARCHITECTURE.md, Repaso).
+ */
+const repasoOf = (taught: readonly TaughtWord[], scheduler: Scheduler, at: Date, size: number): SessionItem[] =>
+  planRepaso(
+    taught.map(({ card, ...word }) => ({
+      ...word,
+      weak: wordState(card) === 'learning',
+      retrievability: scheduler.retrievability(card, at),
+    })),
+    size,
+  );
 
 interface RunnerOptions {
   db: SqlDatabase;
@@ -61,14 +83,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
   let startedAt: Date | null = null;
   const planItems = async (plan: SessionPlan, at: Date): Promise<SessionItem[]> => {
     if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
-    const taught = await loadTaughtWords(db, at, plan.groupId);
-    return planRepaso(
-      taught.map(({ card, ...word }) => ({
-        ...word,
-        weak: wordState(card) === 'learning',
-        retrievability: scheduler.retrievability(card, at),
-      })),
-    );
+    return repasoOf(await loadTaughtWords(db, at, plan.groupId), scheduler, at, REPASO_SIZE);
   };
   return {
     async begin(plan) {
