@@ -1,9 +1,7 @@
 // What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars.
 
-import { loadIntroducedWordIds } from '@/data/learned-words';
-import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards } from '@/data/review-repository';
-import { listFailedPartIds, loadCheckWordIds, nextPathNode } from '@/data/session-candidates';
+import { listFailedPartIds, loadCheckWordIds, loadPackPath } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
 import type { SkyStar } from '@/ui/constellation';
@@ -46,16 +44,13 @@ export interface Group {
 export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Promise<Group | null> {
   const info = await getWordGroup(db, groupId);
   if (info === null) return null;
-  const [{ groups, state }, cards, checks, introduced, failed] = await Promise.all([
-    loadPackKeys(db, info.packId),
+  const [{ groups, state, nextNode }, cards, checks] = await Promise.all([
+    listFailedPartIds(db).then((failed) => loadPackPath(db, info.packId, failed)),
     listCards(db),
     loadCheckWordIds(db),
-    loadIntroducedWordIds(db, info.packId),
-    listFailedPartIds(db),
   ]);
   const group = groups.find((candidate) => candidate.id === groupId);
   if (group === undefined) return null;
-  const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
   const words = await getWords(db, group.parts.flatMap((part) => part.wordIds));
   const parts = group.parts.map(({ id, wordIds }): GroupPart => {
     const open = state.openPartIds.has(id);

@@ -31,11 +31,9 @@ const history = (
 const starters = [unlock('a.1', 'starter'), unlock('b.1', 'starter'), unlock('c.1', 'starter')];
 
 describe('keyState', () => {
-  it('gives a new learner three free picks, no keys and the first part of every group to choose from', () => {
+  it('opens nothing for a learner with no unlocks and no suggested group', () => {
     const state = keyState(groups, [], history(new Set()));
-    expect(state.freePicks).toBe(3);
-    expect(state.keys).toBe(0);
-    expect(state.nextPartIds).toEqual(['a.1', 'b.1', 'c.1', 'd.1']);
+    expect(state.openPartIds.size).toBe(0);
   });
 
   it('finishes a part at four fifths of its words, rounded up', () => {
@@ -44,59 +42,44 @@ describe('keyState', () => {
     expect(learnedOf(7)).toBe(false);
     expect(learnedOf(8)).toBe(true);
     // 4/5 of 15 is exactly 12.
-    expect(keyState(groups, starters, history(new Set(words('b1', 11)))).keys).toBe(0);
-    expect(keyState(groups, starters, history(new Set(words('b1', 12)))).keys).toBe(1);
+    const finishedB = (count: number) =>
+      keyState(groups, starters, history(new Set(words('b1', count)))).finishedPartIds.has('b.1');
+    expect(finishedB(11)).toBe(false);
+    expect(finishedB(12)).toBe(true);
   });
 
   it('only finishes open parts', () => {
     expect(keyState(groups, [], history(new Set(words('a1', 10)))).finishedPartIds.size).toBe(0);
   });
 
-  it('spends one key per part opened with a key', () => {
-    const learned = new Set([...words('a1', 8), ...words('c1', 8)]);
-    expect(keyState(groups, starters, history(learned)).keys).toBe(2);
-    expect(keyState(groups, [...starters, unlock('a.2', 'key')], history(learned)).keys).toBe(1);
+  it('opens and finishes parts the placement test placed, and lists them as placed', () => {
+    const state = keyState(groups, [unlock('a.1', 'placement')], history(new Set(words('a1', 8))));
+    expect([...state.placedPartIds]).toEqual(['a.1']);
+    expect(state.finishedPartIds.has('a.1')).toBe(true);
   });
 
-  it('lets parts opened by the placement test earn keys', () => {
-    expect(keyState(groups, [unlock('a.1', 'placement')], history(new Set(words('a1', 8)))).keys).toBe(1);
-  });
-
-  it('never holds more keys than there are locked parts', () => {
-    const everything = new Set(groups.flatMap((group) => group.parts.flatMap((part) => part.wordIds)));
-    expect(keyState(groups, starters, history(everything))).toMatchObject({
-      keys: 2,
-      canEarnKey: false,
-    });
-    const all = [...starters, unlock('a.2', 'key'), unlock('d.1', 'key')];
-    expect(keyState(groups, all, history(everything))).toMatchObject({
-      keys: 0,
-      freePicks: 0,
-      nextPartIds: [],
-    });
+  it('keeps parts opened by a legacy key unlock open', () => {
+    const state = keyState(groups, [...starters, unlock('a.2', 'key')], history(new Set()));
+    expect(state.openPartIds.has('a.2')).toBe(true);
   });
 
   it('counts a part two devices opened once, by its earliest unlock', () => {
-    const learned = new Set([...words('a1', 8), ...words('c1', 8)]);
-    const twice = [...starters, unlock('a.2', 'key', 11), unlock('a.2', 'key', 12)];
-    expect(keyState(groups, twice, history(learned)).keys).toBe(1);
-  });
-
-  it('never goes below zero when two devices spent the same key on different parts', () => {
-    const spent = [...starters, unlock('a.2', 'key', 11), unlock('d.1', 'key', 12)];
-    expect(keyState(groups, spent, history(new Set(words('a1', 8)))).keys).toBe(0);
+    const twice = [unlock('a.2', 'key', 12), unlock('a.1', 'placement', 11), unlock('a.1', 'starter', 12)];
+    const state = keyState(groups, twice, history(new Set()));
+    expect([...state.openPartIds].sort()).toEqual(['a.1', 'a.2']);
+    expect([...state.placedPartIds]).toEqual(['a.1']);
   });
 });
 
 describe('words waiting for another day', () => {
-  it('are counted per part, apart from the learned ones, and do not bring the key closer', () => {
+  it('are counted per part, apart from the learned ones, and do not finish the part', () => {
     const state = keyState(
       groups.map((group) => ({ ...group, suggested: group.id === 'a' })),
       [],
       history(new Set(words('a1', 3)), null, new Set(words('a1', 5).slice(3))),
     );
     expect(state.progress.get('a.1')).toEqual({ done: 3, needed: 8, waiting: 2 });
-    expect(state.keys).toBe(0);
+    expect(state.finishedPartIds.size).toBe(0);
   });
 });
 
@@ -106,25 +89,21 @@ describe('suggested parts, before the learner has chosen', () => {
     suggested: group.id === 'a' || group.id === 'b',
   }));
 
-  it('are open and can finish, but spend no free pick and can still be picked', () => {
+  it('are open and can finish', () => {
     const state = keyState(suggested, [], history(new Set(words('a1', 8))));
     expect([...state.openPartIds]).toEqual(['a.1', 'b.1']);
-    expect(state.nextPartIds).toEqual(['a.2', 'c.1', 'd.1']);
-    expect(state).toMatchObject({ freePicks: 3, keys: 1, canEarnKey: true });
     expect(state.progress.get('a.1')).toEqual({ done: 8, needed: 8, waiting: 0 });
   });
 
-  it('stay open when a key is spent', () => {
+  it('stay open when a legacy key unlock opens another part', () => {
     const state = keyState(suggested, [unlock('a.2', 'key')], history(new Set(words('a1', 8))));
     expect([...state.openPartIds].sort()).toEqual(['a.1', 'a.2', 'b.1']);
-    expect(state.keys).toBe(0);
   });
 
-  it('stay open when the learner studied before choosing, so a free pick closes nothing they were studying', () => {
+  it('stay open when the learner studied before choosing, so a legacy starter row closes nothing they were studying', () => {
     // The unlock in `unlock` is at 10:00; the first answer came at 09:00.
     const state = keyState(suggested, [unlock('c.1', 'starter')], history(new Set(), '2026-01-01T09:00:00.000Z'));
     expect([...state.openPartIds].sort()).toEqual(['a.1', 'b.1', 'c.1']);
-    expect(state).toMatchObject({ picked: true, freePicks: 2 });
   });
 
   it('close for a learner whose first answer came after choosing', () => {
