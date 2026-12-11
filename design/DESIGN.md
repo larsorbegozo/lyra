@@ -602,8 +602,8 @@ holding the word most recently taught, with a chip naming the group and the part
 **What was decided and is gone** (kept here so nobody rebuilds it by mistake): the key chip, the key notice, the keys screen
 (`/keys`), the spend-a-key list and the "the key turns" screen, the three free picks and the chooser of starting groups in
 onboarding, "Abrir parte N · 1 llave" on the group screen, and the language sky (`/sky`, taken out on 2 December 2026;
-Palabras is the map of the groups). The opening animation `assets/padlock/Unlock_Padlock.json` was for the key turning and
-belongs to that screen; the gift is its successor in spirit only.
+Palabras is the map of the groups). The animation `assets/padlock/Unlock_Padlock.json`
+was for that screen and no screen plays it now, so it can be deleted.
 
 ## 10. The mascot: Lyra
 
@@ -891,8 +891,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with four steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen),
-  the groups to start with (§9, "Choosing the starting groups"; left out for a pack without groups)
+- One screen with three steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen)
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
@@ -1205,7 +1204,7 @@ count (today's rated answers in that language) and the stats. Misiones is still 
 2. **With the second pair** (it needs `docs/ARCHITECTURE.md`, Pack distribution): pressing another started language
    makes it the current one, a local setting, and Inicio and the other tabs show that pack (the content fades as on a
    cold start's reveal; nothing reloads the app). A planned language becomes a row that can be chosen; choosing one for the
-   first time downloads its pack and runs its start (§14 Onboarding: starting groups or the placement test). Offline,
+   first time downloads its pack and runs its start (§14 Onboarding: the placement test). Offline,
    that row says it needs a connection the first time.
 
 ### Session (Aprender and Repaso)
