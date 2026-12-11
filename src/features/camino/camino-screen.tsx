@@ -13,6 +13,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { Button } from '@/ui/button';
 import { IconButton } from '@/ui/icon-button';
+import { ProgressBar } from '@/ui/progress-bar';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -20,6 +21,8 @@ import { ThemedText } from '@/ui/themed-text';
 import { CaminoBackdrop, zoneAt } from './camino-backdrop';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { layoutCamino, zoneRamp } from './camino-layout';
+import { nodePosition } from './camino-geometry';
+import { slotsOf } from './camino-model';
 import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
 import { loadCamino } from './load-camino';
@@ -27,12 +30,12 @@ import { loadCamino } from './load-camino';
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
 const startSession = () => router.push('/session');
 const openPanel = () => router.push('/panel');
-/** A part nearer the learner (lower on screen) paints over the sides of the part above it. */
+/** A part nearer the learner (lower on screen) paints over the line that reaches up into the part above it. */
 const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { index: number }) => (
   <View {...rest} style={[style, { zIndex: index }]} />
 );
-/** Header height when there is no fog: room for the stars and the gift of the last part. */
-const OPEN_HEADER = 96;
+/** Header height when there is no fog: room for the zone card and the stars of the last part. */
+const OPEN_HEADER = 120;
 
 function useCamino(db: SqlDatabase) {
   const load = useCallback(() => loadCamino(db), [db]);
@@ -40,7 +43,8 @@ function useCamino(db: SqlDatabase) {
 }
 
 /**
- * The Camino (docs/path-without-keys.md): the path of steps as isometric tiles, one canvas per part, the zones the learner
+ * The Camino (docs/path-without-keys.md, design/REDESIGN-2026-12.md): the path of steps as a flat winding line of round
+ * nodes, one canvas per part, the zones the learner
  * has reached and a fog band over the next. It is Inicio now, so it also opens the panel with everything Inicio held.
  */
 export function CaminoScreen() {
@@ -100,7 +104,12 @@ function PathView({ camino }: { camino: Camino }) {
   );
   // Start with the next step a little below the middle of the screen, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
-  const target = Math.max(0, (layout.offsets[nextIndex] ?? 0) - height * 0.35);
+  const nextSlice = layout.items[nextIndex];
+  const nextNodeY =
+    nextSlice === undefined
+      ? 0
+      : nodePosition(nextSlice.start, slotsOf(nextSlice), nextSlice.tiles.findIndex((tile) => tile.status === 'next'), width).cy;
+  const target = Math.max(0, (layout.offsets[nextIndex] ?? 0) + nextNodeY - height * 0.5);
   const start = layout.offsets.reduce((found, offset, index) => (offset <= target ? index : found), 0);
   const first = useRef(true);
   useEffect(() => {
@@ -115,6 +124,7 @@ function PathView({ camino }: { camino: Camino }) {
     [width, reduceMotion],
   );
   const next = camino.next;
+  const progress = camino.zoneProgress[zone];
   const label = next === null ? null : next.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: next.stepIndex + 1, steps: next.stepCount });
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -136,8 +146,18 @@ function PathView({ camino }: { camino: Camino }) {
         initialNumToRender={5}
         showsVerticalScrollIndicator={false}
       />
-      <View pointerEvents="none" style={[styles.zone, { top: insets.top + space.s2, backgroundColor: colors.surface, borderRadius: radius.pill }]}>
-        <ThemedText variant="label">{t('camino.zone', { number: zone + 1 })}</ThemedText>
+      <View
+        accessible
+        accessibilityLabel={`${t('camino.zone', { number: zone + 1 })}, ${t('camino.zoneSteps', { done: progress?.done ?? 0, count: progress?.total ?? 0 })}`}
+        style={[styles.zone, { top: insets.top + space.s2, backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}
+      >
+        <View style={styles.zoneRow}>
+          <ThemedText variant="label">{t('camino.zone', { number: zone + 1 })}</ThemedText>
+          <ThemedText variant="caption" color="textMuted">
+            {t('camino.zoneSteps', { done: progress?.done ?? 0, count: progress?.total ?? 0 })}
+          </ThemedText>
+        </View>
+        <ProgressBar progress={progress === undefined || progress.total === 0 ? 0 : progress.done / progress.total} tone="primary" accessibilityLabel={t('camino.zone', { number: zone + 1 })} />
       </View>
       <View style={[styles.cta, { bottom: clearance }]}>
         {label === null ? (
@@ -156,7 +176,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   panel: { position: 'absolute', right: screenGutter },
-  zone: { position: 'absolute', left: screenGutter, paddingHorizontal: space.s4, minHeight: 48, justifyContent: 'center' },
+  zone: { position: 'absolute', left: screenGutter, right: screenGutter + 48 + space.s3, borderWidth: 1, paddingHorizontal: space.s4, paddingVertical: space.s2, gap: space.s2 },
+  zoneRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   cta: { position: 'absolute', left: screenGutter, right: screenGutter },
   done: { textAlign: 'center' },
 });

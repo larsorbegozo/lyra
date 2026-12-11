@@ -1,6 +1,6 @@
 import { slotsOf } from './camino-model';
 import type { CaminoSlice } from './camino-model';
-import { sliceHeight } from './iso-geometry';
+import { sliceHeight } from './camino-geometry';
 
 export interface CaminoLayout {
   /** The slices from the furthest down to the first, so the list reads from the top of the path to where it starts. */

@@ -14,7 +14,7 @@ const words = (prefix: string, count: number) => Array.from({ length: count }, (
 const groups = [group('verbs', [words('a', 12), words('b', 6)]), group('food', [words('c', 6), words('d', 6)])];
 const nodes = buildPath(groups);
 const facts = new Map<string, PartFacts>(
-  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, color: 'teal', wordIds: p.wordIds }] as const)),
+  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, color: 'teal', icon: 'book', wordIds: p.wordIds }] as const)),
 );
 const none = new Set<string>();
 const levels = { learned: none, familiar: none, mastered: none };
@@ -70,6 +70,14 @@ describe('buildCamino', () => {
     expect(first).toMatchObject({ completed: true, stars: 2, placed: false });
     const placed = buildCamino(nodes, doneNodeIds(nodes, { ...taught([]), placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
     expect(placed.slices[0]).toMatchObject({ completed: true, stars: 0, placed: true });
+  });
+
+  it('carries each part\'s group icon, and counts the steps done in every zone for the header bar', () => {
+    const camino = build(words('a', 12));
+    expect(camino.slices[0]?.icon).toBe('book');
+    expect(camino.zoneProgress).toHaveLength(ZONE_COUNT);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.done, 0)).toBe(2);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.total, 0)).toBe(5);
   });
 
   it('counts how far each slice lies past the next step', () => {
