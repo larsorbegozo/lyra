@@ -15,7 +15,7 @@ import { TabBar } from './tab-bar';
 import { TabHeader } from './tab-header';
 import { TABS } from './tabs';
 
-/** Connects the pill to the navigator: a press is announced first, so a screen in view can scroll to its top. */
+/** Connects the bar to the navigator: a press is announced first, so a screen in view can scroll to its top. */
 function renderTabBar({ state, position, emitter, navigateToTab, insets }: MaterialTopTabBarProps) {
   const current = state.routes[state.index].name;
   return (

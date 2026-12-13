@@ -22,9 +22,6 @@ export const size = {
   listRowMin: 56,
   /** Home's Aprender card. */
   learnCardMinHeight: 100,
-  tabBarHeight: 64,
-  /** The width of the tab bar's lilac edge. */
-  tabBarEdge: 1.5,
   progressBarHeight: 8,
   /** Misiones: the quest of the day's bar, its icon tile and gold border, and a completed quest's seal. */
   progressBarTall: 12,
