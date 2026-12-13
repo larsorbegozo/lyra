@@ -23,7 +23,7 @@ describe('SessionResults', () => {
     await render({ summary: { newWords: 0, movedUp: 3 } });
     expect(screen.getByText('+3', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.queryByLabelText(/nueva/)).toBeNull();
-    expect(screen.queryByText('Subieron')).toBeNull();
+    expect(screen.queryByText('Subieron de nivel')).toBeNull();
     await render({ summary: { newWords: 0, movedUp: 0 } });
     expect(screen.queryByText(/\+|nueva|subi/i, { includeHiddenElements: true })).toBeNull();
   });
@@ -31,7 +31,6 @@ describe('SessionResults', () => {
   it('has Lyra react to how the session went', async () => {
     await render({ answers: { total: 6, correct: 6 }, summary: null });
     expect(screen.getByRole('header', { name: '¡Impecable!' })).toBeOnTheScreen();
-    expect(screen.getByText(/Sin un fallo|a la primera|tropiezo/)).toBeOnTheScreen();
   });
 
   it('says the share of words right the first time, rounded down', async () => {

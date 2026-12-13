@@ -16,7 +16,7 @@ interface ProgressBarProps {
   /** Share done, from 0 to 1 (clamped). */
   progress: number;
   /** `primary` for a session, `star` for something completed, a category color for a pack. */
-  tone: 'primary' | 'star' | CategoryColorKey;
+  tone: 'primary' | 'star' | 'correct' | CategoryColorKey;
   /** What the bar measures, read by screen readers with the value (for example "3 de 20"). */
   accessibilityLabel: string;
   /** The bar sits straight on the screen's sky, where the usual sunken track cannot be seen. */
@@ -74,7 +74,7 @@ export function ProgressBar(props: ProgressBarProps) {
       <Animated.View
         style={[
           styles.fill,
-          { borderRadius: radius.pill, backgroundColor: tone === 'primary' || tone === 'star' ? colors[tone] : category[tone].fill },
+          { borderRadius: radius.pill, backgroundColor: tone === 'primary' || tone === 'star' || tone === 'correct' ? colors[tone] : category[tone].fill },
           fillStyle,
         ]}
       >

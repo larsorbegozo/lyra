@@ -60,9 +60,6 @@ export const iconViolet = '#6F5CFF';
 /** The sky at the top of the splash art, behind the native splash too (§14 Start-up); `app.json` repeats it. */
 export const splashSky = '#979DF4';
 
-/** The sky at the top of the mountains behind a session's results, so the art has no edge (§14). */
-export const scenerySky = '#201759';
-
 export const lightPalette: Palette = {
   background: '#FAF8F3',
   surface: '#FFFFFF',
@@ -177,6 +174,19 @@ export const gameRaised = {
 
 /** The shadow the lip casts on the scene. */
 export const gameRaisedShade = '#180E38';
+
+/**
+ * The screens after a session (§14, Session results, Lars's mockup of 13 December 2026): the games' palette with a
+ * solid violet button and white on it. The sky starts at the mountains' own top row, so the art has no edge.
+ */
+export const resultsSky = ['#201759', '#3A1E68'] as const;
+export const resultsPalette: Palette = { ...gamePalette, onPrimary: '#FFFFFF', correct: '#5FAE45' };
+export const resultsRaised = {
+  primary: { face: ['#AC55EC', '#8636C9'], edge: '#D9A6FF', lip: '#4E1D80' },
+  secondary: { face: ['#4A2A74', '#38215C'], edge: '#9C6FC9', lip: '#221043' },
+} as const satisfies Record<string, Raised>;
+/** The cream cards of those screens and what is written on them. */
+export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0' } as const;
 
 /**
  * Home's horizon (design/DESIGN.md §2) in each theme, from the top. The first stop is where plain night ends and the

@@ -10,24 +10,16 @@ import { achievementTitle, questTitle } from '@/features/quests/titles';
 import { Button } from '@/ui/button';
 import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
+import { PACK_ICONS } from '@/ui/pack-icons';
 import { ProgressBar } from '@/ui/progress-bar';
-import { duration, radius, screenGutter, size, space, tabularNumbers, useTheme } from '@/ui/theme';
+import { ResultsHero } from '@/ui/results-hero';
+import { duration, paper, radius, screenGutter, size, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-/** A card's mark: a trophy or a check that draws itself once. */
-const MARKS = {
-  achievement: {
-    moving: require('../../../assets/motion/trophy.webp'),
-    still: require('../../../assets/motion/still/trophy.png'),
-  },
-  quest: {
-    moving: require('../../../assets/motion/completed.webp'),
-    still: require('../../../assets/motion/still/completed.png'),
-  },
-};
 /** Each card comes in this long after the one before, once the screen has settled. */
 const CARD_STEP_MS = 120;
 const CARDS_AFTER_MS = 500;
+const ICON_SIZE = 40;
 /** How long after its card comes in a daily quest's bar starts to fill. */
 const BAR_AFTER_MS = 450;
 
@@ -37,12 +29,12 @@ export const hasCompleted = (completed: Completed | null): completed is Complete
 
 /**
  * The missions screen (design/DESIGN.md §14, Session results): after a session that completed daily or weekly quests or
- * unlocked achievements, a screen of their own with Lyra and one card for each, its mark drawing itself. Nothing completed,
+ * unlocked achievements, a screen of their own with Lyra and one card for each, its icon and check drawing themselves. Nothing completed,
  * no screen. A night screen.
  */
 export function MissionsScreen(props: { completed: Completed; onContinue: () => void }) {
   return (
-    <NightScreen seed="missions" fadeIn scenery>
+    <NightScreen seed="missions" fadeIn results>
       <MissionsContent {...props} />
     </NightScreen>
   );
@@ -52,15 +44,14 @@ export function MissionsScreen(props: { completed: Completed; onContinue: () => 
 function MissionsContent({ completed, onContinue }: { completed: Completed; onContinue: () => void }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
   const quests = completed.quests.length;
   const achievements = completed.achievements.length;
-  const heading =
-    achievements === 0
-      ? t('quests.result.questsDone', { count: quests })
-      : quests === 0
-        ? t('quests.result.achievementsDone', { count: achievements })
-        : t('quests.result.both');
+  const questsDone = t('quests.result.questCount', { count: quests });
+  const achievementsDone = t('quests.result.achievementCount', { count: achievements });
+  const done =
+    quests > 0 && achievements > 0
+      ? t('quests.result.doneBoth', { quests: questsDone, achievements: achievementsDone })
+      : t('quests.result.done', { items: quests > 0 ? questsDone : achievementsDone });
   const cards = [
     ...completed.quests.map((quest) => ({
       key: quest.id,
@@ -68,49 +59,55 @@ function MissionsContent({ completed, onContinue }: { completed: Completed; onCo
       title: questTitle(t, quest),
       // Only a day's quest shows its bar filling.
       bar: quest.period === 'daily' ? { from: quest.from, target: quest.target } : null,
-      mark: MARKS.quest,
+      icon: quest.period === 'daily' ? PACK_ICONS.book : PACK_ICONS.dumbbell,
     })),
     ...completed.achievements.map((achievement) => ({
       key: achievement.id,
       kind: t('quests.result.achievement'),
       title: achievementTitle(t, achievement),
       bar: null,
-      mark: MARKS.achievement,
+      icon: achievement.metric === 'streak' ? PACK_ICONS.flame : PACK_ICONS.trophy,
     })),
   ];
 
   return (
-      <View style={[styles.screen, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s4 }]}>
+      <View style={[styles.screen, { paddingTop: insets.top + space.s4, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
-          <MotionSprite {...LYRA_ART.achievement} width={size.mascotLg} style={styles.mascot} />
-          <ThemedText variant="title" accessibilityRole="header" style={styles.centered}>
-            {heading}
-          </ThemedText>
+          <ResultsHero title={t('quests.result.both')} art={LYRA_ART.achievement} />
+          <View>
+            <ThemedText variant="title" color="starText" style={styles.centered}>
+              {t('quests.result.hooray')}
+            </ThemedText>
+            <ThemedText variant="label" style={styles.centered}>
+              {done}
+            </ThemedText>
+          </View>
           <View style={styles.cards}>
             {cards.map((card, index) => (
               <Animated.View
                 key={card.key}
                 entering={FadeInDown.duration(duration.base).delay(CARDS_AFTER_MS + index * CARD_STEP_MS).reduceMotion(ReduceMotion.System)}
-                style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+                style={styles.card}
                 accessible
                 accessibilityLabel={`${card.kind}. ${card.title}`}
               >
-                <View style={styles.head}>
-                  <MotionSprite {...card.mark} width={size.iconLg} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
-                  <View style={styles.words}>
-                    <ThemedText variant="caption" color="starText">
-                      {card.kind}
-                    </ThemedText>
-                    <ThemedText variant="bodyStrong">{card.title}</ThemedText>
-                  </View>
+                <MotionSprite {...card.icon} width={ICON_SIZE} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
+                <View style={styles.words}>
+                  <ThemedText variant="caption" style={styles.kind}>
+                    {card.kind}
+                  </ThemedText>
+                  <ThemedText variant="bodyStrong" style={styles.ink}>
+                    {card.title}
+                  </ThemedText>
+                  {card.bar !== null && <DailyBar {...card.bar} delay={CARDS_AFTER_MS + index * CARD_STEP_MS + BAR_AFTER_MS} />}
                 </View>
-                {card.bar !== null && <DailyBar {...card.bar} delay={CARDS_AFTER_MS + index * CARD_STEP_MS + BAR_AFTER_MS} />}
+                <MotionSprite {...PACK_ICONS.check} width={size.iconLg} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
               </Animated.View>
             ))}
           </View>
         </ScrollView>
         <View style={styles.footer}>
-          <Button variant="primary" label={t('study.streakContinue')} onPress={onContinue} />
+          <Button large variant="primary" label={t('study.streakContinue')} onPress={onContinue} />
         </View>
       </View>
   );
@@ -128,8 +125,8 @@ function DailyBar({ from, target, delay }: { from: number; target: number; delay
   }, [shown, target, delay]);
   return (
     <View style={styles.bar}>
-      <ProgressBar progress={shown / target} tone="primary" accessibilityLabel={t('quests.count', { progress: shown, target })} />
-      <ThemedText variant="caption" color="textMuted" style={tabularNumbers}>
+      <ProgressBar progress={shown / target} tone="correct" accessibilityLabel={t('quests.count', { progress: shown, target })} />
+      <ThemedText variant="caption" style={[styles.good, tabularNumbers]}>
         {t('quests.count', { progress: shown, target })}
       </ThemedText>
     </View>
@@ -138,14 +135,22 @@ function DailyBar({ from, target, delay }: { from: number; target: number; delay
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { flexGrow: 1, justifyContent: 'center', gap: space.s5, paddingHorizontal: screenGutter },
-  // The art leaves the top of its box empty.
-  mascot: { alignSelf: 'center', marginTop: -space.s9 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  words: { flex: 1 },
+  content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
-  cards: { gap: space.s2 },
-  card: { gap: space.s1, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },
+  cards: { gap: space.s3 },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.s3,
+    padding: space.s4,
+    borderRadius: radius.lg,
+    backgroundColor: paper.face,
+    boxShadow: `0px 4px 0px 0px ${paper.lip}`,
+  },
+  words: { flex: 1 },
+  kind: { color: paper.inkSoft },
+  ink: { color: paper.ink },
+  good: { color: paper.good },
   bar: { flexDirection: 'row', alignItems: 'center', gap: space.s3, marginTop: space.s2 },
   footer: { paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

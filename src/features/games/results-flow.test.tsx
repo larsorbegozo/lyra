@@ -54,9 +54,9 @@ describe('ResultsFlow', () => {
   it('shows the streak, then the missions, then the summary, one tap each', async () => {
     const onClose = await show();
     expect(screen.getByRole('button', { name: 'Seguir' })).toBeOnTheScreen();
-    expect(screen.queryByText('Misión cumplida')).toBeNull();
+    expect(screen.queryByText('Misiones y logros')).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }), touch(10_000));
-    expect(await screen.findByRole('header', { name: 'Misión cumplida' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Misiones y logros' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }), touch(11_000));
     expect(await screen.findByRole('button', { name: 'Listo' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Listo' }), touch(12_000));
@@ -66,10 +66,10 @@ describe('ResultsFlow', () => {
   it('does not let a second tap, meant for a slow first one, skip the missions screen', async () => {
     await show();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }), touch(10_000));
-    await screen.findByRole('header', { name: 'Misión cumplida' });
+    await screen.findByRole('header', { name: 'Misiones y logros' });
     // The second finger came down 250 ms after the first; the missions screen only appeared afterwards.
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }), touch(10_250));
-    expect(screen.getByRole('header', { name: 'Misión cumplida' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Misiones y logros' })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Listo' })).toBeNull();
   });
 

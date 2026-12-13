@@ -5,14 +5,14 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { flameLevel } from '@/core/stats';
 import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
 import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
-import { StreakFlame } from '@/ui/streak-flame';
-import { screenGutter, size, space, tabularNumbers } from '@/ui/theme';
+import { PACK_ICONS } from '@/ui/pack-icons';
+import { ResultsHero } from '@/ui/results-hero';
+import { screenGutter, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 import { WeekStrip } from '@/ui/week-strip';
@@ -20,7 +20,7 @@ import { WeekStrip } from '@/ui/week-strip';
 import type { DayResult } from './day-result';
 import { ownLine } from './streak-block';
 
-const FLAME_SIZE = 240;
+const FLAME_SIZE = 48;
 /** How long the day before shows before today's count pops in. */
 const COUNT_DELAY_MS = 700;
 
@@ -33,7 +33,7 @@ interface StreakScreenProps {
 
 /**
  * The streak screen (design/DESIGN.md §14, Session results): the first finished session of a day gets a screen of its own
- * with the streak's flame, Lyra beside it, the days counting up and the week. A night screen.
+ * with Lyra over the mountains, the streak's flame by the days counting up and the week. A night screen.
  */
 export function StreakScreen({ day: { streak, week }, offer, onContinue }: StreakScreenProps) {
   const { t, i18n } = useTranslation();
@@ -56,9 +56,11 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
   const counted = week.filter((entry) => entry.status === 'counted').map((entry) => format(entry.date, 'long'));
 
   return (
-    <NightScreen seed="streak" fadeIn scenery>
-      <View style={[styles.screen, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s4 }]}>
+    <NightScreen seed="streak" fadeIn results>
+      <View style={[styles.screen, { paddingTop: insets.top + space.s4, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
+          {/* As happy on a restart as on any other day, since no loss is ever shown. */}
+          <ResultsHero title={t('study.streakTitle')} art={LYRA_ART[streak.kind === 'milestone' ? 'celebrating' : 'happy']} />
           <View
             accessible
             accessibilityLabel={t('study.streakSummary', {
@@ -67,20 +69,19 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             })}
             style={styles.block}
           >
-            <View style={styles.hero}>
-              <StreakFlame level={flameLevel(streak.days)} burst={streak.kind === 'milestone'} size={FLAME_SIZE} />
-              <View style={styles.mascot}>
-                {/* As happy on a restart as on any other day, since no loss is ever shown. */}
-                <MotionSprite {...LYRA_ART[streak.kind === 'milestone' ? 'celebrating' : 'happy']} width={size.mascotLg} />
-              </View>
+            <View style={styles.count}>
+              <MotionSprite {...PACK_ICONS.flame} width={FLAME_SIZE} />
+              <Animated.View style={style}>
+                <ThemedText variant="wordHero" color="starText" style={tabularNumbers}>
+                  {new Intl.NumberFormat(i18n.language).format(shown)}
+                </ThemedText>
+              </Animated.View>
             </View>
-            <Animated.View style={style}>
-              <ThemedText variant="wordHero" style={[styles.centered, tabularNumbers]}>
-                {new Intl.NumberFormat(i18n.language).format(shown)}
-              </ThemedText>
-            </Animated.View>
             <ThemedText variant="heading" style={styles.centered}>
               {t('study.streakLabel', { count: streak.days })}
+            </ThemedText>
+            <ThemedText variant="body" style={styles.centered}>
+              {line ?? t('study.streakTomorrow')}
             </ThemedText>
             <View style={styles.week}>
               <WeekStrip
@@ -89,16 +90,11 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
                 days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status }))}
               />
             </View>
-            {line !== null && (
-              <ThemedText variant="body" color="textMuted" style={styles.centered}>
-                {t('home.lyra.said', { line })}
-              </ThemedText>
-            )}
           </View>
           {offer}
         </ScrollView>
         <View style={styles.footer}>
-          <Button variant="primary" label={t('study.streakContinue')} onPress={onContinue} />
+          <Button large variant="primary" label={t('study.streakContinue')} onPress={onContinue} />
         </View>
       </View>
     </NightScreen>
@@ -107,12 +103,10 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { flexGrow: 1, justifyContent: 'center', gap: space.s6, paddingHorizontal: screenGutter },
+  content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter },
   block: { alignItems: 'center', gap: space.s2 },
   centered: { textAlign: 'center' },
-  hero: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
-  // Over the empty room of both boxes, so she sits at the flame's lower right, clear of it, and the pair reads as centered.
-  mascot: { marginLeft: -(space.s10 + space.s7), marginRight: space.s8, marginBottom: -space.s4 },
+  count: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   week: { alignSelf: 'stretch', marginTop: space.s4 },
   footer: { paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

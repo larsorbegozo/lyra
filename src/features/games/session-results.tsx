@@ -4,12 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { SessionGains } from '@/core/constellation';
-import { SessionLyra } from '@/features/lyra/session-lyra';
+import { LYRA_ART } from '@/features/lyra/lyra-art';
+import { sessionMoment } from '@/features/lyra/session-moment';
 import type { SessionAnswers } from '@/features/lyra/session-moment';
+import { MotionSprite } from '@/ui/motion-sprite';
+import type { MotionArt } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
-import { radius, screenGutter, space, stackedFontScale, tabularNumbers, useTheme } from '@/ui/theme';
-import type { Palette } from '@/ui/theme';
+import { PACK_ICONS } from '@/ui/pack-icons';
+import { ResultsHero } from '@/ui/results-hero';
+import { paper, radius, screenGutter, space, stackedFontScale, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+
+/** The big number is already far over any reading size, so it follows the system font only this far. */
+const NUMBER_SCALE_CAP = 1.2;
+const ICON_SIZE = 40;
 
 interface SessionResultsProps {
   /** "Sesión completa" or "Repaso completo". */
@@ -29,11 +37,11 @@ interface SessionResultsProps {
 }
 
 /**
- * The summary of a session (design/DESIGN.md §14, Session results), a night screen: the gain and Lyra's verdict, the
- * stats as cards and the buttons pinned under it. What is zero is left out.
+ * The summary of a session (design/DESIGN.md §14, Session results), a night screen: Lyra's verdict over her, the
+ * gain, the stats as cards and the buttons pinned under it. What is zero is left out.
  */
 export function SessionResults({ title, note, answers, summary, offer, offering = false, actions }: SessionResultsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const newWords = summary?.newWords ?? 0;
   const movedUp = summary?.movedUp ?? 0;
@@ -45,11 +53,15 @@ export function SessionResults({ title, note, answers, summary, offer, offering 
         : null;
 
   return (
-    <NightScreen seed="results" scenery>
-      <View style={[styles.screen, { paddingTop: insets.top + space.s6 }]}>
+    <NightScreen seed="results" results>
+      <View style={[styles.screen, { paddingTop: insets.top + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
+          <ResultsHero
+            title={t(`study.lyra.${sessionMoment(answers)}.title`)}
+            art={LYRA_ART[offering ? 'love' : 'reading']}
+          />
           <View>
-            <ThemedText variant="label" color="textMuted" style={styles.centered}>
+            <ThemedText variant="label" style={styles.centered}>
               {title}
             </ThemedText>
             {note !== null && (
@@ -58,13 +70,20 @@ export function SessionResults({ title, note, answers, summary, offer, offering 
               </ThemedText>
             )}
           </View>
-          {/* Centered as one block, so the cards stay right under her line instead of down by the buttons. */}
-          <View style={styles.body}>
-            <SessionLyra answers={answers} gain={gain} offering={offering} />
-            {/* The words that moved up get a card only when the new words took the giant number. */}
-            <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} />
-            {offer}
-          </View>
+          {gain !== null && (
+            // The number and what it counts, read as one.
+            <View accessible accessibilityLabel={`${gain.count} ${gain.label}`} style={styles.gain}>
+              <ThemedText variant="wordHero" color="starText" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={tabularNumbers}>
+                {t('study.gainedHero', { value: new Intl.NumberFormat(i18n.language).format(gain.count) })}
+              </ThemedText>
+              <ThemedText variant="heading" style={styles.centered}>
+                {gain.label}
+              </ThemedText>
+            </View>
+          )}
+          {/* The words that moved up get a card only when the new words took the giant number. */}
+          <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} />
+          {offer}
         </ScrollView>
         <View style={[styles.actions, { paddingBottom: insets.bottom + space.s3 }]}>{actions}</View>
       </View>
@@ -92,7 +111,8 @@ function Stats({ answers: { total, correct }, movedUp }: StatsProps) {
         <StatCard
           name={t('study.accuracyStat')}
           value={accuracy}
-          ink="correct"
+          icon={PACK_ICONS.target}
+          ink={paper.good}
           spoken={t('study.accuracySpoken', { value: accuracy })}
         />
       )}
@@ -100,7 +120,8 @@ function Stats({ answers: { total, correct }, movedUp }: StatsProps) {
         <StatCard
           name={t('study.movedUpStat')}
           value={String(movedUp)}
-          ink="familiarText"
+          icon={PACK_ICONS.stairs}
+          ink={paper.value}
           spoken={`${movedUp} ${t('study.movedUpTile', { count: movedUp })}`}
         />
       )}
@@ -108,22 +129,16 @@ function Stats({ answers: { total, correct }, movedUp }: StatsProps) {
   );
 }
 
-/** One number under its name on a band of its color. */
-function StatCard({ name, value, ink, spoken }: { name: string; value: string; ink: keyof Palette; spoken: string }) {
-  const { colors } = useTheme();
+/** One number under its icon and over its name, on a cream card. */
+function StatCard({ name, value, icon, ink, spoken }: { name: string; value: string; icon: MotionArt; ink: string; spoken: string }) {
   return (
-    <View
-      accessible
-      accessibilityLabel={spoken}
-      style={[styles.card, { borderColor: colors[ink], backgroundColor: colors.surface }]}
-    >
-      <View style={[styles.band, { backgroundColor: colors[ink] }]}>
-        <ThemedText variant="label" color="sky" style={styles.centered}>
-          {name}
-        </ThemedText>
-      </View>
-      <ThemedText variant="title" color={ink} style={[styles.value, tabularNumbers]}>
+    <View accessible accessibilityLabel={spoken} style={styles.card}>
+      <MotionSprite {...icon} width={ICON_SIZE} />
+      <ThemedText variant="title" style={[styles.centered, tabularNumbers, { color: ink }]}>
         {value}
+      </ThemedText>
+      <ThemedText variant="label" style={[styles.centered, styles.name]}>
+        {name}
       </ThemedText>
     </View>
   );
@@ -131,13 +146,21 @@ function StatCard({ name, value, ink, spoken }: { name: string; value: string; i
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { flexGrow: 1, gap: space.s6, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
+  content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
-  body: { flexGrow: 1, justifyContent: 'center', gap: space.s6 },
-  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
+  gain: { alignItems: 'center' },
+  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s3 },
   stacked: { flexDirection: 'column', flexWrap: 'nowrap' },
-  card: { flexGrow: 1, borderWidth: 2, borderRadius: radius.lg, overflow: 'hidden' },
-  band: { paddingVertical: space.s1, paddingHorizontal: space.s2 },
-  value: { textAlign: 'center', paddingVertical: space.s2, paddingHorizontal: space.s2 },
+  card: {
+    flexGrow: 1,
+    flexBasis: 0,
+    alignItems: 'center',
+    gap: space.s1,
+    padding: space.s3,
+    borderRadius: radius.lg,
+    backgroundColor: paper.face,
+    boxShadow: `0px 4px 0px 0px ${paper.lip}`,
+  },
+  name: { color: paper.ink },
   actions: { flexDirection: 'row', gap: space.s3, paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

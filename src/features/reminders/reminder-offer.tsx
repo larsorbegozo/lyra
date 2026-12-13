@@ -10,6 +10,8 @@ import {
 } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { Button } from '@/ui/button';
+import { MotionSprite } from '@/ui/motion-sprite';
+import { PACK_ICONS } from '@/ui/pack-icons';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -23,6 +25,8 @@ async function takeOffer(db: SqlDatabase): Promise<boolean> {
   await saveReminderOfferSeen(db, new Date());
   return true;
 }
+
+const ICON_SIZE = 40;
 
 /** "¿Te recuerdo cada día?", once, on the session results (design/DESIGN.md §14). */
 export function ReminderOffer({ db, onChange }: { db: SqlDatabase; onChange?: (shown: boolean) => void }) {
@@ -46,6 +50,7 @@ export function ReminderOffer({ db, onChange }: { db: SqlDatabase; onChange?: (s
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}>
+      <MotionSprite {...PACK_ICONS.bell} width={ICON_SIZE} style={styles.bell} />
       <ThemedText variant="bodyStrong" style={styles.centered}>
         {t('reminder.offerTitle')}
       </ThemedText>
@@ -67,4 +72,5 @@ export function ReminderOffer({ db, onChange }: { db: SqlDatabase; onChange?: (s
 const styles = StyleSheet.create({
   card: { gap: space.s2, padding: space.s4, borderWidth: 1 },
   centered: { textAlign: 'center' },
+  bell: { alignSelf: 'center' },
 });

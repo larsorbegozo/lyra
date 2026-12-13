@@ -43,7 +43,7 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): 
   }
   const looks: Record<ButtonVariant, Look> = {
     primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary', raised: 'primary' },
-    secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text' },
+    secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text', raised: 'secondary' },
     danger: { background: (pressed) => (pressed ? colors.wrongSoft : colors.surface), border: colors.wrong, label: 'wrong' },
     correct: { background: () => colors.correctSoft, border: colors.correct, label: 'text', icon: 'correct', raised: 'correct' },
     wrong: { background: () => colors.wrongSoft, border: colors.wrong, label: 'text', icon: 'wrong', raised: 'wrong' },
