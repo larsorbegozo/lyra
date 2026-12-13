@@ -33,7 +33,6 @@ import { useNodeArt } from './node-art';
 import { RepasoButton, useRepasoWords } from './repaso-button';
 
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
-const startSession = () => router.push('/session');
 const openPart = (part: string) => router.push({ pathname: '/part-done', params: { part } });
 /** The forks already shown on their own in this run of the app: the sheet opens itself once, */
 const shownForks = new Set<string>();
@@ -149,9 +148,19 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     }
     list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   }, [target, reduceMotion]);
+  const startSession = useCallback(
+    (slice: CaminoSlice) => {
+      const params =
+        slice.kind === 'review'
+          ? { icon: 'clock', name: t('camino.reviewTitle') }
+          : { icon: slice.icon ?? 'plain', name: slice.groupTitle, number: slice.number };
+      router.push({ pathname: '/session', params });
+    },
+    [t],
+  );
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} />,
-    [width, art, reduceMotion],
+    [width, art, reduceMotion, startSession],
   );
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>

@@ -84,7 +84,7 @@ interface CaminoSliceProps {
   art: NodeArt;
   /** Whether the halo of the next step moves (not with reduce motion). */
   animate: boolean;
-  onStart: () => void;
+  onStart: (slice: CaminoSlice) => void;
 }
 
 /**
@@ -118,7 +118,7 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
       {next !== null ? <CaminoLive cx={next.cx} cy={next.cy} width={width} height={height} animate={animate} /> : null}
       {next !== null ? (
         <Pressable
-          onPress={onStart}
+          onPress={() => onStart(slice)}
           accessibilityRole="button"
           accessibilityLabel={
             slice.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: nextIndex + 1, steps: slice.tiles.length })

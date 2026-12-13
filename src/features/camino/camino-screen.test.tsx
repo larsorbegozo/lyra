@@ -49,7 +49,7 @@ describe('CaminoScreen', () => {
     await show(await database());
 
     await fireEvent.press(await screen.findByRole('button', { name: /^Empezar ·/ }));
-    expect(router.push).toHaveBeenCalledWith('/session');
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/session', params: expect.objectContaining({ name: expect.any(String), number: 1 }) });
     expect(await screen.findByText(/^Meta: 0 de \d+/)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Repaso|Contrarreloj/ })).toBeNull();
   });
