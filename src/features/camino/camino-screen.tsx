@@ -8,7 +8,7 @@ import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMoti
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { SqlDatabase } from '@/data/sql-database';
-import { ContrarrelojTile, useRunRecord } from '@/features/contrarreloj/home-tile';
+import { ContrarrelojButton, useRunRecord } from '@/features/contrarreloj/home-button';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useToday } from '@/features/home/use-today';
 import type { Today } from '@/features/home/use-today';
@@ -31,7 +31,7 @@ import { CaminoSliceView } from './camino-slice';
 import { CoursePanel, usePanelBody } from './course-panel';
 import { loadCamino } from './load-camino';
 import { useNodeArt } from './node-art';
-import { RepasoTile, useRepasoWords } from './repaso-tile';
+import { RepasoButton, useRepasoWords } from './repaso-button';
 
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
 const startSession = () => router.push('/session');
@@ -86,8 +86,8 @@ export function CaminoScreen() {
           <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
             <PlacementOffer loaded={offer} />
             <View style={styles.practice}>
-              <RepasoTile loaded={repaso} />
-              <ContrarrelojTile loaded={run} />
+              <RepasoButton loaded={repaso} />
+              <ContrarrelojButton loaded={run} />
             </View>
           </PathView>
         </>
@@ -109,7 +109,7 @@ function Empty({ failed }: { failed: boolean }) {
   );
 }
 
-/** `children` are docked over the bottom of the path, above its main button. */
+/** `children` are docked over the bottom of the path. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
   const viewport = useWindowDimensions();
@@ -154,7 +154,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
     [width, art, reduceMotion],
   );
-  const next = camino.next;
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>
       <CoursePanel zone={zone} parts={camino.zoneProgress[zone] ?? NO_PARTS} today={today}>
@@ -184,12 +183,12 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
         />
         <View pointerEvents="box-none" style={styles.cta}>
           {children}
-          {next === null ? (
-          <ThemedText variant="label" style={styles.done}>
-            {t('camino.done')}
-          </ThemedText>
-        ) : null}
-      </View>
+          {camino.next === null ? (
+            <ThemedText variant="label" style={styles.done}>
+              {t('camino.done')}
+            </ThemedText>
+          ) : null}
+        </View>
       </CoursePanel>
     </View>
   );
@@ -202,6 +201,7 @@ const styles = StyleSheet.create({
   scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
-  practice: { flexDirection: 'row', gap: space.s4 },
+  // Only as wide as its buttons, so the path beside them still takes touches.
+  practice: { alignSelf: 'flex-start', flexDirection: 'row', gap: space.s4 },
   done: { textAlign: 'center' },
 });
