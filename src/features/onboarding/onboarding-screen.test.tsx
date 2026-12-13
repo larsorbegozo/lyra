@@ -202,7 +202,7 @@ describe('OnboardingScreen', () => {
   it('sends a returning learner to Cuenta', async () => {
     await show();
     await fireEvent.press(await screen.findByRole('button', { name: 'Iniciar sesión' }));
-    expect(router.push).toHaveBeenCalledWith('/account');
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/account', params: { from: 'welcome' } });
   });
 
   it('is done once a returning learner signs in, but not for a session that was already there', async () => {

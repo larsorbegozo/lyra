@@ -1989,9 +1989,10 @@ are not offered (Lars, 13 December 2026).
 **The sign-in look** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`). The same wherever the form is
 shown (Cuenta while signed out, which is what "Iniciar sesión" on the welcome opens, and the end of onboarding): a night
 sky in both themes with clouds, Lyra sitting alert (pose `curious`), a centered title, lilac-edged fields and a lilac
-button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guarda tu progreso" at the end of
-onboarding, where nobody is coming back yet. Under the form, "¿No tienes cuenta?" needs no link: one code both creates
-an account and signs in, and the line under the field says so. Cuenta keeps its close button; signed in, it keeps the
+button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guardar mi progreso" at the end of
+onboarding, where nobody is coming back yet. Opened from the welcome, it has a `ghost`
+"¿No tienes cuenta? Empieza aquí" that goes back there; there is no separate sign-up, since one code both creates an
+account and signs in. Cuenta keeps its close button; signed in, it keeps the
 Perfil look.
 
 - **Signed out, address:** the title, one line saying a code is coming and there are no passwords, a

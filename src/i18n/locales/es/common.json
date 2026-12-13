@@ -385,6 +385,8 @@
     "unavailable": "El inicio de sesión no está disponible en esta versión.",
     "loading": "Un momento…",
     "emailTitle": "Guardar mi progreso",
+    "welcomeBackTitle": "¡Volvamos a aprender!",
+    "startHere": "¿No tienes cuenta? Empieza aquí",
     "emailIntro": "Escribe tu correo y te enviaremos un código de {{length}} dígitos. Sin contraseñas.",
     "emailLabel": "Correo electrónico",
     "sendCode": "Enviar código",

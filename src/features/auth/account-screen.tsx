@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -12,6 +12,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
 import { CodeField } from '@/ui/code-field';
+import { authArt } from '@/ui/auth-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { TextField } from '@/ui/text-field';
 import { screenGutter, space, useTheme } from '@/ui/theme';
@@ -22,6 +23,7 @@ import type { AuthClient, AuthFailure } from './auth-api';
 import { LegalLinks } from './legal-links';
 import { MINIMUM_AGE, TERMS_VERSION } from './terms';
 import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
+import { SignInScene } from './sign-in-scene';
 import { useAuthSession } from './use-auth-session';
 import { useSupabaseClient } from './use-supabase-client';
 import { useResendCooldown } from './use-resend-cooldown';
@@ -42,7 +44,19 @@ function Card({ children }: { children: ReactNode }) {
 type OnTermsAccepted = (userId: string) => void;
 
 /** The signed-out flow: an address and the terms, then the code emailed to the address. */
-function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAccepted }) {
+interface SignInProps {
+  auth: AuthClient;
+  onAccepted: OnTermsAccepted;
+  /** What the address step says on top: a returning learner and the end of onboarding are greeted differently. */
+  title?: string;
+}
+
+/** The form sits straight on the sign-in scene, not on a card. */
+function Form({ children }: { children: ReactNode }) {
+  return <View style={styles.form}>{children}</View>;
+}
+
+function SignIn({ auth, onAccepted, title }: SignInProps) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>({ name: 'email' });
   const [email, setEmail] = useState('');
@@ -98,15 +112,16 @@ function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAcc
 
   if (step.name === 'email') {
     return (
-      <Card>
-        <ThemedText variant="title" accessibilityRole="header">
-          {t('account.emailTitle')}
+      <Form>
+        <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
+          {title ?? t('account.emailTitle')}
         </ThemedText>
-        <ThemedText variant="body" color="textMuted">
+        <ThemedText variant="body" color="textMuted" style={styles.centered}>
           {t('account.emailIntro', { length: CODE_LENGTH })}
         </ThemedText>
         <TextField
           label={t('account.emailLabel')}
+          icon={authArt.mail}
           value={email}
           onChangeText={(text) => {
             setEmail(text);
@@ -130,17 +145,17 @@ function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAcc
         />
         <LegalLinks />
         <Button variant="primary" label={busy ? t('account.sending') : t('account.sendCode')} onPress={submitEmail} />
-      </Card>
+      </Form>
     );
   }
 
   const address = step.email;
   return (
-    <Card>
-      <ThemedText variant="title" accessibilityRole="header">
+    <Form>
+      <ThemedText variant="title" accessibilityRole="header" style={styles.centered}>
         {t('account.codeTitle')}
       </ThemedText>
-      <ThemedText variant="body" color="textMuted">
+      <ThemedText variant="body" color="textMuted" style={styles.centered}>
         {t('account.codeIntro', { email: address, length: CODE_LENGTH })}
       </ThemedText>
       <CodeField
@@ -172,7 +187,7 @@ function SignIn({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAcc
           setFailure(null);
         }}
       />
-    </Card>
+    </Form>
   );
 }
 
@@ -204,7 +219,7 @@ function SignedIn({ auth, email }: { auth: AuthClient; email: string }) {
 }
 
 /** What the account screen shows for a given Supabase Auth client. Separate from the screen so tests can pass a fake. */
-export function AccountView({ auth, onAccepted }: { auth: AuthClient; onAccepted: OnTermsAccepted }) {
+export function AccountView({ auth, onAccepted, title }: SignInProps) {
   const { t } = useTranslation();
   const session = useAuthSession(auth);
   if (session.status === 'loading') {
@@ -214,14 +229,14 @@ export function AccountView({ auth, onAccepted }: { auth: AuthClient; onAccepted
       </ThemedText>
     );
   }
-  return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} onAccepted={onAccepted} />;
+  return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
 }
 
 /**
  * The account card wired to this phone: signing in always goes through the terms checkbox, and the acceptance is saved.
  * Every place that offers an account renders this, never `AccountView` on its own.
  */
-export function AccountPanel() {
+export function AccountPanel({ title }: { title?: string }) {
   const { t } = useTranslation();
   const client = useSupabaseClient();
   const { db } = useDatabase();
@@ -238,24 +253,39 @@ export function AccountPanel() {
       {t('account.unavailable')}
     </ThemedText>
   ) : (
-    <AccountView auth={client.auth} onAccepted={saveAcceptance} />
+    <AccountView auth={client.auth} onAccepted={saveAcceptance} title={title} />
   );
 }
 
 /**
- * Account (design/DESIGN.md §14): "Guardar mi progreso". Signing in is optional, never needed to study, and uses an
- * emailed code instead of a password. Reached from the Cuenta button on Home.
+ * Account (design/DESIGN.md §14). Signing in is optional, never needed to study, and uses an emailed code instead of a
+ * password. Signed out it has the sign-in look; signed in, Perfil's. Reached from Perfil and from the welcome.
  */
 export function AccountScreen() {
   const { t } = useTranslation();
+  const client = useSupabaseClient();
+  const signedIn = useAuthSession(client?.auth ?? null).status === 'signedIn';
+  const { from } = useLocalSearchParams<{ from?: 'welcome' }>();
+  const close = () => router.back();
+  if (client === null || signedIn) {
+    return (
+      <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={close} contentStyle={styles.body}>
+        <AccountPanel />
+      </ProfilePage>
+    );
+  }
   return (
-    <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={() => router.back()} contentStyle={styles.body}>
-      <AccountPanel />
-    </ProfilePage>
+    <SignInScene closeLabel={t('account.close')} onClose={close}>
+      <AccountPanel title={t('account.welcomeBackTitle')} />
+      {/* The welcome is right under this screen, with the way in for someone new. */}
+      {from === 'welcome' && <Button variant="ghost" label={t('account.startHere')} onPress={close} />}
+    </SignInScene>
   );
 }
 
 const styles = StyleSheet.create({
   body: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   card: { gap: space.s4, padding: space.s6 },
+  form: { gap: space.s4 },
+  centered: { textAlign: 'center' },
 });

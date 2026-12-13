@@ -1,4 +1,4 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Image, StyleSheet, TextInput, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
 import { space, useTheme } from './theme';
@@ -23,6 +23,8 @@ interface TextFieldProps
   onChangeText: (text: string) => void;
   /** What went wrong with the value. Said in words under the box, with a `wrong` border (never color alone). */
   error?: string;
+  /** A pixel icon inside the box, at its start. The label then shows inside the box, until something is typed. */
+  icon?: { source: number; width: number; height: number };
 }
 
 /**
@@ -30,42 +32,54 @@ interface TextFieldProps
  * `border`, `radiusLg`, at least 48dp tall, `body` type. No auto-correct and no auto-capitals, which is right for the
  * emails and codes it is used for.
  */
-export function TextField({ label, value, onChangeText, error, ...input }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, error, icon, ...input }: TextFieldProps) {
   const { colors, radius, size, text, raised } = useTheme();
   // In a game the box is the pack's focused frame: darker, lit at the edge, with bigger type.
   const game = raised !== null;
   return (
     <View style={styles.field}>
-      <ThemedText variant="label" color="textMuted">
-        {label}
-      </ThemedText>
-      <TextInput
-        {...input}
-        value={value}
-        onChangeText={onChangeText}
-        accessibilityLabel={label}
-        autoCapitalize="none"
-        autoCorrect={false}
-        spellCheck={false}
-        // The games are night screens, so their keyboard (iOS) and caret are too.
-        keyboardAppearance={game ? 'dark' : 'default'}
-        selectionColor={game ? colors.primaryText : undefined}
-        cursorColor={game ? colors.primaryText : undefined}
-        style={[
-          game ? text.heading : text.body,
-          styles.box,
-          {
-            // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
-            lineHeight: undefined,
-            minHeight: game ? size.buttonHeightLarge : size.touchMin,
-            borderRadius: game ? radius.xl : radius.lg,
-            borderWidth: game ? 2 : 1,
-            backgroundColor: game ? colors.surfaceRaised : colors.surface,
-            borderColor: error !== undefined ? colors.wrong : game ? colors.primaryText : colors.border,
-            color: colors.text,
-          },
-        ]}
-      />
+      {icon === undefined && (
+        <ThemedText variant="label" color="textMuted">
+          {label}
+        </ThemedText>
+      )}
+      <View>
+        <TextInput
+          {...input}
+          value={value}
+          onChangeText={onChangeText}
+          accessibilityLabel={label}
+          placeholder={icon === undefined ? undefined : label}
+          placeholderTextColor={colors.textMuted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          spellCheck={false}
+          // The games are night screens, so their keyboard (iOS) and caret are too.
+          keyboardAppearance={game ? 'dark' : 'default'}
+          selectionColor={game ? colors.primaryText : undefined}
+          cursorColor={game ? colors.primaryText : undefined}
+          style={[
+            game ? text.heading : text.body,
+            styles.box,
+            icon !== undefined && { paddingStart: space.s4 + icon.width + space.s3 },
+            {
+              // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
+              lineHeight: undefined,
+              minHeight: game ? size.buttonHeightLarge : size.touchMin,
+              borderRadius: game ? radius.xl : radius.lg,
+              borderWidth: game ? 2 : 1,
+              backgroundColor: game ? colors.surfaceRaised : colors.surface,
+              borderColor: error !== undefined ? colors.wrong : game ? colors.primaryText : colors.border,
+              color: colors.text,
+            },
+          ]}
+        />
+        {icon !== undefined && (
+          <View style={styles.icon} pointerEvents="none">
+            <Image source={icon.source} style={{ width: icon.width, height: icon.height }} />
+          </View>
+        )}
+      </View>
       {error !== undefined && (
         <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite">
           {error}
@@ -78,4 +92,5 @@ export function TextField({ label, value, onChangeText, error, ...input }: TextF
 const styles = StyleSheet.create({
   field: { gap: space.s1 },
   box: { paddingHorizontal: space.s4, paddingVertical: space.s3 },
+  icon: { position: 'absolute', top: 0, bottom: 0, start: space.s4, justifyContent: 'center' },
 });
