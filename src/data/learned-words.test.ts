@@ -1,7 +1,7 @@
 import { parsePack } from '@/core/packs';
 
 import { importPack } from './import-pack';
-import { loadIntroducedWordIds } from './learned-words';
+import { loadIntroducedAt } from './learned-words';
 import { migrate } from './migrate';
 import { createTestDatabase } from './test-database';
 
@@ -24,7 +24,7 @@ const pack = parsePack({
   starterGroupIds: ['a'],
 });
 
-describe('loadIntroducedWordIds', () => {
+describe('loadIntroducedAt', () => {
   it('holds the words with a rated answer, right or wrong, and not those with only unrated ones', async () => {
     const db = createTestDatabase();
     await migrate(db);
@@ -39,7 +39,10 @@ describe('loadIntroducedWordIds', () => {
     await answer('w-0', 'good', 1);
     await answer('w-1', 'again', 0);
     await answer('w-2', null, 1);
-    expect([...(await loadIntroducedWordIds(db, PACK))].sort()).toEqual(['w-0', 'w-1']);
-    expect((await loadIntroducedWordIds(db, 'other:pack')).size).toBe(0);
+    expect([...(await loadIntroducedAt(db, PACK))].sort()).toEqual([
+      ['w-0', '2026-01-01T10:00:00.000Z'],
+      ['w-1', '2026-01-01T10:00:00.000Z'],
+    ]);
+    expect((await loadIntroducedAt(db, 'other:pack')).size).toBe(0);
   });
 });

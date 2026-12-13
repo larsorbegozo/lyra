@@ -14,18 +14,23 @@ const words = (prefix: string, count: number) => Array.from({ length: count }, (
 const groups = [group('verbs', [words('a', 12), words('b', 6)]), group('food', [words('c', 6), words('d', 6)])];
 const nodes = buildPath(groups);
 const facts = new Map<string, PartFacts>(
-  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, color: 'teal', wordIds: p.wordIds }] as const)),
+  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, color: 'teal', icon: 'book', wordIds: p.wordIds }] as const)),
 );
 const none = new Set<string>();
 const levels = { learned: none, familiar: none, mastered: none };
+/** Every answer in these tests was given at this time; a session began after it, so a review node opens as soon as its parts are taught. */
+const taught = (ids: readonly string[]) => ({
+  introducedAt: new Map(ids.map((id) => [id, '2026-01-01T10:00:00.000Z'] as const)),
+  lastSessionStartedAt: '2026-01-02T10:00:00.000Z',
+});
 const build = (introduced: string[], placed: string[] = [], zones = ZONE_COUNT) => {
   const placedIds = new Set(placed);
-  const done = doneNodeIds(nodes, { introducedWordIds: new Set(introduced), placedPartIds: placedIds });
+  const done = doneNodeIds(nodes, { ...taught(introduced), placedPartIds: placedIds });
   return buildCamino(nodes, done, placedIds, facts, levels, zones);
 };
 
 describe('buildCamino', () => {
-  it('cuts the path into one slice per part and one per review node, with the gift after a part\'s steps', () => {
+  it('cuts the path into one slice per part and one per review node, with the stars node after a part\'s steps', () => {
     const camino = build([...words('a', 12), ...words('c', 6)]);
     expect(camino.slices.map((s) => [s.id, s.kind, s.tiles.length])).toEqual([
       ['verbs.1', 'part', 2],
@@ -60,11 +65,19 @@ describe('buildCamino', () => {
 
   it('gives stars only to a completed part, never to a placed one', () => {
     const all = { learned: new Set(words('a', 12)), familiar: new Set(words('a', 12)), mastered: new Set<string>() };
-    const done = doneNodeIds(nodes, { introducedWordIds: new Set(words('a', 12)), placedPartIds: none });
+    const done = doneNodeIds(nodes, { ...taught(words('a', 12)), placedPartIds: none });
     const [first] = buildCamino(nodes, done, none, facts, all, ZONE_COUNT).slices;
     expect(first).toMatchObject({ completed: true, stars: 2, placed: false });
-    const placed = buildCamino(nodes, doneNodeIds(nodes, { introducedWordIds: none, placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
+    const placed = buildCamino(nodes, doneNodeIds(nodes, { ...taught([]), placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
     expect(placed.slices[0]).toMatchObject({ completed: true, stars: 0, placed: true });
+  });
+
+  it('carries each part\'s group icon, and counts the steps done in every zone for the header bar', () => {
+    const camino = build(words('a', 12));
+    expect(camino.slices[0]?.icon).toBe('book');
+    expect(camino.zoneProgress).toHaveLength(ZONE_COUNT);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.done, 0)).toBe(2);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.total, 0)).toBe(5);
   });
 
   it('counts how far each slice lies past the next step', () => {

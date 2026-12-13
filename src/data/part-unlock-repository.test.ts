@@ -78,7 +78,6 @@ describe('loadKeyState', () => {
     expect(await finishedParts(db)).toEqual([]);
     await answer(db, fourth, '2026-01-04');
     expect(await finishedParts(db)).toEqual([`${PACK}/a.1`]);
-    expect((await loadKeyState(db, PACK)).keys).toBe(1);
   });
 });
 

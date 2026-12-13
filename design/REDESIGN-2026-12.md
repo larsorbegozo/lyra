@@ -47,8 +47,11 @@ The mockups are in `design/redesign/` (`inicio`, `palabras`, `misiones`, `ligas`
 - A panel with the level and its progress ("A1 · Principiante", "7 / 10 lecciones") and a winding path inside it.
 - Nodes: current (glowing ring, pulse), done (check badge), locked (padlock). Each is one lesson; the node's icon is its
   topic's. Tapping the current node starts its session; a locked node explains in one line why.
-- What a "lesson" is and how nodes unlock comes from `docs/path-without-keys.md` (steps of 4 new words, a step is a
-  finished session, review nodes every two parts). This file only changes how it is drawn.
+- What a "lesson" is and how nodes unlock comes from `docs/path-without-keys.md` (steps of up to 6 new words, a step is
+  done when its words are taught, review nodes every two parts). This file only changes how it is drawn.
+- Practice (Lars, 12 December 2026; not in the mockup): **Repaso** and **Contrarreloj** are two compact tiles docked
+  above the main button, and the level panel also shows today's goal. The old Home screen and its `/panel` route are
+  gone, so DESIGN.md §14 (Inicio) describes it.
 - Open: the mockup's "A1" level label needs a source (CEFR level per pack part). Until the data exists, the panel shows
   the group name instead.
 

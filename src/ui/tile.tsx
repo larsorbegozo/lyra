@@ -4,8 +4,8 @@ import { PressDown } from './press-down';
 import { space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
-/** `lit` is the screen's primary action, `invite` a gentle nudge, `muted` something not open yet. */
-export type TileTone = 'plain' | 'lit' | 'invite' | 'muted';
+/** `muted` is something not open yet. */
+export type TileTone = 'plain' | 'muted';
 
 interface TileProps {
   title: string;
@@ -15,15 +15,13 @@ interface TileProps {
 }
 
 /**
- * Half of a row on Home (design/DESIGN.md §14): a title and one line. The two tiles of a row share it, and go one under
+ * Half of a row on Inicio (design/DESIGN.md §14): a title and one line. The two tiles of a row share it, and go one under
  * the other when large text leaves them no room side by side.
  */
 export function Tile({ title, line, tone = 'plain', onPress }: TileProps) {
   const { colors, elevation, radius, size } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const lit = tone === 'lit';
   const muted = tone === 'muted';
-  const background = lit ? colors.primary : tone === 'invite' ? colors.primarySoft : colors.surface;
   return (
     <PressDown
       onPress={onPress}
@@ -38,16 +36,15 @@ export function Tile({ title, line, tone = 'plain', onPress }: TileProps) {
         {
           minHeight: size.listRowMin,
           borderRadius: radius.md,
-          backgroundColor: background,
-          borderColor: lit || tone === 'invite' ? colors.primary : colors.border,
-          boxShadow: lit ? [{ offsetX: 0, offsetY: space.s2, blurRadius: space.s6, color: colors.primary }] : undefined,
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
         },
       ]}
     >
-      <ThemedText variant="bodyStrong" color={lit ? 'onPrimary' : 'text'}>
+      <ThemedText variant="bodyStrong">
         {title}
       </ThemedText>
-      <ThemedText variant="label" color={lit ? 'onPrimary' : 'textMuted'}>
+      <ThemedText variant="label" color="textMuted">
         {line}
       </ThemedText>
     </PressDown>

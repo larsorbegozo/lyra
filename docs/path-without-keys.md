@@ -1,8 +1,13 @@
 # Proposal: the path replaces keys
 
-**Status: proposal for Lars to decide (10 December 2026). Nothing here is built. The spike that shows the look and its
-scroll cost is on `lars/iso-path-spike` (90 fps on the A22 in Expo Go).** Once decided, this folds into
-`docs/ARCHITECTURE.md` ("Word groups and keys" is replaced), `design/DESIGN.md` §9 and §14, and the rules in `CLAUDE.md`.
+**Status: decided by Lars on 10 December 2026 and built, apart from what the sections below mark as open.** The rules
+now live in `docs/ARCHITECTURE.md` ("Word groups and the path"), `design/DESIGN.md` §9 and `CLAUDE.md`; this document keeps
+the reasoning, the decisions D1 to D10 and the risks. Built: `core/path`, steps of 6 new words, three rounds with one rating,
+the planner, the Camino as Inicio, and the removal of keys from the screens, onboarding, quests and copy (#206 to #219).
+Review nodes are tracked and block the path (#222), and the path forks when a part completes, with a sheet for the
+completed part (#228). Not built: the pacing guard (D3). The spike that shows the look and its scroll cost was on
+`lars/iso-path-spike` (90 fps on the A22 in Expo Go); the Camino was then drawn flat instead (#227,
+`design/REDESIGN-2026-12.md`).
 
 ## Why
 
@@ -39,14 +44,14 @@ already knew, so a key stops feeling like something spent. One rule has to repla
 - **A step is done when its words are taught.** Every word of the step has a rated answer. This is read from the events,
   so it needs no new column and no sync, works on every device, and counts what a learner studied before the path
   existed. It does not wait for a word to reach some memory level, so progress is predictable, like a course, and never
-  stuck on "faltan 2". Review nodes are not tracked yet: they count as done once the parts they review are, so they never
-  hold the learner back (to design later).
+  stuck on "faltan 2". Review nodes are done by a later session (below).
 - **The rest of the session is FSRS.** Besides the step's new words, the session holds the reviews due that day (words of
   earlier parts, up to the planner's 60% share) and the next-day words. Session size (10/20/30) changes only the review
   share, never the step's new words. Few reviews due means a session of mostly new words; many means more review.
 - **Review steps (fixed position, variable content).** After every second finished part (`REVIEW_EVERY_PARTS`) the path
   holds a review node. It is review only: the weakest words of the parts just finished, picked by FSRS (lowest
-  retrievability). It opens like any step and teaches nothing new.
+  retrievability). It teaches nothing new and holds the path until a session has begun after its parts were taught, or
+  all its parts were placed. Built in #222 as a Repaso of its parts' words, derived from events and sessions (no migration).
 - **Completed vs mastered.** *Completed* (moves you forward): all the part's steps are done. *Mastered* (a medal, blocks
   nothing): stars from `wordState`, 1 = 80% of its words learned (right on two local dates, the old "finished" rule),
   2 = 80% Familiar or better, 3 = 80% Dominada. Stars follow the current state of the words and can drop (D2)
@@ -55,9 +60,9 @@ already knew, so a key stops feeling like something spent. One rule has to repla
 **Order.** Parts follow `partsInTeachingOrder` (every group's first part, then every group's second, and so on), so
 topics are interleaved by default. "Empezar" always plays the next step on the path; the learner never has to choose.
 
-**Crossroads.** When a part completes, the path forks: the default part continues the line, and up to two more are offered
-beside it (the next part of the same group, or the first part of another group of similar difficulty). Ignoring the fork
-takes the default. A part opens by writing one `part_unlocks` row, when the learner chooses it or the path reaches it.
+**Crossroads.** When a part completes, the path forks: the line goes on, and up to two other parts of the same zone are
+offered beside it, the completed group's next part first when it is in that zone (D4). Ignoring the fork takes the line.
+Nothing is written for the choice: it starts that part's first session, and its answers put the part next on the path.
 
 **Placement test.** Parts before the start part show as "Ya lo sabías": their words are checked (quick-check) as today and
 their steps are skipped. They earn nothing. The start part is where the path begins.
@@ -94,11 +99,10 @@ in the pack beyond a zone's name and art. By the pack's numbers, first parts are
 
 ## What the screens show
 
-- **Camino** (the isometric path of the spike), opened from Inicio (D1; Palabras stays as it is). One
-  part = one tile per step, plus the gift. A tile lights when its step is done, with Lyra's pin on the next. Review nodes
-  are a different tile shape. The gift opens when the part completes, with a sheet (new words, stars) and the fork. Stars
-  sit above the gift. Each group has its category color, so interleaving is visible.
-- **Inicio**: Lyra and one big "Continuar" card for the next step (its part, "paso 2 de 4"), plus the Repaso card.
+- **Camino**, which is Inicio (D1; Palabras stays as it is): a flat winding line of round nodes, one per step, with a
+  stars node at the end of each part. A done step has a check, one ahead a padlock, the next one a halo. A completed part
+  opens a sheet (its words, its stars and, at a crossroads, the choice). Repaso and Contrarreloj are two tiles above
+  "Empezar" and the card at the top has the zone's steps and today's goal.
 - **Group screen**: no "open a part with a key" button. It shows each part's state, steps and stars.
 
 ## Data
@@ -108,8 +112,8 @@ in the pack beyond a zone's name and art. By the pack's numbers, first parts are
 - **No new unlock source and no migration (revised 10 Dec 2026).** Where the learner is on the path is read from the
   answers (`doneNodeIds`) and from the `placement` rows of `part_unlocks`, so the path never writes an unlock. Rows with
   `starter` and `key` stay as history; the app just never writes them again.
-- `core/keys` is replaced by `core/path`: `pathState(groups, unlocks, history)` returns open, completed, stars, the
-  default next part and the fork options. Unit-tested, including determinism from synced rows alone.
+- `core/keys` is replaced by `core/path`: `buildPath`, `doneNodeIds`, `pathState` (next node,
+  completed parts, open zones), `crossroads` and `masteryStars`, all from the pack and the history. Unit-tested.
 - The privacy policy changes only if the sources list is described there (check in the same PR).
 
 ## What goes away
@@ -142,11 +146,14 @@ Decided by Lars on 10 December 2026:
 - **D9** three zones.
 - **D10** zone N+1 opens when every part of zone N is completed.
 
+Decided by Lars on 12 December 2026:
+
+- **D4** a fork may offer the completed group's next part. With D10 that part is in the same zone only from the third part
+  on, so in zones 1 and 2 the options are always other groups.
+- **D5** the path forks only after completing a part.
+
 Still open:
 
-- **D4. Fork rule inside a zone.** Always offer the same group's next part beside other groups, or only different groups.
-- **D5. Changing topic mid-part.** Fork only after completing a part (recommended, simpler), or let the learner leave a
-  half-finished part at any time.
 - **D6. Old rows.** Keep legacy `key` and `starter` rows as they are (recommended; Lars wipes the test database anyway).
 
 ## Risks and what is not checked
