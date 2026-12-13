@@ -50,10 +50,13 @@ export interface Palette {
 }
 
 /**
- * The violet of the app icon and of the splash behind it (design/DESIGN.md §5, §14 Start-up). The icon does not follow
- * the theme, so it is one value; `app.json` repeats it because it cannot read tokens (`tooling/native-art.test.ts`).
+ * The violet of the app icon (design/DESIGN.md §5). The icon does not follow the theme, so it is one value; `app.json`
+ * repeats it because it cannot read tokens (`tooling/native-art.test.ts`).
  */
 export const iconViolet = '#6F5CFF';
+
+/** The sky at the top of the splash art, behind the native splash too (§14 Start-up); `app.json` repeats it. */
+export const splashSky = '#979DF4';
 
 export const lightPalette: Palette = {
   background: '#FAF8F3',
