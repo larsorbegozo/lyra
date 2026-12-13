@@ -1,4 +1,4 @@
-import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, doneNodeIds, masteryStars, pathState, splitSteps } from './path';
+import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, crossroads, doneNodeIds, masteryStars, pathState, reviewWordIds, splitSteps } from './path';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
 const group = (id: string, sizes: readonly number[]) => ({
@@ -145,10 +145,13 @@ describe('masteryStars', () => {
 
 describe('doneNodeIds', () => {
   const nodes = buildPath([group('a', [8]), group('b', [4])]);
-  const history = (introduced: readonly string[], placed: readonly string[] = []) => ({
-    introducedWordIds: new Set(introduced),
+  const TAUGHT = '2026-01-01T10:00:00.000Z';
+  const history = (introduced: readonly string[], placed: readonly string[] = [], lastSessionStartedAt: string | null = null) => ({
+    introducedAt: new Map(introduced.map((id) => [id, TAUGHT] as const)),
     placedPartIds: new Set(placed),
+    lastSessionStartedAt,
   });
+  const taughtAll = [...words('a1', 8), ...words('b1', 4)];
 
   it('marks nothing done for a learner with no answers', () => {
     expect(doneNodeIds(nodes, history([])).size).toBe(0);
@@ -165,9 +168,105 @@ describe('doneNodeIds', () => {
     expect(pathState(nodes, doneNodeIds(nodes, history([], ['a.1']))).nextNode?.id).toBe('b.1#0');
   });
 
-  it('counts a review node done once the parts it reviews are, and not before', () => {
-    const partial = doneNodeIds(nodes, history(words('a1', 8)));
-    expect(partial.has('review#b.1')).toBe(false);
-    expect(doneNodeIds(nodes, history([...words('a1', 8), ...words('b1', 4)])).has('review#b.1')).toBe(true);
+  it('keeps a review node open until a session begins after its parts were taught', () => {
+    expect(doneNodeIds(nodes, history(words('a1', 8), [], '2026-01-02T09:00:00.000Z')).has('review#b.1')).toBe(false);
+    const taught = doneNodeIds(nodes, history(taughtAll));
+    expect(taught.has('review#b.1')).toBe(false);
+    expect(pathState(nodes, taught).nextNode?.id).toBe('review#b.1');
+  });
+
+  it('does not count the session that taught the last step: it began before that answer', () => {
+    expect(doneNodeIds(nodes, history(taughtAll, [], '2026-01-01T09:30:00.000Z')).has('review#b.1')).toBe(false);
+    expect(doneNodeIds(nodes, history(taughtAll, [], TAUGHT)).has('review#b.1')).toBe(false);
+  });
+
+  it('counts a review node done once a later session has begun, of any kind', () => {
+    expect(doneNodeIds(nodes, history(taughtAll, [], '2026-01-01T10:00:00.001Z')).has('review#b.1')).toBe(true);
+  });
+
+  it('has nothing to review when every part of the node was placed', () => {
+    expect(doneNodeIds(nodes, history([], ['a.1', 'b.1'])).has('review#b.1')).toBe(true);
+  });
+
+  it('reviews only the parts that were taught, not the placed ones', () => {
+    const review = nodes.find((node) => node.kind === 'review');
+    if (review?.kind !== 'review') throw new Error('no review node');
+    expect(reviewWordIds(review, nodes, new Set()).sort()).toEqual([...words('a1', 8), ...words('b1', 4)].sort());
+    expect(reviewWordIds(review, nodes, new Set(['a.1'])).sort()).toEqual(words('b1', 4).sort());
+  });
+
+  it('does not hold the path on a part without words', () => {
+    const empty = buildPath([group('a', [8]), group('b', [0])]);
+    expect(doneNodeIds(empty, history(words('a1', 8), [], '2026-01-02T00:00:00.000Z')).has('review#b.1')).toBe(true);
+  });
+});
+
+describe('the order of the path', () => {
+  // Zone 1: a.1, b.1, c.1. Zone 2: a.2.
+  const groups = [group('a', [6, 6]), group('b', [6]), group('c', [6])];
+  const order = (route: Parameters<typeof buildPath>[1]) =>
+    buildPath(groups, route).flatMap((node) => (node.kind === 'step' ? [node.partId] : []));
+  const wordsOf = (groupIndex: number, part: number) => groups[groupIndex]!.parts[part]!.wordIds;
+  const at = (ids: readonly string[], time: string) => ids.map((id) => [id, time] as const);
+  const none = new Set<string>();
+
+  it('is teaching order with no history', () => {
+    expect(order({ introducedAt: new Map(), placedPartIds: none })).toEqual(['a.1', 'b.1', 'c.1', 'a.2']);
+  });
+
+  it('puts the chosen part right after the ones already begun, inside its zone', () => {
+    const introducedAt = new Map(at(wordsOf(0, 0), '2026-01-01'));
+    expect(order({ introducedAt, placedPartIds: none, chosenPartId: 'c.1' })).toEqual(['a.1', 'c.1', 'b.1', 'a.2']);
+  });
+
+  it('keeps that order once the chosen part has answers, with nothing else stored', () => {
+    const introducedAt = new Map([...at(wordsOf(2, 0), '2026-01-02'), ...at(wordsOf(0, 0), '2026-01-01')]);
+    expect(order({ introducedAt, placedPartIds: none })).toEqual(['a.1', 'c.1', 'b.1', 'a.2']);
+  });
+
+  it('never moves a part out of its zone', () => {
+    const introducedAt = new Map(at(wordsOf(0, 1), '2026-01-01'));
+    expect(order({ introducedAt, placedPartIds: none, chosenPartId: 'a.2' })).toEqual(['a.1', 'b.1', 'c.1', 'a.2']);
+  });
+});
+
+describe('crossroads', () => {
+  const groups = [group('a', [6, 6]), group('b', [6]), group('c', [6]), group('d', [6])];
+  const fork = (taught: readonly string[], placed: readonly string[] = [], session = '2026-01-02') => {
+    const introducedAt = new Map(taught.map((id) => [id, '2026-01-01'] as const));
+    const placedPartIds = new Set(placed);
+    const nodes = buildPath(groups, { introducedAt, placedPartIds });
+    const done = doneNodeIds(nodes, { introducedAt, placedPartIds, lastSessionStartedAt: session });
+    return crossroads(groups, nodes, done, { introducedAt, placedPartIds });
+  };
+  const wordsOf = (groupIndex: number, part = 0) => groups[groupIndex]!.parts[part]!.wordIds;
+
+  it('offers the next part on the line and two others of the zone once a part is completed', () => {
+    expect(fork(wordsOf(0))).toEqual({ completedPartId: 'a.1', partIds: ['b.1', 'c.1', 'd.1'] });
+  });
+
+  it('is not there before anything is completed, nor after the placement alone', () => {
+    expect(fork([])).toBeNull();
+    expect(fork([], ['a.1'])).toBeNull();
+  });
+
+  it('closes once the next part is begun', () => {
+    expect(fork([...wordsOf(0), wordsOf(1)[0]!])).toBeNull();
+  });
+
+  it('waits for the review node that follows the part', () => {
+    expect(fork([...wordsOf(0), ...wordsOf(1)], [], '2025-12-31')).toBeNull();
+    expect(fork([...wordsOf(0), ...wordsOf(1)])).toEqual({ completedPartId: 'b.1', partIds: ['c.1', 'd.1'] });
+  });
+
+  it("offers the same group's next part first when it is in the same zone", () => {
+    const late = [group('a', [6, 6, 6, 6]), group('b', [6, 6, 6])];
+    const taught = [late[0]!.parts[0]!, late[1]!.parts[0]!, late[0]!.parts[1]!, late[1]!.parts[1]!, late[1]!.parts[2]!].flatMap((part) => part.wordIds);
+    const introducedAt = new Map(taught.map((id) => [id, '2026-01-01'] as const));
+    const route = { introducedAt, placedPartIds: new Set<string>() };
+    const nodes = buildPath(late, route);
+    const done = doneNodeIds(nodes, { ...route, lastSessionStartedAt: '2026-01-02' });
+    // Only a.3 and a.4 are left in the last zone, so the line goes to a.3 and there is nothing else to offer.
+    expect(crossroads(late, nodes, done, route)).toEqual({ completedPartId: 'b.3', partIds: ['a.3'] });
   });
 });

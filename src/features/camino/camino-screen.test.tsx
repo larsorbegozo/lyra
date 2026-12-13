@@ -1,0 +1,66 @@
+import { fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
+
+import { BUNDLED_PACKS } from '@/data/bundled-packs';
+import { installPacks } from '@/data/install-packs';
+import { migrate } from '@/data/migrate';
+import type { SqlDatabase } from '@/data/sql-database';
+import { createTestDatabase } from '@/data/test-database';
+import { openSessionRunner } from '@/features/games/session-runner';
+import { useDatabase } from '@/features/startup/database-provider';
+import { renderThemed } from '@/ui/render-themed';
+
+import { CaminoScreen } from './camino-screen';
+
+jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
+jest.mock('expo-router', () => {
+  const { useEffect } = jest.requireActual<typeof import('react')>('react');
+  return {
+    router: { push: jest.fn() },
+    // Focus is the first render in a test; the app re-runs it every time Inicio comes back into view.
+    useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+  };
+});
+
+async function database(): Promise<SqlDatabase> {
+  const db = createTestDatabase();
+  await migrate(db);
+  await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+  return db;
+}
+
+async function show(db: SqlDatabase) {
+  jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 42 });
+  await renderThemed(<CaminoScreen />);
+}
+
+/** Answers the first `count` items of a session right, without finishing it. */
+async function study(db: SqlDatabase, count: number) {
+  const runner = await openSessionRunner({ db, now: () => new Date(), random: () => 0 });
+  let state = await runner.begin({ kind: 'aprender' });
+  for (let i = 0; i < count && state.queue[0] !== undefined; i += 1) {
+    const { wordId } = state.queue[0];
+    state = await runner.submit(state, { wordId, exerciseType: 'word-match', recallKind: 'recognition', correct: true, hintsUsed: 0, responseTimeMs: 1500 });
+  }
+}
+
+describe('CaminoScreen', () => {
+  it('has the main button and the goal, and no way into practice before a word is taught', async () => {
+    await show(await database());
+
+    await fireEvent.press(await screen.findByRole('button', { name: /^Empezar ·/ }));
+    expect(router.push).toHaveBeenCalledWith('/session');
+    expect(await screen.findByText(/^Meta: 0 de \d+/)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /Repaso|Contrarreloj/ })).toBeNull();
+  });
+
+  it('opens Repaso and Contrarreloj from the dock once words are taught', async () => {
+    const db = await database();
+    await study(db, 40);
+    await show(db);
+
+    await fireEvent.press(await screen.findByRole('button', { name: /^Repaso/ }));
+    expect(router.push).toHaveBeenCalledWith('/repaso');
+    expect(screen.getByRole('button', { name: /^Contrarreloj/ })).toBeOnTheScreen();
+  });
+});

@@ -1,17 +1,17 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
-import type { GroupParts } from '@/core/keys';
 import { isDue } from '@/core/learning';
 import type { CardState } from '@/core/learning';
-import { buildPath, doneNodeIds, pathState } from '@/core/path';
-import type { PathNode } from '@/core/path';
+import { buildPath, doneNodeIds, pathState, reviewWordIds } from '@/core/path';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
-import { RIGHT_DAYS, loadIntroducedWordIds } from './learned-words';
+import { RIGHT_DAYS, loadIntroducedAt } from './learned-words';
 import { loadPackKeys } from './part-unlock-repository';
 import { listCards } from './review-repository';
 import type { SqlDatabase } from './sql-database';
+import { loadLastSessionStartedAt } from './study-session-repository';
+import { listPackLanguages } from './word-repository';
 
 // What the next study session or Repaso can draw from, read from cards, words and the path.
 
@@ -30,29 +30,37 @@ export async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
 }
 
 /**
- * The path and how far the learner is on it. A part whose placement checks failed is not skipped: its steps are taught,
- * so only the placed parts that passed count as placed.
+ * A pack's groups and the learner's place on its path, read the one way the planner, the Camino and the group screen all
+ * need. A part whose placement checks failed is not skipped: its steps are taught, so only the placed parts that passed
+ * count as placed. `nextNode` is the first node not done, or null when the whole path is done. `chosenPartId` is the part
+ * picked at a crossroads, for the session about to be planned.
  */
-export function pathProgress(
-  groups: readonly GroupParts[],
-  placedPartIds: ReadonlySet<string>,
-  introducedWordIds: ReadonlySet<string>,
-  failedPartIds: ReadonlySet<string>,
-): { nodes: PathNode[]; placed: Set<string>; done: Set<string> } {
-  const nodes = buildPath(groups);
-  const placed = new Set([...placedPartIds].filter((partId) => !failedPartIds.has(partId)));
-  return { nodes, placed, done: doneNodeIds(nodes, { introducedWordIds, placedPartIds: placed }) };
+export async function loadPackPath(db: SqlDatabase, packId: string, failedPartIds: ReadonlySet<string>, chosenPartId?: string) {
+  const [{ groups, state, learned }, introducedAt, lastSessionStartedAt] = await Promise.all([
+    loadPackKeys(db, packId),
+    loadIntroducedAt(db, packId),
+    loadLastSessionStartedAt(db),
+  ]);
+  const placed = new Set([...state.placedPartIds].filter((partId) => !failedPartIds.has(partId)));
+  const nodes = buildPath(groups, { introducedAt, placedPartIds: placed, chosenPartId });
+  const done = doneNodeIds(nodes, { introducedAt, placedPartIds: placed, lastSessionStartedAt });
+  return { groups, state, learned, introducedAt, nodes, placed, done, nextNode: pathState(nodes, done).nextNode };
 }
 
-/** The first node of the path not done, or null when the whole path is done. */
-export function nextPathNode(
-  groups: readonly GroupParts[],
-  placedPartIds: ReadonlySet<string>,
-  introducedWordIds: ReadonlySet<string>,
-  failedPartIds: ReadonlySet<string>,
-): PathNode | null {
-  const { nodes, done } = pathProgress(groups, placedPartIds, introducedWordIds, failedPartIds);
-  return pathState(nodes, done).nextNode;
+/** `loadPackPath` of the first installed pack that has groups, which is the one the Camino shows. Null when none has. */
+export async function loadFirstPackPath(db: SqlDatabase) {
+  const failed = await listFailedPartIds(db);
+  for (const { packId } of await listPackLanguages(db)) {
+    const path = await loadPackPath(db, packId, failed);
+    if (path.groups.length > 0) return path;
+  }
+  return null;
+}
+
+/** The words the path's next node asks about when that node is a review, else null: Aprender then plans a review of them. */
+export async function loadReviewNodeWordIds(db: SqlDatabase): Promise<string[] | null> {
+  const path = await loadFirstPackPath(db);
+  return path?.nextNode?.kind === 'review' ? reviewWordIds(path.nextNode, path.nodes, path.placed) : null;
 }
 
 interface UnansweredRow {
@@ -70,7 +78,7 @@ interface Unanswered {
 }
 
 /** Every word never answered, split into those to check and those to teach (`splitByPlacement`), in order. */
-async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
+async function loadUnanswered(db: SqlDatabase, chosenPartId?: string): Promise<Unanswered> {
   const [unanswered, failed] = await Promise.all([
     // All of them, not the first few: which ones are checks depends on the whole list. A pack is small.
     db.getAllAsync<UnansweredRow>(
@@ -84,20 +92,10 @@ async function loadUnanswered(db: SqlDatabase): Promise<Unanswered> {
     listFailedPartIds(db),
   ]);
   const packIds = [...new Set(unanswered.map((row) => row.pack_id))];
-  const packs = await Promise.all(
-    packIds.map(async (packId) => {
-      const [keys, introduced] = await Promise.all([loadPackKeys(db, packId), loadIntroducedWordIds(db, packId)]);
-      return { ...keys, introduced };
-    }),
-  );
+  const packs = await Promise.all(packIds.map((packId) => loadPackPath(db, packId, failed, chosenPartId)));
   // The words to teach now are those of the path's next step (docs/path-without-keys.md). A part whose placement checks
   // failed is not skipped: its steps are taught.
-  const nextStepWordIds = new Set(
-    packs.flatMap(({ groups, state, introduced }) => {
-      const nextNode = nextPathNode(groups, state.placedPartIds, introduced, failed);
-      return nextNode?.kind === 'step' ? nextNode.wordIds : [];
-    }),
-  );
+  const nextStepWordIds = new Set(packs.flatMap(({ nextNode }) => (nextNode?.kind === 'step' ? nextNode.wordIds : [])));
   const placed = new Set(packs.flatMap(({ state }) => [...state.placedPartIds]));
   const order = new Map(
     packs.flatMap(({ groups }) => partsInTeachingOrder(groups).map((part, index) => [part.id, index] as const)),
@@ -177,7 +175,7 @@ export async function loadWaitingWork(db: SqlDatabase): Promise<{ dueAts: string
  * words never studied to teach (the path's next step) and to check (parts the placement test opened), at most
  * `limit` of each. Words dropped from their pack are left out.
  */
-export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number): Promise<SessionCandidates> {
+export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: number, chosenPartId?: string): Promise<SessionCandidates> {
   const [due, nextDay, { checkWordIds, newWords }] = await Promise.all([
     db.getAllAsync<{ word_id: string }>(
       `SELECT c.word_id FROM cards c JOIN words w ON w.id = c.word_id
@@ -185,7 +183,7 @@ export async function loadSessionCandidates(db: SqlDatabase, now: Date, limit: n
       [now.toISOString(), limit],
     ),
     loadNextDayWords(db, localDateOf(now)),
-    loadUnanswered(db),
+    loadUnanswered(db, chosenPartId),
   ]);
   return {
     dueWordIds: due.map((row) => row.word_id),

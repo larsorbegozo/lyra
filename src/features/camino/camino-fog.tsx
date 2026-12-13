@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { shade } from './iso-geometry';
+import { shade } from './camino-geometry';
 
 export const FOG_HEIGHT = 300;
 
