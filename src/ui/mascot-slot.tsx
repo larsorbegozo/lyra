@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   Blur,
   Canvas,
@@ -20,13 +20,12 @@ import {
   useReducedMotion,
   useSharedValue,
   withRepeat,
-  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
 import { fadeStops, rgbOf } from './radial-fade';
-import { frameAt, mascotArtwork, transitionTo } from './mascot-poses';
-import type { MascotFraming, MascotPose, Transition } from './mascot-poses';
+import { mascotArtwork } from './mascot-poses';
+import type { MascotFraming, MascotPose } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
 import { useTheme } from './theme';
 import { useFrameWatchdog } from './use-frame-watchdog';
@@ -115,6 +114,11 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
     { translateX: -side / 2 },
     { translateY: -side * GLOW_CENTER_Y },
   ];
+  const head = (
+    <Group transform={fit}>
+      <Skottie animation={animation} frame={frame} />
+    </Group>
+  );
   return (
     <>
       <Rect x={0} y={0} width={side} height={side}>
@@ -143,13 +147,9 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
           </Paint>
         }
       >
-        <Group transform={fit}>
-          <Skottie animation={animation} frame={frame} />
-        </Group>
+        {head}
       </Group>
-      <Group transform={fit}>
-        <Skottie animation={animation} frame={frame} />
-      </Group>
+      {head}
     </>
   );
 }
@@ -157,8 +157,7 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
 /**
  * The mascot's fixed-size frame (design/DESIGN.md §10, §11): Lyra playing one of her poses on a loop. The smallest size
  * (48dp) shows only her head. She is a Lottie file played by Skia on the UI thread; it stops if frames average over
- * 22 ms (§6), and with reduce motion she holds the middle of the pose. Art with ways in and out of a pose plays them on
- * a change of pose; art without them cuts (`transitionTo`). If the art cannot be read, the slot falls back to a Dominada word's star, as
+ * 22 ms (§6), and with reduce motion she holds the middle of the pose. A change of pose is a cut. If the art cannot be read, the slot falls back to a Dominada word's star, as
  * before her art existed. Decoration, so a screen reader skips it.
  */
 export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {
@@ -170,45 +169,22 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const reduceMotion = useReducedMotion();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
 
-  // What she plays now: the steps to the pose, then its loop. A shared value, so the UI thread reads it without React.
-  const plan = useSharedValue<Transition>({ steps: [], loop: art.segments[pose] });
-  const fps = art.fps;
-  // Time, in ms, since the plan began. The frame is worked out from it, so segments chain with no jump between them.
-  const clock = useSharedValue(0);
-  const frame = useDerivedValue(() => {
-    const { loop } = plan.value;
-    if (reduceMotion || stopped.value) return Math.round((loop.from + loop.to) / 2);
-    return frameAt(plan.value, clock.value, fps);
-  });
-  // The plan and the pose it leads to, as the JS side knows them. Refs, not state: nothing is drawn from them. They are
-  // read instead of the shared value because `plan.get()` right after `plan.set()` still returns the old plan: a set reaches
-  // the UI thread a moment later (found on a device, 6 December 2026).
-  const current = useRef<{ pose: MascotPose; plan: Transition } | null>(null);
+  const { from, to } = art.segments[pose];
+  const { fps } = art;
+  // The frame the loop is on. A shared value, so the UI thread plays it without React.
+  const playing = useSharedValue(from);
+  const frame = useDerivedValue(() =>
+    reduceMotion || stopped.value ? Math.round((from + to) / 2) : playing.value,
+  );
 
   useEffect(() => {
-    if (animation === null) return;
-    // On a change of pose, work out the way from wherever she is; otherwise the plan stands (and restarts, as it does
-    // when reduce motion is switched).
-    const previous = current.current;
-    const next: Transition =
-      previous === null
-        ? { steps: [], loop: art.segments[pose] }
-        : previous.pose === pose
-          ? previous.plan
-          : transitionTo(art, frameAt(previous.plan, clock.get(), fps), pose);
-    current.current = { pose, plan: next };
-    plan.set(next);
-    if (reduceMotion) return;
-    const lead = next.steps.reduce((total, step) => total + step.ms, 0);
+    if (animation === null || reduceMotion) return;
     // A loop's last frame is its first, so it runs `from` to `to - 1` and starts again without showing either twice.
-    const loopMs = ((next.loop.to - 1 - next.loop.from) / fps) * 1000;
-    const looping = withRepeat(withTiming(lead + loopMs, { duration: loopMs, easing: Easing.linear }), -1);
-    clock.set(0);
-    clock.set(
-      lead === 0 ? looping : withSequence(withTiming(lead, { duration: lead, easing: Easing.linear }), looping),
-    );
-    return () => cancelAnimation(clock);
-  }, [pose, reduceMotion, animation, art, plan, clock, fps]);
+    const last = to - 1;
+    playing.set(from);
+    playing.set(withRepeat(withTiming(last, { duration: ((last - from) / fps) * 1000, easing: Easing.linear }), -1));
+    return () => cancelAnimation(playing);
+  }, [from, to, fps, reduceMotion, animation, playing]);
 
   return (
     <Canvas
