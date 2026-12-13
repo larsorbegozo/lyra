@@ -171,8 +171,8 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
-optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio (§14; decided by Lars,
-13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
+optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio and the pixel-art game
+screens (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
 change to this file.
 
 ### Scale
@@ -657,7 +657,7 @@ largest-font and long-text states.
   🔒 A tile never changes size with its state: the icon has a reserved `iconSm` slot on each side in every state, so a
   check or X appearing never re-wraps the text (found on the A22, 24 November 2026). A tile fills the height its parent
   gives it, so tiles side by side are always the same height.
-- **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
+- **GameCard:** the word being studied. (In a study session a new word's card has the pixel look: §14, Palabra nueva.) `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
   row. A thin category-colored accent along the top.
 - **Verbs are named "to eat" (Lars, 29 November 2026):** a pack may give a word a citation form, shown wherever the word
   stands on its own (cards, prompts, tiles, the feedback sheet, the Palabras list) and said by its recording. Completa
@@ -760,7 +760,7 @@ largest-font and long-text states.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
-- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/` and `assets/words/`, drawn with React
+- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/`, `assets/words/` and `assets/games/`, drawn with React
   Native's `Image`, are allowed for the night scenes of the redesign (scenery, props, node frames, the pixel meter and its
   halos). Lines drawn from data (the path), topic icons and anything that takes theme colors are still Skia.
 - `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
@@ -1159,6 +1159,45 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
 - Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
   `FeedbackSheet` after each answer.
 
+### Pixel look of the games (decided by Lars, 13 December 2026; built, phone check pending)
+
+Targets: `design/redesign/games/01–14` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
+of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draws each piece. Only the look changes: what
+each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo escuchar" stay as written in its section.
+
+- **Scene:** every game is a night screen (§2) over the pack's valley, pines and observatory at the bottom, pixel clouds
+  and amber twinkles, dimmed to 45% over the night color so it never competes with what is on it (Lars, 13 December
+  2026); the `compact` scene (no foreground) where the keyboard or a tall board needs the room (Ordena la
+  frase, Escribe la palabra, Escucha y escribe). The foreground anchors to the bottom corners on wider screens.
+- **Header:** the close X, the pixel progress track and fill, and "n/total" in amber (items answered over the session's
+  items). Contrarreloj: an amber fill that empties with the clock, then the timer icon with the seconds left and the
+  trophy with the score.
+- **Prompt:** an emblem between two ornament lines (book for reading games, headphones for listening games, hourglass for
+  Contrarreloj), then the instruction in cream-white. The word or sentence asked is in `#FFEBC9` cream; answers in
+  `#FFF8F3`; secondary text (a translation, "Tu respuesta") in lilac `#D9C8F7`. These colors, and the button text `#29164C`, become
+  tokens in `src/ui/theme` (no literal colors in code).
+- **Buttons:** the pack's raised pixel buttons, drawn in code from its SVG values (gradient face, edge, lip) so they
+  grow with their text: answer tiles
+  (default, selected, correct in green, wrong in rose), match tiles, word tiles for Ordena la frase, the binary No / Sí
+  pair, and the primary lilac button ("Comprobar", "Continuar") with dark text `#29164C`. Tiles keep §11's rules (fixed size in every state, 48 dp minimum, long text wraps).
+- **Fields:** the focused input frame for typing games, the blank line of Completa la frase, the dashed word slots and the
+  answer line of Ordena la frase, the pair card and its divider for Sí o no.
+- **Audio:** the round audio button (medium beside a word, small beside "Escuchar"); listening games put it between two
+  wave halves that can move on their own.
+- **After an answer:** the `FeedbackSheet` becomes the pack's dark panel rising from the bottom, with Lyra standing on its
+  top edge at the left: the app's animated `happy` pose after a right answer, `curious` after a wrong one (Lars; not the
+  pack's still sprites), hidden before the answer. Its title is green ("¡Muy bien!") or rose ("Casi…"), the line under
+  it explains, and "Continuar" is the primary button.
+- **Font:** Nunito Bold for all of it (§3).
+- **Order of work (Lars):** the shared pieces first, shown on Elige el significado (02, 12, 13); then one pull request per
+  game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
+  Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
+  Elige el significado's look with it.
+- **Palabra nueva** (14): the card a new word opens with. The emblem and "Palabra nueva", the word with its audio
+  button, its translation (other translations and the hint small under it), and a panel with the example and its
+  translation, the word picked out in amber in each where it appears as written, over "Escuchar" and "Lento". "Seguir"
+  with an arrow sits at the bottom. A word's page in Palabras keeps its own card.
+
 ### Word Match (first game)
 
 Pairs in two columns: words in the target language on one side, translations in the learner's language on the other (up
@@ -1208,7 +1247,7 @@ audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 ### Completa la frase (third game)
 
-One word per round: its example sentence with the word blanked out (`title` type, the blank is "_____" to the eye and
+One word per round: its example sentence with the word blanked out (`sentence` type, the blank is "_____" to the eye and
 "espacio en blanco" to a screen reader), the example's translation under it as the clue (`textMuted`), and four terms as
 `AnswerTile`s: the right one and three other pack words. Answering works exactly like Elige el significado (the first tap
 is the answer; a wrong tap shows its X, the right tile is revealed, the rest dim; then the `FeedbackSheet`). After the
@@ -1224,7 +1263,7 @@ to the sentence. The sentence never plays before the answer, since it would say 
 
 ### Elige la palabra (seventh game; decided by Lars, 3 December 2026; built, phone check pending)
 
-One word per round: "¿Qué palabra es?", what the word means in the learner's language (`title`), and four terms as
+One word per round: "¿Qué palabra es?", what the word means in the learner's language (large, cream, centered), and four terms as
 `AnswerTile`s, named as on their own ("to know"). No translation, hint or recording is on screen before the answer.
 Answering works like Elige el significado; the `FeedbackSheet` then shows the word, its translation and audio. A
 recognition game: exercise type `definition-choose`, so it never earns Easy.
@@ -1238,7 +1277,7 @@ recognition game: exercise type `definition-choose`, so it never earns Easy.
 
 ### Escribe la palabra (fourth game; decided by Lars, 26 November 2026)
 
-One word per round: the first translation with the word's hint under it, and a text field for the system keyboard, with
+One word per round: the first translation (large, cream, centered) with the word's hint under it, and a text field for the system keyboard, with
 autocorrect, suggestions and auto-capitalization off. A production game: exercise type `type-word`. "Comprobar" or the
 keyboard's done key answers; the screen gives up room to the keyboard instead of hiding behind it.
 
@@ -1295,8 +1334,9 @@ Dictation, one word per round: the word is heard and not shown, and the learner 
 type `listen-type`, so a right answer with no hint earns Easy, like Escribe la palabra (hearing a word and spelling it is
 production, `src/core/learning/types.ts`). It changes nothing in `src/core`.
 
-The layout joins the two games it comes from: the large `AudioButton` of Escucha y elige (96dp, `audioHero`, filled with
-`primarySoft`) where Escribe la palabra shows the translation, the prompt "Escribe lo que oyes." under it, then the same
+The layout joins the two games it comes from: the prompt "Escribe lo que oyes." under the headphones, the big audio
+button between its waves (as in Escucha y elige) where Escribe la palabra shows the translation, "No lo sé" and
+"Ahora no puedo escuchar" in one row so both stay above the keyboard, then the same
 text field (system keyboard; autocorrect, suggestions and auto-capitalization off), "Comprobar" and "No lo sé". Neither
 the term, its hint nor its translation is on screen before the answer, except as said under "Sounds alike". The screen
 follows the keyboard frame by frame, as in Escribe la palabra, and the layout must hold with the keyboard open on the
@@ -1350,16 +1390,16 @@ no other game does. A recognition game (the words are given, the learner only or
 
 **Layout**, top to bottom:
 
-- The example's translation in the learner's language (`title` type), the clue. Nothing in the target language is on
-  screen before the first tap except the tiles.
-- **The answer line:** where placed tiles go, left to right in reading order, wrapping onto more rows as needed. Before
-  the first tap it shows one empty row with a dashed baseline (`border`), so the learner sees where tiles go. The
-  sentence's closing punctuation (". ? !") sits fixed after the last slot; it is never a tile. Opening punctuation
-  ("¿", "¡", for target languages that use it) sits fixed before the first slot.
-- **The tile bank**, within thumb reach: the tiles, shuffled, wrapping onto rows. A placed tile leaves its outline
+- The emblem and "Ordena la frase.", then the example's translation in the learner's language (`sentence` type, cream,
+  centered), the clue. Nothing in the target language is on screen before the first tap except the tiles.
+- **The answer line:** where placed tiles go, left to right in reading order, wrapping onto more rows as needed, over one
+  solid line (`border`) that is there before the first tap. The sentence's closing punctuation (". ? !") sits fixed after
+  the last slot; it is never a tile. Opening punctuation ("¿", "¡", for target languages that use it) sits fixed before
+  the first slot. Tiles on the line are lit (the raised `selected` face); one the hint placed also carries a small lock.
+- **The tile bank**, within thumb reach: the tiles, shuffled, wrapping onto rows. A placed tile leaves its dashed outline
   behind as an empty slot (`surfaceSunken`, no text), so the bank never reflows while the learner is aiming (as matched
   tiles keep their space in Word Match).
-- "Comprobar" (`primary`, full width) and "Pista" (`ghost`) at the bottom.
+- "Comprobar" (`primary`, full width) and "Pista" (`ghost`, with a four-pointed star) at the bottom.
 
 **Tiles** are a new shared component, `WordTile` (§11): `AnswerTile`'s look at word size, since an `AnswerTile` (64dp,
 reserved icon slots on both sides) is too big for eight tiles in a row. `surface`, `radius.md`, `elevation1`, at least
@@ -1462,16 +1502,16 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
   record for that clock and format ("Récord: 34" in tabular figures, or "Sin récord" before the first run).
 - "Jugar" (`primary`). The last clock and format chosen are remembered on the phone (a local setting, not synced).
 
-**The run.** A paper or dark screen like any game (it follows the theme), with:
+**The run.** A night screen like any game (Pixel look of the games), its cards asking under the hourglass, with:
 
 - **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a 160 ms fade with reduce
   motion). The words are planned during it, so the first one appears with no wait.
-- **The clock:** a thin bar across the top that drains on the UI thread, with the seconds left beside it in tabular
-  figures, both in `primary`. In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
+- **The clock:** a thin bar across the top that drains on the UI thread, with a timer icon and the seconds left beside
+  it in tabular figures, both in amber (`starText`). In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
   soft pulse a second (none with reduce motion). No new color: `correct`, `wrong` and `hint` stay reserved for answers
   (§2). No ticking sound and no vibration per second. On the Recarga clock, time won or lost shows as a small "+2" or "−3" that
   floats from the bar and fades (`durationFast`; shown at once and faded with reduce motion).
-- **The score:** right answers so far, top right in `title` with tabular figures. A run of right answers shows a small
+- **The score:** right answers so far, top right beside a trophy, in `title` with tabular figures. A run of right answers shows a small
   combo count under it ("×5") that pops at 5, 10 and 20; it is a feeling only and never changes the score.
 - **A close button** (top left, labelled "Terminar"): ends the run at once and shows its results. Leaving the app (the
   home button, a call, the screen going off) also ends the run at that moment; coming back shows its results. A run is

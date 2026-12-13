@@ -5,8 +5,7 @@ import { AudioButton } from '@/ui/audio-button';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { ChoiceFeedback } from '../choice/choice-feedback';
-import { ChoiceOptions } from '../choice/choice-options';
+import { ChoiceBoard } from '../choice/choice-board';
 import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { MeaningRound } from './round';
@@ -24,32 +23,29 @@ export function ChooseMeaningBoard({ round, onAnswer, onComplete, autoplayAudio 
   const audio = choice.clipFor(word.audio);
 
   return (
-    <View style={styles.board}>
-      <View style={styles.prompt}>
-        <ThemedText variant="heading">{t('chooseMeaning.prompt')}</ThemedText>
-        <View style={styles.word}>
-          <View style={styles.wordText}>
-            <ThemedText variant="wordHero" accessibilityRole="header">
-              {shownTerm(word)}
-            </ThemedText>
-            {word.hint !== null && (
-              <ThemedText variant="body" color="textMuted">
-                {word.hint}
-              </ThemedText>
-            )}
-          </View>
-          {audio !== null && <AudioButton {...audio} accessibilityLabel={t('audio.listenTo', { text: shownTerm(word) })} />}
-        </View>
+    <ChoiceBoard
+      prompt={t('chooseMeaning.prompt')}
+      word={word}
+      options={round.options}
+      choice={choice}
+      onComplete={onComplete}
+    >
+      <View style={styles.word}>
+        <ThemedText variant="wordHero" color="headword" accessibilityRole="header" style={styles.wordText}>
+          {shownTerm(word)}
+        </ThemedText>
+        {audio !== null && <AudioButton {...audio} accessibilityLabel={t('audio.listenTo', { text: shownTerm(word) })} />}
       </View>
-      <ChoiceOptions options={round.options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />
-      <ChoiceFeedback word={word} choice={choice} onContinue={onComplete} />
-    </View>
+      {word.hint !== null && (
+        <ThemedText variant="body" color="textMuted">
+          {word.hint}
+        </ThemedText>
+      )}
+    </ChoiceBoard>
   );
 }
 
 const styles = StyleSheet.create({
-  board: { flex: 1, gap: space.s6 },
-  prompt: { gap: space.s4 },
-  word: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  wordText: { flex: 1 },
+  word: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
+  wordText: { flexShrink: 1, textAlign: 'center' },
 });

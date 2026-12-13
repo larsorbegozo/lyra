@@ -20,6 +20,7 @@ export const FLAME_CORE = 'M12 12.5 C12.7 14.2 15 15.2 15 17.2 A3 3 0 0 1 9 17.2
 const shapes = {
   check: { strokes: ['M5 12.5 L9.5 17 L19 7.5'] },
   close: { strokes: ['M6 6 L18 18', 'M18 6 L6 18'] },
+  arrow: { strokes: ['M4 12 H20', 'M14 6 L20 12 L14 18'] },
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
   chevronDown: { strokes: ['M6 9.5 L12 15.5 L18 9.5'] },

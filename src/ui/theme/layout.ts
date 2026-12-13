@@ -19,6 +19,12 @@ export const size = {
   buttonHeightLarge: 64,
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
+  /** A game's answer tile in its pixel look, and the room kept under the tiles for the feedback sheet, above the
+   * bottom inset (§14). */
+  gameTileHeight: 80,
+  /** Ordena la frase's empty answer line, with the room under its tiles: one row of tiles, so placing the first moves nothing. */
+  gameLineHeight: 70,
+  feedbackRoom: 168,
   listRowMin: 56,
   /** Home's Aprender card. */
   learnCardMinHeight: 100,
@@ -57,6 +63,8 @@ export const size = {
   keyTileMin: 176,
   /** The button a listening game is built around. */
   audioHero: 96,
+  /** The games' big audio button, smaller so a typing game still fits over the keyboard. */
+  gameAudioHero: 76,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */
   mascotSm: 48,
   mascotMd: 96,

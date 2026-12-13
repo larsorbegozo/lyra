@@ -53,10 +53,10 @@ describe('TypeWordBoard', () => {
     await answer('jacket');
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'jacket', correct: true, hintsUsed: 1 }));
-    expect(screen.getByRole('header', { name: 'Correcto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: '¡Muy bien!' })).toBeOnTheScreen();
     expect(screen.getByText('Escribiste: jaket')).toBeOnTheScreen();
     expect(screen.getByText('Take your jacket.')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -64,7 +64,7 @@ describe('TypeWordBoard', () => {
     const { onAnswer } = await open();
     await fireEvent.press(screen.getByRole('button', { name: 'No lo sé' }));
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ correct: false, hintsUsed: 0 }));
-    expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Casi…' })).toBeOnTheScreen();
     expect(screen.queryByLabelText('Tu respuesta')).toBeNull();
   });
 });

@@ -10,16 +10,15 @@ import { audioSource } from '@/data/audio-source';
 import type { StoredWord } from '@/data/word-repository';
 import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
-import { otherTranslations, shownTerm, shownTranslation } from '@/features/vocabulary/word-text';
 import { Button } from '@/ui/button';
-import { GameCard } from '@/ui/game-card';
 import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { exerciseFade, exerciseMotion } from './exercise-motion';
 import { KeyboardScreen } from './keyboard-screen';
+import { NewWordCard } from './new-word-card';
 import { ResultsFlow } from './results-flow';
 import type { SessionPlan } from './session-runner';
 import { RevealBottomContext } from './sheet-dock';
@@ -48,7 +47,6 @@ const COPY = {
  */
 export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: SessionPlan; guided?: GuidedSession }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const clips = useWordClips();
@@ -106,7 +104,8 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   }
 
   return (
-    <KeyboardScreen style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <NightScreen seed="session" game>
+    <KeyboardScreen style={[styles.screen, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
@@ -125,22 +124,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
             exiting={motion.exiting}
             style={styles.stack}
           >
-            <ThemedText variant="label" color="primaryText">
-              {t('study.newWord')}
-            </ThemedText>
-            <GameCard
-              key={phase.card.id}
-              term={shownTerm(phase.card)}
-              translation={shownTranslation(phase.card)}
-              otherTranslations={otherTranslations(phase.card)}
-              hint={phase.card.hint}
-              example={phase.card.example}
-              exampleTranslation={phase.card.exampleTranslation}
-              termAudio={clip(phase.card, phase.card.audio)}
-              exampleAudio={clip(phase.card, phase.card.exampleAudio)}
-              exampleSlowAudio={clip(phase.card, phase.card.exampleSlowAudio)}
-              accent="primary"
-            />
+            <NewWordCard key={phase.card.id} word={phase.card} clip={(path) => clip(phase.card, path)} />
           </Animated.View>
         )}
 
@@ -191,7 +175,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
           style={[styles.actions, { paddingBottom: space.s4 + insets.bottom }]}
         >
           {phase.kind === 'intro' && (
-            <Button variant="primary" label={t('study.continue')} onPress={study.continueIntro} />
+            <Button arrow large variant="primary" label={t('study.newWordNext')} onPress={study.continueIntro} />
           )}
           {(phase.kind === 'empty' || phase.kind === 'failed') && (
             <Button variant="primary" label={t('study.back')} onPress={close} />
@@ -199,6 +183,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
         </Animated.View>
       )}
     </KeyboardScreen>
+    </NightScreen>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, I18nManager, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, I18nManager, Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, {
   Easing,
@@ -14,6 +14,7 @@ import { duration, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
+import timer from '../../../assets/games/timer.png';
 import { clock } from '../games/clock';
 
 /** The seconds the clock stands out for, and those a screen reader hears one by one. */
@@ -45,7 +46,7 @@ function Change({ seconds }: { seconds: number }) {
 
   return (
     <Animated.View style={[styles.change, style]} pointerEvents="none">
-      <ThemedText variant="label" color="primaryText" style={tabularNumbers}>
+      <ThemedText variant="label" color="starText" style={tabularNumbers}>
         {text}
       </ThemedText>
     </Animated.View>
@@ -99,21 +100,22 @@ export function RunClock({ endsAtMs, totalMs, change }: RunClockProps) {
       <View
         style={[
           styles.track,
-          { height: size.progressBarHeight, borderRadius: radius.pill, backgroundColor: colors.surfaceSunken },
+          { height: size.progressBarTall, borderRadius: radius.pill, backgroundColor: colors.surfaceSunken, borderColor: colors.border },
         ]}
       >
         <Animated.View
           style={[
             styles.fill,
-            { backgroundColor: colors.primary, transformOrigin: I18nManager.isRTL ? 'right' : 'left' },
+            { borderRadius: radius.pill, backgroundColor: colors.starText, transformOrigin: I18nManager.isRTL ? 'right' : 'left' },
             fill,
           ]}
         />
       </View>
       <View>
-        <Animated.View style={popStyle}>
-          <ThemedText variant={seconds <= LAST_SECONDS ? 'title' : 'bodyStrong'} color="primaryText" style={tabularNumbers}>
-            {seconds}
+        <Animated.View style={[styles.seconds, popStyle]}>
+          <Image source={timer} />
+          <ThemedText variant={seconds <= LAST_SECONDS ? 'title' : 'bodyStrong'} color="starText" style={tabularNumbers}>
+            {t('contrarreloj.secondsShort', { count: seconds })}
           </ThemedText>
         </Animated.View>
         {change !== null && <Change key={change.answer} seconds={change.seconds} />}
@@ -124,7 +126,8 @@ export function RunClock({ endsAtMs, totalMs, change }: RunClockProps) {
 
 const styles = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  track: { flex: 1, overflow: 'hidden' },
+  track: { flex: 1, overflow: 'hidden', borderWidth: 1, padding: space.s1 / 2 },
+  seconds: { flexDirection: 'row', alignItems: 'center', gap: space.s1 },
   fill: { height: '100%', width: '100%' },
   // Under the seconds, so it takes no room and moves nothing.
   change: { position: 'absolute', top: '100%', end: 0 },

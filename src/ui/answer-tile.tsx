@@ -109,12 +109,13 @@ export function AnswerTile({ text, state, onPress }: AnswerTileProps) {
         // Pressed drops one level; a tile that can no longer be answered rests flat.
         disabled || pressed ? theme.elevation[0] : theme.elevation[1],
         {
-          minHeight: theme.size.answerTileMinHeight,
+          minHeight: theme.raised === null ? theme.size.answerTileMinHeight : theme.size.gameTileHeight,
           borderRadius: theme.radius.lg,
           backgroundColor: look.background,
           borderColor: look.borderColor,
           borderWidth: look.borderWidth,
         },
+        theme.raised?.[state === 'disabled' ? 'idle' : state],
       ]}
     >
       <View style={[styles.content, disabled && styles.dimmed]}>

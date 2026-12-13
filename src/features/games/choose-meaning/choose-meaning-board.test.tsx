@@ -47,17 +47,17 @@ describe('ChooseMeaningBoard', () => {
     for (const text of ['chaqueta', 'abrigo', 'camisa', 'zapato']) {
       expect(screen.getByRole('button', { name: text })).toBeOnTheScreen();
     }
-    expect(screen.queryByText('Seguir')).toBeNull();
+    expect(screen.queryByText('Continuar')).toBeNull();
   });
 
-  it('reports a right answer once, shows the feedback sheet and ends the round on Seguir', async () => {
+  it('reports a right answer once, shows the feedback sheet and ends the round on Continuar', async () => {
     const { onAnswer, onComplete } = await open();
     await fireEvent.press(screen.getByRole('button', { name: 'chaqueta' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'jacket', correct: true, hintsUsed: 0 }));
-    expect(screen.getByRole('header', { name: 'Correcto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: '¡Muy bien!' })).toBeOnTheScreen();
     expect(onComplete).not.toHaveBeenCalled();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -67,7 +67,7 @@ describe('ChooseMeaningBoard', () => {
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'jacket', correct: false }));
     expect(screen.getByRole('button', { name: 'abrigo, incorrecta' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'chaqueta, correcta' })).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Casi…' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'chaqueta, correcta' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
   });

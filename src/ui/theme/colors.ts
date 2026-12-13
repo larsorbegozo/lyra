@@ -28,6 +28,8 @@ export interface Palette {
   hint: string;
   hintSoft: string;
   scrim: string;
+  /** The word or sentence a game asks about. */
+  headword: string;
   /** Constellation backgrounds: the sky is always night, also in light mode. */
   sky: string;
   /** Stars and the lines between them, drawn on `sky`. */
@@ -74,6 +76,7 @@ export const lightPalette: Palette = {
   onPrimary: '#FFFFFF',
   star: '#F5B83D',
   starText: '#8A5A00',
+  headword: '#17152B',
   correct: '#0F7A52',
   correctSoft: '#E3F5EC',
   wrong: '#C42B33',
@@ -107,6 +110,7 @@ export const darkPalette: Palette = {
   onPrimary: '#FFFFFF',
   star: '#FFD06B',
   starText: '#FFD06B',
+  headword: '#F2F0FA',
   correct: '#3CCB8C',
   correctSoft: '#0F3326',
   wrong: '#FF6B70',
@@ -123,6 +127,53 @@ export const darkPalette: Palette = {
   onBlob: '#FFFFFF',
   familiarText: '#8FD8FF',
 };
+
+/**
+ * The pixel look of the games (design/DESIGN.md §14, Pixel look of the games): a night palette over Lars's scene, whose
+ * top row is `background`.
+ */
+export const gamePalette: Palette = {
+  ...darkPalette,
+  background: '#1D104F',
+  surface: '#3F2470',
+  surfaceRaised: '#20123F',
+  surfaceSunken: '#1A1039',
+  border: '#9563BD',
+  text: '#FFF8F3',
+  textMuted: '#D9C8F7',
+  primary: '#E09BFF',
+  primaryText: '#F0B5FF',
+  primaryPressed: '#CC7AFF',
+  primarySoft: '#4A2383',
+  onPrimary: '#29164C',
+  starText: '#FFD06B',
+  headword: '#FFEBC9',
+  correct: '#87F1C0',
+  correctSoft: '#1E4E57',
+  wrong: '#FF99AF',
+  wrongSoft: '#66294F',
+  sky: '#1D104F',
+};
+
+/** A raised pixel button: its face's gradient (top to bottom), its edge and the edge of the lip under it. */
+export interface Raised {
+  face: readonly [string, string];
+  edge: string;
+  lip: string;
+}
+
+export const gameRaised = {
+  primary: { face: ['#F0B5FF', '#CC7AFF'], edge: '#F7CDFF', lip: '#7828AA' },
+  idle: { face: ['#513083', '#392063'], edge: '#A278D3', lip: '#29134D' },
+  selected: { face: ['#9041C9', '#6822AE'], edge: '#F6C3FF', lip: '#6A2D9C' },
+  correct: { face: ['#24585D', '#18424E'], edge: '#87F1C0', lip: '#155552' },
+  wrong: { face: ['#7A375D', '#552447'], edge: '#FF99AF', lip: '#64244B' },
+  // Not a button: the panel a new word's example sits on.
+  panel: { face: ['#492678', '#321956'], edge: '#AC7ED8', lip: '#221043' },
+} as const satisfies Record<string, Raised>;
+
+/** The shadow the lip casts on the scene. */
+export const gameRaisedShade = '#180E38';
 
 /**
  * Home's horizon (design/DESIGN.md §2) in each theme, from the top. The first stop is where plain night ends and the

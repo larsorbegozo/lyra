@@ -4,6 +4,8 @@ import {
   contrastPairs,
   darkCategoryColors,
   darkPalette,
+  gamePalette,
+  gameRaised,
   horizon,
   horizonHalfWidth,
   lightCategoryColors,
@@ -43,6 +45,7 @@ function mix(from: string, to: string, at: number): string {
 const schemes = [
   { name: 'light', palette: lightPalette, category: lightCategoryColors },
   { name: 'dark', palette: darkPalette, category: darkCategoryColors },
+  { name: 'game', palette: gamePalette, category: darkCategoryColors },
 ] as const;
 
 describe('contrast ratio helper', () => {
@@ -70,6 +73,16 @@ describe("words at the horizon's sides", () => {
     const [, end, next] = positions;
     const behind = mix(colors[1], colors[2], (Math.hypot(across, end) - end) / (next - end));
     expect(contrastRatio(darkPalette.textMuted, behind)).toBeGreaterThanOrEqual(contrastMinimum.text);
+  });
+});
+
+describe("the games' raised buttons", () => {
+  const label = { primary: gamePalette.onPrimary, idle: gamePalette.text, selected: gamePalette.text, correct: gamePalette.text, wrong: gamePalette.text, panel: gamePalette.textMuted };
+
+  it.each(Object.entries(gameRaised))('keeps its text readable on %s', (name, { face }) => {
+    for (const color of face) {
+      expect(contrastRatio(label[name as keyof typeof label], color)).toBeGreaterThanOrEqual(contrastMinimum.text);
+    }
   });
 });
 

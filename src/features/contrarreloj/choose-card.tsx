@@ -1,6 +1,8 @@
 import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { FitText } from '@/ui/fit-text';
+import { GamePrompt } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -14,12 +16,14 @@ type ChooseCardProps = { question: ChooseQuestion } & CardProps;
 
 /** Elige entre 4: Elige el significado against the clock, with no sheet and no recording. The first tap answers. */
 export function ChooseCard({ question: { word, options }, onAnswer, onComplete }: ChooseCardProps) {
+  const { t } = useTranslation();
   const { given, answer } = useCardAnswer<string>(word.id, shownTerm(word), { onAnswer, onComplete });
 
   return (
     <View style={styles.block}>
+      <GamePrompt emblem="hourglass" text={t('contrarreloj.choosePrompt')} />
       <View style={styles.word}>
-        <FitText variant="wordHero" accessibilityRole="header" style={styles.centered}>
+        <FitText variant="wordHero" color="headword" accessibilityRole="header" style={styles.centered}>
           {shownTerm(word)}
         </FitText>
         {word.hint !== null && (

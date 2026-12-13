@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
@@ -14,10 +14,12 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { Button } from '@/ui/button';
 import { FitText } from '@/ui/fit-text';
+import { GamePrompt } from '@/ui/game-prompt';
 import { Icon } from '@/ui/icon';
 import { duration, spring, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import divider from '../../../assets/games/pair-divider.png';
 import { shownTerm, shownTranslation } from '../vocabulary/word-text';
 import type { YesNoQuestion } from './question';
 import { useCardAnswer } from './use-card-answer';
@@ -37,7 +39,7 @@ type YesNoCardProps = { question: YesNoQuestion } & CardProps;
  */
 export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
   const { t } = useTranslation();
-  const { colors, radius, size } = useTheme();
+  const { colors, radius, size, raised } = useTheme();
   const { width } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const offset = useSharedValue(0);
@@ -74,23 +76,26 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
   });
 
   const cardStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.get() }] }));
-  const edge = outcome === null ? colors.border : colors[outcome];
 
   return (
     <View style={styles.block}>
+      <GamePrompt emblem="hourglass" text={t('contrarreloj.yesNoPrompt')} />
       <View style={styles.middle}>
         <GestureDetector gesture={pan}>
           <Animated.View
             style={[
               styles.card,
-              { borderRadius: radius.xl, backgroundColor: colors.surface, borderColor: edge },
+              raised?.panel,
+              { borderRadius: radius.xl },
+              outcome !== null && { borderColor: colors[outcome] },
               cardStyle,
             ]}
           >
-            <FitText variant="wordHero" style={styles.centered}>
+            <FitText variant="wordHero" color="headword" style={styles.centered}>
               {shownTerm(question.word)}
             </FitText>
-            <ThemedText variant="title" color="textMuted" style={styles.centered}>
+            <Image source={divider} style={styles.divider} />
+            <ThemedText variant="title" style={styles.centered}>
               {question.translation}
             </ThemedText>
             {outcome !== null && (
@@ -108,10 +113,10 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
       </View>
       <View style={styles.buttons}>
         <View style={styles.button}>
-          <Button variant="secondary" icon="close" label={t('contrarreloj.no')} onPress={() => say(false)} />
+          <Button large variant="wrong" icon="close" label={t('contrarreloj.no')} onPress={() => say(false)} />
         </View>
         <View style={styles.button}>
-          <Button variant="secondary" icon="check" label={t('contrarreloj.yes')} onPress={() => say(true)} />
+          <Button large variant="correct" icon="check" label={t('contrarreloj.yes')} onPress={() => say(true)} />
         </View>
       </View>
     </View>
@@ -121,7 +126,8 @@ export function YesNoCard({ question, onAnswer, onComplete }: YesNoCardProps) {
 const styles = StyleSheet.create({
   block: { flexGrow: 1, gap: space.s4 },
   middle: { flexGrow: 1, justifyContent: 'center' },
-  card: { gap: space.s4, padding: space.s6, borderWidth: 2 },
+  card: { gap: space.s4, padding: space.s6 },
+  divider: { alignSelf: 'center', width: 174, height: 36 },
   centered: { textAlign: 'center' },
   outcome: { alignItems: 'center', gap: space.s2 },
   buttons: { flexDirection: 'row', gap: space.s3 },

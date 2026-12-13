@@ -27,7 +27,7 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
 
   return (
     <View style={styles.comparison}>
-      <FitText variant="wordHero" accessibilityLabel={shownTerm(word)}>
+      <FitText variant="wordHero" color="primaryText" style={styles.centered} accessibilityLabel={shownTerm(word)}>
         {prefix}
         {segments.map((segment, index) => (
           // Plain nested text, so it takes the size the whole word shrinks to.
@@ -37,15 +37,17 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
         ))}
       </FitText>
       {state.miss !== null && (
-        <ThemedText variant="body" color="textMuted">
+        <ThemedText variant="body" color="textMuted" style={styles.centered}>
           {t('typing.youTyped', { answer: state.miss })}
         </ThemedText>
       )}
       {word.example !== null && (
         <View style={styles.example}>
-          <ThemedText variant="body">{word.example}</ThemedText>
+          <ThemedText variant="body" style={styles.centered}>
+            {word.example}
+          </ThemedText>
           {word.exampleTranslation !== null && (
-            <ThemedText variant="body" color="textMuted">
+            <ThemedText variant="body" color="textMuted" style={styles.centered}>
               {word.exampleTranslation}
             </ThemedText>
           )}
@@ -57,6 +59,7 @@ export function TypedComparison({ round, state }: { round: TypingRound; state: T
 
 const styles = StyleSheet.create({
   comparison: { gap: space.s2 },
+  centered: { textAlign: 'center' },
   missed: { textDecorationLine: 'underline' },
   example: { gap: space.s1, marginTop: space.s3 },
 });
