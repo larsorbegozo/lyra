@@ -634,7 +634,8 @@ is ready, and nothing waits on it.
   generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
   `:out` segments, so a change of pose is a cut (`tooling/mascot/` built the older art and would overwrite this one); `sad` is stood in for by `idle` and `surprised` by `celebrating` until
   drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
-  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026).
+  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026). The same day the blue-grey `Ground shadow` layers of the first poses (idle to sleepy) were taken out of
+  `Lyra.json`, as was the shadow of the pack's `1-celebrating` (asked by Lars); a new export brings them back.
 
 ## 11. Components
 
