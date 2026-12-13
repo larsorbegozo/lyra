@@ -22,6 +22,8 @@ export const size = {
   /** A game's answer tile in its pixel look, and the room kept under the tiles for the feedback sheet, above the
    * bottom inset (§14). */
   gameTileHeight: 80,
+  /** Ordena la frase's empty answer line, with the room under its tiles: one row of tiles, so placing the first moves nothing. */
+  gameLineHeight: 70,
   feedbackRoom: 168,
   listRowMin: 56,
   /** Home's Aprender card. */

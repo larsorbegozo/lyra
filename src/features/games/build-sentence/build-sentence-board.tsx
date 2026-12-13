@@ -7,6 +7,7 @@ import { useWordClips } from '@/features/audio/use-word-clips';
 import { AudioButton } from '@/ui/audio-button';
 import { Button } from '@/ui/button';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
+import { GamePrompt } from '@/ui/game-prompt';
 import { size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useShake } from '@/ui/use-shake';
@@ -76,7 +77,8 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
 
   const lineTileState = (slot: number): AnswerTileState => {
     if (checked !== null) return checked.correct ? 'correct' : checked.wrongAt[slot] ? 'wrong' : 'idle';
-    return slot < state.locked ? 'selected' : 'idle';
+    // Lit while the learner builds: what is on the line is their answer.
+    return 'selected';
   };
   const lineLabel = (id: number, slot: number): string => {
     const text = textOf(id);
@@ -89,23 +91,16 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
 
   return (
     <View style={styles.board}>
-      <View style={styles.prompt}>
-        <ThemedText variant="body" color="textMuted">
-          {t('buildSentence.prompt')}
-        </ThemedText>
-        <ThemedText variant="title" accessibilityRole="header">
-          {round.translation}
-        </ThemedText>
-      </View>
+      <GamePrompt text={t('buildSentence.prompt')} />
+      <ThemedText variant="sentence" color="headword" style={styles.translation}>
+        {round.translation}
+      </ThemedText>
 
       <View style={styles.lineArea}>
         <Animated.View
-          style={[styles.line, shakeStyle]}
+          style={[styles.line, { borderBottomColor: theme.colors.border }, shakeStyle]}
           accessibilityLabel={t('buildSentence.line')}
         >
-          {state.line.length === 0 && (
-            <View style={[styles.baseline, { borderColor: theme.colors.border }]} pointerEvents="none" />
-          )}
           {round.opening !== '' && <ThemedText variant="bodyStrong">{round.opening}</ThemedText>}
           {state.line.map((id, slot) => (
             <LineTile
@@ -115,6 +110,7 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
               text={textOf(id)}
               state={lineTileState(slot)}
               position={slot}
+              locked={checked === null && slot < state.locked}
               accessibilityLabel={lineLabel(id, slot)}
               onPress={() => checked === null && move(removeTile(state, id))}
             />
@@ -163,10 +159,13 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
             ))}
           </View>
           <View style={styles.actions}>
-            <Button variant="primary" label={t('typing.check')} onPress={check} />
-            {canHint(round, state) && (
-              <Button variant="ghost" label={t('buildSentence.hint')} onPress={() => move(applyHint(round, state))} />
-            )}
+            <Button large variant="primary" label={t('typing.check')} onPress={check} />
+            {/* The room stays when the hint is gone, so "Comprobar" never moves under the thumb. */}
+            <View style={{ minHeight: theme.size.buttonHeightCompact }}>
+              {canHint(round, state) && (
+                <Button variant="ghost" icon="stateFamiliar" label={t('buildSentence.hint')} onPress={() => move(applyHint(round, state))} />
+              )}
+            </View>
           </View>
         </>
       ) : (
@@ -187,14 +186,12 @@ export function BuildSentenceBoard({ round, onAnswer, onComplete, autoplayAudio 
 
 const styles = StyleSheet.create({
   board: { flex: 1, gap: space.s6 },
-  prompt: { gap: space.s2 },
+  translation: { textAlign: 'center' },
   lineArea: { gap: space.s3 },
-  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s2, minHeight: size.touchMin },
-  // Before the first tap: where tiles will go, as one empty row with a baseline.
-  // A dashed border draws on iOS only when all four sides are set, so the line is a strip with no height of its own.
-  baseline: { position: 'absolute', left: space.s0, right: space.s0, bottom: space.s0, height: space.s0, borderWidth: 1, borderStyle: 'dashed' },
+  // The answer is written on a line, there before the first tile so the learner sees where tiles go.
+  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.s3, minHeight: size.gameLineHeight, paddingBottom: space.s4, borderBottomWidth: 2 },
   reveal: { gap: space.s1 },
   audio: { alignSelf: 'flex-start' },
-  bank: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
+  bank: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s3 },
   actions: { gap: space.s3, marginTop: 'auto' },
 });

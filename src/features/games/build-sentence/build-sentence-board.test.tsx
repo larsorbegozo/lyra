@@ -48,7 +48,7 @@ const buildInOrder = async (texts: readonly string[]) => {
 describe('BuildSentenceBoard', () => {
   it('shows the translation as the clue and every tile in the bank, with the closing punctuation fixed', async () => {
     await open();
-    expect(screen.getByText('Ordena la frase:')).toBeOnTheScreen();
+    expect(screen.getByText('Ordena la frase.')).toBeOnTheScreen();
     expect(screen.getByText('Necesito dormir más.')).toBeOnTheScreen();
     for (const text of ['I', 'need', 'more', 'sleep']) {
       expect(screen.getByRole('button', { name: `Añadir: ${text}` })).toBeOnTheScreen();

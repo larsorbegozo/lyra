@@ -139,7 +139,7 @@
     "blank": "espacio en blanco"
   },
   "buildSentence": {
-    "prompt": "Ordena la frase:",
+    "prompt": "Ordena la frase.",
     "line": "Tu frase",
     "fillAll": "Coloca todas las palabras",
     "hint": "Pista",

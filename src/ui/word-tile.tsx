@@ -15,6 +15,8 @@ interface WordTileProps {
   onPress: () => void;
   /** What a screen reader says, when it is more than the text and the state (which tile, and where). */
   accessibilityLabel?: string;
+  /** Placed by the hint and fixed there: a small lock says so. */
+  locked?: boolean;
 }
 
 /**
@@ -22,13 +24,15 @@ interface WordTileProps {
  * sharing its state looks. It is as wide as its word and never truncates it. Its size never changes with its state: the
  * check or X is a small badge on the top-right corner, outside the text.
  */
-export function WordTile({ text, state, onPress, accessibilityLabel }: WordTileProps) {
+export function WordTile({ text, state, onPress, accessibilityLabel, locked = false }: WordTileProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const look = lookFor(state, theme, t);
   const disabled = state === 'disabled';
   // Padding shrinks as the border grows, so the text does not move when the state changes.
-  const padding = { paddingHorizontal: space.s3 - look.borderWidth, paddingVertical: space.s2 - look.borderWidth };
+  const sides = theme.raised === null ? space.s3 : space.s5;
+  const padding = { paddingHorizontal: sides - look.borderWidth, paddingVertical: space.s2 - look.borderWidth };
+  const badge = look.icon ?? (locked ? { name: 'lock' as const, color: theme.colors.text } : null);
 
   return (
     <PressDown
@@ -44,19 +48,20 @@ export function WordTile({ text, state, onPress, accessibilityLabel }: WordTileP
         {
           minHeight: theme.size.touchMin,
           minWidth: theme.size.touchMin,
-          borderRadius: theme.radius.md,
+          borderRadius: theme.raised === null ? theme.radius.md : theme.radius.lg,
           backgroundColor: look.background,
           borderColor: look.borderColor,
           borderWidth: look.borderWidth,
         },
+        theme.raised?.[state === 'disabled' ? 'idle' : state],
       ]}
     >
       <ThemedText variant="bodyStrong" style={styles.text}>
         {text}
       </ThemedText>
-      {look.icon !== null && (
+      {badge !== null && (
         <View style={styles.badge} pointerEvents="none">
-          <Icon name={look.icon.name} color={look.icon.color} size={theme.size.iconBadge} />
+          <Icon name={badge.name} color={badge.color} size={theme.size.iconBadge} />
         </View>
       )}
     </PressDown>
