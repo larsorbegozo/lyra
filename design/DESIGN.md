@@ -657,7 +657,7 @@ largest-font and long-text states.
   🔒 A tile never changes size with its state: the icon has a reserved `iconSm` slot on each side in every state, so a
   check or X appearing never re-wraps the text (found on the A22, 24 November 2026). A tile fills the height its parent
   gives it, so tiles side by side are always the same height.
-- **GameCard:** the word being studied. `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
+- **GameCard:** the word being studied. (In a study session a new word's card has the pixel look: §14, Palabra nueva.) `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
   row. A thin category-colored accent along the top.
 - **Verbs are named "to eat" (Lars, 29 November 2026):** a pack may give a word a citation form, shown wherever the word
   stands on its own (cards, prompts, tiles, the feedback sheet, the Palabras list) and said by its recording. Completa
@@ -1163,7 +1163,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
 
 ### Pixel look of the games (decided by Lars, 13 December 2026; shared pieces and Elige el significado built, phone check pending)
 
-Targets: `design/redesign/games/01–13` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
+Targets: `design/redesign/games/01–14` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
 of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draws each piece. Only the look changes: what
 each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo escuchar" stay as written in its section.
 
@@ -1194,7 +1194,10 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
   Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
   Elige el significado's look with it.
-- **Also pending:** the "Palabra nueva" card a new word opens with (design in the pack's `Lyra-New-Word`).
+- **Palabra nueva** (14): the card a new word opens with. The emblem and "Palabra nueva", the word with its audio
+  button, its translation (other translations and the hint small under it), and a panel with the example and its
+  translation, the word picked out in amber in each where it appears as written, over "Escuchar" and "Lento". "Seguir"
+  with an arrow sits at the bottom. A word's page in Palabras keeps its own card.
 
 ### Word Match (first game)
 

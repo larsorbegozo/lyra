@@ -77,7 +77,7 @@ describe("words at the horizon's sides", () => {
 });
 
 describe("the games' raised buttons", () => {
-  const label = { primary: gamePalette.onPrimary, idle: gamePalette.text, selected: gamePalette.text, correct: gamePalette.text, wrong: gamePalette.text };
+  const label = { primary: gamePalette.onPrimary, idle: gamePalette.text, selected: gamePalette.text, correct: gamePalette.text, wrong: gamePalette.text, panel: gamePalette.textMuted };
 
   it.each(Object.entries(gameRaised))('keeps its text readable on %s', (name, { face }) => {
     for (const color of face) {

@@ -64,5 +64,6 @@ export const gameTheme: Theme = {
     selected: raisedStyle(gameRaised.selected),
     correct: raisedStyle(gameRaised.correct),
     wrong: raisedStyle(gameRaised.wrong),
+    panel: raisedStyle(gameRaised.panel),
   },
 };

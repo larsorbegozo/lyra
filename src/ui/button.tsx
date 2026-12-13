@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 
 import { Icon } from './icon';
@@ -16,6 +16,8 @@ interface ButtonProps {
   /** 🔒 At most one `primary` button per screen. */
   variant: ButtonVariant;
   icon?: IconName;
+  /** An arrow at the end of the button: it goes on to the next thing. */
+  arrow?: boolean;
   /** Taller, with larger type: the main buttons of a screen that ends something. */
   large?: boolean;
   /** Avoid: keep buttons enabled and explain on tap. When truly disabled, say why next to the button. */
@@ -44,7 +46,7 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): 
 }
 
 /** Pill button (design/DESIGN.md §11). Grows taller when the label wraps at large font sizes; never truncates. */
-export function Button({ label, onPress, variant, icon, large = false, disabled = false, accessibilityHint }: ButtonProps) {
+export function Button({ label, onPress, variant, icon, arrow = false, large = false, disabled = false, accessibilityHint }: ButtonProps) {
   const theme = useTheme();
   const look = lookFor(variant, disabled, theme);
   const minHeight = large
@@ -62,14 +64,20 @@ export function Button({ label, onPress, variant, icon, large = false, disabled 
       accessibilityState={{ disabled }}
       surfaceStyle={(pressed) => [
         styles.surface,
-        { minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.radius.pill },
-        variant === 'primary' && !disabled && [theme.raised?.primary, theme.raised !== null && { borderRadius: theme.radius.lg }],
+        // The games' buttons are rounded blocks, not pills.
+        { minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.raised === null ? theme.radius.pill : theme.radius.lg },
+        variant === 'primary' && !disabled && theme.raised?.primary,
       ]}
     >
       {icon !== undefined && <Icon name={icon} color={theme.colors[look.label]} size={theme.size.iconSm} />}
       <ThemedText variant={large ? 'bodyStrong' : 'label'} color={look.label} style={styles.label}>
         {label}
       </ThemedText>
+      {arrow && (
+        <View style={styles.arrow}>
+          <Icon name="arrow" color={theme.colors[look.label]} size={theme.size.iconSm} />
+        </View>
+      )}
     </PressDown>
   );
 }
@@ -85,4 +93,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   label: { textAlign: 'center', flexShrink: 1 },
+  // Out of the row, so the label stays in the middle of the button.
+  arrow: { position: 'absolute', end: space.s6 },
 });
