@@ -24,7 +24,7 @@ const SCENERY = [
 ];
 const BUBBLE = { x: 133, y: 72 };
 /** Where Lyra stands: her middle and her feet on the grid. */
-const LYRA = { center: 65, feet: 183 };
+const LYRA = { center: 65, feet: 194 };
 
 /** The hero's height under the status bar and at the normal text size. */
 export function useHeroHeight(): number {
