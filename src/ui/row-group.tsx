@@ -13,7 +13,7 @@ export function RowGroup({ title, children }: { title?: string; children: ReactN
   return (
     <View style={styles.group}>
       {title !== undefined && (
-        <ThemedText variant="label" color="textMuted" accessibilityRole="header" style={styles.title}>
+        <ThemedText variant="heading" accessibilityRole="header" style={styles.title}>
           {title}
         </ThemedText>
       )}

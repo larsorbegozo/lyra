@@ -1,14 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import type { IconName } from './icon';
 import { SettingRow } from './setting-row';
 import { duration, useTheme } from './theme';
-import type { CategoryColorKey } from './theme';
 
 interface SwitchRowProps {
-  icon: IconName;
-  tone: CategoryColorKey;
+  art: number;
   title: string;
   /** One line saying what the setting does. */
   note: string;
@@ -19,11 +16,10 @@ interface SwitchRowProps {
 }
 
 /** A setting that is on or off (design/DESIGN.md §11). The whole row toggles it and is read as one switch. */
-export function SwitchRow({ icon, tone, title, note, on, onChange, below }: SwitchRowProps) {
+export function SwitchRow({ art, title, note, on, onChange, below }: SwitchRowProps) {
   return (
     <SettingRow
-      icon={icon}
-      tone={tone}
+      art={art}
       title={title}
       note={note}
       onPress={() => onChange(!on)}

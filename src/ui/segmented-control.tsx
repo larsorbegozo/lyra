@@ -23,12 +23,19 @@ export function SegmentedControl<Value extends string | number>({
   onChange,
   accessibilityLabel,
 }: SegmentedControlProps<Value>) {
-  const { colors, size } = useTheme();
+  const { colors, size, solidSelection } = useTheme();
+  const chosen = solidSelection
+    ? { fill: colors.primary, border: colors.border, text: 'onPrimary' as const }
+    : { fill: colors.primarySoft, border: colors.primary, text: 'primaryText' as const };
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
-      style={[styles.track, { backgroundColor: colors.surfaceSunken, borderRadius: size.touchMin / 2 + space.s1 }]}
+      style={[
+        styles.track,
+        { backgroundColor: colors.surfaceSunken, borderRadius: size.touchMin / 2 + space.s1 },
+        solidSelection && { borderWidth: 2, borderColor: colors.border },
+      ]}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -46,12 +53,12 @@ export function SegmentedControl<Value extends string | number>({
                 minHeight: size.touchMin,
                 borderRadius: size.touchMin / 2,
                 // The border carries the choice, so it never depends on the fill's color alone.
-                backgroundColor: selected ? colors.primarySoft : invisible(colors.primarySoft),
-                borderColor: selected ? colors.primary : invisible(colors.primary),
+                backgroundColor: selected ? chosen.fill : invisible(chosen.fill),
+                borderColor: selected ? chosen.border : invisible(chosen.border),
               },
             ]}
           >
-            <ThemedText variant="label" color={selected ? 'primaryText' : 'textMuted'} style={styles.label}>
+            <ThemedText variant="label" color={selected ? chosen.text : 'textMuted'} style={styles.label}>
               {option.label}
             </ThemedText>
           </PressDown>

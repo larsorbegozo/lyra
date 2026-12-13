@@ -5,6 +5,7 @@ import { DEFAULT_REMINDER_TIME, EARLIEST_CHOSEN_TIME, LATEST_CHOSEN_TIME, REMIND
 import type { SqlDatabase } from '@/data/sql-database';
 import { formatTime } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
+import { profileArt } from '@/ui/profile-art';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SwitchRow } from '@/ui/switch-row';
 import { ThemedText } from '@/ui/themed-text';
@@ -28,8 +29,7 @@ export function ReminderRows({ db }: { db: SqlDatabase }) {
 
   return (
     <SwitchRow
-      icon="bell"
-      tone="coral"
+      art={profileArt.reminder}
       title={t('reminder.switch')}
       note={t('reminder.switchNote')}
       on={on}

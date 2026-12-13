@@ -18,6 +18,8 @@ export interface Theme {
   ease: typeof ease;
   spring: typeof spring;
   elevation: Record<0 | 1 | 2, ReturnType<typeof elevationStyle>>;
+  /** The chosen segment of a `SegmentedControl` is filled, as in Perfil, not only outlined. */
+  solidSelection: boolean;
   /** The raised pixel buttons of the games; null everywhere else, where buttons stay flat. */
   raised: (Record<keyof typeof gameRaised, ViewStyle> & { secondary?: ViewStyle }) | null;
 }
@@ -39,6 +41,7 @@ function createTheme(scheme: ColorScheme, colors: Palette, category: Theme['cate
       1: elevationStyle(1, scheme, colors),
       2: elevationStyle(2, scheme, colors),
     },
+    solidSelection: false,
     raised: null,
   };
 }
@@ -81,4 +84,5 @@ export const resultsTheme: Theme = {
 export const profileTheme: Theme = {
   ...createTheme('dark', profilePalette, darkCategoryColors),
   text: nunitoTextStyles,
+  solidSelection: true,
 };
