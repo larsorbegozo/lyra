@@ -20,6 +20,8 @@ interface StreakChipProps {
 }
 
 /** The unlit flame is the same pixel art, faded: the label says in words whether today counts. */
+/** The flame's share of the pack's size, as Lars asked. */
+const FLAME = 0.8;
 const UNLIT_OPACITY = 0.4;
 
 /** The streak: a pixel flame and the days in a row in a pixel well (design/DESIGN.md §11, StreakChip). */
@@ -48,7 +50,7 @@ export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakCh
           style={{ minWidth: streakWell.width, minHeight: streakWell.height }}
           contentStyle={styles.well}
         >
-          <Image source={streak.source} style={[styles.flame, { width: streak.width, height: streak.height, opacity: lit ? 1 : UNLIT_OPACITY }]} />
+          <Image source={streak.source} style={[styles.flame, { width: streak.width * FLAME, height: streak.height * FLAME, opacity: lit ? 1 : UNLIT_OPACITY }]} />
           <ThemedText variant="label" color={lit ? 'text' : 'textMuted'} style={tabularNumbers}>
             {count}
           </ThemedText>
@@ -61,6 +63,5 @@ export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakCh
 const styles = StyleSheet.create({
   touch: { alignItems: 'center', justifyContent: 'center' },
   well: { flexDirection: 'row', alignItems: 'center', gap: space.s1, paddingRight: space.s3 },
-  // The flame stands taller than its well, as in the art.
   flame: { marginVertical: -space.s1 },
 });

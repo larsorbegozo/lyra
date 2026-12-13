@@ -19,7 +19,7 @@ export const sliceHeight = (slots: number): number => slots * PITCH;
  * The reference image's route (assets/home/layout/course.json), repeating every six nodes, read from the top down. `x` is
  * where a node sits, as a share of the width; `curve` is the line from it to the node below, as cubic control points: a
  * share of the width, then a share of the way down to that node. The last two curves are ours: they close the loop and
- * keep every node well to the side of the one below, so a name never lands on it.
+ * keep every node well to the side of the one below.
  */
 const ROUTE = [
   { x: 0.365, curve: [0.471, 0.16, 0.645, -0.25, 0.7, 1] },

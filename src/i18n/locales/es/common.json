@@ -523,7 +523,6 @@
     "done": "Has recorrido todo el camino.",
     "fog": "Termina esta zona para abrir la siguiente.",
     "fogLabel": "La siguiente zona, cerrada. Termina esta zona para abrirla.",
-    "placed": "Ya lo sabías",
     "partLabel_one": "{{group}}, parte {{number}}: {{done}} de {{count}} paso hecho",
     "partLabel_other": "{{group}}, parte {{number}}: {{done}} de {{count}} pasos hechos",
     "partPlacedLabel": "{{group}}, parte {{number}}: ya lo sabías",

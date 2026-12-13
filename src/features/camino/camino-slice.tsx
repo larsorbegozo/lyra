@@ -1,12 +1,11 @@
 import { Canvas, Circle, Group, Image, Path } from '@shopify/react-native-skia';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import type { SkImage } from '@shopify/react-native-skia';
 import { useTranslation } from 'react-i18next';
 
 import { GroupIconShape } from '@/ui/group-icon';
-import { nightScene, space, useTheme } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
+import { nightScene, useTheme } from '@/ui/theme';
 
 import { CaminoLive } from './camino-live';
 import type { CaminoSlice } from './camino-model';
@@ -89,7 +88,7 @@ interface CaminoSliceProps {
 }
 
 /**
- * One part of the path, or one review node: a canvas drawn once, with its labels as text over it. The list virtualizes
+ * One part of the path, or one review node: a canvas drawn once, with no text on it. The list virtualizes
  * the slices, so scrolling moves finished pictures. What moves (the halo of the next step) is a second, small canvas,
  * only in the slice that has the next step.
  */
@@ -100,7 +99,6 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
   const height = sliceHeight(slots);
   const nextIndex = slice.tiles.findIndex((tile) => tile.status === 'next');
   const next = slice.hasNext ? nodePosition(slice.start, slots, nextIndex, width) : null;
-  const title = slice.kind === 'review' ? t('camino.reviewTitle') : t('camino.partTitle', { group: slice.groupTitle, number: slice.number });
   const label =
     slice.kind === 'review'
       ? t('camino.reviewLabel')
@@ -110,7 +108,6 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
           done: slice.tiles.filter((tile) => tile.status === 'done').length,
           count: slice.tiles.length,
         });
-  const first = nodePosition(slice.start, slots, 0, width);
   return (
     <View style={{ height }} accessible={!slice.hasNext} accessibilityLabel={label}>
       <Canvas style={{ position: 'absolute', top: -ABOVE, left: 0, width, height: height + ABOVE + BELOW }} pointerEvents="none">
@@ -119,15 +116,6 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
         </Group>
       </Canvas>
       {next !== null ? <CaminoLive cx={next.cx} cy={next.cy} width={width} height={height} animate={animate} /> : null}
-      <ThemedText
-        variant="speech"
-        numberOfLines={2}
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={[styles.title, { left: Math.max(0, first.cx - NODE), top: first.cy + NODE / 2 + space.s3, color: colors.starlight }]}
-      >
-        {title}
-      </ThemedText>
       {next !== null ? (
         <Pressable
           onPress={onStart}
@@ -138,18 +126,6 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
           style={{ position: 'absolute', left: next.cx - NODE / 2, top: next.cy - NODE / 2, width: NODE, height: NODE }}
         />
       ) : null}
-      {slice.placed ? (
-        <View style={[styles.placed, { backgroundColor: colors.surface, borderColor: colors.border, top: height / 2 - space.s3 }]}>
-          <ThemedText variant="caption" color="textMuted">
-            {t('camino.placed')}
-          </ThemedText>
-        </View>
-      ) : null}
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  title: { position: 'absolute', width: NODE * 2, textAlign: 'center' },
-  placed: { position: 'absolute', left: space.s4, borderWidth: 1, borderRadius: 999, paddingHorizontal: space.s3, paddingVertical: space.s1 },
 });
