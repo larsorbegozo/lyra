@@ -13,23 +13,24 @@ import valleyStill from '../../../assets/video/valley.png';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ContrarrelojButton, useRunRecord } from '@/features/contrarreloj/home-button';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { useToday } from '@/features/home/use-today';
 import type { Today } from '@/features/home/use-today';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
-import { CornerButton } from '@/ui/corner-button';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { AmbientVideo } from '@/ui/ambient-video';
 import { homeArt } from '@/ui/home-art';
-import { nightScene, radius, screenGutter, space, useTheme } from '@/ui/theme';
+import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { BackToStep, Dock } from './camino-dock';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero } from './camino-hero';
-import { directionTo, layoutCamino, zoneAt } from './camino-layout';
+import { layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
@@ -53,6 +54,9 @@ const DOCK_HEIGHT = 104;
 const NO_PARTS = { done: 0, total: 0 };
 /** Under the tab pager's paging slop, so a sideways drag on the path is claimed here before the pager takes it. */
 const SIDEWAYS_CLAIM = 10;
+
+/** Both practice buttons are left out until a word is taught, so their box is too. */
+const hasTaught = (loaded: Loaded<{ taught: number }>) => loaded.status === 'ready' && loaded.data.taught > 0;
 
 function useCamino(db: SqlDatabase) {
   const load = useCallback(() => loadCamino(db), [db]);
@@ -90,11 +94,11 @@ export function CaminoScreen() {
           <CaminoHero />
           <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
             <PlacementOffer loaded={offer} />
-            {repaso.status === 'ready' && repaso.data.taught > 0 ? (
-              <View style={styles.dock}>
+            {hasTaught(repaso) || hasTaught(run) ? (
+              <Dock>
                 <RepasoButton loaded={repaso} />
                 <ContrarrelojButton loaded={run} />
-              </View>
+              </Dock>
             ) : null}
           </PathView>
         </>
@@ -119,7 +123,6 @@ function Empty({ failed }: { failed: boolean }) {
 /** `children` are docked over the bottom of the path. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const viewport = useWindowDimensions();
   const clearance = useTabBarClearance();
   // The path scrolls inside the panel, which takes what the hero and the tab bar leave.
@@ -144,8 +147,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const [opening] = useState(() => ({ x: 0, y: target }));
   // Starts where the list opens, so the button back is not there before the first scroll.
   const scrollY = useSharedValue(opening.y);
-  // Which way the next step lies when it is scrolled out of view.
-  const [away, setAway] = useState<'up' | 'down' | null>(null);
   const onScroll = useAnimatedScrollHandler((event) => {
     scrollY.value = event.contentOffset.y;
   });
@@ -155,23 +156,15 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
       if (now !== before) scheduleOnRN(setZone, now);
     },
   );
-  const stepY = nextSlice === undefined ? null : (layout.offsets[nextIndex] ?? 0) + nextNodeY;
-  useAnimatedReaction(
-    () => (stepY === null ? null : directionTo(stepY, scrollY.value, height - DOCK_HEIGHT)),
-    (now, before) => {
-      if (now !== before) scheduleOnRN(setAway, now);
-    },
-    [stepY, height],
-  );
-  const scrollToStep = () => list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
+  const scrollToStep = useCallback(() => list.current?.scrollToOffset({ offset: target, animated: !reduceMotion }), [target, reduceMotion]);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
-  }, [target, reduceMotion]);
+    scrollToStep();
+  }, [scrollToStep]);
   const startSession = useCallback(
     (slice: CaminoSlice) => {
       const params =
@@ -219,17 +212,12 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
           </GestureDetector>
         )}
         <View pointerEvents="box-none" style={styles.cta}>
-          {away === null ? null : (
-            <View style={[styles.dock, styles.jump, { borderColor: colors.star }]}>
-              <CornerButton
-                gold
-                icon={away === 'up' ? 'chevronUp' : 'chevronDown'}
-                label={t('camino.toStep')}
-                hint={t('camino.toStepHint')}
-                onPress={scrollToStep}
-              />
-            </View>
-          )}
+          <BackToStep
+            stepY={nextSlice === undefined ? null : (layout.offsets[nextIndex] ?? 0) + nextNodeY}
+            scrollY={scrollY}
+            height={height - DOCK_HEIGHT}
+            onPress={scrollToStep}
+          />
           {children}
           {camino.next === null ? (
             <ThemedText variant="label" style={styles.done}>
@@ -249,17 +237,5 @@ const styles = StyleSheet.create({
   scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
-  // A night box that stands out from the valley. Only as wide as its buttons, so the path beside them still takes touches.
-  dock: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    gap: space.s4,
-    padding: space.s2,
-    borderRadius: radius.md,
-    borderWidth: 2,
-    borderColor: nightScene.route,
-    backgroundColor: nightScene.skyTop,
-  },
-  jump: { alignSelf: 'flex-end' },
   done: { textAlign: 'center' },
 });
