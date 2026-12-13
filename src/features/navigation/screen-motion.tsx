@@ -15,7 +15,8 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
-import { duration, ease, homeTopSpace, screenGutter, useTheme } from '@/ui/theme';
+import { TAB_HEADER_ROW } from '@/ui/tab-header-layout';
+import { duration, ease, screenGutter, useTheme } from '@/ui/theme';
 
 /** The routes that show a sheet over the screen below rather than a screen of their own. */
 const SHEETS = new Set(['languages', 'edit-profile', 'part-done']);
@@ -131,13 +132,13 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
   return away;
 }
 
-/** Where the middle of Inicio's avatar is: at the end of its top row (`HomeFrame`, `ProfileButton`). */
+/** Where the middle of the tabs' avatar is: at the start of the header's row (`TabHeader`). */
 function useAvatarPoint(): [number, number, number] {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { size } = useTheme();
-  const inset = screenGutter + size.touchMin / 2;
-  return [I18nManager.isRTL ? inset : width - inset, insets.top + homeTopSpace + size.touchMin / 2, 0];
+  const inset = screenGutter + size.avatarSm / 2;
+  return [I18nManager.isRTL ? width - inset : inset, insets.top + TAB_HEADER_ROW / 2, 0];
 }
 
 /**
