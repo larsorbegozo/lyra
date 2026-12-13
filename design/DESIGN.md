@@ -1631,7 +1631,7 @@ the missions and the summary. The first two only come when there is something to
 
 **The look (13 December 2026, Lars's mockup).** The streak, missions and summary screens share one look (`NightScreen`
 look `results`): the games' Nunito palette with a solid violet button (`resultsTheme`), a sky that runs from the mountains'
-top color to violet (measured on the mockup; the mountains' base fades into it), and a forest swaying along the bottom. Each starts with `ResultsHero`: the title between two
+top color to violet (measured on the mockup; the mountains' base fades into it), and a tall forest (`Lyra-Motion-V1-Forest`, 1170 × 624) swaying along the bottom, behind the content and buttons. Each starts with `ResultsHero`: the title between two
 four-pointed stars, then a 256dp pixel-art Lyra over the mountains with the moon at her left. Cream cards (`paper`) with a
 lilac lip carry what was won. Everything in motion is from `Lyra-Motion-V1` (`MotionSprite`): the icons draw themselves
 once (the flame keeps burning), and reduce motion or slow frames show their PNGs (§6). The mountains' loop (1284×588,

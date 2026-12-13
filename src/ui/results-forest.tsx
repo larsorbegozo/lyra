@@ -7,7 +7,7 @@ const FOREST = {
   still: require('../../assets/motion/still/forest.png'),
 };
 // The art's pixels, for its shape on any width.
-const RATIO = 288 / 1170;
+const RATIO = 624 / 1170;
 
 /** The forest swaying along the bottom of the screens after a session (design/DESIGN.md §14, Session results). */
 export function ResultsForest() {
