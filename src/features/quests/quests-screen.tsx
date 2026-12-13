@@ -65,7 +65,7 @@ export function QuestsScreen() {
       <NightHero
         scene="misiones"
         ground={nightScene.flatSky}
-        pose={mood === 'allDone' ? 'celebrating' : 'alert_resting'}
+        pose={mood === 'allDone' ? 'love' : 'alert_resting'}
         line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
         lyra={LYRA}
         bubble={BUBBLE}

@@ -2085,8 +2085,8 @@ round check in the circle and a full green bar. Difficulty is not named.
 **Quest icons** (the motion pack's, `assets/motion`): the book for sessions and new words; the dumbbell for games and
 right answers; the target for words up a state; the flame for study days and streaks; the trophy for parts finished.
 
-**Lyra's hero:** the night hero with the Misiones scene, Lyra lying alert on the grass (`alert_resting`; `celebrating`
-once all of today's are done) and her speech bubble. The bubble holds one line; how many quests are done is read from
+**Lyra's hero:** the night hero with the Misiones scene, Lyra lying alert on the grass (`alert_resting`; `love`, also
+lying on the grass, once all of today's are done) and her speech bubble. The bubble holds one line; how many quests are done is read from
 the panel.
 
 The line says how today stands, and only that: it names no quest and quotes no number, never mocks, never sounds sad and
