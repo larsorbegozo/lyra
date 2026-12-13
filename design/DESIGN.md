@@ -1391,16 +1391,16 @@ no other game does. A recognition game (the words are given, the learner only or
 
 **Layout**, top to bottom:
 
-- The example's translation in the learner's language (`title` type), the clue. Nothing in the target language is on
-  screen before the first tap except the tiles.
-- **The answer line:** where placed tiles go, left to right in reading order, wrapping onto more rows as needed. Before
-  the first tap it shows one empty row with a dashed baseline (`border`), so the learner sees where tiles go. The
-  sentence's closing punctuation (". ? !") sits fixed after the last slot; it is never a tile. Opening punctuation
-  ("¿", "¡", for target languages that use it) sits fixed before the first slot.
-- **The tile bank**, within thumb reach: the tiles, shuffled, wrapping onto rows. A placed tile leaves its outline
+- The emblem and "Ordena la frase.", then the example's translation in the learner's language (`sentence` type, cream,
+  centered), the clue. Nothing in the target language is on screen before the first tap except the tiles.
+- **The answer line:** where placed tiles go, left to right in reading order, wrapping onto more rows as needed, over one
+  solid line (`border`) that is there before the first tap. The sentence's closing punctuation (". ? !") sits fixed after
+  the last slot; it is never a tile. Opening punctuation ("¿", "¡", for target languages that use it) sits fixed before
+  the first slot. Tiles on the line are lit (the raised `selected` face); one the hint placed also carries a small lock.
+- **The tile bank**, within thumb reach: the tiles, shuffled, wrapping onto rows. A placed tile leaves its dashed outline
   behind as an empty slot (`surfaceSunken`, no text), so the bank never reflows while the learner is aiming (as matched
   tiles keep their space in Word Match).
-- "Comprobar" (`primary`, full width) and "Pista" (`ghost`) at the bottom.
+- "Comprobar" (`primary`, full width) and "Pista" (`ghost`, with a four-pointed star) at the bottom.
 
 **Tiles** are a new shared component, `WordTile` (§11): `AnswerTile`'s look at word size, since an `AnswerTile` (64dp,
 reserved icon slots on both sides) is too big for eight tiles in a row. `surface`, `radius.md`, `elevation1`, at least

@@ -21,6 +21,8 @@ interface LineTileProps {
   spots: Spots;
   text: string;
   state: AnswerTileState;
+  /** Fixed there by the hint. */
+  locked: boolean;
   /** The tile's place on the line: a right line pops from left to right. */
   position: number;
   accessibilityLabel: string;
@@ -28,7 +30,7 @@ interface LineTileProps {
 }
 
 /** A tile on the answer line. When the line is right it pops, after the tiles before it (no motion with reduce motion). */
-export function LineTile({ id, spots, text, state, position, accessibilityLabel, onPress }: LineTileProps) {
+export function LineTile({ id, spots, text, state, locked, position, accessibilityLabel, onPress }: LineTileProps) {
   const { style, pop } = usePop();
   const { ref, style: flightStyle, remember } = useFlight(id, spots, true);
   useEffect(() => {
@@ -42,6 +44,7 @@ export function LineTile({ id, spots, text, state, position, accessibilityLabel,
         <WordTile
           text={text}
           state={state}
+          locked={locked}
           accessibilityLabel={accessibilityLabel}
           onPress={() => {
             remember();
@@ -69,10 +72,12 @@ export function BankTile({ id, spots, text, placed, accessibilityLabel, onPress 
   const { ref, style: flightStyle, remember } = useFlight(id, spots, !placed);
   return (
     <View
-      style={[styles.slot, placed && { backgroundColor: colors.surfaceSunken }]}
+      style={styles.slot}
       importantForAccessibility={placed ? 'no-hide-descendants' : 'auto'}
       accessibilityElementsHidden={placed}
     >
+      {/* Over the hidden tile and out of the layout, so placing a tile never moves the bank. */}
+      {placed && <View style={[StyleSheet.absoluteFill, styles.outline, { borderColor: colors.border, backgroundColor: colors.surfaceSunken }]} />}
       <Animated.View
         ref={ref}
         style={[styles.flying, placed && styles.hidden, flightStyle]}
@@ -93,7 +98,8 @@ export function BankTile({ id, spots, text, placed, accessibilityLabel, onPress 
 }
 
 const styles = StyleSheet.create({
-  slot: { borderRadius: radius.md },
+  slot: { borderRadius: radius.lg },
+  outline: { borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed' },
   hidden: { opacity: 0 },
   // A tile in flight passes over the others.
   flying: { zIndex: 1 },
