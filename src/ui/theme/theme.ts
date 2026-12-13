@@ -1,10 +1,10 @@
 import type { ViewStyle } from 'react-native';
 
-import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, resultsPalette, resultsRaised } from './colors';
+import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, profilePalette, resultsPalette, resultsRaised } from './colors';
 import type { CategoryColor, CategoryColorKey, ColorScheme, Palette, Raised } from './colors';
 import { duration, ease, spring } from './motion';
 import { elevationStyle, radius, size, space } from './layout';
-import { gameTextStyles, textStyles } from './typography';
+import { gameTextStyles, nunitoTextStyles, textStyles } from './typography';
 
 export interface Theme {
   scheme: ColorScheme;
@@ -75,4 +75,10 @@ export const resultsTheme: Theme = {
   ...gameTheme,
   colors: resultsPalette,
   raised: { ...gameFaces, primary: raisedStyle(resultsRaised.primary), secondary: raisedStyle(resultsRaised.secondary) },
+};
+
+/** Perfil's look (§14 Profile): flat cards on violet night, in Nunito. */
+export const profileTheme: Theme = {
+  ...createTheme('dark', profilePalette, darkCategoryColors),
+  text: nunitoTextStyles,
 };

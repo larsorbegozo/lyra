@@ -195,6 +195,21 @@ export const resultsRaised = {
   primary: { face: ['#AC55EC', '#8636C9'], edge: '#D9A6FF', lip: '#4E1D80' },
   secondary: { face: ['#4A2A74', '#38215C'], edge: '#9C6FC9', lip: '#221043' },
 } as const satisfies Record<string, Raised>;
+/** The pixel-art Perfil (§14 Profile, Lars's reference): always night, violet, with lilac borders. */
+export const profilePalette: Palette = {
+  ...resultsPalette,
+  background: '#281353',
+  sky: '#281353',
+  surface: '#2F1665',
+  surfaceSunken: '#1F0F45',
+  border: '#B97BEB',
+  // Dark enough for white on it and light enough to stand on the cards (contrast test).
+  primary: '#9A47E6',
+  primaryPressed: '#7C33C4',
+  primarySoft: '#321666',
+  onPrimary: '#FFFFFF',
+  correct: gamePalette.correct,
+};
 /** The cream cards of those screens and what is written on them. */
 export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0', track: '#E3CCD9' } as const;
 

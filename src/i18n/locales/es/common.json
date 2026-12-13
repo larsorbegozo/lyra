@@ -548,6 +548,7 @@
   },
   "profile": {
     "title": "Perfil",
+    "myTitle": "Mi perfil",
     "back": "Cerrar",
     "stats": "Estadísticas",
     "account": "Cuenta",

@@ -10,6 +10,7 @@ import {
   horizonHalfWidth,
   lightCategoryColors,
   lightPalette,
+  profilePalette,
 } from './colors';
 import { screenGutter } from './layout';
 
@@ -46,6 +47,7 @@ const schemes = [
   { name: 'light', palette: lightPalette, category: lightCategoryColors },
   { name: 'dark', palette: darkPalette, category: darkCategoryColors },
   { name: 'game', palette: gamePalette, category: darkCategoryColors },
+  { name: 'profile', palette: profilePalette, category: darkCategoryColors },
 ] as const;
 
 describe('contrast ratio helper', () => {

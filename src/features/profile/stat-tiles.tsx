@@ -11,11 +11,9 @@ import type { ProfileSummary } from './use-profile-summary';
 
 /** At least this wide, in dp, so at the largest text size the tiles wrap onto two rows instead of squeezing. */
 const TILE_BASIS = 96;
-/** How far the tiles reach up over the night band. */
-const OVERLAP = space.s5;
 
 /**
- * Two numbers over the lower edge of Perfil's band (design/DESIGN.md §14 Profile): the streak and the words known. Each opens where it is explained. While they load, each shows a dash.
+ * Two numbers under Perfil's header (design/DESIGN.md §14 Profile): the streak and the words known. Each opens where it is explained. While they load, each shows a dash.
  */
 export function StatTiles({ summary }: { summary: Loaded<ProfileSummary> }) {
   const { t, i18n } = useTranslation();
@@ -59,7 +57,7 @@ export function StatTiles({ summary }: { summary: Loaded<ProfileSummary> }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2, marginTop: -OVERLAP, paddingHorizontal: screenGutter },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2, paddingHorizontal: screenGutter },
   tile: { flexGrow: 1, flexBasis: TILE_BASIS },
   surface: { alignItems: 'center', paddingVertical: space.s3, paddingHorizontal: space.s2 },
   number: { fontVariant: ['tabular-nums'] },

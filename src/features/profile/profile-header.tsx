@@ -1,24 +1,46 @@
-import { Canvas, LinearGradient, Rect, vec } from '@shopify/react-native-skia';
-import { useIsFocused } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import type { LayoutChangeEvent } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { FitText } from '@/ui/fit-text';
-import { IconButton } from '@/ui/icon-button';
 import { PressDown } from '@/ui/press-down';
-import { StarField } from '@/ui/star-field';
-import { horizon, radius, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
+import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+
+import cabin from '../../../assets/profile/cabin.png';
+import close from '../../../assets/profile/close.png';
 
 import { Avatar } from './avatar';
 import type { AvatarLook } from './avatar-drawing';
 
-/** The band's night: Home's horizon from its first stop to the violet of its second, the same in both themes. */
-const NIGHT = [horizon.light.colors[0], horizon.light.colors[1]];
-const STARS = 24;
+/** The banner's width over its height. */
+const BANNER_RATIO = 2.5;
+/** The avatar's share of the screen width. */
+const AVATAR_SHARE = 0.36;
+/** The close art at 1x. */
+const CLOSE = 36;
+
+/** "Mi perfil" and the pixel X, fixed over Perfil while it scrolls (design/DESIGN.md §14 Profile). */
+export function ProfileTopBar({ top, onClose }: { top: number; onClose: () => void }) {
+  const { t } = useTranslation();
+  const { size } = useTheme();
+  return (
+    <View style={[styles.bar, { paddingTop: top + space.s2 }]}>
+      {/* As wide as the X, so the title stays centered. */}
+      <View style={{ width: size.touchMin }} />
+      <ThemedText variant="title" accessibilityRole="header" style={styles.title}>
+        {t('profile.myTitle')}
+      </ThemedText>
+      <PressDown
+        onPress={onClose}
+        accessibilityRole="button"
+        accessibilityLabel={t('profile.back')}
+        surfaceStyle={() => [styles.close, { width: size.touchMin, height: size.touchMin }]}
+      >
+        <Image source={close} style={styles.closeArt} />
+      </PressDown>
+    </View>
+  );
+}
 
 interface ProfileHeaderProps {
   look: AvatarLook;
@@ -26,62 +48,37 @@ interface ProfileHeaderProps {
   name: string;
   /** "Aprendiendo inglés desde diciembre de 2026", or null before there is a language or an answer. */
   since: string | null;
-  /** How far the band reaches above its content: the status bar. */
-  top: number;
-  onClose: () => void;
   onEdit: () => void;
 }
 
 /**
- * The top of Perfil (design/DESIGN.md §14 Profile): a night band with the avatar, the name and a line about the learner.
- * The avatar and the name open the sheet that edits them. It is a night screen's sky, so it takes the dark palette and a
- * light status bar in both themes.
+ * The top of Perfil (design/DESIGN.md §14 Profile): the cabin banner with the avatar on it, then the name and a line
+ * about the learner. The banner, the avatar and the name open the sheet that edits them.
  */
-export function ProfileHeader(props: ProfileHeaderProps) {
-  const focused = useIsFocused();
-  return (
-    <ThemeProvider scheme="dark">
-      {focused && <StatusBar style="light" />}
-      <Band {...props} />
-    </ThemeProvider>
-  );
-}
-
-function Band({ look, name, since, top, onClose, onEdit }: ProfileHeaderProps) {
+export function ProfileHeader({ look, name, since, onEdit }: ProfileHeaderProps) {
   const { t } = useTranslation();
-  const { size } = useTheme();
-  const [{ width, height }, setBox] = useState({ width: 0, height: 0 });
-  const onLayout = (event: LayoutChangeEvent) => setBox(event.nativeEvent.layout);
+  const { width } = useWindowDimensions();
 
   return (
-    <View onLayout={onLayout} style={[styles.band, { paddingTop: top }]}>
-      <View style={styles.sky} pointerEvents="none">
-        {width > 0 && (
-          <Canvas style={StyleSheet.absoluteFill}>
-            <Rect x={0} y={0} width={width} height={height}>
-              <LinearGradient start={vec(0, 0)} end={vec(0, height)} colors={NIGHT} />
-            </Rect>
-          </Canvas>
-        )}
-        <StarField seed="profile" count={STARS} />
-      </View>
-      <View style={styles.close}>
-        <IconButton icon="close" accessibilityLabel={t('profile.back')} onPress={onClose} />
-      </View>
+    <View style={styles.header}>
       <PressDown
         onPress={onEdit}
         accessibilityRole="button"
         accessibilityLabel={t('profile.edit')}
-        style={styles.who}
-        surfaceStyle={() => [styles.whoSurface, { minHeight: size.touchMin }]}
+        surfaceStyle={() => styles.who}
       >
-        <Avatar look={look} size={size.avatarLg} ring />
-        <FitText variant="title" accessibilityRole="header">
+        <View style={{ width, height: width / BANNER_RATIO }}>
+          <Image source={cabin} style={styles.cabin} />
+          <View style={styles.avatar}>
+            <Avatar look={look} size={width * AVATAR_SHARE} ring />
+          </View>
+        </View>
+        <FitText variant="display" accessibilityRole="header" style={styles.name}>
           {name === '' ? t('profile.noName') : name}
         </FitText>
       </PressDown>
       {since !== null && (
-        <ThemedText variant="caption" color="textMuted" style={styles.since}>
+        <ThemedText variant="label" color="textMuted" style={styles.since}>
           {since}
         </ThemedText>
       )}
@@ -90,20 +87,15 @@ function Band({ look, name, since, top, onClose, onEdit }: ProfileHeaderProps) {
 }
 
 const styles = StyleSheet.create({
-  band: {
-    paddingHorizontal: screenGutter,
-    // Room for the stat tiles that sit over the band's lower edge.
-    paddingBottom: space.s8,
-    borderBottomLeftRadius: radius.xl,
-    borderBottomRightRadius: radius.xl,
-    overflow: 'hidden',
-    alignItems: 'center',
-    // The night is there from the first frame; the gradient is drawn over it once the band has been measured.
-    backgroundColor: NIGHT[0],
-  },
-  sky: StyleSheet.absoluteFill,
-  close: { alignSelf: 'flex-end', paddingTop: space.s4 },
-  who: { alignSelf: 'center' },
-  whoSurface: { alignItems: 'center', gap: space.s3, padding: space.s2 },
-  since: { textAlign: 'center' },
+  bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: screenGutter, paddingBottom: space.s2 },
+  title: { flex: 1, textAlign: 'center' },
+  close: { alignItems: 'center', justifyContent: 'center' },
+  closeArt: { width: CLOSE, height: CLOSE },
+  header: { alignItems: 'center', gap: space.s1, paddingBottom: space.s4 },
+  who: { alignItems: 'center', gap: space.s3 },
+  // An image's own size wins over `absoluteFill` unless it is told to take the box.
+  cabin: { position: 'absolute', width: '100%', height: '100%' },
+  avatar: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  name: { textAlign: 'center', paddingHorizontal: screenGutter },
+  since: { textAlign: 'center', paddingHorizontal: screenGutter },
 });

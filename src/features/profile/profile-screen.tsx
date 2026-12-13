@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,28 +10,35 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
 import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
-import { horizon, screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { parseLocalDate } from '@/features/vocabulary/format-date';
 
 import { AccountGroup } from './account-group';
-import { ProfileHeader } from './profile-header';
+import { ProfileHeader, ProfileTopBar } from './profile-header';
 import { LookGroup, StudyGroup } from './settings-groups';
 import { StatTiles } from './stat-tiles';
 import { useAvatarLook, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
 import { useSettingsChoices } from './use-settings-choices';
 
-/** How far above the content, in dp, the sky reaches: more than any pull can show. */
-const OVERSCROLL = 1000;
-
 const open = (href: '/stats' | '/level' | '/credits') => () => router.push(href);
 
 /**
  * Perfil (design/DESIGN.md §14 Profile), from the avatar on Inicio: who the learner is, how they are doing, and every
- * choice for this phone, in one place. Ajustes is part of it.
+ * choice for this phone, in one place. Ajustes is part of it. A night screen in both themes.
  */
 export function ProfileScreen() {
+  const focused = useIsFocused();
+  return (
+    <ThemeProvider scheme="profile">
+      {focused && <StatusBar style="light" />}
+      <Profile />
+    </ThemeProvider>
+  );
+}
+
+function Profile() {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -52,18 +60,10 @@ export function ProfileScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <ProfileTopBar top={insets.top} onClose={() => router.back()} />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + space.s6 }}>
-        {/* Pulling the screen down past its top shows the sky, not the page behind it. */}
-        <View pointerEvents="none" style={styles.overscroll} />
-        <ProfileHeader
-          look={look}
-          name={name}
-          since={since}
-          top={insets.top}
-          onClose={() => router.back()}
-          onEdit={() => router.push('/edit-profile')}
-        />
-        {/* The header is the screen's own sky, so it stays still; everything under it arrives. */}
+        <ProfileHeader look={look} name={name} since={since} onEdit={() => router.push('/edit-profile')} />
+        {/* The header is the screen's own scene, so it stays still; everything under it arrives. */}
         <Arrive index={0}>
           <StatTiles summary={summary} />
         </Arrive>
@@ -114,7 +114,6 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  overscroll: { position: 'absolute', top: -OVERSCROLL, left: 0, right: 0, height: OVERSCROLL, backgroundColor: horizon.light.colors[0] },
   groups: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s5 },
   version: { textAlign: 'center' },
 });
