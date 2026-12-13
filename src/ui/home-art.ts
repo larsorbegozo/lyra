@@ -35,7 +35,6 @@ import tileOrange from '../../assets/words/tile-orange.png';
 import tilePink from '../../assets/words/tile-pink.png';
 import tilePurple from '../../assets/words/tile-purple.png';
 import wordsSearch from '../../assets/words/search.png';
-import wordsTotal from '../../assets/words/total.png';
 
 /** The width of the pack's layout grid: a screen scales every piece by its own width over this. */
 export const GRID_WIDTH = 428;
@@ -53,7 +52,6 @@ export const homeArt = {
   constellationLight: art(constellationLight, 72, 74),
   constellation: art(constellation, 72, 74),
   speech: art(speech, 184, 70),
-  wordsTotal: art(wordsTotal, 142, 34),
   wordsSearch: art(wordsSearch, 32, 32),
   wordsRow: art(wordsRow, 408, 68),
   wordsChevron: art(wordsChevron, 12, 16),

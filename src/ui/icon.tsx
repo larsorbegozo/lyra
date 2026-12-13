@@ -23,11 +23,6 @@ const shapes = {
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
   chevronDown: { strokes: ['M6 9.5 L12 15.5 L18 9.5'] },
-  // A funnel.
-  filter: {
-    fill: 'M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z',
-    strokes: ['M3.5 5 H20.5 L14 13 V19 L10 17 V13 Z'],
-  },
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
   // A circled "i": information about what is on the screen.
   info: { strokes: ['M12 3.5 A8.5 8.5 0 1 1 11.99 3.5', 'M12 11 V16.5', 'M12 7.6 L12 7.7'] },

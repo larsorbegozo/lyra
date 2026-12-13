@@ -6,11 +6,13 @@ import { GRID_WIDTH, homeArt } from '@/ui/home-art';
 import type { Art } from '@/ui/home-art';
 import { MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
-import { nightScene, size, space } from '@/ui/theme';
+import { invisible, nightScene, size, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 /** The hero is the top of the packs' layout grid (assets/home/layout/screen.json). */
 const HERO_HEIGHT = 196;
+/** How much of the hero's foot, on the grid, dissolves into the ground under it: the pines and the mountains' base. */
+const FADE_HEIGHT = 56;
 /** The sky behind every hero, back to front, at its place on the grid. */
 const SKY: readonly Piece[] = [
   { art: homeArt.mountains, x: 0, y: 0 },
@@ -39,13 +41,15 @@ interface NightHeroProps {
   /** Where she stands: the middle of her art and its ground on the grid. */
   lyra: { center: number; feet: number };
   bubble: Piece;
+  /** The flat colour under the hero, when the page has one: the scenery fades into it behind Lyra. */
+  ground?: string;
 }
 
 /**
  * The top of a night tab: mountains and Lyra with a speech bubble, scaled from the grid to the screen's width. The art hangs
  * from the bottom, so a bubble that large text makes taller grows into more sky.
  */
-export function NightHero({ pose, line, lyra, bubble }: NightHeroProps) {
+export function NightHero({ pose, line, lyra, bubble, ground }: NightHeroProps) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const scale = width / GRID_WIDTH;
@@ -66,6 +70,14 @@ export function NightHero({ pose, line, lyra, bubble }: NightHeroProps) {
               style={{ position: 'absolute', left: x * scale, top: y * scale, width: art.width * scale, height: art.height * scale }}
             />
           ))}
+          {ground !== undefined && (
+            <View
+              style={[
+                styles.fade,
+                { height: FADE_HEIGHT * scale, backgroundImage: `linear-gradient(to bottom, ${invisible(ground)} 0%, ${ground} 100%)` },
+              ]}
+            />
+          )}
           <View style={[styles.lyra, { left: lyra.center * scale - size.mascotHero / 2, top: lyra.feet * scale - size.mascotHero }]}>
             <MascotSlot size="hero" pose={pose} />
           </View>
@@ -94,6 +106,7 @@ const styles = StyleSheet.create({
   hero: { justifyContent: 'flex-end' },
   scenery: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   lyra: { position: 'absolute' },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bubble: { justifyContent: 'center', paddingRight: space.s2, paddingVertical: space.s1 },
   line: { color: nightScene.bubbleText },
   sparkles: { position: 'absolute', right: space.s1, bottom: space.s1 },

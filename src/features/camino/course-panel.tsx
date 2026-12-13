@@ -3,23 +3,16 @@ import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Today } from '@/features/home/use-today';
-import { ArtBackdrop } from '@/ui/art-backdrop';
 import { GRID_WIDTH, artSize, homeArt } from '@/ui/home-art';
 import { nightScene, space, tabularNumbers } from '@/ui/theme';
 import { PixelMeter } from '@/ui/pixel-meter';
+import { PANEL_BORDER, PANEL_HEADER_HEIGHT, PANEL_WIDTH, PixelPanel } from '@/ui/pixel-panel';
 import { ThemedText } from '@/ui/themed-text';
-
-/** The panel on the pack's grid: its width, the header band and the corner it cuts its content to. */
-const PANEL_WIDTH = 414;
-const HEADER_HEIGHT = 54;
-const BOTTOM_HEIGHT = 22;
-const CORNER = 20;
-const BORDER = 2;
 
 /** The room inside the panel for its content, at the normal text size, given the height left on screen. */
 export function usePanelBody(available: number): { width: number; height: number } {
   const scale = useWindowDimensions().width / GRID_WIDTH;
-  return { width: (PANEL_WIDTH - BORDER * 2) * scale, height: available - HEADER_HEIGHT * scale };
+  return { width: (PANEL_WIDTH - PANEL_BORDER * 2) * scale, height: available - PANEL_HEADER_HEIGHT * scale };
 }
 
 interface CoursePanelProps {
@@ -39,50 +32,42 @@ interface CoursePanelProps {
 export function CoursePanel({ zone, parts, today, children }: CoursePanelProps) {
   const { t } = useTranslation();
   const scale = useWindowDimensions().width / GRID_WIDTH;
-  const { panelTop, panelMiddle, panelBottom, book } = homeArt;
+  const { book } = homeArt;
   const name = t('camino.zone', { number: zone + 1 });
   const partsLine = t('camino.zoneParts', { done: parts.done, count: parts.total });
   const goalLine =
     today === null ? null : t(today.answered < today.goal ? 'home.goalShort' : 'home.goalReached', { done: today.answered, goal: today.goal });
 
   return (
-    <View style={[styles.panel, { width: PANEL_WIDTH * scale }]}>
-      <ArtBackdrop source={panelTop.source} style={{ minHeight: HEADER_HEIGHT * scale }}>
+    <PixelPanel
+      header={
         <View accessible accessibilityLabel={[name, partsLine, goalLine].filter(Boolean).join(', ')} style={styles.header}>
-        <Image source={book.source} style={artSize(book, scale)} />
-        <View style={styles.title}>
-          <ThemedText variant="panelTitle">{name}</ThemedText>
-          {goalLine === null ? null : (
-            <ThemedText variant="speech" color="textMuted">
-              {goalLine}
+          <Image source={book.source} style={artSize(book, scale)} />
+          <View style={styles.title}>
+            <ThemedText variant="panelTitle">{name}</ThemedText>
+            {goalLine === null ? null : (
+              <ThemedText variant="speech" color="textMuted">
+                {goalLine}
+              </ThemedText>
+            )}
+          </View>
+          <View style={styles.meter}>
+            <ThemedText variant="speech" style={[styles.count, tabularNumbers]}>
+              {partsLine}
             </ThemedText>
-          )}
+            <PixelMeter fraction={parts.total === 0 ? 0 : parts.done / parts.total} scale={scale} />
+          </View>
         </View>
-        <View style={styles.meter}>
-          <ThemedText variant="speech" style={[styles.count, tabularNumbers]}>
-            {partsLine}
-          </ThemedText>
-          <PixelMeter fraction={parts.total === 0 ? 0 : parts.done / parts.total} scale={scale} />
-        </View>
-        </View>
-      </ArtBackdrop>
-      <View style={[styles.body, { marginHorizontal: BORDER * scale, marginBottom: BORDER * scale, borderBottomLeftRadius: CORNER * scale, borderBottomRightRadius: CORNER * scale }]}>
-        {children}
-      </View>
-      {/* The frame's sides and bottom, over the content. */}
-      <ArtBackdrop source={panelMiddle.source} style={[styles.side, { top: HEADER_HEIGHT * scale, bottom: BOTTOM_HEIGHT * scale }]} />
-      <ArtBackdrop source={panelBottom.source} style={[styles.side, { bottom: 0, height: BOTTOM_HEIGHT * scale }]} />
-    </View>
+      }
+    >
+      {children}
+    </PixelPanel>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, alignSelf: 'center' },
   header: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingHorizontal: space.s4, paddingVertical: space.s1 },
   title: { flex: 1 },
   meter: { alignItems: 'flex-end', gap: space.s1 },
   count: { color: nightScene.panelCount },
-  body: { flex: 1, overflow: 'hidden' },
-  // `pointerEvents` as a style, so touches reach the path under the frame.
-  side: { position: 'absolute', left: 0, width: '100%', pointerEvents: 'none' },
 });

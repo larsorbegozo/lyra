@@ -773,7 +773,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 
 | Tab | Route | Holds | Ships |
 | --- | --- | --- | --- |
-| **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
+| **Palabras** (Learn) | `/words` | Word list with search, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
 | **Inicio** (Home) | `/` | The Camino, Repaso, Contrarreloj, daily goal (§14). Header: profile (avatar), target language, streak | Built |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
@@ -1665,12 +1665,15 @@ one, else on the summary.
 > **Pixel art (13 December 2026, decided by Lars; in milestones; the hero is built, phone check pending).** Palabras follows
 > the reference in `assets/Lyra-Palabras/` (the pack, not shipped; 428 × 704 grid). (1) Hero: Inicio's mountains and
 > constellation, Lyra in her `reading` pose (it brings her meadow, books and lantern), and her speech bubble, shared with
-> Inicio (`src/ui/night-hero.tsx`); a search or a filter hides it. (2) Title, the word total and a magnifier button that
-> opens the search and the state filter; the hero stays until something is typed or filtered (Lars, 13 December 2026), and
+> Inicio (`src/ui/night-hero.tsx`); a search hides it. (2) The rows sit in Inicio's pixel frame
+> (`src/ui/pixel-panel.tsx`); its header holds the title and a magnifier button that
+> opens the search (no state filter; Lars, 13 December 2026); the hero stays until something is typed (Lars, 13 December 2026), and
 > closing clears them (built, phone check
 > pending). (3) Pixel topic rows: the group's pixel icon on a tile, name, words, the share of
 > its words already learned (past New; Lars, 13 December 2026) with the pixel meter, and a chevron; the tile colors take turns
-> down the list (built, phone check pending). (4) Her bubble's line changes with progress (`lyraLine`): everything learned, else
+> down the list (built, phone check pending). Every row is the same height: a long name keeps its size and is cut with an ellipsis. Behind the
+> list, and on Inicio around the panel, the night is
+> flat (`flatSky`), the tab bar's fade included, and the hero's scenery fades into it (Lars, 13 December 2026). (4) Her bubble's line changes with progress (`lyraLine`): everything learned, else
 > the topic with a step's words or fewer left, else how many are learned, else "Explora todas las palabras" (copy approved by Lars,
 > 13 December 2026). No gems.
 

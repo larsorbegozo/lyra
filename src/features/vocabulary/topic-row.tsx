@@ -17,7 +17,7 @@ import type { GroupTile } from './palabras';
 /** Sizes on the pack's grid (assets/Lyra-Palabras/layout/screen.json). */
 const ROW_HEIGHT = 68;
 const ICON = 40;
-const METER_WIDTH = 116;
+const METER_WIDTH = 92;
 
 /**
  * One topic on Palabras (design/DESIGN.md §14, Learn): its pixel icon on a colored tile, its name and how many words it
@@ -53,7 +53,8 @@ export function TopicRow({ tile, index }: { tile: GroupTile; index: number }) {
           <GroupIcon name={tile.icon} color={colors.onTile} size={ICON * scale} />
         </View>
         <View style={styles.words}>
-          <ThemedText variant="panelTitle" numberOfLines={2}>
+          {/* One line, so every row is the same height: a long name is cut with an ellipsis. */}
+          <ThemedText variant="panelTitle" numberOfLines={1}>
             {tile.title}
           </ThemedText>
           <ThemedText variant="speech" style={styles.count}>

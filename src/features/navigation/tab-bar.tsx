@@ -50,13 +50,16 @@ function useKeyboardUp(): boolean {
   return up;
 }
 
+const FLAT_SKY_TABS: readonly string[] = ['index', 'words'];
+
 /** The floating pixel bar (design/DESIGN.md §13). It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {
   const typing = useKeyboardUp();
   if (typing) return null;
   return (
     <>
-      <Fade bottomInset={props.bottomInset} />
+      {/* Inicio and Palabras lie on a flat night of their own, so the page fades into that there. */}
+      <Fade bottomInset={props.bottomInset} into={FLAT_SKY_TABS.includes(props.current) ? nightScene.flatSky : undefined} />
       <Bar {...props} />
     </>
   );
@@ -67,8 +70,9 @@ export function TabBar(props: TabBarProps) {
  * (design/DESIGN.md §13). It starts clear a little above the bar, is solid a quarter of the way down it, and
  * takes no touches.
  */
-function Fade({ bottomInset }: { bottomInset: number }) {
+function Fade({ bottomInset, into }: { bottomInset: number; into?: string }) {
   const { colors } = useTheme();
+  const ground = into ?? colors.background;
   const bar = useTabBarSize();
   const height = bottomInset + TAB_BAR_GAP + bar.height + FADE_LEAD;
   // Solid a quarter of the way down the bar, so nothing is read beside or below it.
@@ -82,7 +86,7 @@ function Fade({ bottomInset }: { bottomInset: number }) {
         styles.fade,
         {
           height,
-          backgroundImage: `linear-gradient(to bottom, ${invisible(colors.background)} 0px, ${colors.background} ${solidFrom}px)`,
+          backgroundImage: `linear-gradient(to bottom, ${invisible(ground)} 0px, ${ground} ${solidFrom}px)`,
         },
       ]}
     />

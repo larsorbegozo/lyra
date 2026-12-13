@@ -19,7 +19,7 @@ import { useRevealApp } from '@/features/startup/splash';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { homeArt } from '@/ui/home-art';
-import { nightScene, screenGutter, space, useTheme } from '@/ui/theme';
+import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
@@ -68,7 +68,6 @@ export function CaminoScreen() {
   useEffect(() => warmQuestHistory(db), [db]);
   // The splash of a cold start stays until every piece of Inicio has its answer, so none is seen popping in.
   useRevealApp([loaded, today, repaso, run, offer].every((piece) => piece.status !== 'loading'));
-  const { colors } = useTheme();
   const forkFrom = loaded.status === 'ready' ? (loaded.data?.forkFrom ?? null) : null;
   useFocusEffect(
     useCallback(() => {
@@ -78,7 +77,7 @@ export function CaminoScreen() {
     }, [forkFrom]),
   );
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={styles.screen}>
       {loaded.status === 'ready' && loaded.data !== null ? (
         <>
           <CaminoHero />
@@ -206,7 +205,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
+  screen: { flex: 1, backgroundColor: nightScene.flatSky },
   path: { flex: 1 },
   valley: { ...StyleSheet.absoluteFill, backgroundColor: nightScene.panelSky },
   scenery: { position: 'absolute', left: 0, bottom: 0 },

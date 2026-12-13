@@ -74,7 +74,6 @@ describe('WordsScreen', () => {
     // A word taught once already counts: the row says how many the learner has started, not mastered.
     expect(open.props.accessibilityLabel).toMatch(/^.+\. \d+ palabras\. 1\s*% aprendido$/);
     expect(await tile(unopened.title)).toBeOnTheScreen();
-    expect(screen.getByText(new RegExp(`^${pack.groups.reduce((sum, group) => sum + group.parts.reduce((words, part) => words + part.wordIds.length, 0), 0)} palabras$`))).toBeOnTheScreen();
     await fireEvent.press(open);
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/group',
@@ -82,24 +81,7 @@ describe('WordsScreen', () => {
     });
   });
 
-  it('filters by state from the filter button, and a word that was answered is no longer new', async () => {
-    const { db, learned } = await database(true);
-    const word = await firstTaughtWord(db);
-    await show(db);
-    await tile(titleOf(starter!));
-    expect(screen.queryByRole('radio', { name: 'Aprendiendo' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Filtrar por estado' })).toBeNull();
-    await openSearch();
-    await fireEvent.press(screen.getByRole('button', { name: 'Filtrar por estado' }));
-    await fireEvent.press(screen.getByRole('radio', { name: 'Aprendiendo' }));
-    expect(learned).toBe(word.id);
-    expect(screen.getByText(shownTerm(word))).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Filtrar por estado. Activo: Aprendiendo' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Dominadas' }));
-    expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
-  });
-
-  it('searches the word and its translation, and clears the filters from the empty message', async () => {
+  it('searches the word and its translation, and clears it from the empty message', async () => {
     const { db } = await database(true);
     await show(db);
     await tile(titleOf(starter!));
@@ -108,7 +90,7 @@ describe('WordsScreen', () => {
     await search('zzzz');
     expect(screen.queryByText('Ya llevas 1 palabra')).toBeNull();
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtros' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Borrar búsqueda' }));
     expect(screen.queryByText('Ninguna palabra coincide.')).toBeNull();
     expect(screen.getByLabelText('Buscar palabra').props.value).toBe('');
 

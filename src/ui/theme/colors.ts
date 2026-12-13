@@ -164,6 +164,8 @@ export const nightScene = {
   panelCount: '#F5CEF7',
   /** A topic's word count on Palabras. */
   topicCount: '#EBA6FF',
+  /** The flat night under the hero of Inicio and Palabras (assets/Lyra-Palabras/layout/screen.json). */
+  flatSky: '#241858',
   /** The path's line on Inicio and its lighter edge. */
   route: '#9D5BE0',
   routeEdge: '#D9A8FF',
