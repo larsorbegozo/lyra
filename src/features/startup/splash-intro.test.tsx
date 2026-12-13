@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react-native';
+import { readFileSync } from 'node:fs';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { duration } from '@/ui/theme';
@@ -54,5 +55,17 @@ describe('SplashIntro', () => {
     await render(<SplashIntro />);
     await act(() => jest.advanceTimersByTime(LONG_ENOUGH_MS));
     expect(cover()).toBeNull();
+  });
+});
+
+describe('lyra-splash.webp', () => {
+  it('lasts as long as the splash waits for it', () => {
+    const file = readFileSync('assets/images/lyra-splash.webp');
+    let total = 0;
+    // A WebP is a 12-byte header and then chunks; each ANMF chunk is a frame, with its duration 12 bytes into its data.
+    for (let at = 12; at < file.length; at += 8 + file.readUInt32LE(at + 4) + (file.readUInt32LE(at + 4) % 2)) {
+      if (file.toString('ascii', at, at + 4) === 'ANMF') total += file.readUIntLE(at + 20, 3);
+    }
+    expect(total).toBe(INTRO_MS);
   });
 });
