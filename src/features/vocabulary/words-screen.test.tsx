@@ -104,9 +104,9 @@ describe('WordsScreen', () => {
     await show(db);
     await tile(titleOf(starter!));
     await openSearch();
-    expect(screen.getByText('Explora todas las palabras')).toBeOnTheScreen();
+    expect(screen.getByText('Ya llevas 1 palabra')).toBeOnTheScreen();
     await search('zzzz');
-    expect(screen.queryByText('Explora todas las palabras')).toBeNull();
+    expect(screen.queryByText('Ya llevas 1 palabra')).toBeNull();
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtros' }));
     expect(screen.queryByText('Ninguna palabra coincide.')).toBeNull();

@@ -96,5 +96,5 @@ const styles = StyleSheet.create({
   lyra: { position: 'absolute' },
   bubble: { justifyContent: 'center', paddingRight: space.s2, paddingVertical: space.s1 },
   line: { color: nightScene.bubbleText },
-  sparkles: { position: 'absolute', right: space.s3, bottom: space.s3 },
+  sparkles: { position: 'absolute', right: space.s1, bottom: space.s1 },
 });
