@@ -1260,7 +1260,7 @@ to the sentence. The sentence never plays before the answer, since it would say 
 
 ### Elige la palabra (seventh game; decided by Lars, 3 December 2026; built, phone check pending)
 
-One word per round: "¿Qué palabra es?", what the word means in the learner's language (`title`), and four terms as
+One word per round: "¿Qué palabra es?", what the word means in the learner's language (large, cream, centered), and four terms as
 `AnswerTile`s, named as on their own ("to know"). No translation, hint or recording is on screen before the answer.
 Answering works like Elige el significado; the `FeedbackSheet` then shows the word, its translation and audio. A
 recognition game: exercise type `definition-choose`, so it never earns Easy.

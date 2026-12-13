@@ -64,6 +64,7 @@ export const gameTextStyles = {
   ) as Record<TextStyleName, TextStyle>),
   // The word asked and the answers are bigger in the pack's references.
   wordHero: style('Nunito-Bold', 60, 68),
+  display: style('Nunito-Bold', 42, 50),
   bodyStrong: style('Nunito-Bold', 19, 26),
 };
 
