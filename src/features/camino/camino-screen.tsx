@@ -1,15 +1,13 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { FlatList, Image, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import valley from '../../../assets/video/valley.mp4';
-import valleyStill from '../../../assets/video/valley.png';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ContrarrelojButton, useRunRecord } from '@/features/contrarreloj/home-button';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
@@ -22,14 +20,13 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { AmbientVideo } from '@/ui/ambient-video';
-import { homeArt } from '@/ui/home-art';
 import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { BackToStep, Dock } from './camino-dock';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero } from './camino-hero';
+import { CaminoScene } from './camino-scene';
 import { layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import type { Camino, CaminoSlice } from './camino-model';
@@ -133,7 +130,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
   const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
-  const [zone, setZone] = useState(0);
   // Start with the next step in the middle of what the buttons leave of the path, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
   const nextSlice = layout.items[nextIndex];
@@ -147,6 +143,8 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const [opening] = useState(() => ({ x: 0, y: target }));
   // Starts where the list opens, so the button back is not there before the first scroll.
   const scrollY = useSharedValue(opening.y);
+  // The zone in view on the first frame, so opening never fades from another zone's scene.
+  const [zone, setZone] = useState(() => zoneAt(opening.y + height / 2, layout.boundaries));
   const onScroll = useAnimatedScrollHandler((event) => {
     scrollY.value = event.contentOffset.y;
   });
@@ -179,16 +177,10 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} />,
     [width, art, reduceMotion, startSession],
   );
-  // The video and the stars over it share the map's shape.
-  const valleySize = { width, height: (width * homeArt.mapStars.height) / homeArt.mapStars.width };
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>
       <CoursePanel zone={zone} parts={camino.zoneProgress[zone] ?? NO_PARTS} today={today}>
-        {/* The valley stays put behind the path; above it, the sky carries on in the color of its top row. */}
-        <View style={styles.valley} pointerEvents="none">
-          <AmbientVideo source={valley} poster={valleyStill} style={[styles.scenery, valleySize]} />
-          <Image source={homeArt.mapStars.source} style={[styles.scenery, valleySize]} />
-        </View>
+        <CaminoScene zone={zone} width={width} />
         {art !== null && (
           <GestureDetector gesture={noSideSwipe}>
             <AnimatedList
@@ -233,8 +225,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: nightScene.flatSky },
   path: { flex: 1 },
-  valley: { ...StyleSheet.absoluteFill, backgroundColor: nightScene.panelSky },
-  scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
   done: { textAlign: 'center' },
