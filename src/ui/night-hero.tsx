@@ -1,6 +1,13 @@
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import inicio from '../../assets/video/inicio.mp4';
+import inicioStill from '../../assets/video/inicio.png';
+import misiones from '../../assets/video/misiones.mp4';
+import misionesStill from '../../assets/video/misiones.png';
+import palabras from '../../assets/video/palabras.mp4';
+import palabrasStill from '../../assets/video/palabras.png';
+import { AmbientVideo } from '@/ui/ambient-video';
 import { ArtBackdrop } from '@/ui/art-backdrop';
 import { GRID_WIDTH, homeArt } from '@/ui/home-art';
 import type { Art } from '@/ui/home-art';
@@ -13,12 +20,12 @@ import { ThemedText } from '@/ui/themed-text';
 const HERO_HEIGHT = 196;
 /** How much of the hero's foot, on the grid, dissolves into the ground under it: the pines and the mountains' base. */
 const FADE_HEIGHT = 56;
-/** The sky behind every hero, back to front, at its place on the grid. */
-const SKY: readonly Piece[] = [
-  { art: homeArt.mountains, x: 0, y: 0 },
-  { art: homeArt.constellationLight, x: 328, y: 67 },
-  { art: homeArt.constellation, x: 328, y: 67 },
-];
+/** The sky behind a hero, one scene per tab, with its height on the grid. */
+const SCENES = {
+  inicio: { source: inicio, poster: inicioStill, height: HERO_HEIGHT },
+  palabras: { source: palabras, poster: palabrasStill, height: 184 },
+  misiones: { source: misiones, poster: misionesStill, height: 189 },
+};
 
 /** A piece of art at its top left corner on the grid. */
 export interface Piece {
@@ -35,6 +42,7 @@ export function useHeroHeight(): number {
 }
 
 interface NightHeroProps {
+  scene: keyof typeof SCENES;
   pose: MascotPose;
   /** What Lyra says, in her voice (design/DESIGN.md §8). */
   line: string;
@@ -46,14 +54,15 @@ interface NightHeroProps {
 }
 
 /**
- * The top of a night tab: mountains and Lyra with a speech bubble, scaled from the grid to the screen's width. The art hangs
+ * The top of a night tab: an animated sky over mountains and Lyra with a speech bubble, scaled from the grid to the screen's width. The art hangs
  * from the bottom, so a bubble that large text makes taller grows into more sky.
  */
-export function NightHero({ pose, line, lyra, bubble, ground }: NightHeroProps) {
+export function NightHero({ scene, pose, line, lyra, bubble, ground }: NightHeroProps) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const scale = width / GRID_WIDTH;
   const { sparkles } = homeArt;
+  const sky = SCENES[scene];
 
   return (
     <View style={{ paddingTop: insets.top, backgroundColor: nightScene.heroSky }}>
@@ -63,13 +72,7 @@ export function NightHero({ pose, line, lyra, bubble, ground }: NightHeroProps) 
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          {SKY.map(({ art, x, y }, index) => (
-            <Image
-              key={index}
-              source={art.source}
-              style={{ position: 'absolute', left: x * scale, top: y * scale, width: art.width * scale, height: art.height * scale }}
-            />
-          ))}
+          <AmbientVideo source={sky.source} poster={sky.poster} style={[styles.sky, { height: sky.height * scale }]} />
           {ground !== undefined && (
             <View
               style={[
@@ -105,6 +108,7 @@ export function NightHero({ pose, line, lyra, bubble, ground }: NightHeroProps) 
 const styles = StyleSheet.create({
   hero: { justifyContent: 'flex-end' },
   scenery: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  sky: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   lyra: { position: 'absolute' },
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bubble: { justifyContent: 'center', paddingRight: space.s2, paddingVertical: space.s1 },

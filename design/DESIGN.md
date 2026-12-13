@@ -361,6 +361,13 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - A virtualized list staggers only the rows of its first screenful; rows mounted later by scrolling appear without it.
 - With reduce motion: one `durationFast` fade, with no rise and no stagger.
 
+### Background scenes (asked by Lars, 13 December 2026)
+
+Inicio, Palabras, Misiones and the games have a silent looping video behind them (`assets/video`, played by
+`AmbientVideo`). It pauses when its screen is not in view or frames drop under the budget below, and reduce motion shows
+a still. **In the games it keeps moving while an answer is being given**, an exception to the pause rule below, to be
+confirmed by Lars on the A22.
+
 ### Performance budget on the A22 5G (🔒)
 
 - **Touch is 60 fps:** game interactions, answer feedback, drag, scrolling and screen transitions hold 60 fps. If they
@@ -2064,10 +2071,9 @@ no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guil
 The first build was a flat list of identical cards. The redesign (approved by Lars on 3 December 2026 from a mockup)
 gives the screen Lyra at the top, a quest of the day that stands out, motion, and achievements as medals.
 
-**The screen** (the Misiones tab, a day screen, not a night one), top to bottom, `space.s7` between blocks:
+**The screen** (the Misiones tab, a night screen like the other tabs), top to bottom, `space.s7` between blocks:
 
-- `ScreenHeader` "Misiones".
-- **Lyra's card** (below).
+- **Lyra's hero** (below), fixed above the list, the same as on Palabras; there is no title.
 - **Hoy:** a section header with "Nuevas mañana" (`caption`) at its end, and the three daily quests, **hardest first**:
   the quest of the day, then the medium one, then the easy one. The order never changes when one is completed.
 - **Esta semana:** the same header with "Nuevas el lunes", and the two weekly quests.
@@ -2077,9 +2083,8 @@ No timer anywhere. The screen pads its bottom for the floating bar (§13). State
 cannot be read, one line saying so (studying is not affected); offline it works fully, since everything is on the phone.
 Quest cards and medals are not tappable; "Ver todos" is the screen's only control.
 
-**Lyra's card.** A card on the night `sky` (`radiusXl`, a few still stars), also in light mode: the `MascotSlot` at 96dp,
-her head only (`avatar`, as on Home; Lars, 9 December 2026), beside one line in `bodyStrong` `starlight`, and under the line three short
-pills, one per quest of today, gold (`star`) for each one completed, with "1 de 3 hoy" in `caption`, also `starlight`.
+**Lyra's hero** (13 December 2026, replaces the card with its pills and glow): the night hero with the Misiones
+scene, Lyra and her speech bubble. The bubble holds one line; how many quests are done is read from the quest cards.
 
 The line says how today stands, and only that: it names no quest and quotes no number, never mocks, never sounds sad and
 never hurries (§10). The first state that applies, from the top:
@@ -2091,8 +2096,7 @@ never hurries (§10). The first state that applies, from the top:
 | Under way | any progress | "Buen ritmo. Vamos a por las siguientes." |
 | Not started | no progress | "Tres misiones para hoy. ¿Empezamos?" |
 
-Each state has at least three lines. The local date picks one, so it holds all day and changes from day to day. When all
-three are done, a still gold glow sits behind the slot.
+Each state has at least three lines. The local date picks one, so it holds all day and changes from day to day.
 
 **The quest of the day** is the hard one: a 2dp `star` border, `space.s5` padding, a pill "Misión del día · Difícil"
 (`hintSoft`, `starText`, a small star), its icon on a 52dp `primarySoft` tile, its title in `title`, and a 12dp bar with

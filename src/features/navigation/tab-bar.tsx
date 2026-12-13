@@ -50,7 +50,7 @@ function useKeyboardUp(): boolean {
   return up;
 }
 
-const FLAT_SKY_TABS: readonly string[] = ['index', 'words'];
+const FLAT_SKY_TABS: readonly string[] = ['index', 'words', 'quests'];
 
 /** The floating pixel bar (design/DESIGN.md §13). It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {

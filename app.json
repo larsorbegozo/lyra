@@ -40,7 +40,8 @@
       "expo-localization",
       "expo-sqlite",
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }],
-      "expo-asset"
+      "expo-asset",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,
