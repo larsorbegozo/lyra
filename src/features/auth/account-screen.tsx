@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { recordTermsAcceptance } from '@/data/terms-acceptance';
 import { IN_PLACE } from '@/features/navigation/screen-motion';
@@ -13,7 +12,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
 import { CodeField } from '@/ui/code-field';
-import { ScreenHeader } from '@/ui/screen-header';
+import { ProfilePage } from '@/ui/profile-page';
 import { TextField } from '@/ui/text-field';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -249,26 +248,14 @@ export function AccountPanel() {
  */
 export function AccountScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s6 }]}
-      >
-        <ScreenHeader title={t('account.title')} closeLabel={t('account.close')} onClose={() => router.back()} />
-        <View style={styles.body}>
-          <AccountPanel />
-        </View>
-      </ScrollView>
-    </View>
+    <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={() => router.back()} contentStyle={styles.body}>
+      <AccountPanel />
+    </ProfilePage>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  content: { flexGrow: 1, gap: space.s6 },
-  body: { paddingHorizontal: screenGutter },
+  body: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   card: { gap: space.s4, padding: space.s6 },
 });

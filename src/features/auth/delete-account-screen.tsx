@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { erasePhoneProgress, forgetAccountSync } from '@/data/erase-progress';
 import { requestReminders } from '@/features/reminders/request-reminders';
@@ -10,10 +9,11 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { removeProfilePhoto } from '@/data/supabase-profile-photos';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
+import { Card } from '@/ui/card';
 import { CodeField } from '@/ui/code-field';
 import { FilterChips } from '@/ui/filter-chips';
-import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { ProfilePage } from '@/ui/profile-page';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, deleteAccountOnServer, sendDeletionCode, signOut, verifyCode } from './auth-api';
@@ -200,38 +200,29 @@ export function DeleteAccountView({
 /** Delete account (design/DESIGN.md §14), reached from Cuenta while signed in. */
 export function DeleteAccountScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const client = useSupabaseClient();
   const { db } = useDatabase();
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s6 }]}
-      >
-        <ScreenHeader
-          title={t('deleteAccount.title')}
-          closeLabel={t('deleteAccount.close')}
-          onClose={() => router.back()}
-        />
-        <View style={styles.body}>
-          {client === null ? (
-            <ThemedText variant="body" color="textMuted">
-              {t('account.unavailable')}
-            </ThemedText>
-          ) : (
-            <DeleteAccountView client={client} db={db} onFinished={() => router.back()} />
-          )}
-        </View>
-      </ScrollView>
-    </View>
+    <ProfilePage
+      title={t('deleteAccount.title')}
+      closeLabel={t('deleteAccount.close')}
+      onClose={() => router.back()}
+      contentStyle={styles.body}
+    >
+      <Card>
+        {client === null ? (
+          <ThemedText variant="body" color="textMuted">
+            {t('account.unavailable')}
+          </ThemedText>
+        ) : (
+          <DeleteAccountView client={client} db={db} onFinished={() => router.back()} />
+        )}
+      </Card>
+    </ProfilePage>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  content: { flexGrow: 1, gap: space.s6 },
-  body: { paddingHorizontal: screenGutter },
+  body: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   section: { gap: space.s4 },
 });
