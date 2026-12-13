@@ -39,7 +39,6 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Pixel-art animations (`Lyra-Motion-V1` and its taller forest, `Lyra-Motion-V1-Forest`) | `assets/motion/` | Provided by Lars for Lyra (13 December 2026); the floor shadow of the jumping pose removed for Lyra |
 | Pixel art of Misiones | `assets/quests/` | Provided by Lars for Lyra (13 December 2026), part of the Misiones motion pack; no third-party artwork |
 | Background videos and their stills | `assets/video/` | Provided by Lars for Lyra (13 December 2026), made from the pixel art of Inicio (header, map) and the games; no third-party artwork |
-| Padlock animation | `assets/padlock/LICENSE.md` | Made with Claude (Anthropic) for Lyra, no third-party artwork |
 
 ## Sources we allow, and how
 

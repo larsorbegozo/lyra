@@ -590,8 +590,7 @@ holding the word most recently taught, with a chip naming the group and the part
 **What was decided and is gone** (kept here so nobody rebuilds it by mistake): the key chip, the key notice, the keys screen
 (`/keys`), the spend-a-key list and the "the key turns" screen, the three free picks and the chooser of starting groups in
 onboarding, "Abrir parte N · 1 llave" on the group screen, and the language sky (`/sky`, taken out on 2 December 2026;
-Palabras is the map of the groups). The animation `assets/padlock/Unlock_Padlock.json`
-was for that screen and no screen plays it now, so it can be deleted.
+Palabras is the map of the groups).
 
 ## 10. The mascot: Lyra
 
@@ -630,7 +629,7 @@ is ready, and nothing waits on it.
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
   `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
-- **Pixel art (13 December 2026):** `Lyra.json`, `Lyra_Avatar.json` and `Lyra_Splash.json` (the splash no longer uses it, §14 Start-up) are now pixel-art versions
+- **Pixel art (13 December 2026):** `Lyra.json` and `Lyra_Avatar.json` are now pixel-art versions
   generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
   `:out` segments, so a change of pose is a cut (`tooling/mascot/` built the older art and would overwrite this one); `sad` is stood in for by `idle` and `surprised` by `celebrating` until
   drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
