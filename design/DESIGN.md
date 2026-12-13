@@ -1175,7 +1175,8 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   trophy with the score.
 - **Prompt:** an emblem between two ornament lines (book for reading games, headphones for listening games, hourglass for
   Contrarreloj), then the instruction in cream-white. The word or sentence asked is in `#FFEBC9` cream; answers in
-  `#FFF8F3`; secondary text (a translation, "Tu respuesta") in lilac `#D9C8F7`.
+  `#FFF8F3`; secondary text (a translation, "Tu respuesta") in lilac `#D9C8F7`. These colors, and the button text `#29164C`, become
+  tokens in `src/ui/theme` (no literal colors in code).
 - **Buttons:** the pack's raised pixel buttons, stretched in the middle only (18 dp kept at each end): answer tiles
   (default, selected, correct in green, wrong in rose), match tiles, word tiles for Ordena la frase, the binary No / Sí
   pair, and the primary lilac button ("Comprobar", "Continuar") with dark text `#29164C`. Text is centered 2.5 dp above
