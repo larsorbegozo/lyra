@@ -152,35 +152,10 @@ a sky card on paper:
   are a phase of the study screen, which is paper in light mode, so when the streak or missions screen appears its night
   sky fades in over it (`duration.base`, an opacity fade that reduce motion keeps).
 
-### Home's horizon (30 November 2026)
+### The horizon gradient
 
-Home is not a night screen: only its top is night. A **night band** sits behind the header and Lyra (the constellation until
-3 December 2026), and the rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
-mode (the same day; both built).
-
-- The band **scrolls with the content** (decided by Lars): it is the top of the page, not a fixed backdrop. It is measured
-  from its content, so it grows with large text: what is on it ends at the second `horizon` stop (73% light, 74% dark), and
-  the rest of the band is the way into the page.
-- Its lower edge is **not a line**: the band is drawn from the `horizon` stops as an ellipse centered at the top (a half
-  width of two and a half screens, a height of the band's), so the change reads as a soft curved horizon. The curve is
-  gentle so the light does not reach the words at the sides. One Skia canvas, dithered, with a few stars in the dark part
-  only.
-  - **Light:** night, indigo, violet, lavender, paper.
-  - **Dark, "Aurora":** night, then a violet glow that lights up just before the Aprender card, then it fades into the
-    dark `background`.
-- Everything in the band (header, chips, brand, Lyra and her line) uses the dark palette. The status bar content is light;
-  in light mode it turns dark once the band has scrolled out from under it. The pulse of the Aprender card (§14 Home) is
-  the screen's ambient animation.
-- Everything under it (the Aprender card in its three states, the goal line, the tiles, what else Home shows) uses the
-  **theme's palette** on `background`, with no star field. Light: `surface` cards, the plain tiles with `elevation1`, the
-  lit card `primary` with its glow and pulse, the calm card `surface` with a 1dp `border`, the out card `surfaceSunken`.
-  Dark: the same cards in the dark palette. The card's rules (§14 Home) do not change.
-- The Aprender card starts about 70dp under Lyra, on the lavender end of the light gradient and on
-  the violet of the dark one. Its glow and its white words set it apart there. In dark mode its edge against that violet is
-  soft (`primary` on the glow is about 2.3 to 3:1), so the lit card relies on its fill, glow, pulse and white words, which
-  are checked on the phone.
-- The tab bar follows the theme (§13).
-- Leaving Home for a session is a change within the theme's page; only the band scrolls away with Home.
+Inicio's night horizon (30 November 2026) went with the old Home screen on 12 December 2026; the five tabs are night
+screens now (`design/REDESIGN-2026-12.md`). The `horizon` stops stay as the night of Perfil's header (§14 Profile).
 
 ### Dark mode
 
@@ -205,7 +180,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 | Token | Family / weight | Size / line height | Use |
 | --- | --- | --- | --- |
 | `giantNumber` | Bricolage 700 | 128 / 140 | The gain on the session summary (§14), follows the system font up to 1.2× |
-| `heroNumber` | Bricolage 700 | 40 / 44 | The count on Home's Aprender card (§14 Home), tabular figures |
+| `heroNumber` | Bricolage 700 | 40 / 44 | A large count, tabular figures (unused since the old Home screen went) |
 | `wordHero` | Bricolage 700 | 48 / 54 | The word being studied on a game card |
 | `display` | Bricolage 700 | 34 / 40 | Results headline, onboarding titles, big stats |
 | `title` | Bricolage 700 | 24 / 30 | Screen titles, pack names |
@@ -344,10 +319,10 @@ screen for its way out when asked from inside it (a navigator's `screenLayout` i
 
 | Kind | Screens | Arrives |
 | --- | --- | --- |
-| A step further in | Everything not below: Estadísticas, a group, a word, llaves, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
+| A step further in | Everything not below: Estadísticas, a group, a word, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
 | Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
 | Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Rises 12% of the height from 96%, fading in, `durationSlow` |
-| In another's place | A group whose part a key just opened, llaves from the results, Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides: the night of a part opening is never pushed up |
+| In another's place | Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides |
 | Sheets and tabs | §13 | As §13 says |
 
 With reduce motion every one is a `durationFast` fade. The night of a part opened from the group's own button fades in
@@ -377,7 +352,7 @@ When a screen's content is ready, its blocks arrive one after another instead of
   that opens over another plays it each time it opens.
 - Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).
 - **Inicio has none:** on a cold start it is built behind the splash, which is its entrance, and an entrance played there
-  would be over before the splash lifts. Lyra and the Aprender card have their own life.
+  would be over before the splash lifts. Lyra has her own life.
 - The sky of a header (Perfil) stays still: it is the screen's own edge, and a block that rises would show the page
   behind it. What is under it arrives.
 - A virtualized list staggers only the rows of its first screenful; rows mounted later by scrolling appear without it.
@@ -520,7 +495,7 @@ The brand idea, and an honest map of what you know.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
   along the sky like a constellation instead of crossing it. Words are taught in their chapter's order, so neighbours in the
-  chapter are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
+  chapter are neighbours in the sky. The card is 4:3.
 - **Stars:** the color comes from the word's state and the shape, size and brightness from its level; the shape grows
   with the state (decided with Lars, 27 November 2026). Nueva a dim outline (`starNew`, r 3, 50%); Aprendiendo a soft
   point (`starLearning`, r 3.4, 85%, blurred glow); Familiar a four-pointed star (`starFamiliar`, points 7.5, glow);
@@ -533,223 +508,77 @@ The brand idea, and an honest map of what you know.
 - **Budget (§6):** one Skia canvas per card, at most 20 stars (under the 150 limit); the pulse watches its own frame time
   and holds still if the average goes above 22 ms over a second.
 
-### Groups and keys (decided by Lars, 27 November 2026; "Inside a group", "The language sky" and "Spending a key" built)
+### Groups and the path (groups decided by Lars, 27 November 2026; the path replaced keys, 10 December 2026; the Camino and the group screen built)
 
-This replaces chapters cut into numbered levels. The rules and the data are in `docs/ARCHITECTURE.md` ("Word groups and
-keys"); apart from the screen inside a group, the rest of this section describes the app until the others are built.
+This replaces chapters cut into numbered levels, and then the keys that opened the parts. The rules and the data are in
+`docs/ARCHITECTURE.md` ("Word groups and the path"); the reasoning is in `docs/path-without-keys.md`. The word "key"
+(`llave`) no longer means anything in Lyra: nothing is earned, spent or held to open content, and the word "star" means a
+word's state or a part's medal (below), never a currency.
 
 **Rules the learner sees**
 
-- A group is every word of one topic. It opens in **parts** of about 25%, easiest words first.
-- Finishing a part (80% of its words answered right on two different days) earns a **key** (`llave`). A key opens the next
-  part of any group. The word "star" never means a key.
-- 🔒 Keys are earned only by learning. They cannot be bought.
-- Parts opened by the placement test earn keys too, and a placed learner still picks 3 groups for free.
+- A group is every word of one topic. It is cut into **parts** of about 25%, easiest words first.
+- The path is one road for everyone: **finish a step and the next one opens; know a part well and it earns stars.** A step
+  teaches up to 6 new words, each asked in three rounds (§14, Session).
+- Every part has 1 to 4 steps. A review node sits after every second part: the road stops there until the learner has done a review session. The road runs through three **zones** of rising
+  difficulty; the next zone opens when the current one is done.
+- A part has **0 to 3 stars**, a medal that blocks nothing: 1 when most of its words are learned (right on two different
+  days), 2 when most are Familiar, 3 when most are Dominada. Stars follow the words and can drop when words are forgotten.
+- A learner placed by the test sees the parts before their start as "Ya lo sabías"; they earn nothing and can be scrolled
+  back to.
+- 🔒 Nothing is bought, and there is no currency of any kind that opens content. No chests, random rewards or prices.
 - Ajustes "Nivel" only offers repeating the test.
-- No spare keys: the learner never holds more keys than there are locked parts, and once everything is open, keys
-  disappear from the screens.
-- No chests, random rewards or prices: one finished part, one key, one part.
 
-**Making keys visible (decided by Lars, 29 November 2026).** Keys were too hidden for a learner to know they need one
-to go on. Four things say so, none of them a price or a prompt to buy (🔒 above):
+**The Camino** is Inicio (§14): a flat winding line of round nodes drawn in Skia, one canvas per part, virtualized. One
+node per step with the group's icon (a clock for a review node): a check badge when done, a padlock ahead, a ring with a
+halo on the next one (still with reduce motion). Each part ends in a stars node. Past the last open zone only a foggy band
+with a lock shows, with no nodes and no names, so the learner never sees the whole road. The lock means "not reached yet",
+never a part a currency opens. **Not verified on the A22:** a long scroll, the change of zone, swiping between tabs.
 
-1. **Aprender says why there is nothing new.** When no open part has a word left to meet, a line under the Aprender
-   card's "Empezar" says what to do: with a key or a free pick, "No quedan palabras nuevas. Usa una llave para abrir otra
-   parte." and a `secondary` "Abrir una parte" (the spend-a-key list); without one, "Para más palabras nuevas, termina
-   Verbos · parte 1: 14 de 16." It shows only while it is true, so it has no close button.
-2. **The `KeyChip` is always on Home** next to the streak, once there is a key to earn or hold (never once everything is
-   open and no key is held). A ring around the key fills toward the next key: the learned words of the open part
-   closest to finishing, out of those it needs. It opens the spend-a-key list. **A key not yet looked at turns the chip
-   gold** (`star` fill, `sky` key and count) and pops once; opening the list turns it back. Pressed with no key, it opens
-   the same screen, which then shows the way to the next key (below, "Why a key has not come").
-3. **A notice while a key waits.** Under the Aprender card, a card: "Tienes una llave", "Abre la parte siguiente de
-   cualquier grupo cuando quieras.", a `secondary` "Elegir qué abrir", and an X ("Ocultar hasta la próxima llave"). The
-   X hides it **until the next key is earned**, never for good, so dismissing it once never leaves a learner stuck. It
-   is left out while item 1 already says the same.
-4. **The first key ever is explained once,** on the results that earn it: the key card's line becomes "Tu primera llave.
-   Cada parte que terminas te da una, y cada llave abre la parte siguiente de cualquier grupo."
+**The gift of a part** is a `BottomSheet` over Inicio: "¡Parte completada!", the part's name and stars, then, at a
+crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
+The buttons come before the words so they are never below a long list. It opens by itself once and again from the stars
+node.
 
-**Why a key has not come (decided by Lars, 2 December 2026).** A word counts for a key once it is right on two different
-days, so a learner who studies a lot in one day can see a part stand still at "faltan 2". Three places say so:
-- **Under the bar** of an open part (the group's header, `KeyProgress`; on the session summary, under the stat cards and only for today's words), a
-  `caption` line: when words of the part were answered right today and are not learned yet, "Acertaste 2 hoy: cuentan
-  cuando las aciertes otro día."; otherwise the rule, "Una palabra cuenta cuando la aciertas en dos días distintos."
-- **The keys screen** (below) shows every open part on its way to a key, the closest first, with the line about today.
-- **The chip** always opens that screen, not a single group, since several groups are usually close to a key.
+**Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
+(§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
+when placed) and has no button to open anything.
 
-What was looked at and dismissed is a choice for this phone only (`local_settings`: the number of keys ever earned when
-the list was last opened, and when the notice was last hidden), so a restored phone may show them once more.
-
-**The language sky was taken out (decided by Lars, 2 December 2026).** The screen with one star per group, reached from
-Home, is gone with its route `/sky`: Palabras (§14 Learn) is the map of the groups now. The key chip and the spend-a-key
-list (below) do not depend on it.
-
-**Inside a group**
-
-- One **part** at a time, with arrows between parts ("Parte 1 de 4"): its words as stars, drawn as §9 draws words, so a
-  screen holds one part and never the whole group.
-- A locked part's words show as very faint dots, with no names and no lines.
-- Under the stars: a bar toward the next key and how many words are still needed, and "Abrir parte N · 1 llave" when the
-  learner holds a key.
-- No word counts for the group or its locked parts (Palabras' opened tiles are the exception, §14 Learn).
-
-**Built (27 November 2026; not yet tried on the A22):**
-
-- The header is the group's title. It opens on the part being studied: the first open one not finished, else the last
-  open one. The arrows fade at both ends.
-- **Sliding the stars sideways also changes part** (asked by Lars after trying it on the A22, 27 November 2026); the arrows
-  stay, as the way a screen reader uses. The stars follow the finger, resist past the first and last part, and the next
-  part slides in. A vertical drag still scrolls and a tap still opens the word. The sky screen's chapters slide the same
-  way (`src/ui/swipe-pager.tsx`).
-- Under an open part's stars, its progress to the key ("Faltan 6 palabras para la llave"). The bar sits on a `surface`
-  panel, because its `surfaceSunken` track cannot be told from the night sky. A finished part says "Parte terminada.", a
-  closed one "Cerrada. Las partes se abren en orden." The bar is left out once the learner holds a key for every part
-  still closed, since another finished part would earn none.
-- "Abrir parte N · 1 llave" is the screen's primary button, shown on whichever part is in view while this group has a
-  part a key can open. Opening moves to that part.
-- An open part lists its words under all that, as the sky screen does; they are what a screen reader walks. Tapping a
-  star or a word opens it. A closed part's words are in neither the screen nor its labels.
-- **Budget (§6):** one Skia canvas, at most 20 stars with the first pack's parts.
-
-**Repasar este grupo** (decided by Lars, 28 November 2026; built 29 November 2026; Repaso in §14):
-
-- A `secondary` button under the key progress, "Repasar este grupo", shown once any word of the group has been taught
-  or checked (a lit star in any part); before that it is left out, not shown disabled. It sits under "Abrir parte N ·
-  1 llave" when both show, so the screen keeps one primary action. It opens `/repaso?group=<id>`; `/repaso` with no
-  group is the whole pack, for Home's row.
-- It practises the group's taught words of every open part, not only the part in view (the parts are pages of one
-  group, and a 10-item session would often not fill from one part).
-- Its results show the key progress of the group's part the session brightened most, as Aprender's do (§14, Session
-  results); practice-only answers brighten nothing, so a Repaso of only those shows the part being studied.
-
-**Inside a group, redesigned (decided with Lars, 1 December 2026; built the same day, seen in the iOS simulator, not yet
-on the A22).** The stars looked random and the screen
-had no order. Of four drafts Lars chose the mix: the tile's color at the top, a small sky inside it, the words below. It
-replaces the layout of "Inside a group" above; its key rules stay.
-
-- **Not a night screen any more:** it follows the theme (§2). Only its two skies are night.
 - **Header card,** top to bottom: the back button and the group's icon; the group's name; the **preview** of the part in
-  view on a `sky` card; under it, in an open part, the progress to the key ("Faltan 6 palabras para la llave" with its
-  bar, or "Parte terminada."). The card takes the tile's look (§14 Learn): the category `tile` tone with `onTile` for a
-  group started, else `surfaceSunken`, a dashed border and an outline icon. A system font that grows the name or the line
-  under the sky grows the card.
+  view on a `sky` card. The card takes the tile's look (§14 Learn): the category `tile` tone with `onTile` for a group
+  started, else `surfaceSunken`, a dashed border and an outline icon. A system font that grows the name grows the card.
 - **Small constellations** (decided with Lars, 1 December 2026): a part's words, in the order they are taught, are cut
-  into groups of **4 to 7** (a part of fewer than 4 is one group; `clusterSizes`). A group is not all of the part
-  joined: it is a small constellation of its own, scattered in a place of its own, and **its lines are drawn only once
-  all its words are Familiar or better**. So a line is something earned, and the words that share one were taught
-  together. Lines form a tree over the group (each star joined to the nearest one already joined), not a chain. No line
-  joins words of two groups, and a group with a word still short of Familiar has none.
-- **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars
-  light and the lines appear from the left as the part is learned. Inside its band a group is scattered freely (each star
-  put where it keeps its distance from the others, no grid), its words going from left to right in the order they are
-  taught, seeded from the word ids so it is the same on every device. A
-  star's look is its word's state (§9, as everywhere). At most 20 stars, scaled to fit; no names. The whole card is one
-  button, "Ver la constelación en grande": single stars are too small to press.
+  into groups of **4 to 7** (a part of fewer than 4 is one group; `clusterSizes`). A group is a small constellation of its
+  own, scattered in a place of its own, and **its lines are drawn only once all its words are Familiar or better**. So a
+  line is something earned, and the words that share one were taught together. Lines form a tree over the group (each star
+  joined to the nearest one already joined), not a chain. No line joins words of two groups.
+- **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars light
+  and the lines appear from the left as the part is learned. Inside its band a group is scattered freely, seeded from the
+  word ids so it is the same on every device. A star's look is its word's state (§9, as everywhere). At most 20 stars,
+  scaled to fit; no names. The whole card is one button, "Ver la constelación en grande".
 - **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
-  small constellations **one under the other**, each scattered freely over a few rows of room (columns of four, three when a term would be split or the system font
-  is large, two from a font scale above 2, so a name is never over another), its words going from top to bottom in the
-  order they are taught, with **each word's term under its star** (up to two lines). It scrolls. Pressing a star rings it and shows a card
-  at the bottom with the term, its translation and its audio; pressing the card opens the word's detail. A screen reader
-  hears one button per star, "water, Familiar".
-- **Parts:** a row of chips, "Parte 1", "Parte 2"…, in place of the arrows, wrapping when they do not fit. A closed part's
-  chip shows a lock, or a key when a key or free pick can open it now, so it can be found from an open part. Sliding the
-  header sideways still changes part. A screen reader hears the chips as one choice, with open or closed.
-- **An open part:** its words under the chips (as today), and "Repasar este grupo" as the primary button **pinned at the
-  bottom**, once any word of the group has been taught or checked. It has no button to open another part.
-- **A closed part:** a preview of faint dots (not pressable), no words, a lock with "Las palabras aparecen al abrir la
-  parte.", and **no Repasar**: to practise, the learner goes back to an open part. At the bottom, when this part can be
-  opened now, "Abrir parte 2 · 1 llave" (or "· gratis") with a key icon, the only button. Otherwise no button: "Termina
-  una parte abierta para ganar una llave." when it is next in order, or "Cerrada. Las partes se abren en orden."
-- A group with studied words but no open part (only history from before parts existed) therefore has no Repasar here;
-  its words still come up in Aprender and Home's Repaso.
-- The session results draw the same preview (§14, Session results).
+  small constellations one under the other, each scattered over a few rows (columns of four, three when a term would be
+  split or the system font is large, two from a font scale above 2), **each word's term under its star** (up to two
+  lines). It scrolls. Pressing a star rings it and shows a card at the bottom with the term, its translation and its
+  audio; pressing the card opens the word's detail. A screen reader hears one button per star, "water, Familiar".
+- **Parts:** a row of chips, "Parte 1", "Parte 2"…, wrapping when they do not fit. Sliding the header sideways also changes
+  part (`src/ui/swipe-pager.tsx`). A screen reader hears the chips as one choice. A part the path has not reached yet shows
+  its preview as faint dots, not pressable, with no words, and says whether the path reaches it next.
+- **Repasar este grupo** (decided by Lars, 28 November 2026; Repaso in §14): the screen's primary button, **pinned at the
+  bottom**, shown once any word of the group has been taught or checked; before that it is left out, not shown disabled.
+  It opens `/repaso?group=<id>` (`/repaso` with no group is the whole pack, for Home's row) and practises the group's taught
+  words of every part, not only the one in view.
 - Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
   at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
 
-**Choosing the starting groups** (onboarding, after the level step, and after the placement test for "Sé algo"; built
-28 November 2026)
+**What the results show** (built 28 November 2026, redrawn 2 December 2026): the preview of the part being studied, the one
+holding the word most recently taught, with a chip naming the group and the part. See §14, Session results.
 
-- Every group in a list with its name and a **subtitle** that describes it, and **no word counts**: a large number could
-  put a learner off a group. The pack's suggested 3 are preselected and can be changed. "Empezar con estos 3".
-- Names and subtitles are content in the learner's language, stored in the word pack.
-- A group the placement test opened completely is not offered, since a free pick could do nothing there. With fewer than 3
-  left, the learner chooses that many; with none, the step is skipped.
-- Built as "¿Con qué grupos empiezas?" with a line under it ("Elige 3 grupos de palabras. Abrirás más con llaves, que se
-  ganan aprendiendo.") and a `MultiChoiceList` (§11), one card per group, the suggested ones first (so the chosen cards are in view), then
-  the rest in the pack's order. Exactly 3 (every group of a pack with fewer).
-  The button is never disabled: pressing it with fewer chosen says "Elige 3 grupos para seguir.", and choosing a fourth
-  says "Ya tienes 3. Quita uno para elegir otro." (both above the button, where the press was, in a polite live region).
-- The choice is a draft until the first session starts (the size step's "Empezar"), so back still changes it; then the
-  first part of each group opens with a free pick.
-- Only new learners see it. A learner who finished onboarding before it existed keeps the pack's suggested parts open,
-  as before, and their free picks wait for the spend-a-key list.
-
-**Spending a key**
-
-- A list of what can be opened (the next part of each group), one marked **Recomendado**, which never blocks another
-  choice. No word counts. The key can be kept for later.
-- Reached from the key counter and offered on the session results when a key is earned.
-
-**The keys screen (redesigned with Lars, 2 December 2026; sketch "A + B"; not yet seen on the A22).**
-`src/features/groups/key-list-screen.tsx`, route `/keys`. It replaces the plain list of "Spending a key, built". A night
-screen titled "Llaves", top to bottom:
-- **The count:** a large key (`star` with one or more, `textMuted` with none), "1 llave" / "0 llaves" in `display`, and
-  under it "Una llave abre la parte siguiente de cualquier grupo." or, with none, "Termina una parte para ganar una"
-  (and "Puedes abrir 3 partes sin gastar llaves." for a learner with free picks).
-- **Elige qué abrir** (only when something can be opened): the parts as tiles in two columns, in the look of Palabras'
-  group tiles (`KeyTile`: the group's `tile` color and icon, its name, "Parte 2 · 1 llave" or "Parte 1 · gratis", and for
-  a group not started its subtitle). They are a radio group: the chosen one has a `star` outline and a check (never
-  color alone), the recommended one comes first with a "Recomendado" mark and is chosen to begin with. What Recomendado
-  picks is in `docs/ARCHITECTURE.md` ("The spend-a-key list"). One column at large system fonts, as in Palabras.
-- **La más cerca** (with nothing to open): the open part closest to a key, large (`NearestPart`): name, "Parte 1", the icon,
-  "14 de 16 palabras" on its own line (the part's number and the count never share a line, so they are not confused), the bar in three stretches (`KeyBar`: what counts, in `primary`; what was answered right today and
-  counts from another day, the same fill at 40%; what is left, the empty track), a legend ("12 cuentan · 2 mañana · 2 por
-  aprender") and, when words wait, a card with what the key still needs, counted in the words missing and never in
-  the words waiting: "Para obtener la llave, responde correctamente mañana 2 de las palabras que acertaste hoy." (or,
-  when the words waiting are fewer than those missing, "Las 2 palabras que acertaste hoy se sumarán mañana si las
-  respondes correctamente de nuevo."). The tone of this screen is plain and formal ("responde", never "acierta esas"). It opens the group.
-- **Otras partes en camino** (or **También en camino** under the tiles to open): the other open parts as tiles with
-  their bar and "faltan 5" / "2 cuentan mañana", each opening its group. Every tile is the same size (`keyTileMin`, tall
-  enough for a two-line name; a longer name is cut at two lines): the name and the part above, the count, the bar and the
-  note pinned below, so the bars line up across a row.
-- **¿Cómo se gana una llave?** at the very end: a quiet row with an information icon that opens a sheet from below (a
-  `Modal`, which fades instead of sliding with reduce motion) with the rule in four lines and "Entendido".
-- "Ahora no hay nada que abrir. Termina una parte para ganar una llave." only when no part is on its way either.
-- The buttons below stay pinned.
-- "Abrir con 1 llave" (or "Abrir gratis") is the primary button; "Guardar la llave para más tarde" (or "Ahora no")
-  closes the list and spends nothing. Both stay pinned under the list, which scrolls (a pack has about 20 groups). Opening goes to the group, on the part just opened. If it can no longer be opened,
-  "Esa parte ya no se puede abrir. Elige otra." above the buttons, in a polite live region.
-- **Ways in:** the `KeyChip` on Home (left of the streak, while the learner holds a key; at the largest text sizes Home's
-  chips wrap under the name instead of leaving the screen; it says "1 llave. Elegir qué abrir" to a screen reader); on
-  Aprender's "Abrir una parte" button (Making keys visible, above), which also serves a learner with free picks left; on the session results, a panel "Has ganado una llave" with "Elegir qué abrir" when the
-  session earned one (not in onboarding's first session, which cannot earn one). From the results, the list replaces the
-  results, so closing it goes back to Home.
-- The group screen's button spends a free pick too while one is left ("Abrir parte 1 · gratis").
-
-**Opening a part: the key turns (chosen by Lars, 7 December 2026).** Spending a key or a free pick has a screen of its
-own, over the group's, whichever way the part was opened (the group's button, or the keys screen, which hands over to the
-group on that part). Night (`sky`) with a still `StarField`; in the middle the padlock, `assets/padlock/Unlock_Padlock.json`
-(2 s at 60 fps) played by Skottie. The lock is violet with a lilac shackle and a gold key (its first near-black version
-read as a hole in the light behind it), on a wide, soft violet glow (`primary`). At the file's `click` marker come the
-`milestone` haptic and sound and the text: above the lock, large and gold (`display`, `star`), "¡Parte 2 abierta!"; below
-it the group's name and how many new words it has; and a primary "Siguiente" pinned at the bottom. The open lock stays;
-"Siguiente" fades the screen away to the group
-with that part chosen and its words listed (asked by Lars, 7 December 2026: it must not leave by itself).
-
-A tap elsewhere skips to the end. The frame watchdog ends the movement if the phone cannot keep 45 fps. With reduce
-motion the screen shows the open lock at once, still. A screen reader hears the first line. It plays once.
-
-**Decided (Lars, 27 November 2026)**
-
-- The session results count the key of the **part being studied** (Home did too until 3 December 2026; the language sky it was
-  once opposed to was taken out on 2 December 2026).
-- The key counter sits at the top of Home, next to the streak (built 28 November 2026, shown while a key is held).
-- The 20 subtitles of the first pack are approved (`content/packs/en-es/topics.txt`).
-
-**The results show the part being studied** (built 28 November 2026): of the open parts not finished, the one with the
-word most recently taught, else the first of them, else the last open part. Redrawn on 2 December 2026 as the preview of
-the group's screen (§9, "Inside a group, redesigned"): the part's small constellations from left to right, with a chip
-naming the group and the part. See §14, Session results. Home showed it too until 3 December 2026 (§14, Home).
+**What was decided and is gone** (kept here so nobody rebuilds it by mistake): the key chip, the key notice, the keys screen
+(`/keys`), the spend-a-key list and the "the key turns" screen, the three free picks and the chooser of starting groups in
+onboarding, "Abrir parte N · 1 llave" on the group screen, and the language sky (`/sky`, taken out on 2 December 2026;
+Palabras is the map of the groups). The animation `assets/padlock/Unlock_Padlock.json`
+was for that screen and no screen plays it now, so it can be deleted.
 
 ## 10. The mascot: Lyra
 
@@ -757,7 +586,7 @@ Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars o
 live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
 is ready, and nothing waits on it.
 
-- **Where she appears:** Home (since 3 December 2026, §14), onboarding, Misiones (§14), empty states, session results,
+- **Where she appears:** onboarding, Misiones (§14), empty states, session results,
   streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
@@ -881,8 +710,6 @@ largest-font and long-text states.
   border and shows a check in room that is always reserved, so choosing never re-wraps the text. Nothing need be chosen
   at first. A radio group for screen readers. A card can carry a short mark over its label (`badge`, a `starText`
   outline pill in `label` type, such as "Recomendado"); it is read first by a screen reader and never decides the choice.
-- **KeyChip:** the keys held: a `star` key and the count in a `surface` pill, at least 48dp. Pressable where it opens
-  the spend-a-key list (Home); display only inside that list.
 - **MultiChoiceList:** the same cards for choosing several; each card is a checkbox for screen readers.
 - **StarField:** the night screens' background and the stars of Home's horizon (§2): one still Skia canvas filling its
   parent behind the content, seeded per screen. Decoration: screen readers skip it.
@@ -934,7 +761,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | --- | --- | --- | --- |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), Lyra, daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Inicio** (Home) | `/` | The Camino, Repaso, Contrarreloj, daily goal (§14). Header: profile (avatar), target language, streak | Built |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
@@ -1039,8 +866,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with four steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen),
-  the groups to start with (§9, "Choosing the starting groups"; left out for a pack without groups)
+- One screen with three steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen)
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
@@ -1077,7 +903,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 **The idea.** "Sé algo" starts a short test. The result opens the word-group parts below the learner's level (§9). Their
 words are not marked as known: each one comes back once, as a quick **check** mixed into ordinary sessions. A right check
 counts as the word's first review. A wrong one turns it into a new word that gets taught. The learner skips what they
-know without the app pretending they know everything below their level. Opened parts earn keys like any other.
+know without the app pretending they know everything below their level. Parts the test places earn nothing and their steps are skipped (§9).
 
 **Flow in onboarding** (step 3, level):
 
@@ -1091,8 +917,7 @@ know without the app pretending they know everything below their level. Opened p
    nothing is taught during the test, which always runs to its end to measure the level. The `SessionHeader` shows progress
    only. Audio is not played by itself and the test does not need it, so it works with "Juegos de escucha" off.
 4. **Result**: "Prueba terminada", how many parts were opened ("Hemos abierto 12 partes que parece que ya sabes.") and
-   how many words will be checked ("… Así también ganas llaves."), then `primary` "Seguir" (to the starting groups,
-   where the 3 free picks each open the next part beyond what the test opened). A result at the very beginning says so
+   how many words will be checked, then `primary` "Seguir" (to the first session; there is no step to choose the starting groups any more). A result at the very beginning says so
    kindly and works like "Empiezo de cero". A later test that opens nothing new says that.
 5. Leaving the test (back or close) before it ends returns to the level step with nothing placed. Answers already given
    stay stored (they are append-only) but place nothing.
@@ -1170,108 +995,23 @@ loads (the loading line on the app's background, then Home's own loading states)
 the splash is let go at once, and the message can be read after the animation. Returning to Home is not part of this: it keeps what it showed and
 changes only what is new.
 
-### Home (Inicio)
+### Inicio
 
-From top: header (language switch (below, "Language menu"), `KeyChip` (§9, Making keys visible), `StreakChip`, `GemChip` when gems exist, avatar), Lyra with a line about the day,
-the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
-fold. The Repaso row starts a Repaso of the whole pack's taught
-words (§14, Session; decided 28 November 2026, built 29 November 2026).
+Since 12 December 2026 Inicio is the Camino (§9) under the tabs' header (avatar and name, language, streak). The old Home
+screen (the Aprender card and its day states, Lyra's line, the horizon) was removed; what Lyra says on Inicio is still to
+be designed (`design/REDESIGN-2026-12.md`). From the top:
 
-**Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; built except
-the middle tab and the swipe; the pulse not yet measured on the A22).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the screen,
-one row tall. It replaces the layout above with, from top: header, Lyra, the **Aprender
-card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
-Inicio in the middle (§13).
+- **Zone card:** the zone in view, "n de m pasos" with its bar, and today's goal ("Meta: 14 de 20", or "Meta de hoy
+  cumplida").
+- **The path**, scrolling under the header and the card.
+- **Docked at the bottom:** the placement offer while it is due (§14 Prueba de nivel), the **Repaso** and
+  **Contrarreloj** tiles side by side, and the `primary` button for the next step ("Empezar · paso 2 de 4", or "Empezar el
+  repaso"), the screen's one primary action.
 
-- **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 260dp square that overlaps what is above and below it by `mascotHomeOverlap`, so it takes 200dp of room) as her head,
-  centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
-  an ambient haze (Lars's sketch 2, "Ambient Glow", 6 December 2026): 60% at the middle with no solid core, dissolving along
-  a smootherstep curve to nothing at the square's edge;
-  the head takes 72% of the square (187dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
-  leaves through the
-  bottom, solid down to 64% of the slot's height (her muzzle stays at full opacity, Lars, 6 December 2026) and fading to nothing at 84%, where the art ends. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
-  4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
-  Her place is the left of the band and her line is to her right (Lars, 6 December 2026, as at the start), in quotes (`home.lyra.said`), in the
-  tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws
-  her silhouette without the effect layers, so the question mark gets no edge light. Her line
-  follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
-  nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, a short rotation ("Meta cumplida. Lo demás es extra."); right after a finished session she celebrates for 10 s (`duration.lyraCelebrates`) saying "¡Buen trabajo hoy!", then settles; after a session left before its end (Lars, 6 December 2026) she is `sad` for 8 s (`duration.lyraSad`) with a line from a short rotation ("Se hizo corto. Yo seguía por aquí."; wistful, never guilt, never a lost streak), then settles. Home tells the two apart from stored data: more rated answers today and a new row in `study_sessions` is a finished session, more answers and no new row is one left early; leaving before the first rated answer (or a Repaso or Contrarreloj session, whose answers are unrated) shows nothing; nothing due, "Todo al día.
-  A descansar." No line while the counts load or if they fail. Until the art
-  exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
-  Home no longer opens a group: Palabras (§14 Learn) is the way there.
-- **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
-  "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
-  sides. What it looks like depends on the day (below).
-  - **Left:** "Aprender" in `label` (on the lit card all text is full `onPrimary`: white at 85% on `primary` misses 4.5:1), then the count: the number in the `heroNumber` type token (§3)
-    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` ("y 8 repasos"). The big number counts the first kind the session holds, in the
-    order new words, checks, reviews; the line under it lists the other kinds with the existing summary strings. Each
-    kind's label is one translated string with the count as a placeholder (`"{{count}} nuevas"`), and the layout sets
-    the number large wherever the placeholder falls, so a language that puts the number after the noun still works
-    (principle 8).
-  - **Right:** "Empezar" and the arrow icon in a 48dp `radiusPill` pill. It is a mark, not a second button: the card
-    is the target.
-  - **Press:** the press-down (§4: scale 0.97) and the primary `Button`'s feedback. A screen reader hears one button:
-    "Empezar, 12 nuevas · 8 repasos". The rings and the glow are decoration.
-  - **Large text:** the pill moves under the count, full width, when the two no longer fit side by side; the card grows
-    in height. Nothing truncates.
-- **The card through the day.** The emphasis follows what is true today and never pushes (principle 7). The first state
-  that holds wins. While the counts load or if they fail, the card is calm (state 2's surface, no glow, no pulse),
-  shows today's loading or failed line and is still the button.
-  1. **Nothing due** (the next session would be empty): the card goes out. `surfaceSunken` with a 1dp `border`, not a
-     button, no glow, no pulse: "Aprender" and "Nada pendiente por ahora." in `heading`, `textMuted`, then when the next
-     reviews come back ("Mañana vuelven 9 repasos", derived from the cards' due dates, plural keys). The `NoNewWords`
-     reason still shows under it when that is why. The **Repaso tile takes the light**: `primary` fill and glow, as the
-     screen's one primary action. With no taught words there is no Repaso tile, and nothing is lit.
-  2. **Daily goal reached, something still due:** the card calms down. `surface` with a 1dp `border`, no glow, no
-     pulse: a `star` check and "Meta de hoy cumplida" in `label` `starText`, what is left in `heading` ("Quedan 6
-     nuevas"; the first kind left, in the big count's order), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
-     is the button, read as "Otra sesión, Quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
-  3. **Something due, goal not reached:** the card is lit. `primary` fill, a 1dp inner line of `onPrimary` at 12%, a
-     soft `primary` glow around it like the constellation's (a light, not an elevation, so it is allowed on the dark
-     palette), the pill in `onPrimary` with `primaryPressed` text, and **the pulse** (below).
-- **The pulse ("apretable"), lit state only:** two rings of 2dp `primaryText` leave the card's border and fade out, each
-  over 2.4 s (`easeEnter`), half a period apart so one is always on its way: about 9dp outward on every side, 85% to 0%
-  opacity. Reanimated on the UI thread (§6). It is ambient animation: it pauses when Inicio is not the screen in view
-  (another tab, a screen over it, the app in the background), and a frame-time watchdog
-  stops it, showing its still state, if the frame time goes over budget. With reduce motion: one still
-  ring at 50%.
-
-- **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
-  20", then the bar); at large text the bar goes under the label. Once the goal is reached it reads "Meta de hoy
-  cumplida" as today, except under the calm card, which already says so: there it shows the count ("Meta: 20 de 20").
-- **The tiles:** the Repaso row and the Contrarreloj card become two half-width `surface` tiles in one row (at least
-  56dp tall, `radiusMd`, a title in `bodyStrong` and one `label` line in `textMuted`): "Repaso / 7 flojas" and
-  "Contrarreloj / Récord: 23" (the record of the clock and format played
-  last; its pitch while there is none). Each keeps its rules (left out until a word is
-  taught; Contrarreloj muted under 10 taught words). At large text they stack.
-- **Header:** the chips lose their pill background on Inicio (icon and count in `textMuted`, the flame and key keep
-  their colors), so only the card is lit. Their 48dp targets stay.
-- **What else Home shows** (the key notice, the placement offer, the pack size) moves under the tiles; the
-  `NoNewWords` line stays under the Aprender card.
-
-
-**The Repaso row (decided with Lars, 29 November 2026; a tile since 30 November 2026, above; the counting rule
-stands):** under the Aprender card (the goal is inside that card), a
-`surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
-Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
-the session: a Repaso asks the waiting words first, then these weak words (decided by Lars, 3 December 2026), then the
-rest. The row is left out
-until a word is taught.
-
-**Night (27 November 2026; the horizon since 30 November 2026):** Lyra sits with no card on the night top of
-Home, the horizon of §2, in both themes; the cards sit on the theme's page under it.
-
-**Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
-live, "Capítulo 3 de 20" under it; pressing it opens the sky; since 28 November 2026 the part being studied, §9), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
-shows in its place while it loads or when no words are installed.
-
-**Phase 4 Home** (built 24 November 2026): the brand ("Lyra" in `display`, the tagline in `textMuted`), the Aprender card
-(`title` "Aprender", what the next session holds, "12 nuevas · 2 repasos" or "Nada pendiente por ahora.", and the
-primary "Empezar"), and the pack size as a caption. The counts are planned exactly as the session runner plans the
-session and refresh whenever Home comes back into view. The constellation, streak, gems, daily goal and Repaso join it
-when their features exist; until then they are left out, not shown empty.
+**The tiles:** two half-width `surface` tiles (at least 56dp tall, `radiusMd`, a title in `bodyStrong` and one `label`
+line in `textMuted`): "Repaso / 7 flojas" and "Contrarreloj / Récord: 23". Each is left out until a word is taught;
+Contrarreloj is muted under 10 taught words. At large text they stack. The Repaso line counts the **weak words**, those in
+Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "Repasa tus palabras".
 
 **Racha y meta diaria (decided by Lars, 27 November 2026; brought forward from phase 8 for the closed test):**
 
@@ -1284,11 +1024,9 @@ when their features exist; until then they are left out, not shown empty.
   until changed). Every first-try answer of a session counts toward it, finished session or not; placement answers do not.
   The goal and the streak are independent: one short session keeps the streak, the goal asks for more if the learner
   wants it.
-- **On Home:** the `StreakChip` sits at the end of the brand row, across from "Lyra", and opens Estadísticas. It appears
-  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card,
-  a `GoalProgress` shows today's answers against the goal ("Meta de hoy: 14 de 20"); once reached it reads "Meta de hoy
-  cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
-- **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
+- **Where it shows:** the `StreakChip` in the tabs' header opens Estadísticas and appears once the learner has finished
+  a first session, never before (no empty placeholder). Today's goal is a line in Inicio's zone card.
+- **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
 
 ### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
@@ -1298,8 +1036,8 @@ the languages still to come; choosing another language arrives with the second p
 
 **The switch on Inicio.** Top left of the header, on the night band: a chip with the **flag** of the language being learned
 and a small chevron pointing down. No language code and no name beside the flag (Lars: they make the header busy). The
-chip is drawn like the header's quiet chips (`KeyChip` and `StreakChip` with `quiet`), at least 48dp in both directions
-(🔒 `touchMin`), the flag 28×20dp with `radiusSm` corners. The keys, the streak and the avatar stay on the right of the
+chip is drawn like the header's quiet chips (`StreakChip` with `quiet`), at least 48dp in both directions
+(🔒 `touchMin`), the flag 28×20dp with `radiusSm` corners. The streak and the avatar stay on the right of the
 same row; "Lyra" and the tagline move to the line under it.
 
 - A screen reader hears one button: "Idioma: inglés. Toca para cambiar de idioma." The flag is decoration; the name
@@ -1327,8 +1065,8 @@ on the scrim or Android back, and pressing the current language closes it too; c
   its screen reader label adds "seleccionado". Today this is one row.
 - **Próximamente:** a `caption` label, then one row per language planned for this learner's language. The flag is
   **blurred and greyed in Skia** (drawn once, nothing animates), the name in `textMuted`, and a "Pronto" chip
-  (`surfaceSunken`, `caption`, `textMuted`) on the right. **No lock:** in Lyra a lock means a part that a key opens (§9),
-  and a language never opens with a key. The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no
+  (`surfaceSunken`, `caption`, `textMuted`) on the right. **No lock:** in Lyra a lock on the Camino means a zone not reached yet (§9),
+  and a language is never reached by finishing a zone. The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no
   date and ask for nothing (no "Avísame"). A screen reader hears "Francés, pronto".
 - **Which languages are "Pronto"** is content, not code: a list in `content/` per learner's language (target language
   code and flag), `content/upcoming-languages.json`, built into the app. Only languages we actually plan go on it; with
@@ -1340,7 +1078,7 @@ on the scrim or Android back, and pressing the current language closes it too; c
 
 **What belongs to a language** (decided by Lars, 1 December 2026). The **streak is the learner's**: sessions in any
 language count toward the same days (as already built). **Everything else follows the chosen language:** Aprender and
-Repaso, Contrarreloj and its records, keys and opened parts, the stars and the group screens, Palabras, the daily goal's
+Repaso, Contrarreloj and its records, the path and its stars, the group screens, Palabras, the daily goal's
 count (today's rated answers in that language) and the stats. Misiones is still open (§16).
 
 **Building it.**
@@ -1350,7 +1088,7 @@ count (today's rated answers in that language) and the stats. Misiones is still 
 2. **With the second pair** (it needs `docs/ARCHITECTURE.md`, Pack distribution): pressing another started language
    makes it the current one, a local setting, and Inicio and the other tabs show that pack (the content fades as on a
    cold start's reveal; nothing reloads the app). A planned language becomes a row that can be chosen; choosing one for the
-   first time downloads its pack and runs its start (§14 Onboarding: starting groups or the placement test). Offline,
+   first time downloads its pack and runs its start (§14 Onboarding: the placement test). Offline,
    that row says it needs a connection the first time.
 
 ### Session (Aprender and Repaso)
@@ -1372,11 +1110,11 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
   - Up to 10 items: the words Aprender would ask today first, then the weak words (those in Aprendiendo; decided by
     Lars, 3 December 2026), then the rest, the longest unseen first within each, so "Repasar otra vez" rotates. Games
     are chosen as for reviews; mistakes come back as retries, as in Aprender.
-  - A word Aprender would not ask today is practice only: it moves no star, earns nothing toward a key and does not
+  - A word Aprender would not ask today is practice only: it moves no star, moves nothing on the path and does not
     count for today's goal. The learner is told this once, on the results, never during the session: the session itself
     looks and feels exactly like Aprender's reviews (same header, games, feedback and haptics).
   - Copy (es): the results' title "Repaso completo"; when any answer was practice only, one caption under the score,
-    "Las palabras que aún no tocaban se practican sin contar para la meta ni las llaves."; the second button "Repasar
+    "Las palabras que aún no tocaban se practican sin contar para la meta ni el camino."; the second button "Repasar
     otra vez" (instead of "Otra sesión"); the empty state "Nada que repasar" / "Cuando aprendas palabras, podrás
     repasarlas aquí.". The session header has no title, as in Aprender (a title there was dropped when building it, so
     the session looks exactly like Aprender's reviews).
@@ -1790,7 +1528,7 @@ feature exists; nothing is shown before it does.
 **Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
 with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
 follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
-system dialogs included; night screens stay night, and Home shows its horizon in the theme chosen (§2). It is a choice for this
+system dialogs included; night screens stay night, and so do the five tabs. It is a choice for this
 phone only. The splash screen (§14, Start-up) and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
@@ -1870,15 +1608,11 @@ or absent (the day's goal is not repeated here, and when reviews come back is no
 - **The gain, giant:** "+5" in `giantNumber` with Lyra's head (`MascotSlot` `lg`, `avatar`) just past its lower right corner so she barely covers it,
   and what it counts right under the number in `heading`: the new words, or the words that moved up when none are new. With neither, she is alone.
 - **Her verdict** as the heading in `display` (gold, `starText`, when every first attempt was right), and one of three
-  lines in quotes. A key earned: "¡Llave nueva!",
-  celebrating. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
+  lines in quotes. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
   sad (§10). Anything else: "¡Bien hecho!", celebrating. With fewer than 3 words, flawless and tough are not judged.
 - **Stat cards** right under her line (the block is centered, not pushed down to the buttons), side by side, one under the other at large text: a name on a band of the card's color and its number.
   "Aciertos" first (`correct`: the share of words right at the first attempt, rounded down, so 100% means none missed;
-  asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card) and "Llave" (`starText`, "8/20": the part the session brightened
-  most, or the one being studied when that ties; left out when it is finished or can earn none). Under them, when today's
-  right answers have not counted yet, the line of §9, "Why a key has not come".
-- **A key**, when the session earned one: the card of "Spending a key" (§9) with "Elegir qué abrir".
+  asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card). The "Llave" card, the line "Why a key has not come" and the card of a key earned left with the keys (10 to 11 December 2026).
 - The reminder offer when no streak screen carried it.
 - **Buttons**, pinned in a row, **large** (64dp, `bodyStrong` type, the colors unchanged): "Otra sesión" (`secondary`;
   "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a guided session (onboarding's first) has one, "Seguir".
@@ -1923,7 +1657,7 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   search or a filter is on, the band stays out of sight.
 - **The band:** `sky` in both modes, a few stars (`StarField`), a shallow curved bottom edge and, centered, "Tu progreso", a large percentage with ten bars (one filled in `star` per tenth reached) and
   "128 de 597 palabras" (Lars, 8 December 2026, sketch A, after the first version with only a count read as off balance;
-  it replaces the same day's "no percentage" decision). Learned means right on two different days, as for keys, so none
+  it replaces the same day's "no percentage" decision). Learned means right on two different days, as for the first star (§9), so none
   of it goes down. The percentage is rounded down, so 100% means every word, and under 1% with something learned reads
   "<1 %". No level (the pack's words have no CEFR level). A screen reader hears one sentence: "Tu progreso: 21 %. 128 de
   597 palabras". Lyra is not here (Lars, 8 December 2026):
@@ -1952,11 +1686,8 @@ is virtualized. The learner still comes here mostly to look a word up, so search
   motion. All of it is drawn once and only moved or faded (the sparkles in two sets that take turns), with no frame
   watchdog, which cut the glint mid-card on the A22. Learned is never lost for this count, so a card stays gold; its node on the path still shows what has since
   been forgotten.
-- **A started group where a key or a free pick can open another part** shows a gold key on a small `onTile` disc before the
-  pills (Lars, 8 December 2026). A screen reader hears "Se puede abrir otra parte".
 - **A group with no open part and no studied word** has its blob in `surfaceSunken` with the icon as an outline in the
-  category color and no stars, the name in `textMuted`, no number, and "Abrir" with a key under the name only while the
-  learner holds a key or a free pick. **A group with studied words counts as started** (decided by Lars, 1 December
+  category color and no stars, the name in `textMuted`, no number. **A group with studied words counts as started** (decided by Lars, 1 December
   2026), even with no part open.
 - **Word counts (asked for by Lars, 1 December 2026):** a started card is the one place that shows a group's size; §9's
   rule holds everywhere else. The band's total is the pack's, the other place a size shows.
@@ -2042,10 +1773,10 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   pencil on its lower right corner), the **name** in `title` (or `display` shrinking like screen titles, §3) and one `caption` line, "Aprendiendo
   inglés desde diciembre de 2026" (the target language's name from data, never written in code; the month of the first
   recorded event, derived, and absent before there is one). The avatar and the name both open the editing sheet.
-- **Three stat tiles** overlap the band's bottom edge (-18dp), `surface` at `elevation1`, `radiusLg`: **racha** (days),
-  **palabras** (words at Familiar or Dominada) and **llaves** (§9). Numbers are `title` with tabular figures; the label is
+- **Two stat tiles** overlap the band's bottom edge (-18dp), `surface` at `elevation1`, `radiusLg`: **racha** (days),
+  **palabras** (words at Familiar or Dominada). There was a third tile, **llaves**, until 11 December 2026. Numbers are `title` with tabular figures; the label is
   `caption`. Each is derived from events and sessions like every stat (CLAUDE.md), and each is one accessibility element
-  ("12 días de racha"). Pressing racha opens Estadísticas, llaves opens Llaves, palabras opens Palabras.
+  ("12 días de racha"). Pressing racha opens Estadísticas, palabras opens Palabras.
 - **Sections of rows**, each a `surface` card (`radiusXl`, `elevation1`) under a `label` heading in `textMuted`. A row is at
   least `listRowMin` (56) tall: a 32dp tile with an icon in a category `tile` tone (`onTile` icon), the title in
   `bodyStrong`, an optional `caption` note, and on the right a switch, a `SegmentedControl`, a value or a chevron. Rows
@@ -2340,7 +2071,7 @@ Misiones tab shows how many are waiting (1, 2, 3) as a count at the top right of
 designed, since the first version has nothing to claim; its look, what claiming is and what a screen reader hears are
 decided then.
 
-**Icons** are ones the app already draws (the flame for streaks and days, the state stars, the key, the trophy), in
+**Icons** are ones the app already draws (the flame for streaks and days, the state stars, the trophy), in
 `primary`. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
 quests (the Inicio redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
 
@@ -2389,16 +2120,11 @@ gems are above). Rules already fixed for them:
 - Profile, to design before it is built (asked by Lars, 29 November 2026; today Perfil is three buttons, §14): a profile
   picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
-- Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
-  decides what fills it and whether the sky moves to Palabras (§13). Palabras as a path (§14 Learn, 8 December 2026) has only a night band with the progress there.
-  **Aprender card** (§14 Home, decided 30 November 2026): measure the pulse with the constellation, and the swipe between
-  tabs (§13), on the A22 in a release-like build before they ship.
+- Inicio (§14): check on the A22 the path's long scroll, the dock of tiles with large text and with the placement offer
+  showing, and what Lyra says there (`design/REDESIGN-2026-12.md`).
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
-  own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which loads once chosen, does not
-  flash.
-  **Home's horizon** (§2; built 30 November 2026): check on the A22 both gradients for banding (the dark one is the
-  likeliest), the lit card against each, the light mode status bar change while scrolling, the largest font, and the calm
-  and out cards.
+  own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which
+  loads once chosen, does not flash.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
