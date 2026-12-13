@@ -15,7 +15,7 @@ import { Button } from '@/ui/button';
 import { GameCard } from '@/ui/game-card';
 import { NightScreen } from '@/ui/night-screen';
 import { SessionHeader } from '@/ui/session-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { exerciseFade, exerciseMotion } from './exercise-motion';
@@ -48,7 +48,6 @@ const COPY = {
  */
 export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: SessionPlan; guided?: GuidedSession }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const clips = useWordClips();
@@ -106,7 +105,8 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   }
 
   return (
-    <KeyboardScreen style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <NightScreen seed="session" game>
+    <KeyboardScreen style={[styles.screen, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
         <SessionHeader done={study.progress.done} total={study.progress.total} onClose={close} />
@@ -199,6 +199,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
         </Animated.View>
       )}
     </KeyboardScreen>
+    </NightScreen>
   );
 }
 

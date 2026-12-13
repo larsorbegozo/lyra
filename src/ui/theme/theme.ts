@@ -1,8 +1,10 @@
-import { type CategoryColor, type CategoryColorKey, type ColorScheme, type Palette } from './colors';
-import { darkCategoryColors, darkPalette, lightCategoryColors, lightPalette } from './colors';
+import type { ViewStyle } from 'react-native';
+
+import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette } from './colors';
+import type { CategoryColor, CategoryColorKey, ColorScheme, Palette, Raised } from './colors';
 import { duration, ease, spring } from './motion';
 import { elevationStyle, radius, size, space } from './layout';
-import { textStyles } from './typography';
+import { gameTextStyles, textStyles } from './typography';
 
 export interface Theme {
   scheme: ColorScheme;
@@ -16,6 +18,8 @@ export interface Theme {
   ease: typeof ease;
   spring: typeof spring;
   elevation: Record<0 | 1 | 2, ReturnType<typeof elevationStyle>>;
+  /** The raised pixel buttons of the games; null everywhere else, where buttons stay flat. */
+  raised: Record<keyof typeof gameRaised, ViewStyle> | null;
 }
 
 function createTheme(scheme: ColorScheme, colors: Palette, category: Theme['category']): Theme {
@@ -35,8 +39,30 @@ function createTheme(scheme: ColorScheme, colors: Palette, category: Theme['cate
       1: elevationStyle(1, scheme, colors),
       2: elevationStyle(2, scheme, colors),
     },
+    raised: null,
   };
 }
 
 export const lightTheme = createTheme('light', lightPalette, lightCategoryColors);
 export const darkTheme = createTheme('dark', darkPalette, darkCategoryColors);
+
+/** The pack's button, drawn rather than sliced from its PNGs, so it grows with the text inside. */
+const raisedStyle = ({ face, edge, lip }: Raised): ViewStyle => ({
+  experimental_backgroundImage: `linear-gradient(to bottom, ${face[0]}, ${face[1]})`,
+  backgroundColor: face[1],
+  borderColor: edge,
+  borderWidth: 2,
+  boxShadow: `0px 3px 0px 0px ${lip}, 0px 4px 0px 0px ${edge}, 0px 6px 0px 0px ${gameRaisedShade}`,
+});
+
+export const gameTheme: Theme = {
+  ...createTheme('dark', gamePalette, darkCategoryColors),
+  text: gameTextStyles,
+  raised: {
+    primary: raisedStyle(gameRaised.primary),
+    idle: raisedStyle(gameRaised.idle),
+    selected: raisedStyle(gameRaised.selected),
+    correct: raisedStyle(gameRaised.correct),
+    wrong: raisedStyle(gameRaised.wrong),
+  },
+};

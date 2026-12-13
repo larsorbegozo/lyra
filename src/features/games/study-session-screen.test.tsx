@@ -67,7 +67,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
   for (let step = 0; step < 200; step += 1) {
     // The streak screen is the first of the results; the summary is titled by `done`.
     if (screen.queryByText(done) || screen.queryByLabelText(/^(Racha de|Día 1)/)) return;
-    const next = screen.queryByRole('button', { name: 'Seguir' });
+    const next = screen.queryByRole('button', { name: 'Continuar' });
     if (next) {
       await fireEvent.press(next);
       continue;
@@ -94,7 +94,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
     const prompt = screen.queryByText('Une cada palabra con su traducción.');
     if (!prompt) {
       await waitFor(() =>
-        expect(screen.queryByText(new RegExp(`Seguir|¿Qué significa|Completa la frase|Une cada palabra|Escribe la palabra|${done}`))).toBeTruthy(),
+        expect(screen.queryByText(new RegExp(`Continuar|¿Qué significa|Completa la frase|Une cada palabra|Escribe la palabra|${done}`))).toBeTruthy(),
       );
       continue;
     }
@@ -126,7 +126,7 @@ describe('StudySessionScreen', () => {
     expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
     expect(mockPlayer.replace).toHaveBeenCalledWith(first);
     expect(mockPlayer.play).toHaveBeenCalledTimes(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
 
     await playThrough(db);
@@ -169,7 +169,7 @@ describe('StudySessionScreen', () => {
     expect(await listReviewEvents(db)).toHaveLength(3);
     expect(guided.onResults).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: 'Listo' })).toBeNull();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(guided.onContinue).toHaveBeenCalled();
   });
 
@@ -187,7 +187,7 @@ describe('StudySessionScreen', () => {
       return word.id !== asked.id && screen.queryByRole('button', { name }) !== null;
     })!;
     await fireEvent.press(screen.getByRole('button', { name: wrong.translations[0]! }));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Continuar' }));
 
     // Missed, so now it is taught.
     expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();

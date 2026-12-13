@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { duration, spring, useTheme } from './theme';
+import { duration, space, spring, useTheme } from './theme';
 import type { CategoryColorKey } from './theme';
 
 interface ProgressBarProps {
@@ -25,6 +25,8 @@ interface ProgressBarProps {
   tall?: boolean;
   /** Where the bar starts when it appears, to fill from there; never beyond `progress`. */
   from?: number;
+  /** The games' pixel bar: a lilac-edged track with the fill inside it. */
+  framed?: boolean;
   /** The fill lights up for an instant each time it grows, as a session's does. */
   glows?: boolean;
 }
@@ -35,7 +37,7 @@ const GLOW = 0.5;
 
 /** Pill progress bar (design/DESIGN.md §11). The fill moves with `springSettle` on the UI thread. */
 export function ProgressBar(props: ProgressBarProps) {
-  const { progress, tone, accessibilityLabel, onSky = false, tall = false, from, glows = false } = props;
+  const { progress, tone, accessibilityLabel, onSky = false, tall = false, from, glows = false, framed = false } = props;
   const { colors, category, radius, size } = useTheme();
   const target = clamp(progress);
   const shown = useSharedValue(Math.min(clamp(from ?? target), target));
@@ -63,7 +65,11 @@ export function ProgressBar(props: ProgressBarProps) {
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(target * 100) }}
-      style={[styles.track, { height: tall ? size.progressBarTall : size.progressBarHeight, borderRadius: radius.pill, backgroundColor: onSky ? colors.surfaceRaised : colors.surfaceSunken }]}
+      style={[
+        styles.track,
+        { height: tall || framed ? size.progressBarTall : size.progressBarHeight, borderRadius: radius.pill, backgroundColor: onSky ? colors.surfaceRaised : colors.surfaceSunken },
+        framed && [styles.framed, { borderColor: colors.border }],
+      ]}
     >
       <Animated.View
         style={[
@@ -81,4 +87,5 @@ export function ProgressBar(props: ProgressBarProps) {
 const styles = StyleSheet.create({
   track: { flex: 1, overflow: 'hidden' },
   fill: { height: '100%' },
+  framed: { borderWidth: 1, padding: space.s1 / 2 },
 });
