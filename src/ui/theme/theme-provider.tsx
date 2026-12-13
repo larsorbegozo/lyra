@@ -3,14 +3,14 @@ import type { ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
 import type { ColorScheme } from './colors';
-import { darkTheme, gameTheme, lightTheme, profileTheme, resultsTheme } from './theme';
+import { darkTheme, gameTheme, lightTheme, profileTheme, resultsTheme, signInTheme, welcomeTheme } from './theme';
 import type { Theme } from './theme';
 
 const ThemeContext = createContext<Theme | null>(null);
 
 interface ThemeProviderProps {
-  /** A manual choice (the settings override), or the games', results' or Perfil's look. Without it, the theme follows the system. */
-  scheme?: ColorScheme | 'game' | 'results' | 'profile';
+  /** A manual choice (the settings override), or the games', results', Perfil's, welcome's or sign-in's look. Without it, the theme follows the system. */
+  scheme?: ColorScheme | 'game' | 'results' | 'profile' | 'welcome' | 'signIn';
   children: ReactNode;
 }
 
@@ -18,7 +18,7 @@ interface ThemeProviderProps {
 export function ThemeProvider({ scheme, children }: ThemeProviderProps) {
   const system = useColorScheme();
   const active = scheme ?? system ?? 'light';
-  const theme = { game: gameTheme, results: resultsTheme, profile: profileTheme, dark: darkTheme, light: lightTheme }[active];
+  const theme = { game: gameTheme, results: resultsTheme, profile: profileTheme, welcome: welcomeTheme, signIn: signInTheme, dark: darkTheme, light: lightTheme }[active];
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 

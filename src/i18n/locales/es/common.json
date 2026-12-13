@@ -32,10 +32,10 @@
     "close": "Cerrar"
   },
   "onboarding": {
-    "welcomeTitle": "Palabras que no se escapan.",
-    "tagline": "Unos minutos al día. Lyra se acuerda por ti de cuándo toca repasar.",
+    "appName": "Lyra",
+    "tagline": "Aprende vocabulario, practica todos los días y alcanza tus metas.",
     "start": "Empezar",
-    "haveAccount": "Ya tengo cuenta",
+    "haveAccount": "Iniciar sesión",
     "back": "Atrás",
     "levelTitle": "¿Desde dónde empiezas?",
     "learning": "Vas a aprender {{language}}.",

@@ -69,6 +69,7 @@ jest.mock('expo-router', () => {
     router: { push: jest.fn(), replace: jest.fn() },
     Stack: { Screen: () => null },
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+    useIsFocused: () => true,
   };
 });
 
@@ -122,7 +123,7 @@ describe('OnboardingScreen', () => {
 
   it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
-    expect(await screen.findByText('Palabras que no se escapan.')).toBeOnTheScreen();
+    expect(await screen.findByText('Aprende vocabulario, practica todos los días y alcanza tus metas.')).toBeOnTheScreen();
     await press('Empezar');
 
     expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
@@ -200,14 +201,14 @@ describe('OnboardingScreen', () => {
 
   it('sends a returning learner to Cuenta', async () => {
     await show();
-    await fireEvent.press(await screen.findByRole('button', { name: 'Ya tengo cuenta' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Iniciar sesión' }));
     expect(router.push).toHaveBeenCalledWith('/account');
   });
 
   it('is done once a returning learner signs in, but not for a session that was already there', async () => {
     mockClient = fakeClient;
     const db = await show();
-    await screen.findByRole('button', { name: 'Ya tengo cuenta' });
+    await screen.findByRole('button', { name: 'Iniciar sesión' });
     const learner = { user: { id: 'u1', email: 'someone@example.com' } };
 
     await act(async () => emit(learner));
@@ -230,7 +231,7 @@ describe('OnboardingScreen', () => {
     expect(screen.getByRole('radio', { name: /^Sé algo/ })).toBeChecked();
 
     await press('Atrás');
-    expect(screen.getByRole('button', { name: 'Ya tengo cuenta' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Iniciar sesión' })).toBeOnTheScreen();
     // On the first step Android's back is left alone.
     await act(async () => {
       handled = pressBack();
