@@ -1,6 +1,6 @@
 import type { Achievement } from '@/core/quests';
 
-import { closestAchievements, earnedAchievements, pendingAchievements } from './achievement-order';
+import { earnedAchievements, pendingAchievements } from './achievement-order';
 
 const achievement = (id: string, progress: number, completedOn: string | null = null): Achievement => ({
   id,
@@ -28,8 +28,4 @@ describe('achievement orders', () => {
     expect(ids(pendingAchievements(all))).toEqual(['near', 'far', 'tied']);
   });
 
-  it('fills what the unearned leave free with the latest earned', () => {
-    expect(ids(closestAchievements(all, 3))).toEqual(['near', 'far', 'tied']);
-    expect(ids(closestAchievements([all[0], all[2], all[3]], 3))).toEqual(['near', 'new', 'old']);
-  });
 });

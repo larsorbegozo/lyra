@@ -196,7 +196,7 @@ export const resultsRaised = {
   secondary: { face: ['#4A2A74', '#38215C'], edge: '#9C6FC9', lip: '#221043' },
 } as const satisfies Record<string, Raised>;
 /** The cream cards of those screens and what is written on them. */
-export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0' } as const;
+export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0', track: '#E3CCD9' } as const;
 
 /**
  * Home's horizon (design/DESIGN.md §2) in each theme, from the top. The first stop is where plain night ends and the
@@ -368,9 +368,11 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starLearning', 'sky', 'nonText'),
   textOn('starFamiliar', 'sky', 'nonText'),
   textOn('star', 'sky', 'nonText'),
-  // Misiones: the quest of the day's pill, and the check on a completed quest's gold seal.
   textOn('starText', 'hintSoft'),
+  // An earned medal's icon on its gold disc.
   textOn('onTile', 'star', 'nonText'),
+  // Misiones: the check on a completed quest's green seal.
+  textOn('surface', 'correct', 'nonText'),
   // Text on the night sky.
   textOn('starlight', 'sky'),
   // The gold key chip on Home (design/DESIGN.md §9): its key and count on the star fill.

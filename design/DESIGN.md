@@ -2059,29 +2059,35 @@ Order of events: the code is checked, the server deletes the account (the server
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 
-### Misiones (decided by Lars, 29 November 2026; built; redesign decided 3 December 2026, built; phone checks pending)
+### Misiones (decided by Lars, 29 November 2026; built; pixel redesign decided 13 December 2026, built; phone checks pending)
 
 Short goals that are all learning, so there is a reason to open the app beyond the streak. The data and the rules behind
 it are in `docs/ARCHITECTURE.md` (Misiones). The first version rewards nothing but the quest itself: no gems, no prices,
 no chests (§9's "no random rewards" holds here too). Mature tone (§8): no guilt, no ticking countdown, no "you missed it".
 
-The first build was a flat list of identical cards. The redesign (approved by Lars on 3 December 2026 from a mockup)
-gives the screen Lyra at the top, a quest of the day that stands out, motion, and achievements as medals.
+The pixel redesign follows Lars's reference (`design/redesign/misiones.webp`), without its reward column: there is
+nothing to reward.
 
-**The screen** (the Misiones tab, a night screen like the other tabs), top to bottom, `space.s7` between blocks:
+**The screen** (the Misiones tab, a night screen like the other tabs): **Lyra's hero**, fixed, and under it the pixel
+panel (`PixelPanel`, as on Palabras) with three tabs in its header and the chosen tab's content scrolling in it. The
+screen pads its bottom for the floating bar (§13). No timer anywhere.
 
-- **Lyra's hero** (below), fixed above the list, the same as on Palabras; there is no title.
-- **Hoy:** a section header with "Nuevas mañana" (`caption`) at its end, and the three daily quests, **hardest first**:
-  the quest of the day, then the medium one, then the easy one. The order never changes when one is completed.
-- **Esta semana:** the same header with "Nuevas el lunes", and the two weekly quests.
-- **Logros:** a section header with the **"Ver todos"** button, the `caption` "Los que tienes más cerca" and three medals.
+**Tabs:** **Diarias** (a calendar), **Semanales** (a calendar with a star) and **Logros** (the trophy), at least 48dp
+tall, on the games' raised colors (`selected` for the one shown, `idle` for the others). The screen opens on Diarias.
+At a large font the icons are left out. Tabs are pressed, not swiped: a sideways swipe still changes the app's tab (§13).
 
-No timer anywhere. The screen pads its bottom for the floating bar (§13). States: loading as other tabs load; if the data
-cannot be read, one line saying so (studying is not affected); offline it works fully, since everything is on the phone.
-Quest cards and medals are not tappable; "Ver todos" is the screen's only control.
+**Diarias and Semanales:** in a framed box, "Progreso diario" (or "semanal") with "2 / 3", a bar, and under it, small,
+"Nuevas mañana" (or "Nuevas el lunes"). Then one cream card (`paper.face`, light theme colors inside) with a row per
+quest, **easiest first**; the order never changes when one is completed. A row: an empty circle, the quest's animated
+icon on a tile, its title, its bar and "9 / 15" in tabular numbers. **A completed row** has a soft green fill, a green
+round check in the circle and a full green bar. Difficulty is not named.
 
-**Lyra's hero** (13 December 2026, replaces the card with its pills and glow): the night hero with the Misiones
-scene, Lyra and her speech bubble. The bubble holds one line; how many quests are done is read from the quest cards.
+**Quest icons** (the motion pack's, `assets/motion`): the book for sessions and new words; the dumbbell for games and
+right answers; the target for words up a state; the flame for study days and streaks; the trophy for parts finished.
+
+**Lyra's hero:** the night hero with the Misiones scene, Lyra lying alert on the grass (`alert_resting`; `celebrating`
+once all of today's are done) and her speech bubble. The bubble holds one line; how many quests are done is read from
+the panel.
 
 The line says how today stands, and only that: it names no quest and quotes no number, never mocks, never sounds sad and
 never hurries (§10). The first state that applies, from the top:
@@ -2095,38 +2101,24 @@ never hurries (§10). The first state that applies, from the top:
 
 Each state has at least three lines. The local date picks one, so it holds all day and changes from day to day.
 
-**The quest of the day** is the hard one: a 2dp `star` border, `space.s5` padding, a pill "Misión del día · Difícil"
-(`hintSoft`, `starText`, a small star), its icon on a 52dp `primarySoft` tile, its title in `title`, and a 12dp bar with
-"2 / 5". The border and the words set it apart, not color alone.
+States: loading as other tabs load; if the data cannot be read, one line saying so (studying is not affected); offline
+it works fully, since everything is on the phone. Rows and medals are not tappable; the tabs are the only controls.
 
-**The other quest cards** are as in the first build: the metric's icon, the title, the progress bar and "9 / 15" in
-tabular numbers. The two daily ones also say "Media" or "Fácil" (`caption`, `textMuted`) at the end of the title's row.
+**Logros (the third tab):** a night-sky card with a gold trophy medal, "2 de 9 conseguidos" and a gold bar; then
+**Conseguidos**, newest first, and **Por conseguir** with the `caption` "Los más cercanos primero", each a grid of three
+medals across. A section with nothing in it is left out. It lists the whole catalog, none hidden.
 
-**A completed quest**, on any card: a 28dp gold round seal with a check takes the icon's place (the quest of the day
-keeps its tile and wears the seal on it), the bar is full in gold (`ProgressBar` gains a `star` tone) and "Cumplida" in
-`starText` replaces the numbers.
-
-**Logros on Misiones:** the three unearned achievements closest to done (the highest share of their target; ties in the
-catalog's order), side by side. With fewer than three left, the latest earned fill the row after them, and the `caption`
-goes once none is left. **"Ver todos"** is a pill button (`primarySoft` fill, `primaryText`, at least 48dp tall) with
-those two words and no count.
-
-**A medal** is a card with a 64dp disc (72dp in the showcase), the achievement's title and one line:
+**A medal** is a card with a 72dp disc, the achievement's title and one line:
 
 - **Not yet:** a ring in `primary` as far as the progress has come, over `border`; the metric's icon in `textDisabled` on
   `surfaceSunken`; the line is "87 / 100".
 - **Earned:** a gold disc with the icon in dark ink; the line is the date ("2 dic") in `starText`.
 
-**All achievements** (`/achievements`, a stack screen over the tabs, header "Logros" with back): a night-sky card with a
-gold trophy medal, "2 de 9 conseguidos" and a gold bar; then **Conseguidos**, newest first, and **Por conseguir** with
-the `caption` "Los más cercanos primero", each a grid of three medals across. A section with nothing in it is left out.
-It lists the whole catalog, none hidden.
-
 **Motion** (all on the UI thread, none ambient, no sound or haptic: the results already celebrated):
 
-- **Entrance:** the first time the tab is shown after the app starts, each block under Lyra rises 12dp
-  and fade in, 60 ms apart (`durationBase`, `easeEnter`). Not on later visits: a swipe shows the tab while it moves, and
-  content already seen must not vanish to arrive again. The showcase does the same with its medals each time it opens.
+- **Entrance:** the first time a tab of the panel is shown after the app starts, each of its blocks rises 12dp
+  and fades in, 60 ms apart (`durationBase`, `easeEnter`). Not on later visits: a swipe shows the tab while it moves, and
+  content already seen must not vanish to arrive again. Semanales counts as seen only once it has been shown.
 - **Bars** fill from what the learner last saw to where they are now (`springSettle`), starting when the tab is the one
   shown. A quest never seen starts empty. If what was seen is more than what there is now, the bar is simply shown.
   Numbers show their final value at once.
@@ -2141,20 +2133,18 @@ Session results). **Contrarreloj's results** keep the pills described here: a qu
 cumplida: Acierta 15 palabras", or "2 misiones cumplidas" when there are more; an achievement pops like the streak's
 milestone, and never two milestones at once.
 
-**Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and the quest
-of the day starts with "Misión del día, difícil". Lyra's line is read from her bubble; a medal reads
-"100 palabras aprendidas, 87 de 100" or "…, conseguido el 2 dic". Progress never rests on a bar, a ring or a color alone
-(numbers, dates and the check carry it). Titles wrap freely at large font scales: the tier label drops under the title,
-"Ver todos" and the day's renewal under their headings, and the medals become one per row, disc beside text. Titles and
-Lyra's lines are checked with long text and in every interface language.
+**Accessibility and text:** a row reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and a tab says
+whether it is selected. Lyra's line is read from her bubble; a medal reads "100 palabras aprendidas, 87 de 100" or
+"…, conseguido el 2 dic". Progress never rests on a bar, a ring or a color alone (numbers, dates and the check carry
+it). Titles wrap freely at large font scales and the medals become one per row, disc beside text. Titles and Lyra's lines
+are checked with long text and in every interface language.
 
 **Later, with rewards** (Lars's idea, 30 November 2026; not built): when completed quests have rewards to claim, the
 Misiones tab shows how many are waiting (1, 2, 3) as a count at the top right of its icon. It waits for rewards to be
 designed, since the first version has nothing to claim; its look, what claiming is and what a screen reader hears are
 decided then.
 
-**Icons** are ones the app already draws (the flame for streaks and days, the state stars, the trophy), in
-`primary`. **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
+**Medal icons** are ones the app already draws (the flame, the state stars, the trophy). **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
 quests (the Inicio redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
 
 ### Later (designed here before they are built)

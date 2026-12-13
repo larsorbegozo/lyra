@@ -1,27 +1,21 @@
 import { screen } from '@testing-library/react-native';
 
+import { achievements, questHistory } from '@/core/quests';
+import { loadQuestFacts } from '@/data/quest-facts';
 import type { SqlDatabase } from '@/data/sql-database';
-import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
-import { AchievementsScreen } from './achievements-screen';
+import { AchievementsTab } from './achievements-tab';
+import { QUEST_GAMES } from './quest-games';
+import { sharedScheduler } from './shared-scheduler';
 import { installedDatabase, study } from './test-quests';
 
-jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
-jest.mock('expo-router', () => {
-  const { useEffect } = jest.requireActual<typeof import('react')>('react');
-  return {
-    router: { back: jest.fn() },
-    useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
-  };
-});
-
 async function show(db: SqlDatabase) {
-  jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-  await renderThemed(<AchievementsScreen />);
+  const facts = await loadQuestFacts(db, QUEST_GAMES);
+  await renderThemed(<AchievementsTab achievements={achievements(questHistory(await sharedScheduler(), facts))} />);
 }
 
-describe('AchievementsScreen', () => {
+describe('AchievementsTab', () => {
   it('lists the whole catalog as still to get to a new learner', async () => {
     await show(await installedDatabase());
     expect(await screen.findByText('0 de 9 conseguidos')).toBeOnTheScreen();

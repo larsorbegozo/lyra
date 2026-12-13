@@ -591,7 +591,7 @@ quests of the current day and week, which is accepted.
 
 **What was last seen** (for the redesigned screen's motion, `design/DESIGN.md` §14; decided by Lars, 3 December 2026;
 built). So that bars fill from where the learner left them and a seal appears once, the phone remembers the progress
-the tab last showed: one `local_settings` row holding, for today's and this week's quests, the date or Monday and each
+the tab last showed (the week's only once its tab has been opened): one `local_settings` row holding, for today's and this week's quests, the date or Monday and each
 quest id's progress. It is written when the tab has shown them, never synced, never sent, and nothing is ever derived
 from it: it only decides what animates. It is validated on read, and a missing or unreadable value, or another day's or
 week's, counts as nothing seen, so the worst case is an animation played again. Erasing this phone's progress removes
@@ -650,8 +650,8 @@ results are on screen, which never wait for it.
 
 **Redesign build order (one pull request each; all four built):** 1. the quest of the day, the order and the new
 section headers; 2. Lyra's card and her lines; 3. the stored last-seen progress and the motion; 4. the medals on
-Misiones and the all-achievements screen. Which tier a daily quest is comes from its place in `dailyQuests` (easiest first), and the
-closest achievements are a sort of `achievements()`: neither needs a change to what `src/core/quests` computes.
+Misiones and the all-achievements screen. The pixel redesign (13 December 2026) replaced the sections and that screen with
+three tabs (Diarias, Semanales, Logros) and dropped the quest of the day; `src/core/quests` did not change.
 
 ## Local settings (built 25 November 2026)
 

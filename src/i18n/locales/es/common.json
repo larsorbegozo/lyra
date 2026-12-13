@@ -591,19 +591,11 @@
     },
     "loading": "Cargando tus misiones…",
     "failed": "No se pudieron cargar las misiones. Puedes seguir estudiando como siempre.",
-    "today": "Hoy",
-    "week": "Esta semana",
     "achievements": "Logros",
     "newTomorrow": "Nuevas mañana",
     "newMonday": "Nuevas el lunes",
     "count": "{{progress}} / {{target}}",
     "done": "Cumplida",
-    "tier": {
-      "easy": "Fácil",
-      "medium": "Media",
-      "hard": "Difícil"
-    },
-    "ofTheDay": "Misión del día · Difícil",
     "lyra": {
       "notStarted": {
         "a": "Tres misiones para hoy. ¿Empezamos?",
@@ -626,17 +618,12 @@
         "c": "Todo hecho por hoy. Mañana, más."
       }
     },
-    "readOfTheDay": "Misión del día, difícil: {{sentence}}",
-    "readTier": "{{sentence}}, {{tier}}",
     "readEarned": "{{title}}, conseguido el {{date}}",
-    "seeAll": "Ver todos",
-    "closest": "Los que tienes más cerca",
     "closestFirst": "Los más cercanos primero",
     "got": "Conseguidos",
     "toGet": "Por conseguir",
     "earnedOf_one": "{{count}} de {{total}} conseguido",
     "earnedOf_other": "{{count}} de {{total}} conseguidos",
-    "back": "Volver",
     "readProgress": "{{title}}, {{progress}} de {{target}}",
     "readDone": "{{title}}, {{status}}",
     "title": {
@@ -672,7 +659,13 @@
     "completed_one": "Misión cumplida: {{title}}",
     "completed_other": "{{count}} misiones cumplidas",
     "unlocked_one": "Logro: {{title}}",
-    "unlocked_other": "{{count}} logros nuevos"
+    "unlocked_other": "{{count}} logros nuevos",
+    "tabs": {
+      "daily": "Diarias",
+      "weekly": "Semanales"
+    },
+    "dailyProgress": "Progreso diario",
+    "weeklyProgress": "Progreso semanal"
   },
   "contrarreloj": {
     "title": "Contrarreloj",

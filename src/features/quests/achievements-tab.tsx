@@ -1,21 +1,16 @@
-import { router } from 'expo-router';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Achievement } from '@/core/quests';
-import { useDatabase } from '@/features/startup/database-provider';
 import { ProgressBar } from '@/ui/progress-bar';
-import { ScreenHeader } from '@/ui/screen-header';
 import { StarField } from '@/ui/star-field';
-import { screenGutter, space, stackedFontScale, ThemeProvider, useTheme } from '@/ui/theme';
+import { space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { earnedAchievements, pendingAchievements } from './achievement-order';
 import { Arrive } from '@/ui/arrive';
 import { MedalDisc } from './medal';
 import { MedalGrid } from './medal-grid';
-import { useAchievements } from './use-achievements';
 
 /** How many are earned, on a card of night sky under a gold trophy. */
 function Summary({ earned, total }: { earned: number; total: number }) {
@@ -68,50 +63,28 @@ function Shelf({ title, note, achievements, arriveFrom }: ShelfProps) {
   );
 }
 
-/** All achievements (design/DESIGN.md §14, Misiones): how many are earned, then those, then the ones still to get. */
-export function AchievementsScreen() {
+/** Logros, Misiones' third tab (design/DESIGN.md §14): how many are earned, then those, then the ones still to get. */
+export function AchievementsTab({ achievements }: { achievements: readonly Achievement[] }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
-  const { db } = useDatabase();
-  const loaded = useAchievements(db);
-  const earned = loaded.status === 'ready' ? earnedAchievements(loaded.data) : [];
-
+  const earned = earnedAchievements(achievements);
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <ScreenHeader title={t('quests.achievements')} closeLabel={t('quests.back')} onClose={() => router.back()} />
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
-        {loaded.status === 'loading' && (
-          <ThemedText variant="body" color="textMuted">
-            {t('quests.loading')}
-          </ThemedText>
-        )}
-        {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
-        {loaded.status === 'ready' && (
-          <>
-            <Arrive index={0}>
-              {/* A night card in both themes, so what is on it takes the night's colors. */}
-              <ThemeProvider scheme="dark">
-                <Summary earned={earned.length} total={loaded.data.length} />
-              </ThemeProvider>
-            </Arrive>
-            <Shelf title={t('quests.got')} achievements={earned} arriveFrom={1} />
-            <Shelf
-              title={t('quests.toGet')}
-              note={t('quests.closestFirst')}
-              achievements={pendingAchievements(loaded.data)}
-              arriveFrom={1 + earned.length}
-            />
-          </>
-        )}
-      </ScrollView>
+    <View style={styles.tab}>
+      <Arrive index={0}>
+        <Summary earned={earned.length} total={achievements.length} />
+      </Arrive>
+      <Shelf title={t('quests.got')} achievements={earned} arriveFrom={1} />
+      <Shelf
+        title={t('quests.toGet')}
+        note={t('quests.closestFirst')}
+        achievements={pendingAchievements(achievements)}
+        arriveFrom={1 + earned.length}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  content: { gap: space.s7, paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  tab: { gap: space.s6 },
   summary: { flexDirection: 'row', alignItems: 'center', gap: space.s4, padding: space.s5, overflow: 'hidden' },
   stacked: { flexDirection: 'column' },
   words: { gap: space.s2 },

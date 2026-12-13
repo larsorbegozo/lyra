@@ -18,7 +18,7 @@ import { duration, spring, useTheme } from '@/ui/theme';
 const RING_SPREAD = 2;
 
 /**
- * The gold check a completed quest wears (design/DESIGN.md §14, Misiones). One that is done and was not when it was
+ * The green check a completed quest wears (design/DESIGN.md §14, Misiones). One that is done and was not when it was
  * last seen arrives once its bar has filled: it pops in as a ring spreads from it. With reduce motion it fades in.
  */
 export function QuestSeal({ done, wasDone, under }: { done: boolean; wasDone: boolean; under?: ReactNode }) {
@@ -58,9 +58,9 @@ export function QuestSeal({ done, wasDone, under }: { done: boolean; wasDone: bo
       {under !== undefined && <Animated.View style={underStyle}>{under}</Animated.View>}
       {done && (
         <>
-          <Animated.View style={[styles.over, round, { borderWidth: size.questBorder, borderColor: colors.star }, ringStyle]} />
-          <Animated.View style={[styles.over, styles.centered, round, { backgroundColor: colors.star }, sealStyle]}>
-            <Icon name="check" color={colors.onTile} size={size.iconSm} />
+          <Animated.View style={[styles.over, round, { borderWidth: size.questBorder, borderColor: colors.correct }, ringStyle]} />
+          <Animated.View style={[styles.over, styles.centered, round, { backgroundColor: colors.correct }, sealStyle]}>
+            <Icon name="check" color={colors.surface} size={size.iconSm} />
           </Animated.View>
         </>
       )}
