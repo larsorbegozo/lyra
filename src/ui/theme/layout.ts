@@ -42,7 +42,7 @@ export const size = {
   iconMd: 24,
   iconLg: 32,
   /** A group's icon: on a card of Palabras, the keys screen and a part's header. */
-  groupIcon: 40,
+  groupIcon: 48,
   /** A card on Palabras' path (design/DESIGN.md §14 Learn): its least height, its blob's width and a part's pill. */
   groupCardMin: 88,
   /** A topic's icon tile on Palabras, and the width of its progress column. */
