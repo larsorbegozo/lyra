@@ -623,7 +623,7 @@ is ready, and nothing waits on it.
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
   `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
-- **Pixel art (13 December 2026):** `Lyra.json`, `Lyra_Avatar.json` and `Lyra_Splash.json` are now pixel-art versions
+- **Pixel art (13 December 2026):** `Lyra.json`, `Lyra_Avatar.json` and `Lyra_Splash.json` (the splash no longer uses it, §14 Start-up) are now pixel-art versions
   generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
   `:out` segments, so a change of pose is a cut (`tooling/mascot/` built the older art and would overwrite this one); `sad` is stood in for by `idle` and `surprised` by `celebrating` until
   drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
@@ -977,19 +977,17 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 ### Start-up (cold start; asked by Lars, 30 November 2026)
 
-**The native splash** (Lars, 8 December 2026; it replaced the night sky and star of 30 November): the icon's violet
-(`iconViolet`, `#6F5CFF`) and nothing else, the same in both of the phone's modes. It holds no picture because Android 12
-and later keep only a small circle of a splash icon, and Lars wants Lyra big from the first moment she is seen (9 December
-2026). `tooling/native-art.test.ts` keeps `app.json` on `iconViolet`. The splash is native, so it does not follow Tema.
-Only a release build shows it as it is, not Expo Go or a development build.
+**The native splash** (Lars, 13 December 2026): the sky at the top of the splash art (`splashSky`, `#979DF4`) and
+nothing else, the same in both of the phone's modes. It holds no picture because Android 12 and later keep only a small
+circle of a splash icon. `tooling/native-art.test.ts` keeps `app.json` on `splashSky`. The splash is native, so it does
+not follow Tema. Only a release build shows it as it is, not Expo Go or a development build.
 
-**The animation** (`SplashIntro`): from the first frame the app draws over everything the same violet with Lyra asleep,
-a square of 432dp, or of 65% of the screen's width (or height) where that is less, so her Z's keep a margin to the screen's
-edge (9 and 10 December 2026, seen on another phone). The art's own violet square is left out: the violet behind her is
-the screen's, so no box shows around her while it fades. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
-`assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
-it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It takes every
-touch until it is gone.
+**The animation** (`SplashIntro`): from the first frame the app draws over everything Lars's full-screen pixel art of
+Lyra asleep in a meadow, filling the screen and cropped at the sides on narrower phones (13 December 2026). When the first
+screen is complete the native splash fades over `fast`, so she appears. Then `assets/images/lyra-splash.webp` plays once
+(2.5 s): she sleeps, wakes and looks up. Then it all fades away (`base`) to the screen underneath. With reduce motion
+nothing moves, it only fades. It takes every touch until it is gone. The WebP is made from
+`Lyra-Splash-Screen.mp4` (60 frames at 720 x 1404, lossy quality 85, played once).
 
 The app appears complete. The native splash stays until the first screen has everything it shows: on Home, every piece
 has been read from the database (a piece that fails counts as answered, and shows what it shows when it fails); for
@@ -2216,7 +2214,7 @@ gems are above). Rules already fixed for them:
   Lyra's lines need the same copy review as all copy.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
 - App icon (§5): check it on the A22 launcher, themed icons included, in an installed build.
-- Native splash (§14, Start-up): check it in a release build on the A22 (size of the star, the status bar over it, the
+- Native splash (§14, Start-up): check it in a release build on the A22 (its color, the status bar over it, the
   change to the first screen). `eas.json`'s `preview` profile builds that APK (arm64 only).
 - Duotone icon set: made later. Until then, the few icons the components need (check, close, speaker) are simple paths
   drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`).
