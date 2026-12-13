@@ -2,27 +2,23 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
-import { FilterChips } from '@/ui/filter-chips';
 import { FitText } from '@/ui/fit-text';
 import { homeArt } from '@/ui/home-art';
-import { IconButton } from '@/ui/icon-button';
 import { PixelButton } from '@/ui/pixel-button';
 import { SearchField } from '@/ui/search-field';
 import { duration, exitDurationShare, space, useTheme } from '@/ui/theme';
 
-import type { StateFilter } from './word-entries';
-
-// The state chips fade in and out instead of popping (design/DESIGN.md §6); leaving is quicker than arriving.
-const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System);
-const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
+// The search fades in and out instead of popping (design/DESIGN.md §6); leaving is quicker than arriving.
+const searchIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System);
+const searchOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
 
 interface PalabrasTitleProps {
-  /** The search and the state filter are out, behind the magnifier. */
+  /** The search is out, behind the magnifier. */
   searchShown: boolean;
   onToggleSearch: () => void;
 }
 
-/** The header of Palabras' panel: the title and the magnifier that opens the search and the state filter. */
+/** The header of Palabras' panel: the title and the magnifier that opens the search. */
 export function PalabrasTitle({ searchShown, onToggleSearch }: PalabrasTitleProps) {
   const { t } = useTranslation();
   const { text } = useTheme();
@@ -45,56 +41,18 @@ export function PalabrasTitle({ searchShown, onToggleSearch }: PalabrasTitleProp
   );
 }
 
-interface PalabrasSearchProps {
-  search: string;
-  onSearch: (text: string) => void;
-  filter: StateFilter;
-  onFilter: (filter: StateFilter) => void;
-  filterOptions: { value: StateFilter; label: string }[];
-  filtersShown: boolean;
-  onToggleFilters: () => void;
-  filterLabel: string;
-}
-
-/**
- * The search and the state filter, above the list and outside it, so the search keeps its focus while the list under it
- * changes from topics to words.
- */
-export function PalabrasSearch(props: PalabrasSearchProps) {
+/** The search, above the list and outside it, so it keeps its focus while the list under it changes from topics to words. */
+export function PalabrasSearch({ search, onSearch }: { search: string; onSearch: (text: string) => void }) {
   const { t } = useTranslation();
-  const { filter, filtersShown } = props;
   return (
-    <Animated.View entering={chipsIn} exiting={chipsOut} style={styles.top}>
-      <View style={styles.searchRow}>
-        <View style={styles.search}>
-          <SearchField autoFocus value={props.search} onChangeText={props.onSearch} placeholder={t('words.search')} />
-        </View>
-        <IconButton
-          icon="filter"
-          accessibilityLabel={props.filterLabel}
-          active={filtersShown || filter !== 'all'}
-          filled={filter !== 'all'}
-          onPress={props.onToggleFilters}
-        />
-      </View>
-      {filtersShown && (
-        <Animated.View entering={chipsIn} exiting={chipsOut}>
-          <FilterChips
-            options={props.filterOptions}
-            value={filter}
-            onChange={props.onFilter}
-            accessibilityLabel={t('words.filterBy')}
-          />
-        </Animated.View>
-      )}
+    <Animated.View entering={searchIn} exiting={searchOut} style={styles.search}>
+      <SearchField autoFocus value={search} onChangeText={onSearch} placeholder={t('words.search')} />
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   titleRow: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingHorizontal: space.s4 },
-  top: { gap: space.s3, paddingTop: space.s3, paddingHorizontal: space.s3 },
   title: { flex: 1 },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
-  search: { flex: 1 },
+  search: { paddingTop: space.s3, paddingHorizontal: space.s3 },
 });

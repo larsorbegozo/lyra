@@ -1,7 +1,7 @@
 import type { CardState } from '@/core/learning';
 import { testWord } from '@/features/games/test-words';
 
-import { buildEntries, filterEntries, searchKey } from './word-entries';
+import { buildEntries, searchEntries, searchKey } from './word-entries';
 
 const card = (wordId: string, phase: CardState['phase'], stability: number, dueAt: string): CardState => ({
   wordId,
@@ -45,29 +45,23 @@ describe('buildEntries', () => {
   });
 });
 
-describe('filterEntries', () => {
-  const ids = (list: ReturnType<typeof filterEntries>) => list.map((entry) => entry.word.id);
+describe('searchEntries', () => {
+  const ids = (list: ReturnType<typeof searchEntries>) => list.map((entry) => entry.word.id);
 
-  it('keeps everything for all states and no search', () => {
-    expect(ids(filterEntries(entries, 'all', ''))).toEqual(['year', 'coffee', 'save', 'old']);
-    expect(ids(filterEntries(entries, 'all', '   '))).toEqual(['year', 'coffee', 'save', 'old']);
-  });
-
-  it('filters by state', () => {
-    expect(ids(filterEntries(entries, 'new', ''))).toEqual(['old']);
-    expect(ids(filterEntries(entries, 'mastered', ''))).toEqual(['year']);
+  it('keeps everything with no search', () => {
+    expect(ids(searchEntries(entries, ''))).toEqual(['year', 'coffee', 'save', 'old']);
+    expect(ids(searchEntries(entries, '   '))).toEqual(['year', 'coffee', 'save', 'old']);
   });
 
   it('searches the term and every translation, ignoring case and accents', () => {
-    expect(ids(filterEntries(entries, 'all', 'AÑO'))).toEqual(['year']);
-    expect(ids(filterEntries(entries, 'all', 'cafe'))).toEqual(['coffee']);
-    expect(ids(filterEntries(entries, 'all', 'ahorr'))).toEqual(['save']);
-    expect(ids(filterEntries(entries, 'all', 'ye'))).toEqual(['year']);
+    expect(ids(searchEntries(entries, 'AÑO'))).toEqual(['year']);
+    expect(ids(searchEntries(entries, 'cafe'))).toEqual(['coffee']);
+    expect(ids(searchEntries(entries, 'ahorr'))).toEqual(['save']);
+    expect(ids(searchEntries(entries, 'ye'))).toEqual(['year']);
   });
 
-  it('combines the state and the search, and finds nothing for an unknown text', () => {
-    expect(ids(filterEntries(entries, 'new', 'year'))).toEqual([]);
-    expect(ids(filterEntries(entries, 'all', 'zzz'))).toEqual([]);
+  it('finds nothing for an unknown text', () => {
+    expect(ids(searchEntries(entries, 'zzz'))).toEqual([]);
   });
 });
 
