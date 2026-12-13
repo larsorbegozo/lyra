@@ -17,7 +17,6 @@ import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { Button } from '@/ui/button';
-import { ProgressBar } from '@/ui/progress-bar';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
@@ -32,6 +31,7 @@ import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
 import { loadCamino } from './load-camino';
 import { RepasoTile, useRepasoWords } from './repaso-tile';
+import { ZoneCard } from './zone-card';
 
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
 const startSession = () => router.push('/session');
@@ -46,6 +46,7 @@ const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { i
 const OPEN_HEADER = 140;
 /** Room under the path for the Repaso and Contrarreloj tiles and the main button, so its start is never behind them. */
 const DOCK_HEIGHT = 152;
+const NO_STEPS = { done: 0, total: 0 };
 
 function useCamino(db: SqlDatabase) {
   const load = useCallback(() => loadCamino(db), [db]);
@@ -108,7 +109,6 @@ function Empty({ failed }: { failed: boolean }) {
 /** `children` are docked over the bottom of the path, above its main button. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
-  const { colors, radius } = useTheme();
   const { width, height } = useWindowDimensions();
   const headerHeight = useTabHeaderHeight();
   const clearance = useTabBarClearance();
@@ -149,7 +149,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     [width, reduceMotion],
   );
   const next = camino.next;
-  const progress = camino.zoneProgress[zone];
   const label = next === null ? null : next.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: next.stepIndex + 1, steps: next.stepCount });
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -171,28 +170,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
         initialNumToRender={5}
         showsVerticalScrollIndicator={false}
       />
-      <View
-        accessible
-        accessibilityLabel={[
-          t('camino.zone', { number: zone + 1 }),
-          t('camino.zoneSteps', { done: progress?.done ?? 0, count: progress?.total ?? 0 }),
-          today === null ? '' : t(today.answered < today.goal ? 'home.goalShort' : 'home.goalReached', { done: today.answered, goal: today.goal }),
-        ].join(', ')}
-        style={[styles.zone, { top: headerHeight + space.s2, backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}
-      >
-        <View style={styles.zoneRow}>
-          <ThemedText variant="label">{t('camino.zone', { number: zone + 1 })}</ThemedText>
-          <ThemedText variant="caption" color="textMuted">
-            {t('camino.zoneSteps', { done: progress?.done ?? 0, count: progress?.total ?? 0 })}
-          </ThemedText>
-        </View>
-        <ProgressBar progress={progress === undefined || progress.total === 0 ? 0 : progress.done / progress.total} tone="primary" accessibilityLabel={t('camino.zone', { number: zone + 1 })} />
-        {today === null ? null : (
-          <ThemedText variant="caption" color="textMuted">
-            {t(today.answered < today.goal ? 'home.goalShort' : 'home.goalReached', { done: today.answered, goal: today.goal })}
-          </ThemedText>
-        )}
-      </View>
+      <ZoneCard zone={zone} steps={camino.zoneProgress[zone] ?? NO_STEPS} today={today} top={headerHeight + space.s2} />
       <View pointerEvents="box-none" style={[styles.cta, { bottom: clearance }]}>
         {children}
         {label === null ? (
@@ -210,8 +188,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
-  zone: { position: 'absolute', left: screenGutter, right: screenGutter, borderWidth: 1, paddingHorizontal: space.s4, paddingVertical: space.s2, gap: space.s2 },
-  zoneRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   cta: { position: 'absolute', left: screenGutter, right: screenGutter, gap: space.s2 },
   practice: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
   done: { textAlign: 'center' },
