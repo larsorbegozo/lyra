@@ -6,7 +6,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import { useTheme } from '@/ui/theme';
 
 import type { Ramp } from './camino-layout';
-import { shade } from './iso-geometry';
+import { shade } from './camino-geometry';
 
 /** The zone, fractional while a boundary is crossed, at `y` of the content. Runs on the UI thread. */
 export function zoneAt(y: number, ramp: Ramp): number {

@@ -561,6 +561,10 @@
   },
   "camino": {
     "zone": "Zona {{number}}",
+    "zoneSteps_one": "{{done}} de {{count}} paso",
+    "zoneSteps_other": "{{done}} de {{count}} pasos",
+    "partTitle": "{{group}} {{number}}",
+    "reviewTitle": "Repaso",
     "startStepOf": "Empezar · paso {{step}} de {{steps}}",
     "startReview": "Empezar el repaso",
     "startStep": "Empezar el paso",

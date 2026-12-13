@@ -2,7 +2,7 @@ import { masteryStars, pathState } from '@/core/path';
 import type { PathNode, WordLevels } from '@/core/path';
 
 // What the Camino draws (docs/path-without-keys.md, "What the screens show"): the path's nodes cut into slices, one per
-// part (its steps and a gift) or per review node, each with the state of its tiles. Pure, so it is tested without a screen.
+// part (its steps and a stars node) or per review node, each with the state of its tiles. Pure, so it is tested without a screen.
 
 export type TileStatus = 'done' | 'next' | 'todo';
 
@@ -18,6 +18,8 @@ export interface PartFacts {
   number: number;
   /** The group's color key as the pack names it. */
   color: string | null;
+  /** The group's icon key as the pack names it. */
+  icon: string | null;
   wordIds: readonly string[];
 }
 
@@ -30,12 +32,13 @@ export interface CaminoSlice {
   /** Index of the slice's first tile along the whole path, which sets where the zigzag is. */
   start: number;
   color: string | null;
+  icon: string | null;
   groupTitle: string;
   number: number;
   /** The learner's placement test showed they knew it: its steps are done and it earns nothing. */
   placed: boolean;
   completed: boolean;
-  /** Stars above the gift, only once the part is completed and not placed. */
+  /** Stars on the stars node, only once the part is completed and not placed. */
   stars: 0 | 1 | 2 | 3;
   /** Whether the next step is one of its tiles. */
   hasNext: boolean;
@@ -52,9 +55,11 @@ export interface Camino {
   allOpen: boolean;
   /** The step the learner plays next, null when the path is done. */
   next: PathNode | null;
+  /** For each zone, from the first: its steps done and its steps in all, for the header's bar. */
+  zoneProgress: { done: number; total: number }[];
 }
 
-/** Tiles a slice takes along the path: its own, and a gift after the steps of a part. */
+/** Nodes a slice takes along the path: its own, and the stars node after the steps of a part. */
 export const slotsOf = (slice: Pick<CaminoSlice, 'kind' | 'tiles'>): number => slice.tiles.length + (slice.kind === 'part' ? 1 : 0);
 
 export function buildCamino(
@@ -88,6 +93,7 @@ export function buildCamino(
       tiles,
       start,
       color: facts?.color ?? null,
+      icon: facts?.icon ?? null,
       groupTitle: facts?.groupTitle ?? '',
       number: facts?.number ?? 0,
       placed,
@@ -99,5 +105,15 @@ export function buildCamino(
     start += slotsOf(built);
     return built;
   });
-  return { slices, openZoneCount, allOpen: openZoneCount >= zoneCount, next: nextNode };
+  const zoneProgress = Array.from({ length: zoneCount }, (_, zone) => {
+    const steps = nodes.filter((node) => node.kind === 'step' && node.zone === zone);
+    return { done: steps.filter((node) => done.has(node.id)).length, total: steps.length };
+  });
+  return {
+    slices,
+    openZoneCount,
+    allOpen: openZoneCount >= zoneCount,
+    next: nextNode,
+    zoneProgress,
+  };
 }
