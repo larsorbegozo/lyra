@@ -9,12 +9,12 @@ import { Avatar } from '@/features/profile/avatar';
 import { useAvatarLook, useProfile } from '@/features/profile/use-profile';
 import { useDatabase } from '@/features/startup/database-provider';
 import { APP_NAME } from '@/ui/brand';
-import { ArtBackdrop } from '@/ui/art-backdrop';
 import { homeArt } from '@/ui/home-art';
+import { PixelButton } from '@/ui/pixel-button';
 import { PressDown } from '@/ui/press-down';
 import { StreakChip } from '@/ui/streak-chip';
 import { TAB_HEADER_ROW } from '@/ui/tab-header-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 
 /** The avatar inside its pixel rim, on the pack's grid. */
 const AVATAR = 52;
@@ -26,8 +26,7 @@ const AVATAR = 52;
  */
 export function TabHeader() {
   const { t, i18n } = useTranslation();
-  const { size } = useTheme();
-  const { avatarRim, settings, settingsWell } = homeArt;
+  const { avatarRim } = homeArt;
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const profile = useProfile(db);
@@ -60,16 +59,7 @@ export function TabHeader() {
           onPress={() => router.push('/stats')}
         />
       )}
-      <PressDown
-        onPress={() => router.push('/profile')}
-        accessibilityRole="button"
-        accessibilityLabel={t('home.settings')}
-        surfaceStyle={() => [styles.gear, { minWidth: size.touchMin, minHeight: size.touchMin }]}
-      >
-        <ArtBackdrop source={settingsWell.source} style={{ width: settingsWell.width, height: settingsWell.height }} contentStyle={styles.gear}>
-          <Image source={settings.source} style={{ width: settings.width, height: settings.height }} />
-        </ArtBackdrop>
-      </PressDown>
+      <PixelButton icon={homeArt.settings} accessibilityLabel={t('home.settings')} onPress={() => router.push('/profile')} />
     </View>
   );
 }
@@ -88,5 +78,4 @@ const styles = StyleSheet.create({
   avatar: { alignItems: 'center', justifyContent: 'center' },
   rim: { position: 'absolute' },
   name: { flex: 1, alignItems: 'flex-start' },
-  gear: { alignItems: 'center', justifyContent: 'center' },
 });

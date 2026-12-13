@@ -61,6 +61,7 @@ async function show(db: SqlDatabase) {
 }
 
 const tile = (title: string) => screen.findByRole('button', { name: new RegExp(`^${title}\\.`) });
+const openSearch = () => fireEvent.press(screen.getByRole('button', { name: 'Abrir búsqueda' }));
 const search = (text: string) => fireEvent.changeText(screen.getByLabelText('Buscar palabra'), text);
 
 describe('WordsScreen', () => {
@@ -87,6 +88,8 @@ describe('WordsScreen', () => {
     await show(db);
     await tile(titleOf(starter!));
     expect(screen.queryByRole('radio', { name: 'Aprendiendo' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Filtrar por estado' })).toBeNull();
+    await openSearch();
     await fireEvent.press(screen.getByRole('button', { name: 'Filtrar por estado' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Aprendiendo' }));
     expect(learned).toBe(word.id);
@@ -100,11 +103,19 @@ describe('WordsScreen', () => {
     const { db } = await database(true);
     await show(db);
     await tile(titleOf(starter!));
+    await openSearch();
+    expect(screen.getByText('Explora todas las palabras')).toBeOnTheScreen();
     await search('zzzz');
+    expect(screen.queryByText('Explora todas las palabras')).toBeNull();
     expect(await screen.findByText('Ninguna palabra coincide.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtros' }));
     expect(screen.queryByText('Ninguna palabra coincide.')).toBeNull();
     expect(screen.getByLabelText('Buscar palabra').props.value).toBe('');
+
+    await search('zzzz');
+    await fireEvent.press(screen.getByRole('button', { name: 'Cerrar búsqueda' }));
+    expect(screen.queryByLabelText('Buscar palabra')).toBeNull();
+    expect(screen.queryByText('Ninguna palabra coincide.')).toBeNull();
   });
 
   it('never lists a word of a closed part, and says there are matches there', async () => {
@@ -113,6 +124,7 @@ describe('WordsScreen', () => {
     const hidden = pack.words.find((word) => word.id === id)!;
     await show(db);
     await tile(titleOf(starter!));
+    await openSearch();
     await search(hidden.term);
     expect(await screen.findByText('También hay coincidencias en partes cerradas.')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: new RegExp(`, ${unopened.title}$`) })).toBeNull();
@@ -123,6 +135,7 @@ describe('WordsScreen', () => {
     const word = await firstTaughtWord(db);
     await show(db);
     await tile(titleOf(starter!));
+    await openSearch();
     await search(word.term);
     const [row] = await screen.findAllByRole('button', { name: new RegExp(`^${shownTerm(word)},`) });
     await fireEvent.press(row!);

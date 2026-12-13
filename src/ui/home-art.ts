@@ -27,7 +27,9 @@ import settings from '../../assets/home/header/settings.png';
 import settingsWell from '../../assets/home/header/settings-well.png';
 import streak from '../../assets/home/header/streak.png';
 import streakWell from '../../assets/home/header/streak-well.png';
+import wordsSearch from '../../assets/words/search.png';
 import wordsSpeech from '../../assets/words/speech.png';
+import wordsTotal from '../../assets/words/total.png';
 
 /** The width of the pack's layout grid: a screen scales every piece by its own width over this. */
 export const GRID_WIDTH = 428;
@@ -44,6 +46,8 @@ export const homeArt = {
   speech: art(speech, 184, 70),
   /** Palabras' own bubble (assets/words/); the rest of its hero is Inicio's art. */
   wordsSpeech: art(wordsSpeech, 122, 68),
+  wordsTotal: art(wordsTotal, 142, 34),
+  wordsSearch: art(wordsSearch, 32, 32),
   sparkles: art(sparkles, 16, 15),
   avatarRim: art(avatarRim, 54, 54),
   chevron: art(chevron, 14, 8),

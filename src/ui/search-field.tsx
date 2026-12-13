@@ -7,13 +7,16 @@ interface SearchFieldProps {
   onChangeText: (text: string) => void;
   /** Shown while empty, and what a screen reader calls the field. */
   placeholder: string;
+  /** Takes the focus when it appears, for a field the learner just asked for. */
+  autoFocus?: boolean;
 }
 
 /** A one-line search box (design/DESIGN.md §11): `surface`, `radiusLg`, at least 48dp tall, `body` type. */
-export function SearchField({ value, onChangeText, placeholder }: SearchFieldProps) {
+export function SearchField({ value, onChangeText, placeholder, autoFocus }: SearchFieldProps) {
   const { colors, radius, size, text } = useTheme();
   return (
     <TextInput
+      autoFocus={autoFocus}
       value={value}
       onChangeText={onChangeText}
       placeholder={placeholder}
