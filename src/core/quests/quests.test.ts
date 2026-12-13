@@ -162,9 +162,10 @@ describe('words moving up', () => {
 });
 
 describe('achievements', () => {
-  it('earns the first session on its day', () => {
-    expect(earned({}, 'sessions.1')).toMatchObject({ progress: 0, completedOn: null });
-    expect(earned({ sessionDates: [MONDAY, '2026-11-02'] }, 'sessions.1')?.completedOn).toBe('2026-11-02');
+  it('earns the sessions medal on the day of its fiftieth', () => {
+    const sessionDates = days(50, '2026-10-01');
+    expect(earned({ sessionDates: sessionDates.slice(1) }, 'sessions.50')).toMatchObject({ progress: 49, completedOn: null });
+    expect(earned({ sessionDates }, 'sessions.50')?.completedOn).toBe(sessionDates[49]);
   });
 
   it('earns a streak on the first day a run reaches it, and keeps it after the run is lost', () => {
@@ -173,26 +174,19 @@ describe('achievements', () => {
     expect(earned({ sessionDates }, 'streak.30')).toMatchObject({ progress: 8, completedOn: null });
   });
 
-  it('finishes a part at four fifths of its words learned, and a whole part at all of them', () => {
-    const learn = (count: number) =>
-      words('a1', count).flatMap((id) => [event(id, '2026-11-01'), event(id, '2026-11-03')]);
-    expect(earned({ events: learn(7) }, 'partsFinished.1')?.completedOn).toBeNull();
-    expect(earned({ events: learn(8) }, 'partsFinished.1')?.completedOn).toBe('2026-11-03');
-    expect(earned({ events: learn(9) }, 'wholeParts.1')?.completedOn).toBeNull();
-    expect(earned({ events: learn(10) }, 'wholeParts.1')?.completedOn).toBe('2026-11-03');
+  it('counts a part in its zone once every word was met, or once it was placed', () => {
+    const met = (part: string, count: number, date: string) => words(part, count).map((id) => event(id, date));
+    expect(earned({ events: met('a1', 9, MONDAY) }, 'zone1.20')?.progress).toBe(0);
+    expect(earned({ events: met('a1', 10, MONDAY) }, 'zone1.20')?.progress).toBe(1);
+    expect(earned({ events: met('a2', 10, MONDAY) }, 'zone2.17')?.progress).toBe(1);
+    const placed = { ...unlock('a.1', MONDAY), source: 'placement' as const };
+    expect(earned({ packs: [{ groups, unlocks: [placed] }] }, 'zone1.20')?.progress).toBe(1);
   });
 
-  it('dates a part opened after its words were learned on the day it opened', () => {
-    const events = words('a2', 10).flatMap((id) => [event(id, '2026-11-01'), event(id, '2026-11-03')]);
-    const packs = [{ groups, unlocks: [unlock('a.2', '2026-11-10')] }];
-    expect(earned({ events, packs }, 'partsFinished.1')?.completedOn).toBe('2026-11-10');
-  });
-
-  it('counts different games, ignoring exercise types that are not games', () => {
-    const events = ['word-match', 'word-match', 'type-word', 'quick-check'].map((exerciseType) =>
-      event('a1-0', MONDAY, { exerciseType }),
-    );
-    expect(earned({ events }, 'games.5')?.progress).toBe(2);
+  it('keeps a part counted when the pack gains a topic', () => {
+    const events = words('a1', 10).map((id) => event(id, MONDAY));
+    const more = [...groups, { id: 'b', suggested: false, parts: [{ id: 'b.1', wordIds: words('b1', 10) }] }];
+    expect(earned({ events, packs: [{ groups: more, unlocks: [] }] }, 'zone1.20')?.progress).toBe(1);
   });
 
   it('counts a word as learned only after two different days right', () => {
@@ -203,10 +197,11 @@ describe('achievements', () => {
 
 describe('what a session completed', () => {
   it('is what is done after it and was not before', () => {
-    const first = history({ sessionDates: [MONDAY] });
-    expect(newlyCompleted(history(), first, MONDAY).achievements.map(({ id }) => id)).toEqual(['achievement.sessions.1']);
-    const second = history({ sessionDates: [MONDAY, MONDAY] });
-    expect(newlyCompleted(first, second, MONDAY).achievements).toEqual([]);
+    const week = days(7);
+    const before = history({ sessionDates: week.slice(1) });
+    const after = history({ sessionDates: week });
+    expect(newlyCompleted(before, after, week[6] ?? MONDAY).achievements.map(({ id }) => id)).toEqual(['achievement.streak.7']);
+    expect(newlyCompleted(after, after, MONDAY).achievements).toEqual([]);
   });
 
   it('says whether a quest was the day\'s or the week\'s, and how far it was before the session', () => {

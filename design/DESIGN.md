@@ -2133,7 +2133,7 @@ Each state has at least three lines. The local date picks one, so it holds all d
 States: loading as other tabs load; if the data cannot be read, one line saying so (studying is not affected); offline
 it works fully, since everything is on the phone. Rows are not tappable; the tabs are the only controls.
 
-**Logros (the third tab)** (redesigned by Lars, 13 December 2026, from his reference video; not built yet): five families
+**Logros (the third tab)** (redesigned by Lars, 13 December 2026, from his reference video; built, phone checks pending): five families
 of medals, one badge each. The catalog, the targets and what each counts are in `docs/ARCHITECTURE.md` (Misiones).
 
 - **Header:** while Logros is shown, a night scene takes the place of Lyra's hero: the pixel sky with its constellation,

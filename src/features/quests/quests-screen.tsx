@@ -15,6 +15,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
+import { MedalsHeader } from './medals-header';
 import { QuestBoard } from './quest-board';
 import { QuestCard } from './quest-card';
 import { QUEST_TABS, QuestTabs } from './quest-tabs';
@@ -28,19 +29,19 @@ const LYRA = { center: 96, feet: 196 };
 // A little narrower than Inicio's, so it stops short of the constellation.
 const BUBBLE = { art: { ...homeArt.speech, width: 172 }, x: 144, y: 66 };
 
-function TabContent({ tab, quests }: { tab: QuestTab; quests: Quests }) {
+function TabContent({ tab, quests, shown }: { tab: QuestTab; quests: Quests; shown: boolean }) {
   const { t } = useTranslation();
-  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} />;
+  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} shown={shown} />;
   const daily = tab === 'daily';
-  const shown = daily ? quests.daily : quests.weekly;
+  const list = daily ? quests.daily : quests.weekly;
   return (
     <QuestBoard
       title={t(daily ? 'quests.dailyProgress' : 'quests.weeklyProgress')}
-      done={shown.filter(({ quest }) => quest.completedOn !== null).length}
-      total={shown.length}
+      done={list.filter(({ quest }) => quest.completedOn !== null).length}
+      total={list.length}
       renewal={t(daily ? 'quests.newTomorrow' : 'quests.newMonday')}
     >
-      {shown.map(({ quest, key, seen }) => (
+      {list.map(({ quest, key, seen }) => (
         <QuestCard
           key={key}
           seen={seen}
@@ -55,7 +56,7 @@ function TabContent({ tab, quests }: { tab: QuestTab; quests: Quests }) {
   );
 }
 
-/** Misiones (design/DESIGN.md §14): Lyra, and a panel with the day's quests, the week's and the achievements. */
+/** Misiones (design/DESIGN.md §14): Lyra (the trophy on Logros), and a panel with the day's quests, the week's and the achievements. */
 export function QuestsScreen() {
   const { t } = useTranslation();
   const clearance = useTabBarClearance();
@@ -77,14 +78,22 @@ export function QuestsScreen() {
 
   return (
     <View style={styles.screen}>
-      <NightHero
-        scene="misiones"
-        ground={nightScene.flatSky}
-        pose={mood === 'allDone' ? 'love' : 'alert_resting'}
-        line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
-        lyra={LYRA}
-        bubble={BUBBLE}
-      />
+      {tab === 'achievements' ? (
+        <MedalsHeader
+          count={
+            today && { earned: today.achievements.filter(({ completedOn }) => completedOn !== null).length, total: today.achievements.length }
+          }
+        />
+      ) : (
+        <NightHero
+          scene="misiones"
+          ground={nightScene.flatSky}
+          pose={mood === 'allDone' ? 'love' : 'alert_resting'}
+          line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
+          lyra={LYRA}
+          bubble={BUBBLE}
+        />
+      )}
       <View style={[styles.panel, { paddingBottom: clearance }]}>
         <PixelPanel header={<QuestTabs value={tab} onChange={open} />}>
           <ScrollView ref={scroll} contentContainerStyle={styles.content}>
@@ -98,7 +107,7 @@ export function QuestsScreen() {
               QUEST_TABS.filter((each) => opened.has(each)).map((each) => (
                 <View key={each} style={each !== tab && styles.hidden}>
                   <Arrive index={0}>
-                    <TabContent tab={each} quests={loaded.data} />
+                    <TabContent tab={each} quests={loaded.data} shown={each === tab} />
                   </Arrive>
                 </View>
               ))}

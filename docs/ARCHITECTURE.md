@@ -611,7 +611,7 @@ for one phone and two devices would disagree.
 moved up a state; days studied this week; a part completed; every game played at least once (by exercise type). Which
 games exist is passed in with the facts, since `src/core` cannot read the registry; the quick check is not a game here.
 
-**Achievements** (five families, 19 levels; decided by Lars, 13 December 2026; not built yet), over all history:
+**Achievements** (five families, 19 levels; decided by Lars, 13 December 2026; built), over all history:
 
 | Family | Counts | Levels |
 | --- | --- | --- |

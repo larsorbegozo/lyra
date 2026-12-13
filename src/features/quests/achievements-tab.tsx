@@ -1,30 +1,71 @@
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { Achievement } from '@/core/quests';
+import { gameRaised, space, stackedFontScale, useTheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
 
-import { earnedAchievements, pendingAchievements } from './achievement-order';
-import { QuestBoard } from './quest-board';
-import { QuestCard } from './quest-card';
-import { achievementTitle } from './titles';
+import { MEDAL_ART, SHINES, shineLocked } from './medal-art';
+import { MedalImage } from './medal-image';
+import { medals, TIERS } from './medals';
+import type { Medal } from './medals';
+import { useMedalMotion } from './use-medal-motion';
 
-/** Logros, Misiones' third tab (design/DESIGN.md §14): the earned first, then the closest to get. */
-export function AchievementsTab({ achievements }: { achievements: readonly Achievement[] }) {
+const COLUMNS = 3;
+
+/** Logros, Misiones' third tab (design/DESIGN.md §14): one medal per family. */
+export function AchievementsTab({ achievements, shown }: { achievements: readonly Achievement[]; shown: boolean }) {
   const { t } = useTranslation();
-  const earned = earnedAchievements(achievements);
+  const { radius, size } = useTheme();
+  const animate = useMedalMotion(shown);
+  const columns = useWindowDimensions().fontScale >= stackedFontScale ? 2 : COLUMNS;
   return (
-    <QuestBoard title={t('quests.got')} done={earned.length} total={achievements.length} tone="star">
-      {[...earned, ...pendingAchievements(achievements)].map((achievement) => (
-        <QuestCard
-          key={achievement.id}
-          metric={achievement.metric}
-          title={achievementTitle(t, achievement)}
-          progress={achievement.progress}
-          target={achievement.target}
-          seen={achievement.progress}
-          completed={achievement.completedOn !== null}
-          earnedOn={achievement.completedOn}
-        />
-      ))}
-    </QuestBoard>
+    <View style={styles.tab}>
+      <ThemedText variant="title" accessibilityRole="header">
+        {t('quests.medal.collection')}
+      </ThemedText>
+      <View style={[styles.grid, { borderRadius: radius.xl, borderWidth: size.questBorder, borderColor: gameRaised.panel.edge }]}>
+        {medals(achievements).map((medal, index) => (
+          <MedalCell key={medal.family} medal={medal} column={index % columns} columns={columns} animate={animate} />
+        ))}
+      </View>
+    </View>
   );
 }
+
+function MedalCell({ medal, column, columns, animate }: { medal: Medal; column: number; columns: number; animate: boolean }) {
+  const { t } = useTranslation();
+  const { family, tier, next, progress, target } = medal;
+  const art = MEDAL_ART[family];
+  const name = t(`quests.medal.family.${family}`);
+  const level = tier === null ? t('quests.medal.none') : t(`quests.medal.tier.${tier}`);
+  const label =
+    next === null
+      ? t('quests.medal.readDone', { family: name, level })
+      : t('quests.medal.read', { family: name, level, progress, target, next: t(`quests.medal.tier.${next}`) });
+  return (
+    <View accessible accessibilityLabel={label} style={[styles.cell, { width: `${100 / columns}%` }]}>
+      <MedalImage
+        still={tier === null ? art.locked : art.levels[TIERS.indexOf(tier)]}
+        motion={tier === null ? shineLocked : SHINES[column]}
+        animate={animate}
+        style={styles.medal}
+      />
+      <ThemedText variant="bodyStrong" style={styles.text}>
+        {name}
+      </ThemedText>
+      <ThemedText variant="caption" color="textMuted" style={[styles.text, styles.count]}>
+        {t('quests.count', { progress, target })}
+      </ThemedText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  tab: { gap: space.s2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space.s4, paddingVertical: space.s3 },
+  cell: { alignItems: 'center', paddingHorizontal: space.s1 },
+  medal: { width: '90%', aspectRatio: 1 },
+  text: { textAlign: 'center' },
+  count: { fontVariant: ['tabular-nums'] },
+});

@@ -2,6 +2,7 @@ import { keyState, learnedDates } from '../keys';
 import type { GroupParts, PartUnlock } from '../keys';
 import { compareEvents, isRated, replayEvents, WORD_STATES, wordState } from '../learning';
 import type { CardState, ReviewEvent, Scheduler } from '../learning';
+import { zonesOf } from '../path';
 import { addDays } from '../time/local-date';
 
 // The learner's history as quests read it: for each thing a quest counts, the local date of every time it happened.
@@ -34,7 +35,10 @@ export interface QuestHistory {
   games: Gain[];
   partsFinished: Gain[];
   wordsLearned: Gain[];
-  wholeParts: Gain[];
+  /** Parts of each zone whose words were all met, or that the placement test skipped, as on the path. */
+  zone1: Gain[];
+  zone2: Gain[];
+  zone3: Gain[];
   /** One gain per day with a session, keyed by how long the run was that day: n different keys is a best run of n. */
   streak: Gain[];
   /** Each answered word's first rated answer. */
@@ -89,7 +93,6 @@ function finishedParts(
 ) {
   const learned = new Set(learnedOn.keys());
   const partsFinished: Gain[] = [];
-  const wholeParts: Gain[] = [];
   for (const { groups, unlocks } of packs) {
     const parts = groups.flatMap((group) => group.parts);
     // Quests look back at days that are over, so nothing is waiting for another day.
@@ -97,7 +100,6 @@ function finishedParts(
     const { progress, finishedPartIds } = keyState(groups, unlocks, history);
     for (const { id, wordIds } of parts) {
       const dates = wordIds.flatMap((wordId) => learnedOn.get(wordId) ?? []).sort();
-      if (wordIds.length > 0 && dates.length === wordIds.length) wholeParts.push({ key: id, date: latest(dates) });
       const needed = progress.get(id)?.needed;
       if (needed === undefined || !finishedPartIds.has(id)) continue;
       // A part opened after its words were learned is finished the day it opens. One open without a stored unlock
@@ -106,7 +108,25 @@ function finishedParts(
       partsFinished.push({ key: id, date: latest([dates[needed - 1] ?? '', openedOn]) });
     }
   }
-  return { partsFinished, wholeParts };
+  return partsFinished;
+}
+
+/**
+ * The completed parts of each zone. A placement counts even if a later quick check took the part back to be taught:
+ * what a medal counts may never shrink.
+ */
+function zoneGains({ packs }: QuestFacts, firstAnswers: ReadonlyMap<string, ReviewEvent>) {
+  const zones: [Gain[], Gain[], Gain[]] = [[], [], []];
+  for (const { groups, unlocks } of packs) {
+    const zoneOf = zonesOf(groups);
+    for (const { id, wordIds } of groups.flatMap((group) => group.parts)) {
+      const met = wordIds.flatMap((wordId) => firstAnswers.get(wordId)?.localDate ?? []);
+      const placedOn = unlocks.filter((unlock) => unlock.partId === id && unlock.source === 'placement').map((unlock) => unlock.localDate);
+      const dates = [...placedOn, ...(wordIds.length > 0 && met.length === wordIds.length ? [latest(met)] : [])].sort();
+      if (dates.length > 0) zones[zoneOf.get(id) ?? 0]?.push({ key: id, date: dates[0] ?? '' });
+    }
+  }
+  return { zone1: zones[0], zone2: zones[1], zone3: zones[2] };
 }
 
 function streakGains(sessionDates: readonly string[]): Gain[] {
@@ -152,7 +172,8 @@ export function questHistory(scheduler: Scheduler, facts: QuestFacts): QuestHist
       .filter((event) => games.has(event.exerciseType))
       .map((event) => ({ key: event.exerciseType, date: event.localDate })),
     wordsLearned: [...learnedOn].map(([key, date]) => ({ key, date })),
-    ...finishedParts(facts, firstAnswers, learnedOn),
+    partsFinished: finishedParts(facts, firstAnswers, learnedOn),
+    ...zoneGains(facts, firstAnswers),
     streak: streakGains(facts.sessionDates),
     firstAnswers,
     learnedOn,

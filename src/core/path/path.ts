@@ -61,7 +61,7 @@ export interface PathRoute {
 const NO_ROUTE: PathRoute = { introducedAt: new Map(), placedPartIds: new Set() };
 
 /** Every part's zone: the zone of its number inside its group. */
-const zonesOf = (groups: readonly GroupParts[]): Map<string, number> =>
+export const zonesOf = (groups: readonly GroupParts[]): Map<string, number> =>
   new Map(groups.flatMap((group) => group.parts.map((part, index) => [part.id, Math.min(index, ZONE_COUNT - 1)] as const)));
 
 /**
