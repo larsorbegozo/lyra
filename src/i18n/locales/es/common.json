@@ -233,6 +233,8 @@
     "title": "Palabras",
     "backToList": "Volver a la lista",
     "search": "Buscar palabra",
+    "openSearch": "Abrir búsqueda",
+    "closeSearch": "Cerrar búsqueda",
     "filterBy": "Filtrar por estado",
     "filter": {
       "all": "Todas",

@@ -48,6 +48,7 @@ export function WordsScreen() {
   const [filter, setFilter] = useState<StateFilter>('all');
   const [filtersShown, setFiltersShown] = useState(false);
   const [search, setSearch] = useState('');
+  const [searchShown, setSearchShown] = useState(false);
   const clearance = useTabBarClearance();
   const list = useRef<FlatList<Item>>(null);
   useScrollToTop(list);
@@ -75,10 +76,21 @@ export function WordsScreen() {
     setFilter('all');
     setSearch('');
   };
+  // Putting the search away also drops what it found: nothing filters the list that the learner cannot see.
+  const toggleSearch = () => {
+    if (searchShown) {
+      clearFilters();
+      setFiltersShown(false);
+    }
+    setSearchShown(!searchShown);
+  };
+  const heroHidden = listing || searchShown;
 
   const top = (
     <PalabrasTop
       total={palabras?.total ?? 0}
+      searchShown={searchShown}
+      onToggleSearch={toggleSearch}
       search={search}
       onSearch={setSearch}
       filter={filter}
@@ -91,8 +103,8 @@ export function WordsScreen() {
   );
 
   return (
-    <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
-      {!listing && <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />}
+    <View style={[styles.screen, heroHidden && { paddingTop: headerHeight }]}>
+      {!heroHidden && <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />}
       <FlatList
         ref={list}
         data={items}
