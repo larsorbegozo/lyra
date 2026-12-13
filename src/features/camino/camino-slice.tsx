@@ -1,4 +1,4 @@
-import { Canvas, Group, Image, Path } from '@shopify/react-native-skia';
+import { Canvas, Circle, Group, Image, Path } from '@shopify/react-native-skia';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { SkImage } from '@shopify/react-native-skia';
@@ -21,6 +21,9 @@ interface Colors {
   unlit: string;
 }
 
+/** How much of its own color a node not reached yet keeps, over the night behind it. */
+const LOCKED = 0.45;
+
 /** The icon inside a node, and the size of each piece of node art, in dp. */
 const ICON = 30;
 const SIZE = { current: NODE, available: 58, locked: 54, lock: 28, check: 24, amberHalo: 96, violetHalo: 88 };
@@ -30,10 +33,25 @@ function Art({ image, cx, cy, side }: { image: SkImage | null; cx: number; cy: n
   return <Image image={image} x={cx - side / 2} y={cy - side / 2} width={side} height={side} />;
 }
 
+/** A node not reached yet: dimmed, over a solid disc so the line never shows through. */
+function Locked({ art, cx, cy, children }: { art: NodeArt; cx: number; cy: number; children?: React.ReactNode }) {
+  return (
+    <>
+      <Circle cx={cx} cy={cy} r={SIZE.locked / 2 - 1} color={nightScene.panelSky} />
+      <Group opacity={LOCKED}>
+        <Art image={art.locked} cx={cx} cy={cy} side={SIZE.locked} />
+        {children}
+      </Group>
+    </>
+  );
+}
+
 function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
   const slots = slotsOf(slice);
   const lines = [];
-  for (let j = slots - 1; j >= 0; j--) lines.push(connectorPath(nodePosition(slice.start, slots, j, width), nodePosition(slice.start, slots, j + 1, width)));
+  for (let j = slots - 1; j >= 0; j--) {
+    lines.push(connectorPath(slice.start + j, nodePosition(slice.start, slots, j, width), nodePosition(slice.start, slots, j + 1, width), width));
+  }
   // Every edge before any fill, so two stretches of the line meet without a seam.
   const drawn = [
     ...lines.map((path) => (
@@ -49,7 +67,7 @@ function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
       const earned = slice.completed && !slice.placed;
       drawn.push(
         <Group key="stars">
-          <Art image={earned ? art.available : art.locked} {...at} side={earned ? SIZE.available : SIZE.locked} />
+          {earned ? <Art image={art.available} {...at} side={SIZE.available} /> : <Locked art={art} {...at} />}
           <PartStars cx={at.cx} cy={at.cy} count={earned ? slice.stars : 0} lit={c.star} unlit={c.unlit} />
         </Group>,
       );
@@ -57,20 +75,22 @@ function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
     }
     const done = tile.status === 'done';
     const now = tile.status === 'next';
-    const body = now ? 'current' : done ? 'available' : 'locked';
+    if (tile.status === 'todo') {
+      drawn.push(
+        <Locked key={tile.nodeId} art={art} {...at}>
+          <Art image={art.lock} {...at} side={SIZE.lock} />
+        </Locked>,
+      );
+      continue;
+    }
+    const body = now ? 'current' : 'available';
     drawn.push(
       <Group key={tile.nodeId}>
-        {body === 'locked' ? null : (
-          <Art image={now ? art.amberHalo : art.violetHalo} {...at} side={now ? SIZE.amberHalo : SIZE.violetHalo} />
-        )}
+        <Art image={now ? art.amberHalo : art.violetHalo} {...at} side={now ? SIZE.amberHalo : SIZE.violetHalo} />
         <Art image={art[body]} {...at} side={SIZE[body]} />
-        {tile.status === 'todo' ? (
-          <Art image={art.lock} {...at} side={SIZE.lock} />
-        ) : (
-          <Group transform={[{ translateX: at.cx - ICON / 2 }, { translateY: at.cy - ICON / 2 }]}>
-            <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={c.ink} side={ICON} />
-          </Group>
-        )}
+        <Group transform={[{ translateX: at.cx - ICON / 2 }, { translateY: at.cy - ICON / 2 }]}>
+          <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={c.ink} side={ICON} />
+        </Group>
         {done ? <Art image={art.check} cx={at.cx + NODE / 2 - 6} cy={at.cy - NODE / 2 + 6} side={SIZE.check} /> : null}
       </Group>,
     );

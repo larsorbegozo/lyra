@@ -1045,6 +1045,8 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Path:** scrolls **inside** the panel over the valley, one winding Skia line through round pixel nodes: current (amber
   glow and rays), done (check), not reached yet (padlock). 🔒 Nothing locks: the padlock is only the look; tapping any
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
+- **The line** repeats the reference's route every six nodes (`camino-geometry.ts`), drawn by Skia, so it needs no art.
+  A node not reached yet is dimmed (Lars, 13 December 2026: all nodes looked alike).
 - **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it; node names
   sit under the first node of each part, with the group icons drawn by Skia. The pack's sparkles on the line and the
   rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.

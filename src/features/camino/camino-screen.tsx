@@ -38,9 +38,9 @@ const startSession = () => router.push('/session');
 const openPart = (part: string) => router.push({ pathname: '/part-done', params: { part } });
 /** The forks already shown on their own in this run of the app: the sheet opens itself once, then only on a tap. */
 const shownForks = new Set<string>();
-/** A part nearer the learner (lower on screen) paints over the line that reaches up into the part above it. */
+/** A part further up the path paints over the line that reaches up to it from the part below. */
 const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { index: number }) => (
-  <View {...rest} style={[style, { zIndex: index }]} />
+  <View {...rest} style={[style, { zIndex: -index }]} />
 );
 /** List header when there is no fog: room for the last part's stars. */
 const OPEN_HEADER = 56;
