@@ -1,16 +1,16 @@
 import { router } from 'expo-router';
 import { useCallback } from 'react';
-import { StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { giveSelectionTick } from '@/ui/feedback';
-import { Flag } from '@/ui/flag';
-import { Icon } from '@/ui/icon';
+import { homeArt } from '@/ui/home-art';
 import { PressDown } from '@/ui/press-down';
-import { faint, invisible, space, useTheme } from '@/ui/theme';
+import { space, useTheme } from '@/ui/theme';
+import { ThemedText } from '@/ui/themed-text';
 
 import { loadCurrentLanguage } from './language-menu';
 import type { CurrentLanguage } from './language-menu';
@@ -23,14 +23,20 @@ export function useCurrentLanguage(db: SqlDatabase): Loaded<CurrentLanguage | nu
 }
 
 /**
- * Inicio's language switch (design/DESIGN.md §14, Language menu): the flag of the language being studied and a chevron,
- * drawn like the header's quiet chips. It opens the language menu. Nothing shows before a pack is installed.
+ * The name in the tabs' header with a chevron: it opens the language menu (design/DESIGN.md §14, Language menu). Before a
+ * pack is installed there is nothing to switch, so the name stands alone.
  */
-export function LanguageSwitch({ loaded }: { loaded: Loaded<CurrentLanguage | null> }) {
+export function LanguageSwitch({ loaded, name }: { loaded: Loaded<CurrentLanguage | null>; name: string }) {
   const { t } = useTranslation();
-  const { colors, radius, size } = useTheme();
-  if (loaded.status !== 'ready' || loaded.data === null) return null;
-  const { targetLanguage, flag } = loaded.data;
+  const { size } = useTheme();
+  const label = (
+    <ThemedText variant="label" numberOfLines={1} style={styles.name}>
+      {name}
+    </ThemedText>
+  );
+  if (loaded.status !== 'ready' || loaded.data === null) return label;
+  const { targetLanguage } = loaded.data;
+  const { chevron } = homeArt;
 
   return (
     <PressDown
@@ -40,30 +46,17 @@ export function LanguageSwitch({ loaded }: { loaded: Loaded<CurrentLanguage | nu
       }}
       accessibilityRole="button"
       accessibilityLabel={t('languageMenu.switch', { language: languageName(t, targetLanguage) })}
-      surfaceStyle={() => [
-        styles.chip,
-        {
-          minHeight: size.touchMin,
-          minWidth: size.touchMin,
-          borderRadius: radius.pill,
-          backgroundColor: invisible(colors.surface),
-          borderColor: invisible(colors.border),
-        },
-      ]}
+      style={styles.press}
+      surfaceStyle={() => [styles.row, { minHeight: size.touchMin }]}
     >
-      <Flag name={flag} width={size.flagSm} edge={faint(colors.starlight)} plain={colors.textMuted} />
-      <Icon name="chevronDown" color={colors.textMuted} size={size.iconXs} />
+      {label}
+      <Image source={chevron.source} style={{ width: chevron.width, height: chevron.height }} />
     </PressDown>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.s1,
-    borderWidth: 1,
-    paddingHorizontal: space.s2,
-  },
+  press: { flexShrink: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  name: { flexShrink: 1 },
 });

@@ -5,13 +5,15 @@ import bricolageBold from '../../../assets/fonts/BricolageGrotesque-Bold.ttf';
 import figtreeBold from '../../../assets/fonts/Figtree-Bold.ttf';
 import figtreeRegular from '../../../assets/fonts/Figtree-Regular.ttf';
 import figtreeSemiBold from '../../../assets/fonts/Figtree-SemiBold.ttf';
+import nunitoBold from '../../../assets/fonts/Nunito-Bold.ttf';
 
-/** The only four font files that ship (🔒). Keys are the font family names used in styles. */
+/** The only five font files that ship (🔒); Nunito is Inicio's. Keys are the font family names used in styles. */
 export const fontAssets = {
   'BricolageGrotesque-Bold': bricolageBold,
   'Figtree-Regular': figtreeRegular,
   'Figtree-SemiBold': figtreeSemiBold,
   'Figtree-Bold': figtreeBold,
+  'Nunito-Bold': nunitoBold,
 };
 
 export type FontFamily = keyof typeof fontAssets;
@@ -28,6 +30,7 @@ export const textStyleNames = [
   'label',
   'caption',
   'tabLabel',
+  'speech',
 ] as const;
 export type TextStyleName = (typeof textStyleNames)[number];
 
@@ -49,6 +52,7 @@ export const textStyles: Record<TextStyleName, TextStyle> = {
   label: style('Figtree-SemiBold', 14, 20),
   caption: style('Figtree-Regular', 12, 16),
   tabLabel: style('Figtree-SemiBold', 12, 16),
+  speech: style('Nunito-Bold', 14, 18),
 };
 
 /** Numbers that count or change (timers, scores, stats) use tabular figures so they don't jitter. */

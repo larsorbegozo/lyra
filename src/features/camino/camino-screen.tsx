@@ -18,12 +18,12 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { Button } from '@/ui/button';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoBackdrop, zoneAt } from './camino-backdrop';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
+import { CaminoHero, useHeroHeight } from './camino-hero';
 import { layoutCamino, zoneRamp } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import { slotsOf } from './camino-model';
@@ -42,7 +42,7 @@ const shownForks = new Set<string>();
 const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { index: number }) => (
   <View {...rest} style={[style, { zIndex: index }]} />
 );
-/** List header when there is no fog, on top of the tabs' header: room for the zone card and the last part's stars. */
+/** List header when there is no fog: room for the zone card and the last part's stars. */
 const OPEN_HEADER = 140;
 /** Room under the path for the Repaso and Contrarreloj tiles and the main button, so its start is never behind them. */
 const DOCK_HEIGHT = 152;
@@ -81,13 +81,18 @@ export function CaminoScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       {loaded.status === 'ready' && loaded.data !== null ? (
-        <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
-          <PlacementOffer loaded={offer} />
-          <View style={styles.practice}>
-            <RepasoTile loaded={repaso} />
-            <ContrarrelojTile loaded={run} />
+        <>
+          <CaminoHero />
+          <View style={styles.path}>
+            <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
+              <PlacementOffer loaded={offer} />
+              <View style={styles.practice}>
+                <RepasoTile loaded={repaso} />
+                <ContrarrelojTile loaded={run} />
+              </View>
+            </PathView>
           </View>
-        </PathView>
+        </>
       ) : (
         <Empty failed={loaded.status === 'failed'} />
       )}
@@ -109,12 +114,14 @@ function Empty({ failed }: { failed: boolean }) {
 /** `children` are docked over the bottom of the path, above its main button. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
-  const { width, height } = useWindowDimensions();
-  const headerHeight = useTabHeaderHeight();
+  const viewport = useWindowDimensions();
+  const { width } = viewport;
+  // The path lives under the hero, so its height is what the hero leaves.
+  const height = viewport.height - useHeroHeight();
   const clearance = useTabBarClearance();
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
-  const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? headerHeight + OPEN_HEADER : FOG_HEIGHT), [camino, headerHeight]);
+  const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
   const ramp = useMemo(() => zoneRamp(layout), [layout]);
   const scrollY = useSharedValue(0);
   const [zone, setZone] = useState(0);
@@ -127,7 +134,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
       if (now !== before) scheduleOnRN(setZone, now);
     },
   );
-  // Start with the next step a little below the middle of the screen, and follow it when it moves.
+  // Start with the next step a little below the middle of the path, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
   const nextSlice = layout.items[nextIndex];
   const nextNodeY =
@@ -163,14 +170,14 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
         CellRendererComponent={Cell}
         getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
         initialScrollIndex={start}
-        ListHeaderComponent={camino.allOpen ? <View style={{ height: headerHeight + OPEN_HEADER }} /> : <CaminoFog width={width} />}
+        ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
         ListFooterComponent={<View style={{ height: clearance + DOCK_HEIGHT }} />}
         windowSize={5}
         maxToRenderPerBatch={3}
         initialNumToRender={5}
         showsVerticalScrollIndicator={false}
       />
-      <ZoneCard zone={zone} steps={camino.zoneProgress[zone] ?? NO_STEPS} today={today} top={headerHeight + space.s2} />
+      <ZoneCard zone={zone} steps={camino.zoneProgress[zone] ?? NO_STEPS} today={today} top={space.s2} />
       <View pointerEvents="box-none" style={[styles.cta, { bottom: clearance }]}>
         {children}
         {label === null ? (
@@ -187,6 +194,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  path: { flex: 1, overflow: 'hidden' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: screenGutter, right: screenGutter, gap: space.s2 },
   practice: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
