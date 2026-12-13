@@ -1060,7 +1060,9 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it. The pack's sparkles on the line and the
   rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.
 - **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
-  become two icon buttons (48dp, labelled) in a corner of the screen.
+  become two icon buttons (48dp, labelled) in a corner of the screen. They sit in a night box that stands out from the valley.
+  When the next step is scrolled out of view, a "Mi paso" button in the same box, bottom right, scrolls back to it
+  (Lars, 13 December 2026).
 - **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Perfil
   until Ajustes has its own screen. **Open:** today's goal and the placement offer have no place in the mockup.
 

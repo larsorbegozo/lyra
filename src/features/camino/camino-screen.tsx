@@ -19,16 +19,17 @@ import { PlacementOffer, usePlacementOffer } from '@/features/placement/placemen
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
+import { CornerButton } from '@/ui/corner-button';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { AmbientVideo } from '@/ui/ambient-video';
 import { homeArt } from '@/ui/home-art';
-import { nightScene, screenGutter, space } from '@/ui/theme';
+import { nightScene, radius, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero } from './camino-hero';
-import { layoutCamino, zoneAt } from './camino-layout';
+import { directionTo, layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
@@ -48,7 +49,7 @@ const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { i
 /** List header when there is no fog: room for the last part's stars. */
 const OPEN_HEADER = 56;
 /** Room under the path for the Repaso and Contrarreloj buttons, so its start is never behind them. */
-const DOCK_HEIGHT = 88;
+const DOCK_HEIGHT = 104;
 const NO_PARTS = { done: 0, total: 0 };
 /** Under the tab pager's paging slop, so a sideways drag on the path is claimed here before the pager takes it. */
 const SIDEWAYS_CLAIM = 10;
@@ -89,10 +90,12 @@ export function CaminoScreen() {
           <CaminoHero />
           <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
             <PlacementOffer loaded={offer} />
-            <View style={styles.practice}>
-              <RepasoButton loaded={repaso} />
-              <ContrarrelojButton loaded={run} />
-            </View>
+            {repaso.status === 'ready' && repaso.data.taught > 0 ? (
+              <View style={styles.dock}>
+                <RepasoButton loaded={repaso} />
+                <ContrarrelojButton loaded={run} />
+              </View>
+            ) : null}
           </PathView>
         </>
       ) : (
@@ -126,17 +129,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
   const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
-  const scrollY = useSharedValue(0);
   const [zone, setZone] = useState(0);
-  const onScroll = useAnimatedScrollHandler((event) => {
-    scrollY.value = event.contentOffset.y;
-  });
-  useAnimatedReaction(
-    () => zoneAt(scrollY.value + height / 2, layout.boundaries),
-    (now, before) => {
-      if (now !== before) scheduleOnRN(setZone, now);
-    },
-  );
   // Start with the next step in the middle of what the buttons leave of the path, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
   const nextSlice = layout.items[nextIndex];
@@ -148,6 +141,28 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const start = layout.offsets.reduce((found, offset, index) => (offset <= target ? index : found), 0);
   // `initialScrollIndex` only renders the right slices; this puts the node at its exact place on the first frame.
   const [opening] = useState(() => ({ x: 0, y: target }));
+  // Starts where the list opens, so the button back is not there before the first scroll.
+  const scrollY = useSharedValue(opening.y);
+  // Which way the next step lies when it is scrolled out of view.
+  const [away, setAway] = useState<'up' | 'down' | null>(null);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+  useAnimatedReaction(
+    () => zoneAt(scrollY.value + height / 2, layout.boundaries),
+    (now, before) => {
+      if (now !== before) scheduleOnRN(setZone, now);
+    },
+  );
+  const stepY = nextSlice === undefined ? null : (layout.offsets[nextIndex] ?? 0) + nextNodeY;
+  useAnimatedReaction(
+    () => (stepY === null ? null : directionTo(stepY, scrollY.value, height - DOCK_HEIGHT)),
+    (now, before) => {
+      if (now !== before) scheduleOnRN(setAway, now);
+    },
+    [stepY, height],
+  );
+  const scrollToStep = () => list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
@@ -203,6 +218,16 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
           </GestureDetector>
         )}
         <View pointerEvents="box-none" style={styles.cta}>
+          {away === null ? null : (
+            <View style={[styles.dock, styles.jump]}>
+              <CornerButton
+                icon={away === 'up' ? 'chevronUp' : 'chevronDown'}
+                label={t('camino.toStep')}
+                hint={t('camino.toStepHint')}
+                onPress={scrollToStep}
+              />
+            </View>
+          )}
           {children}
           {camino.next === null ? (
             <ThemedText variant="label" style={styles.done}>
@@ -222,7 +247,17 @@ const styles = StyleSheet.create({
   scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
-  // Only as wide as its buttons, so the path beside them still takes touches.
-  practice: { alignSelf: 'flex-start', flexDirection: 'row', gap: space.s4 },
+  // A night box that stands out from the valley. Only as wide as its buttons, so the path beside them still takes touches.
+  dock: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    gap: space.s4,
+    padding: space.s2,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: nightScene.route,
+    backgroundColor: nightScene.skyTop,
+  },
+  jump: { alignSelf: 'flex-end' },
   done: { textAlign: 'center' },
 });
