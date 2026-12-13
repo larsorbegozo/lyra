@@ -54,16 +54,6 @@ function Gift({ part }: { part: PartDone }) {
           <PartStars cx={STARS_WIDTH / 2} cy={STARS_HEIGHT / 2} count={part.stars} lit={colors.star} unlit={colors.border} />
         </Canvas>
       </View>
-      {part.words.map((word) => (
-        <View key={word.id} style={styles.word} accessible>
-          <ThemedText variant="label" style={styles.side}>
-            {word.term}
-          </ThemedText>
-          <ThemedText variant="body" color="textMuted" style={styles.side}>
-            {word.translation}
-          </ThemedText>
-        </View>
-      ))}
       {line === undefined ? null : (
         <Button
           variant="primary"
@@ -80,6 +70,16 @@ function Gift({ part }: { part: PartDone }) {
           label={t('camino.switchTo', { group: way.groupTitle, number: way.number })}
           onPress={() => router.replace({ pathname: '/session', params: { part: way.partId } })}
         />
+      ))}
+      {part.words.map((word) => (
+        <View key={word.id} style={styles.word} accessible>
+          <ThemedText variant="label" style={styles.side}>
+            {word.term}
+          </ThemedText>
+          <ThemedText variant="body" color="textMuted" style={styles.side}>
+            {word.translation}
+          </ThemedText>
+        </View>
       ))}
     </>
   );
