@@ -122,6 +122,5 @@ const adaptive = { view: [-25, 150] };
 
 draw('icon.png', 1024, [...sky, ...iconStar], { fill: SKY });
 draw('favicon.png', 48, [...sky, ...iconStar], { fill: SKY });
-draw('android-icon-background.png', 1024, sky, { ...adaptive, fill: SKY });
 draw('android-icon-foreground.png', 1024, iconStar, adaptive);
 draw('android-icon-monochrome.png', 1024, monochrome, adaptive);
