@@ -792,14 +792,14 @@ to the groups.
 
 ### The bar (decided with Lars, 29 November 2026)
 
-- **Floating pixel bar** (13 December 2026, replaces the pill and the raised middle circle): the pack's 414×68 frame
+- **Floating pixel bar** (13 December 2026, replaces the violet pill and the raised middle circle): the pack's 414×68 frame
   scaled like Inicio's grid, 12dp (`s3`) above the system navigation inset, the same on every tab. Art in
   `assets/home/navigation/`.
-- **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
-  the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
+- **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the bar's height, its gap and
+  the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the bar.
 - **The page fades out behind the bar** (3 December 2026): from `s7` above the bar down, a gradient goes from
-  clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what
-  scrolls under the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and
+  clear to the screen's `background`, solid from a quarter of the way down the bar to the bottom of the screen, so what
+  scrolls under the bar never competes with it or shows below it. It takes no touches, comes and goes with the bar, and
   is a static style (no blur, no canvas).
 - **Each tab:** a 32×32 pixel icon (on the grid) over its label, all five alike, Inicio still in the middle. The one in
   view has the violet pixel mark behind it and its label in cream; the others' labels are lilac. A screen reader hears
@@ -829,11 +829,8 @@ to the groups.
   icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
   reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
-- **Night pill** (11 December 2026, built with the scene): the pill is opaque violet (`nightScene.tabBar`) with a 1.5dp lilac edge
-  and no shadow. The tab in view has a rounded mark behind its icon and label (`nightScene.tabActive`, a lilac edge), a layer
-  that fades in whole, with the icon filled and the label in `text`. (Since 13 December 2026 the mark is the pixel one and Inicio is like the others.)
 - **Night tabs** (11 December 2026, design/REDESIGN-2026-12.md): the five tabs are night screens in both schemes, so the
-  pill is always the dark one. A screen opened over the tabs hides it as before.
+  bar is always the dark one. A screen opened over the tabs hides it as before.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
   truncates: it shrinks if it must, and for now follows the system font size up to 1.15 only (open, §16).
 - **Keyboard:** the pill leaves while the keyboard is up (the search field on Palabras).

@@ -31,11 +31,6 @@ const shapes = {
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
   // A circled "i": information about what is on the screen.
   info: { strokes: ['M12 3.5 A8.5 8.5 0 1 1 11.99 3.5', 'M12 11 V16.5', 'M12 7.6 L12 7.7'] },
-  // The tab bar's five destinations; `filled` draws the active one (design/DESIGN.md §13).
-  home: {
-    fill: 'M4 10.5 L12 4 L20 10.5 V19.5 H4 Z',
-    strokes: ['M4 10.5 L12 4 L20 10.5 V19.5 H4 Z'],
-  },
   book: {
     fill: 'M12 6.5 C10 5 7 4.8 4 5.5 V18.5 C7 17.8 10 18 12 19.5 C14 18 17 17.8 20 18.5 V5.5 C17 4.8 14 5 12 6.5 Z',
     strokes: [
@@ -56,15 +51,6 @@ const shapes = {
       'M16.5 6.5 H19.5 C19.5 9.5 18 11 16 11',
       'M12 14.5 V19.5',
       'M8.5 19.5 H15.5',
-    ],
-  },
-  people: {
-    fill: 'M9 5 A3.5 3.5 0 1 1 8.99 5 Z M3 19.5 C3 15.5 5.5 14 9 14 C12.5 14 15 15.5 15 19.5 Z',
-    strokes: [
-      'M9 5 A3.5 3.5 0 1 1 8.99 5',
-      'M3 19.5 C3 15.5 5.5 14 9 14 C12.5 14 15 15.5 15 19.5',
-      'M16 5.5 A3 3 0 0 1 16 11.5',
-      'M17.5 14.5 C19.8 15.2 21 16.8 21 19.5',
     ],
   },
   person: {
