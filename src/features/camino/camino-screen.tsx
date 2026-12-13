@@ -16,13 +16,14 @@ import { PlacementOffer, usePlacementOffer } from '@/features/placement/placemen
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
+import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { homeArt } from '@/ui/home-art';
 import { nightScene, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
-import { CaminoHero, useHeroHeight } from './camino-hero';
+import { CaminoHero } from './camino-hero';
 import { layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import type { Camino, CaminoSlice } from './camino-model';
