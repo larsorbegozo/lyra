@@ -868,8 +868,8 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 ### Onboarding (guest first)
 
-1. Welcome: a headline and one line, "Empezar", a sign-in link for returning learners, and Lyra peeking over a violet hill
-   (redesigned 9 December 2026, direction A of Lars's sketches; see "Welcome" below).
+1. Welcome: a headline and one line, "Empezar", a sign-in button for returning learners, and Lyra resting at the foot
+   (redesigned 13 December 2026 from Lars's sketch; see "Welcome" below).
 2. Your language (learner's language) → what you want to learn (target language). Only available pairs are listed.
 3. Level: "Empiezo de cero" / "Sé algo" (changes how new words are met, not where the pack starts).
 4. Session size: 10 / 20 / 30 items (default 20), with an estimate in minutes from typical pace.
@@ -885,16 +885,13 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
   `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
-- **Welcome** (Lars, 9 December 2026; direction A of the sketches "Bienvenida, bocetos A y B"; its own layout, not `StepFrame`,
-  because its buttons are not at the bottom). On `background`, light and dark, not a night screen. Top to bottom:
-  a sky of three flat shapes cut by the screen's edges (a big `iconViolet` circle in the top left corner, a `star` moon, a
-  `starLearning` planet on the right edge), the headline in `display` ("Palabras que no se escapan."), one line in
-  `textMuted`, `primary` "Empezar" and `ghost` "Ya tengo cuenta", and at the bottom Lyra's head (`MascotSlot` `home`
-  with `avatar`, pose `happy`) peeking over a hill, a circle of `iconViolet` 1.4 times the screen's width of which only the
-  top arc shows. The sizes are the `welcome*` tokens in `src/ui/theme/layout.ts`. The three blocks (text, buttons, Lyra)
-  arrive with `Arrive` (§6); the shapes and the hill are still. The shapes, the hill and Lyra are decoration and hidden
-  from a screen reader, and do not take touches. The text and buttons scroll when the system font is large enough that
-  they would not fit; the sky above them gives way.
+- **Welcome** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`; its own layout, not `StepFrame`). The same in
+  light and dark. Top to bottom: a night sky with a moon and two clouds, ending in cream cloud banks; on cream, the
+  wordmark between a gold and a violet spark, one line ("Aprende vocabulario, practica todos los días y alcanza tus
+  metas."), a solid violet "Empezar" and an outline "Iniciar sesión"; at the foot, violet hills with Lyra resting
+  (`MascotSlot`, pose `resting`) beside a lantern and books. Sky and hills are anchored to the top and bottom, the cream
+  between them stretches. The text and buttons scroll when the system font is large. Scenery and Lyra are decoration,
+  hidden from a screen reader.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,
   the size step, or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
@@ -908,7 +905,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   review corrects it.
 - Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
   the second pair, together with filtering sessions, words, sky and stats by it.
-- "Ya tengo cuenta" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
+- "Iniciar sesión" opens Cuenta, with its terms and age checkbox. Signing in there finishes onboarding.
 
 ### Prueba de nivel (decided and built 27 November 2026; on word groups since 28 November 2026)
 
@@ -1986,11 +1983,19 @@ translated. It works offline; only the links need a connection.
 
 ### Cuenta (built 25 November 2026, reached from Perfil)
 
-Signing in is optional and never needed to study. It uses an emailed code, never a password. A `ScreenHeader`
-("Cuenta") over one `surface` card whose content follows the state:
+Signing in is optional and never needed to study. It uses an emailed code, never a password. Google and Apple sign-in
+are not offered (Lars, 13 December 2026).
 
-- **Signed out, address:** "Guardar mi progreso", one line saying a code is coming and there are no passwords, a
-  `TextField` for the email, a `Checkbox` ("Tengo 13 años o más y acepto los Términos de uso y la Política de
+**The sign-in look** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`). The same wherever the form is
+shown (Cuenta while signed out, which is what "Iniciar sesión" on the welcome opens, and the end of onboarding): a night
+sky in both themes with clouds, Lyra sitting alert (pose `curious`), a centered title, lilac-edged fields and a lilac
+button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guarda tu progreso" at the end of
+onboarding, where nobody is coming back yet. Under the form, "¿No tienes cuenta?" needs no link: one code both creates
+an account and signs in, and the line under the field says so. Cuenta keeps its close button; signed in, it keeps the
+Perfil look.
+
+- **Signed out, address:** the title, one line saying a code is coming and there are no passwords, a
+  `TextField` with a mail icon for the email, a `Checkbox` ("Tengo 13 años o más y acepto los Términos de uso y la Política de
   privacidad.", the age from `legal/legal.json`), the two `ghost` buttons "Términos de uso" and "Política de privacidad",
   and the one `primary` button "Enviar código". No code is asked for until the box is ticked, because asking already
   stores a new address on the server; tapping the button without it says why under the box. Everyone ticks it, returning
