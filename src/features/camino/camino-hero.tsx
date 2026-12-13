@@ -17,14 +17,10 @@ const SCENERY = [
   { art: homeArt.constellationLight, x: 328, y: 67 },
   { art: homeArt.constellation, x: 328, y: 67 },
   { art: homeArt.grass, x: 4, y: 166 },
-  { art: homeArt.lanternLight, x: 83, y: 124 },
-  { art: homeArt.embers, x: 97, y: 132 },
-  { art: homeArt.lantern, x: 103, y: 139 },
-  { art: homeArt.rays, x: 97, y: 71 },
 ];
 const BUBBLE = { x: 133, y: 72 };
-/** Where Lyra stands: her middle and her feet on the grid. */
-const LYRA = { center: 65, feet: 194 };
+/** Where Lyra stands with her lantern: the middle of the art and its ground on the grid. */
+const LYRA = { center: 68, feet: 203 };
 
 /** The hero's height under the status bar and at the normal text size. */
 export function useHeroHeight(): number {
@@ -34,7 +30,7 @@ export function useHeroHeight(): number {
 }
 
 /**
- * The top of Inicio: mountains, the lantern on its ledge and Lyra with a speech bubble, scaled from the grid to the
+ * The top of Inicio: mountains, a grassy ledge and Lyra by her lantern with a speech bubble, scaled from the grid to the
  * screen's width. The art hangs from the bottom, so a bubble that large text makes taller grows into more sky.
  */
 export function CaminoHero() {
@@ -56,7 +52,7 @@ export function CaminoHero() {
             />
           ))}
           <View style={[styles.lyra, { left: LYRA.center * scale - size.mascotHero / 2, top: LYRA.feet * scale - size.mascotHero }]}>
-            <MascotSlot size="hero" />
+            <MascotSlot size="hero" pose="happy_lantern" />
           </View>
         </View>
         <ArtBackdrop

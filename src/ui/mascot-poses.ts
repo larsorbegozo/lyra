@@ -11,6 +11,8 @@ export const MASCOT_POSES = [
   'sleepy',
   'sad',
   'surprised',
+  /** Sitting by her lantern, pleased: Inicio. */
+  'happy_lantern',
 ] as const;
 export type MascotPose = (typeof MASCOT_POSES)[number];
 
