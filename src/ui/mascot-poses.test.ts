@@ -11,13 +11,25 @@ const every = (art: MascotArtwork): MascotSegment[] => [
   ...Object.values(art.leaves),
 ];
 
+/** Art with a way in and out of every pose, which the shipped files no longer have. */
+const withWays = () => {
+  let tm = 0;
+  const marker = (cm: string, dr: number) => ({ cm, dr, tm: (tm += dr) - dr });
+  const markers = MASCOT_POSES.flatMap((pose) =>
+    pose === 'idle' ? [marker(pose, 96)] : [marker(`${pose}:in`, 10), marker(pose, 96), marker(`${pose}:out`, 10)],
+  );
+  return readArtwork({ fr: 24, w: 512, h: 512, markers });
+};
+
 describe('mascot art', () => {
   it.each([
     ['Lyra.json', bodyFile],
     ['Lyra_Avatar.json', avatarFile],
-  ])('%s has every pose as a segment that does not overlap the next', (_name, file) => {
+  ])('%s has every pose as a segment, its own or a stand-in\'s, that does not overlap another', (_name, file) => {
     const art = readArtwork(file);
-    const ordered = every(art).sort((a, b) => a.from - b.from);
+    const ordered = [...new Map(every(art).map((segment) => [segment.from, segment])).values()].sort(
+      (a, b) => a.from - b.from,
+    );
     ordered.forEach((segment, i) => {
       expect(segment.to).toBeGreaterThan(segment.from);
       if (i > 0) expect(segment.from).toBeGreaterThanOrEqual(ordered[i - 1].to);
@@ -27,12 +39,13 @@ describe('mascot art', () => {
   it.each([
     ['Lyra.json', bodyFile],
     ['Lyra_Avatar.json', avatarFile],
-  ])('%s stays inside the brief: square, no expressions, no images, 600 KB at most', (_name, file) => {
+  ])('%s stays inside the brief: square, no expressions, no images, 1.3 MB at most', (_name, file) => {
     const art = readArtwork(file);
     expect(art.side).toBeGreaterThan(0);
-    expect(art.json.length).toBeLessThanOrEqual(600 * 1024);
+    expect(art.json.length).toBeLessThanOrEqual(1300 * 1024);
     expect(art.json).not.toContain('"x":"');
-    expect((file as { assets: unknown[] }).assets).toHaveLength(0);
+    // Precompositions are fine; images (a `p` path) are not.
+    expect((file as { assets: object[] }).assets.filter((asset) => 'p' in asset)).toHaveLength(0);
   });
 
   it('both files cut the poses at the same frames', () => {
@@ -47,7 +60,7 @@ describe('mascot art', () => {
 });
 
 describe('transitionTo', () => {
-  const art = readArtwork(avatarFile);
+  const art = withWays();
   const last = (segment: MascotSegment) => segment.to - 1;
   const ms = (from: number, to: number) => (Math.abs(to - from) / art.fps) * 1000;
   const play = (from: number, to: number) => ({ from, to, ms: ms(from, to) });
@@ -96,8 +109,13 @@ describe('transitionTo', () => {
   });
 });
 
-describe('frameAt', () => {
+it('cuts straight to the next loop when the art has no ways in and out', () => {
   const art = readArtwork(avatarFile);
+  expect(transitionTo(art, art.segments.idle.from + 10, 'happy')).toEqual({ steps: [], loop: art.segments.happy });
+});
+
+describe('frameAt', () => {
+  const art = withWays();
   const plan = transitionTo(art, art.segments.idle.from + 10, 'celebrating');
   const fps = art.fps;
   const ms = (frames: number) => (frames / fps) * 1000;

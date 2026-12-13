@@ -4,7 +4,6 @@ import {
   Canvas,
   ColorMatrix,
   Group,
-  LinearGradient,
   Paint,
   RadialGradient,
   Rect,
@@ -25,7 +24,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { alphaStops, fadeStops, rgbOf } from './radial-fade';
+import { fadeStops, rgbOf } from './radial-fade';
 import { frameAt, mascotArtwork, transitionTo } from './mascot-poses';
 import type { MascotFraming, MascotPose, Transition } from './mascot-poses';
 import { StarMark, starColorsOf } from './star-mark';
@@ -41,14 +40,8 @@ const STAR_WIDTH = 20;
  * them off).
  */
 const AVATAR_ART = 0.72;
-/** Pushed down (up, when negative) by this share of the slot; her neck then fades out before the bottom edge. */
+/** Pushed down (up, when negative) by this share of the slot. */
 const AVATAR_DROP = -0.02;
-/**
- * `Lyra_Avatar.json` has its camera pushed 34 of its 512 units to the right, because when her head tilts in `curious` her
- * question mark reaches past the composition's left edge, and Skottie cuts off everything outside the composition. The
- * slot pulls the art back by the same share so her head stays in the middle of the glow.
- */
-const AVATAR_CAMERA_SHIFT = 34 / 512;
 /** The glow behind her: this strong at the middle, dissolving along a smooth curve into the night by the slot's edge. */
 const GLOW_PEAK = 0.6;
 const GLOW_SOLID = 0;
@@ -67,27 +60,10 @@ const RIM_OPACITY = 0.75;
 const UNDER_CENTER_Y = 0.78;
 const UNDER_RADIUS = 0.22;
 const UNDER_PEAK = 0.55;
-/** Her neck fades out over this stretch of the slot's height, so it does not end in a flat cut. */
-const NECK_MASK = alphaStops([
-  [0, 1],
-  [0.64, 1],
-  [0.84, 0],
-]);
-
-/** The rim light's copy of her head has no effect layers (`FX_Question`, `FX_Joy_Lines`, ...): the edge light follows Lyra, not the question mark or the lines around her (Lars, 6 December 2026). */
-type ArtKey = MascotFraming | 'rim';
-
-function jsonOf(key: ArtKey) {
-  if (key !== 'rim') return mascotArtwork(key).json;
-  const doc = JSON.parse(mascotArtwork('head').json) as { layers: { nm?: string }[] };
-  doc.layers = doc.layers.filter((layer) => !layer.nm?.startsWith('FX_'));
-  return JSON.stringify(doc);
-}
-
 /** Parsing the art costs a few milliseconds, so each file is parsed once, the first time a slot needs it. */
-const animations = new Map<ArtKey, SkSkottieAnimation | null>();
-function animationOf(key: ArtKey) {
-  if (!animations.has(key)) animations.set(key, Skia.Skottie.Make(jsonOf(key)));
+const animations = new Map<MascotFraming, SkSkottieAnimation | null>();
+function animationOf(key: MascotFraming) {
+  if (!animations.has(key)) animations.set(key, Skia.Skottie.Make(mascotArtwork(key).json));
   return animations.get(key) ?? null;
 }
 
@@ -114,8 +90,8 @@ interface AvatarLayersProps {
 }
 
 /**
- * Her head on Home, back to front: the ambient glow, the underlighting, her rim light and then the head with its neck faded
- * out (Lars's sketch 5, 6 December 2026). Two drawing layers, not one: the glows, then the head masked only at the neck.
+ * Her head on Home, back to front: the ambient glow, the underlighting, her rim light and then the head (Lars's sketch 5,
+ * 6 December 2026).
  */
 function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: AvatarLayersProps) {
   const glow = useMemo(() => fadeStops(16, GLOW_SOLID, rgbOf(glowColor), GLOW_PEAK), [glowColor]);
@@ -127,9 +103,8 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
       .map((channel) => Number(channel) / 255);
     return [0, 0, 0, 0, red, 0, 0, 0, 0, green, 0, 0, 0, 0, blue, 0, 0, 0, 1, 0];
   }, [rimColor]);
-  const rimArt = animationOf('rim');
   const fit = [
-    { translateX: side * ((1 - AVATAR_ART) / 2 - AVATAR_ART * AVATAR_CAMERA_SHIFT) },
+    { translateX: side * ((1 - AVATAR_ART) / 2) },
     { translateY: side * ((1 - AVATAR_ART) / 2 + AVATAR_DROP) },
     { scale: (side * AVATAR_ART) / art.side },
   ];
@@ -158,34 +133,22 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
           positions={under.positions}
         />
       </Rect>
-      <Group layer>
-        {rimArt !== null && (
-          <Group
-            opacity={RIM_OPACITY}
-            transform={aroundHead}
-            layer={
-              <Paint>
-                <ColorMatrix matrix={rim} />
-                <Blur blur={RIM_BLUR} />
-              </Paint>
-            }
-          >
-            <Group transform={fit}>
-              <Skottie animation={rimArt} frame={frame} />
-            </Group>
-          </Group>
-        )}
+      <Group
+        opacity={RIM_OPACITY}
+        transform={aroundHead}
+        layer={
+          <Paint>
+            <ColorMatrix matrix={rim} />
+            <Blur blur={RIM_BLUR} />
+          </Paint>
+        }
+      >
         <Group transform={fit}>
           <Skottie animation={animation} frame={frame} />
         </Group>
-        <Rect x={0} y={0} width={side} height={side} blendMode="dstIn">
-          <LinearGradient
-            start={vec(0, 0)}
-            end={vec(0, side)}
-            colors={NECK_MASK.colors}
-            positions={NECK_MASK.positions}
-          />
-        </Rect>
+      </Group>
+      <Group transform={fit}>
+        <Skottie animation={animation} frame={frame} />
       </Group>
     </>
   );
@@ -194,9 +157,8 @@ function AvatarLayers({ side, art, animation, frame, glowColor, rimColor }: Avat
 /**
  * The mascot's fixed-size frame (design/DESIGN.md §10, §11): Lyra playing one of her poses on a loop. The smallest size
  * (48dp) shows only her head. She is a Lottie file played by Skia on the UI thread; it stops if frames average over
- * 22 ms (§6), and with reduce motion she holds the middle of the pose. A change of pose is never a cut or a blend: the art
- * has, for every pose, a way in from rest and a way out to rest, and she plays what is playing to its end, leaves it,
- * and enters the next (`transitionTo`). If the art cannot be read, the slot falls back to a Dominada word's star, as
+ * 22 ms (§6), and with reduce motion she holds the middle of the pose. Art with ways in and out of a pose plays them on
+ * a change of pose; art without them cuts (`transitionTo`). If the art cannot be read, the slot falls back to a Dominada word's star, as
  * before her art existed. Decoration, so a screen reader skips it.
  */
 export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: MascotSlotProps) {

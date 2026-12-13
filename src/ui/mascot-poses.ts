@@ -16,6 +16,9 @@ export const MASCOT_POSES = [
 ] as const;
 export type MascotPose = (typeof MASCOT_POSES)[number];
 
+/** Poses the art does not draw yet (13 December 2026): another pose's loop stands in for them. */
+const STAND_INS: Partial<Record<MascotPose, MascotPose>> = { sad: 'idle', surprised: 'celebrating' };
+
 /** `body` is the whole dog; `head` is only her head, for places with little room (the 48dp size). */
 export type MascotFraming = 'body' | 'head';
 
@@ -40,7 +43,7 @@ export interface MascotArtwork {
    * is seamless. `idle` is the rest: her first frame is the one every pose enters from and leaves to.
    */
   segments: MascotSegments;
-  /** Plays once, from rest to the first frame of the pose's loop. None for `idle`. */
+  /** Plays once, from rest to the first frame of the pose's loop. None for `idle`, or for art with no ways in and out. */
   enters: Partial<MascotSegments>;
   /** Plays once, from the pose's loop's first frame back to rest. None for `idle`. */
   leaves: Partial<MascotSegments>;
@@ -73,9 +76,11 @@ export function readArtwork(file: unknown): MascotArtwork {
   const segments = {} as MascotSegments;
   const enters: Partial<MascotSegments> = {};
   const leaves: Partial<MascotSegments> = {};
+  // Art with no ways in and out cuts straight from one loop to the next.
+  const hasWays = markers.some((m) => m.cm.includes(':'));
   for (const pose of MASCOT_POSES) {
-    segments[pose] = segmentOf(pose);
-    if (pose === 'idle') continue;
+    segments[pose] = segmentOf(markers.some((m) => m.cm === pose) ? pose : (STAND_INS[pose] ?? pose));
+    if (pose === 'idle' || !hasWays) continue;
     enters[pose] = segmentOf(`${pose}:in`);
     leaves[pose] = segmentOf(`${pose}:out`);
   }
@@ -130,6 +135,7 @@ function outOfLoop(art: MascotArtwork, loop: MascotSegment, frame: number): Play
  * tested in plain Node.
  */
 export function transitionTo(art: MascotArtwork, frame: number, target: MascotPose): Transition {
+  if (Object.keys(art.enters).length === 0) return { steps: [], loop: art.segments[target] };
   const steps: PlayStep[] = [];
   const within = (segment: MascotSegment | undefined): segment is MascotSegment =>
     segment !== undefined && frame >= segment.from && frame < segment.to;

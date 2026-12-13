@@ -617,6 +617,11 @@ is ready, and nothing waits on it.
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
   `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
+- **Pixel art (13 December 2026):** `Lyra.json`, `Lyra_Avatar.json` and `Lyra_Splash.json` are now pixel-art versions
+  generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
+  `:out` segments, so a change of pose is a cut; `sad` is stood in for by `idle` and `surprised` by `celebrating` until
+  drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
+  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026).
 
 ## 11. Components
 
