@@ -1669,7 +1669,8 @@ one, else on the summary.
 > opens the search and the state filter; the hero stays until something is typed or filtered (Lars, 13 December 2026), and
 > closing clears them (built, phone check
 > pending). (3) Pixel topic rows: the group's pixel icon on a tile, name, words, the share of
-> its words already learned with the pixel meter, and a chevron. (4) Her bubble's line changes with progress. No gems.
+> its words already learned (past New; Lars, 13 December 2026) with the pixel meter, and a chevron; the tile colors take turns
+> down the list (built, phone check pending). (4) Her bubble's line changes with progress. No gems.
 
 The sky (all packs and chapters, by category color), a pack view with its chapters, the word list (virtualized, filter by
 state, search), and the word detail: word, translation, audio, example with audio, state badge, next review date, history of

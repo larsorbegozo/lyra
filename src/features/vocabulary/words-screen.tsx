@@ -108,10 +108,10 @@ export function WordsScreen() {
         ref={list}
         data={items}
         keyExtractor={keyOf}
-        renderItem={({ item }) =>
-          item.kind === 'topic' ? <TopicRow tile={item.tile} /> : <WordRow entry={item.entry} group={item.group} />
+        renderItem={({ item, index }) =>
+          item.kind === 'topic' ? <TopicRow tile={item.tile} index={index} /> : <WordRow entry={item.entry} group={item.group} />
         }
-        ItemSeparatorComponent={Separator}
+        ItemSeparatorComponent={listing ? Separator : TopicSeparator}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
@@ -143,11 +143,13 @@ export function WordsScreen() {
 }
 
 const Separator = () => <View style={styles.separator} />;
+const TopicSeparator = () => <View style={styles.topicSeparator} />;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { flexGrow: 1, paddingHorizontal: screenGutter },
   separator: { height: space.s3 },
+  topicSeparator: { height: space.s2 },
   footer: { paddingVertical: space.s4 },
   empty: { gap: space.s4, paddingVertical: space.s6 },
 });

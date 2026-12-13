@@ -22,7 +22,7 @@ export interface GroupTile {
   parts: boolean[];
   /** A part is open, or a word was studied before parts existed: the tile shows its color and counts. */
   started: boolean;
-  /** Learned words, out of every word of the group. */
+  /** Words the learner has learned here (past New: they were taught), out of every word of the group. */
   learned: number;
   total: number;
 }
@@ -51,7 +51,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
   const studied = new Set(entries.filter((entry) => entry.state !== 'new').map((entry) => entry.word.id));
   const closed = new Set<string>();
   const groupOf = new Map<string, string>();
-  const tiles = packs.flatMap(({ groups, state, learned }) => {
+  const tiles = packs.flatMap(({ groups, state }) => {
     return groups.map((group): GroupTile => {
       const wordIds = group.parts.flatMap((part) => part.wordIds);
       for (const part of group.parts) {
@@ -59,7 +59,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
       }
       for (const id of wordIds) groupOf.set(id, group.title);
       const parts = group.parts.map((part) => state.openPartIds.has(part.id));
-      const learnedCount = wordIds.filter((id) => learned.has(id)).length;
+      const learnedCount = wordIds.filter((id) => studied.has(id)).length;
       return {
         id: group.id,
         title: group.title,

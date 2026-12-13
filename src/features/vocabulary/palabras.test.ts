@@ -39,7 +39,8 @@ function pack(open: string[], learned: string[]): InstalledPack {
 
 describe('buildPalabras', () => {
   it('counts a group’s learned words out of all of them, closed parts included', () => {
-    const [food, clothes] = buildPalabras([], [pack(['p1'], ['a'])]).tiles;
+    const taught = { word: { id: 'a' }, state: 'learning', due: false, toCheck: false } as WordEntry;
+    const [food, clothes] = buildPalabras([taught], [pack(['p1'], [])]).tiles;
     expect(food).toMatchObject({ parts: [true, false], learned: 1, total: 3 });
     expect(clothes).toMatchObject({ parts: [false], learned: 0, total: 1 });
   });
