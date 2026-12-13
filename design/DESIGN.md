@@ -152,35 +152,10 @@ a sky card on paper:
   are a phase of the study screen, which is paper in light mode, so when the streak or missions screen appears its night
   sky fades in over it (`duration.base`, an opacity fade that reduce motion keeps).
 
-### Home's horizon (30 November 2026)
+### The horizon gradient
 
-Home is not a night screen: only its top is night. A **night band** sits behind the header and Lyra (the constellation until
-3 December 2026), and the rest of the screen is the theme's page. Lars chose the sketches "L3 Horizonte" for light mode and "D1 Aurora" for dark
-mode (the same day; both built).
-
-- The band **scrolls with the content** (decided by Lars): it is the top of the page, not a fixed backdrop. It is measured
-  from its content, so it grows with large text: what is on it ends at the second `horizon` stop (73% light, 74% dark), and
-  the rest of the band is the way into the page.
-- Its lower edge is **not a line**: the band is drawn from the `horizon` stops as an ellipse centered at the top (a half
-  width of two and a half screens, a height of the band's), so the change reads as a soft curved horizon. The curve is
-  gentle so the light does not reach the words at the sides. One Skia canvas, dithered, with a few stars in the dark part
-  only.
-  - **Light:** night, indigo, violet, lavender, paper.
-  - **Dark, "Aurora":** night, then a violet glow that lights up just before the Aprender card, then it fades into the
-    dark `background`.
-- Everything in the band (header, chips, brand, Lyra and her line) uses the dark palette. The status bar content is light;
-  in light mode it turns dark once the band has scrolled out from under it. The pulse of the Aprender card (§14 Home) is
-  the screen's ambient animation.
-- Everything under it (the Aprender card in its three states, the goal line, the tiles, what else Home shows) uses the
-  **theme's palette** on `background`, with no star field. Light: `surface` cards, the plain tiles with `elevation1`, the
-  lit card `primary` with its glow and pulse, the calm card `surface` with a 1dp `border`, the out card `surfaceSunken`.
-  Dark: the same cards in the dark palette. The card's rules (§14 Home) do not change.
-- The Aprender card starts about 70dp under Lyra, on the lavender end of the light gradient and on
-  the violet of the dark one. Its glow and its white words set it apart there. In dark mode its edge against that violet is
-  soft (`primary` on the glow is about 2.3 to 3:1), so the lit card relies on its fill, glow, pulse and white words, which
-  are checked on the phone.
-- The tab bar follows the theme (§13).
-- Leaving Home for a session is a change within the theme's page; only the band scrolls away with Home.
+Inicio's night horizon (30 November 2026) went with the old Home screen on 12 December 2026; the five tabs are night
+screens now (`design/REDESIGN-2026-12.md`). The `horizon` stops stay as the night of Perfil's header (§14 Profile).
 
 ### Dark mode
 
@@ -205,7 +180,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 | Token | Family / weight | Size / line height | Use |
 | --- | --- | --- | --- |
 | `giantNumber` | Bricolage 700 | 128 / 140 | The gain on the session summary (§14), follows the system font up to 1.2× |
-| `heroNumber` | Bricolage 700 | 40 / 44 | The count on Home's Aprender card (§14 Home), tabular figures |
+| `heroNumber` | Bricolage 700 | 40 / 44 | A large count, tabular figures (unused since the old Home screen went) |
 | `wordHero` | Bricolage 700 | 48 / 54 | The word being studied on a game card |
 | `display` | Bricolage 700 | 34 / 40 | Results headline, onboarding titles, big stats |
 | `title` | Bricolage 700 | 24 / 30 | Screen titles, pack names |
@@ -377,7 +352,7 @@ When a screen's content is ready, its blocks arrive one after another instead of
   that opens over another plays it each time it opens.
 - Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).
 - **Inicio has none:** on a cold start it is built behind the splash, which is its entrance, and an entrance played there
-  would be over before the splash lifts. Lyra and the Aprender card have their own life.
+  would be over before the splash lifts. Lyra has her own life.
 - The sky of a header (Perfil) stays still: it is the screen's own edge, and a block that rises would show the page
   behind it. What is under it arrives.
 - A virtualized list staggers only the rows of its first screenful; rows mounted later by scrolling appear without it.
@@ -520,7 +495,7 @@ The brand idea, and an honest map of what you know.
 - **Layout:** each star lands a short way (16–34% of the card's height) from the one before it, chosen among 32 seeded
   candidates for the most space from the stars already placed, so the lines, which join the words in learning order, run
   along the sky like a constellation instead of crossing it. Words are taught in their chapter's order, so neighbours in the
-  chapter are neighbours in the sky. The card is 4:3 (Home's is wider and shorter, 2.2:1, so the Aprender card stays near the top).
+  chapter are neighbours in the sky. The card is 4:3.
 - **Stars:** the color comes from the word's state and the shape, size and brightness from its level; the shape grows
   with the state (decided with Lars, 27 November 2026). Nueva a dim outline (`starNew`, r 3, 50%); Aprendiendo a soft
   point (`starLearning`, r 3.4, 85%, blurred glow); Familiar a four-pointed star (`starFamiliar`, points 7.5, glow);
@@ -554,16 +529,16 @@ word's state or a part's medal (below), never a currency.
 - 🔒 Nothing is bought, and there is no currency of any kind that opens content. No chests, random rewards or prices.
 - Ajustes "Nivel" only offers repeating the test.
 
-**The Camino** is the isometric road on Inicio (§14, Home), drawn in Skia: one tile per step, a different tile for a review
-node, Lyra's pin on the next step, the part's stars above it, and the zone's background behind. A tile lights when its step
-is done. Past the last open zone only a foggy band with a lock shows, with no tiles and no names, so the learner never
-sees the whole road. The lock there means "finish this zone", never a part a currency opens. Its budget is the one of §6:
-the spike held 89 to 90 fps on the A22 in Expo Go with 48 parts. **Not verified on the A22 in the built screen:** a long
-scroll, the change of zone, the light theme, swiping between tabs.
+**The Camino** is Inicio (§14): a flat winding line of round nodes drawn in Skia, one canvas per part, virtualized. One
+node per step with the group's icon (a clock for a review node): a check badge when done, a padlock ahead, a ring with a
+halo on the next one (still with reduce motion). Each part ends in a stars node. Past the last open zone only a foggy band
+with a lock shows, with no nodes and no names, so the learner never sees the whole road. The lock means "not reached yet",
+never a part a currency opens. **Not verified on the A22:** a long scroll, the change of zone, swiping between tabs.
 
-**Not built yet:** the gift at the end of a part, with the sheet that opens when the part completes (its new
-words, its stars) and the crossroads (the fork that offers the next part of another group). **Open:** whether a fork always
-offers the same group's next part (D4) and whether the learner may leave a half-finished part (D5).
+**The gift of a part** is a `BottomSheet` over Inicio: "¡Parte completada!", the part's name and stars, then, at a
+crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
+The buttons come before the words so they are never below a long list. It opens by itself once and again from the stars
+node.
 
 **Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
 (§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
@@ -611,7 +586,7 @@ Lyra is Lars's dog, drawn with a starry pattern in her coat. Art by Lars; Lars o
 live in `assets/mascot/LICENSE.md` like any other content. **Not needed for 1.0.0:** the placeholder ships until the art
 is ready, and nothing waits on it.
 
-- **Where she appears:** Home (since 3 December 2026, §14), onboarding, Misiones (§14), empty states, session results,
+- **Where she appears:** onboarding, Misiones (§14), empty states, session results,
   streak and milestone moments, the profile, loading longer than 1 s.
 - 🔒 **Where she never appears:** on the game board or over an answer, during a purchase, in error dialogs that need action.
 - Never mocks, never sad at the learner. She reacts with the learner, not to them.
@@ -786,7 +761,7 @@ it is (decided by Lars, 29 November 2026; this replaces the earlier rule of no t
 | --- | --- | --- | --- |
 | **Palabras** (Learn) | `/words` | Word list with filters by state, word detail | Built |
 | **Misiones** (Quests) | `/quests` | Daily and weekly quests and achievements (§14 Misiones); gems, themes and powerups later | Built (before the closed test, Lars, 29 November 2026) |
-| **Inicio** (Home) | `/` | Today: Aprender, Repaso, Contrarreloj (§14), Lyra, daily goal, streak. Header: target language switch, profile (avatar) | Built |
+| **Inicio** (Home) | `/` | The Camino, Repaso, Contrarreloj, daily goal (§14). Header: profile (avatar), target language, streak | Built |
 | **Ligas** (Leagues) | `/leagues` | Weekly leagues and divisions | "Pronto" until after validation |
 | **Comunidad** (Community) | `/community` | Friends, clans, private matches. No free-text chat: presets and emotes only | "Pronto" until after validation |
 
@@ -1020,112 +995,23 @@ loads (the loading line on the app's background, then Home's own loading states)
 the splash is let go at once, and the message can be read after the animation. Returning to Home is not part of this: it keeps what it showed and
 changes only what is new.
 
-### Home (Inicio)
+### Inicio
 
-> **Since 10 December 2026 Inicio is the Camino** (§9, "The Camino"; `src/features/camino`). The panel described below
-> (Aprender, Repaso, Contrarreloj, streak, profile, language) moved to `/panel` unchanged apart from the keys, which are gone,
-> and what Inicio keeps of it is still to be designed. This section is the panel's until then.
+Since 12 December 2026 Inicio is the Camino (§9) under the tabs' header (avatar and name, language, streak). The old Home
+screen (the Aprender card and its day states, Lyra's line, the horizon) was removed; what Lyra says on Inicio is still to
+be designed (`design/REDESIGN-2026-12.md`). From the top:
 
-From top: header (language switch (below, "Language menu"), `StreakChip`, `GemChip` when gems exist, avatar), Lyra with a line about the day,
-the **Aprender** card (the one `primary` action: "Aprender · 12 nuevas · 8 repasos"), the **Repaso** row (count of weak
-words, quiet), the **Contrarreloj** card (below, "Contrarreloj"), daily goal progress. Nothing else above the
-fold. The Repaso row starts a Repaso of the whole pack's taught
-words (§14, Session; decided 28 November 2026, built 29 November 2026).
+- **Zone card:** the zone in view, "n de m pasos" with its bar, and today's goal ("Meta: 14 de 20", or "Meta de hoy
+  cumplida").
+- **The path**, scrolling under the header and the card.
+- **Docked at the bottom:** the placement offer while it is due (§14 Prueba de nivel), the **Repaso** and
+  **Contrarreloj** tiles side by side, and the `primary` button for the next step ("Empezar · paso 2 de 4", or "Empezar el
+  repaso"), the screen's one primary action.
 
-**Aprender as the star of Home (decided with Lars, 30 November 2026; sketches "A3" and "A3 · Según el día"; built except
-the middle tab and the swipe; the pulse not yet measured on the A22).** The Aprender card is the first thing the eye lands on without shouting: the only lit object on the screen,
-one row tall. It replaces the layout above with, from top: header, Lyra, the **Aprender
-card**, the daily goal line, then the Repaso and Contrarreloj tiles side by side. The tab bar sits under it all with
-Inicio in the middle (§13).
-
-- **Lyra** (decided by Lars, 3 December 2026; sketch "D · Lyra en el horizonte"; it replaced the constellation, which
-  did not work for him on Home): on the night band, under the brand, the mascot (`mascotHome`, 260dp square that overlaps what is above and below it by `mascotHomeOverlap`, so it takes 200dp of room) as her head,
-  centered, on a `primary` glow (`avatar`; the violet of the app icon; Lars's reference, 6 December 2026). The glow is
-  an ambient haze (Lars's sketch 2, "Ambient Glow", 6 December 2026): 60% at the middle with no solid core, dissolving along
-  a smootherstep curve to nothing at the square's edge;
-  the head takes 72% of the square (187dp) and the glow is centered at 50% of its height, with that radius, so it fades to nothing at the top and bottom edges and is never cut, so her ears, the question mark and the lines of her notice are never cut, and her neck
-  leaves through the
-  bottom, solid down to 64% of the slot's height (her muzzle stays at full opacity, Lars, 6 December 2026) and fading to nothing at 84%, where the art ends. Lars's sketch 5 (6 December 2026) adds a rim light (a lilac `starLearning` copy of her silhouette,
-  4% larger, blurred and drawn behind her at 75%) and an underlighting glow (`primary`, 55%, radius 30% of the square, centered at 78% of its height). Two drawing layers, not one: the glow, then the head masked only at the neck.
-  Her place is the left of the band and her line is to her right (Lars, 6 December 2026, as at the start), in quotes (`home.lyra.said`), in the
-  tagline's type (`body`, `textMuted`, no bubble); at large text (`stackedFontScale`) it goes under her. The rim light draws
-  her silhouette without the effect layers, so the question mark gets no edge light. Her line
-  follows the day and never repeats the card's counts or mentions a lost streak: new words waiting, "¿Aprendemos algo
-  nuevo?"; only checks or reviews, "¿Repasamos un poco?"; goal reached, a short rotation ("Meta cumplida. Lo demás es extra."); right after a finished session she celebrates for 10 s (`duration.lyraCelebrates`) saying "¡Buen trabajo hoy!", then settles; after a session left before its end (Lars, 6 December 2026) she is `sad` for 8 s (`duration.lyraSad`) with a line from a short rotation ("Se hizo corto. Yo seguía por aquí."; wistful, never guilt, never a lost streak), then settles. Home tells the two apart from stored data: more rated answers today and a new row in `study_sessions` is a finished session, more answers and no new row is one left early; leaving before the first rated answer (or a Repaso or Contrarreloj session, whose answers are unrated) shows nothing; nothing due, "Todo al día.
-  A descansar." No line while the counts load or if they fail. Until the art
-  exists the placeholder star (§10) fills her slot; with the art she is curious, celebrating or asleep to match.
-  Home no longer opens a group: Palabras (§14 Learn) is the way there.
-- **The Aprender card** is one button, the whole card pressable, one row: what the session holds on the left and the
-  "Empezar" pill on the right. `radiusXl`, at least 100dp tall, padding `s4` (`s5` on the left), `s3` between the two
-  sides. What it looks like depends on the day (below).
-  - **Left:** "Aprender" in `label` (on the lit card all text is full `onPrimary`: white at 85% on `primary` misses 4.5:1), then the count: the number in the `heroNumber` type token (§3)
-    with its label beside it in `bodyStrong` ("**12** nuevas"), and the rest of the session under it in `label` ("y 8 repasos"). The big number counts the first kind the session holds, in the
-    order new words, checks, reviews; the line under it lists the other kinds with the existing summary strings. Each
-    kind's label is one translated string with the count as a placeholder (`"{{count}} nuevas"`), and the layout sets
-    the number large wherever the placeholder falls, so a language that puts the number after the noun still works
-    (principle 8).
-  - **Right:** "Empezar" and the arrow icon in a 48dp `radiusPill` pill. It is a mark, not a second button: the card
-    is the target.
-  - **Press:** the press-down (§4: scale 0.97) and the primary `Button`'s feedback. A screen reader hears one button:
-    "Empezar, 12 nuevas · 8 repasos". The rings and the glow are decoration.
-  - **Large text:** the pill moves under the count, full width, when the two no longer fit side by side; the card grows
-    in height. Nothing truncates.
-- **The card through the day.** The emphasis follows what is true today and never pushes (principle 7). The first state
-  that holds wins. While the counts load or if they fail, the card is calm (state 2's surface, no glow, no pulse),
-  shows today's loading or failed line and is still the button.
-  1. **Nothing due** (the next session would be empty): the card goes out. `surfaceSunken` with a 1dp `border`, not a
-     button, no glow, no pulse: "Aprender" and "Nada pendiente por ahora." in `heading`, `textMuted`, then when the next
-     reviews come back ("Mañana vuelven 9 repasos", derived from the cards' due dates, plural keys). The `NoNewWords`
-     reason still shows under it when that is why. The **Repaso tile takes the light**: `primary` fill and glow, as the
-     screen's one primary action. With no taught words there is no Repaso tile, and nothing is lit.
-  2. **Daily goal reached, something still due:** the card calms down. `surface` with a 1dp `border`, no glow, no
-     pulse: a `star` check and "Meta de hoy cumplida" in `label` `starText`, what is left in `heading` ("Quedan 6
-     nuevas"; the first kind left, in the big count's order), "Si te apetece seguir" in `textMuted`, and an "Otra sesión" pill in `primarySoft`. Still the whole card
-     is the button, read as "Otra sesión, Quedan 6 nuevas". The Contrarreloj tile gets a `primarySoft` fill and a 1dp `primary` border as a gentle invitation.
-  3. **Something due, goal not reached:** the card is lit. `primary` fill, a 1dp inner line of `onPrimary` at 12%, a
-     soft `primary` glow around it like the constellation's (a light, not an elevation, so it is allowed on the dark
-     palette), the pill in `onPrimary` with `primaryPressed` text, and **the pulse** (below).
-- **The pulse ("apretable"), lit state only:** two rings of 2dp `primaryText` leave the card's border and fade out, each
-  over 2.4 s (`easeEnter`), half a period apart so one is always on its way: about 9dp outward on every side, 85% to 0%
-  opacity. Reanimated on the UI thread (§6). It is ambient animation: it pauses when Inicio is not the screen in view
-  (another tab, a screen over it, the app in the background), and a frame-time watchdog
-  stops it, showing its still state, if the frame time goes over budget. With reduce motion: one still
-  ring at 50%.
-
-- **The goal line:** `GoalProgress` leaves the card and sits between it and the tiles as one compact row ("Meta: 14 de
-  20", then the bar); at large text the bar goes under the label. Once the goal is reached it reads "Meta de hoy
-  cumplida" as today, except under the calm card, which already says so: there it shows the count ("Meta: 20 de 20").
-- **The tiles:** the Repaso row and the Contrarreloj card become two half-width `surface` tiles in one row (at least
-  56dp tall, `radiusMd`, a title in `bodyStrong` and one `label` line in `textMuted`): "Repaso / 7 flojas" and
-  "Contrarreloj / Récord: 23" (the record of the clock and format played
-  last; its pitch while there is none). Each keeps its rules (left out until a word is
-  taught; Contrarreloj muted under 10 taught words). At large text they stack.
-- **Header:** the chips lose their pill background on Inicio (icon and count in `textMuted`, the flame keeps
-  its color), so only the card is lit. Their 48dp targets stay.
-- **What else Home shows** (the placement offer, the pack size) moves under the tiles; the
-  `NoNewWords` line stays under the Aprender card.
-
-
-**The Repaso row (decided with Lars, 29 November 2026; a tile since 30 November 2026, above; the counting rule
-stands):** under the Aprender card (the goal is inside that card), a
-`surface` row with no primary color: "Repaso", a muted line and a chevron. The line counts the **weak words**, those in
-Aprendiendo ("7 palabras flojas"); with none it says "Repasa tus palabras". The count describes the learner's words, not
-the session: a Repaso asks the waiting words first, then these weak words (decided by Lars, 3 December 2026), then the
-rest. The row is left out
-until a word is taught.
-
-**Night (27 November 2026; the horizon since 30 November 2026):** Lyra sits with no card on the night top of
-Home, the horizon of §2, in both themes; the cards sit on the theme's page under it.
-
-**Phase 5 Home** (25 November 2026): above the Aprender card, the constellation of the chapter you are working on (small,
-live, "Capítulo 3 de 20" under it; pressing it opens the sky; since 28 November 2026 the part being studied, §9), and under it the Palabras, Estadísticas and Cuenta buttons. Nothing
-shows in its place while it loads or when no words are installed.
-
-**Phase 4 Home** (built 24 November 2026): the brand ("Lyra" in `display`, the tagline in `textMuted`), the Aprender card
-(`title` "Aprender", what the next session holds, "12 nuevas · 2 repasos" or "Nada pendiente por ahora.", and the
-primary "Empezar"), and the pack size as a caption. The counts are planned exactly as the session runner plans the
-session and refresh whenever Home comes back into view. The constellation, streak, gems, daily goal and Repaso join it
-when their features exist; until then they are left out, not shown empty.
+**The tiles:** two half-width `surface` tiles (at least 56dp tall, `radiusMd`, a title in `bodyStrong` and one `label`
+line in `textMuted`): "Repaso / 7 flojas" and "Contrarreloj / Récord: 23". Each is left out until a word is taught;
+Contrarreloj is muted under 10 taught words. At large text they stack. The Repaso line counts the **weak words**, those in
+Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "Repasa tus palabras".
 
 **Racha y meta diaria (decided by Lars, 27 November 2026; brought forward from phase 8 for the closed test):**
 
@@ -1138,11 +1024,9 @@ when their features exist; until then they are left out, not shown empty.
   until changed). Every first-try answer of a session counts toward it, finished session or not; placement answers do not.
   The goal and the streak are independent: one short session keeps the streak, the goal asks for more if the learner
   wants it.
-- **On Home:** the `StreakChip` sits at the end of the brand row, across from "Lyra", and opens Estadísticas. It appears
-  once the learner has finished a first session, never before (no empty placeholder). Under the Aprender card,
-  a `GoalProgress` shows today's answers against the goal ("Meta de hoy: 14 de 20"); once reached it reads "Meta de hoy
-  cumplida" with a check in `star`, and the bar stays full (answers beyond the goal are not shown as more than 100%).
-- **No loss on Home:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
+- **Where it shows:** the `StreakChip` in the tabs' header opens Estadísticas and appears once the learner has finished
+  a first session, never before (no empty placeholder). Today's goal is a line in Inicio's zone card.
+- **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
 
 ### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
@@ -1644,7 +1528,7 @@ feature exists; nothing is shown before it does.
 **Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
 with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
 follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
-system dialogs included; night screens stay night, and Home shows its horizon in the theme chosen (§2). It is a choice for this
+system dialogs included; night screens stay night, and so do the five tabs. It is a choice for this
 phone only. The splash screen (§14, Start-up) and the loading line before the app is ready still follow the phone.
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
@@ -2236,16 +2120,11 @@ gems are above). Rules already fixed for them:
 - Profile, to design before it is built (asked by Lars, 29 November 2026; today Perfil is three buttons, §14): a profile
   picture, a nickname and the rest of what makes a profile the learner's own. Decide what a guest has, what syncs, and,
   before anyone else can see a name or picture, how it is moderated. A new stored field updates the privacy policy.
-- Inicio redesign before 1.0.0 (Lars, 29 November 2026): with the bar in place, Home loses its buttons; the redesign
-  decides what fills it and whether the sky moves to Palabras (§13). Palabras as a path (§14 Learn, 8 December 2026) has only a night band with the progress there.
-  **Aprender card** (§14 Home, decided 30 November 2026): measure the pulse with the constellation, and the swipe between
-  tabs (§13), on the A22 in a release-like build before they ship.
+- Inicio (§14): check on the A22 the path's long scroll, the dock of tiles with large text and with the placement offer
+  showing, and what Lyra says there (`design/REDESIGN-2026-12.md`).
   **Swipe between tabs** (§13, decided 30 November 2026): kept as long as tab screens have no sideways gesture of their
-  own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which loads once chosen, does not
-  flash.
-  **Home's horizon** (§2; built 30 November 2026): check on the A22 both gradients for banding (the dark one is the
-  likeliest), the lit card against each, the light mode status bar change while scrolling, the largest font, and the calm
-  and out cards.
+  own; if one is ever needed, weigh it against the swipe then. Check on the A22 that the screen a swipe brings in, which
+  loads once chosen, does not flash.
 - Night screens (§2): measure the star field and the constellation together on the A22 in a release-like build; if they
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.

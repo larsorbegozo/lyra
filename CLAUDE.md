@@ -88,7 +88,9 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   node follows every second part. Nothing locks: a part opens by being reached, and finishing steps only moves the
   learner on. What FSRS decides is what fills a step (the reviews due), never which words a step teaches. Where the
   learner is on the path is derived from rated answers and `placement` unlocks, never stored, so it works on every
-  device (`docs/ARCHITECTURE.md`, The path; decided by Lars, 10 December 2026).
+  device (`docs/ARCHITECTURE.md`, The path; decided by Lars, 10 December 2026). The one choice is the **crossroads**
+  after a completed part, among parts of the same zone; the choice is never stored either, the chosen part's answers
+  record it (decided by Lars, 12 December 2026).
 - **A new word is asked in three rounds** (recognise, in context or by ear, produce). Rounds 1 and 2 are stored with **no
   rating**; round 3 carries the only rating, decided knowing how the earlier rounds went (never Easy on a word's first
   day), so each word gets **one FSRS review per step**, not three at zero elapsed time. Only `rateResult` in

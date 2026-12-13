@@ -75,7 +75,8 @@ part of their own. Installing a pack stores `word_groups`, `word_parts` and each
 and from the answers, and nothing about the path is stored.
 
 - **Teaching order.** Parts follow `partsInTeachingOrder`: every group's first part, then every group's second, and so
-  on, so topics are interleaved by default.
+  on, so topics are interleaved by default. The learner's choices bend it inside each zone: parts already begun come first,
+  in the order they were begun (the earliest first rated answer), so the order needs nothing stored.
 - **Steps.** A part is cut into `ceil(words / NEW_PER_STEP)` steps (`NEW_PER_STEP` = 6), in the pack's word order and as
   evenly as possible (11 words = 6 and 5, never a step of one). A step always teaches the same new words to everyone.
   A step id is `<part id>#<index>`. About 119 steps for the first pack's 48 parts.
@@ -136,11 +137,20 @@ checked) and not yet learned back from the next local date, even before FSRS say
 review. Learned means right on two different local dates (the dates need not be consecutive and a wrong answer between
 erases nothing; only rated answers count), and it is what the first star reads.
 
+### Crossroads
+
+When a part completes the path forks (decided D4 and D5, 12 December 2026; built in #228). `crossroads` returns the
+completed part and the ways on: the line's next part first, then up to two other untouched parts of the same zone, the
+completed group's next part before other groups (with D10 it is in the same zone only from a group's third part on). There
+is no fork while a review node is pending, after a placed part, or once the next part has an answer.
+
+The choice is **not stored**. It goes to the session as `/session?part=<id>`, `buildPath` puts that part next
+(`chosenPartId`), and from its first rated answer on the history says the same. A session left before any rating leaves
+the fork as it was. The learner cannot leave a half-finished part. On screen, the completed part's sheet (`/part-done`)
+opens by itself once per run of the app and again from its stars node.
+
 **Decided, not built.** *Pacing guard (D3):* when the reviews due exceed twice the session size, "Empezar" serves a
-review-only session and the step stays where it is, so parts never open faster than FSRS can keep them fresh. *Crossroads:*
-when a part completes the path forks: the default part continues the line and up to two more are offered beside it, inside
-the open zone; ignoring the fork takes the default. Whether a fork always offers the same group's next part (D4) and
-whether the learner may leave a half-finished part (D5) are open, so the path today is the one default line.
+review-only session and the step stays where it is, so parts never open faster than FSRS can keep them fresh.
 
 ### What is stored
 
@@ -187,7 +197,7 @@ today is answered there without a rating, so it is never a shortcut to the path 
 ## Repaso: practice whenever the learner likes (decided by Lars, 28 November 2026; built 29 November 2026)
 
 What the learner sees is in `design/DESIGN.md` §14 ("Session (Aprender and Repaso)") and §9 ("Inside a group"). Repaso
-is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Home's Repaso row
+is the one practice mode, with two ways in: a group's screen ("Repasar este grupo", built first) and Inicio's Repaso tile
 (all the pack's taught words). Both plan the same way, over different words.
 
 **It never teaches.** It only asks words the learner has already been taught or checked (a word with at least one rated
@@ -216,7 +226,7 @@ answer). New words still come only from the path's next step through Aprender, s
 **Planning** (pure, in `src/core/session`, beside `planSession`): from the eligible words of the group (or the pack), at
 most 10 items, never the same word twice except as a retry. Words Aprender would ask today come first, the most likely
 forgotten first (lowest retrievability, computed in the scheduler wrapper, which stays the only place that reads the
-scheduler's numbers). The **weak words** follow, those in Aprendiendo, the same rule Home's Repaso tile counts (decided
+scheduler's numbers). The **weak words** follow, those in Aprendiendo, the same rule Inicio's Repaso tile counts (decided
 by Lars, 3 December 2026), and then the rest. Within the weak words and within the rest, the longest unseen come first
 (last answer of any kind), then the most likely forgotten, then teaching order: a practice answer moves no card, so
 without this every round of the day would ask the same words (found on the simulator, 29 November 2026). Practising a
@@ -300,11 +310,11 @@ rules, from the whole pack.
 - `src/data` (built): the migration (`review_events.run_id`, the `study_sessions` columns), saving them (an answer's
   `runId` and a session's `run`), reading finished runs, and carrying the new fields through sync and restore. The server
   migration must be applied before an app with this code syncs, since it sends and reads the new columns.
-- `src/features/contrarreloj` (built): the card on Home, the setup screen, the run screen with its three boards, and the results.
+- `src/features/contrarreloj` (built): the tile on Inicio, the setup screen, the run screen with its three boards, and the results.
   `src/app/contrarreloj` holds its route files only.
 
 **Build order (one pull request each, all merged 29 November 2026):** 1. this plan and the design section; 2. `src/core/contrarreloj` with its tests;
-3. the data (migrations, saving, sync, restore, privacy policy); 4. the card on Home, the setup screen, Sí o no on
+3. the data (migrations, saving, sync, restore, privacy policy); 4. the tile on Inicio, the setup screen, Sí o no on
 the 60-second clock and the results (the first playable version, tried on the A22); 5. Elige entre 4 and Une las
 parejas; 6. the Recarga clock; 7. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
 motion, the A22 5G at 60 fps).
