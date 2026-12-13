@@ -15,8 +15,8 @@ import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { loadPalabras } from './palabras';
-import type { GroupTile } from './palabras';
+import { loadPalabras, lyraLine } from './palabras';
+import type { GroupTile, LyraLine } from './palabras';
 import { PalabrasTop } from './palabras-top';
 import { TopicRow } from './topic-row';
 import { filterEntries } from './word-entries';
@@ -27,7 +27,8 @@ const FILTERS: readonly StateFilter[] = ['all', ...WORD_STATES];
 
 /** Where Lyra lies on her meadow (the pose brings her books and lantern) and her bubble, on the pack's grid. */
 const LYRA = { center: 120, feet: 210 };
-const BUBBLE: Piece = { art: homeArt.wordsSpeech, x: 173, y: 66 };
+// Inicio's bubble, a little narrower so it stops short of the constellation; a long topic name grows it upward.
+const BUBBLE: Piece = { art: { ...homeArt.speech, width: 160 }, x: 166, y: 66 };
 
 /** What the one list holds: the topics, or the words a search or a filter finds. */
 type Item = { kind: 'topic'; tile: GroupTile } | { kind: 'word'; entry: WordEntry; group: string | undefined };
@@ -68,6 +69,7 @@ export function WordsScreen() {
     };
   }, [palabras, listing, filter, search]);
 
+  const line: LyraLine = palabras === null ? { key: 'none' } : lyraLine(palabras);
   const filterLabel =
     filter === 'all'
       ? t('words.filterBy')
@@ -103,7 +105,7 @@ export function WordsScreen() {
 
   return (
     <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
-      {!listing && <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />}
+      {!listing && <NightHero pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
       <FlatList
         ref={list}
         data={items}

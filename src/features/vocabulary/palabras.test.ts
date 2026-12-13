@@ -2,7 +2,8 @@ import { keyState } from '@/core/keys';
 import type { PartUnlock } from '@/core/keys';
 
 import type { InstalledPack } from '../constellation/load-installed-packs';
-import { buildPalabras, learnedShare } from './palabras';
+import { buildPalabras, learnedShare, lyraLine } from './palabras';
+import type { GroupTile } from './palabras';
 import type { WordEntry } from './word-entries';
 
 const groups = [
@@ -65,9 +66,29 @@ describe('buildPalabras', () => {
     expect(closed.size).toBe(0);
   });
 
-  it('counts the learned words of every pack once', () => {
-    expect(buildPalabras([], [pack(['p1'], ['a', 'd'])]).learned).toBe(2);
+  it('adds up the learned words of the groups', () => {
+    const taught = { word: { id: 'd' }, state: 'learning', due: false, toCheck: false } as WordEntry;
+    expect(buildPalabras([taught], [pack(['p3'], [])]).learned).toBe(1);
     expect(buildPalabras([], []).learned).toBe(0);
+  });
+});
+
+describe('lyraLine', () => {
+  const tile = (title: string, learned: number, total: number) => ({ title, learned, total }) as GroupTile;
+  const line = (...tiles: GroupTile[]) =>
+    lyraLine({ tiles, learned: tiles.reduce((sum, t) => sum + t.learned, 0), total: tiles.reduce((sum, t) => sum + t.total, 0) });
+
+  it('invites a learner who has nothing yet, and cheers one who has it all', () => {
+    expect(line(tile('A', 0, 8))).toEqual({ key: 'none' });
+    expect(line(tile('A', 8, 8))).toEqual({ key: 'all' });
+  });
+
+  it('names the topic closest to done once a step or less is left of it', () => {
+    expect(line(tile('A', 14, 20), tile('B', 18, 20), tile('C', 20, 20))).toEqual({ key: 'almost', count: 2, title: 'B' });
+  });
+
+  it('counts the words otherwise, and ignores a small topic not started', () => {
+    expect(line(tile('A', 10, 30), tile('B', 0, 4))).toEqual({ key: 'started', count: 10 });
   });
 });
 

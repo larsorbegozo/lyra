@@ -254,7 +254,14 @@
     "rowLabelGroup": "{{term}}, {{translation}}, {{state}}, {{group}}",
     "filterOn": "{{label}}. Activo: {{filter}}",
     "closedMatches": "También hay coincidencias en partes cerradas.",
-    "lyra": "Explora todas las palabras",
+    "lyra": {
+      "none": "Explora todas las palabras",
+      "started_one": "Ya llevas {{count}} palabra",
+      "started_other": "Ya llevas {{count}} palabras",
+      "almost_one": "¡Casi! Te falta {{count}} en {{title}}",
+      "almost_other": "¡Casi! Te faltan {{count}} en {{title}}",
+      "all": "¡Ya las conoces todas!"
+    },
     "total_one": "{{count}} palabra",
     "total_other": "{{count}} palabras",
     "topicLabel": "{{title}}. {{words}}. {{percent}} aprendido"

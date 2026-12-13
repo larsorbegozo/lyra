@@ -1,6 +1,7 @@
 // What Palabras shows (design/DESIGN.md §14, Learn): a row per group, and the words a search or a filter may list.
 // A word of a closed part is never listed unless the learner has already studied it: it is still reviewed.
 
+import { NEW_PER_STEP } from '@/core/path';
 import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -36,7 +37,7 @@ export interface Palabras {
   groupOf: ReadonlyMap<string, string>;
   /** In the packs' order. Empty when no pack has groups. */
   tiles: GroupTile[];
-  /** Words learned in every installed pack (right on two different days, as for keys): it never goes down. */
+  /** Words learned (past New) in every group. */
   learned: number;
   /** Every word of every group, closed parts included: what `learned` is a share of. */
   total: number;
@@ -45,6 +46,24 @@ export interface Palabras {
 /** The share of `total` that is `learned`, rounded down to whole percents, so it reads 100% only when every word is learned. */
 export function learnedShare(learned: number, total: number): number {
   return total > 0 ? Math.floor((Math.min(learned, total) * 100) / total) / 100 : 0;
+}
+
+/** What Lyra says above the topics (design/DESIGN.md §14, Learn): the i18n key under `words.lyra`, and what fills it. */
+export type LyraLine =
+  | { key: 'none' | 'all' }
+  | { key: 'started'; count: number }
+  | { key: 'almost'; count: number; title: string };
+
+/**
+ * Chosen from the learner's progress, never at random: everything learned, else the topic closest to done when a step's
+ * worth of words or fewer is left, else how many words are learned.
+ */
+export function lyraLine({ tiles, learned, total }: Pick<Palabras, 'tiles' | 'learned' | 'total'>): LyraLine {
+  if (learned === 0) return { key: 'none' };
+  if (learned >= total) return { key: 'all' };
+  const left = (tile: GroupTile) => tile.total - tile.learned;
+  const [closest] = tiles.filter((tile) => tile.learned > 0 && left(tile) > 0 && left(tile) <= NEW_PER_STEP).sort((a, b) => left(a) - left(b));
+  return closest ? { key: 'almost', count: left(closest), title: closest.title } : { key: 'started', count: learned };
 }
 
 export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPack[]): Palabras {
@@ -72,7 +91,7 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
       };
     });
   });
-  const learned = new Set(packs.flatMap((pack) => [...pack.learned])).size;
+  const learned = tiles.reduce((sum, tile) => sum + tile.learned, 0);
   const total = tiles.reduce((sum, tile) => sum + tile.total, 0);
   return { entries, closed, groupOf, tiles, learned, total };
 }
