@@ -1665,12 +1665,12 @@ one, else on the summary.
 > **Pixel art (13 December 2026, decided by Lars; in milestones; the hero is built, phone check pending).** Palabras follows
 > the reference in `assets/Lyra-Palabras/` (the pack, not shipped; 428 × 704 grid). (1) Hero: Inicio's mountains and
 > constellation, Lyra in her `reading` pose (it brings her meadow, books and lantern), and her speech bubble, shared with
-> Inicio (`src/ui/night-hero.tsx`); a search or a filter hides it. (2) Title, the word total and a magnifier button that
+> Inicio (`src/ui/night-hero.tsx`); a search or a filter hides it. (2) Title and a magnifier button that
 > opens the search and the state filter; the hero stays until something is typed or filtered (Lars, 13 December 2026), and
 > closing clears them (built, phone check
 > pending). (3) Pixel topic rows: the group's pixel icon on a tile, name, words, the share of
 > its words already learned (past New; Lars, 13 December 2026) with the pixel meter, and a chevron; the tile colors take turns
-> down the list (built, phone check pending). Every row is the same height: a long name shrinks a little on its one line, and a longer one is cut. Behind the
+> down the list (built, phone check pending). Every row is the same height: a long name keeps its size and is cut with an ellipsis. Behind the
 > list the night is flat (`listSky`), the tab bar's fade included, and the hero's scenery fades into it (Lars, 13 December 2026). (4) Her bubble's line changes with progress (`lyraLine`): everything learned, else
 > the topic with a step's words or fewer left, else how many are learned, else "Explora todas las palabras" (copy approved by Lars,
 > 13 December 2026). No gems.

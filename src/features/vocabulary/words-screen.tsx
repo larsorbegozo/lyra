@@ -89,7 +89,6 @@ export function WordsScreen() {
 
   const top = (
     <PalabrasTop
-      total={palabras?.total ?? 0}
       searchShown={searchShown}
       onToggleSearch={toggleSearch}
       search={search}

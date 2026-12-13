@@ -2,7 +2,6 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
-import { ArtBackdrop } from '@/ui/art-backdrop';
 import { FilterChips } from '@/ui/filter-chips';
 import { FitText } from '@/ui/fit-text';
 import { homeArt } from '@/ui/home-art';
@@ -10,7 +9,6 @@ import { IconButton } from '@/ui/icon-button';
 import { PixelButton } from '@/ui/pixel-button';
 import { SearchField } from '@/ui/search-field';
 import { duration, exitDurationShare, space, useTheme } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
 
 import type { StateFilter } from './word-entries';
 
@@ -19,8 +17,6 @@ const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System)
 const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
 
 interface PalabrasTopProps {
-  /** Every word of every group: the pill beside the title. */
-  total: number;
   /** The search and the state filter are out, behind the magnifier. */
   searchShown: boolean;
   onToggleSearch: () => void;
@@ -35,15 +31,15 @@ interface PalabrasTopProps {
 }
 
 /**
- * The top of Palabras (design/REDESIGN-2026-12.md): the title with the number of words and the magnifier that
+ * The top of Palabras (design/REDESIGN-2026-12.md): the title and the magnifier that
  * opens the search and the state filter. It is the header of the one list, so the search keeps its focus while the list
  * under it changes from topics to words.
  */
 export function PalabrasTop(props: PalabrasTopProps) {
   const { t } = useTranslation();
-  const { size, text } = useTheme();
+  const { text } = useTheme();
   const { filter, filtersShown, searchShown } = props;
-  const { book, wordsTotal, wordsSearch } = homeArt;
+  const { book, wordsSearch } = homeArt;
   return (
     <View style={styles.top}>
       <View style={styles.titleRow}>
@@ -53,12 +49,6 @@ export function PalabrasTop(props: PalabrasTopProps) {
             {t('words.title')}
           </FitText>
         </View>
-        <ArtBackdrop source={wordsTotal.source} style={{ height: wordsTotal.height }} contentStyle={styles.total}>
-          <Image source={book.source} style={{ width: size.iconMd, height: size.iconMd }} />
-          <ThemedText variant="speech" maxFontSizeMultiplier={1.3}>
-            {t('words.total', { count: props.total })}
-          </ThemedText>
-        </ArtBackdrop>
         <PixelButton
           icon={wordsSearch}
           accessibilityLabel={searchShown ? t('words.closeSearch') : t('words.openSearch')}
@@ -98,13 +88,6 @@ const styles = StyleSheet.create({
   top: { gap: space.s4, paddingTop: space.s3, paddingBottom: space.s4 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   title: { flex: 1 },
-  total: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.s2,
-    paddingHorizontal: space.s3,
-  },
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   search: { flex: 1 },
 });
