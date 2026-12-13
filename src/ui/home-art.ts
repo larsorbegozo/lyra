@@ -34,11 +34,16 @@ export const GRID_WIDTH = 428;
 
 const art = (source: number, width: number, height: number) => ({ source, width, height });
 
+/** A piece of pixel art with its size at 1×. */
+export type Art = ReturnType<typeof art>;
+
 export const homeArt = {
   mountains: art(mountains, 428, 196),
   constellationLight: art(constellationLight, 72, 74),
   constellation: art(constellation, 72, 74),
   speech: art(speech, 184, 70),
+  /** Palabras' own bubble (assets/words/); the rest of its hero is Inicio's art. */
+  wordsSpeech: art(wordsSpeech, 122, 68),
   sparkles: art(sparkles, 16, 15),
   avatarRim: art(avatarRim, 54, 54),
   chevron: art(chevron, 14, 8),
@@ -62,9 +67,4 @@ export const homeArt = {
   panelTop: art(panelTop, 414, 54),
   panelMiddle: art(panelMiddle, 414, 1),
   panelBottom: art(panelBottom, 414, 22),
-};
-
-/** The speech bubble of Palabras' hero (assets/words/, from the Palabras pack). The rest of its hero is Inicio's art. */
-export const wordsArt = {
-  speech: art(wordsSpeech, 122, 68),
 };

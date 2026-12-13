@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ArtBackdrop } from '@/ui/art-backdrop';
 import { GRID_WIDTH, homeArt } from '@/ui/home-art';
+import type { Art } from '@/ui/home-art';
 import { MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
 import { nightScene, size, space } from '@/ui/theme';
@@ -17,11 +18,6 @@ const SKY: readonly Piece[] = [
   { art: homeArt.constellation, x: 328, y: 67 },
 ];
 
-interface Art {
-  source: number;
-  width: number;
-  height: number;
-}
 /** A piece of art at its top left corner on the grid. */
 export interface Piece {
   art: Art;
