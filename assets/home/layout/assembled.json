@@ -1,0 +1,199 @@
+{
+  "header-scene": {
+    "width": 428,
+    "height": 196,
+    "layers": [
+      {
+        "asset": "hero/mountains",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "effects/constellation-light",
+        "x": 328,
+        "y": 67
+      },
+      {
+        "asset": "hero/constellation",
+        "x": 328,
+        "y": 67
+      },
+      {
+        "asset": "hero/grass",
+        "x": 4,
+        "y": 166
+      },
+      {
+        "asset": "effects/lantern-light",
+        "x": 83,
+        "y": 124
+      },
+      {
+        "asset": "hero/embers",
+        "x": 97,
+        "y": 132
+      },
+      {
+        "asset": "hero/lantern",
+        "x": 103,
+        "y": 139
+      }
+    ]
+  },
+  "course-scene": {
+    "width": 414,
+    "height": 366,
+    "layers": [
+      {
+        "asset": "map/valley",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "effects/star-field-light",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "map/stars",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "effects/route-light",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "map/route",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "map/route-sparks",
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "greetings-button": {
+    "width": 94,
+    "height": 94,
+    "layers": [
+      {
+        "asset": "effects/amber-halo",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "asset": "lessons/current",
+        "x": 16,
+        "y": 16
+      },
+      {
+        "asset": "lessons/greetings",
+        "x": 31,
+        "y": 31
+      },
+      {
+        "asset": "effects/rays",
+        "x": 69,
+        "y": 7
+      }
+    ]
+  },
+  "introductions-button": {
+    "width": 94,
+    "height": 94,
+    "layers": [
+      {
+        "asset": "effects/violet-halo",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "asset": "lessons/available",
+        "x": 19,
+        "y": 19
+      },
+      {
+        "asset": "lessons/introductions",
+        "x": 31,
+        "y": 31
+      },
+      {
+        "asset": "lessons/check",
+        "x": 58,
+        "y": 14
+      }
+    ]
+  },
+  "food-button": {
+    "width": 94,
+    "height": 94,
+    "layers": [
+      {
+        "asset": "effects/violet-halo",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "asset": "lessons/available",
+        "x": 19,
+        "y": 19
+      },
+      {
+        "asset": "lessons/food",
+        "x": 31,
+        "y": 31
+      },
+      {
+        "asset": "lessons/check",
+        "x": 58,
+        "y": 14
+      }
+    ]
+  },
+  "animals-button": {
+    "width": 94,
+    "height": 94,
+    "layers": [
+      {
+        "asset": "effects/violet-halo",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "asset": "lessons/available",
+        "x": 19,
+        "y": 19
+      },
+      {
+        "asset": "lessons/animals",
+        "x": 31,
+        "y": 31
+      },
+      {
+        "asset": "lessons/check",
+        "x": 58,
+        "y": 14
+      }
+    ]
+  },
+  "lock-button": {
+    "width": 94,
+    "height": 94,
+    "layers": [
+      {
+        "asset": "lessons/locked",
+        "x": 21,
+        "y": 21
+      },
+      {
+        "asset": "lessons/lock",
+        "x": 31,
+        "y": 31
+      }
+    ]
+  }
+}

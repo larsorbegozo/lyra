@@ -32,6 +32,8 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Fonts Bricolage Grotesque and Figtree | `assets/fonts/` | SIL Open Font License (the `*-OFL.txt` files next to them) |
 | Interface icons | `assets/icons/LICENSE.md` | Drawn for Lyra, no third-party artwork |
 | Mascot (when the art exists) | `assets/mascot/LICENSE.md` | Ownership note by Lars |
+| Font Nunito Bold (pixel-art Inicio) | `assets/fonts/Nunito-Bold.ttf`, https://github.com/googlefonts/nunito | SIL Open Font License (`Nunito-OFL.txt`) |
+| Pixel art of Inicio | `assets/home/` | Made by Lars for Lyra (13 December 2026): scenery with ChatGPT (OpenAI) image generation, the other pieces drawn on a pixel grid; no third-party artwork |
 | Padlock animation | `assets/padlock/LICENSE.md` | Made with Claude (Anthropic) for Lyra, no third-party artwork |
 
 ## Sources we allow, and how

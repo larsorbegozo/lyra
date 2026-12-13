@@ -171,7 +171,9 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
-optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship; another family or weight is a change to this file.
+optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio (§14; decided by Lars,
+13 December 2026; `assets/fonts/Nunito-Bold.ttf`, not loaded until that screen uses it). Another family or weight is a
+change to this file.
 
 ### Scale
 
@@ -754,6 +756,9 @@ largest-font and long-text states.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
+- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/`, drawn with React
+  Native's `Image`, are allowed for the night scenes of the redesign (scenery, props, node frames, the pixel meter and its
+  halos). Lines drawn from data (the path), topic icons and anything that takes theme colors are still Skia.
 - `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
 
 ## 13. Navigation
@@ -1036,6 +1041,26 @@ Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "
   a first session, never before (no empty placeholder). Today's goal is a line in Inicio's zone card.
 - **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
+
+#### Pixel-art Inicio (decided by Lars, 13 December 2026; not built)
+
+Target: `design/redesign/inicio.webp`, as close as possible. Art in `assets/home/` (a trimmed copy of the pack; its
+layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of the pieces and the path's curves).
+
+- **Scale:** the grid is scaled uniformly to the screen width (about 0.9 on the A22). A taller screen gives the extra
+  height to the course panel (`scenery/tall-valley`). Pixel art at a non-integer scale can look uneven or soft: check on
+  the phone before building on it.
+- **Header and scene:** mountains, grass, lantern and constellation; avatar with rim, name with chevron, **streak only**
+  (no gems or balance); Lyra on the ledge with a speech bubble. All text is i18n and Nunito Bold, its colors theme tokens.
+- **Course panel:** fixed in place, showing the zone in view: book, zone name, "n / m partes" and the pixel meter.
+- **Path:** scrolls **inside** the panel over the valley, one winding Skia line through round pixel nodes: current (amber
+  glow and rays), done (check), not reached yet (padlock). 🔒 Nothing locks: the padlock is only the look; tapping any
+  node still opens it. Review nodes use the same circle; the crossroads stays as today.
+- **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
+  become two icon buttons (48dp, labelled) in a corner of the screen.
+- **Open, to confirm before building the header:** where the language switch lives (proposed: behind the name's chevron)
+  and whether the gear opens Perfil until Ajustes has its own screen. Today's goal and the placement offer have no place
+  in the mockup either.
 
 ### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
 
