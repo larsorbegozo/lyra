@@ -1,4 +1,3 @@
-import { slotsOf } from './camino-model';
 import type { CaminoSlice } from './camino-model';
 import { sliceHeight } from './camino-geometry';
 
@@ -16,7 +15,7 @@ export interface CaminoLayout {
 
 export function layoutCamino(slices: readonly CaminoSlice[], header: number): CaminoLayout {
   const items = [...slices].reverse();
-  const heights = items.map((slice) => sliceHeight(slotsOf(slice)));
+  const heights = items.map((slice) => sliceHeight(slice.tiles.length));
   const offsets: number[] = [];
   let y = header;
   for (const height of heights) {

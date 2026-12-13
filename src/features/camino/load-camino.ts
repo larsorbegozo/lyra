@@ -33,8 +33,8 @@ async function loadPath(db: SqlDatabase) {
 export async function loadCamino(db: SqlDatabase): Promise<(Camino & { forkFrom: string | null }) | null> {
   const path = await loadPath(db);
   if (path === null) return null;
-  const { nodes, done, placed, parts, levels, fork } = path;
-  return { ...buildCamino(nodes, done, placed, parts, levels, ZONE_COUNT), forkFrom: fork?.completedPartId ?? null };
+  const { nodes, done, placed, parts, fork } = path;
+  return { ...buildCamino(nodes, done, placed, parts, ZONE_COUNT), forkFrom: fork?.completedPartId ?? null };
 }
 
 export interface PartDone {

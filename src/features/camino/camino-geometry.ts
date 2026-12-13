@@ -5,7 +5,7 @@
 /** Diameter of a node, in dp: a finger fits (🔒 48dp), and the next one is the target of "Empezar". */
 export const NODE = 64;
 /** Height of one slot: a node and the label under it. */
-export const PITCH = 84;
+export const PITCH = 96;
 /** What a slice's canvas draws above its slice (the line up to the next slice's node, the halo) and below it. */
 export const ABOVE = PITCH;
 export const BELOW = 24;
@@ -18,15 +18,16 @@ export const sliceHeight = (slots: number): number => slots * PITCH;
 /**
  * The reference image's route (assets/home/layout/course.json), repeating every six nodes, read from the top down. `x` is
  * where a node sits, as a share of the width; `curve` is the line from it to the node below, as cubic control points: a
- * share of the width, then a share of the way down to that node. The last curve is ours, to close the loop.
+ * share of the width, then a share of the way down to that node. The last two curves are ours: they close the loop and
+ * keep every node well to the side of the one below, so a name never lands on it.
  */
 const ROUTE = [
   { x: 0.365, curve: [0.471, 0.16, 0.645, -0.25, 0.7, 1] },
   { x: 0.7, curve: [0.604, 0.69, 0.507, 0.64, 0.362, 0.74, 0.304, 0.78, 0.258, 0.83, 0.222, 1] },
   { x: 0.222, curve: [0.176, 0.17, 0.077, 0.29, 0.094, 0.85, 0.121, 1.25, 0.316, 1.12, 0.464, 1] },
   { x: 0.464, curve: [0.597, 0.24, 0.667, 0.17, 0.72, 1] },
-  { x: 0.72, curve: [0.597, 1, 0.473, 0.59, 0.353, 1] },
-  { x: 0.353, curve: [0.25, 0.25, 0.1, 0.4, 0.15, 0.75, 0.18, 1, 0.28, 1, 0.365, 1] },
+  { x: 0.72, curve: [0.57, 1, 0.33, 0.55, 0.15, 1] },
+  { x: 0.15, curve: [0.04, 0.35, 0.12, 1, 0.365, 1] },
 ];
 
 /** The path counts nodes going up and the route going down. */

@@ -9,17 +9,9 @@ import { nightScene, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoLive } from './camino-live';
-import { slotsOf } from './camino-model';
 import type { CaminoSlice } from './camino-model';
 import type { NodeArt } from './node-art';
-import { PartStars } from './part-stars';
 import { ABOVE, BELOW, LINE, NODE, connectorPath, nodePosition, sliceHeight } from './camino-geometry';
-
-interface Colors {
-  ink: string;
-  star: string;
-  unlit: string;
-}
 
 /** How much of its own color a node not reached yet keeps, over the night behind it. */
 const LOCKED = 0.45;
@@ -46,8 +38,8 @@ function Locked({ art, cx, cy, children }: { art: NodeArt; cx: number; cy: numbe
   );
 }
 
-function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
-  const slots = slotsOf(slice);
+function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, ink: string) {
+  const slots = slice.tiles.length;
   const lines = [];
   for (let j = slots - 1; j >= 0; j--) {
     lines.push(connectorPath(slice.start + j, nodePosition(slice.start, slots, j, width), nodePosition(slice.start, slots, j + 1, width), width));
@@ -61,18 +53,7 @@ function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
   ];
   for (let j = slots - 1; j >= 0; j--) {
     const at = nodePosition(slice.start, slots, j, width);
-    const tile = slice.tiles[j];
-    if (tile === undefined) {
-      // The end of a part: its stars, unlit until the part is completed.
-      const earned = slice.completed && !slice.placed;
-      drawn.push(
-        <Group key="stars">
-          {earned ? <Art image={art.available} {...at} side={SIZE.available} /> : <Locked art={art} {...at} />}
-          <PartStars cx={at.cx} cy={at.cy} count={earned ? slice.stars : 0} lit={c.star} unlit={c.unlit} />
-        </Group>,
-      );
-      continue;
-    }
+    const tile = slice.tiles[j]!;
     const done = tile.status === 'done';
     const now = tile.status === 'next';
     if (tile.status === 'todo') {
@@ -89,7 +70,7 @@ function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, c: Colors) {
         <Art image={now ? art.amberHalo : art.violetHalo} {...at} side={now ? SIZE.amberHalo : SIZE.violetHalo} />
         <Art image={art[body]} {...at} side={SIZE[body]} />
         <Group transform={[{ translateX: at.cx - ICON / 2 }, { translateY: at.cy - ICON / 2 }]}>
-          <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={c.ink} side={ICON} />
+          <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={ink} side={ICON} />
         </Group>
         {done ? <Art image={art.check} cx={at.cx + NODE / 2 - 6} cy={at.cy - NODE / 2 + 6} side={SIZE.check} /> : null}
       </Group>,
@@ -105,8 +86,6 @@ interface CaminoSliceProps {
   /** Whether the halo of the next step moves (not with reduce motion). */
   animate: boolean;
   onStart: () => void;
-  /** Opens the gift of a completed part. */
-  onOpenPart: (partId: string) => void;
 }
 
 /**
@@ -114,12 +93,11 @@ interface CaminoSliceProps {
  * the slices, so scrolling moves finished pictures. What moves (the halo of the next step) is a second, small canvas,
  * only in the slice that has the next step.
  */
-export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art, animate, onStart, onOpenPart }: CaminoSliceProps) {
+export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art, animate, onStart }: CaminoSliceProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const slots = slotsOf(slice);
+  const slots = slice.tiles.length;
   const height = sliceHeight(slots);
-  const palette: Colors = { ink: colors.starlight, star: colors.star, unlit: colors.textMuted };
   const nextIndex = slice.tiles.findIndex((tile) => tile.status === 'next');
   const next = slice.hasNext ? nodePosition(slice.start, slots, nextIndex, width) : null;
   const title = slice.kind === 'review' ? t('camino.reviewTitle') : t('camino.partTitle', { group: slice.groupTitle, number: slice.number });
@@ -131,16 +109,13 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
           number: slice.number,
           done: slice.tiles.filter((tile) => tile.status === 'done').length,
           count: slice.tiles.length,
-          stars: slice.stars,
         });
   const first = nodePosition(slice.start, slots, 0, width);
-  // A completed part's stars node opens its gift. It is its own button, so the slice is not one element then.
-  const gift = slice.completed && !slice.placed ? nodePosition(slice.start, slots, slice.tiles.length, width) : null;
   return (
-    <View style={{ height }} accessible={!slice.hasNext && gift === null} accessibilityLabel={label}>
+    <View style={{ height }} accessible={!slice.hasNext} accessibilityLabel={label}>
       <Canvas style={{ position: 'absolute', top: -ABOVE, left: 0, width, height: height + ABOVE + BELOW }} pointerEvents="none">
         <Group transform={[{ translateY: ABOVE }]}>
-          {nodesOf(slice, width, art, palette)}
+          {nodesOf(slice, width, art, colors.starlight)}
         </Group>
       </Canvas>
       {next !== null ? <CaminoLive cx={next.cx} cy={next.cy} width={width} height={height} animate={animate} /> : null}
@@ -149,7 +124,7 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
         numberOfLines={2}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[styles.title, { left: first.cx - NODE, top: first.cy + NODE / 2 + space.s3, color: colors.starlight }]}
+        style={[styles.title, { left: Math.max(0, first.cx - NODE), top: first.cy + NODE / 2 + space.s3, color: colors.starlight }]}
       >
         {title}
       </ThemedText>
@@ -161,14 +136,6 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
             slice.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: nextIndex + 1, steps: slice.tiles.length })
           }
           style={{ position: 'absolute', left: next.cx - NODE / 2, top: next.cy - NODE / 2, width: NODE, height: NODE }}
-        />
-      ) : null}
-      {gift !== null ? (
-        <Pressable
-          onPress={() => onOpenPart(slice.id)}
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          style={{ position: 'absolute', left: gift.cx - NODE / 2, top: gift.cy - NODE / 2, width: NODE, height: NODE }}
         />
       ) : null}
       {slice.placed ? (
