@@ -4,7 +4,18 @@ import * as SplashScreen from 'expo-splash-screen';
 import { duration } from '@/ui/theme';
 
 import { revealApp } from './splash';
-import { INTRO_MS, introSide, SplashIntro } from './splash-intro';
+import { INTRO_MS, SplashIntro } from './splash-intro';
+
+const mockStartAnimating = jest.fn();
+jest.mock('expo-image', () => {
+  const { useImperativeHandle } = jest.requireActual('react');
+  return {
+    Image: ({ ref }: { ref: unknown }) => {
+      useImperativeHandle(ref, () => ({ startAnimating: mockStartAnimating }));
+      return null;
+    },
+  };
+});
 
 // The splash module remembers that the app was revealed, as it does for the whole life of the app, so these tests are
 // one cold start told in order.
@@ -33,6 +44,8 @@ describe('SplashIntro', () => {
     await render(<SplashIntro />);
     await act(() => revealApp());
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
+    await act(() => jest.advanceTimersByTime(duration.fast));
+    expect(mockStartAnimating).toHaveBeenCalledTimes(1);
     await act(() => jest.advanceTimersByTime(LONG_ENOUGH_MS));
     expect(cover()).toBeNull();
   });
@@ -44,28 +57,23 @@ describe('SplashIntro', () => {
   });
 });
 
-describe('introSide', () => {
-  it('is 432dp on a screen wide and tall enough', () => {
-    expect(introSide(700, 956)).toBe(432);
-  });
-
-  it('leaves a margin on a narrower phone, so her Z\'s are not near the edge', () => {
-    expect(introSide(360, 800)).toBeCloseTo(234);
-  });
-
-  it('shrinks with the height when the phone is turned on its side', () => {
-    expect(introSide(800, 360)).toBeCloseTo(234);
-  });
-});
-
-describe('importing the splash module', () => {
-  it('does not touch Skia, which the server export does not have', () => {
-    const { Skia } = jest.requireMock('@shopify/react-native-skia');
-    const make = jest.spyOn(Skia.Skottie, 'Make');
-    jest.isolateModules(() => {
-      jest.requireActual('./splash-intro');
-    });
-    expect(make).not.toHaveBeenCalled();
-    make.mockRestore();
+describe('lyra-splash.webp', () => {
+  it('lasts as long as the splash waits for it', () => {
+    // Typed by hand, as in tooling: the app's code has no Node types.
+    const { readFileSync } = jest.requireActual('node:fs') as {
+      readFileSync: (path: string) => {
+        length: number;
+        toString: (encoding: 'ascii', start: number, end: number) => string;
+        readUInt32LE: (offset: number) => number;
+        readUIntLE: (offset: number, bytes: number) => number;
+      };
+    };
+    const file = readFileSync('assets/images/lyra-splash.webp');
+    let total = 0;
+    // A WebP is a 12-byte header and then chunks; each ANMF chunk is a frame, with its duration 12 bytes into its data.
+    for (let at = 12; at < file.length; at += 8 + file.readUInt32LE(at + 4) + (file.readUInt32LE(at + 4) % 2)) {
+      if (file.toString('ascii', at, at + 4) === 'ANMF') total += file.readUIntLE(at + 20, 3);
+    }
+    expect(total).toBe(INTRO_MS);
   });
 });
