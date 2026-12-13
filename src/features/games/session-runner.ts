@@ -17,7 +17,7 @@ import { saveStudySession } from '@/data/study-session-repository';
  * Repaso: the words already taught, of one word group or, with null, of all of them; empty when none is taught
  * (docs/ARCHITECTURE.md, Repaso).
  */
-export type SessionPlan = { kind: 'aprender'; size?: number } | { kind: 'repaso'; groupId: string | null };
+export type SessionPlan = { kind: 'aprender'; size?: number; partId?: string } | { kind: 'repaso'; groupId: string | null };
 
 export interface SessionRunner {
   /** Plans the session right now. */
@@ -40,9 +40,9 @@ export interface SessionRunner {
 
 /**
  * The items of the next Aprender session, as `begin()` will plan them. Home uses it to say what the session holds, so
- * the card and the session can never disagree.
+ * the card and the session can never disagree. `partId` is the part picked at a crossroads.
  */
-export async function planNextSession(db: SqlDatabase, now: Date, size?: number): Promise<SessionItem[]> {
+export async function planNextSession(db: SqlDatabase, now: Date, size?: number, partId?: string): Promise<SessionItem[]> {
   const items = size ?? (await loadSessionSize(db));
   // When the path's next node is a review, Aprender teaches nothing: it is a Repaso of the words that node's parts taught.
   const reviewWordIds = await loadReviewNodeWordIds(db);
@@ -51,7 +51,7 @@ export async function planNextSession(db: SqlDatabase, now: Date, size?: number)
     const taught = (await loadTaughtWords(db, now, null)).filter(({ wordId }) => inReview.has(wordId));
     return repasoOf(taught, await createScheduler(), now, items);
   }
-  return planSession(await loadSessionCandidates(db, now, items), items);
+  return planSession(await loadSessionCandidates(db, now, items, partId), items);
 }
 
 /**
@@ -82,7 +82,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
   const planItems = async (plan: SessionPlan, at: Date): Promise<SessionItem[]> => {
-    if (plan.kind === 'aprender') return planNextSession(db, at, plan.size);
+    if (plan.kind === 'aprender') return planNextSession(db, at, plan.size, plan.partId);
     return repasoOf(await loadTaughtWords(db, at, plan.groupId), scheduler, at, REPASO_SIZE);
   };
   return {
