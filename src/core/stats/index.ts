@@ -4,7 +4,6 @@ export {
   countByState,
   DAILY_GOALS,
   DEFAULT_DAILY_GOAL,
-  flameLevel,
   retention,
   STREAK_MILESTONES,
   streakMoment,
@@ -13,4 +12,4 @@ export {
   weekActivity,
   weekOf,
 } from './stats';
-export type { DailyGoal, FlameLevel, Share, StreakMilestone, StreakMoment, Streaks, DayActivity, WeekDay } from './stats';
+export type { DailyGoal, Share, StreakMilestone, StreakMoment, Streaks, DayActivity, WeekDay } from './stats';

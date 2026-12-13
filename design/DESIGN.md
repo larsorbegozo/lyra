@@ -551,7 +551,7 @@ never a part a currency opens. **Not verified on the A22:** a long scroll, the c
 
 **The gift of a part** is a `BottomSheet` over Inicio: "¡Parte completada!", the part's name and stars, then, at a
 crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
-The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
+Lyra rests over the title (`2-resting`, 200dp; 13 December 2026). The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
 
 **Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
 (§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
@@ -634,7 +634,8 @@ is ready, and nothing waits on it.
   generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
   `:out` segments, so a change of pose is a cut (`tooling/mascot/` built the older art and would overwrite this one); `sad` is stood in for by `idle` and `surprised` by `celebrating` until
   drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
-  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026).
+  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026). The same day the blue-grey `Ground shadow` layers of the first poses (idle to sleepy) were taken out of
+  `Lyra.json`, as was the shadow of the pack's `1-celebrating` (asked by Lars); a new export brings them back.
 
 ## 11. Components
 
@@ -739,7 +740,7 @@ largest-font and long-text states.
   todavía no", then the button role. At the largest font it grows taller, never cuts the number.
 - **WeekStrip (27 November 2026):** the current week, Monday to Sunday, as seven columns of a 24dp mark over the
   weekday's initial (`caption`, `textMuted`, `Intl.DateTimeFormat` with `weekday: 'narrow'` in the interface language, so
-  it is never written by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
+  it is never written by hand). The streak screen has its own `WeekPanel` with pixel-art flames (§14). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
   today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
   The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
 - **TimeStepper (27 November 2026):** a time of day picked in steps of 15 minutes: a `chevronLeft` and a `chevronRight`
@@ -1628,28 +1629,28 @@ It was a night screen with one star per group, reached from Home. Palabras (§14
 **Up to three screens in a row (decided with Lars, 2 December 2026; sketches "1. Racha" and "2. Resumen"):** the streak,
 the missions and the summary. The first two only come when there is something to say; the last always does.
 
+**The look (13 December 2026, Lars's mockup).** The streak, missions and summary screens share one look (`NightScreen`
+look `results`): the games' Nunito palette with a solid violet button (`resultsTheme`), a sky that runs from the mountains'
+top color to violet (measured on the mockup; the mountains' base fades into it), and a tall forest (`Lyra-Motion-V1-Forest`, 1170 × 624) swaying along the bottom, behind the content and buttons. Each starts with `ResultsHero`: the title between two
+four-pointed stars, then a 256dp pixel-art Lyra over the mountains with the moon at her left. Cream cards (`paper`) with a
+lilac lip carry what was won. Everything in motion is from `Lyra-Motion-V1` (`MotionSprite`): the icons draw themselves
+once (the flame keeps burning), and reduce motion or slow frames show their PNGs (§6). The mountains' loop (1284×588,
+60 frames) is the heaviest; the A22 decides whether it stays. Contrarreloj's results keep their own screen.
+
 **1. The streak screen.** Only on the **first finished session of a local day** (`DayResult.firstOfDay`: no
 `study_sessions` row of that date before it; onboarding's first session included). Later sessions the same day go
 straight on. A night screen (§2) that fades in over the games:
 
-- The streak's **flame** on a 240dp canvas, drawn in Skia (`StreakFlame`), alive: it flickers (a slow scale of 3.5% on a
-  2.6 s loop). It grows with the streak (`flameLevel`, `FLAME_FROM` in `src/core/stats`): **1 to 6 days** one flame (the
-  first days smaller: 62% on day 1 to 2 and 82% to day 6); **7 to 29** with sparks rising and fading from it; **30 to
-  99** and a thin halo ring pulsing; **100 or more** a second small flame at its left and a second, wider ring. On a
-  **milestone** (7, 30, 100, 365) sparks also burst out from its heart once as the screen appears.
-- **Lyra's head** (`MascotSlot` `lg`, `avatar`) at the flame's lower right (decided with Lars, 8 December 2026; sketch "A ·
-  La llama y Lyra al lado"; built, OK on the A22). The flame stays the centerpiece. Her pose follows the day
-  (`STREAK_POSE`): `curious` on a first day, `celebrating` on a milestone, `happy` otherwise, a restart included (§10:
-  never sad at the learner).
-- Under it the **days**, big (`wordHero`), and "días de racha" in `heading`. The day before shows first and today's count
-  pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count. The week's `WeekStrip` (§11) under that.
-- A line under the week, in quotes as something she says, for what has one of its own: a first day, a restart (naming
-  the best streak) or a milestone (copy §8). An ordinary day has none: the number says it. Neutral, never guilt (§1, principle 7): no loss is
-  ever shown here, only a day that counts.
+- Title "¡Sigue así!". Lyra is `2-happy`, or `1-celebrating` on a milestone (7, 30, 100, 365). A restart is as happy
+  as any other day (§10: never sad at the learner).
+- The pack's **flame** (48dp) beside the **days** in `wordHero` gold, and "días de racha" in `heading`. The day before
+  shows first and today's count pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count.
+- One line: the one of its own for a first day, a restart (naming the best streak) or a milestone (copy §8), else
+  "Mañana puedes sumar otro día." Never guilt (§1, principle 7): no loss is ever shown here.
+- The week (`WeekPanel`, §11) in a panel: today's column framed in gold with its flame burning, other counted days
+  still, days without a session, gone by or to come, at 30%.
 - **The reminder offer** (below) sits under the week, once. "Seguir" is the one `primary` button, pinned at the bottom.
-- Reduce motion: one still flame, no sparks, the final count at once. The flame and sparks are ambient animation (§6):
-  they stop and show the still flame if frames average over 22 ms (the shared watchdog), as she does. The only haptic is
-  the existing "session complete" one, or "milestone" on a milestone day (§7).
+- The only haptic is the existing "session complete" one, or "milestone" on a milestone day (§7).
 - A screen reader hears one sentence: "Racha de 4 días. Esta semana: lunes, martes, miércoles, jueves".
 
 **2. The missions screen.** Whenever the session **completed** a daily or weekly quest or unlocked an achievement (the
@@ -1658,31 +1659,27 @@ only the first of the day, since a quest can be completed by a later one. So the
 history, its cards are worked out in the background once per run of the app, from Home or the session, a few answers
 at a time between frames (`warmQuestHistory`), and the calculation reuses them. A night screen:
 
-- A **medal** 160dp (`CompletionMedal`) draws itself once: a gold ring, then a check for quests or a four-pointed gold star
-  when an achievement was unlocked, then a few sparks. With reduce motion it is the finished medal.
-- A `title` heading by what was completed: "Misión cumplida" / "Misiones cumplidas", "Logro desbloqueado" / "Logros
-  desbloqueados", or "Misiones y logros" when both.
-- One card for each (`surface`, `radiusLg`): its kind in `caption` `starText` ("Misión diaria", "Misión semanal", "Logro")
-  and its title in `bodyStrong`. They come in one after another (140 ms apart, after the medal has drawn). **A day's quest
-  also has its bar** ("15 / 20" with a `ProgressBar`): it shows how far the quest was when the session began and fills to
-  complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
+- Title "Misiones y logros", Lyra `2-achievement`, then "¡Lo lograste!" in gold and how many were completed
+  ("Completaste 2 misiones y 1 logro.").
+- One cream card for each, coming in one after another (120 ms apart, after 0.5 s): a 40dp icon (book for a day's quest,
+  dumbbell for a week's, flame for a streak achievement, trophy for the rest), the kind, the title, and a check at the
+  right that draws itself. **A day's quest also has its bar** (green, "15 / 20"): it shows how far the quest was when the
+  session began and fills to
+complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
   achievement have no bar. Progress that did not complete anything is not shown here.
 - "Seguir", pinned. Nothing completed, no screen.
 
-**3. The summary (redesigned with Lars, 8 December 2026; sketch "D · Mezcla"; built, phone check pending).** A night
-screen (§2), **always**, with the buttons pinned at the bottom. It replaces the page with tiles and the part's
-constellation (2 December 2026): the constellation is not on the results any more. From the top, leaving out what is zero
-or absent (the day's goal is not repeated here, and when reviews come back is not shown):
+**3. The summary (redesigned 13 December 2026, Lars's mockup; built, phone check pending).** **Always**, with the buttons
+pinned at the bottom. From the top, leaving out what is zero or absent:
 
+- **The verdict** as the title: "¡Impecable!" when every first attempt was right, "¡Buen esfuerzo!" under 60%, else
+  "¡Bien hecho!" (fewer than 3 words are not judged). Lyra is `2-reading`, or `2-love` while the reminder is offered.
 - The session's name in `label` ("Sesión completa", "Repaso completo"), and a Repaso's practice note under it.
-- **The gain, giant:** "+5" in `giantNumber` with Lyra's head (`MascotSlot` `lg`, `avatar`) just past its lower right corner so she barely covers it,
-  and what it counts right under the number in `heading`: the new words, or the words that moved up when none are new. With neither, she is alone.
-- **Her verdict** as the heading in `display` (gold, `starText`, when every first attempt was right), and one of three
-  lines in quotes. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
-  sad (§10). Anything else: "¡Bien hecho!", celebrating. With fewer than 3 words, flawless and tough are not judged.
-- **Stat cards** right under her line (the block is centered, not pushed down to the buttons), side by side, one under the other at large text: a name on a band of the card's color and its number.
-  "Aciertos" first (`correct`: the share of words right at the first attempt, rounded down, so 100% means none missed;
-  asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card). The "Llave" card, the line "Why a key has not come" and the card of a key earned left with the keys (10 to 11 December 2026).
+- **The gain:** "+5" in `wordHero` gold and what it counts in `heading`: the new words, or the words that moved up when
+  none are new.
+- **Stat cards**, side by side, one under the other at large text: an icon, the number and its name. "Aciertos" (target;
+  the share of words right at the first attempt, rounded down) and "Subieron de nivel" (stairs; only when the new words
+  took the big number).
 - The reminder offer when no streak screen carried it.
 - **Buttons**, pinned in a row, **large** (64dp, `bodyStrong` type, the colors unchanged): "Otra sesión" (`secondary`;
   "Repasar otra vez" after a Repaso) and "Listo" (`primary`); a guided session (onboarding's first) has one, "Seguir".

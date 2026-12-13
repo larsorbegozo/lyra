@@ -66,7 +66,7 @@ function PlacementTest({ onBack, onFromZero, onPlaced, onContinue }: PlacementSc
 
   if (state.kind === 'asking') {
     return (
-      <NightScreen seed="placement" game>
+      <NightScreen seed="placement" look="game">
         <Question state={state} onAnswer={answer} onClose={onBack} />
       </NightScreen>
     );

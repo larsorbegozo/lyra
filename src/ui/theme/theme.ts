@@ -1,6 +1,6 @@
 import type { ViewStyle } from 'react-native';
 
-import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette } from './colors';
+import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, resultsPalette, resultsRaised } from './colors';
 import type { CategoryColor, CategoryColorKey, ColorScheme, Palette, Raised } from './colors';
 import { duration, ease, spring } from './motion';
 import { elevationStyle, radius, size, space } from './layout';
@@ -19,7 +19,7 @@ export interface Theme {
   spring: typeof spring;
   elevation: Record<0 | 1 | 2, ReturnType<typeof elevationStyle>>;
   /** The raised pixel buttons of the games; null everywhere else, where buttons stay flat. */
-  raised: Record<keyof typeof gameRaised, ViewStyle> | null;
+  raised: (Record<keyof typeof gameRaised, ViewStyle> & { secondary?: ViewStyle }) | null;
 }
 
 function createTheme(scheme: ColorScheme, colors: Palette, category: Theme['category']): Theme {
@@ -55,15 +55,24 @@ const raisedStyle = ({ face, edge, lip }: Raised): ViewStyle => ({
   boxShadow: `0px 3px 0px 0px ${lip}, 0px 4px 0px 0px ${edge}, 0px 6px 0px 0px ${gameRaisedShade}`,
 });
 
+const gameFaces = {
+  primary: raisedStyle(gameRaised.primary),
+  idle: raisedStyle(gameRaised.idle),
+  selected: raisedStyle(gameRaised.selected),
+  correct: raisedStyle(gameRaised.correct),
+  wrong: raisedStyle(gameRaised.wrong),
+  panel: raisedStyle(gameRaised.panel),
+};
+
 export const gameTheme: Theme = {
   ...createTheme('dark', gamePalette, darkCategoryColors),
   text: gameTextStyles,
-  raised: {
-    primary: raisedStyle(gameRaised.primary),
-    idle: raisedStyle(gameRaised.idle),
-    selected: raisedStyle(gameRaised.selected),
-    correct: raisedStyle(gameRaised.correct),
-    wrong: raisedStyle(gameRaised.wrong),
-    panel: raisedStyle(gameRaised.panel),
-  },
+  raised: gameFaces,
+};
+
+/** The games' look on the screens after a session, with their own button faces. */
+export const resultsTheme: Theme = {
+  ...gameTheme,
+  colors: resultsPalette,
+  raised: { ...gameFaces, primary: raisedStyle(resultsRaised.primary), secondary: raisedStyle(resultsRaised.secondary) },
 };

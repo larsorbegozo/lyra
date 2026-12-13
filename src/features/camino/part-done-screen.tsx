@@ -5,10 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { useDatabase } from '@/features/startup/database-provider';
 import { BottomSheet } from '@/ui/bottom-sheet';
 import { Button } from '@/ui/button';
-import { space, useTheme } from '@/ui/theme';
+import { MotionSprite } from '@/ui/motion-sprite';
+import { size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { loadPartDone } from './load-camino';
@@ -46,6 +48,7 @@ function Gift({ part }: { part: PartDone }) {
   return (
     <>
       <View style={styles.head} accessible accessibilityLabel={t('camino.partDoneLabel', { group: part.groupTitle, number: part.number, stars: part.stars })}>
+        <MotionSprite {...LYRA_ART.resting} width={size.mascotLg} style={styles.mascot} />
         <ThemedText variant="title">{t('camino.partDone')}</ThemedText>
         <ThemedText variant="label" color="textMuted">
           {t('camino.partTitle', { group: part.groupTitle, number: part.number })}
@@ -87,6 +90,8 @@ function Gift({ part }: { part: PartDone }) {
 
 const styles = StyleSheet.create({
   head: { alignItems: 'center', gap: space.s1 },
+  // The art leaves the top of its box empty.
+  mascot: { marginTop: -space.s7 },
   word: { flexDirection: 'row', justifyContent: 'space-between', gap: space.s3 },
   side: { flexShrink: 1 },
 });

@@ -31,18 +31,19 @@ describe('MissionsScreen', () => {
   it('names a card for each quest, daily or weekly, and continues', async () => {
     const onContinue = jest.fn();
     await renderThemed(<MissionsScreen completed={completed(2, 0)} onContinue={onContinue} />);
-    expect(screen.getByRole('header', { name: 'Misiones cumplidas' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Misiones y logros' })).toBeOnTheScreen();
+    expect(screen.getByText('Completaste 2 misiones.')).toBeOnTheScreen();
     expect(screen.getByLabelText('Misión diaria. Termina 1 sesión')).toBeOnTheScreen();
     expect(screen.getByLabelText('Misión semanal. Termina 1 sesión')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(onContinue).toHaveBeenCalled();
   });
 
-  it('titles the screen by what was completed', async () => {
+  it('says how many of each were completed', async () => {
     await renderThemed(<MissionsScreen completed={completed(0, 1)} onContinue={jest.fn()} />);
-    expect(screen.getByRole('header', { name: 'Logro desbloqueado' })).toBeOnTheScreen();
+    expect(screen.getByText('Completaste 1 logro.')).toBeOnTheScreen();
     await renderThemed(<MissionsScreen completed={completed(1, 2)} onContinue={jest.fn()} />);
-    expect(screen.getByRole('header', { name: 'Misiones y logros' })).toBeOnTheScreen();
+    expect(screen.getByText('Completaste 1 misión y 2 logros.')).toBeOnTheScreen();
   });
 
   it('shows a bar filling only for a day\'s quest, not for a week\'s or an achievement', async () => {

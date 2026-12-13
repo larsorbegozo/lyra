@@ -1,5 +1,5 @@
 import type { CardState, ReviewEvent } from '../learning';
-import { accuracy, activityByDate, countByState, retention, streakMoment, streaks, studyAnswersOn, weekActivity, weekOf, flameLevel } from './stats';
+import { accuracy, activityByDate, countByState, retention, streakMoment, streaks, studyAnswersOn, weekActivity, weekOf } from './stats';
 
 let counter = 0;
 const event = (
@@ -236,11 +236,5 @@ describe('weekActivity', () => {
       '2026-11-29',
     ]);
     expect(week.map((day) => day.count)).toEqual([0, 5, 0, 0, 0, 0, 0]);
-  });
-});
-
-describe('flameLevel', () => {
-  it('grows the flame at 7, 30 and 100 days', () => {
-    expect([1, 6, 7, 29, 30, 99, 100, 400].map(flameLevel)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
   });
 });

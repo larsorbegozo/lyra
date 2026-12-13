@@ -174,22 +174,13 @@
     "continue": "Continuar",
     "lyra": {
       "flawless": {
-        "title": "¡Impecable!",
-        "a": "Sin un fallo. Eso no pasa todos los días.",
-        "b": "Todas a la primera. Se nota el trabajo.",
-        "c": "Ni un tropiezo. Así da gusto."
+        "title": "¡Impecable!"
       },
       "tough": {
-        "title": "¡Buen esfuerzo!",
-        "a": "Esas vuelven pronto. Así se quedan.",
-        "b": "Las difíciles son las que más enseñan.",
-        "c": "Había algunas duras. Volveremos a ellas."
+        "title": "¡Buen esfuerzo!"
       },
       "done": {
-        "title": "¡Bien hecho!",
-        "a": "Sesión hecha. Se va notando.",
-        "b": "Otra más. Bien jugado.",
-        "c": "Listo. Aquí queda lo aprendido."
+        "title": "¡Bien hecho!"
       }
     },
     "complete": "Sesión completa",
@@ -220,10 +211,12 @@
     "streakSpoken_one": "Racha de {{count}} día.",
     "streakSpoken_other": "Racha de {{count}} días.",
     "streakSummary": "{{streak}} Esta semana: {{days}}.",
-    "movedUpStat": "Subieron",
+    "movedUpStat": "Subieron de nivel",
     "gainedHero": "+{{value}}",
     "accuracyStat": "Aciertos",
-    "accuracySpoken": "{{value}} de aciertos a la primera"
+    "accuracySpoken": "{{value}} de aciertos a la primera",
+    "streakTitle": "¡Sigue así!",
+    "streakTomorrow": "Mañana puedes sumar otro día."
   },
   "wordState": {
     "new": "Nueva",
@@ -584,14 +577,17 @@
   },
   "quests": {
     "result": {
-      "questsDone_one": "Misión cumplida",
-      "questsDone_other": "Misiones cumplidas",
-      "achievementsDone_one": "Logro desbloqueado",
-      "achievementsDone_other": "Logros desbloqueados",
       "both": "Misiones y logros",
       "daily": "Misión diaria",
       "weekly": "Misión semanal",
-      "achievement": "Logro"
+      "achievement": "Logro",
+      "hooray": "¡Lo lograste!",
+      "done": "Completaste {{items}}.",
+      "doneBoth": "Completaste {{quests}} y {{achievements}}.",
+      "questCount_one": "{{count}} misión",
+      "questCount_other": "{{count}} misiones",
+      "achievementCount_one": "{{count}} logro",
+      "achievementCount_other": "{{count}} logros"
     },
     "loading": "Cargando tus misiones…",
     "failed": "No se pudieron cargar las misiones. Puedes seguir estudiando como siempre.",
