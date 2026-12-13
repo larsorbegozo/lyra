@@ -7,7 +7,7 @@ interface ArtBackdropProps {
   style?: StyleProp<ViewStyle>;
   /** Layout of the content. Padding goes here: inside the box it would shrink the art too. */
   contentStyle?: StyleProp<ViewStyle>;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 /** A piece of pixel art stretched behind its content (React Native's `ImageBackground` is deprecated). */

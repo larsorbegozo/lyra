@@ -55,7 +55,7 @@ export interface Camino {
   allOpen: boolean;
   /** The step the learner plays next, null when the path is done. */
   next: PathNode | null;
-  /** For each zone, from the first: its steps done and its steps in all, for the header's bar. */
+  /** For each zone, from the first: its parts completed and its parts in all, for the panel's meter. */
   zoneProgress: { done: number; total: number }[];
 }
 
@@ -106,8 +106,8 @@ export function buildCamino(
     return built;
   });
   const zoneProgress = Array.from({ length: zoneCount }, (_, zone) => {
-    const steps = nodes.filter((node) => node.kind === 'step' && node.zone === zone);
-    return { done: steps.filter((node) => done.has(node.id)).length, total: steps.length };
+    const ids = new Set(nodes.flatMap((node) => (node.kind === 'step' && node.zone === zone ? [node.partId] : [])));
+    return { done: [...ids].filter((id) => completedPartIds.has(id)).length, total: ids.size };
   });
   return {
     slices,

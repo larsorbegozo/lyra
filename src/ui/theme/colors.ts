@@ -162,6 +162,8 @@ export const nightScene = {
   tabActiveBorder: '#9A74F0',
   /** The top row of the pixel mountains on Inicio, so the sky carries on behind the status bar. */
   heroSky: '#201759',
+  /** The parts counter on Inicio's course panel. */
+  panelCount: '#F5CEF7',
   /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
   groundClear: 'rgba(18, 16, 39, 0)',
 } as const;
