@@ -16,7 +16,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { parseLocalDate } from '@/features/vocabulary/format-date';
 
 import { AccountGroup } from './account-group';
-import { ProfileHeader, ProfileTopBar } from './profile-header';
+import { ProfileHeader } from './profile-header';
 import { LookGroup, StudyGroup } from './settings-groups';
 import { StatTiles } from './stat-tiles';
 import { useAvatarLook, useProfile } from './use-profile';
@@ -30,16 +30,6 @@ const open = (href: '/stats' | '/level' | '/credits') => () => router.push(href)
  * choice for this phone, in one place. Ajustes is part of it. A night screen in both themes.
  */
 export function ProfileScreen() {
-  const focused = useIsFocused();
-  return (
-    <ThemeProvider scheme="profile">
-      {focused && <StatusBar style="light" />}
-      <Profile />
-    </ThemeProvider>
-  );
-}
-
-function Profile() {
   const { t, i18n } = useTranslation();
   const { db } = useDatabase();
   const profile = useProfile(db);
