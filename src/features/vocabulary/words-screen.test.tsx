@@ -71,8 +71,8 @@ describe('WordsScreen', () => {
     const { db } = await database(true);
     await show(db);
     const open = await tile(titleOf(starter!));
-    // One answer is not learned yet: that takes right answers on two different days.
-    expect(open.props.accessibilityLabel).toMatch(/^.+\. \d+ palabras\. 0\s*% aprendido$/);
+    // A word taught once already counts: the row says how many the learner has started, not mastered.
+    expect(open.props.accessibilityLabel).toMatch(/^.+\. \d+ palabras\. 1\s*% aprendido$/);
     expect(await tile(unopened.title)).toBeOnTheScreen();
     expect(screen.getByText(new RegExp(`^${pack.groups.reduce((sum, group) => sum + group.parts.reduce((words, part) => words + part.wordIds.length, 0), 0)} palabras$`))).toBeOnTheScreen();
     await fireEvent.press(open);

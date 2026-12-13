@@ -43,11 +43,6 @@ export const size = {
   iconLg: 32,
   /** A group's icon: on a card of Palabras, the keys screen and a part's header. */
   groupIcon: 48,
-  /** A card on Palabras' path (design/DESIGN.md §14 Learn): its least height, its blob's width and a part's pill. */
-  groupCardMin: 88,
-  /** A topic's icon tile on Palabras, and the width of its progress column. */
-  topicTile: 56,
-  topicProgress: 96,
   /** The column the path's line runs down, and the square its star is drawn in. */
   pathRail: 28,
   /** How far the middle of the band's bottom edge dips below its sides, on Palabras. */

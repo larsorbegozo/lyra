@@ -27,6 +27,13 @@ import settings from '../../assets/home/header/settings.png';
 import settingsWell from '../../assets/home/header/settings-well.png';
 import streak from '../../assets/home/header/streak.png';
 import streakWell from '../../assets/home/header/streak-well.png';
+import wordsChevron from '../../assets/words/chevron.png';
+import wordsRow from '../../assets/words/row.png';
+import tileBlue from '../../assets/words/tile-blue.png';
+import tileGreen from '../../assets/words/tile-green.png';
+import tileOrange from '../../assets/words/tile-orange.png';
+import tilePink from '../../assets/words/tile-pink.png';
+import tilePurple from '../../assets/words/tile-purple.png';
 import wordsSearch from '../../assets/words/search.png';
 import wordsSpeech from '../../assets/words/speech.png';
 import wordsTotal from '../../assets/words/total.png';
@@ -39,6 +46,9 @@ const art = (source: number, width: number, height: number) => ({ source, width,
 /** A piece of pixel art with its size at 1×. */
 export type Art = ReturnType<typeof art>;
 
+/** A piece's size on a screen that draws the grid at `scale`. */
+export const artSize = (piece: { width: number; height: number }, scale: number) => ({ width: piece.width * scale, height: piece.height * scale });
+
 export const homeArt = {
   mountains: art(mountains, 428, 196),
   constellationLight: art(constellationLight, 72, 74),
@@ -48,6 +58,10 @@ export const homeArt = {
   wordsSpeech: art(wordsSpeech, 122, 68),
   wordsTotal: art(wordsTotal, 142, 34),
   wordsSearch: art(wordsSearch, 32, 32),
+  wordsRow: art(wordsRow, 408, 68),
+  wordsChevron: art(wordsChevron, 12, 16),
+  /** The tiles behind the topics' icons, in the order the rows take them. */
+  wordsTiles: [tilePurple, tilePink, tileOrange, tileGreen, tileBlue].map((tile) => art(tile, 52, 50)),
   sparkles: art(sparkles, 16, 15),
   avatarRim: art(avatarRim, 54, 54),
   chevron: art(chevron, 14, 8),
