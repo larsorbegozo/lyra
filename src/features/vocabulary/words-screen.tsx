@@ -4,7 +4,6 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { WORD_STATES } from '@/core/learning';
 import { useTabLoad } from '@/features/data-loading/use-focus-load';
@@ -15,6 +14,7 @@ import { FilterChips } from '@/ui/filter-chips';
 import { IconButton } from '@/ui/icon-button';
 import { SearchField } from '@/ui/search-field';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
+import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { duration, exitDurationShare, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -51,7 +51,7 @@ export function WordsScreen() {
 function Words() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useTabHeaderHeight();
   const { db } = useDatabase();
   const load = useCallback(() => loadPalabras(db, new Date()), [db]);
   const loaded = useTabLoad(load, 'The words');
@@ -90,7 +90,7 @@ function Words() {
   };
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { paddingTop: headerHeight }]}>
       {/* The band slides up under the status bar's edge: the body clips it there. */}
       <View style={styles.body}>
         {grouped && (

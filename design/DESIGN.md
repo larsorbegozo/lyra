@@ -999,8 +999,8 @@ to the groups.
   icon does a small `springPop`; a light selection haptic. Pressing the active tab scrolls its screen to the top. With
   reduce motion a press does not slide: the screen fades in (`durationFast`), and the pop is dropped.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
-- **Home and night screens:** on Inicio the pill follows the theme: the dark pill in dark mode, the light pill in light mode.
-  On night screens it is not shown.
+- **Night tabs** (11 December 2026, design/REDESIGN-2026-12.md): the five tabs are night screens in both schemes, so the
+  pill is always the dark one. A screen opened over the tabs hides it as before.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or
   truncates: it shrinks if it must, and for now follows the system font size up to 1.15 only (open, §16).
 - **Keyboard:** the pill leaves while the keyboard is up (the search field on Palabras).
@@ -2371,6 +2371,9 @@ gems are above). Rules already fixed for them:
 
 ## 16. Open in this file
 
+- Redesign of December 2026 ("night scenes"; decided with Lars, 11 December 2026): the target look of every tab, the
+  login and the welcome screen is specified in `design/REDESIGN-2026-12.md`, which wins over this file where they
+  differ until each step is built and this file is updated. Nothing in it is built yet.
 - Perfil avatars (§14 Profile): check on the A22 that the letter constellations read at 36dp on Home; approve the 27 glyphs
   (A to Z and Ñ, drawn 1 December 2026 in `src/features/profile/letter-glyphs.ts`).
 - Language menu (§14): whether Misiones (quests and achievements) follow the chosen language or the learner.

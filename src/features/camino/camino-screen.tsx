@@ -4,7 +4,6 @@ import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { SqlDatabase } from '@/data/sql-database';
@@ -15,6 +14,7 @@ import { Button } from '@/ui/button';
 import { IconButton } from '@/ui/icon-button';
 import { ProgressBar } from '@/ui/progress-bar';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
+import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -62,9 +62,9 @@ export function CaminoScreen() {
 
 function PanelButton() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useTabHeaderHeight();
   return (
-    <View style={[styles.panel, { top: insets.top + space.s2 }]}>
+    <View style={[styles.panel, { top: headerHeight + space.s2 }]}>
       <IconButton icon="target" accessibilityLabel={t('camino.panel')} onPress={openPanel} />
     </View>
   );
@@ -85,7 +85,7 @@ function PathView({ camino }: { camino: Camino }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useTabHeaderHeight();
   const clearance = useTabBarClearance();
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
@@ -149,7 +149,7 @@ function PathView({ camino }: { camino: Camino }) {
       <View
         accessible
         accessibilityLabel={`${t('camino.zone', { number: zone + 1 })}, ${t('camino.zoneSteps', { done: progress?.done ?? 0, count: progress?.total ?? 0 })}`}
-        style={[styles.zone, { top: insets.top + space.s2, backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}
+        style={[styles.zone, { top: headerHeight + space.s2, backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}
       >
         <View style={styles.zoneRow}>
           <ThemedText variant="label">{t('camino.zone', { number: zone + 1 })}</ThemedText>
