@@ -152,7 +152,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   }, [target, reduceMotion]);
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
+    ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
     [width, art, reduceMotion],
   );
   const next = camino.next;
@@ -166,24 +166,26 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
             <Image key={source} source={source} style={[styles.scenery, { width, height: (width * tall) / wide }]} />
           ))}
         </View>
-        <AnimatedList
-          ref={list}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
-          data={layout.items}
-          keyExtractor={(slice) => slice.id}
-          renderItem={renderItem}
-          CellRendererComponent={Cell}
-          getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
-          initialScrollIndex={start}
-          contentOffset={opening}
-          ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
-          ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
-          windowSize={5}
-          maxToRenderPerBatch={3}
-          initialNumToRender={5}
-          showsVerticalScrollIndicator={false}
-        />
+        {art !== null && (
+          <AnimatedList
+            ref={list}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            data={layout.items}
+            keyExtractor={(slice) => slice.id}
+            renderItem={renderItem}
+            CellRendererComponent={Cell}
+            getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
+            initialScrollIndex={start}
+            contentOffset={opening}
+            ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
+            ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
+            windowSize={5}
+            maxToRenderPerBatch={3}
+            initialNumToRender={5}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
         <View pointerEvents="box-none" style={styles.cta}>
           {children}
           {label === null ? (

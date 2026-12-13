@@ -9,7 +9,10 @@ import current from '../../../assets/home/lessons/current.png';
 import lock from '../../../assets/home/lessons/lock.png';
 import locked from '../../../assets/home/lessons/locked.png';
 
-/** The pixel art of the path's nodes, decoded once for the whole list. Each is null until it is read. */
+/**
+ * The pixel art of the path's nodes, decoded once for the whole list; null until all of it is read. The list waits for it:
+ * slices drawn before an image arrived stayed without it.
+ */
 export function useNodeArt() {
   const currentImage = useImage(current);
   const availableImage = useImage(available);
@@ -18,11 +21,10 @@ export function useNodeArt() {
   const checkImage = useImage(check);
   const amberHaloImage = useImage(amberHalo);
   const violetHaloImage = useImage(violetHalo);
-  // One object until an image arrives, so the list redraws its slices only then.
-  return useMemo(
-    () => ({ current: currentImage, available: availableImage, locked: lockedImage, lock: lockImage, check: checkImage, amberHalo: amberHaloImage, violetHalo: violetHaloImage }),
-    [currentImage, availableImage, lockedImage, lockImage, checkImage, amberHaloImage, violetHaloImage],
-  );
+  return useMemo(() => {
+    const art = { current: currentImage, available: availableImage, locked: lockedImage, lock: lockImage, check: checkImage, amberHalo: amberHaloImage, violetHalo: violetHaloImage };
+    return Object.values(art).includes(null) ? null : art;
+  }, [currentImage, availableImage, lockedImage, lockImage, checkImage, amberHaloImage, violetHaloImage]);
 }
 
-export type NodeArt = ReturnType<typeof useNodeArt>;
+export type NodeArt = NonNullable<ReturnType<typeof useNodeArt>>;
