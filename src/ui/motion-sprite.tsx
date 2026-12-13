@@ -3,10 +3,9 @@ import type { ImageSource } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { useAnimatedReaction, useReducedMotion } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import { useReducedMotion } from 'react-native-reanimated';
 
-import { useFrameWatchdog } from './use-frame-watchdog';
+import { useSlowFrames } from './use-slow-frames';
 
 export interface MotionArt {
   /** An animated WebP: a loop, or a file that plays once and stays on its last frame. */
@@ -31,14 +30,7 @@ interface MotionSpriteProps extends MotionArt {
  */
 export function MotionSprite({ moving, still, width, height = width, startAfterMs = 0, style }: MotionSpriteProps) {
   const reduceMotion = useReducedMotion();
-  const stopped = useFrameWatchdog(!reduceMotion);
-  const [slow, setSlow] = useState(false);
-  useAnimatedReaction(
-    () => stopped.value,
-    (value, previous) => {
-      if (value !== previous) scheduleOnRN(setSlow, value);
-    },
-  );
+  const slow = useSlowFrames(!reduceMotion);
   const [started, setStarted] = useState(reduceMotion || startAfterMs === 0);
   useEffect(() => {
     if (started) return;

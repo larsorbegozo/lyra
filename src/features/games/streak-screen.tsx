@@ -15,7 +15,7 @@ import { ResultsHero } from '@/ui/results-hero';
 import { screenGutter, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
-import { WeekStrip } from '@/ui/week-strip';
+import { WeekPanel } from '@/ui/week-panel';
 
 import type { DayResult } from './day-result';
 import { ownLine } from './streak-block';
@@ -56,7 +56,7 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
   const counted = week.filter((entry) => entry.status === 'counted').map((entry) => format(entry.date, 'long'));
 
   return (
-    <NightScreen seed="streak" fadeIn results>
+    <NightScreen seed="streak" fadeIn look="results">
       <View style={[styles.screen, { paddingTop: insets.top + space.s4, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
           {/* As happy on a restart as on any other day, since no loss is ever shown. */}
@@ -84,7 +84,7 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
               {line ?? t('study.streakTomorrow')}
             </ThemedText>
             <View style={styles.week}>
-              <WeekStrip
+              <WeekPanel
                 // The screen only follows a session finished today, so the last counted day is today.
                 today={week.findLast((entry) => entry.status === 'counted')?.date}
                 days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status }))}

@@ -34,7 +34,7 @@ export const hasCompleted = (completed: Completed | null): completed is Complete
  */
 export function MissionsScreen(props: { completed: Completed; onContinue: () => void }) {
   return (
-    <NightScreen seed="missions" fadeIn results>
+    <NightScreen seed="missions" fadeIn look="results">
       <MissionsContent {...props} />
     </NightScreen>
   );
@@ -83,27 +83,30 @@ function MissionsContent({ completed, onContinue }: { completed: Completed; onCo
             </ThemedText>
           </View>
           <View style={styles.cards}>
-            {cards.map((card, index) => (
-              <Animated.View
-                key={card.key}
-                entering={FadeInDown.duration(duration.base).delay(CARDS_AFTER_MS + index * CARD_STEP_MS).reduceMotion(ReduceMotion.System)}
-                style={styles.card}
-                accessible
-                accessibilityLabel={`${card.kind}. ${card.title}`}
-              >
-                <MotionSprite {...card.icon} width={ICON_SIZE} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
-                <View style={styles.words}>
-                  <ThemedText variant="caption" style={styles.kind}>
-                    {card.kind}
-                  </ThemedText>
-                  <ThemedText variant="bodyStrong" style={styles.ink}>
-                    {card.title}
-                  </ThemedText>
-                  {card.bar !== null && <DailyBar {...card.bar} delay={CARDS_AFTER_MS + index * CARD_STEP_MS + BAR_AFTER_MS} />}
-                </View>
-                <MotionSprite {...PACK_ICONS.check} width={size.iconLg} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
-              </Animated.View>
-            ))}
+            {cards.map((card, index) => {
+              const delay = CARDS_AFTER_MS + index * CARD_STEP_MS;
+              return (
+                <Animated.View
+                  key={card.key}
+                  entering={FadeInDown.duration(duration.base).delay(delay).reduceMotion(ReduceMotion.System)}
+                  style={styles.card}
+                  accessible
+                  accessibilityLabel={`${card.kind}. ${card.title}`}
+                >
+                  <MotionSprite {...card.icon} width={ICON_SIZE} startAfterMs={delay} />
+                  <View style={styles.words}>
+                    <ThemedText variant="caption" style={styles.kind}>
+                      {card.kind}
+                    </ThemedText>
+                    <ThemedText variant="bodyStrong" style={styles.ink}>
+                      {card.title}
+                    </ThemedText>
+                    {card.bar !== null && <DailyBar {...card.bar} delay={delay + BAR_AFTER_MS} />}
+                  </View>
+                  <MotionSprite {...PACK_ICONS.check} width={size.iconLg} startAfterMs={delay} />
+                </Animated.View>
+              );
+            })}
           </View>
         </ScrollView>
         <View style={styles.footer}>

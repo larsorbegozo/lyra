@@ -740,7 +740,7 @@ largest-font and long-text states.
   todavía no", then the button role. At the largest font it grows taller, never cuts the number.
 - **WeekStrip (27 November 2026):** the current week, Monday to Sunday, as seven columns of a 24dp mark over the
   weekday's initial (`caption`, `textMuted`, `Intl.DateTimeFormat` with `weekday: 'narrow'` in the interface language, so
-  it is never written by hand). The streak screen draws it with pixel-art flames instead (§14). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
+  it is never written by hand). The streak screen has its own `WeekPanel` with pixel-art flames (§14). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
   today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
   The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
 - **TimeStepper (27 November 2026):** a time of day picked in steps of 15 minutes: a `chevronLeft` and a `chevronRight`
@@ -1630,7 +1630,7 @@ It was a night screen with one star per group, reached from Home. Palabras (§14
 the missions and the summary. The first two only come when there is something to say; the last always does.
 
 **The look (13 December 2026, Lars's mockup).** The streak, missions and summary screens share one look (`NightScreen`
-`results`): the games' Nunito palette with a solid violet button (`resultsTheme`), a sky that runs from the mountains'
+look `results`): the games' Nunito palette with a solid violet button (`resultsTheme`), a sky that runs from the mountains'
 top color to violet (measured on the mockup; the mountains' base fades into it), and a forest swaying along the bottom. Each starts with `ResultsHero`: the title between two
 four-pointed stars, then a 256dp pixel-art Lyra over the mountains with the moon at her left. Cream cards (`paper`) with a
 lilac lip carry what was won. Everything in motion is from `Lyra-Motion-V1` (`MotionSprite`): the icons draw themselves
@@ -1647,7 +1647,7 @@ straight on. A night screen (§2) that fades in over the games:
   shows first and today's count pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count.
 - One line: the one of its own for a first day, a restart (naming the best streak) or a milestone (copy §8), else
   "Mañana puedes sumar otro día." Never guilt (§1, principle 7): no loss is ever shown here.
-- The week's `WeekStrip` (§11) in a panel: today's column framed in gold with its flame burning, other counted days
+- The week (`WeekPanel`, §11) in a panel: today's column framed in gold with its flame burning, other counted days
   still, days without a session, gone by or to come, at 30%.
 - **The reminder offer** (below) sits under the week, once. "Seguir" is the one `primary` button, pinned at the bottom.
 - The only haptic is the existing "session complete" one, or "milestone" on a milestone day (§7).

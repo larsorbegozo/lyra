@@ -1,12 +1,11 @@
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { useAnimatedReaction, useReducedMotion } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { AmbientScope, useAmbientInView } from './ambient-scope';
-import { useFrameWatchdog } from './use-frame-watchdog';
+import { useSlowFrames } from './use-slow-frames';
 
 interface AmbientVideoProps {
   /** A silent loop (assets/video). */
@@ -44,12 +43,7 @@ function Loop({ source }: { source: number }) {
     p.keepScreenOnWhilePlaying = false;
   });
   const inView = useAmbientInView();
-  const stopped = useFrameWatchdog(true);
-  const [slow, setSlow] = useState(false);
-  useAnimatedReaction(
-    () => stopped.value,
-    (value) => scheduleOnRN(setSlow, value),
-  );
+  const slow = useSlowFrames(true);
 
   useEffect(() => {
     if (inView && !slow) player.play();

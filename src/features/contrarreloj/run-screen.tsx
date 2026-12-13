@@ -112,7 +112,7 @@ export function ContrarrelojRunScreen() {
   }
 
   return (
-    <NightScreen seed="contrarreloj" game>
+    <NightScreen seed="contrarreloj" look="game">
       <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
         {screenOptions}
         {running && (

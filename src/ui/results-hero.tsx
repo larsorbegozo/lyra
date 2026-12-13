@@ -1,4 +1,5 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 import { MotionSprite } from './motion-sprite';
 import type { MotionArt } from './motion-sprite';
@@ -27,7 +28,7 @@ const STARS = [
 ] as const;
 
 /** A four-pointed pixel star, as the ones around a title. */
-function Sparkle({ style }: { style?: object }) {
+function Sparkle({ style }: { style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   const bar = { backgroundColor: colors.starText };
   return (

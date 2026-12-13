@@ -53,7 +53,7 @@ export function SessionResults({ title, note, answers, summary, offer, offering 
         : null;
 
   return (
-    <NightScreen seed="results" results>
+    <NightScreen seed="results" look="results">
       <View style={[styles.screen, { paddingTop: insets.top + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
           <ResultsHero

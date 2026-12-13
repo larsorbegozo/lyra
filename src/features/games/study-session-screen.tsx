@@ -104,7 +104,7 @@ export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: Session
   }
 
   return (
-    <NightScreen seed="session" game>
+    <NightScreen seed="session" look="game">
     <KeyboardScreen style={[styles.screen, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {(phase.kind === 'intro' || phase.kind === 'play') && (
