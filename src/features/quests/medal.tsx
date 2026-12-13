@@ -70,7 +70,7 @@ export function MedalDisc({ metric, progress, earned, large = false }: DiscProps
  * One achievement as a medal (design/DESIGN.md §14, Misiones): its disc, its title, and the day it was earned or how far
  * it is. At a large font the disc goes beside the words. Read by a screen reader as one sentence; not tappable.
  */
-export function Medal({ achievement, large }: { achievement: Achievement; large?: boolean }) {
+export function Medal({ achievement }: { achievement: Achievement }) {
   const { t, i18n } = useTranslation();
   const { colors, elevation, radius } = useTheme();
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
@@ -90,7 +90,7 @@ export function Medal({ achievement, large }: { achievement: Achievement; large?
         { backgroundColor: colors.surface, borderRadius: radius.tile },
       ]}
     >
-      <MedalDisc metric={metric} progress={progress / target} earned={date !== null} large={large} />
+      <MedalDisc metric={metric} progress={progress / target} earned={date !== null} large />
       <View style={[styles.words, stacked ? styles.fill : styles.upright]}>
         <ThemedText variant="label" style={!stacked && styles.middle}>
           {title}

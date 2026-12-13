@@ -58,7 +58,7 @@ function Shelf({ title, note, achievements, arriveFrom }: ShelfProps) {
           {note}
         </ThemedText>
       )}
-      <MedalGrid achievements={achievements} large arriveFrom={arriveFrom} />
+      <MedalGrid achievements={achievements} arriveFrom={arriveFrom} />
     </View>
   );
 }

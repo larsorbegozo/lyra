@@ -10,7 +10,7 @@ import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 
 import { QUEST_GAMES } from './quest-games';
-import { progressOf, shownQuests } from './quests-seen';
+import { shownQuests, toRemember } from './quests-seen';
 import type { ShownQuest } from './quests-seen';
 import { sharedScheduler } from './shared-scheduler';
 
@@ -46,9 +46,7 @@ export function useQuests(db: SqlDatabase, weeklyShown: boolean): Loaded<Quests>
   useEffect(() => {
     if (shown === null) return;
     // Only the motion depends on it, so a failure is not the learner's to see.
-    const weekly = progressOf(shown.weekly);
-    if (!weeklyShown) for (const { key, seen } of shown.weekly) weekly[key] = seen;
-    saveQuestsSeen(db, { ...progressOf(shown.daily), ...weekly }, new Date()).catch((error: unknown) => {
+    saveQuestsSeen(db, toRemember(shown.daily, shown.weekly, weeklyShown), new Date()).catch((error: unknown) => {
       console.error('What Misiones showed could not be saved.', error);
     });
   }, [db, shown, weeklyShown]);

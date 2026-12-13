@@ -32,3 +32,9 @@ export const shownQuests = (
 /** What to remember once these have been shown. */
 export const progressOf = (shown: readonly ShownQuest[]): Record<string, number> =>
   Object.fromEntries(shown.map(({ key, quest }) => [key, quest.progress]));
+
+/** As `progressOf`, but the week's quests keep what was remembered until their tab has been shown. */
+export const toRemember = (daily: readonly ShownQuest[], weekly: readonly ShownQuest[], weeklyShown: boolean) => ({
+  ...progressOf(daily),
+  ...(weeklyShown ? progressOf(weekly) : Object.fromEntries(weekly.map(({ key, seen }) => [key, seen]))),
+});

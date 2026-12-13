@@ -10,13 +10,12 @@ const ACROSS = 3;
 
 interface MedalGridProps {
   achievements: readonly Achievement[];
-  large?: boolean;
   /** Each medal comes in after the one before, counting from this place. */
-  arriveFrom?: number;
+  arriveFrom: number;
 }
 
 /** Medals three across, one per row at a large font. */
-export function MedalGrid({ achievements, large, arriveFrom }: MedalGridProps) {
+export function MedalGrid({ achievements, arriveFrom }: MedalGridProps) {
   const across = useWindowDimensions().fontScale >= stackedFontScale ? 1 : ACROSS;
   const rows = Array.from({ length: Math.ceil(achievements.length / across) }, (_, row) => row * across);
   return (
@@ -27,10 +26,11 @@ export function MedalGrid({ achievements, large, arriveFrom }: MedalGridProps) {
             const achievement = achievements[start + column];
             // An empty place keeps the last row's medals as wide as the others.
             if (!achievement) return <View key={column} style={styles.place} />;
-            const medal = <Medal achievement={achievement} large={large} />;
             return (
               <View key={achievement.id} style={styles.place}>
-                {arriveFrom === undefined ? medal : <Arrive index={arriveFrom + start + column} fill>{medal}</Arrive>}
+                <Arrive index={arriveFrom + start + column} fill>
+                  <Medal achievement={achievement} />
+                </Arrive>
               </View>
             );
           })}

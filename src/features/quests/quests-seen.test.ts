@@ -1,6 +1,6 @@
 import type { Quest } from '@/core/quests';
 
-import { progressOf, shownQuests } from './quests-seen';
+import { progressOf, shownQuests, toRemember } from './quests-seen';
 
 const quest: Quest = { id: 'daily.sessions.1', metric: 'sessions', target: 1, progress: 1, completedOn: null };
 
@@ -13,5 +13,11 @@ describe('what Misiones remembers', () => {
       '2026-12-03/daily.sessions.1': 1,
       '2026-11-30/daily.sessions.1': 1,
     });
+  });
+
+  it("keeps the week's as last seen until its tab has been shown", () => {
+    const { daily, weekly } = shownQuests('2026-12-03', [quest], [quest], {});
+    expect(toRemember(daily, weekly, false)['2026-11-30/daily.sessions.1']).toBe(0);
+    expect(toRemember(daily, weekly, true)['2026-11-30/daily.sessions.1']).toBe(1);
   });
 });
