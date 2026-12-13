@@ -37,8 +37,8 @@ const keyOf = (item: Item) => (item.kind === 'topic' ? `topic:${item.tile.id}` :
 
 /**
  * Palabras (design/DESIGN.md §14, Learn; design/REDESIGN-2026-12.md): Lyra, the title with the number of words, the search
- * and a row per topic. A search or a filter by state swaps the topics for the words found, in the same virtualized list,
- * so the search under the title keeps its focus. A pack without topics shows the words alone.
+ * and a row per topic, scrolling under the title. A search or a filter by state swaps the topics for the words found, in
+ * the same virtualized list. A pack without topics shows the words alone.
  */
 export function WordsScreen() {
   const { t } = useTranslation();
@@ -87,24 +87,22 @@ export function WordsScreen() {
     setSearchShown(!searchShown);
   };
 
-  const top = (
-    <PalabrasTop
-      searchShown={searchShown}
-      onToggleSearch={toggleSearch}
-      search={search}
-      onSearch={setSearch}
-      filter={filter}
-      onFilter={setFilter}
-      filterOptions={FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }))}
-      filtersShown={filtersShown}
-      onToggleFilters={() => setFiltersShown((value) => !value)}
-      filterLabel={filterLabel}
-    />
-  );
-
   return (
     <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
       {!listing && <NightHero ground={nightScene.listSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
+      {/* Outside the list, so rows pass under it and never under Lyra, and the search keeps its focus. */}
+      <PalabrasTop
+        searchShown={searchShown}
+        onToggleSearch={toggleSearch}
+        search={search}
+        onSearch={setSearch}
+        filter={filter}
+        onFilter={setFilter}
+        filterOptions={FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }))}
+        filtersShown={filtersShown}
+        onToggleFilters={() => setFiltersShown((value) => !value)}
+        filterLabel={filterLabel}
+      />
       <FlatList
         ref={list}
         data={items}
@@ -116,7 +114,6 @@ export function WordsScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
-        ListHeaderComponent={top}
         ListFooterComponent={
           closedMatches ? (
             <ThemedText variant="body" color="textMuted" style={styles.footer}>

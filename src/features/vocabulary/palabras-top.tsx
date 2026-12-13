@@ -8,7 +8,7 @@ import { homeArt } from '@/ui/home-art';
 import { IconButton } from '@/ui/icon-button';
 import { PixelButton } from '@/ui/pixel-button';
 import { SearchField } from '@/ui/search-field';
-import { duration, exitDurationShare, space, useTheme } from '@/ui/theme';
+import { duration, exitDurationShare, screenGutter, space, useTheme } from '@/ui/theme';
 
 import type { StateFilter } from './word-entries';
 
@@ -32,8 +32,8 @@ interface PalabrasTopProps {
 
 /**
  * The top of Palabras (design/REDESIGN-2026-12.md): the title and the magnifier that
- * opens the search and the state filter. It is the header of the one list, so the search keeps its focus while the list
- * under it changes from topics to words.
+ * opens the search and the state filter. It stays put above the list, so the search keeps its focus while the list under it
+ * changes from topics to words.
  */
 export function PalabrasTop(props: PalabrasTopProps) {
   const { t } = useTranslation();
@@ -85,7 +85,7 @@ export function PalabrasTop(props: PalabrasTopProps) {
 }
 
 const styles = StyleSheet.create({
-  top: { gap: space.s4, paddingTop: space.s3, paddingBottom: space.s4 },
+  top: { gap: space.s4, paddingTop: space.s3, paddingBottom: space.s3, paddingHorizontal: screenGutter },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   title: { flex: 1 },
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
