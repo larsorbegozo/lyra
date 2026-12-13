@@ -46,131 +46,133 @@ as versioned files from Supabase Storage.
   advancing the card exactly as replay would, so the cached `cards` row always equals a replay of the word's events
   (a test checks this after a whole session).
 
-## Word groups and keys (decided by Lars, 27 November 2026; being built)
+## Word groups and the path (groups decided by Lars, 27 November 2026; the path replaced keys, 10 December 2026; built except where marked)
 
-This replaces numbered levels. **Built so far:** the content side (parts, `groups` and `starterGroupIds` in the pack), their
-storage, the key rules (`src/core/keys`), `part_unlocks` and its sync, the session planner (next-day words, new words
-from open parts), the screen inside a group, which can spend a key (the language sky, `/sky`, was taken out on 2 December 2026). Choosing the starting groups is built too (onboarding; `openStarterParts`), and so is
-the spend-a-key list (`/keys`, below), and the placement test on parts. The pack still lists chapters, which only order
-the words ("Data"). What the
-learner sees is in `design/DESIGN.md` §9 ("Groups and keys").
+This replaces numbered levels, and then the keys that first opened the parts. Keys, free picks and the spend-a-key list
+were taken out of the app on 10 and 11 December 2026 (PRs #214 to #219): learners found "a part opens with a key, a placed
+learner starts with many open, free picks are a second currency" too much to learn. One sentence replaces it: **finish a
+step and the path moves on; the parts you know well earn stars.** The reasoning and the decisions (D1 to D10) are in
+`docs/path-without-keys.md`. What the learner sees is in `design/DESIGN.md` §9 ("Groups and the path").
 
 **Groups.** A topic is one group and one constellation ("Colores", never "Colores 2"). Each word is in exactly one
 group.
 
 **Parts.** A group's words are ordered easiest first (the same difficulty as today) and cut into up to 4 parts of about
 25%, each of at least 10 words: `parts = max(1, min(4, floor(words / 10)))`, split as evenly as possible. A group of 11
-words has one part; one of 80 has four parts of 20. Parts open in order inside their group. The cut is content, stored
-in the pack. **A published part is never re-cut:** words added later join a new part at the end of their group, which
-the size and count limits above do not apply to.
+words has one part; one of 80 has four parts of 20. The cut is content, stored in the pack. **A published part is never
+re-cut:** words added later join a new part at the end of their group, which the size and count limits above do not
+apply to. That is also what keeps step ids stable.
 
 **In the pack.** Each group may also name a `color` and an `icon` (keys the app knows, for its Palabras tile; per topic in
 `content/topics.json`, stored by SQLite migration 21). `npm run build:parts` cuts `topics.txt` into `parts.txt`, which is then reviewed by hand and read by
-`npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`), and
-`starterGroupIds`, the groups suggested to a new learner. `parsePack` requires every word in exactly one part. The size
-rules are not checked there, so that later words can have a part of their own.
+`npm run build:pack`. The pack lists its `groups`, each with its `parts` (a part id is `<topic>.<number>`).
+`parsePack` requires every word in exactly one part. The size rules are not checked there, so that later words can have a
+part of their own. Installing a pack stores `word_groups`, `word_parts` and each word's `part_id` (SQLite migration 15).
 
-**In the code.** `keyState` (`src/core/keys`) derives what is open, finished, free to pick and the key balance;
-`openPart` (`src/data`) checks the rules and writes in one transaction. Installing a pack stores `word_groups`,
-`word_parts` and each word's `part_id` (SQLite migration 15). Unlocks name a part by its row id
-(`<pack id>/<part id>`). The Supabase migration `20261127000003_part_unlocks.sql` is applied (27 November 2026), so never edit that
-file; unlocks sync last in each pass.
+### The path (`src/core/path`)
 
-**Until the learner chooses** (27 November 2026): while a pack has no `starter` or `placement` unlock, the first part of
-each suggested group counts as open and nothing is stored for it, so no free pick is spent without the learner choosing.
-`keyState` alone decides this, so the planner and the screens agree. Such a part is taught,
-finishes and earns its key like any other, and spending a key does not end the rule, so it closes nothing. A free pick or
-the placement test can still choose a suggested part.
+**The path is fixed; the review is not.** Every learner walks the same path. Everything below is computed from the pack
+and from the answers, and nothing about the path is stored.
 
-**Studied before choosing** (28 November 2026). A learner who finished onboarding before the chooser existed studied
-the suggested parts with their 3 free picks unspent, and the spend-a-key list lets them spend those picks. Choosing
-would end the rule above and close what they were studying, so the rule has a second half: **the suggested parts stay
-open for good when the pack's first rated answer came before its first `starter` or `placement` unlock** (`keyState`,
-from `PackHistory.firstAnsweredAt`, `loadPackHistory` in `src/data/learned-words.ts`). Nothing is stored for them, so
-no free pick is spent and no new unlock source or migration is needed; it is derived from synced rows, so every device
-agrees. Recording the suggested parts as `starter` unlocks first was rejected: that spends the very picks the learner
-was promised. A learner who chooses in onboarding does so before any answer (and placement answers are unrated), so
-for them choosing still closes the suggested groups they left out. A learner from before the chooser who never answered
-anything loses the suggested parts on their first free pick; they had studied none of them.
+- **Teaching order.** Parts follow `partsInTeachingOrder`: every group's first part, then every group's second, and so
+  on, so topics are interleaved by default.
+- **Steps.** A part is cut into `ceil(words / NEW_PER_STEP)` steps (`NEW_PER_STEP` = 6), in the pack's word order and as
+  evenly as possible (11 words = 6 and 5, never a step of one). A step always teaches the same new words to everyone.
+  A step id is `<part id>#<index>`. About 119 steps for the first pack's 48 parts.
+- **Review nodes.** After every second part (`REVIEW_EVERY_PARTS` = 2) the path holds a review node (`review#<last part
+  id>`). It teaches nothing new and **blocks the next step until it is done** (decided by Lars, 11 December 2026; built in
+  #222). It is **done** once a session has begun after the first rated answer of the last word its parts taught
+  (`doneNodeIds`: the session that taught them began earlier, so it never counts; a session of any kind counts, but only
+  a finished one is stored), or when all its parts were placed, since there is nothing to review. It is derived from
+  `review_events` and `study_sessions`, so it needs no table, migration or sync, and a learner who studied before the
+  path existed has their old nodes done at once. **Its session** is a Repaso of the words its parts taught
+  (`reviewWordIds`, planned by `planRepaso` from `planNextSession`): words waiting today first and rated as in Aprender,
+  then the weak ones, the rest unrated. The reviews due of other parts are not mixed in; they return in the sessions of
+  the steps after it. A part without words never holds the path.
+- **Zones.** The path is cut into `ZONE_COUNT` = 3 zones by difficulty: the first parts of every group, the second parts,
+  and everything after. A zone is a contiguous slice of the teaching order, so it needs no new data in the pack. A zone
+  opens when every part of the one before is completed (D10); the screen shows the opened zones and, past the last one,
+  only a foggy glimpse of the next (`openZoneCount`).
+- **Where the learner is.** A step is **done** when every word of it has a rated answer, or its part was placed by the
+  placement test (`doneNodeIds`). This is read from events and `placement` unlocks, so it needs no column and no sync,
+  works on every device, and counts what a learner studied before the path existed. It does not wait for a word to reach
+  some memory level, so progress is predictable and never stuck on "faltan 2". `pathState` returns the next node (the
+  first not done), the completed parts (all their steps done) and the open zone count.
+  The cost, accepted: a learner who answered every word of a step in a session they then abandoned has that step done.
+- **Completed and mastered are different things.** *Completed* moves you forward: all the part's steps are done.
+  *Mastered* blocks nothing: `masteryStars` gives 0 to 3 stars, one for each level (learned on two different local dates,
+  Familiar or better, Dominada) that 80% of the part's words have reached, in order. Stars follow the words' current
+  state and drop when words are forgotten (D2), until reviews bring them back.
+- **Placement test.** Parts before the start part are `placement` unlocks: their words are checked (quick-check) as before
+  and their steps are skipped ("Ya lo sabías"). They earn nothing. A learner who skips the test starts at the first part
+  in teaching order.
+- **Reviews are never locked.** The path only decides which words are taught as new. A word with a card is always reviewed
+  when due, and Repaso works as before.
+- New words of one step come from a single part, so a session teaches one step.
 
-**The chooser** (built 28 November 2026). Choosing ends the rule, so a suggested group left unpicked closes. Only
-onboarding shows it, before the first session, so the learner has studied nothing yet; a learner who finished
-onboarding before it existed never sees it and keeps the suggested parts open as before. The choice is kept as a draft
-(`starting_group_ids` in `local_settings`) and written as `starter` unlocks when the first session starts
-(`openStarterParts`, one transaction, which does nothing once the pack has a `starter` unlock). `listStartingGroups`
-offers only groups with a part still closed, and onboarding reads it again after the placement test. Group
-subtitles are stored in `word_groups.subtitle` (SQLite migration 16); a pack installed before that has none until its
-next version, and the chooser shows titles alone.
+### A step: three rounds and one rating
 
-**The spend-a-key list** (built 28 November 2026, `/keys`, `src/features/groups/key-list.ts`). It lists
-`openableParts`: the next part of each group, opened with a free pick while one is left and the part can be picked, else
-with a key (a group whose next part neither can open is left out). A free pick picks a group, so it never opens a second
-part of a group a free pick already opened (`pickablePartIds`); that part takes a key. One is **recommended** (`recommendedPart`, in
-`src/core/keys`), kept simple:
+A new word is asked three times in its session, harder each time (decided D8; built in #210): **round 1 recognise** (Word
+Match, Elige el significado), **round 2 in context or by ear** (Completa la frase, Ordena la frase, Escucha y elige),
+**round 3 produce** (Escribe la palabra, Escucha y escribe). The rounds of a word stay in order; reviews due are mixed
+between them. 6 words x 3 rounds is 18 exercises, so a session is near its normal size even with no reviews. No clock:
+the difficulty comes from the exercise type.
 
-1. a free pick before a key, since a free pick cannot open a later part the way a key can;
-2. among those, the next part of a group whose open parts are all finished (the learner is done with what they had
-   there), in the pack's order;
-3. else the first part of a group not started, in the pack's order;
-4. else the first in the list.
+**One FSRS rating per word per step.** Every round is stored as an event with its exercise type, but the rating policy
+turns them into a single rating: rounds 1 and 2 are stored with `rating` null (like a Repaso practice answer), and round
+3 carries the rating, decided knowing how the earlier rounds went (`rateResult` with `EarlierRounds`): Again if round 3 is
+wrong; Hard if an earlier round was wrong or a hint was used; Good if clean; never Easy on a word's first day. Three
+rated answers on one day would have been three FSRS reviews at zero elapsed time, which is not what the scheduler models.
+Replay stays event by event and deterministic, since the unrated path already existed; the daily goal and accuracy count
+every round of a word taught that day (`studyEvents`). FSRS parameters are not tuned for this.
 
-The recommendation is only a mark and the card chosen to begin with; every other card can be chosen. Opening writes
-one unlock through `openPart` (`openChosenPart`), so the rules are checked again in the transaction; if the part can no
-longer be opened (another device, a double tap) the list is read again. The session results know a key was earned by
-comparing the keys held before the session and after it (`PartsSky.keys`, read with the sky the results already
-compare; `SessionSummary.keysEarned`). The group screen's button spends a free pick too while one is left.
+**The rest of the session is FSRS.** Besides the step's new words, a session holds the reviews due that day (words of any
+earlier part, most overdue first, up to the planner's 60% share) and the words waiting for their second day (below).
+Session size (10, 20, 30) changes only the review share, never the step's new words. Reviews ignore topic, so adjectives
+return inside a verbs step.
 
-The session results draw the part being studied (`loadPartsSky`, `buildPartsSky` in
-`src/features/constellation/parts-sky.ts`): of the open parts not finished, the one holding the word most recently taught
-(quick checks aside), else the first of them, else the last open part.
+**The second answer comes the next day.** The session planner brings a word first rated on an earlier date (taught or
+checked) and not yet learned back from the next local date, even before FSRS says it is due. It is an ordinary rated
+review. Learned means right on two different local dates (the dates need not be consecutive and a wrong answer between
+erases nothing; only rated answers count), and it is what the first star reads.
 
-**Opening and keys.**
+**Decided, not built.** *Pacing guard (D3):* when the reviews due exceed twice the session size, "Empezar" serves a
+review-only session and the step stays where it is, so parts never open faster than FSRS can keep them fresh. *Crossroads:*
+when a part completes the path forks: the default part continues the line and up to two more are offered beside it, inside
+the open zone; ignoring the fork takes the default. Whether a fork always offers the same group's next part (D4) and
+whether the learner may leave a half-finished part (D5) are open, so the path today is the one default line.
 
-- A new learner opens the first part of **3 groups** for free. The pack suggests which three (data, never code); the
-  learner can change them.
-- A part is **finished** once **80% of its words** (rounded up) have been **learned**: answered right on **two different
-  local dates**. The dates need not be consecutive, and a wrong answer in between erases nothing. Only rated answers
-  count, so retries and placement test answers do not. Forgetting a word later takes nothing back.
-- The other words of a finished part stay open: they are still taught and reviewed.
-- **The second answer comes the next day.** The session planner brings a word first rated on an earlier date (taught or
-  checked) and not yet learned back from the next local date, even before FSRS says it is due. It is an ordinary rated
-  review. So the first key can arrive the day after a part is taught.
-- **Familiar is not part of this.** Its thresholds and the scheduler do not change; it only says how a star looks.
-- Each finished part earns **1 key**. 1 key opens the next part of **any** group, started or not. No other rule limits
-  the choice: no share of the other groups is required.
-- **Keys are only earned by learning. They are never sold**, whatever the business model becomes.
-- **No spare keys** (Lars, 27 November 2026). A learner never holds more keys than there are parts left to open, and
-  once every part is open there are no keys: none is shown and finishing a part earns none.
-- **Reviews are never locked.** Keys control only which words can be taught as new. A word with a card is always
-  reviewed when due.
-- New words of one session still come from a single group.
+### What is stored
 
-**What is stored.** Opening a part is a decision, so it is stored in an append-only table, `part_unlocks`: id (UUIDv7),
-pack id, pack version, part id, source (`starter`, `key`, `placement`), `unlocked_at`, local date, device id. It follows
-the rules of `placements`: never updated or deleted by the app (the one exception is `erasePhoneProgress`), synced with
-RLS in the same migration, and named in `legal/pages/privacy.html` in the same pull request.
+`part_unlocks` is still the append-only table (id UUIDv7, pack id, pack version, part id, source, `unlocked_at`, local
+date, device id). It follows the rules of `placements`: never updated or deleted by the app (the one exception is
+`erasePhoneProgress`), synced with RLS, and named in `legal/pages/privacy.html`. The app now only writes the `placement`
+source. Rows with `starter` and `key` stay as history from before the path and are never written again (D6, recommended:
+keep them), so no migration was needed. Unlocks name a part by its row id (`<pack id>/<part id>`). The Supabase migration
+`20261127000003_part_unlocks.sql` is applied, so never edit that file; unlocks sync last in each pass.
 
-**Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events.
-Finished parts come from that. Unused free picks are 3 minus the `starter` rows. The key balance is never stored: it is
-finished parts minus parts opened with a key, no lower than 0 and no higher than the number of parts still locked. It is
-0 if two offline devices spent the same key; the parts both opened stay open. If a later pack version adds parts, keys
-that this limit was hiding count again: they were earned.
+**Everything else is derived.** Whether a word is learned comes from the `local_date`s of its right, rated events. Done
+steps, completed parts and stars come from that and from the cards. Nothing about progress is cached as a source of truth.
+
+**Leftover from keys.** `keyState` lost the key balance, free picks and pickable parts (#221), but the module is still
+called `src/core/keys` (with `KeyState`, `loadPackKeys` and `loadKeyState`), and it still holds the open, finished and
+placed parts the screens read; renaming it is its own change. `partsFinished` in the quests is kept on purpose: it means
+80% of a part's words learned (the first star), which is not the path's "completed" (all its steps done). The path is read
+through `loadPackPath` / `loadFirstPackPath` in `src/data/session-candidates.ts`.
 
 **Practising any word whenever the learner likes** is Repaso (below, after Sessions): a word Aprender would not ask
-today is answered there without a rating, so it is never a shortcut to keys or to Familiar.
+today is answered there without a rating, so it is never a shortcut to the path or to Familiar.
 
-**Placement test and Ajustes** (decided by Lars, 27 November 2026):
+**Placement test and Ajustes** (decided by Lars, 27 November 2026; the free picks went on 11 December 2026):
 
-- Parts the test opens earn keys like any other, finished by the same rule (checks are rated answers, so they count).
-- A placed learner also gets the **3 free picks**. Each opens the next part still locked in a group, beyond what the
-  test opened.
+- Parts the test places earn nothing and their steps are skipped; the path begins at the start part.
 - Ajustes **"Nivel"** only offers repeating the test. Choosing a chapter and starting from the beginning go away.
-  Because `part_unlocks` is append-only, a repeated test can open more parts and never closes one.
+  Because `part_unlocks` is append-only, a repeated test can place more parts and never takes one back.
 
 ## Sessions
 
 - **Planning** (`src/core/session`, pure): Aprender takes due reviews first, at most 60% of the session, then the words
-  waiting for their second day (Word groups and keys, above; they may fill the session), then checks of words before the
+  waiting for their second day (The path, above; they may fill the session), then checks of words before the
   learner's start point (Placement test, below) and new words from one group's open parts, in teaching order;
   reviews fill the space when both run out. A wrong first try brings the word back once, three items
   later, as a retry that a game can show in an easier exercise. Only the first attempt at a word in a session is rated.
@@ -189,15 +191,15 @@ is the one practice mode, with two ways in: a group's screen ("Repasar este grup
 (all the pack's taught words). Both plan the same way, over different words.
 
 **It never teaches.** It only asks words the learner has already been taught or checked (a word with at least one rated
-answer). New words still come only from open parts through Aprender, so keys keep deciding what is taught.
+answer). New words still come only from the path's next step through Aprender, so the path keeps deciding what is taught.
 
-**How an answer is rated** (it must not be a shortcut to keys or to Familiar):
+**How an answer is rated** (it must not be a shortcut to the path or to Familiar):
 
-- A word **Aprender would ask today** (a due review, or a word waiting for its second day; Word groups and keys, above)
+- A word **Aprender would ask today** (a due review, or a word waiting for its second day; The path, above)
   is rated as in Aprender. It is the same answer the learner would have given there, so it schedules its word, counts
-  toward the part's key, the daily goal and accuracy, exactly as a study answer does.
+  toward the step's progress, the daily goal and accuracy, exactly as a study answer does.
 - **Any other word is answered without a rating**, like a placement answer: it is stored in `review_events` with
-  `rating` null, changes no card, does not count as learned (keys), cannot raise a word to Familiar, and is left out of
+  `rating` null, changes no card, does not count as learned (stars), cannot raise a word to Familiar, and is left out of
   accuracy and the daily goal. Replay, the sky, the stats and the goal already read only rated events (`isRated`).
 - **No new kind of answer.** An unrated practice answer is exactly what a placement answer already is (an event with no
   rating, no card change), so the two share one path: `AnswerPurpose` is `'study' | 'unrated'` and
@@ -205,7 +207,7 @@ answer). New words still come only from open parts through Aprender, so keys kee
   decided when the session is planned, from the same candidates Aprender reads, and carried on every `SessionItem` as
   its `purpose` (Aprender's are all `'study'`); the runner hands it to the answer in one place, and a board never knows.
   Repaso items keep the kind `review`, so the game registry and the games do not change. A test proves that no run of
-  unrated answers changes a card, a learned date or a key.
+  unrated answers changes a card, a learned date or a step.
 - **The cost, accepted:** a word that was not due and is missed tells FSRS nothing. Letting such a miss bring the review
   forward is a later decision of its own.
 - An unrated Repaso answer is told apart from a placement answer only by its exercise type (the game's own id, never
@@ -235,7 +237,7 @@ parejas), then answers as many taught words as they can. Later it is the base of
 (the best score wins) and bosses, so a run must be scored the same way on every device and on the server.
 
 **It never schedules a word.** Every answer is stored as an unrated event (`AnswerPurpose` `'unrated'`, the path the
-placement test and Repaso already use): `rating` null, no card change, nothing toward keys, Familiar, accuracy or the
+placement test and Repaso already use): `rating` null, no card change, nothing toward the path, Familiar, accuracy or the
 daily goal. A wrong answer given in a hurry must never reset a word the learner knows, and Sí o no can be guessed half
 the time, so neither tells FSRS anything true. The rating policy, the scheduler wrapper and replay do not change.
 
@@ -347,7 +349,7 @@ motion, the A22 5G at 60 fps).
   source); `npm run build:pack` finds them on disk and writes `src/data/bundled-audio.ts`, the static table Metro needs.
   `audioSource(packId, path)` in `src/data` is the only place that turns a stored path into something playable, so a
   downloaded pack (phase 6) changes that function and nothing that plays audio.
-- **Chapters (decided and built 25 November 2026; to be replaced by Word groups and keys, above)**: a pack's words are
+- **Chapters (decided and built 25 November 2026; replaced by Word groups and the path, above)**: a pack's words are
   grouped by **topic** (house, sports, food, travel, body, weather…; start with about 15–20) and cut into numbered
   **levels** of 20 words, easiest first (Casa 1 is the easiest, Casa 7 the hardest; the number of levels follows the
   topic's size). A level is a chapter and a constellation (`design/DESIGN.md` §9).
@@ -449,7 +451,7 @@ The cost is about 20 words asked twice (once in the test, once later as a check 
 - **Stats:** placement events count as activity (a day with a test is a studied day) but not in accuracy or "words
   learned", since the test is designed to be answered wrong about half the time near the edge.
 
-**The result** is the parts before the start part, opened as `placement` unlocks (Word groups and keys), together with
+**The result** is the parts before the start part, recorded as `placement` unlocks (The path), together with
 an append-only `placements` row saying the test was taken: id (UUIDv7), pack id, pack version, start part id (stored in
 the column `start_chapter_id`, which predates groups), source (`test`; `manual` and `from-zero` only on older rows),
 `decided_at`, local date, device id. Both are written in one transaction (`savePlacementResult`). A part with an unlock
@@ -570,7 +572,7 @@ designed on top of this, so nothing here may assume them.
 
 **Everything about a quest is derived.** Which quests are on, their progress, when one was completed and when an
 achievement was earned all come from data the phone already has and syncs: rated `review_events`, `study_sessions`,
-the learned words and finished parts (`keyState`, `src/core/keys`) and `streaks()` (`src/core/stats`). So there is no new
+the learned words and completed parts (`src/core/path`) and `streaks()` (`src/core/stats`). So there is no new
 table, no new synced field and nothing new sent; the privacy policy does not change, and a restored phone, or a second
 device on the same app and pack versions once synced, shows the same quests, progress and achievement dates. Because
 none of it is stored, an achievement may only count things that never shrink (rated answers, sessions, learned words, the
@@ -596,8 +598,8 @@ halfway through. Targets are fixed numbers in the catalog, not scaled from the d
 for one phone and two devices would disagree.
 
 **First metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
-moved up a state; days studied this week; a part finished; every game played at least once (by exercise type). The
-achievements reuse them over all history (first session, first key, streak of 7 and 30 days, 50, 100 and 250 words
+moved up a state; days studied this week; a part completed; every game played at least once (by exercise type). The
+achievements reuse them over all history (first session, first part completed, streak of 7 and 30 days, 50, 100 and 250 words
 learned, every word of one part learned, five different games played). Every target is a fixed number, never "all there
 are", which would take an achievement away when a game is added. Which games exist is passed in with the facts, since
 `src/core` cannot read the registry; the quick check is not a game here. A whole group is not an achievement: words
@@ -606,7 +608,7 @@ added to it later would take it back. The exact list and numbers are content to 
 **Counting rules:**
 
 - Only **rated** answers count. Placement answers and unrated Repaso answers never do, for the reason they do not light
-  stars or earn keys: practice is never a shortcut.
+  stars or move the path: practice is never a shortcut.
 - A finished session counts exactly as it does for the streak (any `study_sessions` row, a Repaso included).
 - Quests never change answers, ratings, what is due or what a session holds. The session planner and `src/core/learning`
   do not know quests exist, and `src/core/quests` only reads their outputs.
@@ -644,10 +646,10 @@ closest achievements are a sort of `achievements()`: neither needs a change to w
 ## Local settings (built 25 November 2026)
 
 The learner's choices for one phone (session size, start level, whether onboarding is done, the Ajustes switches, the
-daily goal, the theme, which keys were looked at and when the key notice was hidden) live in the `local_settings` table: one row per key,
+daily goal, the theme, whether the placement offer was seen) live in the `local_settings` table: one row per key,
 overwritten when the choice changes, read and validated by `src/data/settings-repository.ts`. They are never synced or
 sent anywhere. A missing or nonsensical value means the default, so a preference never blocks studying. There is no
-setting for the language pair yet: with a second pair, the current pack becomes one, and sessions, Contrarreloj, keys and
+setting for the language pair yet: with a second pair, the current pack becomes one, and sessions, Contrarreloj, the path and
 parts, the word list, the group screens, the daily goal's count and stats start filtering by it together. Only the streak
 stays the learner's, across languages (decided by Lars, 1 December 2026; `design/DESIGN.md` §14, Language menu). Each
 pack also names the flag the menu shows for it (data, never a language-to-country map in code).

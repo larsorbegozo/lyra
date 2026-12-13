@@ -1,8 +1,12 @@
 # Proposal: the path replaces keys
 
-**Status: proposal for Lars to decide (10 December 2026). Nothing here is built. The spike that shows the look and its
-scroll cost is on `lars/iso-path-spike` (90 fps on the A22 in Expo Go).** Once decided, this folds into
-`docs/ARCHITECTURE.md` ("Word groups and keys" is replaced), `design/DESIGN.md` §9 and §14, and the rules in `CLAUDE.md`.
+**Status: decided by Lars on 10 December 2026 and built, apart from what the sections below mark as open.** The rules
+now live in `docs/ARCHITECTURE.md` ("Word groups and the path"), `design/DESIGN.md` §9 and `CLAUDE.md`; this document keeps
+the reasoning, the decisions D1 to D10 and the risks. Built: `core/path`, steps of 6 new words, three rounds with one rating,
+the planner, the Camino as Inicio, and the removal of keys from the screens, onboarding, quests and copy (#206 to #219).
+Review nodes are tracked and block the path (#222). Not built: crossroads (D4, D5) and the gift sheet, the pacing guard (D3), and what the
+`/panel` buttons become. The spike that shows the look and its scroll cost was on `lars/iso-path-spike` (90 fps on the A22
+in Expo Go).
 
 ## Why
 
@@ -39,14 +43,14 @@ already knew, so a key stops feeling like something spent. One rule has to repla
 - **A step is done when its words are taught.** Every word of the step has a rated answer. This is read from the events,
   so it needs no new column and no sync, works on every device, and counts what a learner studied before the path
   existed. It does not wait for a word to reach some memory level, so progress is predictable, like a course, and never
-  stuck on "faltan 2". Review nodes are not tracked yet: they count as done once the parts they review are, so they never
-  hold the learner back (to design later).
+  stuck on "faltan 2". Review nodes are done by a later session (below).
 - **The rest of the session is FSRS.** Besides the step's new words, the session holds the reviews due that day (words of
   earlier parts, up to the planner's 60% share) and the next-day words. Session size (10/20/30) changes only the review
   share, never the step's new words. Few reviews due means a session of mostly new words; many means more review.
 - **Review steps (fixed position, variable content).** After every second finished part (`REVIEW_EVERY_PARTS`) the path
   holds a review node. It is review only: the weakest words of the parts just finished, picked by FSRS (lowest
-  retrievability). It opens like any step and teaches nothing new.
+  retrievability). It teaches nothing new and holds the path until a session has begun after its parts were taught, or
+  all its parts were placed. Built in #222 as a Repaso of its parts' words, derived from events and sessions (no migration).
 - **Completed vs mastered.** *Completed* (moves you forward): all the part's steps are done. *Mastered* (a medal, blocks
   nothing): stars from `wordState`, 1 = 80% of its words learned (right on two local dates, the old "finished" rule),
   2 = 80% Familiar or better, 3 = 80% Dominada. Stars follow the current state of the words and can drop (D2)
