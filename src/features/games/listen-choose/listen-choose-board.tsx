@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AudioButton } from '@/ui/audio-button';
 import { Button } from '@/ui/button';
 import { space } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
 
-import { ChoiceFeedback } from '../choice/choice-feedback';
-import { ChoiceOptions } from '../choice/choice-options';
+import waveLeft from '../../../../assets/games/wave-left.png';
+import waveRight from '../../../../assets/games/wave-right.png';
+import { ChoiceBoard } from '../choice/choice-board';
 import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { ListeningRound } from './round';
@@ -24,19 +24,26 @@ export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen 
   const audio = choice.clipFor(word.audio);
 
   return (
-    <View style={styles.board}>
-      <ThemedText variant="heading" accessibilityRole="header">
-        {t('listenChoose.prompt')}
-      </ThemedText>
-      <View style={styles.listen}>{audio !== null && <AudioButton {...audio} large />}</View>
-      <ChoiceOptions options={round.options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />
-      {choice.outcome === null && <Button variant="ghost" label={t('listening.cannot')} onPress={onCannotListen} />}
-      <ChoiceFeedback word={word} choice={choice} onContinue={onComplete} />
-    </View>
+    <ChoiceBoard
+      prompt={t('listenChoose.prompt')}
+      emblem="headphones"
+      word={word}
+      options={round.options}
+      choice={choice}
+      onComplete={onComplete}
+      footer={<Button variant="ghost" label={t('listening.cannot')} onPress={onCannotListen} />}
+    >
+      {audio !== null && (
+        <View style={styles.listen}>
+          <Image source={waveLeft} />
+          <AudioButton {...audio} large />
+          <Image source={waveRight} />
+        </View>
+      )}
+    </ChoiceBoard>
   );
 }
 
 const styles = StyleSheet.create({
-  board: { flex: 1, gap: space.s6 },
-  listen: { alignItems: 'center' },
+  listen: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
 });
