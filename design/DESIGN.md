@@ -259,10 +259,10 @@ pressed, an element drops one level and scales to 0.97 (the press-down).
   one. Solid, heavy, rounded shapes in a single color on a 48dp grid, drawn by us and rendered with Skia. One per topic,
   chosen by the topic's data, so every language pair shares them. No letters or punctuation inside one (they would belong
   to a language), and never a four-pointed star, a key or a flame, which already mean something.
-- **App icon** (Lars, 6 December 2026; it replaced the star he chose on 30 November): his drawing of Lyra's head, ears up
-  and star-patterned, on violet `#6F5CFF`. `icon.png` is that image flat (no alpha); Android gets it as the adaptive
-  foreground, padded to the safe zone, over a plain `#6F5CFF` background (`iconViolet`). Still the old star until redrawn
-  from the new art: the themed (monochrome) icon and the web favicon. `draw-images.mjs` still draws the old icon set, so
+- **App icon** (Lars, 13 December 2026; it replaced his violet drawing of Lyra's head): "02 Discovery", pixel-art Lyra
+  reaching for a golden star in a twilight sky. `icon.png` is that image flat (no alpha); Android gets the variant with
+  extra margin as an opaque adaptive foreground (the launcher mask crops it) over `#6F5CFF` (`app.json`). Still the old star
+  until redrawn from the new art: the themed (monochrome) icon and the web favicon. `draw-images.mjs` still draws the old icon set, so
   it must not be run before it is updated. The splash shows no image of its own (§14, Start-up).
 - 🔒 **Icon-only controls carry an accessibility label.** An icon next to text is decorative and hidden from screen readers.
 - **Word images** are optional pack data (`image` on a word, with its source and license). Image games draw only from words
@@ -996,7 +996,7 @@ Only a release build shows it as it is, not Expo Go or a development build.
 a square of 432dp, or of 65% of the screen's width (or height) where that is less, so her Z's keep a margin to the screen's
 edge (9 and 10 December 2026, seen on another phone). The art's own violet square is left out: the violet behind her is
 the screen's, so no box shows around her while it fades. When the first screen is complete the native splash fades over `fast`, so she appears. Then Lars's
-`assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends as on the app icon. Then
+`assets/mascot/Lyra_Splash.json` plays once (its own length, 2.5 s): she sleeps, wakes, and ends lying down, head up. Then
 it all fades away (`base`) to the screen underneath. With reduce motion nothing moves, it only fades. It takes every
 touch until it is gone.
 
