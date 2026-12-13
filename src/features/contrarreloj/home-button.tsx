@@ -8,6 +8,7 @@ import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { CornerButton } from '@/ui/corner-button';
+import { homeArt } from '@/ui/home-art';
 
 import { clockOf, formatOf, MIN_RUN_WORDS, RUN_FORMATS } from './formats';
 import { loadRecords, loadRunWords, runCategory } from './run-data';
@@ -50,7 +51,7 @@ export function ContrarrelojButton({ loaded }: { loaded: Loaded<RunRecord> }) {
 
   return (
     <CornerButton
-      icon="stopwatch"
+      icon={homeArt.stopwatch}
       label={t('contrarreloj.title')}
       hint={line}
       disabled={locked}

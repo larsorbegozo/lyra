@@ -1,6 +1,7 @@
 import { Image, StyleSheet, View } from 'react-native';
 
 import { homeArt } from './home-art';
+import type { Art } from './home-art';
 import { Icon } from './icon';
 import type { IconName } from './icon';
 import { PressDown } from './press-down';
@@ -8,7 +9,8 @@ import { space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface CornerButtonProps {
-  icon: IconName;
+  /** A drawn icon by name, or a piece of pixel art, tinted like one. */
+  icon: IconName | Art;
   label: string;
   /** Said with the label to a screen reader: what the button counts, or why it is not open yet. */
   hint: string;
@@ -20,6 +22,7 @@ interface CornerButtonProps {
 export function CornerButton({ icon, label, hint, disabled = false, onPress }: CornerButtonProps) {
   const { colors, size } = useTheme();
   const side = { width: size.touchMin, height: size.touchMin };
+  const color = disabled ? colors.textDisabled : colors.starlight;
   return (
     <PressDown
       onPress={onPress}
@@ -31,9 +34,13 @@ export function CornerButton({ icon, label, hint, disabled = false, onPress }: C
     >
       <View style={[side, styles.well]}>
         <Image source={homeArt.settingsWell.source} style={[StyleSheet.absoluteFill, side]} />
-        <Icon name={icon} color={disabled ? colors.textDisabled : colors.starlight} />
+        {typeof icon === 'string' ? (
+          <Icon name={icon} color={color} />
+        ) : (
+          <Image source={icon.source} style={{ width: icon.width, height: icon.height, tintColor: color }} />
+        )}
       </View>
-      <ThemedText variant="speech" style={{ color: disabled ? colors.textDisabled : colors.starlight }}>
+      <ThemedText variant="speech" style={{ color }}>
         {label}
       </ThemedText>
     </PressDown>
