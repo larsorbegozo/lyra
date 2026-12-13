@@ -36,6 +36,7 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Font Nunito Bold (pixel-art Inicio and games) | `assets/fonts/Nunito-Bold.ttf`, https://github.com/googlefonts/nunito | SIL Open Font License (`Nunito-OFL.txt`) |
 | Pixel art of Inicio | `assets/home/` | Made by Lars for Lyra (13 December 2026): scenery with ChatGPT (OpenAI) image generation, the other pieces drawn on a pixel grid; no third-party artwork |
 | Pixel art of the games | `assets/games/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
+| Pixel-art animations (`Lyra-Motion-V1`: Lyra and the streak flame) | `assets/motion/` | Provided by Lars for Lyra (13 December 2026) |
 | Padlock animation | `assets/padlock/LICENSE.md` | Made with Claude (Anthropic) for Lyra, no third-party artwork |
 
 ## Sources we allow, and how

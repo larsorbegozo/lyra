@@ -6,19 +6,30 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { flameLevel } from '@/core/stats';
-import { STREAK_POSE } from '@/features/lyra/session-moment';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
-import { MascotSlot } from '@/ui/mascot-slot';
+import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
 import { StreakFlame } from '@/ui/streak-flame';
-import { screenGutter, space, tabularNumbers } from '@/ui/theme';
+import { screenGutter, size, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 import { WeekStrip } from '@/ui/week-strip';
 
 import type { DayResult } from './day-result';
 import { ownLine } from './streak-block';
+
+/** Lyra beside the flame: as happy on a restart as on any other day, since no loss is ever shown. */
+const LYRA = {
+  happy: {
+    moving: require('../../../assets/motion/lyra-happy.webp'),
+    still: require('../../../assets/motion/still/lyra-happy.png'),
+  },
+  celebrating: {
+    moving: require('../../../assets/motion/lyra-celebrating.webp'),
+    still: require('../../../assets/motion/still/lyra-celebrating.png'),
+  },
+};
 
 const FLAME_SIZE = 240;
 /** How long the day before shows before today's count pops in. */
@@ -33,7 +44,7 @@ interface StreakScreenProps {
 
 /**
  * The streak screen (design/DESIGN.md §14, Session results): the first finished session of a day gets a screen of its own
- * with the streak's flame, Lyra's head beside it, the days counting up and the week. A night screen.
+ * with the streak's flame, Lyra beside it, the days counting up and the week. A night screen.
  */
 export function StreakScreen({ day: { streak, week }, offer, onContinue }: StreakScreenProps) {
   const { t, i18n } = useTranslation();
@@ -70,7 +81,7 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             <View style={styles.hero}>
               <StreakFlame level={flameLevel(streak.days)} burst={streak.kind === 'milestone'} size={FLAME_SIZE} />
               <View style={styles.mascot}>
-                <MascotSlot size="lg" avatar pose={STREAK_POSE[streak.kind]} />
+                <MotionSprite {...LYRA[streak.kind === 'milestone' ? 'celebrating' : 'happy']} size={size.mascotLg} />
               </View>
             </View>
             <Animated.View style={style}>
@@ -83,6 +94,8 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             </ThemedText>
             <View style={styles.week}>
               <WeekStrip
+                // The screen only follows a session finished today, so the last counted day is today.
+                today={week.findLast((entry) => entry.status === 'counted')?.date}
                 days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status }))}
               />
             </View>
@@ -108,8 +121,8 @@ const styles = StyleSheet.create({
   block: { alignItems: 'center', gap: space.s2 },
   centered: { textAlign: 'center' },
   hero: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
-  // Over the empty room of both canvases, so her head sits at the flame's lower right and the pair reads as centered.
-  mascot: { marginLeft: -(space.s10 * 2), marginRight: space.s4, marginBottom: -space.s4 },
+  // Over the empty room of both boxes, so she sits at the flame's lower right, clear of it, and the pair reads as centered.
+  mascot: { marginLeft: -(space.s10 + space.s7), marginRight: space.s8, marginBottom: -space.s4 },
   week: { alignSelf: 'stretch', marginTop: space.s4 },
   footer: { paddingHorizontal: screenGutter, paddingTop: space.s3 },
 });

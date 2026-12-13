@@ -732,7 +732,7 @@ largest-font and long-text states.
   todavía no", then the button role. At the largest font it grows taller, never cuts the number.
 - **WeekStrip (27 November 2026):** the current week, Monday to Sunday, as seven columns of a 24dp mark over the
   weekday's initial (`caption`, `textMuted`, `Intl.DateTimeFormat` with `weekday: 'narrow'` in the interface language, so
-  it is never written by hand). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
+  it is never written by hand). The streak screen draws it with pixel-art flames instead (§14). A counted day is the lit flame; a past day not counted is a small `textMuted` dot (not a cross, never red);
   today not counted yet is a 2dp `primary` ring; a day still to come is a `border` dot. Today's initial is in `text`.
   The columns share the row equally and fit 320dp at the largest font. Decoration for screen readers, which read the sentence of the block it belongs to.
 - **TimeStepper (27 November 2026):** a time of day picked in steps of 15 minutes: a `chevronLeft` and a `chevronRight`
@@ -1630,18 +1630,20 @@ straight on. A night screen (§2) that fades in over the games:
   first days smaller: 62% on day 1 to 2 and 82% to day 6); **7 to 29** with sparks rising and fading from it; **30 to
   99** and a thin halo ring pulsing; **100 or more** a second small flame at its left and a second, wider ring. On a
   **milestone** (7, 30, 100, 365) sparks also burst out from its heart once as the screen appears.
-- **Lyra's head** (`MascotSlot` `lg`, `avatar`) at the flame's lower right (decided with Lars, 8 December 2026; sketch "A ·
-  La llama y Lyra al lado"; built, OK on the A22). The flame stays the centerpiece. Her pose follows the day
-  (`STREAK_POSE`): `curious` on a first day, `celebrating` on a milestone, `happy` otherwise, a restart included (§10:
-  never sad at the learner).
+- **Lyra** (13 December 2026) at the flame's lower right: the whole pixel-art dog, a looping animated WebP
+  (`MotionSprite`, `expo-image`) 200dp wide (`mascotLg`). `1-celebrating` on a milestone, `2-happy` otherwise, a first
+  day and a restart included (§10: never sad at the learner). The flame stays the centerpiece.
 - Under it the **days**, big (`wordHero`), and "días de racha" in `heading`. The day before shows first and today's count
-  pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count. The week's `WeekStrip` (§11) under that.
+  pops in (`springPop`) 0.7 s later; on day 1 there is nothing to count. The week's `WeekStrip` (§11) under that, with
+  pixel-art flames: today's burns (animated WebP), the other counted days hold it still, and days without a session,
+  gone by or to come, show it at 30% (no dots, no ring).
 - A line under the week, in quotes as something she says, for what has one of its own: a first day, a restart (naming
   the best streak) or a milestone (copy §8). An ordinary day has none: the number says it. Neutral, never guilt (§1, principle 7): no loss is
   ever shown here, only a day that counts.
 - **The reminder offer** (below) sits under the week, once. "Seguir" is the one `primary` button, pinned at the bottom.
-- Reduce motion: one still flame, no sparks, the final count at once. The flame and sparks are ambient animation (§6):
-  they stop and show the still flame if frames average over 22 ms (the shared watchdog), as she does. The only haptic is
+- Reduce motion: one still flame, no sparks, Lyra and today's flame as their PNGs, the final count at once. The flame,
+  sparks and sprites are ambient animation (§6):
+  they stop and show their stills if frames average over 22 ms. The only haptic is
   the existing "session complete" one, or "milestone" on a milestone day (§7).
 - A screen reader hears one sentence: "Racha de 4 días. Esta semana: lunes, martes, miércoles, jueves".
 

@@ -1,4 +1,3 @@
-import type { StreakMoment } from '@/core/stats';
 import type { MascotPose } from '@/ui/mascot-poses';
 
 /** How a session went, as Lyra reacts to it on its results (design/DESIGN.md §14, Session results). */
@@ -26,12 +25,4 @@ export const SESSION_POSE: Record<SessionMoment, MascotPose> = {
   flawless: 'surprised',
   tough: 'curious',
   done: 'celebrating',
-};
-
-/** Beside the streak's flame (§14): a restart is as happy as any other day, since no loss is ever shown. */
-export const STREAK_POSE: Record<StreakMoment['kind'], MascotPose> = {
-  first: 'curious',
-  again: 'happy',
-  milestone: 'celebrating',
-  ongoing: 'happy',
 };
