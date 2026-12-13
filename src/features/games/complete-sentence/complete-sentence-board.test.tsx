@@ -52,14 +52,14 @@ describe('CompleteSentenceBoard', () => {
     expect(screen.queryByRole('button', { name: 'Escuchar el ejemplo' })).toBeNull();
   });
 
-  it('reports a right answer once, fills in the blank and ends the round on Seguir', async () => {
+  it('reports a right answer once, fills in the blank and ends the round on Continuar', async () => {
     const { onAnswer, onComplete } = await open();
     await fireEvent.press(screen.getByRole('button', { name: 'more' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'more', correct: true, hintsUsed: 0 }));
     expect(screen.queryByLabelText(/espacio en blanco/)).toBeNull();
-    expect(screen.getByRole('header', { name: 'Correcto' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    expect(screen.getByRole('header', { name: '¡Muy bien!' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -69,7 +69,7 @@ describe('CompleteSentenceBoard', () => {
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'more', correct: false }));
     expect(screen.getByRole('button', { name: 'less, incorrecta' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'more, correcta' })).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Casi…' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'more, correcta' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
   });

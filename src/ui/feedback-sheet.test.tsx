@@ -30,16 +30,16 @@ describe('FeedbackSheet', () => {
       <FeedbackSheet outcome="correct" term="jacket" translation="chaqueta" audio={null} onContinue={jest.fn()} />,
       scheme,
     );
-    expect(screen.getByRole('header', { name: 'Correcto' })).toBeOnTheScreen();
-    expect(screen.getByText('jacket: chaqueta', { exact: false })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: '¡Muy bien!' })).toBeOnTheScreen();
+    expect(screen.getByText('«jacket» significa «chaqueta».', { exact: false })).toBeOnTheScreen();
   });
 
   it('gives the correct answer after a wrong one', async () => {
     await renderThemed(
       <FeedbackSheet outcome="wrong" term="jacket" translation="chaqueta" audio={null} onContinue={jest.fn()} />,
     );
-    expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
-    expect(screen.getByText('Respuesta correcta: jacket (chaqueta)', { exact: false })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Casi…' })).toBeOnTheScreen();
+    expect(screen.getByText('«jacket» significa «chaqueta».', { exact: false })).toBeOnTheScreen();
   });
 
   it('plays the recording and continues', async () => {
@@ -51,7 +51,7 @@ describe('FeedbackSheet', () => {
     const listen = screen.getByRole('button', { name: 'Escuchar' });
     expect(listen).toBeSelected();
     await fireEvent.press(listen);
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(onPlay).toHaveBeenCalledTimes(1);
     expect(onContinue).toHaveBeenCalledTimes(1);
   });

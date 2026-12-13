@@ -5,13 +5,14 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PLACEMENT_MAX_ITEMS } from '@/core/placement';
+import { NightScreen } from '@/ui/night-screen';
 import { StepFrame } from '@/ui/step-frame';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerGrid } from '@/ui/answer-grid';
 import { AnswerTile } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
 import { SessionHeader } from '@/ui/session-header';
-import { duration, screenGutter, space, useTheme } from '@/ui/theme';
+import { duration, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { usePlacementTest } from './use-placement-test';
@@ -63,7 +64,13 @@ function PlacementTest({ onBack, onFromZero, onPlaced, onContinue }: PlacementSc
   const { db } = useDatabase();
   const { state, answer } = usePlacementTest(db, onPlaced);
 
-  if (state.kind === 'asking') return <Question state={state} onAnswer={answer} onClose={onBack} />;
+  if (state.kind === 'asking') {
+    return (
+      <NightScreen seed="placement" game>
+        <Question state={state} onAnswer={answer} onClose={onBack} />
+      </NightScreen>
+    );
+  }
   if (state.kind === 'result') return <Result result={state.result} onContinue={onContinue} />;
   const failed = state.kind === 'failed';
   return (
@@ -87,18 +94,17 @@ interface QuestionProps {
 /** One word and its meanings. Nothing says whether the pick was right: it is a test, so it teaches nothing. */
 function Question({ state, onAnswer, onClose }: QuestionProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { word, options } = state.item;
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
       {/* The test stops when it is sure enough, so the bar measures against the most it can ask. */}
-      <SessionHeader done={state.answered} total={PLACEMENT_MAX_ITEMS} onClose={onClose} />
+      <SessionHeader done={state.answered} total={PLACEMENT_MAX_ITEMS} onClose={onClose} counted={false} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.s4 + insets.bottom }]}>
         <Animated.View key={word.id} entering={enter} style={styles.question}>
           <View style={styles.prompt}>
             <ThemedText variant="heading">{t('chooseMeaning.prompt')}</ThemedText>
-            <ThemedText variant="wordHero" accessibilityRole="header">
+            <ThemedText variant="wordHero" color="headword" accessibilityRole="header">
               {shownTerm(word)}
             </ThemedText>
             {word.hint !== null && (

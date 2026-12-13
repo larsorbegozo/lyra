@@ -18,6 +18,8 @@ interface IconButtonProps {
   filled?: boolean;
   /** At a limit: faded, and pressing does nothing. */
   disabled?: boolean;
+  /** A raised pixel disc, for the games' audio button. */
+  disc?: boolean;
 }
 
 /** Round icon-only button, 48dp unless `large`. */
@@ -29,10 +31,11 @@ export function IconButton({
   large = false,
   filled = false,
   disabled = false,
+  disc = false,
 }: IconButtonProps) {
-  const { colors, radius, size } = useTheme();
+  const { colors, radius, size, raised } = useTheme();
   const side = large ? size.audioHero : size.touchMin;
-  const onSurface = large || active;
+  const onSurface = large || active || disc;
   return (
     <PressDown
       onPress={onPress}
@@ -48,9 +51,10 @@ export function IconButton({
           borderRadius: radius.pill,
           backgroundColor: onSurface || pressed ? colors.primarySoft : invisible(colors.primarySoft),
         },
+        onSurface && raised?.selected,
       ]}
     >
-      <Icon name={icon} color={disabled ? colors.textDisabled : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={filled} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : raised !== null && onSurface ? colors.headword : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={filled || disc} />
     </PressDown>
   );
 }

@@ -13,6 +13,7 @@ import { renderThemed } from '@/ui/render-themed';
 import { PlacementScreen } from './placement-screen';
 import { loadPlacementPack, recordPlacement } from './start-point';
 
+jest.mock('expo-router', () => ({ useIsFocused: () => true }));
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(() => Promise.resolve()),

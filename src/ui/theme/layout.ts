@@ -19,6 +19,10 @@ export const size = {
   buttonHeightLarge: 64,
   buttonHeightCompact: 48,
   answerTileMinHeight: 64,
+  /** A game's answer tile in its pixel look, and the room kept under the tiles for the feedback sheet, above the
+   * bottom inset (§14). */
+  gameTileHeight: 80,
+  feedbackRoom: 168,
   listRowMin: 56,
   /** Home's Aprender card. */
   learnCardMinHeight: 100,

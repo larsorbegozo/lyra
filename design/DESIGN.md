@@ -1161,7 +1161,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
 - Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
   `FeedbackSheet` after each answer.
 
-### Pixel look of the games (decided by Lars, 13 December 2026; not built)
+### Pixel look of the games (decided by Lars, 13 December 2026; shared pieces and Elige el significado built, phone check pending)
 
 Targets: `design/redesign/games/01–13` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
 of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draws each piece. Only the look changes: what
@@ -1177,10 +1177,10 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   Contrarreloj), then the instruction in cream-white. The word or sentence asked is in `#FFEBC9` cream; answers in
   `#FFF8F3`; secondary text (a translation, "Tu respuesta") in lilac `#D9C8F7`. These colors, and the button text `#29164C`, become
   tokens in `src/ui/theme` (no literal colors in code).
-- **Buttons:** the pack's raised pixel buttons, stretched in the middle only (18 dp kept at each end): answer tiles
+- **Buttons:** the pack's raised pixel buttons, drawn in code from its SVG values (gradient face, edge, lip) so they
+  grow with their text: answer tiles
   (default, selected, correct in green, wrong in rose), match tiles, word tiles for Ordena la frase, the binary No / Sí
-  pair, and the primary lilac button ("Comprobar", "Continuar") with dark text `#29164C`. Text is centered 2.5 dp above
-  the asset's middle. Tiles keep §11's rules (fixed size in every state, 48 dp minimum, long text wraps).
+  pair, and the primary lilac button ("Comprobar", "Continuar") with dark text `#29164C`. Tiles keep §11's rules (fixed size in every state, 48 dp minimum, long text wraps).
 - **Fields:** the focused input frame for typing games, the blank line of Completa la frase, the dashed word slots and the
   answer line of Ordena la frase, the pair card and its divider for Sí o no.
 - **Audio:** the round audio button (medium beside a word, small beside "Escuchar"); listening games put it between two

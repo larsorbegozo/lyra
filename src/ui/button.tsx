@@ -63,6 +63,7 @@ export function Button({ label, onPress, variant, icon, large = false, disabled 
       surfaceStyle={(pressed) => [
         styles.surface,
         { minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.radius.pill },
+        variant === 'primary' && !disabled && [theme.raised?.primary, theme.raised !== null && { borderRadius: theme.radius.lg }],
       ]}
     >
       {icon !== undefined && <Icon name={icon} color={theme.colors[look.label]} size={theme.size.iconSm} />}

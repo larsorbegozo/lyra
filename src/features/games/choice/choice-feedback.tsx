@@ -1,5 +1,9 @@
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import type { StoredWord } from '@/data/word-repository';
 import { FeedbackSheet } from '@/ui/feedback-sheet';
+import { useTheme } from '@/ui/theme';
 
 import { SheetDock } from '../sheet-dock';
 import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
@@ -11,18 +15,26 @@ interface ChoiceFeedbackProps {
   onContinue: () => void;
 }
 
-/** The feedback sheet of a pick-one game, kept at the bottom of the screen once the learner has answered. */
+/**
+ * The feedback sheet of a pick-one game, kept at the bottom of the screen once the learner has answered. Its room is kept
+ * from the start, so the answers stay put when it comes up.
+ */
 export function ChoiceFeedback({ word, choice, onContinue }: ChoiceFeedbackProps) {
-  if (choice.outcome === null) return null;
+  const { size } = useTheme();
+  const insets = useSafeAreaInsets();
   return (
-    <SheetDock>
-      <FeedbackSheet
-        outcome={choice.outcome}
-        term={shownTerm(word)}
-        translation={shownTranslation(word)}
-        audio={choice.clipFor(word.audio)}
-        onContinue={onContinue}
-      />
-    </SheetDock>
+    <View style={{ minHeight: size.feedbackRoom + insets.bottom }}>
+      {choice.outcome !== null && (
+        <SheetDock>
+          <FeedbackSheet
+            outcome={choice.outcome}
+            term={shownTerm(word)}
+            translation={shownTranslation(word)}
+            audio={choice.clipFor(word.audio)}
+            onContinue={onContinue}
+          />
+        </SheetDock>
+      )}
+    </View>
   );
 }

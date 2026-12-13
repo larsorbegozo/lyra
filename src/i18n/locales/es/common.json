@@ -59,7 +59,8 @@
     "wordsLearned_one": "{{count}} palabra aprendida",
     "wordsLearned_other": "{{count}} palabras aprendidas",
     "close": "Salir de la sesión",
-    "progress": "{{done}} de {{total}}"
+    "progress": "{{done}} de {{total}}",
+    "count": "{{done}}/{{total}}"
   },
   "startup": {
     "loading": "Preparando tus palabras…",
@@ -83,11 +84,11 @@
     "wrong": "{{text}}, incorrecta"
   },
   "feedback": {
-    "correct": "Correcto",
-    "wrong": "Incorrecto",
-    "correctAnswer": "<strong>{{term}}</strong>: {{translation}}",
-    "wrongAnswer": "Respuesta correcta: <strong>{{term}}</strong> ({{translation}})",
-    "continue": "Seguir"
+    "correct": "¡Muy bien!",
+    "wrong": "Casi…",
+    "correctAnswer": "«<strong>{{term}}</strong>» significa «{{translation}}».",
+    "wrongAnswer": "«<strong>{{term}}</strong>» significa «{{translation}}».",
+    "continue": "Continuar"
   },
   "audio": {
     "listen": "Escuchar",
@@ -168,7 +169,7 @@
   "study": {
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
-    "continue": "Seguir",
+    "continue": "Continuar",
     "lyra": {
       "flawless": {
         "title": "¡Impecable!",

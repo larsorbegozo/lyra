@@ -72,14 +72,14 @@ describe('BuildSentenceBoard', () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
-  it('reports a right line once and ends the round on Seguir', async () => {
+  it('reports a right line once and ends the round on Continuar', async () => {
     const { onAnswer, onComplete } = await open();
     await buildInOrder(['I', 'need', 'more', 'sleep']);
     await fireEvent.press(screen.getByRole('button', { name: 'Comprobar' }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ wordId: 'more', correct: true, hintsUsed: 0 }));
-    expect(screen.getByRole('header', { name: 'Correcto' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    expect(screen.getByRole('header', { name: '¡Muy bien!' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
@@ -91,7 +91,7 @@ describe('BuildSentenceBoard', () => {
     expect(screen.getByRole('button', { name: 'need, incorrecta' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'I, incorrecta' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'more, correcta' })).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Incorrecto' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Casi…' })).toBeOnTheScreen();
     expect(screen.getByText('El orden correcto')).toBeOnTheScreen();
   });
 
