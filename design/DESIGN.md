@@ -614,11 +614,16 @@ is ready, and nothing waits on it.
 - **As built (6 December 2026):** Lars delivered two Lottie files instead of SVG poses: `assets/mascot/Lyra.json` (whole
   dog) and `Lyra_Avatar.json` (head only, used by `MascotSlot` at 48dp). Each is 512×512 at 30 fps, under 100 KB, with
   one marker per pose (`idle`, `happy`, `curious`, `listening`, `celebrating`, `sleepy`, `sad`, `surprised`) and the
-  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (poses never cut or blend: every pose has a way in from rest and a way out to rest, and every loop's last frame is a copy of its first; `tooling/mascot/build.py` makes these from the exported files in `tooling/mascot/source/`, and `transitionTo` in `mascot-poses.ts` chains the segments: she winds up the loop she is in, forward or back to whichever end is nearer, at twice her own speed and in 500 ms at most (`duration.lyraHurries`, `lyraHurrySpeed`; it was 300 ms at any speed, which read as a scrub, softened 9 December 2026), leaves it, and enters the next, so a change takes under a second (7 December 2026: finishing the whole loop first made her celebrate seconds late)), holds its middle frame with
+  same frames in both. Lars re-exported them on 6 December 2026 with smoother motion: 285 KB each, over the 100 KB of the brief, with the same 35 shapes (so the same drawing cost) and five times the keyframes; the test now allows 350 KB, and the A22 decides whether that is fine. `MascotSlot` takes a `pose`, loops that segment through Skottie (a change of pose is a cut, see Pixel art below), holds its middle frame with
   reduce motion and stops at 45 fps (§6). `sad` exists in the art but no screen uses it (she is never sad at the learner). Skottie cuts off whatever leaves the
   512×512 composition, so nothing a pose draws may cross its edge: in `curious` her tilting head swings the question mark
   about 19 units past the left edge, so `Lyra_Avatar.json` has its `Camera_Bust` moved 34 units right (6 December 2026) and
   `MascotSlot` pulls it back. Lars should make the same change in his source file, or the next export loses it.
+- **Pixel art (13 December 2026):** `Lyra.json`, `Lyra_Avatar.json` and `Lyra_Splash.json` are now pixel-art versions
+  generated with ChatGPT, at 24 fps. This replaces the smooth-motion rules above where they differ: there are no `:in` and
+  `:out` segments, so a change of pose is a cut (`tooling/mascot/` built the older art and would overwrite this one); `sad` is stood in for by `idle` and `surprised` by `celebrating` until
+  drawn; her head has no neck fade or camera shift; each file may be up to 1.3 MB. The splash ends with her lying down,
+  head up, not on the app icon. Lars tried it on the A22 and it was fine (13 December 2026).
 
 ## 11. Components
 
