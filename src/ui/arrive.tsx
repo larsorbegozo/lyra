@@ -1,6 +1,5 @@
 import { createContext, use, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { StyleSheet } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
 
 import { arriveStaggered, duration, ease, space } from './theme';
@@ -41,7 +40,7 @@ export function arrivalOf(index: number): { delay: number; rise: number } {
  * after the blocks above it. A tab stays mounted, so there that is once per run of the app. With reduce motion it only
  * fades.
  */
-export function Arrive({ index, fill = false, children }: { index: number; fill?: boolean; children: ReactNode }) {
+export function Arrive({ index, children }: { index: number; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
   const wait = use(ArrivalWait);
   const { delay, rise } = arrivalOf(index);
@@ -52,11 +51,6 @@ export function Arrive({ index, fill = false, children }: { index: number; fill?
         .easing(Easing.bezier(...ease.enter))
         .withInitialValues({ transform: [{ translateY: rise }] });
   return (
-    // `fill` for a block that must stretch, such as a medal as tall as the tallest in its row.
-    <Animated.View entering={entering} style={fill && styles.fill}>
-      {children}
-    </Animated.View>
+    <Animated.View entering={entering}>{children}</Animated.View>
   );
 }
-
-const styles = StyleSheet.create({ fill: { flexGrow: 1 } });

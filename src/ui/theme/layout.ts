@@ -29,15 +29,11 @@ export const size = {
   /** Home's Aprender card. */
   learnCardMinHeight: 100,
   progressBarHeight: 8,
-  /** Misiones: the quest of the day's bar, its icon tile and gold border, and a completed quest's seal. */
+  /** The framed bar; then Misiones' icon tile, its box's border and a quest's round check. */
   progressBarTall: 12,
   questTile: 52,
   questBorder: 2,
   questSeal: 28,
-  /** An achievement's medal on Misiones and on its own screen, and the ring of one not yet earned. */
-  medalDisc: 64,
-  medalDiscLarge: 72,
-  medalRing: 5,
   /** A mark on the corner of another icon: the lock of a "Pronto" tab. */
   iconBadge: 12,
   iconXs: 16,

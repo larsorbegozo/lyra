@@ -1,136 +1,117 @@
 import { useScrollToTop } from 'expo-router';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useDatabase } from '@/features/startup/database-provider';
+import { Arrive } from '@/ui/arrive';
 import { homeArt } from '@/ui/home-art';
 import { NightHero } from '@/ui/night-hero';
+import { PixelPanel } from '@/ui/pixel-panel';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { nightScene, screenGutter, space } from '@/ui/theme';
+import { nightScene, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { AchievementsPreview } from './achievements-preview';
-import { Arrive } from '@/ui/arrive';
+import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
+import { QuestBoard } from './quest-board';
 import { QuestCard } from './quest-card';
-import type { QuestTier } from './quest-card';
-import type { ShownQuest } from './quests-seen';
+import { QUEST_TABS, QuestTabs } from './quest-tabs';
+import type { QuestTab } from './quest-tabs';
 import { questTitle } from './titles';
 import { useQuests } from './use-quests';
+import type { Quests } from './use-quests';
 
-/** Where Lyra stands and her bubble, on the pack's grid. */
-const LYRA = { center: 68, feet: 203 };
-const BUBBLE = { art: homeArt.speech, x: 133, y: 72 };
+/** Where Lyra lies and her bubble, on the pack's grid. */
+const LYRA = { center: 96, feet: 196 };
+// A little narrower than Inicio's, so it stops short of the constellation.
+const BUBBLE = { art: { ...homeArt.speech, width: 172 }, x: 144, y: 66 };
 
-/** The tiers of the day's quests, in the order `dailyQuests` gives them (easiest first). */
-const TIERS_BY_PLACE: readonly QuestTier[] = ['easy', 'medium', 'hard'];
-
-/** Today's quests as the screen lists them: the quest of the day first. */
-const hardestFirst = (daily: readonly ShownQuest[]) =>
-  daily.map((shown, index) => ({ ...shown, tier: TIERS_BY_PLACE[index] })).reverse();
-
-/** Today's or this week's quests, with when the next ones come. */
-function QuestSection({
-  title,
-  quests,
-  renewal,
-}: {
-  title: string;
-  quests: readonly (ShownQuest & { tier?: QuestTier })[];
-  renewal: string;
-}) {
+function TabContent({ tab, quests }: { tab: QuestTab; quests: Quests }) {
   const { t } = useTranslation();
+  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} />;
+  const daily = tab === 'daily';
+  const shown = daily ? quests.daily : quests.weekly;
   return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <ThemedText variant="heading" accessibilityRole="header">
-          {title}
-        </ThemedText>
-        <ThemedText variant="caption" color="textMuted">
-          {renewal}
-        </ThemedText>
-      </View>
-      {quests.map(({ quest, key, seen, tier }) => (
+    <QuestBoard
+      title={t(daily ? 'quests.dailyProgress' : 'quests.weeklyProgress')}
+      done={shown.filter(({ quest }) => quest.completedOn !== null).length}
+      total={shown.length}
+      renewal={t(daily ? 'quests.newTomorrow' : 'quests.newMonday')}
+    >
+      {shown.map(({ quest, key, seen }) => (
         <QuestCard
           key={key}
+          seen={seen}
           metric={quest.metric}
           title={questTitle(t, quest)}
           progress={quest.progress}
           target={quest.target}
           completed={quest.completedOn !== null}
-          tier={tier}
-          seen={seen}
         />
       ))}
-    </View>
+    </QuestBoard>
   );
 }
 
-/** Misiones (design/DESIGN.md §14): Lyra saying how today stands, today's quests, this week's, and the closest achievements. */
+/** Misiones (design/DESIGN.md §14): Lyra, and a panel with the day's quests, the week's and the achievements. */
 export function QuestsScreen() {
   const { t } = useTranslation();
   const clearance = useTabBarClearance();
   const scroll = useRef<ScrollViewInstance>(null);
   useScrollToTop(scroll);
   const { db } = useDatabase();
-  const loaded = useQuests(db);
+  const [tab, setTab] = useState<QuestTab>('daily');
+  // A tab stays mounted once opened, so its bars and seals move once and not on every change of tab.
+  const [opened, setOpened] = useState<ReadonlySet<QuestTab>>(new Set(['daily']));
+  const loaded = useQuests(db, opened.has('weekly'));
   const today = loaded.status === 'ready' ? loaded.data : null;
   const mood = today && lyraMood(today.daily.map(({ quest }) => quest));
+
+  const open = (next: QuestTab) => {
+    setTab(next);
+    setOpened(new Set([...opened, next]));
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  };
 
   return (
     <View style={styles.screen}>
       <NightHero
         scene="misiones"
         ground={nightScene.flatSky}
-        pose={mood === 'allDone' ? 'celebrating' : 'happy'}
+        pose={mood === 'allDone' ? 'love' : 'alert_resting'}
         line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
         lyra={LYRA}
         bubble={BUBBLE}
       />
-      <ScrollView ref={scroll} contentContainerStyle={[styles.content, { paddingBottom: clearance }]}>
-        {loaded.status === 'loading' && (
-          <ThemedText variant="body" color="textMuted">
-            {t('quests.loading')}
-          </ThemedText>
-        )}
-        {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
-        {loaded.status === 'ready' && (
-          <>
-            <Arrive index={0}>
-              <QuestSection
-                title={t('quests.today')}
-                quests={hardestFirst(loaded.data.daily)}
-                renewal={t('quests.newTomorrow')}
-              />
-            </Arrive>
-            <Arrive index={1}>
-              <QuestSection
-                title={t('quests.week')}
-                quests={loaded.data.weekly}
-                renewal={t('quests.newMonday')}
-              />
-            </Arrive>
-            <Arrive index={2}>
-              <AchievementsPreview achievements={loaded.data.achievements} />
-            </Arrive>
-          </>
-        )}
-      </ScrollView>
+      <View style={[styles.panel, { paddingBottom: clearance }]}>
+        <PixelPanel header={<QuestTabs value={tab} onChange={open} />}>
+          <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+            {loaded.status === 'loading' && (
+              <ThemedText variant="body" color="textMuted">
+                {t('quests.loading')}
+              </ThemedText>
+            )}
+            {loaded.status === 'failed' && <ThemedText variant="body">{t('quests.failed')}</ThemedText>}
+            {loaded.status === 'ready' &&
+              QUEST_TABS.filter((each) => opened.has(each)).map((each) => (
+                <View key={each} style={each !== tab && styles.hidden}>
+                  <Arrive index={0}>
+                    <TabContent tab={each} quests={loaded.data} />
+                  </Arrive>
+                </View>
+              ))}
+          </ScrollView>
+        </PixelPanel>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: nightScene.flatSky },
-  content: { gap: space.s7, paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  section: { gap: space.s3 },
-  sectionHeader: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    columnGap: space.s3,
-  },
+  panel: { flex: 1 },
+  content: { padding: space.s3 },
+  hidden: { display: 'none' },
 });

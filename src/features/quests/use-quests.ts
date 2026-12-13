@@ -10,7 +10,7 @@ import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 
 import { QUEST_GAMES } from './quest-games';
-import { progressOf, shownQuests } from './quests-seen';
+import { shownQuests, toRemember } from './quests-seen';
 import type { ShownQuest } from './quests-seen';
 import { sharedScheduler } from './shared-scheduler';
 
@@ -23,8 +23,11 @@ export interface Quests {
   achievements: Achievement[];
 }
 
-/** Everything the Misiones screen shows, worked out from storage again each time it comes into focus. */
-export function useQuests(db: SqlDatabase): Loaded<Quests> {
+/**
+ * Everything the Misiones screen shows, worked out from storage again each time it comes into focus. The week's quests
+ * count as seen only once their tab has been opened (`weeklyShown`).
+ */
+export function useQuests(db: SqlDatabase, weeklyShown: boolean): Loaded<Quests> {
   // What was remembered when the tab was first opened. Read once: after that, what is on screen is what was seen.
   const seenAtOpen = useRef<Record<string, number>>(undefined);
   const load = useCallback(async () => {
@@ -43,9 +46,9 @@ export function useQuests(db: SqlDatabase): Loaded<Quests> {
   useEffect(() => {
     if (shown === null) return;
     // Only the motion depends on it, so a failure is not the learner's to see.
-    saveQuestsSeen(db, progressOf([...shown.daily, ...shown.weekly]), new Date()).catch((error: unknown) => {
+    saveQuestsSeen(db, toRemember(shown.daily, shown.weekly, weeklyShown), new Date()).catch((error: unknown) => {
       console.error('What Misiones showed could not be saved.', error);
     });
-  }, [db, shown]);
+  }, [db, shown, weeklyShown]);
   return loaded;
 }

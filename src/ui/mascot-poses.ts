@@ -15,6 +15,10 @@ export const MASCOT_POSES = [
   'happy_lantern',
   /** Lying on the grass with a book: Palabras. */
   'reading',
+  /** Lying on the grass, ears up: Misiones. */
+  'alert_resting',
+  /** Lying on the grass with a heart: Misiones, once today's quests are done. */
+  'love',
 ] as const;
 export type MascotPose = (typeof MASCOT_POSES)[number];
 
