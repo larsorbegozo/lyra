@@ -168,6 +168,8 @@ export const gameRaised = {
   selected: { face: ['#9041C9', '#6822AE'], edge: '#F6C3FF', lip: '#6A2D9C' },
   correct: { face: ['#24585D', '#18424E'], edge: '#87F1C0', lip: '#155552' },
   wrong: { face: ['#7A375D', '#552447'], edge: '#FF99AF', lip: '#64244B' },
+  // Not a button: the panel a new word's example sits on.
+  panel: { face: ['#492678', '#321956'], edge: '#AC7ED8', lip: '#221043' },
 } as const satisfies Record<string, Raised>;
 
 /** The shadow the lip casts on the scene. */

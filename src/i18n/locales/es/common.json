@@ -94,6 +94,7 @@
     "listen": "Escuchar",
     "listenTo": "Escuchar «{{text}}»",
     "listenExample": "Escuchar el ejemplo",
+    "slow": "Lento",
     "listenExampleSlow": "Escuchar la frase despacio"
   },
   "wordMatch": {
@@ -169,6 +170,7 @@
   "study": {
     "loading": "Preparando tu sesión…",
     "newWord": "Palabra nueva",
+    "newWordNext": "Seguir",
     "continue": "Continuar",
     "lyra": {
       "flawless": {

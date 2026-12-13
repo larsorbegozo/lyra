@@ -4,12 +4,14 @@ import type { TextProps } from 'react-native';
 
 import { splitsAWord } from './splits-a-word';
 import { fitMinSize, splitWordFontScaleCaps, useTheme } from './theme';
+import type { Palette } from './theme';
 import { ThemedText } from './themed-text';
 
 /** How much smaller the text gets per step when it does not fit on one line (design/DESIGN.md §3). */
 const SHRINK_STEP = 4;
 
 interface FitTextProps extends Omit<TextProps, 'onTextLayout'> {
+  color?: keyof Palette;
   /** The type style it starts at: a word being studied, or a screen's title. */
   variant: keyof typeof fitMinSize;
 }

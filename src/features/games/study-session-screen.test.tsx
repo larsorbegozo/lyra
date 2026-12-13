@@ -67,7 +67,7 @@ async function playThrough(db: SqlDatabase, done = 'Sesión completa') {
   for (let step = 0; step < 200; step += 1) {
     // The streak screen is the first of the results; the summary is titled by `done`.
     if (screen.queryByText(done) || screen.queryByLabelText(/^(Racha de|Día 1)/)) return;
-    const next = screen.queryByRole('button', { name: 'Continuar' });
+    const next = screen.queryByRole('button', { name: /^(Continuar|Seguir)$/ });
     if (next) {
       await fireEvent.press(next);
       continue;
@@ -126,7 +126,7 @@ describe('StudySessionScreen', () => {
     expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
     expect(mockPlayer.replace).toHaveBeenCalledWith(first);
     expect(mockPlayer.play).toHaveBeenCalledTimes(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(await screen.findByText('¿Qué significa?')).toBeOnTheScreen();
 
     await playThrough(db);
