@@ -7,7 +7,7 @@ import figtreeRegular from '../../../assets/fonts/Figtree-Regular.ttf';
 import figtreeSemiBold from '../../../assets/fonts/Figtree-SemiBold.ttf';
 import nunitoBold from '../../../assets/fonts/Nunito-Bold.ttf';
 
-/** The only five font files that ship (🔒); Nunito is Inicio's and the games'. Keys are the font family names used in styles. */
+/** The only five font files that ship (🔒); Nunito is Inicio's, the games' and Perfil's. Keys are the font family names used in styles. */
 export const fontAssets = {
   'BricolageGrotesque-Bold': bricolageBold,
   'Figtree-Regular': figtreeRegular,
@@ -59,11 +59,14 @@ export const textStyles: Record<TextStyleName, TextStyle> = {
   panelTitle: style('Nunito-Bold', 16, 22),
 };
 
-/** Every style in Nunito, for the pixel look of the games (design/DESIGN.md §3). */
+/** Every style in Nunito at its usual size, for the pixel-art Perfil (design/DESIGN.md §3). */
+export const nunitoTextStyles = Object.fromEntries(
+  textStyleNames.map((name) => [name, { ...textStyles[name], fontFamily: 'Nunito-Bold' }]),
+) as Record<TextStyleName, TextStyle>;
+
+/** Nunito for the pixel look of the games (design/DESIGN.md §3). */
 export const gameTextStyles = {
-  ...(Object.fromEntries(
-    textStyleNames.map((name) => [name, { ...textStyles[name], fontFamily: 'Nunito-Bold' }]),
-  ) as Record<TextStyleName, TextStyle>),
+  ...nunitoTextStyles,
   // The word asked and the answers are bigger in the pack's references.
   wordHero: style('Nunito-Bold', 60, 68),
   display: style('Nunito-Bold', 42, 50),

@@ -2,7 +2,9 @@ import { Canvas, Circle, Group, Path } from '@shopify/react-native-skia';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
-import { radius, space, useTheme } from '@/ui/theme';
+import ringArt from '../../../assets/profile/avatar-ring.png';
+
+import { radius, useTheme } from '@/ui/theme';
 
 import { isPhotoLook } from './avatar-drawing';
 import type { AvatarLook } from './avatar-drawing';
@@ -23,7 +25,7 @@ interface AvatarProps {
   look: AvatarLook;
   /** Side of the disc, in dp. */
   size: number;
-  /** The `star` ring around it, as at the top of Perfil. */
+  /** The gold pixel ring over its edge, as at the top of Perfil. */
   ring?: boolean;
 }
 
@@ -76,19 +78,14 @@ function PhotoDisc({ photo, size }: { photo: string; size: number }) {
  * files; a photo is the learner's own.
  */
 export function Avatar({ look, size, ring = false }: AvatarProps) {
-  const { colors } = useTheme();
   const disc = isPhotoLook(look) ? <PhotoDisc photo={look.photo} size={size} /> : <StarDisc drawing={look} size={size} />;
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={ring ? [styles.ring, { borderColor: colors.star }] : undefined}
     >
       {disc}
+      {ring && <Image source={ringArt} style={StyleSheet.absoluteFill} />}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  ring: { padding: space.s1, borderWidth: 2, borderRadius: radius.pill },
-});
