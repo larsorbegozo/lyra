@@ -234,7 +234,6 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `buttonHeightCompact` | 48 | Ghost and inline buttons |
 | `answerTileMinHeight` | 64 | Answer tiles in games |
 | `listRowMin` | 56 | List rows (word list) |
-| `tabBarHeight` | 64 | Bottom tab bar, plus the system inset |
 | `progressBarHeight` | 8 | Track of `ProgressBar` |
 | `iconSm` / `iconMd` / `iconLg` | 20 / 24 / 32 | Icons |
 | `iconBadge` | 12 | A mark on another icon's corner (a "Pronto" tab's lock) |
@@ -793,28 +792,20 @@ to the groups.
 
 ### The bar (decided with Lars, 29 November 2026)
 
-- **Floating pill.** `tabBarHeight` (64) tall, `radiusPill`, 16dp (`s4`) from each side of the screen and 12dp (`s3`) above
-  the system navigation inset. Light: `surface` at `elevation2`. Dark and night screens: `surfaceRaised` with a 1dp
-  `border` (§2 Dark mode: no shadows). The pill is opaque; there is no blur behind it, so it costs nothing while content
-  scrolls under it.
+- **Floating pixel bar** (13 December 2026, replaces the pill and the raised middle circle): the pack's 414×68 frame
+  scaled like Inicio's grid, 12dp (`s3`) above the system navigation inset, the same on every tab. Art in
+  `assets/home/navigation/`.
 - **Content scrolls under it.** Every tab screen pads its scrolling content at the bottom by the pill's height, its gap and
   the inset, plus `s3`, so the last row can always scroll clear of it. Toasts sit above the pill.
-- **The page fades out behind the pill** (3 December 2026): from `s7` above the raised circle down, a gradient goes from
+- **The page fades out behind the bar** (3 December 2026): from `s7` above the bar down, a gradient goes from
   clear to the screen's `background`, solid from a quarter of the way down the pill to the bottom of the screen, so what
   scrolls under the pill never competes with it or shows below it. It takes no touches, comes and goes with the pill, and
   is a static style (no blur, no canvas).
-- **Each tab:** a 24dp icon over its label, the whole tab at least 48dp tall and as wide as a fifth of the pill. Active: the
-  filled icon in `primary` and the label in `primaryText`, over a `primarySoft` pill behind the icon. Inactive: the
-  duotone icon and the label in `textMuted`. Until the duotone set exists (§16), the five icons are simple paths in
-  `src/ui/icon.tsx` like the others.
-- **"Pronto" tabs in the bar:** icon and label in `textDisabled` (like any active tab while it is the one in view), with a
-  12dp lock badge on the icon's top right corner.
-  They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
-- **Inicio, the middle tab** (30 November 2026, with the order above): its icon sits in a 48dp circle raised 20dp (`s5`) above
-  the pill's top edge, so the center of the bar reads as home. Active: `primary` fill, the icon in `onPrimary`, a soft
-  `primary` glow, the label in `primaryText`. Inactive: `primarySoft` fill with a 1dp `border`, the icon and label in
-  `textMuted`. Its touch target covers the raised circle and the label.
-  Tab screens' bottom padding and toasts clear the raised circle, not only the pill.
+- **Each tab:** a 32×32 pixel icon (on the grid) over its label, all five alike, Inicio still in the middle. The one in
+  view has the violet pixel mark behind it and its label in cream; the others' labels are lilac. A screen reader hears
+  "Palabras, pestaña 1 de 5".
+- **"Pronto" tabs in the bar:** icon at half opacity and label in `textDisabled` until the one in view, with a 12dp lock
+  badge on the icon. They can be pressed like any tab. A screen reader hears "Ligas, pronto, pestaña 4 de 5".
 - **Swiping between tabs** (decided by Lars, 30 November 2026; built with Expo Router's swipeable tabs, which use the
   native pager `react-native-pager-view` through `react-native-tab-view`, approved by Lars the same day): the five tab
   screens sit side by side. A horizontal swipe on a tab screen moves to the neighbouring one, the screen following the
@@ -840,7 +831,7 @@ to the groups.
 - **Android back** on any tab but Inicio goes to Inicio; on Inicio it leaves the app.
 - **Night pill** (11 December 2026, built with the scene): the pill is opaque violet (`nightScene.tabBar`) with a 1.5dp lilac edge
   and no shadow. The tab in view has a rounded mark behind its icon and label (`nightScene.tabActive`, a lilac edge), a layer
-  that fades in whole, with the icon filled and the label in `text`. Inicio's raised circle is unchanged.
+  that fades in whole, with the icon filled and the label in `text`. (Since 13 December 2026 the mark is the pixel one and Inicio is like the others.)
 - **Night tabs** (11 December 2026, design/REDESIGN-2026-12.md): the five tabs are night screens in both schemes, so the
   pill is always the dark one. A screen opened over the tabs hides it as before.
 - **Labels and long text:** labels use `tabLabel` (§3) so "Comunidad" fits a fifth of the pill. A label never wraps or

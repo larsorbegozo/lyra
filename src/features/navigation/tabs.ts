@@ -1,14 +1,14 @@
-import type { IconName } from '@/ui/icon';
+import { homeArt } from '@/ui/home-art';
 
 /**
- * The tab bar's destinations in order (design/DESIGN.md §13). `route` is the file's name in `app/(tabs)`. A `soon` tab's
- * feature is not built yet: it looks locked and opens a "Pronto" screen. Building the feature removes the flag. The
- * `raised` tab is Inicio, in the middle, in a circle that stands out of the pill.
+ * The tab bar's destinations in order (design/DESIGN.md §13), Inicio in the middle. `route` is the file's name in
+ * `app/(tabs)`. A `soon` tab's feature is not built yet: it looks locked and opens a "Pronto" screen. Building the feature
+ * removes the flag.
  */
 export const TABS = [
-  { route: 'words', label: 'tabs.words', icon: 'book', soon: false, raised: false },
-  { route: 'quests', label: 'tabs.quests', icon: 'target', soon: false, raised: false },
-  { route: 'index', label: 'tabs.home', icon: 'home', soon: false, raised: true },
-  { route: 'leagues', label: 'tabs.leagues', icon: 'trophy', soon: true, raised: false },
-  { route: 'community', label: 'tabs.community', icon: 'people', soon: true, raised: false },
-] as const satisfies readonly { route: string; label: string; icon: IconName; soon: boolean; raised: boolean }[];
+  { route: 'words', label: 'tabs.words', icon: homeArt.navWords, soon: false },
+  { route: 'quests', label: 'tabs.quests', icon: homeArt.navMissions, soon: false },
+  { route: 'index', label: 'tabs.home', icon: homeArt.navHome, soon: false },
+  { route: 'leagues', label: 'tabs.leagues', icon: homeArt.navLeagues, soon: true },
+  { route: 'community', label: 'tabs.community', icon: homeArt.navCommunity, soon: true },
+] as const;

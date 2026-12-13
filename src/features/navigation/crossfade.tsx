@@ -30,8 +30,12 @@ export function Crossfade({ shown, children, testID }: CrossfadeProps) {
 }
 
 /** A decoration that fades in with `shown` (a tab's mark behind its icon): a whole layer, like the looks above. */
-export function FadeLayer({ shown, style }: { shown: CrossfadeProps['shown']; style: StyleProp<ViewStyle> }) {
-  return <Animated.View pointerEvents="none" style={[style, { opacity: shown }]} />;
+export function FadeLayer({ shown, style, children }: { shown: CrossfadeProps['shown']; style: StyleProp<ViewStyle>; children?: ReactNode }) {
+  return (
+    <Animated.View pointerEvents="none" style={[style, { opacity: shown }]}>
+      {children}
+    </Animated.View>
+  );
 }
 
 const styles = StyleSheet.create({ layer: { alignItems: 'center' } });

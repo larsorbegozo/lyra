@@ -152,14 +152,12 @@ export const nightScene = {
   ridgeMiddle: '#37217F',
   ridgeNear: '#27175F',
   pine: '#190F46',
-  /** The tab bar's pill, its edge and the mark behind the tab in view: lilac-edged violet over the scene. */
-  tabBar: '#211659',
-  tabBarBorder: '#7B55D6',
+  /** The tab bar's names: the tab in view and the others. */
+  tabLabelActive: '#FFEBD6',
+  tabLabel: '#F9DEFF',
   /** Lyra's speech bubble: a paper card on the night, with dark text. */
   bubble: '#FBEEE0',
   bubbleText: '#2B1A55',
-  tabActive: '#4B2E9E',
-  tabActiveBorder: '#9A74F0',
   /** The top row of the pixel mountains on Inicio, so the sky carries on behind the status bar. */
   heroSky: '#201759',
   /** The parts counter on Inicio's course panel. */

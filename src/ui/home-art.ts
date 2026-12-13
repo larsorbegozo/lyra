@@ -4,6 +4,13 @@ import constellation from '../../assets/home/hero/constellation.png';
 import constellationLight from '../../assets/home/effects/constellation-light.png';
 import mapStars from '../../assets/home/map/stars.png';
 import valley from '../../assets/home/map/valley.png';
+import navBar from '../../assets/home/navigation/bar.png';
+import navSelected from '../../assets/home/navigation/selected.png';
+import navHome from '../../assets/home/navigation/home.png';
+import navWords from '../../assets/home/navigation/words.png';
+import navMissions from '../../assets/home/navigation/missions.png';
+import navLeagues from '../../assets/home/navigation/leagues.png';
+import navCommunity from '../../assets/home/navigation/community.png';
 import book from '../../assets/home/progress/book.png';
 import cap from '../../assets/home/progress/cap.png';
 import fill from '../../assets/home/progress/fill.png';
@@ -40,6 +47,13 @@ export const homeArt = {
   streakWell: art(streakWell, 64, 29),
   valley: art(valley, 414, 366),
   mapStars: art(mapStars, 414, 366),
+  navBar: art(navBar, 414, 68),
+  navSelected: art(navSelected, 76, 56),
+  navHome: art(navHome, 32, 32),
+  navWords: art(navWords, 32, 32),
+  navMissions: art(navMissions, 32, 32),
+  navLeagues: art(navLeagues, 32, 32),
+  navCommunity: art(navCommunity, 32, 32),
   book: art(book, 36, 36),
   track: art(track, 126, 12),
   fill: art(fill, 122, 10),
