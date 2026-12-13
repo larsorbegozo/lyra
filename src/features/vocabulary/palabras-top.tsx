@@ -6,7 +6,6 @@ import { FilterChips } from '@/ui/filter-chips';
 import { FitText } from '@/ui/fit-text';
 import { Icon } from '@/ui/icon';
 import { IconButton } from '@/ui/icon-button';
-import { LyraSays } from '@/ui/lyra-says';
 import { SearchField } from '@/ui/search-field';
 import { duration, exitDurationShare, radius, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -20,8 +19,6 @@ const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare))
 interface PalabrasTopProps {
   /** Every word of every group: the chip beside the title. */
   total: number;
-  /** Lyra and her line are for the list of topics; a search or a filter has the room for words. */
-  showLyra: boolean;
   search: string;
   onSearch: (text: string) => void;
   filter: StateFilter;
@@ -33,7 +30,7 @@ interface PalabrasTopProps {
 }
 
 /**
- * The top of Palabras (design/REDESIGN-2026-12.md): Lyra with her line, the title with the number of words, then the
+ * The top of Palabras (design/REDESIGN-2026-12.md): the title with the number of words, then the
  * search and the state filter. It is the header of the one list, so the search keeps its focus while the list under it
  * changes from topics to words.
  */
@@ -43,7 +40,6 @@ export function PalabrasTop(props: PalabrasTopProps) {
   const { filter, filtersShown } = props;
   return (
     <View style={styles.top}>
-      {props.showLyra && <LyraSays pose="curious" line={t('words.lyra')} />}
       <View style={styles.titleRow}>
         <View style={styles.title}>
           <Icon name="book" color={colors.starlight} size={size.iconLg} />

@@ -760,7 +760,7 @@ largest-font and long-text states.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
-- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/`, drawn with React
+- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/` and `assets/words/`, drawn with React
   Native's `Image`, are allowed for the night scenes of the redesign (scenery, props, node frames, the pixel meter and its
   halos). Lines drawn from data (the path), topic icons and anything that takes theme colors are still Skia.
 - `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
@@ -1661,6 +1661,13 @@ one, else on the summary.
 > with the number of words, the search, and **a row per topic** (icon tile, name, words, percent learned with a bar,
 > chevron) instead of the path below. The part-by-part view stays inside the group screen. The sections below describe the
 > earlier path and are kept for the group screen and the word list until they are rewritten.
+>
+> **Pixel art (13 December 2026, decided by Lars; in milestones; the hero is built, phone check pending).** Palabras follows
+> the reference in `assets/Lyra-Palabras/` (the pack, not shipped; 428 × 704 grid). (1) Hero: Inicio's mountains and
+> constellation, Lyra in her `reading` pose (it brings her meadow, books and lantern), and her speech bubble, shared with
+> Inicio (`src/ui/night-hero.tsx`); a search or a filter hides it. (2) Title, the word total and a magnifier button that
+> opens the search and the state filter. (3) Pixel topic rows: the group's pixel icon on a tile, name, words, the share of
+> its words already learned with the pixel meter, and a chevron. (4) Her bubble's line changes with progress. No gems.
 
 The sky (all packs and chapters, by category color), a pack view with its chapters, the word list (virtualized, filter by
 state, search), and the word detail: word, translation, audio, example with audio, state badge, next review date, history of

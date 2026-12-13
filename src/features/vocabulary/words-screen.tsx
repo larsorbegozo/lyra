@@ -7,6 +7,9 @@ import { WORD_STATES } from '@/core/learning';
 import { useTabLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
+import { wordsArt } from '@/ui/home-art';
+import { NightHero } from '@/ui/night-hero';
+import type { Piece } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { useTabHeaderHeight } from '@/ui/tab-header-layout';
 import { screenGutter, space } from '@/ui/theme';
@@ -21,6 +24,10 @@ import type { StateFilter, WordEntry } from './word-entries';
 import { WordRow } from './word-row';
 
 const FILTERS: readonly StateFilter[] = ['all', ...WORD_STATES];
+
+/** Where Lyra lies on her meadow (the pose brings her books and lantern) and her bubble, on the pack's grid. */
+const LYRA = { center: 120, feet: 210 };
+const BUBBLE: Piece = { art: wordsArt.speech, x: 173, y: 66 };
 
 /** What the one list holds: the topics, or the words a search or a filter finds. */
 type Item = { kind: 'topic'; tile: GroupTile } | { kind: 'word'; entry: WordEntry; group: string | undefined };
@@ -72,7 +79,6 @@ export function WordsScreen() {
   const top = (
     <PalabrasTop
       total={palabras?.total ?? 0}
-      showLyra={!listing}
       search={search}
       onSearch={setSearch}
       filter={filter}
@@ -85,7 +91,12 @@ export function WordsScreen() {
   );
 
   return (
-    <View style={[styles.screen, { paddingTop: headerHeight }]}>
+    <View style={styles.screen}>
+      {listing ? (
+        <View style={{ height: headerHeight }} />
+      ) : (
+        <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />
+      )}
       <FlatList
         ref={list}
         data={items}
