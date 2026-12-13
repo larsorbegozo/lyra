@@ -1,56 +1,39 @@
 import { useScrollToTop } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { WORD_STATES } from '@/core/learning';
 import { useTabLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
-import { AmbientScope } from '@/ui/ambient-scope';
 import { Button } from '@/ui/button';
-import { FilterChips } from '@/ui/filter-chips';
-import { IconButton } from '@/ui/icon-button';
-import { SearchField } from '@/ui/search-field';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { useTabHeaderHeight } from '@/ui/tab-header-layout';
-import { duration, exitDurationShare, screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { GroupPath } from './group-path';
 import { loadPalabras } from './palabras';
 import type { GroupTile } from './palabras';
-import { PalabrasBand } from './palabras-band';
-import { useBandSlide } from './use-band-slide';
+import { PalabrasTop } from './palabras-top';
+import { TopicRow } from './topic-row';
 import { filterEntries } from './word-entries';
-import type { StateFilter } from './word-entries';
+import type { StateFilter, WordEntry } from './word-entries';
 import { WordRow } from './word-row';
 
 const FILTERS: readonly StateFilter[] = ['all', ...WORD_STATES];
 
-// The state chips fade in and out instead of popping (design/DESIGN.md §6); leaving is quicker than arriving.
-const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System);
-const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
+/** What the one list holds: the topics, or the words a search or a filter finds. */
+type Item = { kind: 'topic'; tile: GroupTile } | { kind: 'word'; entry: WordEntry; group: string | undefined };
+
+const keyOf = (item: Item) => (item.kind === 'topic' ? `topic:${item.tile.id}` : item.entry.word.id);
 
 /**
- * Palabras (design/DESIGN.md §14, Learn): a night band with the learned count, the search, then a path with a
- * card per group; the word list covers the path while searching or filtering by state. Scrolling the path slides the band
- * up (a transform on the UI thread) and the search stays pinned. Both lists are virtualized. A pack without groups shows
- * the list alone.
+ * Palabras (design/DESIGN.md §14, Learn; design/REDESIGN-2026-12.md): Lyra, the title with the number of words, the search
+ * and a row per topic. A search or a filter by state swaps the topics for the words found, in the same virtualized list,
+ * so the search under the title keeps its focus. A pack without topics shows the words alone.
  */
 export function WordsScreen() {
-  // The gold cards' glint pauses while another tab is in view.
-  return (
-    <AmbientScope>
-      <Words />
-    </AmbientScope>
-  );
-}
-
-function Words() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const headerHeight = useTabHeaderHeight();
   const { db } = useDatabase();
   const load = useCallback(() => loadPalabras(db, new Date()), [db]);
@@ -59,27 +42,24 @@ function Words() {
   const [filtersShown, setFiltersShown] = useState(false);
   const [search, setSearch] = useState('');
   const clearance = useTabBarClearance();
-  const path = useRef<FlatList<GroupTile>>(null);
-  const list = useRef<FlatList>(null);
-  useScrollToTop(path);
+  const list = useRef<FlatList<Item>>(null);
   useScrollToTop(list);
 
   const palabras = loaded.status === 'ready' ? loaded.data : null;
   const grouped = palabras !== null && palabras.tiles.length > 0;
   const listing = palabras !== null && (!grouped || search.trim() !== '' || filter !== 'all');
 
-  const { bandHeight, onBandLayout, onScroll, headerStyle } = useBandSlide(listing);
-  const [controlsHeight, setControlsHeight] = useState(0);
-  const measureControls = (event: LayoutChangeEvent) => setControlsHeight(event.nativeEvent.layout.height);
-
-  const { shown, closedMatches } = useMemo(() => {
-    if (palabras === null || !listing) return { shown: [], closedMatches: false };
+  const { items, closedMatches } = useMemo((): { items: Item[]; closedMatches: boolean } => {
+    if (palabras === null) return { items: [], closedMatches: false };
+    if (!listing) return { items: palabras.tiles.map((tile) => ({ kind: 'topic', tile })), closedMatches: false };
     const matches = filterEntries(palabras.entries, filter, search);
     const listed = matches.filter((entry) => !palabras.closed.has(entry.word.id));
-    return { shown: listed, closedMatches: listed.length < matches.length };
+    return {
+      items: listed.map((entry) => ({ kind: 'word', entry, group: palabras.groupOf.get(entry.word.id) })),
+      closedMatches: listed.length < matches.length,
+    };
   }, [palabras, listing, filter, search]);
 
-  const options = FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }));
   const filterLabel =
     filter === 'all'
       ? t('words.filterBy')
@@ -89,101 +69,57 @@ function Words() {
     setSearch('');
   };
 
+  const top = (
+    <PalabrasTop
+      total={palabras?.total ?? 0}
+      showLyra={!listing}
+      search={search}
+      onSearch={setSearch}
+      filter={filter}
+      onFilter={setFilter}
+      filterOptions={FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }))}
+      filtersShown={filtersShown}
+      onToggleFilters={() => setFiltersShown((value) => !value)}
+      filterLabel={filterLabel}
+    />
+  );
+
   return (
     <View style={[styles.screen, { paddingTop: headerHeight }]}>
-      {/* The band slides up under the status bar's edge: the body clips it there. */}
-      <View style={styles.body}>
-        {grouped && (
-          // The list covers the path instead of replacing it, so it comes back where it was. Not `display: 'none'`:
-          // the canvases came back blank from it.
-          <View
-            style={styles.body}
-            accessibilityElementsHidden={listing}
-            importantForAccessibility={listing ? 'no-hide-descendants' : 'auto'}
-          >
-            <GroupPath
-              ref={path}
-              tiles={palabras.tiles}
-              topInset={bandHeight + controlsHeight}
-              bottomClearance={clearance}
-              onScroll={onScroll}
-            />
-          </View>
-        )}
-        {listing && (
-          <FlatList
-            ref={list}
-            style={[StyleSheet.absoluteFill, { backgroundColor: colors.background }]}
-            data={shown}
-            keyExtractor={(entry) => entry.word.id}
-            renderItem={({ item }) => <WordRow entry={item} group={palabras.groupOf.get(item.word.id)} />}
-            ItemSeparatorComponent={Separator}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-            contentContainerStyle={[styles.list, { paddingTop: controlsHeight, paddingBottom: clearance }]}
-            ListFooterComponent={
-              closedMatches ? (
-                <ThemedText variant="body" color="textMuted" style={styles.footer}>
-                  {t('words.closedMatches')}
-                </ThemedText>
-              ) : undefined
-            }
-            ListEmptyComponent={
-              closedMatches ? undefined : (
-                <View style={styles.empty}>
-                  <ThemedText variant="body" color="textMuted">
-                    {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
-                  </ThemedText>
-                  {palabras.entries.length > 0 && (
-                    <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />
-                  )}
-                </View>
-              )
-            }
-          />
-        )}
-        {palabras === null && (
-          <ThemedText
-            variant="body"
-            color={loaded.status === 'failed' ? 'text' : 'textMuted'}
-            style={[styles.message, { paddingTop: controlsHeight }]}
-          >
-            {loaded.status === 'failed' ? t('words.failed') : t('words.loading')}
-          </ThemedText>
-        )}
-
-        <Animated.View style={[styles.header, headerStyle]}>
-          {grouped && (
-            <View onLayout={onBandLayout}>
-              <PalabrasBand learned={palabras.learned} total={palabras.total} />
+      <FlatList
+        ref={list}
+        data={items}
+        keyExtractor={keyOf}
+        renderItem={({ item }) =>
+          item.kind === 'topic' ? <TopicRow tile={item.tile} /> : <WordRow entry={item.entry} group={item.group} />
+        }
+        ItemSeparatorComponent={Separator}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
+        ListHeaderComponent={top}
+        ListFooterComponent={
+          closedMatches ? (
+            <ThemedText variant="body" color="textMuted" style={styles.footer}>
+              {t('words.closedMatches')}
+            </ThemedText>
+          ) : undefined
+        }
+        ListEmptyComponent={
+          palabras === null ? (
+            <ThemedText variant="body" color={loaded.status === 'failed' ? 'text' : 'textMuted'}>
+              {loaded.status === 'failed' ? t('words.failed') : t('words.loading')}
+            </ThemedText>
+          ) : (
+            <View style={styles.empty}>
+              <ThemedText variant="body" color="textMuted">
+                {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
+              </ThemedText>
+              {palabras.entries.length > 0 && <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />}
             </View>
-          )}
-          <View onLayout={measureControls} style={[styles.controls, { backgroundColor: colors.background }]}>
-            <View style={styles.searchRow}>
-              <View style={styles.search}>
-                <SearchField value={search} onChangeText={setSearch} placeholder={t('words.search')} />
-              </View>
-              <IconButton
-                icon="filter"
-                accessibilityLabel={filterLabel}
-                active={filtersShown || filter !== 'all'}
-                filled={filter !== 'all'}
-                onPress={() => setFiltersShown((value) => !value)}
-              />
-            </View>
-            {filtersShown && (
-              <Animated.View entering={chipsIn} exiting={chipsOut}>
-                <FilterChips
-                  options={options}
-                  value={filter}
-                  onChange={setFilter}
-                  accessibilityLabel={t('words.filterBy')}
-                />
-              </Animated.View>
-            )}
-          </View>
-        </Animated.View>
-      </View>
+          )
+        }
+      />
     </View>
   );
 }
@@ -192,14 +128,8 @@ const Separator = () => <View style={styles.separator} />;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { position: 'absolute', top: 0, left: 0, right: 0 },
-  controls: { gap: space.s3, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
-  search: { flex: 1 },
-  message: { paddingHorizontal: screenGutter },
-  body: { flex: 1, overflow: 'hidden' },
   list: { flexGrow: 1, paddingHorizontal: screenGutter },
-  separator: { height: space.s2 },
+  separator: { height: space.s3 },
   footer: { paddingVertical: space.s4 },
   empty: { gap: space.s4, paddingVertical: space.s6 },
 });

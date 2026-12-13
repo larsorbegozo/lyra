@@ -1,8 +1,6 @@
-// What Palabras shows (design/DESIGN.md §14, Learn): a card per group on one path, and the words a search or a filter may list.
+// What Palabras shows (design/DESIGN.md §14, Learn): a row per group, and the words a search or a filter may list.
 // A word of a closed part is never listed unless the learner has already studied it: it is still reviewed.
 
-import type { StarLook } from '@/core/constellation';
-import type { WordState } from '@/core/learning';
 import { listCards } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -27,11 +25,6 @@ export interface GroupTile {
   /** Learned words, out of every word of the group. */
   learned: number;
   total: number;
-  /** Every word of the group is learned. Learning is never lost for this count, so neither is this. */
-  complete: boolean;
-  due: number;
-  /** Its node on the path, drawn as a word's star at the group's level. */
-  star: StarLook;
 }
 
 export interface Palabras {
@@ -49,34 +42,12 @@ export interface Palabras {
   total: number;
 }
 
-/**
- * How far along the learner is, as the band shows it. Rounded down to whole percents, so it reads 100% only when every
- * word is learned; `underOne` when something is learned but not yet 1%, so it never reads as nothing.
- */
-export function bandProgress(learned: number, total: number): { share: number; underOne: boolean; segments: number } {
-  const percent = total > 0 ? Math.floor((Math.min(learned, total) * 100) / total) : 0;
-  return { share: percent / 100, underOne: percent === 0 && learned > 0, segments: Math.floor(percent / 10) };
-}
-
-/**
- * The level of a group's star on the path (design/DESIGN.md §14, Learn), from its words' states now, so it goes down when
- * they are forgotten: Nueva until a word is studied, Aprendiendo once one is, Familiar once half or more are Familiar or
- * better, Dominada once all are Dominada. One step dimmer while any word is due, as a word's star is.
- */
-export function groupStar(states: readonly WordState[], due: boolean): StarLook {
-  return { state: groupState(states), due };
-}
-
-function groupState(states: readonly WordState[]): WordState {
-  if (!states.some((state) => state !== 'new')) return 'new';
-  if (states.every((state) => state === 'mastered')) return 'mastered';
-  const known = states.filter((state) => state === 'familiar' || state === 'mastered').length;
-  return known * 2 >= states.length ? 'familiar' : 'learning';
+/** The share of `total` that is `learned`, rounded down to whole percents, so it reads 100% only when every word is learned. */
+export function learnedShare(learned: number, total: number): number {
+  return total > 0 ? Math.floor((Math.min(learned, total) * 100) / total) / 100 : 0;
 }
 
 export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPack[]): Palabras {
-  const due = new Set(entries.filter((entry) => entry.due).map((entry) => entry.word.id));
-  const stateOf = new Map(entries.map((entry) => [entry.word.id, entry.state]));
   const studied = new Set(entries.filter((entry) => entry.state !== 'new').map((entry) => entry.word.id));
   const closed = new Set<string>();
   const groupOf = new Map<string, string>();
@@ -88,7 +59,6 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
       }
       for (const id of wordIds) groupOf.set(id, group.title);
       const parts = group.parts.map((part) => state.openPartIds.has(part.id));
-      const dueCount = wordIds.filter((id) => due.has(id)).length;
       const learnedCount = wordIds.filter((id) => learned.has(id)).length;
       return {
         id: group.id,
@@ -99,12 +69,6 @@ export function buildPalabras(entries: WordEntry[], packs: readonly InstalledPac
         started: parts.some(Boolean) || wordIds.some((id) => studied.has(id)),
         learned: learnedCount,
         total: wordIds.length,
-        complete: wordIds.length > 0 && learnedCount === wordIds.length,
-        due: dueCount,
-        star: groupStar(
-          wordIds.map((id) => stateOf.get(id) ?? 'new'),
-          dueCount > 0,
-        ),
       };
     });
   });

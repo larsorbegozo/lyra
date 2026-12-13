@@ -155,6 +155,9 @@ export const nightScene = {
   /** The tab bar's pill, its edge and the mark behind the tab in view: lilac-edged violet over the scene. */
   tabBar: '#211659',
   tabBarBorder: '#7B55D6',
+  /** Lyra's speech bubble: a paper card on the night, with dark text. */
+  bubble: '#FBEEE0',
+  bubbleText: '#2B1A55',
   tabActive: '#4B2E9E',
   tabActiveBorder: '#9A74F0',
   /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
