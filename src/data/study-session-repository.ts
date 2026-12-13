@@ -68,6 +68,12 @@ export async function listStudyDates(db: SqlDatabase, without: string | null = n
   return new Set(rows.map((row) => row.local_date));
 }
 
+/** When the latest finished session began (UTC, ISO 8601), or null before any. */
+export async function loadLastSessionStartedAt(db: SqlDatabase): Promise<string | null> {
+  const row = await db.getFirstAsync<{ last: string | null }>('SELECT MAX(started_at) AS last FROM study_sessions', []);
+  return row?.last ?? null;
+}
+
 /** How many sessions were finished on a local date. */
 export async function countStudySessionsOn(db: SqlDatabase, date: string): Promise<number> {
   const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM study_sessions WHERE local_date = ?', [date]);

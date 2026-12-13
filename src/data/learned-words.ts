@@ -56,13 +56,17 @@ export async function loadPackHistory(db: SqlDatabase, packId: string, now: Date
   return { learned, waiting, firstAnsweredAt };
 }
 
-/** The words with at least one rated answer: those the path has taught. Placement test answers are unrated, so they are not. */
-export async function loadIntroducedWordIds(db: SqlDatabase, packId: string): Promise<Set<string>> {
-  const rows = await db.getAllAsync<{ word_id: string }>(
-    `SELECT DISTINCT e.word_id FROM review_events e
+/**
+ * The words with at least one rated answer, those the path has taught, each with the time of its first one. Placement
+ * test answers are unrated, so they are not.
+ */
+export async function loadIntroducedAt(db: SqlDatabase, packId: string): Promise<Map<string, string>> {
+  const rows = await db.getAllAsync<{ word_id: string; first: string }>(
+    `SELECT e.word_id, MIN(e.answered_at) AS first FROM review_events e
        JOIN words w ON w.id = e.word_id
-      WHERE w.pack_id = ? AND e.rating IS NOT NULL`,
+      WHERE w.pack_id = ? AND e.rating IS NOT NULL
+      GROUP BY e.word_id`,
     [packId],
   );
-  return new Set(rows.map((row) => row.word_id));
+  return new Map(rows.map((row) => [row.word_id, row.first]));
 }

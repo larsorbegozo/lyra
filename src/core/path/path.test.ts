@@ -1,4 +1,4 @@
-import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, doneNodeIds, masteryStars, pathState, splitSteps } from './path';
+import { NEW_PER_STEP, REVIEW_EVERY_PARTS, ZONE_COUNT, buildPath, doneNodeIds, masteryStars, pathState, reviewWordIds, splitSteps } from './path';
 
 const words = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
 const group = (id: string, sizes: readonly number[]) => ({
@@ -145,10 +145,13 @@ describe('masteryStars', () => {
 
 describe('doneNodeIds', () => {
   const nodes = buildPath([group('a', [8]), group('b', [4])]);
-  const history = (introduced: readonly string[], placed: readonly string[] = []) => ({
-    introducedWordIds: new Set(introduced),
+  const TAUGHT = '2026-01-01T10:00:00.000Z';
+  const history = (introduced: readonly string[], placed: readonly string[] = [], lastSessionStartedAt: string | null = null) => ({
+    introducedAt: new Map(introduced.map((id) => [id, TAUGHT] as const)),
     placedPartIds: new Set(placed),
+    lastSessionStartedAt,
   });
+  const taughtAll = [...words('a1', 8), ...words('b1', 4)];
 
   it('marks nothing done for a learner with no answers', () => {
     expect(doneNodeIds(nodes, history([])).size).toBe(0);
@@ -165,9 +168,35 @@ describe('doneNodeIds', () => {
     expect(pathState(nodes, doneNodeIds(nodes, history([], ['a.1']))).nextNode?.id).toBe('b.1#0');
   });
 
-  it('counts a review node done once the parts it reviews are, and not before', () => {
-    const partial = doneNodeIds(nodes, history(words('a1', 8)));
-    expect(partial.has('review#b.1')).toBe(false);
-    expect(doneNodeIds(nodes, history([...words('a1', 8), ...words('b1', 4)])).has('review#b.1')).toBe(true);
+  it('keeps a review node open until a session begins after its parts were taught', () => {
+    expect(doneNodeIds(nodes, history(words('a1', 8), [], '2026-01-02T09:00:00.000Z')).has('review#b.1')).toBe(false);
+    const taught = doneNodeIds(nodes, history(taughtAll));
+    expect(taught.has('review#b.1')).toBe(false);
+    expect(pathState(nodes, taught).nextNode?.id).toBe('review#b.1');
+  });
+
+  it('does not count the session that taught the last step: it began before that answer', () => {
+    expect(doneNodeIds(nodes, history(taughtAll, [], '2026-01-01T09:30:00.000Z')).has('review#b.1')).toBe(false);
+    expect(doneNodeIds(nodes, history(taughtAll, [], TAUGHT)).has('review#b.1')).toBe(false);
+  });
+
+  it('counts a review node done once a later session has begun, of any kind', () => {
+    expect(doneNodeIds(nodes, history(taughtAll, [], '2026-01-01T10:00:00.001Z')).has('review#b.1')).toBe(true);
+  });
+
+  it('has nothing to review when every part of the node was placed', () => {
+    expect(doneNodeIds(nodes, history([], ['a.1', 'b.1'])).has('review#b.1')).toBe(true);
+  });
+
+  it('reviews only the parts that were taught, not the placed ones', () => {
+    const review = nodes.find((node) => node.kind === 'review');
+    if (review?.kind !== 'review') throw new Error('no review node');
+    expect(reviewWordIds(review, nodes, new Set()).sort()).toEqual([...words('a1', 8), ...words('b1', 4)].sort());
+    expect(reviewWordIds(review, nodes, new Set(['a.1'])).sort()).toEqual(words('b1', 4).sort());
+  });
+
+  it('does not hold the path on a part without words', () => {
+    const empty = buildPath([group('a', [8]), group('b', [0])]);
+    expect(doneNodeIds(empty, history(words('a1', 8), [], '2026-01-02T00:00:00.000Z')).has('review#b.1')).toBe(true);
   });
 });

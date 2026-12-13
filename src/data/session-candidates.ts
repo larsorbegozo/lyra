@@ -1,15 +1,17 @@
 import { LEARNED_DATES, partsInTeachingOrder } from '@/core/keys';
 import { isDue } from '@/core/learning';
 import type { CardState } from '@/core/learning';
-import { buildPath, doneNodeIds, pathState } from '@/core/path';
+import { buildPath, doneNodeIds, pathState, reviewWordIds } from '@/core/path';
 import { failedChecks, splitByPlacement } from '@/core/placement';
 import type { NewWordCandidate, SessionCandidates } from '@/core/session';
 import { addDays, localDateOf, startOfLocalDate } from '@/core/time/local-date';
 
-import { RIGHT_DAYS, loadIntroducedWordIds } from './learned-words';
+import { RIGHT_DAYS, loadIntroducedAt } from './learned-words';
 import { loadPackKeys } from './part-unlock-repository';
 import { listCards } from './review-repository';
 import type { SqlDatabase } from './sql-database';
+import { loadLastSessionStartedAt } from './study-session-repository';
+import { listPackLanguages } from './word-repository';
 
 // What the next study session or Repaso can draw from, read from cards, words and the path.
 
@@ -33,14 +35,31 @@ export async function listFailedPartIds(db: SqlDatabase): Promise<Set<string>> {
  * count as placed. `nextNode` is the first node not done, or null when the whole path is done.
  */
 export async function loadPackPath(db: SqlDatabase, packId: string, failedPartIds: ReadonlySet<string>) {
-  const [{ groups, state, learned }, introducedWordIds] = await Promise.all([
+  const [{ groups, state, learned }, introducedAt, lastSessionStartedAt] = await Promise.all([
     loadPackKeys(db, packId),
-    loadIntroducedWordIds(db, packId),
+    loadIntroducedAt(db, packId),
+    loadLastSessionStartedAt(db),
   ]);
   const nodes = buildPath(groups);
   const placed = new Set([...state.placedPartIds].filter((partId) => !failedPartIds.has(partId)));
-  const done = doneNodeIds(nodes, { introducedWordIds, placedPartIds: placed });
+  const done = doneNodeIds(nodes, { introducedAt, placedPartIds: placed, lastSessionStartedAt });
   return { groups, state, learned, nodes, placed, done, nextNode: pathState(nodes, done).nextNode };
+}
+
+/** `loadPackPath` of the first installed pack that has groups, which is the one the Camino shows. Null when none has. */
+export async function loadFirstPackPath(db: SqlDatabase) {
+  const failed = await listFailedPartIds(db);
+  for (const { packId } of await listPackLanguages(db)) {
+    const path = await loadPackPath(db, packId, failed);
+    if (path.groups.length > 0) return path;
+  }
+  return null;
+}
+
+/** The words the path's next node asks about when that node is a review, else null: Aprender then plans a review of them. */
+export async function loadReviewNodeWordIds(db: SqlDatabase): Promise<string[] | null> {
+  const path = await loadFirstPackPath(db);
+  return path?.nextNode?.kind === 'review' ? reviewWordIds(path.nextNode, path.nodes, path.placed) : null;
 }
 
 interface UnansweredRow {
