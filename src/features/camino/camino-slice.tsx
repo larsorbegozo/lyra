@@ -137,7 +137,9 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
         <Pressable
           onPress={onStart}
           accessibilityRole="button"
-          accessibilityLabel={t('camino.startStep')}
+          accessibilityLabel={
+            slice.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: nextIndex + 1, steps: slice.tiles.length })
+          }
           style={{ position: 'absolute', left: next.cx - NODE / 2, top: next.cy - NODE / 2, width: NODE, height: NODE }}
         />
       ) : null}

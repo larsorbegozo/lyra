@@ -45,7 +45,7 @@ async function study(db: SqlDatabase, count: number) {
 }
 
 describe('CaminoScreen', () => {
-  it('has the main button and the goal, and no way into practice before a word is taught', async () => {
+  it('starts the session from the next node and shows the goal, and no way into practice before a word is taught', async () => {
     await show(await database());
 
     await fireEvent.press(await screen.findByRole('button', { name: /^Empezar ·/ }));
@@ -54,7 +54,7 @@ describe('CaminoScreen', () => {
     expect(screen.queryByRole('button', { name: /Repaso|Contrarreloj/ })).toBeNull();
   });
 
-  it('opens Repaso and Contrarreloj from the dock once words are taught', async () => {
+  it('opens Repaso and Contrarreloj from the corner once words are taught', async () => {
     const db = await database();
     await study(db, 40);
     await show(db);

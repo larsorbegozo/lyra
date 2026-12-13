@@ -520,7 +520,6 @@
     "reviewTitle": "Repaso",
     "startStepOf": "Empezar · paso {{step}} de {{steps}}",
     "startReview": "Empezar el repaso",
-    "startStep": "Empezar el paso",
     "done": "Has recorrido todo el camino.",
     "fog": "Termina esta zona para abrir la siguiente.",
     "fogLabel": "La siguiente zona, cerrada. Termina esta zona para abrirla.",

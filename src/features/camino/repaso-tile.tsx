@@ -7,7 +7,7 @@ import { loadTaughtWords } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
-import { Tile } from '@/ui/tile';
+import { CornerButton } from '@/ui/corner-button';
 
 interface RepasoWords {
   taught: number;
@@ -38,9 +38,10 @@ export function RepasoTile({ loaded }: { loaded: Loaded<RepasoWords> }) {
   const { weak } = loaded.data;
 
   return (
-    <Tile
-      title={t('repaso.row')}
-      line={weak > 0 ? t('repaso.weakShort', { count: weak }) : t('repaso.anytime')}
+    <CornerButton
+      icon="repeat"
+      label={t('repaso.row')}
+      hint={weak > 0 ? t('repaso.weakShort', { count: weak }) : t('repaso.anytime')}
       onPress={() => router.push('/repaso')}
     />
   );

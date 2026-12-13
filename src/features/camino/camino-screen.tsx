@@ -16,7 +16,6 @@ import { PlacementOffer, usePlacementOffer } from '@/features/placement/placemen
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
-import { Button } from '@/ui/button';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { homeArt } from '@/ui/home-art';
 import { nightScene, screenGutter, space, useTheme } from '@/ui/theme';
@@ -45,8 +44,8 @@ const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { i
 );
 /** List header when there is no fog: room for the last part's stars. */
 const OPEN_HEADER = 56;
-/** Room under the path for the Repaso and Contrarreloj tiles and the main button, so its start is never behind them. */
-const DOCK_HEIGHT = 152;
+/** Room under the path for the Repaso and Contrarreloj buttons, so its start is never behind them. */
+const DOCK_HEIGHT = 88;
 const NO_PARTS = { done: 0, total: 0 };
 
 function useCamino(db: SqlDatabase) {
@@ -132,7 +131,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
       if (now !== before) scheduleOnRN(setZone, now);
     },
   );
-  // Start with the next step in the middle of what the dock leaves of the path, and follow it when it moves.
+  // Start with the next step in the middle of what the buttons leave of the path, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
   const nextSlice = layout.items[nextIndex];
   const nextNodeY =
@@ -156,7 +155,6 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     [width, art, reduceMotion],
   );
   const next = camino.next;
-  const label = next === null ? null : next.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: next.stepIndex + 1, steps: next.stepCount });
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>
       <CoursePanel zone={zone} parts={camino.zoneProgress[zone] ?? NO_PARTS} today={today}>
@@ -186,14 +184,12 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
         />
         <View pointerEvents="box-none" style={styles.cta}>
           {children}
-          {label === null ? (
-            <ThemedText variant="label" style={styles.done}>
-              {t('camino.done')}
-            </ThemedText>
-          ) : (
-            <Button variant="primary" large icon="arrowRight" label={label} onPress={startSession} />
-          )}
-        </View>
+          {next === null ? (
+          <ThemedText variant="label" style={styles.done}>
+            {t('camino.done')}
+          </ThemedText>
+        ) : null}
+      </View>
       </CoursePanel>
     </View>
   );
@@ -206,6 +202,6 @@ const styles = StyleSheet.create({
   scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
-  practice: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },
+  practice: { flexDirection: 'row', gap: space.s4 },
   done: { textAlign: 'center' },
 });
