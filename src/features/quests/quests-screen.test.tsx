@@ -35,7 +35,7 @@ describe('QuestsScreen', () => {
     expect(screen.getByText('Progreso semanal')).toBeOnTheScreen();
     expect(screen.getByText('Nuevas el lunes')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('tab', { name: 'Logros' }));
-    expect(screen.getByText('0 de 9 conseguidos')).toBeOnTheScreen();
+    expect(screen.getByText('0 / 9')).toBeOnTheScreen();
     expect(screen.getByLabelText('Primera sesión, 0 de 1')).toBeOnTheScreen();
   });
 

@@ -369,7 +369,6 @@ export const contrastPairs: readonly ContrastPair[] = [
   textOn('starFamiliar', 'sky', 'nonText'),
   textOn('star', 'sky', 'nonText'),
   textOn('starText', 'hintSoft'),
-  // An earned medal's icon on its gold disc.
   textOn('onTile', 'star', 'nonText'),
   // Misiones: the check on a completed quest's green seal.
   textOn('surface', 'correct', 'nonText'),

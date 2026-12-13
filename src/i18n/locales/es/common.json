@@ -619,11 +619,7 @@
       }
     },
     "readEarned": "{{title}}, conseguido el {{date}}",
-    "closestFirst": "Los más cercanos primero",
     "got": "Conseguidos",
-    "toGet": "Por conseguir",
-    "earnedOf_one": "{{count}} de {{total}} conseguido",
-    "earnedOf_other": "{{count}} de {{total}} conseguidos",
     "readProgress": "{{title}}, {{progress}} de {{target}}",
     "readDone": "{{title}}, {{status}}",
     "title": {
@@ -665,7 +661,8 @@
       "weekly": "Semanales"
     },
     "dailyProgress": "Progreso diario",
-    "weeklyProgress": "Progreso semanal"
+    "weeklyProgress": "Progreso semanal",
+    "earnedOn": "Conseguido el {{date}}"
   },
   "contrarreloj": {
     "title": "Contrarreloj",

@@ -2083,7 +2083,7 @@ icon on a tile, its title, its bar and "9 / 15" in tabular numbers. **A complete
 round check in the circle and a full green bar. Difficulty is not named.
 
 **Quest icons** (the motion pack's, `assets/motion`): the book for sessions and new words; the dumbbell for games and
-right answers; the target for words up a state; the flame for study days and streaks; the trophy for parts finished.
+right answers; the target for words up a state; the flame for study days and streaks; the steps for parts finished.
 
 **Lyra's hero:** the night hero with the Misiones scene, Lyra lying alert on the grass (`alert_resting`; `love`, also
 lying on the grass, once all of today's are done) and her speech bubble. The bubble holds one line; how many quests are done is read from
@@ -2102,17 +2102,14 @@ never hurries (§10). The first state that applies, from the top:
 Each state has at least three lines. The local date picks one, so it holds all day and changes from day to day.
 
 States: loading as other tabs load; if the data cannot be read, one line saying so (studying is not affected); offline
-it works fully, since everything is on the phone. Rows and medals are not tappable; the tabs are the only controls.
+it works fully, since everything is on the phone. Rows are not tappable; the tabs are the only controls.
 
-**Logros (the third tab):** a night-sky card with a gold trophy medal, "2 de 9 conseguidos" and a gold bar; then
-**Conseguidos**, newest first, and **Por conseguir** with the `caption` "Los más cercanos primero", each a grid of three
-medals across. A section with nothing in it is left out. It lists the whole catalog, none hidden.
+**Logros (the third tab):** the same framed box and cream card as the quests, with the same rows: "Conseguidos" with
+"2 / 9" and a gold bar, then the whole catalog, none hidden. The earned come first, newest first, as completed rows with
+"Conseguido el 2 dic" in place of the bar; then the rest, the closest to get first, with their bar and "87 / 100".
 
-**A medal** is a card with a 72dp disc, the achievement's title and one line:
-
-- **Not yet:** a ring in `primary` as far as the progress has come, over `border`; the metric's icon in `textDisabled` on
-  `surfaceSunken`; the line is "87 / 100".
-- **Earned:** a gold disc with the icon in dark ink; the line is the date ("2 dic") in `starText`.
+**Achievement icons** are the pack's too: the book for sessions, the steps for parts, the flame for streaks, the dumbbell
+for games, the trophy for whole parts, and Inicio's pixel speech bubbles for words learned.
 
 **Motion** (all on the UI thread, none ambient, no sound or haptic: the results already celebrated):
 
@@ -2134,9 +2131,9 @@ cumplida: Acierta 15 palabras", or "2 misiones cumplidas" when there are more; a
 milestone, and never two milestones at once.
 
 **Accessibility and text:** a row reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and a tab says
-whether it is selected. Lyra's line is read from her bubble; a medal reads "100 palabras aprendidas, 87 de 100" or
-"…, conseguido el 2 dic". Progress never rests on a bar, a ring or a color alone (numbers, dates and the check carry
-it). Titles wrap freely at large font scales and the medals become one per row, disc beside text. Titles and Lyra's lines
+whether it is selected. Lyra's line is read from her bubble; an earned achievement reads "…, conseguido el 2 dic".
+Progress never rests on a bar or a color alone (numbers, dates and the check carry
+it). Titles wrap freely at large font scales. Titles and Lyra's lines
 are checked with long text and in every interface language.
 
 **Later, with rewards** (Lars's idea, 30 November 2026; not built): when completed quests have rewards to claim, the
@@ -2144,7 +2141,7 @@ Misiones tab shows how many are waiting (1, 2, 3) as a count at the top right of
 designed, since the first version has nothing to claim; its look, what claiming is and what a screen reader hears are
 decided then.
 
-**Medal icons** are ones the app already draws (the flame, the state stars, the trophy). **Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
+**Open, to decide:** whether the Misiones tab shows a dot after a completion, whether Home shows today's
 quests (the Inicio redesign, §16), and the copy (native-speaker review before the closed test, like all copy).
 
 ### Later (designed here before they are built)
@@ -2201,7 +2198,7 @@ gems are above). Rules already fixed for them:
   hold, consider letting a quarter of the field twinkle (it would then be the screen's ambient animation, sharing the
   pulse's clock and watchdog). Check the night-to-paper transition in light mode on the phone.
 - Misiones redesign (§14, decided 3 December 2026): once built, check on the A22 the entrance and the bars while swiping
-  into the tab (60 fps in a release-like build), three medals across at 360dp with long titles, and the largest font.
+  into the tab (60 fps in a release-like build), the three tabs at 360dp with long titles, and the largest font.
   Lyra's lines need the same copy review as all copy.
 - Mascot art (Lars, brief in §10): not needed for 1.0.0; the placeholder ships until it is ready.
 - App icon (§5): check it on the A22 launcher, themed icons included, in an installed build.

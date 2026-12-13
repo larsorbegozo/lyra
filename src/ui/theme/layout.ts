@@ -34,10 +34,6 @@ export const size = {
   questTile: 52,
   questBorder: 2,
   questSeal: 28,
-  /** An achievement's medal and the trophy above the medals on Misiones' Logros tab, and the ring of one not yet earned. */
-  medalDisc: 64,
-  medalDiscLarge: 72,
-  medalRing: 5,
   /** A mark on the corner of another icon: the lock of a "Pronto" tab. */
   iconBadge: 12,
   iconXs: 16,

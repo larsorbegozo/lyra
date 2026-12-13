@@ -18,9 +18,7 @@ async function show(db: SqlDatabase) {
 describe('AchievementsTab', () => {
   it('lists the whole catalog as still to get to a new learner', async () => {
     await show(await installedDatabase());
-    expect(await screen.findByText('0 de 9 conseguidos')).toBeOnTheScreen();
-    expect(screen.getByText('Por conseguir')).toBeOnTheScreen();
-    expect(screen.queryByText('Conseguidos')).toBeNull();
+    expect(await screen.findByText('0 / 9')).toBeOnTheScreen();
     expect(screen.getAllByLabelText(/, \d+ de \d+$/)).toHaveLength(9);
   });
 
@@ -29,7 +27,7 @@ describe('AchievementsTab', () => {
     await study(db);
     await show(db);
     expect(await screen.findByLabelText(/^Primera sesión, conseguido el /)).toBeOnTheScreen();
-    expect(screen.getByText('1 de 9 conseguido')).toBeOnTheScreen();
-    expect(screen.getByText('Conseguidos')).toBeOnTheScreen();
+    expect(screen.getByText('1 / 9')).toBeOnTheScreen();
+    expect(screen.getByText(/^Conseguido el /)).toBeOnTheScreen();
   });
 });

@@ -110,7 +110,7 @@ const shapes = {
     fill: 'M4 5.5 H20 V18.5 H4 Z',
     strokes: ['M4 5.5 H20 V18.5 H4 Z', 'M4 16 L9 11.5 L13 15.5 L15.5 13.5 L20 17.5', 'M16 9.2 L16 9.3'],
   },
-  // The flame in one color, where the streak's own colors would not read: on a medal.
+  // The flame in one color, where the streak's own colors would not read.
   flame: { fill: FLAME, solid: true, strokes: [FLAME] },
   // The four learning states, drawn like their stars in the sky (design/DESIGN.md §5, §9): an outline, a point, a
   // four-pointed star, and a four-pointed star with four short points between its own.

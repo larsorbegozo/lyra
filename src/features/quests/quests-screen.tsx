@@ -16,8 +16,10 @@ import { ThemedText } from '@/ui/themed-text';
 import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
 import { QuestBoard } from './quest-board';
+import { QuestCard } from './quest-card';
 import { QUEST_TABS, QuestTabs } from './quest-tabs';
 import type { QuestTab } from './quest-tabs';
+import { questTitle } from './titles';
 import { useQuests } from './use-quests';
 import type { Quests } from './use-quests';
 
@@ -29,14 +31,27 @@ const BUBBLE = { art: { ...homeArt.speech, width: 172 }, x: 144, y: 66 };
 function TabContent({ tab, quests }: { tab: QuestTab; quests: Quests }) {
   const { t } = useTranslation();
   if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} />;
+  const daily = tab === 'daily';
+  const shown = daily ? quests.daily : quests.weekly;
   return (
-    <Arrive index={0}>
-      {tab === 'daily' ? (
-        <QuestBoard title={t('quests.dailyProgress')} renewal={t('quests.newTomorrow')} quests={quests.daily} />
-      ) : (
-        <QuestBoard title={t('quests.weeklyProgress')} renewal={t('quests.newMonday')} quests={quests.weekly} />
-      )}
-    </Arrive>
+    <QuestBoard
+      title={t(daily ? 'quests.dailyProgress' : 'quests.weeklyProgress')}
+      done={shown.filter(({ quest }) => quest.completedOn !== null).length}
+      total={shown.length}
+      renewal={t(daily ? 'quests.newTomorrow' : 'quests.newMonday')}
+    >
+      {shown.map(({ quest, key, seen }) => (
+        <QuestCard
+          key={key}
+          seen={seen}
+          metric={quest.metric}
+          title={questTitle(t, quest)}
+          progress={quest.progress}
+          target={quest.target}
+          completed={quest.completedOn !== null}
+        />
+      ))}
+    </QuestBoard>
   );
 }
 
@@ -82,7 +97,9 @@ export function QuestsScreen() {
             {loaded.status === 'ready' &&
               QUEST_TABS.filter((each) => opened.has(each)).map((each) => (
                 <View key={each} style={each !== tab && styles.hidden}>
-                  <TabContent tab={each} quests={loaded.data} />
+                  <Arrive index={0}>
+                    <TabContent tab={each} quests={loaded.data} />
+                  </Arrive>
                 </View>
               ))}
           </ScrollView>
