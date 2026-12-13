@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Image, Pressable, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
@@ -6,6 +6,7 @@ import { GroupIcon } from '@/ui/group-icon';
 import { NightScreen } from '@/ui/night-screen';
 import { duration, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+import { topicArt } from '@/ui/topic-art';
 
 /** What the screen that starts a session says it is about to study. */
 export interface SessionIntroInfo {
@@ -49,13 +50,17 @@ export function SessionIntro({ icon, name, number, onDone }: SessionIntroInfo & 
 // Its own component, so it reads the night screen's colors.
 function Icon({ icon }: { icon: string }) {
   const { colors } = useTheme();
+  const art = topicArt(icon);
+  if (art !== null) return <Image source={art} style={styles.art} />;
   return <GroupIcon name={icon} color={colors.starlight} size={ICON} />;
 }
 
+/** Twice the art's size, so its pixels stay square. */
 const ICON = 96;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s6 },
   block: { alignItems: 'center', gap: space.s3 },
   text: { textAlign: 'center' },
+  art: { width: ICON, height: ICON },
 });

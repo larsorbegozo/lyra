@@ -1,4 +1,4 @@
-import { Canvas, Circle, Group, Image, Path } from '@shopify/react-native-skia';
+import { Canvas, Circle, Group, Image, Path, useImage } from '@shopify/react-native-skia';
 import { memo } from 'react';
 import { Pressable, View } from 'react-native';
 import type { SkImage } from '@shopify/react-native-skia';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { GroupIconShape } from '@/ui/group-icon';
 import { nightScene, useTheme } from '@/ui/theme';
+import { topicArt } from '@/ui/topic-art';
 
 import { CaminoLive } from './camino-live';
 import type { CaminoSlice } from './camino-model';
@@ -17,6 +18,7 @@ const LOCKED = 0.45;
 
 /** The icon inside a node, and the size of each piece of node art, in dp. */
 const ICON = 30;
+const TOPIC = 40;
 const SIZE = { current: NODE, available: 58, locked: 54, lock: 28, check: 24, amberHalo: 96, violetHalo: 88 };
 
 // Skia draws in its own React tree, so the theme is not available inside it: colors and art come in as props.
@@ -37,7 +39,7 @@ function Locked({ art, cx, cy, children }: { art: NodeArt; cx: number; cy: numbe
   );
 }
 
-function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, ink: string) {
+function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, topic: SkImage | null, ink: string) {
   const slots = slice.tiles.length;
   const lines = [];
   for (let j = slots - 1; j >= 0; j--) {
@@ -68,9 +70,13 @@ function nodesOf(slice: CaminoSlice, width: number, art: NodeArt, ink: string) {
       <Group key={tile.nodeId}>
         <Art image={now ? art.amberHalo : art.violetHalo} {...at} side={now ? SIZE.amberHalo : SIZE.violetHalo} />
         <Art image={art[body]} {...at} side={SIZE[body]} />
-        <Group transform={[{ translateX: at.cx - ICON / 2 }, { translateY: at.cy - ICON / 2 }]}>
-          <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={ink} side={ICON} />
-        </Group>
+        {slice.kind === 'part' && topicArt(slice.icon) !== null ? (
+          <Art image={topic} {...at} side={TOPIC} />
+        ) : (
+          <Group transform={[{ translateX: at.cx - ICON / 2 }, { translateY: at.cy - ICON / 2 }]}>
+            <GroupIconShape name={slice.kind === 'review' ? 'clock' : slice.icon} color={ink} side={ICON} />
+          </Group>
+        )}
         {done ? <Art image={art.check} cx={at.cx + NODE / 2 - 6} cy={at.cy - NODE / 2 + 6} side={SIZE.check} /> : null}
       </Group>,
     );
@@ -97,6 +103,7 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
   const { colors } = useTheme();
   const slots = slice.tiles.length;
   const height = sliceHeight(slots);
+  const topic = useImage(topicArt(slice.icon));
   const nextIndex = slice.tiles.findIndex((tile) => tile.status === 'next');
   const next = slice.hasNext ? nodePosition(slice.start, slots, nextIndex, width) : null;
   const label =
@@ -112,7 +119,7 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, art
     <View style={{ height }} accessible={!slice.hasNext} accessibilityLabel={label}>
       <Canvas style={{ position: 'absolute', top: -ABOVE, left: 0, width, height: height + ABOVE + BELOW }} pointerEvents="none">
         <Group transform={[{ translateY: ABOVE }]}>
-          {nodesOf(slice, width, art, colors.starlight)}
+          {nodesOf(slice, width, art, topic, colors.starlight)}
         </Group>
       </Canvas>
       {next !== null ? <CaminoLive cx={next.cx} cy={next.cy} width={width} height={height} animate={animate} /> : null}
