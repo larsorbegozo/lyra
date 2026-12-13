@@ -72,7 +72,7 @@ export function NightHero({ scene, pose, line, lyra, bubble, ground }: NightHero
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          <AmbientVideo source={sky.source} poster={sky.poster} style={[styles.sky, { height: sky.height * scale }]} />
+          <AmbientVideo source={sky.source} poster={sky.poster} style={[styles.scenery, { height: sky.height * scale }]} />
           {ground !== undefined && (
             <View
               style={[
@@ -108,7 +108,6 @@ export function NightHero({ scene, pose, line, lyra, bubble, ground }: NightHero
 const styles = StyleSheet.create({
   hero: { justifyContent: 'flex-end' },
   scenery: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  sky: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   lyra: { position: 'absolute' },
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bubble: { justifyContent: 'center', paddingRight: space.s2, paddingVertical: space.s1 },

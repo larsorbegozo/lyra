@@ -2127,7 +2127,7 @@ It lists the whole catalog, none hidden.
 
 **Motion** (all on the UI thread, none ambient, no sound or haptic: the results already celebrated):
 
-- **Entrance:** the first time the tab is shown after the app starts, Lyra's card and then each block below it rise 12dp
+- **Entrance:** the first time the tab is shown after the app starts, each block under Lyra rises 12dp
   and fade in, 60 ms apart (`durationBase`, `easeEnter`). Not on later visits: a swipe shows the tab while it moves, and
   content already seen must not vanish to arrive again. The showcase does the same with its medals each time it opens.
 - **Bars** fill from what the learner last saw to where they are now (`springSettle`), starting when the tab is the one
@@ -2135,8 +2135,6 @@ It lists the whole catalog, none hidden.
   Numbers show their final value at once.
 - **The seal:** a quest completed since the last visit gets its seal with `springPop` and one gold ring that spreads and
   fades, once, after its bar has filled.
-- **Lyra reacts:** the first visit that finds all three daily quests done, her star pops (`springPop`) as the glow fades
-  in.
 - **Reduce motion:** everything is shown in its final state with a 160 ms fade (§6).
 
 What was last seen is kept on the phone only (`docs/ARCHITECTURE.md`, Misiones).
@@ -2147,7 +2145,7 @@ cumplida: Acierta 15 palabras", or "2 misiones cumplidas" when there are more; a
 milestone, and never two milestones at once.
 
 **Accessibility and text:** a card reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and the quest
-of the day starts with "Misión del día, difícil". Lyra's card reads as its line and then "1 de 3 hoy"; a medal reads
+of the day starts with "Misión del día, difícil". Lyra's line is read from her bubble; a medal reads
 "100 palabras aprendidas, 87 de 100" or "…, conseguido el 2 dic". Progress never rests on a bar, a ring or a color alone
 (numbers, dates and the check carry it). Titles wrap freely at large font scales: the tier label drops under the title,
 "Ver todos" and the day's renewal under their headings, and the medals become one per row, disc beside text. Titles and

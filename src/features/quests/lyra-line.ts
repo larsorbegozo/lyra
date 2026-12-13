@@ -7,7 +7,7 @@ export type LyraMood = 'notStarted' | 'underWay' | 'oneLeft' | 'allDone';
 
 const VARIANTS = ['a', 'b', 'c'] as const;
 
-export const completedCount = (daily: readonly Quest[]) => daily.filter(({ completedOn }) => completedOn !== null).length;
+const completedCount = (daily: readonly Quest[]) => daily.filter(({ completedOn }) => completedOn !== null).length;
 
 export function lyraMood(daily: readonly Quest[]): LyraMood {
   const left = daily.length - completedCount(daily);

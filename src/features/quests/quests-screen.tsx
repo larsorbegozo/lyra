@@ -23,7 +23,6 @@ import { useQuests } from './use-quests';
 /** Where Lyra stands and her bubble, on the pack's grid. */
 const LYRA = { center: 68, feet: 203 };
 const BUBBLE = { art: homeArt.speech, x: 133, y: 72 };
-const POSES = { notStarted: 'happy', underWay: 'happy', oneLeft: 'happy', allDone: 'celebrating' } as const;
 
 /** The tiers of the day's quests, in the order `dailyQuests` gives them (easiest first). */
 const TIERS_BY_PLACE: readonly QuestTier[] = ['easy', 'medium', 'hard'];
@@ -77,15 +76,16 @@ export function QuestsScreen() {
   useScrollToTop(scroll);
   const { db } = useDatabase();
   const loaded = useQuests(db);
-  const mood = loaded.status === 'ready' ? lyraMood(loaded.data.daily.map(({ quest }) => quest)) : null;
+  const today = loaded.status === 'ready' ? loaded.data : null;
+  const mood = today && lyraMood(today.daily.map(({ quest }) => quest));
 
   return (
     <View style={styles.screen}>
       <NightHero
         scene="misiones"
         ground={nightScene.flatSky}
-        pose={mood === null ? 'happy' : POSES[mood]}
-        line={mood !== null && loaded.status === 'ready' ? t(`quests.lyra.${mood}.${lyraVariant(loaded.data.date)}`) : t('tabs.quests')}
+        pose={mood === 'allDone' ? 'celebrating' : 'happy'}
+        line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
         lyra={LYRA}
         bubble={BUBBLE}
       />
