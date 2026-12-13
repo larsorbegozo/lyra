@@ -16,6 +16,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
 import { MedalsHeader } from './medals-header';
+import { useMedalMotion } from './use-medal-motion';
 import { QuestBoard } from './quest-board';
 import { QuestCard } from './quest-card';
 import { QUEST_TABS, QuestTabs } from './quest-tabs';
@@ -29,9 +30,9 @@ const LYRA = { center: 96, feet: 196 };
 // A little narrower than Inicio's, so it stops short of the constellation.
 const BUBBLE = { art: { ...homeArt.speech, width: 172 }, x: 144, y: 66 };
 
-function TabContent({ tab, quests, shown }: { tab: QuestTab; quests: Quests; shown: boolean }) {
+function TabContent({ tab, quests, animate }: { tab: QuestTab; quests: Quests; animate: boolean }) {
   const { t } = useTranslation();
-  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} shown={shown} />;
+  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} animate={animate} />;
   const daily = tab === 'daily';
   const list = daily ? quests.daily : quests.weekly;
   return (
@@ -70,6 +71,10 @@ export function QuestsScreen() {
   const today = loaded.status === 'ready' ? loaded.data : null;
   const mood = today && lyraMood(today.daily.map(({ quest }) => quest));
 
+  // One watch for the header and the medals; only what is on screen loops.
+  const animate = useMedalMotion(tab === 'achievements');
+  const earned = today?.achievements.filter(({ completedOn }) => completedOn !== null).length;
+
   const open = (next: QuestTab) => {
     setTab(next);
     setOpened(new Set([...opened, next]));
@@ -79,11 +84,7 @@ export function QuestsScreen() {
   return (
     <View style={styles.screen}>
       {tab === 'achievements' ? (
-        <MedalsHeader
-          count={
-            today && { earned: today.achievements.filter(({ completedOn }) => completedOn !== null).length, total: today.achievements.length }
-          }
-        />
+        <MedalsHeader animate={animate} count={today && { earned: earned ?? 0, total: today.achievements.length }} />
       ) : (
         <NightHero
           scene="misiones"
@@ -107,7 +108,7 @@ export function QuestsScreen() {
               QUEST_TABS.filter((each) => opened.has(each)).map((each) => (
                 <View key={each} style={each !== tab && styles.hidden}>
                   <Arrive index={0}>
-                    <TabContent tab={each} quests={loaded.data} shown={each === tab} />
+                    <TabContent tab={each} quests={loaded.data} animate={animate} />
                   </Arrive>
                 </View>
               ))}

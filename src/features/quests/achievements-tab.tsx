@@ -9,15 +9,13 @@ import { MEDAL_ART, SHINES, shineLocked } from './medal-art';
 import { MedalImage } from './medal-image';
 import { medals, TIERS } from './medals';
 import type { Medal } from './medals';
-import { useMedalMotion } from './use-medal-motion';
 
 const COLUMNS = 3;
 
 /** Logros, Misiones' third tab (design/DESIGN.md §14): one medal per family. */
-export function AchievementsTab({ achievements, shown }: { achievements: readonly Achievement[]; shown: boolean }) {
+export function AchievementsTab({ achievements, animate }: { achievements: readonly Achievement[]; animate: boolean }) {
   const { t } = useTranslation();
   const { radius, size } = useTheme();
-  const animate = useMedalMotion(shown);
   const columns = useWindowDimensions().fontScale >= stackedFontScale ? 2 : COLUMNS;
   return (
     <View style={styles.tab}>

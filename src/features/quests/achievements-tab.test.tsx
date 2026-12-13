@@ -9,12 +9,10 @@ import { QUEST_GAMES } from './quest-games';
 import { sharedScheduler } from './shared-scheduler';
 import { installedDatabase } from './test-quests';
 
-jest.mock('expo-router', () => ({ useIsFocused: () => true }));
-
 describe('AchievementsTab', () => {
   it('shows a locked medal per family to a new learner', async () => {
     const facts = await loadQuestFacts(await installedDatabase(), QUEST_GAMES);
-    await renderThemed(<AchievementsTab shown achievements={achievements(questHistory(await sharedScheduler(), facts))} />);
+    await renderThemed(<AchievementsTab animate={false} achievements={achievements(questHistory(await sharedScheduler(), facts))} />);
     expect(screen.getAllByLabelText(/sin medalla/)).toHaveLength(5);
     expect(screen.getAllByText('0 / 50')).toHaveLength(2);
   });

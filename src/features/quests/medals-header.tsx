@@ -8,17 +8,15 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { sky, skyMotion, trophy, trophyMotion } from './medal-art';
 import { MedalImage } from './medal-image';
-import { useMedalMotion } from './use-medal-motion';
 
 /** The sky's art is 856x378 and the trophy's 480x258; the trophy takes this share of the screen's width. */
 const TROPHY_WIDTH = 0.38;
 
 /** Logros' header, where Lyra's hero is on the other tabs: the sky, the trophy and how many levels are earned. */
-export function MedalsHeader({ count }: { count: { earned: number; total: number } | null }) {
+export function MedalsHeader({ count, animate }: { count: { earned: number; total: number } | null; animate: boolean }) {
   const insets = useSafeAreaInsets();
   const height = useHeroHeight();
   const { width } = useWindowDimensions();
-  const animate = useMedalMotion(true);
   return (
     <View style={[styles.header, { minHeight: height, paddingTop: insets.top }]}>
       <MedalImage still={sky} motion={skyMotion} animate={animate} style={[styles.sky, { height: (width * 378) / 856 }]} />
