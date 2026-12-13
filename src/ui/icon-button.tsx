@@ -54,7 +54,7 @@ export function IconButton({
         onSurface && raised?.selected,
       ]}
     >
-      <Icon name={icon} color={disabled ? colors.textDisabled : raised !== null && onSurface ? colors.headword : active ? colors.primaryText : colors.text} size={large ? size.iconLg : size.iconMd} filled={filled || disc} />
+      <Icon name={icon} color={disabled ? colors.textDisabled : raised !== null && onSurface ? colors.headword : active ? colors.primaryText : colors.text} size={large ? (raised === null ? size.iconLg : size.groupIcon) : size.iconMd} filled={filled || disc} />
     </PressDown>
   );
 }

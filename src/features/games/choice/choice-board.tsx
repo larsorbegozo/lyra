@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { StoredWord } from '@/data/word-repository';
 import { GamePrompt } from '@/ui/game-prompt';
+import type { Emblem } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
 
 import { ChoiceFeedback } from './choice-feedback';
@@ -12,6 +13,9 @@ import type { Choice } from './use-choice';
 
 interface ChoiceBoardProps {
   prompt: string;
+  emblem?: Emblem;
+  /** Under the answers until one is given, such as "Ahora no puedo escuchar". */
+  footer?: ReactNode;
   word: StoredWord;
   options: readonly ChoiceOption[];
   choice: Choice;
@@ -24,13 +28,15 @@ interface ChoiceBoardProps {
  * The layout of a pick-one game (design/DESIGN.md §14, Pixel look of the games): the question, what it asks about, the
  * answers by the thumb and the feedback sheet under them.
  */
-export function ChoiceBoard({ prompt, word, options, choice, onComplete, children }: ChoiceBoardProps) {
+export function ChoiceBoard({ prompt, emblem, footer, word, options, choice, onComplete, children }: ChoiceBoardProps) {
   return (
     <View style={styles.board}>
-      <GamePrompt text={prompt} />
+      <GamePrompt text={prompt} emblem={emblem} />
       <View style={styles.asked}>{children}</View>
       <ChoiceOptions options={options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />
-      <ChoiceFeedback word={word} choice={choice} onContinue={onComplete} />
+      <ChoiceFeedback word={word} choice={choice} onContinue={onComplete}>
+        {footer}
+      </ChoiceFeedback>
     </View>
   );
 }
