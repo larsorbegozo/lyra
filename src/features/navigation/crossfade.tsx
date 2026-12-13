@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 interface CrossfadeProps {
   /** From 0 (only the resting look shows) to 1 (only the active one). */
@@ -26,6 +27,11 @@ export function Crossfade({ shown, children, testID }: CrossfadeProps) {
       </Animated.View>
     </View>
   );
+}
+
+/** A decoration that fades in with `shown` (a tab's mark behind its icon): a whole layer, like the looks above. */
+export function FadeLayer({ shown, style }: { shown: CrossfadeProps['shown']; style: StyleProp<ViewStyle> }) {
+  return <Animated.View pointerEvents="none" style={[style, { opacity: shown }]} />;
 }
 
 const styles = StyleSheet.create({ layer: { alignItems: 'center' } });

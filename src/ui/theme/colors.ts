@@ -152,6 +152,11 @@ export const nightScene = {
   ridgeMiddle: '#37217F',
   ridgeNear: '#27175F',
   pine: '#190F46',
+  /** The tab bar's pill, its edge and the mark behind the tab in view: lilac-edged violet over the scene. */
+  tabBar: '#211659',
+  tabBarBorder: '#7B55D6',
+  tabActive: '#4B2E9E',
+  tabActiveBorder: '#9A74F0',
   /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
   groundClear: 'rgba(18, 16, 39, 0)',
 } as const;
