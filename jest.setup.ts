@@ -71,3 +71,9 @@ jest.mock('react-native-keyboard-controller', () => require('react-native-keyboa
 
 // The splash screen is native. Suites check when the app asks for it to be hidden.
 jest.mock('expo-splash-screen', () => ({ preventAutoHideAsync: jest.fn(async () => true), hide: jest.fn() }));
+
+// expo-video is native: a background scene draws nothing in Jest, and its player does nothing.
+jest.mock('expo-video', () => ({
+  VideoView: () => null,
+  useVideoPlayer: jest.fn(() => ({ play: jest.fn(), pause: jest.fn() })),
+}));

@@ -76,7 +76,7 @@ export function WordsScreen() {
 
   return (
     <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
-      {!listing && <NightHero ground={nightScene.flatSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
+      {!listing && <NightHero scene="palabras" ground={nightScene.flatSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
       <View style={[styles.panel, { paddingBottom: clearance }]}>
         <PixelPanel header={<PalabrasTitle searchShown={searchShown} onToggleSearch={toggleSearch} />}>
           {searchShown && (

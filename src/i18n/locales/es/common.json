@@ -628,9 +628,7 @@
         "a": "Las tres de hoy, hechas. Mañana te espero con otras tres.",
         "b": "Día completo. Bien jugado.",
         "c": "Todo hecho por hoy. Mañana, más."
-      },
-      "count": "{{done}} de {{total}} hoy",
-      "read": "{{line}} {{count}}"
+      }
     },
     "readOfTheDay": "Misión del día, difícil: {{sentence}}",
     "readTier": "{{sentence}}, {{tier}}",

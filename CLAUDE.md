@@ -29,6 +29,7 @@ Exact versions live in `package.json`; these are the ones that matter when readi
   expo-notifications (local daily reminder only, no push; approved by Lars on 27 November 2026, `src/features/reminders`),
   react-native-keyboard-controller (study sessions follow the keyboard frame by frame; approved by Lars on
   30 November 2026),
+  expo-video (the looping background scenes, `src/ui/ambient-video.tsx`; approved by Lars on 13 December 2026),
   expo-audio + expo-asset (playback of the clips in word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`),
   expo-image-picker (choosing a profile photo from the library through the system picker; no camera, no permission;
   approved by Lars on 2 December 2026, `src/features/profile`)

@@ -11,5 +11,5 @@ const BUBBLE = { art: homeArt.speech, x: 133, y: 72 };
 /** The top of Inicio: Lyra, on her own grass by her lantern. */
 export function CaminoHero() {
   const { t } = useTranslation();
-  return <NightHero ground={nightScene.flatSky} pose="happy_lantern" line={t('camino.hero')} lyra={LYRA} bubble={BUBBLE} />;
+  return <NightHero scene="inicio" ground={nightScene.flatSky} pose="happy_lantern" line={t('camino.hero')} lyra={LYRA} bubble={BUBBLE} />;
 }

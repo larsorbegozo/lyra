@@ -1,10 +1,12 @@
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
-import scene from '../../assets/games/scene.png';
+import sceneStill from '../../assets/games/scene.png';
+import scene from '../../assets/video/games.mp4';
+import { AmbientVideo } from './ambient-video';
 import { StarField } from './star-field';
 import { duration, ThemeProvider, useTheme } from './theme';
 
@@ -58,7 +60,7 @@ function Sky({ seed, fadeIn, game, children }: SkyProps) {
       <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: colors.sky }]}>
         {game ? (
           // As wide as the screen and standing on its bottom edge; a taller screen has more plain sky above it.
-          <Image source={scene} style={[styles.scene, { width, height: (width * SCENE.height) / SCENE.width }]} />
+          <AmbientVideo source={scene} poster={sceneStill} style={[styles.scene, { width, height: (width * SCENE.height) / SCENE.width }]} />
         ) : (
           <StarField seed={seed} />
         )}

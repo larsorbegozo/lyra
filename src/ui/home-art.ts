@@ -1,9 +1,6 @@
 // The pixel art of Inicio (design/DESIGN.md §14, Pixel-art Inicio). Sizes are each piece's size at 1× on the pack's grid;
 // positions are in assets/home/layout/screen.json.
-import constellation from '../../assets/home/hero/constellation.png';
-import constellationLight from '../../assets/home/effects/constellation-light.png';
 import mapStars from '../../assets/home/map/stars.png';
-import valley from '../../assets/home/map/valley.png';
 import navBar from '../../assets/home/navigation/bar.png';
 import navSelected from '../../assets/home/navigation/selected.png';
 import navHome from '../../assets/home/navigation/home.png';
@@ -18,7 +15,6 @@ import panelBottom from '../../assets/home/progress/panel-bottom.png';
 import panelMiddle from '../../assets/home/progress/panel-middle.png';
 import panelTop from '../../assets/home/progress/panel-top.png';
 import track from '../../assets/home/progress/track.png';
-import mountains from '../../assets/home/hero/mountains.png';
 import sparkles from '../../assets/home/hero/sparkles.png';
 import speech from '../../assets/home/hero/speech.png';
 import avatarRim from '../../assets/home/header/avatar-rim.png';
@@ -49,9 +45,6 @@ export type Art = ReturnType<typeof art>;
 export const artSize = (piece: { width: number; height: number }, scale: number) => ({ width: piece.width * scale, height: piece.height * scale });
 
 export const homeArt = {
-  mountains: art(mountains, 428, 196),
-  constellationLight: art(constellationLight, 72, 74),
-  constellation: art(constellation, 72, 74),
   speech: art(speech, 184, 70),
   wordsSearch: art(wordsSearch, 32, 32),
   stopwatch: art(stopwatch, 24, 24),
@@ -66,7 +59,6 @@ export const homeArt = {
   settingsWell: art(settingsWell, 36, 36),
   streak: art(streak, 32, 32),
   streakWell: art(streakWell, 64, 29),
-  valley: art(valley, 414, 366),
   mapStars: art(mapStars, 414, 366),
   navBar: art(navBar, 414, 68),
   navSelected: art(navSelected, 76, 56),
