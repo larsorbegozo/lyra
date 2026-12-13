@@ -171,8 +171,8 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
-optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio (§14; decided by Lars,
-13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
+optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio and the pixel-art game
+screens (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
 change to this file.
 
 ### Scale
@@ -760,7 +760,7 @@ largest-font and long-text states.
 - `@shopify/react-native-skia` (installed, approved by Lars on 24 November 2026; in Expo Go): the one drawing engine for
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
-- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/` and `assets/words/`, drawn with React
+- Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/`, `assets/words/` and `assets/games/`, drawn with React
   Native's `Image`, are allowed for the night scenes of the redesign (scenery, props, node frames, the pixel meter and its
   halos). Lines drawn from data (the path), topic icons and anything that takes theme colors are still Skia.
 - `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
@@ -1158,6 +1158,40 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
   Contrarreloj (below), which the learner chooses and which never schedules a word (decided by Lars, 29 November 2026).
 - Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
   `FeedbackSheet` after each answer.
+
+### Pixel look of the games (decided by Lars, 13 December 2026; not built)
+
+Targets: `design/redesign/games/01–13` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
+of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draws each piece. Only the look changes: what
+each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo escuchar" stay as written in its section.
+
+- **Scene:** every game is a night screen (§2) over the pack's valley, pines and observatory at the bottom, pixel clouds
+  and amber twinkles; the `compact` scene (no foreground) where the keyboard or a tall board needs the room (Ordena la
+  frase, Escribe la palabra, Escucha y escribe). The foreground anchors to the bottom corners on wider screens.
+- **Header:** the close X, the pixel progress track and fill, and "n/total" in amber (items answered over the session's
+  items). Contrarreloj: an amber fill that empties with the clock, then the timer icon with the seconds left and the
+  trophy with the score.
+- **Prompt:** an emblem between two ornament lines (book for reading games, headphones for listening games, hourglass for
+  Contrarreloj), then the instruction in cream-white. The word or sentence asked is in `#FFEBC9` cream; answers in
+  `#FFF8F3`; secondary text (a translation, "Tu respuesta") in lilac `#D9C8F7`. These colors, and the button text `#29164C`, become
+  tokens in `src/ui/theme` (no literal colors in code).
+- **Buttons:** the pack's raised pixel buttons, stretched in the middle only (18 dp kept at each end): answer tiles
+  (default, selected, correct in green, wrong in rose), match tiles, word tiles for Ordena la frase, the binary No / Sí
+  pair, and the primary lilac button ("Comprobar", "Continuar") with dark text `#29164C`. Text is centered 2.5 dp above
+  the asset's middle. Tiles keep §11's rules (fixed size in every state, 48 dp minimum, long text wraps).
+- **Fields:** the focused input frame for typing games, the blank line of Completa la frase, the dashed word slots and the
+  answer line of Ordena la frase, the pair card and its divider for Sí o no.
+- **Audio:** the round audio button (medium beside a word, small beside "Escuchar"); listening games put it between two
+  wave halves that can move on their own.
+- **After an answer:** the `FeedbackSheet` becomes the pack's dark panel rising from the bottom, with Lyra standing on its
+  top edge at the left: the app's animated `happy` pose after a right answer, `curious` after a wrong one (Lars; not the
+  pack's still sprites), hidden before the answer. Its title is green ("¡Muy bien!") or rose ("Casi…"), the line under
+  it explains, and "Continuar" is the primary button.
+- **Font:** Nunito Bold for all of it (§3).
+- **Order of work (Lars):** the shared pieces first, shown on Elige el significado (02, 12, 13); then one pull request per
+  game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
+  Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
+  Elige el significado's look with it.
 
 ### Word Match (first game)
 
