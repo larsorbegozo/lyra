@@ -5,6 +5,7 @@ Start-up): the star of a Dominada word, with the geometry of `src/ui/star-mark.t
 small stars. They use no third-party artwork and are licensed to Lyra with the rest of the source code.
 
 Since 13 December 2026 `icon.png` and `android-icon-foreground.png` are "02 Discovery" from Lars's `Lyra-App-Icons` set
-(`1024/` and `Android/`), pixel art of Lyra made for Lars and licensed to Lyra like `assets/mascot/`.
+(`1024/` and `Android/`), pixel art of Lyra generated for Lars from the design briefs in that set, under
+the same terms as `assets/mascot/`.
 `android-icon-monochrome.png` and `favicon.png` are still the old star, and `draw-images.mjs` would overwrite the two
 icons, so do not run it until it is updated.
