@@ -35,7 +35,7 @@ export function WeekPanel({ days, today }: { days: readonly WeekStripDay[]; toda
             ) : (
               <Image source={PACK_ICONS.flame.still} style={[styles.flame, !lit && styles.unlit]} />
             )}
-            <ThemedText variant="caption" color={lit ? 'text' : 'textMuted'}>
+            <ThemedText variant="caption" color={lit || day.status === 'pending' ? 'text' : 'textMuted'}>
               {day.initial}
             </ThemedText>
           </View>
