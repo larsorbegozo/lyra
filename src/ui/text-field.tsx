@@ -31,7 +31,9 @@ interface TextFieldProps
  * emails and codes it is used for.
  */
 export function TextField({ label, value, onChangeText, error, ...input }: TextFieldProps) {
-  const { colors, radius, size, text } = useTheme();
+  const { colors, radius, size, text, raised } = useTheme();
+  // In a game the box is the pack's focused frame: darker, lit at the edge, with bigger type.
+  const game = raised !== null;
   return (
     <View style={styles.field}>
       <ThemedText variant="label" color="textMuted">
@@ -45,16 +47,21 @@ export function TextField({ label, value, onChangeText, error, ...input }: TextF
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
+        // The games are night screens, so their keyboard (iOS) and caret are too.
+        keyboardAppearance={game ? 'dark' : 'default'}
+        selectionColor={game ? colors.primaryText : undefined}
+        cursorColor={game ? colors.primaryText : undefined}
         style={[
-          text.body,
+          game ? text.heading : text.body,
           styles.box,
           {
             // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
             lineHeight: undefined,
-            minHeight: size.touchMin,
-            borderRadius: radius.lg,
-            backgroundColor: colors.surface,
-            borderColor: error === undefined ? colors.border : colors.wrong,
+            minHeight: game ? size.buttonHeightLarge : size.touchMin,
+            borderRadius: game ? radius.xl : radius.lg,
+            borderWidth: game ? 2 : 1,
+            backgroundColor: game ? colors.surfaceRaised : colors.surface,
+            borderColor: error !== undefined ? colors.wrong : game ? colors.primaryText : colors.border,
             color: colors.text,
           },
         ]}
@@ -70,5 +77,5 @@ export function TextField({ label, value, onChangeText, error, ...input }: TextF
 
 const styles = StyleSheet.create({
   field: { gap: space.s1 },
-  box: { borderWidth: 1, paddingHorizontal: space.s4, paddingVertical: space.s3 },
+  box: { paddingHorizontal: space.s4, paddingVertical: space.s3 },
 });

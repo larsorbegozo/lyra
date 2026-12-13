@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { GamePrompt } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -22,15 +23,17 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
       otherWordNotice="typeWord.otherWord"
       prompt={() => (
         <View style={styles.prompt}>
-          <ThemedText variant="heading">{t('typeWord.prompt')}</ThemedText>
-          <ThemedText variant="title" accessibilityRole="header">
-            {shownTranslation(word)}
-          </ThemedText>
-          {word.hint !== null && (
-            <ThemedText variant="body" color="textMuted">
-              {word.hint}
+          <GamePrompt text={t('typeWord.prompt')} />
+          <View>
+            <ThemedText variant="wordHero" color="headword" accessibilityRole="header" style={styles.centered}>
+              {shownTranslation(word)}
             </ThemedText>
-          )}
+            {word.hint !== null && (
+              <ThemedText variant="body" color="textMuted" style={styles.centered}>
+                {word.hint}
+              </ThemedText>
+            )}
+          </View>
         </View>
       )}
     />
@@ -38,5 +41,6 @@ export function TypeWordBoard({ round, onAnswer, onComplete }: BoardProps<Typing
 }
 
 const styles = StyleSheet.create({
-  prompt: { gap: space.s2 },
+  prompt: { gap: space.s3 },
+  centered: { textAlign: 'center' },
 });

@@ -63,6 +63,8 @@ export const size = {
   keyTileMin: 176,
   /** The button a listening game is built around. */
   audioHero: 96,
+  /** The games' big audio button, smaller so a typing game still fits over the keyboard. */
+  gameAudioHero: 76,
   /** The three sizes the mascot is shown at (design/DESIGN.md §10): chips, empty states, onboarding and results. */
   mascotSm: 48,
   mascotMd: 96,
