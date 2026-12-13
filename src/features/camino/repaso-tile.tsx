@@ -14,7 +14,7 @@ interface RepasoWords {
   weak: number;
 }
 
-/** What the Repaso tile counts, read each time Home comes into focus. */
+/** What the Repaso tile counts, read each time Inicio comes into focus. */
 export function useRepasoWords(db: SqlDatabase): Loaded<RepasoWords> {
   const load = useCallback(async () => {
     const taught = await loadTaughtWords(db, new Date(), null);
@@ -29,10 +29,10 @@ export function useRepasoWords(db: SqlDatabase): Loaded<RepasoWords> {
 }
 
 /**
- * Home's way into a Repaso of every taught word (design/DESIGN.md §14, Home). It counts the weak words, those
- * Aprendiendo, and takes the screen's light when Aprender has nothing due. Left out until a word is taught.
+ * Inicio's way into a Repaso of every taught word (design/DESIGN.md §14). It counts the weak words, those Aprendiendo.
+ * Left out until a word is taught.
  */
-export function RepasoTile({ lit, loaded }: { lit: boolean; loaded: Loaded<RepasoWords> }) {
+export function RepasoTile({ loaded }: { loaded: Loaded<RepasoWords> }) {
   const { t } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { weak } = loaded.data;
@@ -41,7 +41,6 @@ export function RepasoTile({ lit, loaded }: { lit: boolean; loaded: Loaded<Repas
     <Tile
       title={t('repaso.row')}
       line={weak > 0 ? t('repaso.weakShort', { count: weak }) : t('repaso.anytime')}
-      tone={lit ? 'lit' : 'plain'}
       onPress={() => router.push('/repaso')}
     />
   );

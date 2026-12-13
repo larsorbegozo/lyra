@@ -5,9 +5,9 @@ import { DEFAULT_SESSION_SIZE, isSessionComplete, SESSION_ROUNDS } from '@/core/
 import type { SessionState } from '@/core/session';
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
+import { loadFirstPackPath } from '@/data/session-candidates';
 import { migrate } from '@/data/migrate';
 import { loadPackHistory } from '@/data/learned-words';
-import { loadPathPosition } from '@/data/path-position';
 import { loadPackKeys } from '@/data/part-unlock-repository';
 import { listCards, listReviewEvents } from '@/data/review-repository';
 import { saveSessionSize } from '@/data/settings-repository';
@@ -220,7 +220,7 @@ describe('session runner: a review node on the path', () => {
   async function reachReviewNode() {
     const context = await setUp('2026-02-01T09:00:00.000Z');
     for (let played = 0; played < 12; played += 1) {
-      if ((await loadPathPosition(context.db))?.nextNode?.kind === 'review') return context;
+      if ((await loadFirstPackPath(context.db))?.nextNode?.kind === 'review') return context;
       const { end } = await playToEnd(context.runner, context.clock, await context.runner.begin({ kind: 'aprender' }));
       await context.runner.finish(end);
       context.clock.at = new Date(context.clock.at.getTime() + 60_000);
@@ -230,7 +230,7 @@ describe('session runner: a review node on the path', () => {
 
   it('holds the path until a session reviews what was taught, and then teaches the next step', async () => {
     const { runner, db, clock } = await reachReviewNode();
-    const position = await loadPathPosition(db);
+    const position = await loadFirstPackPath(db);
     const review = position?.nextNode;
     if (review?.kind !== 'review') throw new Error('expected a review node');
     const reviewed = new Set(position!.groups.flatMap((group) => group.parts).filter((part) => review.partIds.includes(part.id)).flatMap((part) => part.wordIds));
@@ -239,10 +239,10 @@ describe('session runner: a review node on the path', () => {
     expect(state.queue.length).toBeGreaterThan(0);
     expect(state.queue.every((item) => item.kind === 'review' && reviewed.has(item.wordId))).toBe(true);
     // Nothing is done by planning alone: the node waits for a finished session.
-    expect((await loadPathPosition(db))?.nextNode?.id).toBe(review.id);
+    expect((await loadFirstPackPath(db))?.nextNode?.id).toBe(review.id);
 
     await runner.finish((await playToEnd(runner, clock, state)).end);
-    expect((await loadPathPosition(db))?.nextNode?.kind).toBe('step');
+    expect((await loadFirstPackPath(db))?.nextNode?.kind).toBe('step');
   });
 
   it('is not done by a session that is left unfinished', async () => {
@@ -250,14 +250,14 @@ describe('session runner: a review node on the path', () => {
     const state = await runner.begin({ kind: 'aprender' });
     clock.at = new Date(clock.at.getTime() + 4000);
     await runner.submit(state, result(state.queue[0].wordId, true));
-    expect((await loadPathPosition(db))?.nextNode?.kind).toBe('review');
+    expect((await loadFirstPackPath(db))?.nextNode?.kind).toBe('review');
   });
 });
 
 describe('session runner: a part chosen at a crossroads', () => {
   it('teaches the chosen part, and keeps it on the path afterwards with nothing stored', async () => {
     const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
-    const before = await loadPathPosition(db);
+    const before = await loadFirstPackPath(db);
     const parts = before!.groups.flatMap((group) => group.parts);
     const line = before!.nextNode?.kind === 'step' ? before!.nextNode.partId : null;
     // Another group's first part: not the one the line starts with, and the farthest down the teaching order.
@@ -270,7 +270,7 @@ describe('session runner: a part chosen at a crossroads', () => {
     expect(parts.filter((part) => part.wordIds.some((id) => taught.includes(id)))).toHaveLength(1);
 
     await playToEnd(runner, { at: new Date('2026-02-01T09:00:00.000Z') }, state);
-    expect((await loadPathPosition(db))?.nextNode).toMatchObject({ partId: chosen.id });
+    expect((await loadFirstPackPath(db))?.nextNode).toMatchObject({ partId: chosen.id });
   });
 });
 
