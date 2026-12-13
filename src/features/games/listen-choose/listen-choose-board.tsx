@@ -1,9 +1,11 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { AudioButton } from '@/ui/audio-button';
 import { Button } from '@/ui/button';
-import { space } from '@/ui/theme';
+import { duration, space } from '@/ui/theme';
 
 import waveLeft from '../../../../assets/games/wave-left.png';
 import waveRight from '../../../../assets/games/wave-right.png';
@@ -11,6 +13,12 @@ import { ChoiceBoard } from '../choice/choice-board';
 import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { ListeningRound } from './round';
+
+/** One side of the sound wave: it bounces while the recording plays, and stays still with reduce motion. */
+function Wave({ source, playing }: { source: ImageSourcePropType; playing: boolean }) {
+  const reduceMotion = useReducedMotion();
+  return <Animated.Image source={source} style={playing && !reduceMotion ? styles.moving : undefined} />;
+}
 
 /**
  * Escucha y elige: the word is heard and not shown. Its recording plays when the round starts and on each tap of the
@@ -35,9 +43,9 @@ export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen 
     >
       {audio !== null && (
         <View style={styles.listen}>
-          <Image source={waveLeft} />
+          <Wave source={waveLeft} playing={audio.playing} />
           <AudioButton {...audio} large />
-          <Image source={waveRight} />
+          <Wave source={waveRight} playing={audio.playing} />
         </View>
       )}
     </ChoiceBoard>
@@ -46,4 +54,13 @@ export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen 
 
 const styles = StyleSheet.create({
   listen: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
+  moving: {
+    animationName: {
+      from: { transform: [{ scaleY: 1 }] },
+      '50%': { transform: [{ scaleY: 0.5 }] },
+      to: { transform: [{ scaleY: 1 }] },
+    },
+    animationDuration: duration.slow,
+    animationIterationCount: 'infinite',
+  },
 });
