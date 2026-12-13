@@ -17,7 +17,7 @@ interface RunRecord {
   record: number | null;
 }
 
-/** What the Contrarreloj tile shows, read each time Home comes into focus. */
+/** What the Contrarreloj tile shows, read each time Inicio comes into focus. */
 export function useRunRecord(db: SqlDatabase): Loaded<RunRecord> {
   const load = useCallback(async (): Promise<RunRecord> => {
     const now = new Date();
@@ -34,10 +34,10 @@ export function useRunRecord(db: SqlDatabase): Loaded<RunRecord> {
 }
 
 /**
- * Home's way into Contrarreloj (design/DESIGN.md §14): a tile showing the record of the clock and format played last.
+ * Inicio's way into Contrarreloj (design/DESIGN.md §14): a tile showing the record of the clock and format played last.
  * Left out until a word is taught, and muted until enough are.
  */
-export function ContrarrelojTile({ invite, loaded }: { invite: boolean; loaded: Loaded<RunRecord> }) {
+export function ContrarrelojTile({ loaded }: { loaded: Loaded<RunRecord> }) {
   const { t, i18n } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { taught, record } = loaded.data;
@@ -52,7 +52,7 @@ export function ContrarrelojTile({ invite, loaded }: { invite: boolean; loaded: 
     <Tile
       title={t('contrarreloj.title')}
       line={line}
-      tone={locked ? 'muted' : invite ? 'invite' : 'plain'}
+      tone={locked ? 'muted' : 'plain'}
       onPress={() => router.push('/contrarreloj')}
     />
   );

@@ -3,12 +3,12 @@ import { useRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useDatabase } from '@/features/startup/database-provider';
 import { ScreenHeader } from '@/ui/screen-header';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { useTabHeaderHeight } from '@/ui/tab-header-layout';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { AchievementsPreview } from './achievements-preview';
@@ -67,8 +67,7 @@ function QuestSection({
 /** Misiones (design/DESIGN.md §14): Lyra, today's quests, this week's, and the closest achievements. */
 export function QuestsScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useTabHeaderHeight();
   const clearance = useTabBarClearance();
   const scroll = useRef<ScrollViewInstance>(null);
   useScrollToTop(scroll);
@@ -76,7 +75,7 @@ export function QuestsScreen() {
   const loaded = useQuests(db);
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { paddingTop: headerHeight }]}>
       <ScreenHeader title={t('tabs.quests')} />
       <ScrollView ref={scroll} contentContainerStyle={[styles.content, { paddingBottom: clearance }]}>
         {loaded.status === 'loading' && (
