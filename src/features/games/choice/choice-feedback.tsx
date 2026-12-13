@@ -22,8 +22,9 @@ interface ChoiceFeedbackProps {
 export function ChoiceFeedback({ word, choice, onContinue }: ChoiceFeedbackProps) {
   const { size } = useTheme();
   const insets = useSafeAreaInsets();
+  // The room sits at the foot of the board, however little is above it, so the sheet comes up from the bottom edge.
   return (
-    <View style={{ minHeight: size.feedbackRoom + insets.bottom }}>
+    <View style={{ marginTop: 'auto', minHeight: size.feedbackRoom + insets.bottom }}>
       {choice.outcome !== null && (
         <SheetDock>
           <FeedbackSheet
