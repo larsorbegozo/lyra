@@ -523,7 +523,7 @@
     "partLabel_other": "{{group}}, parte {{number}}: {{done}} de {{count}} pasos hechos",
     "partPlacedLabel": "{{group}}, parte {{number}}: ya lo sabías",
     "reviewLabel": "Repaso de las últimas partes",
-    "toStep": "Mi paso",
+    "toStep": "Volver",
     "toStepHint": "Volver a tu paso en el camino",
     "none": "Aún no hay palabras instaladas.",
     "failed": "No se pudo leer el camino.",

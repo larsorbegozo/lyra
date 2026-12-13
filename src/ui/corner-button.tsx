@@ -15,14 +15,16 @@ interface CornerButtonProps {
   /** Said with the label to a screen reader: what the button counts, or why it is not open yet. */
   hint: string;
   disabled?: boolean;
+  /** Gold instead of white: the one button that should catch the eye. */
+  gold?: boolean;
   onPress: () => void;
 }
 
 /** A round 48dp pixel button with its name under it, in a corner of Inicio's panel (design/DESIGN.md §14). */
-export function CornerButton({ icon, label, hint, disabled = false, onPress }: CornerButtonProps) {
+export function CornerButton({ icon, label, hint, disabled = false, gold = false, onPress }: CornerButtonProps) {
   const { colors, size } = useTheme();
   const side = { width: size.touchMin, height: size.touchMin };
-  const color = disabled ? colors.textDisabled : colors.starlight;
+  const color = disabled ? colors.textDisabled : gold ? colors.star : colors.starlight;
   return (
     <PressDown
       onPress={onPress}

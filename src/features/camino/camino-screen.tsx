@@ -24,7 +24,7 @@ import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { AmbientVideo } from '@/ui/ambient-video';
 import { homeArt } from '@/ui/home-art';
-import { nightScene, radius, screenGutter, space } from '@/ui/theme';
+import { nightScene, radius, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
@@ -119,6 +119,7 @@ function Empty({ failed }: { failed: boolean }) {
 /** `children` are docked over the bottom of the path. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const viewport = useWindowDimensions();
   const clearance = useTabBarClearance();
   // The path scrolls inside the panel, which takes what the hero and the tab bar leave.
@@ -219,8 +220,9 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
         )}
         <View pointerEvents="box-none" style={styles.cta}>
           {away === null ? null : (
-            <View style={[styles.dock, styles.jump]}>
+            <View style={[styles.dock, styles.jump, { borderColor: colors.star }]}>
               <CornerButton
+                gold
                 icon={away === 'up' ? 'chevronUp' : 'chevronDown'}
                 label={t('camino.toStep')}
                 hint={t('camino.toStepHint')}
