@@ -1166,7 +1166,8 @@ of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draw
 each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo escuchar" stay as written in its section.
 
 - **Scene:** every game is a night screen (§2) over the pack's valley, pines and observatory at the bottom, pixel clouds
-  and amber twinkles; the `compact` scene (no foreground) where the keyboard or a tall board needs the room (Ordena la
+  and amber twinkles, dimmed to 45% over the night color so it never competes with what is on it (Lars, 13 December
+  2026); the `compact` scene (no foreground) where the keyboard or a tall board needs the room (Ordena la
   frase, Escribe la palabra, Escucha y escribe). The foreground anchors to the bottom corners on wider screens.
 - **Header:** the close X, the pixel progress track and fill, and "n/total" in amber (items answered over the session's
   items). Contrarreloj: an amber fill that empties with the clock, then the timer icon with the seconds left and the
