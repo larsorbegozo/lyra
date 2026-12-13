@@ -1279,7 +1279,7 @@ recognition game: exercise type `definition-choose`, so it never earns Easy.
 
 ### Escribe la palabra (fourth game; decided by Lars, 26 November 2026)
 
-One word per round: the first translation with the word's hint under it, and a text field for the system keyboard, with
+One word per round: the first translation (large, cream, centered) with the word's hint under it, and a text field for the system keyboard, with
 autocorrect, suggestions and auto-capitalization off. A production game: exercise type `type-word`. "Comprobar" or the
 keyboard's done key answers; the screen gives up room to the keyboard instead of hiding behind it.
 
@@ -1336,8 +1336,9 @@ Dictation, one word per round: the word is heard and not shown, and the learner 
 type `listen-type`, so a right answer with no hint earns Easy, like Escribe la palabra (hearing a word and spelling it is
 production, `src/core/learning/types.ts`). It changes nothing in `src/core`.
 
-The layout joins the two games it comes from: the large `AudioButton` of Escucha y elige (96dp, `audioHero`, filled with
-`primarySoft`) where Escribe la palabra shows the translation, the prompt "Escribe lo que oyes." under it, then the same
+The layout joins the two games it comes from: the prompt "Escribe lo que oyes." under the headphones, the big audio
+button between its waves (as in Escucha y elige) where Escribe la palabra shows the translation, "No lo sé" and
+"Ahora no puedo escuchar" in one row so both stay above the keyboard, then the same
 text field (system keyboard; autocorrect, suggestions and auto-capitalization off), "Comprobar" and "No lo sé". Neither
 the term, its hint nor its translation is on screen before the answer, except as said under "Sounds alike". The screen
 follows the keyboard frame by frame, as in Escribe la palabra, and the layout must hold with the keyboard open on the

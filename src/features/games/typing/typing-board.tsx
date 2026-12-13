@@ -18,6 +18,7 @@ import { shownTerm, shownTranslation } from '../../vocabulary/word-text';
 import { clock } from '../clock';
 import type { BoardProps } from '../game';
 import { RevealBottomContext, SheetDock } from '../sheet-dock';
+import { ListenHint } from './listen-hint';
 import { TypedComparison } from './typed-comparison';
 import { giveUp, hintsUsed, startTyping, submitTyped } from './typing-round';
 import type { TypingRound, TypingState } from './typing-round';
@@ -92,24 +93,19 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
           />
           {/* At large system fonts the notice appears below the keyboard, so it asks to be shown. */}
           {state.notice !== null && (
-            <ThemedText variant="bodyStrong" accessibilityLiveRegion="polite" onLayout={revealBottom}>
+            <ThemedText variant="bodyStrong" style={styles.centered} accessibilityLiveRegion="polite" onLayout={revealBottom}>
               {t(state.notice === 'almost' ? 'typing.almost' : otherWordNotice)}
             </ThemedText>
           )}
-          <Button variant="primary" label={t('typing.check')} onPress={submit} />
-          {isHint && audio !== null && (
-            <Button
-              variant="secondary"
-              icon="speaker"
-              label={t('typing.listen')}
-              accessibilityHint={t('typing.listenHint')}
-              onPress={listenAsHint}
-            />
-          )}
-          <Button variant="ghost" label={t('typing.dontKnow')} onPress={() => apply(giveUp(state))} />
-          {recording.kind === 'question' && (
-            <Button variant="ghost" label={t('listening.cannot')} onPress={recording.onCannotListen} />
-          )}
+          <Button large variant="primary" label={t('typing.check')} onPress={submit} />
+          {/* One row, so it all stays above the keyboard; it wraps when the words do not fit. */}
+          <View style={styles.helps}>
+            {isHint && audio !== null && <ListenHint onPress={listenAsHint} />}
+            <Button variant="ghost" label={t('typing.dontKnow')} onPress={() => apply(giveUp(state))} />
+            {recording.kind === 'question' && (
+              <Button variant="ghost" label={t('listening.cannot')} onPress={recording.onCannotListen} />
+            )}
+          </View>
         </View>
       ) : (
         <>
@@ -131,6 +127,8 @@ export function TypingBoard({ round, onAnswer, onComplete, recording, prompt, ot
 }
 
 const styles = StyleSheet.create({
-  board: { flex: 1, gap: space.s6 },
+  board: { flex: 1, gap: space.s4 },
   answer: { gap: space.s3 },
+  helps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-evenly', gap: space.s3 },
+  centered: { textAlign: 'center' },
 });
