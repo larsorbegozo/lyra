@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { Flame } from './icon';
+import { ArtBackdrop } from './art-backdrop';
+import { homeArt } from './home-art';
 import { PressDown } from './press-down';
-import { invisible, space, tabularNumbers, useTheme } from './theme';
+import { space, tabularNumbers, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 import { usePop } from './use-pop';
 
@@ -15,16 +16,18 @@ interface StreakChipProps {
   lit: boolean;
   /** The whole chip in words, for example "Racha de 4 días, hoy cuenta". */
   accessibilityLabel: string;
-  /** No pill behind it, so it does not compete with a lit card (Home). */
-  quiet?: boolean;
   onPress: () => void;
 }
 
-/** The streak: a flame and the days in a row (design/DESIGN.md §11, StreakChip). */
-export function StreakChip({ count, lit, accessibilityLabel, quiet = false, onPress }: StreakChipProps) {
-  const { colors, radius, size } = useTheme();
+/** The unlit flame is the same pixel art, faded: the label says in words whether today counts. */
+const UNLIT_OPACITY = 0.4;
+
+/** The streak: a pixel flame and the days in a row in a pixel well (design/DESIGN.md §11, StreakChip). */
+export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakChipProps) {
+  const { size } = useTheme();
   const { style, pop } = usePop();
   const shownCount = useRef(count);
+  const { streak, streakWell } = homeArt;
 
   // Pops when the count changes while on screen (coming back from a session), never on first appearance.
   useEffect(() => {
@@ -38,33 +41,26 @@ export function StreakChip({ count, lit, accessibilityLabel, quiet = false, onPr
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
-        surfaceStyle={() => [
-          styles.chip,
-          {
-            minHeight: size.touchMin,
-            minWidth: size.touchMin,
-            borderRadius: radius.pill,
-            backgroundColor: quiet ? invisible(colors.surface) : colors.surface,
-            borderColor: quiet ? invisible(colors.border) : colors.border,
-          },
-        ]}
+        surfaceStyle={() => [styles.touch, { minHeight: size.touchMin, minWidth: size.touchMin }]}
       >
-        <Flame lit={lit} />
-        <ThemedText variant="label" color={lit && !quiet ? 'starText' : 'textMuted'} style={tabularNumbers}>
-          {count}
-        </ThemedText>
+        <ArtBackdrop
+          source={streakWell.source}
+          style={{ minWidth: streakWell.width, minHeight: streakWell.height }}
+          contentStyle={styles.well}
+        >
+          <Image source={streak.source} style={[styles.flame, { width: streak.width, height: streak.height, opacity: lit ? 1 : UNLIT_OPACITY }]} />
+          <ThemedText variant="label" color={lit ? 'text' : 'textMuted'} style={tabularNumbers}>
+            {count}
+          </ThemedText>
+        </ArtBackdrop>
       </PressDown>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.s1,
-    borderWidth: 1,
-    paddingHorizontal: space.s3,
-  },
+  touch: { alignItems: 'center', justifyContent: 'center' },
+  well: { flexDirection: 'row', alignItems: 'center', gap: space.s1, paddingRight: space.s3 },
+  // The flame stands taller than its well, as in the art.
+  flame: { marginVertical: -space.s1 },
 });

@@ -1,6 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
+import { BUNDLED_PACKS } from '@/data/bundled-packs';
+import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import { saveProfile } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -48,6 +50,16 @@ describe('TabHeader', () => {
     await show(db);
     fireEvent.press(await screen.findByLabelText('Tu perfil'));
     expect(screen.getByText('Lars')).toBeTruthy();
+    expect(router.push).toHaveBeenCalledWith('/profile');
+  });
+
+  it('opens the language menu from the name and Perfil from the gear', async () => {
+    const db = await emptyDatabase();
+    await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+    await show(db);
+    fireEvent.press(await screen.findByLabelText(/^Idioma/));
+    expect(router.push).toHaveBeenCalledWith('/languages');
+    fireEvent.press(screen.getByLabelText('Ajustes'));
     expect(router.push).toHaveBeenCalledWith('/profile');
   });
 });

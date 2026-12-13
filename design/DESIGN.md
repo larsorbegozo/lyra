@@ -172,7 +172,7 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
 optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio (§14; decided by Lars,
-13 December 2026; `assets/fonts/Nunito-Bold.ttf`, not loaded until that screen uses it). Another family or weight is a
+13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
 change to this file.
 
 ### Scale
@@ -192,6 +192,7 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 | `label` | Figtree 600 | 14 / 20 | Buttons, chips |
 | `caption` | Figtree 400 | 12 / 16 | Metadata. 12sp is the smallest text in the app |
 | `tabLabel` | Figtree 600 | 12 / 16 | Tab bar labels only (§13) |
+| `speech` | Nunito 700 | 14 / 18 | Lyra's bubble on Inicio (§14) |
 
 - **Long words never truncate.** `wordHero` shrinks step by step down to 28sp, then wraps (hyphenation off: a word is
   broken only where the language allows). Answer tiles wrap to 3 lines; while the text needs more, or a word is wider
@@ -1037,7 +1038,7 @@ Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "
 - **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
 
-#### Pixel-art Inicio (decided by Lars, 13 December 2026; not built)
+#### Pixel-art Inicio (decided by Lars, 13 December 2026; header and scene built, phone check pending)
 
 Target: `design/redesign/inicio.webp`, as close as possible. Art in `assets/home/` (a trimmed copy of the pack; its
 layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of the pieces and the path's curves).
@@ -1053,9 +1054,8 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
 - **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
   become two icon buttons (48dp, labelled) in a corner of the screen.
-- **Open, to confirm before building the header:** where the language switch lives (proposed: behind the name's chevron)
-  and whether the gear opens Perfil until Ajustes has its own screen. Today's goal and the placement offer have no place
-  in the mockup either.
+- **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Perfil
+  until Ajustes has its own screen. **Open:** today's goal and the placement offer have no place in the mockup.
 
 ### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
 

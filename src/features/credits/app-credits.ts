@@ -21,6 +21,12 @@ export const FONT_CREDITS: readonly FontCredit[] = [
     license: 'SIL Open Font License 1.1',
     url: 'https://github.com/erikdkennedy/figtree',
   },
+  {
+    name: 'Nunito',
+    copyright: 'Copyright 2014 The Nunito Project Authors',
+    license: 'SIL Open Font License 1.1',
+    url: 'https://github.com/googlefonts/nunito',
+  },
 ];
 
 /** Where each license a pack or font may name can be read. A license not listed here shows without a link. */

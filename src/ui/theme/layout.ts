@@ -70,6 +70,8 @@ export const size = {
   mascotSm: 48,
   mascotMd: 96,
   mascotLg: 200,
+  /** Lyra on Inicio's ledge: her art fills about three quarters of the slot, the height the pixel scene gives her. */
+  mascotHero: 116,
   /**
    * The welcome screen (design/DESIGN.md §14 Onboarding): the three shapes of its sky (a big violet one cut by the corner,
    * a gold moon and a lavender planet cut by the edge), the height of the block Lyra peeks from and how far down the

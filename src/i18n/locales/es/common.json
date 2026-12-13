@@ -75,7 +75,8 @@
     "streakPending_other": "Racha de {{count}} días, hoy todavía no",
     "goalReached": "Meta de hoy cumplida",
     "profile": "Tu perfil",
-    "goalShort": "Meta: {{done}} de {{goal}}"
+    "goalShort": "Meta: {{done}} de {{goal}}",
+    "settings": "Ajustes"
   },
   "answer": {
     "correct": "{{text}}, correcta",
@@ -529,7 +530,8 @@
     "partPlacedLabel": "{{group}}, parte {{number}}: ya lo sabías",
     "reviewLabel": "Repaso de las últimas partes",
     "none": "Aún no hay palabras instaladas.",
-    "failed": "No se pudo leer el camino."
+    "failed": "No se pudo leer el camino.",
+    "hero": "¡Vamos!\nContinúa tu ruta de aprendizaje"
   },
   "tabs": {
     "label": "Secciones",
