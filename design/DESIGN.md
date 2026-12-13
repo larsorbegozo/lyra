@@ -171,8 +171,8 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
-optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio and the pixel-art game
-screens (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
+optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio, the pixel-art game
+screens and the pixel-art Perfil (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
 change to this file.
 
 ### Scale
@@ -1847,6 +1847,29 @@ With no answers yet, only an invitation to start a session and the word card sho
 removed on 8 December 2026.
 
 ### Profile (from the Home avatar)
+
+#### Pixel-art Perfil (decided by Lars, 13 December 2026; not built)
+
+Perfil and the screens it opens take the pixel look, from Lars's reference. What the rows do, the states, the data and
+the accessibility rules below stay as they are; only the look changes.
+
+- **Always night**, violet, in the light and the dark theme, like Inicio and Misiones. The Tema choice still applies to the
+  rest of the app. The base is `#281353`; the colors become tokens in `src/ui/theme`.
+- **Font:** Nunito Bold for all of it (§3).
+- **Top bar**, fixed while the screen scrolls: "Mi perfil" centered, a pixel X at the right that closes.
+- **Header:** the cabin banner (`assets/profile/cabin.png`, full width, 2.5 : 1) replaces the gradient band and the drawn
+  stars. The avatar, about 36% of the screen width, sits centered on it inside the gold pixel ring; under the banner the
+  name and "Aprendiendo … desde …". The avatar and the name still open the editing sheet. The pencil badge goes, as the
+  reference has none; the avatar button keeps its "Editar perfil" label.
+- **Stat tiles:** flame and racha, open book and palabras, side by side with a lilac border.
+- **Sections:** violet cards with a lilac border under a Nunito heading; each row has its 40dp pixel tile in place of the
+  drawn icon (the flame, book and chevron are the ones Inicio and Palabras already ship). Segmented controls are lilac-bordered
+  pills with the chosen option filled violet; switches are violet with a white knob.
+- **Foot:** the version, then the forest (full width, transparent).
+- **The other screens** (Estadísticas, Cuenta, Nivel, Créditos, the editing sheet) have no reference: they use this
+  screen's background, top bar, cards, rows and font.
+- Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
+  where the screen allows; check crispness and large system text on the A22.
 
 Stats (words by state, accuracy, retention, this week's answers, best streak), settings (session size, theme,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
