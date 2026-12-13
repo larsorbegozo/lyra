@@ -164,6 +164,11 @@ export const nightScene = {
   heroSky: '#201759',
   /** The parts counter on Inicio's course panel. */
   panelCount: '#F5CEF7',
+  /** The path's line on Inicio and its lighter edge. */
+  route: '#9D5BE0',
+  routeEdge: '#D9A8FF',
+  /** The top row of the pixel valley, so its sky carries on up the course panel. */
+  panelSky: '#2B1666',
   /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
   groundClear: 'rgba(18, 16, 39, 0)',
 } as const;

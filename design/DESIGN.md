@@ -1044,7 +1044,7 @@ Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "
 - **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
 
-#### Pixel-art Inicio (decided by Lars, 13 December 2026; header, scene and course panel built, phone check pending)
+#### Pixel-art Inicio (decided by Lars, 13 December 2026; header, scene, course panel and path built, phone check pending)
 
 Target: `design/redesign/inicio.webp`, as close as possible. Art in `assets/home/` (a trimmed copy of the pack; its
 layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of the pieces and the path's curves).
@@ -1061,6 +1061,9 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Path:** scrolls **inside** the panel over the valley, one winding Skia line through round pixel nodes: current (amber
   glow and rays), done (check), not reached yet (padlock). 🔒 Nothing locks: the padlock is only the look; tapping any
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
+- **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it; node names
+  sit under the first node of each part, with the group icons drawn by Skia. The pack's sparkles on the line and the
+  rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.
 - **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
   become two icon buttons (48dp, labelled) in a corner of the screen.
 - **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Perfil

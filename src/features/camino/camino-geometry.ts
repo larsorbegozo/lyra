@@ -1,6 +1,6 @@
-// Geometry of the flat Camino (design/REDESIGN-2026-12.md, Inicio): round nodes on a winding line, one every PITCH dp
-// going up. A node's horizontal place is a sine of its index along the whole path, so the line keeps winding across
-// slices. Each slice is one canvas drawn once.
+// Geometry of the path (design/DESIGN.md §14, Pixel-art Inicio): round nodes on a winding line, one every PITCH dp going
+// up. A node's horizontal place repeats a fixed swing along the whole path, so the line keeps winding across slices.
+// Each slice is one canvas drawn once.
 
 /** Diameter of a node, in dp: a finger fits (🔒 48dp), and the next one is the target of "Empezar". */
 export const NODE = 64;
@@ -15,19 +15,24 @@ export const LINE = 12;
 /** Height of a slice of `slots` slots, in dp. */
 export const sliceHeight = (slots: number): number => slots * PITCH;
 
+/**
+ * Where the nodes sit across the width, one after another. Neighbours are always far apart, so the line between them runs
+ * sideways and never through the name under a node.
+ */
+const SWING = [0.3, 0.72, 0.22, 0.5, 0.76, 0.24, 0.6];
+
 /** Where slot `j` of a slice of `slots` slots whose first slot is number `start` sits, inside the slice. */
 export function nodePosition(start: number, slots: number, j: number, width: number) {
-  const reach = Math.min(width * 0.27, 120);
-  return { cx: width / 2 + Math.sin((start + j) * 1.1) * reach, cy: (slots - 1 - j) * PITCH + NODE / 2 + 8 };
+  return { cx: width * SWING[(start + j) % SWING.length]!, cy: (slots - 1 - j) * PITCH + NODE / 2 + 8 };
 }
 
-/** The line from one node up to the next: an S that leaves and arrives vertically, stopping at the rim of both nodes. */
+/**
+ * The line from one node up to the next: an S that leaves and arrives sideways. It stops short of both middles, because a
+ * slice below draws over the node it reaches.
+ */
 export function connectorPath(from: { cx: number; cy: number }, to: { cx: number; cy: number }): string {
-  const rim = NODE / 2;
-  const startY = from.cy - rim;
-  const endY = to.cy + rim;
-  const middle = (startY + endY) / 2;
-  return `M${from.cx} ${startY} C${from.cx} ${middle} ${to.cx} ${middle} ${to.cx} ${endY}`;
+  const rim = Math.sign(to.cx - from.cx) * (NODE / 2 + 5);
+  return `M${from.cx + rim} ${from.cy} C${to.cx} ${from.cy} ${from.cx} ${to.cy} ${to.cx - rim} ${to.cy}`;
 }
 
 /** A hex color `factor` (0 to 1) of the way to black. */
@@ -39,9 +44,3 @@ export function shade(hex: string, factor: number): string {
       .padStart(2, '0');
   return `#${channel(16)}${channel(8)}${channel(0)}`;
 }
-
-/** A check mark centered on the origin, 12 dp wide, as a stroke path. */
-export const CHECK_PATH = 'M-6 0 L-2 4 L6 -4';
-/** A padlock centered on the origin, 22 dp tall: the body and the shackle as one path to fill. */
-export const LOCK_BODY = 'M-8 -2 H8 V10 H-8 Z';
-export const LOCK_SHACKLE = 'M-5 -2 V-6 A5 5 0 0 1 5 -6 V-2';

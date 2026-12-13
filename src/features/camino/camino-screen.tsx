@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { FlatList, Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
@@ -18,19 +18,20 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { Button } from '@/ui/button';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { homeArt } from '@/ui/home-art';
+import { nightScene, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { CaminoBackdrop, zoneAt } from './camino-backdrop';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero, useHeroHeight } from './camino-hero';
-import { layoutCamino, zoneRamp } from './camino-layout';
+import { layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
 import { slotsOf } from './camino-model';
 import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
 import { CoursePanel, usePanelBody } from './course-panel';
 import { loadCamino } from './load-camino';
+import { useNodeArt } from './node-art';
 import { RepasoTile, useRepasoWords } from './repaso-tile';
 
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
@@ -116,17 +117,17 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const clearance = useTabBarClearance();
   // The path scrolls inside the panel, which takes what the hero and the tab bar leave.
   const { width, height } = usePanelBody(viewport.height - useHeroHeight() - clearance);
+  const art = useNodeArt();
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
   const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
-  const ramp = useMemo(() => zoneRamp(layout), [layout]);
   const scrollY = useSharedValue(0);
   const [zone, setZone] = useState(0);
   const onScroll = useAnimatedScrollHandler((event) => {
     scrollY.value = event.contentOffset.y;
   });
   useAnimatedReaction(
-    () => Math.round(zoneAt(scrollY.value + height / 2, ramp)),
+    () => zoneAt(scrollY.value + height / 2, layout.boundaries),
     (now, before) => {
       if (now !== before) scheduleOnRN(setZone, now);
     },
@@ -151,15 +152,20 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   }, [target, reduceMotion]);
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
-    [width, reduceMotion],
+    ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
+    [width, art, reduceMotion],
   );
   const next = camino.next;
   const label = next === null ? null : next.kind === 'review' ? t('camino.startReview') : t('camino.startStepOf', { step: next.stepIndex + 1, steps: next.stepCount });
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>
       <CoursePanel zone={zone} parts={camino.zoneProgress[zone] ?? NO_PARTS} today={today}>
-        <CaminoBackdrop scrollY={scrollY} width={width} height={height} ramp={ramp} />
+        {/* The valley stays put behind the path; above it, the sky carries on in the color of its top row. */}
+        <View style={styles.valley} pointerEvents="none">
+          {[homeArt.valley, homeArt.mapStars].map(({ source, height: tall, width: wide }) => (
+            <Image key={source} source={source} style={[styles.scenery, { width, height: (width * tall) / wide }]} />
+          ))}
+        </View>
         <AnimatedList
           ref={list}
           onScroll={onScroll}
@@ -196,6 +202,8 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   path: { flex: 1 },
+  valley: { ...StyleSheet.absoluteFill, backgroundColor: nightScene.panelSky },
+  scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
   practice: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s2 },

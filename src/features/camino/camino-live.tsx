@@ -21,7 +21,6 @@ export function CaminoLive({ cx, cy, width, height, animate }: { cx: number; cy:
   const alpha = useDerivedValue(() => (animate ? 0.75 * (1 - loop.value) : 0.5));
   return (
     <Canvas style={{ position: 'absolute', top: -ABOVE, left: 0, width, height: height + ABOVE + BELOW }} pointerEvents="none">
-      <Circle cx={cx} cy={cy + ABOVE} r={NODE / 2 + 3} color={colors.star} style="stroke" strokeWidth={4} />
       <Circle cx={cx} cy={cy + ABOVE} r={radius} color={colors.star} style="stroke" strokeWidth={3} opacity={alpha} />
     </Canvas>
   );
