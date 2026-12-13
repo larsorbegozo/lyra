@@ -1194,6 +1194,7 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
   Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
   Elige el significado's look with it.
+- **Also pending:** the "Palabra nueva" card a new word opens with (design in the pack's `Lyra-New-Word`).
 
 ### Word Match (first game)
 
