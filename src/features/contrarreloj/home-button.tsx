@@ -7,7 +7,7 @@ import { loadRunChoice } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
-import { Tile } from '@/ui/tile';
+import { CornerButton } from '@/ui/corner-button';
 
 import { clockOf, formatOf, MIN_RUN_WORDS, RUN_FORMATS } from './formats';
 import { loadRecords, loadRunWords, runCategory } from './run-data';
@@ -17,7 +17,7 @@ interface RunRecord {
   record: number | null;
 }
 
-/** What the Contrarreloj tile shows, read each time Inicio comes into focus. */
+/** What the Contrarreloj button shows, read each time Inicio comes into focus. */
 export function useRunRecord(db: SqlDatabase): Loaded<RunRecord> {
   const load = useCallback(async (): Promise<RunRecord> => {
     const now = new Date();
@@ -30,14 +30,14 @@ export function useRunRecord(db: SqlDatabase): Loaded<RunRecord> {
     const [record = null] = await loadRecords(db, [category]);
     return { taught, record };
   }, [db]);
-  return useFocusLoad(load, 'The Contrarreloj tile');
+  return useFocusLoad(load, 'The Contrarreloj button');
 }
 
 /**
- * Inicio's way into Contrarreloj (design/DESIGN.md §14): a tile showing the record of the clock and format played last.
+ * Inicio's way into Contrarreloj (design/DESIGN.md §14): a button that says the record of the clock and format played last.
  * Left out until a word is taught, and muted until enough are.
  */
-export function ContrarrelojTile({ loaded }: { loaded: Loaded<RunRecord> }) {
+export function ContrarrelojButton({ loaded }: { loaded: Loaded<RunRecord> }) {
   const { t, i18n } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { taught, record } = loaded.data;
@@ -49,10 +49,11 @@ export function ContrarrelojTile({ loaded }: { loaded: Loaded<RunRecord> }) {
       : t('contrarreloj.record', { score: new Intl.NumberFormat(i18n.language).format(record) });
 
   return (
-    <Tile
-      title={t('contrarreloj.title')}
-      line={line}
-      tone={locked ? 'muted' : 'plain'}
+    <CornerButton
+      icon="stopwatch"
+      label={t('contrarreloj.title')}
+      hint={line}
+      disabled={locked}
       onPress={() => router.push('/contrarreloj')}
     />
   );

@@ -1019,14 +1019,10 @@ be designed (`design/REDESIGN-2026-12.md`). From the top:
 - **Zone card:** the zone in view, "n de m pasos" with its bar, and today's goal ("Meta: 14 de 20", or "Meta de hoy
   cumplida").
 - **The path**, scrolling under the header and the card.
-- **Docked at the bottom:** the placement offer while it is due (§14 Prueba de nivel), the **Repaso** and
-  **Contrarreloj** tiles side by side, and the `primary` button for the next step ("Empezar · paso 2 de 4", or "Empezar el
-  repaso"), the screen's one primary action.
-
-**The tiles:** two half-width `surface` tiles (at least 56dp tall, `radiusMd`, a title in `bodyStrong` and one `label`
-line in `textMuted`): "Repaso / 7 flojas" and "Contrarreloj / Récord: 23". Each is left out until a word is taught;
-Contrarreloj is muted under 10 taught words. At large text they stack. The Repaso line counts the **weak words**, those in
-Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "Repasa tus palabras".
+- **Actions** (13 December 2026): tapping the next node starts the session. **Repaso** and **Contrarreloj** are two
+  48dp round buttons with their names under them, in the panel's bottom-left corner; each is left out until a word is
+  taught, and Contrarreloj is muted under 10. What they count (weak words, record) is in the screen reader label only.
+  The placement offer, while it is due (§14 Prueba de nivel), sits above them.
 
 **Racha y meta diaria (decided by Lars, 27 November 2026; brought forward from phase 8 for the closed test):**
 

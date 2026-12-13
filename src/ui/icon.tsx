@@ -76,6 +76,8 @@ const shapes = {
     fill: 'M12 6.5 A7 7 0 1 1 11.99 6.5 Z',
     strokes: ['M12 6.5 A7 7 0 1 1 11.99 6.5', 'M12 13.5 V9.5', 'M10 3.5 H14', 'M12 3.5 V6.5', 'M17.5 7.5 L19 6'],
   },
+  // Two arrows chasing each other, for Repaso.
+  repeat: { strokes: ['M5 11 V10 A4 4 0 0 1 9 6 H18', 'M15 3 L18 6 L15 9', 'M19 13 V14 A4 4 0 0 1 15 18 H6', 'M9 15 L6 18 L9 21'] },
   lock: {
     fill: 'M5.5 10.5 H18.5 V20 H5.5 Z',
     strokes: ['M5.5 10.5 H18.5 V20 H5.5 Z', 'M8.5 10.5 V8 A3.5 3.5 0 0 1 15.5 8 V10.5'],

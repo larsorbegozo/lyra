@@ -7,14 +7,14 @@ import { loadTaughtWords } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
-import { Tile } from '@/ui/tile';
+import { CornerButton } from '@/ui/corner-button';
 
 interface RepasoWords {
   taught: number;
   weak: number;
 }
 
-/** What the Repaso tile counts, read each time Inicio comes into focus. */
+/** What the Repaso button counts, read each time Inicio comes into focus. */
 export function useRepasoWords(db: SqlDatabase): Loaded<RepasoWords> {
   const load = useCallback(async () => {
     const taught = await loadTaughtWords(db, new Date(), null);
@@ -25,22 +25,23 @@ export function useRepasoWords(db: SqlDatabase): Loaded<RepasoWords> {
     );
     return { taught: taught.length, weak: states.learning };
   }, [db]);
-  return useFocusLoad(load, 'The Repaso tile');
+  return useFocusLoad(load, 'The Repaso button');
 }
 
 /**
  * Inicio's way into a Repaso of every taught word (design/DESIGN.md §14). It counts the weak words, those Aprendiendo.
  * Left out until a word is taught.
  */
-export function RepasoTile({ loaded }: { loaded: Loaded<RepasoWords> }) {
+export function RepasoButton({ loaded }: { loaded: Loaded<RepasoWords> }) {
   const { t } = useTranslation();
   if (loaded.status !== 'ready' || loaded.data.taught === 0) return null;
   const { weak } = loaded.data;
 
   return (
-    <Tile
-      title={t('repaso.row')}
-      line={weak > 0 ? t('repaso.weakShort', { count: weak }) : t('repaso.anytime')}
+    <CornerButton
+      icon="repeat"
+      label={t('repaso.row')}
+      hint={weak > 0 ? t('repaso.weakShort', { count: weak }) : t('repaso.anytime')}
       onPress={() => router.push('/repaso')}
     />
   );
