@@ -824,7 +824,9 @@ to the groups.
   tab being left fades out and the neighbour's fades in (icon, soft pill or circle fill, and label), on the native side.
   What a screen reader hears changes when the screen it moves to is chosen. A swipe gives no haptic: the screen
   following the finger is the feedback, and a tick once the pager settles would come late. 🔒 **Tab screens have no horizontal gestures of their own** (no sideways scrolling, carousels, swipe-to-delete
-  or horizontal drags), so the swipe always means "next tab". `FilterChips` wraps onto more lines. Screens opened over
+  or horizontal drags), so the swipe always means "next tab". One exception: on Inicio the path inside its panel only
+  scrolls up and down, and a sideways drag there does nothing (decided by Lars, 13 December 2026); everywhere else on
+  Inicio (the hero, the panel's header, the Repaso and Contrarreloj buttons) the swipe changes tab. `FilterChips` wraps onto more lines. Screens opened over
   the bar (sessions, games, the sky) are not in the pager and keep their own gestures. If a tab screen ever needs a
   sideways gesture, it is weighed against the swipe then (§16). The screens are mounted with the bar and load when they
   come into view; Inicio's ambient animation pauses while it is not the screen in view. The pager holds 60 fps on the

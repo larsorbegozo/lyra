@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { FlatList, Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -49,6 +50,8 @@ const OPEN_HEADER = 56;
 /** Room under the path for the Repaso and Contrarreloj buttons, so its start is never behind them. */
 const DOCK_HEIGHT = 88;
 const NO_PARTS = { done: 0, total: 0 };
+/** Under the tab pager's paging slop, so a sideways drag on the path is claimed here before the pager takes it. */
+const SIDEWAYS_CLAIM = 10;
 
 function useCamino(db: SqlDatabase) {
   const load = useCallback(() => loadCamino(db), [db]);
@@ -118,6 +121,8 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   // The path scrolls inside the panel, which takes what the hero and the tab bar leave.
   const { width, height } = usePanelBody(viewport.height - useHeroHeight() - clearance);
   const art = useNodeArt();
+  // Does nothing: it only claims sideways drags on the path, so there they never change the tab (design/DESIGN.md §13).
+  const noSideSwipe = usePanGesture({ activeOffsetX: [-SIDEWAYS_CLAIM, SIDEWAYS_CLAIM], failOffsetY: [-SIDEWAYS_CLAIM, SIDEWAYS_CLAIM] });
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
   const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
@@ -176,24 +181,26 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
           <Image source={homeArt.mapStars.source} style={[styles.scenery, valleySize]} />
         </View>
         {art !== null && (
-          <AnimatedList
-            ref={list}
-            onScroll={onScroll}
-            scrollEventThrottle={16}
-            data={layout.items}
-            keyExtractor={(slice) => slice.id}
-            renderItem={renderItem}
-            CellRendererComponent={Cell}
-            getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
-            initialScrollIndex={start}
-            contentOffset={opening}
-            ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
-            ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
-            windowSize={5}
-            maxToRenderPerBatch={3}
-            initialNumToRender={5}
-            showsVerticalScrollIndicator={false}
-          />
+          <GestureDetector gesture={noSideSwipe}>
+            <AnimatedList
+              ref={list}
+              onScroll={onScroll}
+              scrollEventThrottle={16}
+              data={layout.items}
+              keyExtractor={(slice) => slice.id}
+              renderItem={renderItem}
+              CellRendererComponent={Cell}
+              getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
+              initialScrollIndex={start}
+              contentOffset={opening}
+              ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
+              ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
+              windowSize={5}
+              maxToRenderPerBatch={3}
+              initialNumToRender={5}
+              showsVerticalScrollIndicator={false}
+            />
+          </GestureDetector>
         )}
         <View pointerEvents="box-none" style={styles.cta}>
           {children}
