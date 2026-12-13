@@ -105,7 +105,7 @@ export function WordsScreen() {
 
   return (
     <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
-      {!listing && <NightHero pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
+      {!listing && <NightHero ground={nightScene.listSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
       <FlatList
         ref={list}
         data={items}
