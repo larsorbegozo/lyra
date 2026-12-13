@@ -504,7 +504,9 @@
     "weakShort_other": "{{count}} flojas"
   },
   "camino": {
-    "zone": "Zona {{number}}",
+    "zoneValley": "Valle celeste",
+    "zoneForest": "Bosque encantado",
+    "zoneSummit": "Cumbre astral",
     "partDone": "¡Parte completada!",
     "partDoneLabel": "Parte completada: {{group}} {{number}}, {{stars}} de 3 estrellas",
     "goOn": "Seguir: {{group}} {{number}}",
