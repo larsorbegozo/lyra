@@ -27,6 +27,10 @@ The mockups are in `design/redesign/` (`inicio`, `palabras`, `misiones`, `ligas`
 - **Header** on all five tabs, same height and position: avatar (opens Perfil) with the learner's name and a chevron
   (what it opens is not decided; the mockup does not say, and today's language menu is §14), the streak chip, and a settings gear (opens Ajustes). No balance chip (decision 1).
   Today the header differs per tab; this makes it one component.
+  Built in step 1 (`src/features/navigation/tab-header.tsx`): the language switch takes the balance chip's place and the
+  gear waits for an Ajustes screen of its own (settings live inside Perfil today). The five tabs are night screens in
+  both schemes (decided 11 December 2026), so the scene and the header sit at the pager's level and stay still while
+  the screens slide.
 - **Lyra on every tab.** A pose per tab on a grassy ledge at the top, with a speech bubble in Lyra's voice (§8) on
   Inicio, Palabras and Misiones; Ligas and Comunidad show her next to a banner / resting, with the tab title and a
   one-line subtitle instead of a bubble. Poses come from the pose-segment art (`tooling/mascot`). The bubble is a

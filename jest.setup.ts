@@ -27,7 +27,18 @@ jest.mock('@shopify/react-native-skia', () => {
     ColorMatrix: () => null,
     Skottie: () => null,
     // No animation in Jest: the mascot falls back to its placeholder star.
-    Skia: { Skottie: { Make: () => null } },
+    Skia: {
+      Skottie: { Make: () => null },
+      // A path builder that remembers nothing: its calls chain and `detach` gives back an empty path.
+      PathBuilder: {
+        Make: () => {
+          const builder: Record<string, unknown> = {};
+          for (const call of ['moveTo', 'lineTo', 'close']) builder[call] = () => builder;
+          builder.detach = () => ({});
+          return builder;
+        },
+      },
+    },
   };
 });
 
