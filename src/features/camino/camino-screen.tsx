@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { FlatList, Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -12,6 +13,7 @@ import valleyStill from '../../../assets/video/valley.png';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ContrarrelojButton, useRunRecord } from '@/features/contrarreloj/home-button';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
+import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { useToday } from '@/features/home/use-today';
 import type { Today } from '@/features/home/use-today';
 import { PlacementOffer, usePlacementOffer } from '@/features/placement/placement-offer';
@@ -25,6 +27,7 @@ import { homeArt } from '@/ui/home-art';
 import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { BackToStep, Dock } from './camino-dock';
 import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero } from './camino-hero';
 import { layoutCamino, zoneAt } from './camino-layout';
@@ -47,8 +50,13 @@ const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { i
 /** List header when there is no fog: room for the last part's stars. */
 const OPEN_HEADER = 56;
 /** Room under the path for the Repaso and Contrarreloj buttons, so its start is never behind them. */
-const DOCK_HEIGHT = 88;
+const DOCK_HEIGHT = 104;
 const NO_PARTS = { done: 0, total: 0 };
+/** Under the tab pager's paging slop, so a sideways drag on the path is claimed here before the pager takes it. */
+const SIDEWAYS_CLAIM = 10;
+
+/** Both practice buttons are left out until a word is taught, so their box is too. */
+const hasTaught = (loaded: Loaded<{ taught: number }>) => loaded.status === 'ready' && loaded.data.taught > 0;
 
 function useCamino(db: SqlDatabase) {
   const load = useCallback(() => loadCamino(db), [db]);
@@ -86,10 +94,12 @@ export function CaminoScreen() {
           <CaminoHero />
           <PathView camino={loaded.data} today={today.status === 'ready' ? today.data : null}>
             <PlacementOffer loaded={offer} />
-            <View style={styles.practice}>
-              <RepasoButton loaded={repaso} />
-              <ContrarrelojButton loaded={run} />
-            </View>
+            {hasTaught(repaso) || hasTaught(run) ? (
+              <Dock>
+                <RepasoButton loaded={repaso} />
+                <ContrarrelojButton loaded={run} />
+              </Dock>
+            ) : null}
           </PathView>
         </>
       ) : (
@@ -118,20 +128,12 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   // The path scrolls inside the panel, which takes what the hero and the tab bar leave.
   const { width, height } = usePanelBody(viewport.height - useHeroHeight() - clearance);
   const art = useNodeArt();
+  // Does nothing: it only claims sideways drags on the path, so there they never change the tab (design/DESIGN.md §13).
+  const noSideSwipe = usePanGesture({ activeOffsetX: [-SIDEWAYS_CLAIM, SIDEWAYS_CLAIM], failOffsetY: [-SIDEWAYS_CLAIM, SIDEWAYS_CLAIM] });
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);
   const layout = useMemo(() => layoutCamino(camino.slices, camino.allOpen ? OPEN_HEADER : FOG_HEIGHT), [camino]);
-  const scrollY = useSharedValue(0);
   const [zone, setZone] = useState(0);
-  const onScroll = useAnimatedScrollHandler((event) => {
-    scrollY.value = event.contentOffset.y;
-  });
-  useAnimatedReaction(
-    () => zoneAt(scrollY.value + height / 2, layout.boundaries),
-    (now, before) => {
-      if (now !== before) scheduleOnRN(setZone, now);
-    },
-  );
   // Start with the next step in the middle of what the buttons leave of the path, and follow it when it moves.
   const nextIndex = layout.items.findIndex((slice) => slice.hasNext);
   const nextSlice = layout.items[nextIndex];
@@ -143,14 +145,26 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const start = layout.offsets.reduce((found, offset, index) => (offset <= target ? index : found), 0);
   // `initialScrollIndex` only renders the right slices; this puts the node at its exact place on the first frame.
   const [opening] = useState(() => ({ x: 0, y: target }));
+  // Starts where the list opens, so the button back is not there before the first scroll.
+  const scrollY = useSharedValue(opening.y);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+  useAnimatedReaction(
+    () => zoneAt(scrollY.value + height / 2, layout.boundaries),
+    (now, before) => {
+      if (now !== before) scheduleOnRN(setZone, now);
+    },
+  );
+  const scrollToStep = useCallback(() => list.current?.scrollToOffset({ offset: target, animated: !reduceMotion }), [target, reduceMotion]);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
-  }, [target, reduceMotion]);
+    scrollToStep();
+  }, [scrollToStep]);
   const startSession = useCallback(
     (slice: CaminoSlice) => {
       const params =
@@ -176,26 +190,34 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
           <Image source={homeArt.mapStars.source} style={[styles.scenery, valleySize]} />
         </View>
         {art !== null && (
-          <AnimatedList
-            ref={list}
-            onScroll={onScroll}
-            scrollEventThrottle={16}
-            data={layout.items}
-            keyExtractor={(slice) => slice.id}
-            renderItem={renderItem}
-            CellRendererComponent={Cell}
-            getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
-            initialScrollIndex={start}
-            contentOffset={opening}
-            ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
-            ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
-            windowSize={5}
-            maxToRenderPerBatch={3}
-            initialNumToRender={5}
-            showsVerticalScrollIndicator={false}
-          />
+          <GestureDetector gesture={noSideSwipe}>
+            <AnimatedList
+              ref={list}
+              onScroll={onScroll}
+              scrollEventThrottle={16}
+              data={layout.items}
+              keyExtractor={(slice) => slice.id}
+              renderItem={renderItem}
+              CellRendererComponent={Cell}
+              getItemLayout={(_, index) => ({ length: layout.heights[index]!, offset: layout.offsets[index]!, index })}
+              initialScrollIndex={start}
+              contentOffset={opening}
+              ListHeaderComponent={camino.allOpen ? <View style={{ height: OPEN_HEADER }} /> : <CaminoFog width={width} />}
+              ListFooterComponent={<View style={{ height: DOCK_HEIGHT }} />}
+              windowSize={5}
+              maxToRenderPerBatch={3}
+              initialNumToRender={5}
+              showsVerticalScrollIndicator={false}
+            />
+          </GestureDetector>
         )}
         <View pointerEvents="box-none" style={styles.cta}>
+          <BackToStep
+            stepY={nextSlice === undefined ? null : (layout.offsets[nextIndex] ?? 0) + nextNodeY}
+            scrollY={scrollY}
+            height={height - DOCK_HEIGHT}
+            onPress={scrollToStep}
+          />
           {children}
           {camino.next === null ? (
             <ThemedText variant="label" style={styles.done}>
@@ -215,7 +237,5 @@ const styles = StyleSheet.create({
   scenery: { position: 'absolute', left: 0, bottom: 0 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: screenGutter },
   cta: { position: 'absolute', left: space.s2, right: space.s2, bottom: space.s2, gap: space.s2 },
-  // Only as wide as its buttons, so the path beside them still takes touches.
-  practice: { alignSelf: 'flex-start', flexDirection: 'row', gap: space.s4 },
   done: { textAlign: 'center' },
 });

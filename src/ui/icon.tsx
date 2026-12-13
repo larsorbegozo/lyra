@@ -23,6 +23,7 @@ const shapes = {
   arrow: { strokes: ['M4 12 H20', 'M14 6 L20 12 L14 18'] },
   chevronLeft: { strokes: ['M14.5 6 L8.5 12 L14.5 18'] },
   chevronRight: { strokes: ['M9.5 6 L15.5 12 L9.5 18'] },
+  chevronUp: { strokes: ['M6 14.5 L12 8.5 L18 14.5'] },
   chevronDown: { strokes: ['M6 9.5 L12 15.5 L18 9.5'] },
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
   // A circled "i": information about what is on the screen.

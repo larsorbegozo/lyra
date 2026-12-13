@@ -37,3 +37,10 @@ export function zoneAt(y: number, boundaries: CaminoLayout['boundaries']): numbe
   const lowest = boundaries[boundaries.length - 1];
   return lowest === undefined ? 0 : lowest.zoneAbove - 1;
 }
+
+/** Where a point at `y` of the content lies from a window `height` tall scrolled to `scrollY`: null when it is in view. Runs on the UI thread. */
+export function directionTo(y: number, scrollY: number, height: number): 'up' | 'down' | null {
+  'worklet';
+  if (y < scrollY) return 'up';
+  return y > scrollY + height ? 'down' : null;
+}

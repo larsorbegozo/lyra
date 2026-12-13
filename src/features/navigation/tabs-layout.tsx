@@ -62,8 +62,7 @@ export function TabsLayout() {
             screenLayout={({ children }) => <FadeOnFocus active={reduceMotion}>{children}</FadeOnFocus>}
           >
             {TABS.map((tab) => (
-              // The Camino scrolls vertically over the whole screen, so a sideways swipe there would steal its scroll.
-              <TopTabs.Screen key={tab.route} name={tab.route} options={{ swipeEnabled: tab.route !== 'index' }} />
+              <TopTabs.Screen key={tab.route} name={tab.route} />
             ))}
           </TopTabs>
           <TabHeader />
