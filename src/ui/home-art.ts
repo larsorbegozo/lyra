@@ -1,7 +1,6 @@
 // The pixel art of Inicio (design/DESIGN.md §14, Pixel-art Inicio). Sizes are each piece's size at 1× on the pack's grid;
 // positions are in assets/home/layout/screen.json.
 import mapStars from '../../assets/home/map/stars.png';
-import valley from '../../assets/home/map/valley.png';
 import navBar from '../../assets/home/navigation/bar.png';
 import navSelected from '../../assets/home/navigation/selected.png';
 import navHome from '../../assets/home/navigation/home.png';
@@ -60,7 +59,6 @@ export const homeArt = {
   settingsWell: art(settingsWell, 36, 36),
   streak: art(streak, 32, 32),
   streakWell: art(streakWell, 64, 29),
-  valley: art(valley, 414, 366),
   mapStars: art(mapStars, 414, 366),
   navBar: art(navBar, 414, 68),
   navSelected: art(navSelected, 76, 56),
