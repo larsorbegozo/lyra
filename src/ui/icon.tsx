@@ -27,7 +27,6 @@ const shapes = {
   chevronDown: { strokes: ['M6 9.5 L12 15.5 L18 9.5'] },
   arrowRight: { strokes: ['M5 12 H19', 'M13 6 L19 12 L13 18'] },
   // A circled "i": information about what is on the screen.
-  info: { strokes: ['M12 3.5 A8.5 8.5 0 1 1 11.99 3.5', 'M12 11 V16.5', 'M12 7.6 L12 7.7'] },
   book: {
     fill: 'M12 6.5 C10 5 7 4.8 4 5.5 V18.5 C7 17.8 10 18 12 19.5 C14 18 17 17.8 20 18.5 V5.5 C17 4.8 14 5 12 6.5 Z',
     strokes: [
@@ -49,10 +48,6 @@ const shapes = {
       'M12 14.5 V19.5',
       'M8.5 19.5 H15.5',
     ],
-  },
-  person: {
-    fill: 'M12 4.5 A3.8 3.8 0 1 1 11.99 4.5 Z M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5 Z',
-    strokes: ['M12 4.5 A3.8 3.8 0 1 1 11.99 4.5', 'M5 19.5 C5 15 8 13.8 12 13.8 C16 13.8 19 15 19 19.5'],
   },
   // Two arrows chasing each other, for Repaso.
   repeat: { strokes: ['M5 11 V10 A4 4 0 0 1 9 6 H18', 'M15 3 L18 6 L15 9', 'M19 13 V14 A4 4 0 0 1 15 18 H6', 'M9 15 L6 18 L9 21'] },
@@ -79,33 +74,11 @@ const shapes = {
       'M4 14.5 L2 16',
     ],
   },
-  // Perfil's rows (design/DESIGN.md §14 Profile): statistics as bars, the reminder as a bell, headphones for the listening
-  // games, a moon for the theme, a note for sounds, a phone for vibration and steps for the level test.
-  chart: { strokes: ['M5.5 19.5 V12.5', 'M12 19.5 V5', 'M18.5 19.5 V9.5'] },
-  bell: {
-    fill: 'M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z',
-    strokes: ['M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z', 'M10 20.5 H14'],
-  },
+  // Headphones for the listening games.
   headphones: {
     fill: 'M4.5 14 H7.5 V19.5 H4.5 Z M16.5 14 H19.5 V19.5 H16.5 Z',
     strokes: ['M4.5 14 V12 A7.5 7.5 0 0 1 19.5 12 V14', 'M4.5 14 H7.5 V19.5 H4.5 Z', 'M16.5 14 H19.5 V19.5 H16.5 Z'],
   },
-  moon: {
-    fill: 'M19 14.5 A8 8 0 1 1 9.5 5 A6.5 6.5 0 0 0 19 14.5 Z',
-    strokes: ['M19 14.5 A8 8 0 1 1 9.5 5 A6.5 6.5 0 0 0 19 14.5 Z'],
-  },
-  note: {
-    strokes: [
-      'M9.5 18 V6.5 L18.5 4.5 V16',
-      'M9.5 18 A2.5 2.5 0 1 1 4.5 18 A2.5 2.5 0 1 1 9.5 18',
-      'M18.5 16 A2.5 2.5 0 1 1 13.5 16 A2.5 2.5 0 1 1 18.5 16',
-    ],
-  },
-  phone: {
-    fill: 'M8 4.5 H16 V19.5 H8 Z',
-    strokes: ['M8 4.5 H16 V19.5 H8 Z', 'M4.5 9 V15', 'M19.5 9 V15'],
-  },
-  steps: { strokes: ['M4 19 H9 V14 H14 V9 H19 V5'] },
   // A picture: its frame, the sun and the hill, for choosing a photo.
   image: {
     fill: 'M4 5.5 H20 V18.5 H4 Z',

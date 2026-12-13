@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSignedInEmail } from '@/features/auth/use-signed-in-email';
 import { Button } from '@/ui/button';
+import { profileArt } from '@/ui/profile-art';
 import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
 import { space, useTheme } from '@/ui/theme';
@@ -23,14 +24,14 @@ export function AccountGroup() {
     <>
       {email !== null ? (
         <RowGroup title={t('profile.sectionAccount')}>
-          <SettingRow icon="person" tone="sky" title={t('profile.account')} note={email} onPress={openAccount} chevron />
+          <SettingRow art={profileArt.account} title={t('profile.account')} note={email} onPress={openAccount} chevron />
         </RowGroup>
       ) : (
         <View style={styles.invitation}>
-          <ThemedText variant="label" color="textMuted" accessibilityRole="header" style={styles.title}>
+          <ThemedText variant="heading" accessibilityRole="header" style={styles.title}>
             {t('profile.sectionAccount')}
           </ThemedText>
-          <View style={[styles.card, { backgroundColor: colors.primarySoft, borderRadius: radius.xl }]}>
+          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.xl }]}>
             <ThemedText variant="heading">{t('profile.accountCta')}</ThemedText>
             <ThemedText variant="body" color="textMuted">
               {t('profile.accountCtaNote')}
@@ -46,5 +47,5 @@ export function AccountGroup() {
 const styles = StyleSheet.create({
   invitation: { gap: space.s2 },
   title: { marginHorizontal: space.s1 },
-  card: { gap: space.s2, padding: space.s4 },
+  card: { gap: space.s2, padding: space.s4, borderWidth: 1 },
 });

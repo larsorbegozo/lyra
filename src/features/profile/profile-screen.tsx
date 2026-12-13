@@ -1,13 +1,15 @@
 import Constants from 'expo-constants';
 import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import forest from '../../../assets/profile/forest.png';
 import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
+import { profileArt } from '@/ui/profile-art';
 import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
@@ -61,7 +63,7 @@ function Profile() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ProfileTopBar top={insets.top} onClose={() => router.back()} />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + space.s6 }}>
+      <ScrollView>
         <ProfileHeader look={look} name={name} since={since} onEdit={() => router.push('/edit-profile')} />
         {/* The header is the screen's own scene, so it stays still; everything under it arrives. */}
         <Arrive index={0}>
@@ -71,8 +73,7 @@ function Profile() {
           <Arrive index={1}>
             <RowGroup>
               <SettingRow
-                icon="chart"
-                tone="sky"
+                art={profileArt.statistics}
                 title={t('profile.stats')}
                 note={t('profile.statsNote')}
                 onPress={open('/stats')}
@@ -92,14 +93,13 @@ function Profile() {
           <Arrive index={5}>
             <RowGroup title={t('profile.sectionMore')}>
               <SettingRow
-                icon="steps"
-                tone="violet"
+                art={profileArt.level}
                 title={t('level.title')}
                 note={t('profile.levelNote')}
                 onPress={open('/level')}
                 chevron
               />
-              <SettingRow icon="info" tone="cocoa" title={t('settings.credits')} onPress={open('/credits')} chevron />
+              <SettingRow art={profileArt.credits} title={t('settings.credits')} onPress={open('/credits')} chevron />
             </RowGroup>
           </Arrive>
           {settings.failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
@@ -107,6 +107,8 @@ function Profile() {
             {t('profile.version', { version: Constants.expoConfig?.version ?? '' })}
           </ThemedText>
         </View>
+        {/* The forest stands on the foot of the page, behind the system bar. */}
+        <Image source={forest} style={styles.forest} />
       </ScrollView>
     </View>
   );
@@ -116,4 +118,5 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   groups: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s5 },
   version: { textAlign: 'center' },
+  forest: { width: '100%', height: undefined, aspectRatio: 390 / 96, marginTop: space.s4 },
 });

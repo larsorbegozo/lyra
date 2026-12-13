@@ -5,12 +5,11 @@ import { THEME_CHOICES } from '@/data/settings-repository';
 import type { Preferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ReminderRows } from '@/features/reminders/reminder-rows';
-import type { IconName } from '@/ui/icon';
+import { profileArt } from '@/ui/profile-art';
 import { RowGroup } from '@/ui/row-group';
 import { SegmentedControl } from '@/ui/segmented-control';
 import { SettingRow } from '@/ui/setting-row';
 import { SwitchRow } from '@/ui/switch-row';
-import type { CategoryColorKey } from '@/ui/theme';
 
 import type { Choices, SettingsChoices } from './use-settings-choices';
 
@@ -22,29 +21,27 @@ const THEME_LABELS = {
 
 interface SwitchSetting {
   name: keyof Preferences;
-  icon: IconName;
-  tone: CategoryColorKey;
+  art: number;
   title: 'settings.listening' | 'settings.sounds' | 'settings.haptics' | 'settings.newWordAudio';
   note: 'settings.listeningNote' | 'settings.soundsNote' | 'settings.hapticsNote' | 'settings.newWordAudioNote';
 }
 
 const STUDY_SWITCHES: readonly SwitchSetting[] = [
-  { name: 'listeningGames', icon: 'headphones', tone: 'violet', title: 'settings.listening', note: 'settings.listeningNote' },
-  { name: 'newWordAudio', icon: 'speaker', tone: 'teal', title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
+  { name: 'listeningGames', art: profileArt.listening, title: 'settings.listening', note: 'settings.listeningNote' },
+  { name: 'newWordAudio', art: profileArt.newWordAudio, title: 'settings.newWordAudio', note: 'settings.newWordAudioNote' },
 ];
 
 const LOOK_SWITCHES: readonly SwitchSetting[] = [
-  { name: 'sounds', icon: 'note', tone: 'lime', title: 'settings.sounds', note: 'settings.soundsNote' },
-  { name: 'haptics', icon: 'phone', tone: 'cocoa', title: 'settings.haptics', note: 'settings.hapticsNote' },
+  { name: 'sounds', art: profileArt.sounds, title: 'settings.sounds', note: 'settings.soundsNote' },
+  { name: 'haptics', art: profileArt.vibration, title: 'settings.haptics', note: 'settings.hapticsNote' },
 ];
 
 function Switches({ list, settings, choices }: { list: readonly SwitchSetting[]; settings: SettingsChoices; choices: Choices }) {
   const { t } = useTranslation();
-  return list.map(({ name, icon, tone, title, note }) => (
+  return list.map(({ name, art, title, note }) => (
     <SwitchRow
       key={name}
-      icon={icon}
-      tone={tone}
+      art={art}
       title={t(title)}
       note={t(note)}
       on={choices.preferences[name]}
@@ -61,8 +58,7 @@ export function StudyGroup({ db, settings }: { db: SqlDatabase; settings: Settin
     <RowGroup title={t('profile.sectionStudy')}>
       {choices !== null && (
         <SettingRow
-          icon="target"
-          tone="amber"
+          art={profileArt.goal}
           title={t('settings.goal')}
           note={t('settings.goalNote')}
           below={
@@ -93,8 +89,7 @@ export function LookGroup({ settings }: { settings: SettingsChoices }) {
   return (
     <RowGroup title={t('profile.sectionLook')}>
       <SettingRow
-        icon="moon"
-        tone="magenta"
+        art={profileArt.theme}
         title={t('settings.theme')}
         note={t('settings.themeNote')}
         below={

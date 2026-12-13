@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import type { AccessibilityState } from 'react-native';
 
-import { Icon } from './icon';
-import type { IconName } from './icon';
-import { IconTile } from './icon-tile';
+import { homeArt } from './home-art';
 import { PressDown } from './press-down';
+import { PROFILE_TILE } from './profile-art';
 import { invisible, space, useTheme } from './theme';
-import type { CategoryColorKey } from './theme';
 import { ThemedText } from './themed-text';
 
 interface SettingRowProps {
-  icon: IconName;
-  /** The tile's category tone. Decoration only. */
-  tone: CategoryColorKey;
+  /** The pixel tile at the start of the row (`profileArt`). Decoration only. */
+  art: number;
   title: string;
   /** One line saying what the setting does. */
   note?: string;
@@ -34,8 +31,7 @@ interface SettingRowProps {
  * At least `listRowMin` tall. A hairline above it separates it from the row before; the group hides the first one.
  */
 export function SettingRow({
-  icon,
-  tone,
+  art,
   title,
   note,
   trailing,
@@ -49,17 +45,18 @@ export function SettingRow({
   const { colors, radius, size } = useTheme();
   const line = (
     <>
-      <IconTile icon={icon} tone={tone} />
+      {/* No `accessibilityLabel`: a screen reader skips it and reads the row's words. */}
+      <Image source={art} style={styles.art} />
       <View style={styles.text}>
         <ThemedText variant="bodyStrong">{title}</ThemedText>
         {note !== undefined && (
-          <ThemedText variant="caption" color="textMuted">
+          <ThemedText variant="label" color="textMuted">
             {note}
           </ThemedText>
         )}
       </View>
       {trailing}
-      {chevron && <Icon name="chevronRight" color={colors.textMuted} />}
+      {chevron && <Image source={homeArt.wordsChevron.source} style={homeArt.wordsChevron} />}
     </>
   );
   return (
@@ -86,6 +83,7 @@ export function SettingRow({
 }
 
 const styles = StyleSheet.create({
+  art: { width: PROFILE_TILE, height: PROFILE_TILE },
   row: { borderTopWidth: StyleSheet.hairlineWidth },
   line: { flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingHorizontal: space.s4, paddingVertical: space.s2 },
   text: { flex: 1 },
