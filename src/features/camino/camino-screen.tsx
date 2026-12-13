@@ -25,7 +25,6 @@ import { CaminoFog, FOG_HEIGHT } from './camino-fog';
 import { CaminoHero, useHeroHeight } from './camino-hero';
 import { layoutCamino, zoneAt } from './camino-layout';
 import { nodePosition } from './camino-geometry';
-import { slotsOf } from './camino-model';
 import type { Camino, CaminoSlice } from './camino-model';
 import { CaminoSliceView } from './camino-slice';
 import { CoursePanel, usePanelBody } from './course-panel';
@@ -36,11 +35,11 @@ import { RepasoButton, useRepasoWords } from './repaso-button';
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
 const startSession = () => router.push('/session');
 const openPart = (part: string) => router.push({ pathname: '/part-done', params: { part } });
-/** The forks already shown on their own in this run of the app: the sheet opens itself once, then only on a tap. */
+/** The forks already shown on their own in this run of the app: the sheet opens itself once, */
 const shownForks = new Set<string>();
-/** A part nearer the learner (lower on screen) paints over the line that reaches up into the part above it. */
+/** A part further up the path paints over the line that reaches up to it from the part below. */
 const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { index: number }) => (
-  <View {...rest} style={[style, { zIndex: index }]} />
+  <View {...rest} style={[style, { zIndex: -index }]} />
 );
 /** List header when there is no fog: room for the last part's stars. */
 const OPEN_HEADER = 56;
@@ -137,7 +136,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
   const nextNodeY =
     nextSlice === undefined
       ? 0
-      : nodePosition(nextSlice.start, slotsOf(nextSlice), nextSlice.tiles.findIndex((tile) => tile.status === 'next'), width).cy;
+      : nodePosition(nextSlice.start, nextSlice.tiles.length, nextSlice.tiles.findIndex((tile) => tile.status === 'next'), width).cy;
   const target = Math.max(0, (layout.offsets[nextIndex] ?? 0) + nextNodeY - (height - DOCK_HEIGHT) / 2);
   const start = layout.offsets.reduce((found, offset, index) => (offset <= target ? index : found), 0);
   // `initialScrollIndex` only renders the right slices; this puts the node at its exact place on the first frame.
@@ -151,7 +150,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   }, [target, reduceMotion]);
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
+    ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} />,
     [width, art, reduceMotion],
   );
   return (

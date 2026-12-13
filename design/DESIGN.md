@@ -534,14 +534,14 @@ word's state or a part's medal (below), never a currency.
 
 **The Camino** is Inicio (§14): a flat winding line of round nodes drawn in Skia, one canvas per part, virtualized. One
 node per step with the group's icon (a clock for a review node): a check badge when done, a padlock ahead, a ring with a
-halo on the next one (still with reduce motion). Each part ends in a stars node. Past the last open zone only a foggy band
+halo on the next one (still with reduce motion). The path carries no text (Lars, 13 December 2026): names are heard by a screen reader and shown when the session starts.
+A part has no node of its own (the stars node was removed, Lars, 13 December 2026). Past the last open zone only a foggy band
 with a lock shows, with no nodes and no names, so the learner never sees the whole road. The lock means "not reached yet",
 never a part a currency opens. **Not verified on the A22:** a long scroll, the change of zone, swiping between tabs.
 
 **The gift of a part** is a `BottomSheet` over Inicio: "¡Parte completada!", the part's name and stars, then, at a
 crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
-The buttons come before the words so they are never below a long list. It opens by itself once and again from the stars
-node.
+The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
 
 **Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
 (§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
@@ -1045,6 +1045,8 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Path:** scrolls **inside** the panel over the valley, one winding Skia line through round pixel nodes: current (amber
   glow and rays), done (check), not reached yet (padlock). 🔒 Nothing locks: the padlock is only the look; tapping any
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
+- **The line** repeats the reference's route every six nodes (`camino-geometry.ts`), drawn by Skia, so it needs no art.
+  A node not reached yet is dimmed (Lars, 13 December 2026: all nodes looked alike).
 - **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it; node names
   sit under the first node of each part, with the group icons drawn by Skia. The pack's sparkles on the line and the
   rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.

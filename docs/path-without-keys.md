@@ -99,8 +99,8 @@ in the pack beyond a zone's name and art. By the pack's numbers, first parts are
 
 ## What the screens show
 
-- **Camino**, which is Inicio (D1; Palabras stays as it is): a flat winding line of round nodes, one per step, with a
-  stars node at the end of each part. A done step has a check, one ahead a padlock, the next one a halo. A completed part
+- **Camino**, which is Inicio (D1; Palabras stays as it is): a flat winding line of round nodes, one per step (the stars node at
+  the end of each part was removed, 13 December 2026). A done step has a check, one ahead a padlock, the next one a halo. A completed part
   opens a sheet (its words, its stars and, at a crossroads, the choice). Repaso and Contrarreloj are two tiles above
   "Empezar" and the card at the top has the zone's steps and today's goal.
 - **Group screen**: no "open a part with a key" button. It shows each part's state, steps and stars.

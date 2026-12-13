@@ -1,8 +1,8 @@
-import { masteryStars, pathState } from '@/core/path';
-import type { PathNode, WordLevels } from '@/core/path';
+import { pathState } from '@/core/path';
+import type { PathNode } from '@/core/path';
 
 // What the Camino draws (docs/path-without-keys.md, "What the screens show"): the path's nodes cut into slices, one per
-// part (its steps and a stars node) or per review node, each with the state of its tiles. Pure, so it is tested without a screen.
+// part (its steps) or per review node, each with the state of its tiles. Pure, so it is tested without a screen.
 
 export type TileStatus = 'done' | 'next' | 'todo';
 
@@ -34,9 +34,6 @@ export interface CaminoSlice {
   number: number;
   /** The learner's placement test showed they knew it: its steps are done and it earns nothing. */
   placed: boolean;
-  completed: boolean;
-  /** Stars on the stars node, only once the part is completed and not placed. */
-  stars: 0 | 1 | 2 | 3;
   /** Whether the next step is one of its tiles. */
   hasNext: boolean;
 }
@@ -54,15 +51,11 @@ export interface Camino {
   zoneProgress: { done: number; total: number }[];
 }
 
-/** Nodes a slice takes along the path: its own, and the stars node after the steps of a part. */
-export const slotsOf = (slice: Pick<CaminoSlice, 'kind' | 'tiles'>): number => slice.tiles.length + (slice.kind === 'part' ? 1 : 0);
-
 export function buildCamino(
   nodes: readonly PathNode[],
   done: ReadonlySet<string>,
   placedPartIds: ReadonlySet<string>,
   parts: ReadonlyMap<string, PartFacts>,
-  levels: WordLevels,
   zoneCount: number,
 ): Camino {
   const { nextNode, completedPartIds, openZoneCount } = pathState(nodes, done);
@@ -78,7 +71,6 @@ export function buildCamino(
   const slices = grouped.map((slice): CaminoSlice => {
     const facts = parts.get(slice.id);
     const tiles = slice.nodes.map((node) => ({ nodeId: node.id, status: statusOf(node) }));
-    const completed = slice.kind === 'part' && completedPartIds.has(slice.id);
     const placed = slice.kind === 'part' && placedPartIds.has(slice.id);
     const built: CaminoSlice = {
       id: slice.id,
@@ -90,11 +82,9 @@ export function buildCamino(
       groupTitle: facts?.groupTitle ?? '',
       number: facts?.number ?? 0,
       placed,
-      completed,
-      stars: completed && !placed && facts ? masteryStars(facts.wordIds, levels) : 0,
       hasNext: tiles.some((tile) => tile.status === 'next'),
     };
-    start += slotsOf(built);
+    start += tiles.length;
     return built;
   });
   const zoneProgress = Array.from({ length: zoneCount }, (_, zone) => {

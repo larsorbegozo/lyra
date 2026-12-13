@@ -1,7 +1,7 @@
 import { ZONE_COUNT, buildPath, doneNodeIds } from '@/core/path';
 
 import { layoutCamino, zoneAt } from './camino-layout';
-import { buildCamino, slotsOf } from './camino-model';
+import { buildCamino } from './camino-model';
 import type { PartFacts } from './camino-model';
 
 const group = (id: string, parts: string[][]) => ({
@@ -16,8 +16,6 @@ const nodes = buildPath(groups);
 const facts = new Map<string, PartFacts>(
   groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, icon: 'book', wordIds: p.wordIds }] as const)),
 );
-const none = new Set<string>();
-const levels = { learned: none, familiar: none, mastered: none };
 /** Every answer in these tests was given at this time; a session began after it, so a review node opens as soon as its parts are taught. */
 const taught = (ids: readonly string[]) => ({
   introducedAt: new Map(ids.map((id) => [id, '2026-01-01T10:00:00.000Z'] as const)),
@@ -26,11 +24,11 @@ const taught = (ids: readonly string[]) => ({
 const build = (introduced: string[], placed: string[] = [], zones = ZONE_COUNT) => {
   const placedIds = new Set(placed);
   const done = doneNodeIds(nodes, { ...taught(introduced), placedPartIds: placedIds });
-  return buildCamino(nodes, done, placedIds, facts, levels, zones);
+  return buildCamino(nodes, done, placedIds, facts, zones);
 };
 
 describe('buildCamino', () => {
-  it('cuts the path into one slice per part and one per review node, with the stars node after a part\'s steps', () => {
+  it('cuts the path into one slice per part and one per review node, one tile per step', () => {
     const camino = build([...words('a', 12), ...words('c', 6)]);
     expect(camino.slices.map((s) => [s.id, s.kind, s.tiles.length])).toEqual([
       ['verbs.1', 'part', 2],
@@ -40,11 +38,10 @@ describe('buildCamino', () => {
       ['food.2', 'part', 1],
       ['review#food.2', 'review', 1],
     ]);
-    expect(camino.slices.map(slotsOf)).toEqual([3, 2, 1, 2, 2, 1]);
   });
 
   it('numbers tiles along the whole path, so the zigzag goes on across slices', () => {
-    expect(build([...words('a', 12), ...words('c', 6)]).slices.map((s) => s.start)).toEqual([0, 3, 5, 6, 8, 10]);
+    expect(build([...words('a', 12), ...words('c', 6)]).slices.map((s) => s.start)).toEqual([0, 2, 3, 4, 5, 6]);
   });
 
   it('marks done tiles, the next one and the rest', () => {
@@ -63,13 +60,9 @@ describe('buildCamino', () => {
     expect(build([...words('a', 12), ...words('c', 6), ...words('b', 6), ...words('d', 6)]).allOpen).toBe(true);
   });
 
-  it('gives stars only to a completed part, never to a placed one', () => {
-    const all = { learned: new Set(words('a', 12)), familiar: new Set(words('a', 12)), mastered: new Set<string>() };
-    const done = doneNodeIds(nodes, { ...taught(words('a', 12)), placedPartIds: none });
-    const [first] = buildCamino(nodes, done, none, facts, all, ZONE_COUNT).slices;
-    expect(first).toMatchObject({ completed: true, stars: 2, placed: false });
-    const placed = buildCamino(nodes, doneNodeIds(nodes, { ...taught([]), placedPartIds: new Set(['verbs.1']) }), new Set(['verbs.1']), facts, all, ZONE_COUNT);
-    expect(placed.slices[0]).toMatchObject({ completed: true, stars: 0, placed: true });
+  it('marks a placed part, whose steps are done', () => {
+    const placed = build([], ['verbs.1']).slices[0];
+    expect(placed).toMatchObject({ placed: true, hasNext: false });
   });
 
   it('carries each part\'s group icon, and counts the parts completed in every zone for the panel', () => {
