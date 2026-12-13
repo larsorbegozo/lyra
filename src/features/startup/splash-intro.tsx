@@ -21,10 +21,7 @@ import { NATIVE_FADE_MS, useAppRevealed } from './splash';
  * in Node, where Skia's native side does not exist. It is made in the first render, before the first frame is drawn.
  */
 let parsed: SkSkottieAnimation | null | undefined;
-// Without the art's own violet square ("BG"): the screen behind her is already that violet, and a second, separate violet
-// showed up as a box around her while the splash faded out (9 December 2026).
-const withoutBackground = () => JSON.stringify({ ...intro, layers: intro.layers.filter((layer) => layer.nm !== 'BG') });
-const introArt = () => (parsed === undefined ? (parsed = Skia.Skottie.Make(withoutBackground())) : parsed);
+const introArt = () => (parsed === undefined ? (parsed = Skia.Skottie.Make(JSON.stringify(intro))) : parsed);
 /** How long the animation lasts, as the art itself says. */
 export const INTRO_MS = (intro.op / intro.fr) * 1000;
 /**
