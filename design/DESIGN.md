@@ -889,7 +889,7 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   light and dark. Top to bottom: a night sky with a moon and two clouds, ending in cream cloud banks; on cream, the
   wordmark between a gold and a violet spark, one line ("Aprende vocabulario, practica todos los días y alcanza tus
   metas."), a solid violet "Empezar" and an outline "Iniciar sesión"; at the foot, violet hills with Lyra resting
-  (`MascotSlot`, pose `resting`) beside a lantern and books. Sky and hills are anchored to the top and bottom, the cream
+  (`MascotSlot` `home`, pose `resting`, which draws her lantern and books). Sky and hills are anchored to the top and bottom, the cream
   between them stretches. The text and buttons scroll when the system font is large. Scenery and Lyra are decoration,
   hidden from a screen reader.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,

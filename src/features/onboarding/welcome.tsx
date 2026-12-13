@@ -21,10 +21,8 @@ const CLOUDS = [
 /** Where the cream cloud banks start, and where the text may start under them. */
 const CREAM_TOP = 111;
 const SKY_HEIGHT = 240;
-/** Where the lantern and the books stand, from the left and from the woodland's foot. */
-const LANTERN = { left: 272, bottom: 34 };
-const BOOKS = { left: 318, bottom: 34 };
-const LYRA = { left: 56, bottom: 18 };
+/** How far above the woodland's foot Lyra lies. */
+const LYRA_BOTTOM = 8;
 
 interface WelcomeProps {
   onStart: () => void;
@@ -82,7 +80,8 @@ function Sky({ scale }: { scale: number }) {
 }
 
 function Hills({ scale }: { scale: number }) {
-  const { woodland, lantern, books } = authArt;
+  const { woodland } = authArt;
+  const { size } = useTheme();
   const width = SKETCH * scale;
   return (
     <View
@@ -92,19 +91,10 @@ function Hills({ scale }: { scale: number }) {
       importantForAccessibility="no-hide-descendants"
     >
       <Image source={woodland.source} style={[styles.art, { width, height: width / woodland.ratio }]} />
-      <View style={[styles.art, { left: LYRA.left * scale, bottom: LYRA.bottom * scale }]}>
-        <MascotSlot size="lg" pose="resting" />
+      {/* The pose draws her grass, lantern and books too. */}
+      <View style={[styles.art, { left: (width - size.mascotHome) / 2, bottom: LYRA_BOTTOM * scale }]}>
+        <MascotSlot size="home" pose="resting" />
       </View>
-      {[
-        { art: lantern, at: LANTERN },
-        { art: books, at: BOOKS },
-      ].map(({ art, at }) => (
-        <Image
-          key={at.left}
-          source={art.source}
-          style={[styles.art, { left: at.left * scale, bottom: at.bottom * scale, width: art.width, height: art.height }]}
-        />
-      ))}
     </View>
   );
 }
