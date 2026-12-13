@@ -34,9 +34,6 @@ export const size = {
   questTile: 52,
   questBorder: 2,
   questSeal: 28,
-  /** One of the three short pills on Lyra's card, one per quest of the day. */
-  lyraPillWidth: 22,
-  lyraPillHeight: 6,
   /** An achievement's medal on Misiones and on its own screen, and the ring of one not yet earned. */
   medalDisc: 64,
   medalDiscLarge: 72,

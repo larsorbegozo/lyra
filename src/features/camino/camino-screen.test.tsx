@@ -17,6 +17,7 @@ jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
     router: { push: jest.fn() },
+    useIsFocused: () => true,
     // Focus is the first render in a test; the app re-runs it every time Inicio comes back into view.
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };

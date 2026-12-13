@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedReaction, useAnimatedScrollHandler, useReducedMotion, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import valley from '../../../assets/video/valley.mp4';
+import valleyStill from '../../../assets/video/valley.png';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ContrarrelojButton, useRunRecord } from '@/features/contrarreloj/home-button';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
@@ -18,6 +20,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
+import { AmbientVideo } from '@/ui/ambient-video';
 import { homeArt } from '@/ui/home-art';
 import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
@@ -162,14 +165,15 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     ({ item }: ListRenderItemInfo<CaminoSlice>) => art === null ? null : <CaminoSliceView slice={item} width={width} art={art} animate={!reduceMotion} onStart={startSession} />,
     [width, art, reduceMotion, startSession],
   );
+  // The video and the stars over it share the map's shape.
+  const valleySize = { width, height: (width * homeArt.mapStars.height) / homeArt.mapStars.width };
   return (
     <View style={[styles.path, { paddingBottom: clearance }]}>
       <CoursePanel zone={zone} parts={camino.zoneProgress[zone] ?? NO_PARTS} today={today}>
         {/* The valley stays put behind the path; above it, the sky carries on in the color of its top row. */}
         <View style={styles.valley} pointerEvents="none">
-          {[homeArt.valley, homeArt.mapStars].map(({ source, height: tall, width: wide }) => (
-            <Image key={source} source={source} style={[styles.scenery, { width, height: (width * tall) / wide }]} />
-          ))}
+          <AmbientVideo source={valley} poster={valleyStill} style={[styles.scenery, valleySize]} />
+          <Image source={homeArt.mapStars.source} style={[styles.scenery, valleySize]} />
         </View>
         {art !== null && (
           <AnimatedList

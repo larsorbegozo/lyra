@@ -15,6 +15,7 @@ jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
     router: { push: jest.fn() },
+    useIsFocused: () => true,
     useScrollToTop: () => {},
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };
@@ -50,7 +51,7 @@ describe('QuestsScreen', () => {
 
   it('opens with Lyra saying how today stands', async () => {
     await show(await installedDatabase());
-    expect(await screen.findByLabelText(/ 0 de 3 hoy$/)).toBeOnTheScreen();
+    expect(await screen.findByText(/Tres misiones para hoy|cielo por llenar|Cuando quieras/)).toBeOnTheScreen();
   });
 
   it('lists the quest of the day first, then the medium one and the easy one', async () => {
