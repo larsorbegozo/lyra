@@ -11,6 +11,7 @@ require('react-native-gesture-handler/jestSetup');
 // accessibility, not pixels, so the drawing primitives Lyra uses render as plain views or nothing.
 jest.mock('@shopify/react-native-skia', () => {
   const { View } = require('react-native');
+  const DECODED = {};
   const Passthrough = ({ children }: { children?: unknown }) => children ?? null;
   return {
     Canvas: View,
@@ -26,6 +27,9 @@ jest.mock('@shopify/react-native-skia', () => {
     BlurMask: () => null,
     ColorMatrix: () => null,
     Skottie: () => null,
+    Image: () => null,
+    // One decoded image for every asset, the same each time, so what waits for art draws.
+    useImage: () => DECODED,
     // No animation in Jest: the mascot falls back to its placeholder star.
     Skia: {
       Skottie: { Make: () => null },

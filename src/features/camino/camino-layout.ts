@@ -30,23 +30,11 @@ export function layoutCamino(slices: readonly CaminoSlice[], header: number): Ca
   return { items, offsets, heights, header, boundaries };
 }
 
-export interface Ramp {
-  inputs: number[];
-  outputs: number[];
-}
-
-/**
- * The input and output of the interpolation that turns the y in the middle of the screen into a (fractional) zone number:
- * each boundary blends over a window on either side of it, never wider than a fifth of the shortest zone, so a zone of one
- * part still gets its own color.
- */
-export function zoneRamp(layout: CaminoLayout): Ramp {
-  const { boundaries, offsets, heights } = layout;
-  const ends = [...boundaries.map((boundary) => boundary.y), (offsets[offsets.length - 1] ?? layout.header) + (heights[heights.length - 1] ?? 0)];
-  const lengths = ends.map((end, index) => end - (index === 0 ? layout.header : ends[index - 1]!));
-  const window = Math.min(100, Math.min(...lengths) / 5);
-  return {
-    inputs: boundaries.flatMap((boundary) => [boundary.y - window, boundary.y + window]),
-    outputs: boundaries.flatMap((boundary) => [boundary.zoneAbove, boundary.zoneAbove - 1]),
-  };
+/** The zone at `y` of the content, for the panel's header. Runs on the UI thread. */
+export function zoneAt(y: number, boundaries: CaminoLayout['boundaries']): number {
+  'worklet';
+  // Zones count up towards the top, so the first boundary below `y` names the zone.
+  for (const boundary of boundaries) if (y < boundary.y) return boundary.zoneAbove;
+  const lowest = boundaries[boundaries.length - 1];
+  return lowest === undefined ? 0 : lowest.zoneAbove - 1;
 }

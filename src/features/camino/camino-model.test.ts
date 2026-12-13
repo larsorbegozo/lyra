@@ -1,6 +1,6 @@
 import { ZONE_COUNT, buildPath, doneNodeIds } from '@/core/path';
 
-import { layoutCamino, zoneRamp } from './camino-layout';
+import { layoutCamino, zoneAt } from './camino-layout';
 import { buildCamino, slotsOf } from './camino-model';
 import type { PartFacts } from './camino-model';
 
@@ -14,7 +14,7 @@ const words = (prefix: string, count: number) => Array.from({ length: count }, (
 const groups = [group('verbs', [words('a', 12), words('b', 6)]), group('food', [words('c', 6), words('d', 6)])];
 const nodes = buildPath(groups);
 const facts = new Map<string, PartFacts>(
-  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, color: 'teal', icon: 'book', wordIds: p.wordIds }] as const)),
+  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, icon: 'book', wordIds: p.wordIds }] as const)),
 );
 const none = new Set<string>();
 const levels = { learned: none, familiar: none, mastered: none };
@@ -79,10 +79,6 @@ describe('buildCamino', () => {
     expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.done, 0)).toBe(1);
     expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.total, 0)).toBe(4);
   });
-
-  it('counts how far each slice lies past the next step', () => {
-    expect(build([]).slices.map((s) => s.ahead)).toEqual([0, 1, 2]);
-  });
 });
 
 describe('layoutCamino', () => {
@@ -93,12 +89,13 @@ describe('layoutCamino', () => {
     expect(layout.offsets[1]).toBe(100 + layout.heights[0]!);
   });
 
-  it('finds the boundary between zones and ramps the zone number over it', () => {
+  it('finds the boundary between zones and names the zone on either side of it', () => {
     const camino = build([...words('a', 12), ...words('c', 6)]);
     const layout = layoutCamino(camino.slices, 0);
     expect(layout.boundaries).toHaveLength(1);
-    const { inputs, outputs } = zoneRamp(layout);
-    expect(outputs).toEqual([1, 0]);
-    expect(inputs[0]).toBeLessThan(inputs[1]!);
+    const { y } = layout.boundaries[0]!;
+    expect(zoneAt(y - 1, layout.boundaries)).toBe(1);
+    expect(zoneAt(y, layout.boundaries)).toBe(0);
+    expect(zoneAt(y, [])).toBe(0);
   });
 });

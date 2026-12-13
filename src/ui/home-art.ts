@@ -2,6 +2,8 @@
 // positions are in assets/home/layout/screen.json.
 import constellation from '../../assets/home/hero/constellation.png';
 import constellationLight from '../../assets/home/effects/constellation-light.png';
+import mapStars from '../../assets/home/map/stars.png';
+import valley from '../../assets/home/map/valley.png';
 import book from '../../assets/home/progress/book.png';
 import cap from '../../assets/home/progress/cap.png';
 import fill from '../../assets/home/progress/fill.png';
@@ -36,6 +38,8 @@ export const homeArt = {
   settingsWell: art(settingsWell, 36, 36),
   streak: art(streak, 32, 32),
   streakWell: art(streakWell, 64, 29),
+  valley: art(valley, 414, 366),
+  mapStars: art(mapStars, 414, 366),
   book: art(book, 36, 36),
   track: art(track, 126, 12),
   fill: art(fill, 122, 10),

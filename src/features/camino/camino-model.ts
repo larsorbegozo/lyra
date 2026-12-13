@@ -16,8 +16,6 @@ export interface PartFacts {
   groupTitle: string;
   /** The part's number inside its group, from 1. */
   number: number;
-  /** The group's color key as the pack names it. */
-  color: string | null;
   /** The group's icon key as the pack names it. */
   icon: string | null;
   wordIds: readonly string[];
@@ -31,7 +29,6 @@ export interface CaminoSlice {
   tiles: CaminoTile[];
   /** Index of the slice's first tile along the whole path, which sets where the zigzag is. */
   start: number;
-  color: string | null;
   icon: string | null;
   groupTitle: string;
   number: number;
@@ -42,8 +39,6 @@ export interface CaminoSlice {
   stars: 0 | 1 | 2 | 3;
   /** Whether the next step is one of its tiles. */
   hasNext: boolean;
-  /** How many slices lie between the next step and this one (0 for the slice with the next step and behind it). */
-  ahead: number;
 }
 
 export interface Camino {
@@ -79,9 +74,8 @@ export function buildCamino(
     if (node.kind === 'step' && last?.kind === 'part' && last.id === node.partId) last.nodes.push(node);
     else grouped.push({ id: node.kind === 'step' ? node.partId : node.id, kind: node.kind === 'step' ? 'part' : 'review', zone: node.zone, nodes: [node] });
   }
-  const nextAt = nextNode === null ? -1 : grouped.findIndex((slice) => slice.nodes.includes(nextNode));
   let start = 0;
-  const slices = grouped.map((slice, index): CaminoSlice => {
+  const slices = grouped.map((slice): CaminoSlice => {
     const facts = parts.get(slice.id);
     const tiles = slice.nodes.map((node) => ({ nodeId: node.id, status: statusOf(node) }));
     const completed = slice.kind === 'part' && completedPartIds.has(slice.id);
@@ -92,7 +86,6 @@ export function buildCamino(
       zone: slice.zone,
       tiles,
       start,
-      color: facts?.color ?? null,
       icon: facts?.icon ?? null,
       groupTitle: facts?.groupTitle ?? '',
       number: facts?.number ?? 0,
@@ -100,7 +93,6 @@ export function buildCamino(
       completed,
       stars: completed && !placed && facts ? masteryStars(facts.wordIds, levels) : 0,
       hasNext: tiles.some((tile) => tile.status === 'next'),
-      ahead: nextAt < 0 ? 0 : Math.max(0, index - nextAt),
     };
     start += slotsOf(built);
     return built;
