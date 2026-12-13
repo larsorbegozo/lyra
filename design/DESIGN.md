@@ -1670,7 +1670,8 @@ one, else on the summary.
 > closing clears them (built, phone check
 > pending). (3) Pixel topic rows: the group's pixel icon on a tile, name, words, the share of
 > its words already learned (past New; Lars, 13 December 2026) with the pixel meter, and a chevron; the tile colors take turns
-> down the list (built, phone check pending). (4) Her bubble's line changes with progress (`lyraLine`): everything learned, else
+> down the list (built, phone check pending). Every row is the same height: a long name shrinks a little on its one line, and a longer one is cut. Behind the
+> list the night is flat (`listSky`), the tab bar's fade included (Lars, 13 December 2026). (4) Her bubble's line changes with progress (`lyraLine`): everything learned, else
 > the topic with a step's words or fewer left, else how many are learned, else "Explora todas las palabras" (copy approved by Lars,
 > 13 December 2026). No gems.
 

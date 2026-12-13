@@ -12,7 +12,7 @@ import { NightHero } from '@/ui/night-hero';
 import type { Piece } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { useTabHeaderHeight } from '@/ui/tab-header-layout';
-import { screenGutter, space } from '@/ui/theme';
+import { nightScene, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { loadPalabras, lyraLine } from './palabras';
@@ -148,7 +148,8 @@ const Separator = () => <View style={styles.separator} />;
 const TopicSeparator = () => <View style={styles.topicSeparator} />;
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
+  // Flat, over the night scene the tabs share: the pack's list has no mountains or pines behind it.
+  screen: { flex: 1, backgroundColor: nightScene.listSky },
   list: { flexGrow: 1, paddingHorizontal: screenGutter },
   separator: { height: space.s3 },
   topicSeparator: { height: space.s2 },
