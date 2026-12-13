@@ -1848,7 +1848,7 @@ removed on 8 December 2026.
 
 ### Profile (from the Home avatar)
 
-#### Pixel-art Perfil (decided by Lars, 13 December 2026; Perfil, Cuenta, Borrar cuenta, Nivel and Créditos built; Estadísticas and the editing sheet pending; phone check pending)
+#### Pixel-art Perfil (decided by Lars, 13 December 2026; built, phone check pending)
 
 Perfil and the screens it opens take the pixel look, from Lars's reference. What the rows do, the states, the data and
 the accessibility rules below stay as they are; only the look changes.

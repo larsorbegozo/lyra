@@ -1,5 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +16,7 @@ import { Button } from '@/ui/button';
 import { FitText } from '@/ui/fit-text';
 import { Icon } from '@/ui/icon';
 import { PressDown } from '@/ui/press-down';
-import { radius, space, useTheme } from '@/ui/theme';
+import { radius, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { TextField } from '@/ui/text-field';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -40,6 +41,16 @@ const label = (t: TFunction, key: AvatarKey) =>
  * at once; nothing is saved until "Guardar", and closing the sheet drops it.
  */
 export function ProfileEditScreen() {
+  // Perfil, under the sheet, gives up its light status bar while the sheet covers it.
+  return (
+    <ThemeProvider scheme="profile">
+      <StatusBar style="light" />
+      <Sheet />
+    </ThemeProvider>
+  );
+}
+
+function Sheet() {
   const { t } = useTranslation();
   const { colors, size } = useTheme();
   const { db } = useDatabase();

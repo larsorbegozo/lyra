@@ -19,6 +19,7 @@ jest.mock('expo-router', () => {
     router: { back: jest.fn() },
     Stack: { Screen: () => null },
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+    useIsFocused: () => true,
   };
 });
 
