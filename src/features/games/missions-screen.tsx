@@ -5,18 +5,29 @@ import Animated, { FadeInDown, ReduceMotion, useReducedMotion } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Completed } from '@/core/quests';
+import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { achievementTitle, questTitle } from '@/features/quests/titles';
 import { Button } from '@/ui/button';
-import { CompletionMedal } from '@/ui/completion-medal';
+import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
 import { ProgressBar } from '@/ui/progress-bar';
-import { duration, radius, screenGutter, space, tabularNumbers, useTheme } from '@/ui/theme';
+import { duration, radius, screenGutter, size, space, tabularNumbers, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-const MEDAL_SIZE = 160;
-/** Each card comes in this long after the one before, once the medal has drawn. */
-const CARD_STEP_MS = 140;
-const CARDS_AFTER_MS = 900;
+/** A card's mark: a trophy or a check that draws itself once. */
+const MARKS = {
+  achievement: {
+    moving: require('../../../assets/motion/trophy.webp'),
+    still: require('../../../assets/motion/still/trophy.png'),
+  },
+  quest: {
+    moving: require('../../../assets/motion/completed.webp'),
+    still: require('../../../assets/motion/still/completed.png'),
+  },
+};
+/** Each card comes in this long after the one before, once the screen has settled. */
+const CARD_STEP_MS = 120;
+const CARDS_AFTER_MS = 500;
 /** How long after its card comes in a daily quest's bar starts to fill. */
 const BAR_AFTER_MS = 450;
 
@@ -26,12 +37,12 @@ export const hasCompleted = (completed: Completed | null): completed is Complete
 
 /**
  * The missions screen (design/DESIGN.md §14, Session results): after a session that completed daily or weekly quests or
- * unlocked achievements, a screen of their own with a medal that draws itself and one card for each. Nothing completed,
+ * unlocked achievements, a screen of their own with Lyra and one card for each, its mark drawing itself. Nothing completed,
  * no screen. A night screen.
  */
 export function MissionsScreen(props: { completed: Completed; onContinue: () => void }) {
   return (
-    <NightScreen seed="missions" fadeIn>
+    <NightScreen seed="missions" fadeIn scenery>
       <MissionsContent {...props} />
     </NightScreen>
   );
@@ -57,21 +68,21 @@ function MissionsContent({ completed, onContinue }: { completed: Completed; onCo
       title: questTitle(t, quest),
       // Only a day's quest shows its bar filling.
       bar: quest.period === 'daily' ? { from: quest.from, target: quest.target } : null,
+      mark: MARKS.quest,
     })),
     ...completed.achievements.map((achievement) => ({
       key: achievement.id,
       kind: t('quests.result.achievement'),
       title: achievementTitle(t, achievement),
       bar: null,
+      mark: MARKS.achievement,
     })),
   ];
 
   return (
       <View style={[styles.screen, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
-          <View style={styles.medal}>
-            <CompletionMedal kind={achievements > 0 ? 'star' : 'check'} size={MEDAL_SIZE} />
-          </View>
+          <MotionSprite {...LYRA_ART.achievement} width={size.mascotLg} style={styles.mascot} />
           <ThemedText variant="title" accessibilityRole="header" style={styles.centered}>
             {heading}
           </ThemedText>
@@ -84,10 +95,15 @@ function MissionsContent({ completed, onContinue }: { completed: Completed; onCo
                 accessible
                 accessibilityLabel={`${card.kind}. ${card.title}`}
               >
-                <ThemedText variant="caption" color="starText">
-                  {card.kind}
-                </ThemedText>
-                <ThemedText variant="bodyStrong">{card.title}</ThemedText>
+                <View style={styles.head}>
+                  <MotionSprite {...card.mark} width={size.iconLg} startAfterMs={CARDS_AFTER_MS + index * CARD_STEP_MS} />
+                  <View style={styles.words}>
+                    <ThemedText variant="caption" color="starText">
+                      {card.kind}
+                    </ThemedText>
+                    <ThemedText variant="bodyStrong">{card.title}</ThemedText>
+                  </View>
+                </View>
                 {card.bar !== null && <DailyBar {...card.bar} delay={CARDS_AFTER_MS + index * CARD_STEP_MS + BAR_AFTER_MS} />}
               </Animated.View>
             ))}
@@ -123,7 +139,10 @@ function DailyBar({ from, target, delay }: { from: number; target: number; delay
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', gap: space.s5, paddingHorizontal: screenGutter },
-  medal: { alignItems: 'center' },
+  // The art leaves the top of its box empty.
+  mascot: { alignSelf: 'center', marginTop: -space.s9 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
+  words: { flex: 1 },
   centered: { textAlign: 'center' },
   cards: { gap: space.s2 },
   card: { gap: space.s1, padding: space.s4, borderWidth: 1, borderRadius: radius.lg },

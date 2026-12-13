@@ -47,7 +47,7 @@ export function WeekStrip({ days, today }: { days: readonly WeekStripDay[]; toda
 
 /** The streak screen's marks: the same flame for every day, dim when the day has no session. */
 function PixelMark({ status, today }: { status: WeekStripDay['status']; today: boolean }) {
-  if (today) return <MotionSprite moving={PIXEL_FLAME} still={PIXEL_FLAME_STILL} size={size.iconMd} />;
+  if (today) return <MotionSprite moving={PIXEL_FLAME} still={PIXEL_FLAME_STILL} width={size.iconMd} />;
   return <Image source={PIXEL_FLAME_STILL} style={[styles.flame, status !== 'counted' && styles.unlit]} />;
 }
 

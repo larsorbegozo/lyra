@@ -22,6 +22,8 @@ interface SessionResultsProps {
   summary: SessionGains | null;
   /** Something to offer under the stats, such as the daily reminder, when no streak screen carried it. */
   offer?: ReactNode;
+  /** The offer is on screen (it decides that itself). */
+  offering?: boolean;
   /** The buttons, pinned under the summary. */
   actions: ReactNode;
 }
@@ -30,7 +32,7 @@ interface SessionResultsProps {
  * The summary of a session (design/DESIGN.md §14, Session results), a night screen: the gain and Lyra's verdict, the
  * stats as cards and the buttons pinned under it. What is zero is left out.
  */
-export function SessionResults({ title, note, answers, summary, offer, actions }: SessionResultsProps) {
+export function SessionResults({ title, note, answers, summary, offer, offering = false, actions }: SessionResultsProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const newWords = summary?.newWords ?? 0;
@@ -43,7 +45,7 @@ export function SessionResults({ title, note, answers, summary, offer, actions }
         : null;
 
   return (
-    <NightScreen seed="results">
+    <NightScreen seed="results" scenery>
       <View style={[styles.screen, { paddingTop: insets.top + space.s6 }]}>
         <ScrollView contentContainerStyle={styles.content}>
           <View>
@@ -58,7 +60,7 @@ export function SessionResults({ title, note, answers, summary, offer, actions }
           </View>
           {/* Centered as one block, so the cards stay right under her line instead of down by the buttons. */}
           <View style={styles.body}>
-            <SessionLyra answers={answers} gain={gain} />
+            <SessionLyra answers={answers} gain={gain} offering={offering} />
             {/* The words that moved up get a card only when the new words took the giant number. */}
             <Stats answers={answers} movedUp={newWords > 0 ? movedUp : 0} />
             {offer}

@@ -7,8 +7,9 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import sceneStill from '../../assets/games/scene.png';
 import scene from '../../assets/video/games.mp4';
 import { AmbientVideo } from './ambient-video';
+import { ResultsScenery } from './results-scenery';
 import { StarField } from './star-field';
-import { duration, ThemeProvider, useTheme } from './theme';
+import { duration, scenerySky, ThemeProvider, useTheme } from './theme';
 
 interface NightScreenProps {
   /** Seeds the star field, so each night screen has its own sky that never moves between visits. */
@@ -20,6 +21,8 @@ interface NightScreenProps {
   fadeIn?: boolean;
   /** A game's screen: the games' look, over Lars's pixel scene instead of the star field (§14). */
   game?: boolean;
+  /** A screen after a session: its mountains, forest and moon instead of the star field (§14). */
+  scenery?: boolean;
   children: ReactNode;
 }
 
@@ -32,10 +35,10 @@ const skyFade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
  * inside renders with the dark palette, over a still star field, with light status bar content while the screen is the
  * one in view. Children bring no background of their own.
  */
-export function NightScreen({ seed, fadeIn = false, game = false, children }: NightScreenProps) {
+export function NightScreen({ seed, fadeIn = false, game = false, scenery = false, children }: NightScreenProps) {
   return (
     <ThemeProvider scheme={game ? 'game' : 'dark'}>
-      <Sky seed={seed} fadeIn={fadeIn} game={game}>
+      <Sky seed={seed} fadeIn={fadeIn} game={game} scenery={scenery}>
         {children}
       </Sky>
     </ThemeProvider>
@@ -46,10 +49,11 @@ interface SkyProps {
   seed: string;
   fadeIn: boolean;
   game: boolean;
+  scenery: boolean;
   children: ReactNode;
 }
 
-function Sky({ seed, fadeIn, game, children }: SkyProps) {
+function Sky({ seed, fadeIn, game, scenery, children }: SkyProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   // A screen covered by another stays mounted, so the light status bar is only asked for while this one is in view.
@@ -57,10 +61,12 @@ function Sky({ seed, fadeIn, game, children }: SkyProps) {
   return (
     <View style={styles.screen}>
       {focused && <StatusBar style="light" />}
-      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: colors.sky }]}>
+      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: scenery ? scenerySky : colors.sky }]}>
         {game ? (
           // As wide as the screen and standing on its bottom edge; a taller screen has more plain sky above it.
           <AmbientVideo source={scene} poster={sceneStill} style={[styles.scene, { width, height: (width * SCENE.height) / SCENE.width }]} />
+        ) : scenery ? (
+          <ResultsScenery />
         ) : (
           <StarField seed={seed} />
         )}

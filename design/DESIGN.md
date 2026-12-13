@@ -551,7 +551,7 @@ never a part a currency opens. **Not verified on the A22:** a long scroll, the c
 
 **The gift of a part** is a `BottomSheet` over Inicio: "¡Parte completada!", the part's name and stars, then, at a
 crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
-The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
+Lyra rests over the title (`2-resting`, 200dp; 13 December 2026). The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
 
 **Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
 (§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
@@ -1628,6 +1628,11 @@ It was a night screen with one star per group, reached from Home. Palabras (§14
 **Up to three screens in a row (decided with Lars, 2 December 2026; sketches "1. Racha" and "2. Resumen"):** the streak,
 the missions and the summary. The first two only come when there is something to say; the last always does.
 
+**The scene (13 December 2026).** The streak, missions and summary screens stand on the motion pack's scene instead of
+the star field (`ResultsScenery`): mountains along the bottom on their own sky color (`scenerySky`), a forest swaying
+over them and the moon at the top right. The mountains are still: their loop (1284×588, 60 frames) is the heaviest. The
+forest and the moon stop as every ambient animation does (§6). Contrarreloj's results keep theirs.
+
 **1. The streak screen.** Only on the **first finished session of a local day** (`DayResult.firstOfDay`: no
 `study_sessions` row of that date before it; onboarding's first session included). Later sessions the same day go
 straight on. A night screen (§2) that fades in over the games:
@@ -1660,14 +1665,14 @@ only the first of the day, since a quest can be completed by a later one. So the
 history, its cards are worked out in the background once per run of the app, from Home or the session, a few answers
 at a time between frames (`warmQuestHistory`), and the calculation reuses them. A night screen:
 
-- A **medal** 160dp (`CompletionMedal`) draws itself once: a gold ring, then a check for quests or a four-pointed gold star
-  when an achievement was unlocked, then a few sparks. With reduce motion it is the finished medal.
+- **Lyra** (`2-achievement`, 200dp) on top. The drawn medal it replaces is gone (13 December 2026).
 - A `title` heading by what was completed: "Misión cumplida" / "Misiones cumplidas", "Logro desbloqueado" / "Logros
   desbloqueados", or "Misiones y logros" when both.
-- One card for each (`surface`, `radiusLg`): its kind in `caption` `starText` ("Misión diaria", "Misión semanal", "Logro")
-  and its title in `bodyStrong`. They come in one after another (140 ms apart, after the medal has drawn). **A day's quest
+- One card for each (`surface`, `radiusLg`): a 32dp mark (a check for a quest, a trophy for an achievement) that draws
+  itself once and stays on its last frame, the kind in `caption` `starText` ("Misión diaria", "Misión semanal", "Logro")
+  and the title in `bodyStrong`. They come in one after another (120 ms apart, after 0.5 s). **A day's quest
   also has its bar** ("15 / 20" with a `ProgressBar`): it shows how far the quest was when the session began and fills to
-  complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
+complete 0.45 s after its card has come in, the count going with it (at once with reduce motion). A week's quest and an
   achievement have no bar. Progress that did not complete anything is not shown here.
 - "Seguir", pinned. Nothing completed, no screen.
 
@@ -1677,11 +1682,11 @@ constellation (2 December 2026): the constellation is not on the results any mor
 or absent (the day's goal is not repeated here, and when reviews come back is not shown):
 
 - The session's name in `label` ("Sesión completa", "Repaso completo"), and a Repaso's practice note under it.
-- **The gain, giant:** "+5" in `giantNumber` with Lyra's head (`MascotSlot` `lg`, `avatar`) just past its lower right corner so she barely covers it,
-  and what it counts right under the number in `heading`: the new words, or the words that moved up when none are new. With neither, she is alone.
+- **Lyra** (13 December 2026), 200dp: `2-reading`, or `2-love` while the reminder is offered under the summary.
+- **The gain, giant**, under her: "+5" in `giantNumber` and what it counts right under it in `heading`: the new words, or
+  the words that moved up when none are new. With neither, she is alone.
 - **Her verdict** as the heading in `display` (gold, `starText`, when every first attempt was right), and one of three
-  lines in quotes. Every first attempt right: "¡Impecable!", surprised. Under 60% right: "¡Buen esfuerzo!", curious, never
-  sad (§10). Anything else: "¡Bien hecho!", celebrating. With fewer than 3 words, flawless and tough are not judged.
+  lines in quotes. Every first attempt right: "¡Impecable!". Under 60% right: "¡Buen esfuerzo!". Anything else: "¡Bien hecho!". She is never sad (§10). With fewer than 3 words, flawless and tough are not judged.
 - **Stat cards** right under her line (the block is centered, not pushed down to the buttons), side by side, one under the other at large text: a name on a band of the card's color and its number.
   "Aciertos" first (`correct`: the share of words right at the first attempt, rounded down, so 100% means none missed;
   asked by Lars, 8 December 2026), then "Subieron" (`familiarText`, only when the new words took the giant number: what it shows is never repeated as a card). The "Llave" card, the line "Why a key has not come" and the card of a key earned left with the keys (10 to 11 December 2026).

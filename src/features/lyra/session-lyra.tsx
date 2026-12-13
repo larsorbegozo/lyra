@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { MascotSlot } from '@/ui/mascot-slot';
-import { space, tabularNumbers } from '@/ui/theme';
+import { MotionSprite } from '@/ui/motion-sprite';
+import { size, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { SESSION_POSE, sessionMoment } from './session-moment';
+import { LYRA_ART } from './lyra-art';
+import { sessionMoment } from './session-moment';
 import type { SessionAnswers } from './session-moment';
 
 const LINES = ['a', 'b', 'c'] as const;
@@ -16,36 +17,33 @@ const NUMBER_SCALE_CAP = 1.2;
 
 interface SessionLyraProps {
   answers: SessionAnswers;
-  /** What the session gained most visibly, drawn big beside her head, or null to show her alone. */
+  /** What the session gained most visibly, drawn big under her, or null to show her alone. */
   gain: { count: number; label: string } | null;
+  /** The reminder is being offered under the summary: she holds a heart instead of her book. */
+  offering: boolean;
 }
 
 /**
- * The top of a session's results (design/DESIGN.md §14, Session results): the gain as a giant number with Lyra's head
- * just past its corner, then her verdict and one of three lines, picked as the screen appears.
+ * The top of a session's results (design/DESIGN.md §14, Session results): Lyra, the gain as a giant number, then her
+ * verdict and one of three lines, picked as the screen appears.
  */
-export function SessionLyra({ answers, gain }: SessionLyraProps) {
+export function SessionLyra({ answers, gain, offering }: SessionLyraProps) {
   const { t, i18n } = useTranslation();
   const [variant] = useState(() => LINES[Math.floor(Math.random() * LINES.length)] ?? 'a');
   const moment = sessionMoment(answers);
-  const mascot = <MascotSlot size="lg" avatar pose={SESSION_POSE[moment]} />;
 
   return (
     <View style={styles.block}>
-      {gain === null ? (
-        mascot
-      ) : (
-        <View style={styles.hero}>
-          {/* The number and what it counts, read as one, with her beside them. */}
-          <View accessible accessibilityLabel={`${gain.count} ${gain.label}`} style={styles.gain}>
-            <ThemedText variant="giantNumber" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={tabularNumbers}>
-              {t('study.gainedHero', { value: new Intl.NumberFormat(i18n.language).format(gain.count) })}
-            </ThemedText>
-            <ThemedText variant="heading" style={[styles.centered, styles.label]}>
-              {gain.label}
-            </ThemedText>
-          </View>
-          <View style={styles.mascot}>{mascot}</View>
+      <MotionSprite {...LYRA_ART[offering ? 'love' : 'reading']} width={size.mascotLg} style={styles.mascot} />
+      {gain !== null && (
+        // The number and what it counts, read as one.
+        <View accessible accessibilityLabel={`${gain.count} ${gain.label}`} style={styles.gain}>
+          <ThemedText variant="giantNumber" maxFontSizeMultiplier={NUMBER_SCALE_CAP} style={tabularNumbers}>
+            {t('study.gainedHero', { value: new Intl.NumberFormat(i18n.language).format(gain.count) })}
+          </ThemedText>
+          <ThemedText variant="heading" style={[styles.centered, styles.label]}>
+            {gain.label}
+          </ThemedText>
         </View>
       )}
       <ThemedText
@@ -66,13 +64,11 @@ export function SessionLyra({ answers, gain }: SessionLyraProps) {
 
 const styles = StyleSheet.create({
   block: { alignSelf: 'stretch', alignItems: 'center', gap: space.s2 },
-  // Beside the number, not placed over the block, so she moves out as the number gets wider. The margins take back the
-  // empty room of her slot around her head.
-  hero: { flexDirection: 'row', justifyContent: 'center' },
-  gain: { flexShrink: 1, alignItems: 'center' },
+  // The art leaves the top of its box empty.
+  mascot: { marginTop: -space.s9 },
+  gain: { alignItems: 'center' },
   // Up under the digits, past the room their line height leaves below them.
   label: { marginTop: -space.s4 },
-  mascot: { marginLeft: -space.s10, marginRight: -space.s9, marginTop: space.s5, marginBottom: -space.s7 },
   centered: { textAlign: 'center' },
   verdict: { marginTop: space.s4 },
 });

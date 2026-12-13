@@ -6,6 +6,7 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { flameLevel } from '@/core/stats';
+import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
 import { MotionSprite } from '@/ui/motion-sprite';
@@ -18,18 +19,6 @@ import { WeekStrip } from '@/ui/week-strip';
 
 import type { DayResult } from './day-result';
 import { ownLine } from './streak-block';
-
-/** Lyra beside the flame: as happy on a restart as on any other day, since no loss is ever shown. */
-const LYRA = {
-  happy: {
-    moving: require('../../../assets/motion/lyra-happy.webp'),
-    still: require('../../../assets/motion/still/lyra-happy.png'),
-  },
-  celebrating: {
-    moving: require('../../../assets/motion/lyra-celebrating.webp'),
-    still: require('../../../assets/motion/still/lyra-celebrating.png'),
-  },
-};
 
 const FLAME_SIZE = 240;
 /** How long the day before shows before today's count pops in. */
@@ -67,7 +56,7 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
   const counted = week.filter((entry) => entry.status === 'counted').map((entry) => format(entry.date, 'long'));
 
   return (
-    <NightScreen seed="streak" fadeIn>
+    <NightScreen seed="streak" fadeIn scenery>
       <View style={[styles.screen, { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + space.s4 }]}>
         <ScrollView contentContainerStyle={styles.content}>
           <View
@@ -81,7 +70,8 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             <View style={styles.hero}>
               <StreakFlame level={flameLevel(streak.days)} burst={streak.kind === 'milestone'} size={FLAME_SIZE} />
               <View style={styles.mascot}>
-                <MotionSprite {...LYRA[streak.kind === 'milestone' ? 'celebrating' : 'happy']} size={size.mascotLg} />
+                {/* As happy on a restart as on any other day, since no loss is ever shown. */}
+                <MotionSprite {...LYRA_ART[streak.kind === 'milestone' ? 'celebrating' : 'happy']} width={size.mascotLg} />
               </View>
             </View>
             <Animated.View style={style}>

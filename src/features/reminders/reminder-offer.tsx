@@ -25,7 +25,7 @@ async function takeOffer(db: SqlDatabase): Promise<boolean> {
 }
 
 /** "¿Te recuerdo cada día?", once, on the session results (design/DESIGN.md §14). */
-export function ReminderOffer({ db }: { db: SqlDatabase }) {
+export function ReminderOffer({ db, onChange }: { db: SqlDatabase; onChange?: (shown: boolean) => void }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   const [shown, setShown] = useState(false);
@@ -33,6 +33,7 @@ export function ReminderOffer({ db }: { db: SqlDatabase }) {
   useEffect(() => {
     takeOffer(db).then(setShown, (error: unknown) => console.error('The reminder could not be offered.', error));
   }, [db]);
+  useEffect(() => onChange?.(shown), [shown, onChange]);
 
   if (!shown) return null;
 

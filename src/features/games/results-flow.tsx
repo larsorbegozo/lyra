@@ -38,6 +38,7 @@ interface ResultsFlowProps {
 export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContinue }: ResultsFlowProps) {
   const { t } = useTranslation();
   const { db } = useDatabase();
+  const [offering, setOffering] = useState(false);
   const [seen, setSeen] = useState({ streak: false, missions: false });
   // One tap per screen: a second, meant for a slow first one, must not land on the next screen's button (usePressGate).
   const gate = usePressGate();
@@ -66,7 +67,8 @@ export function ResultsFlow({ phase, title, moreLabel, onClose, onMore, onContin
         answers={phase.answers}
         summary={phase.summary}
         // The reminder is offered on the streak screen when there was one.
-        offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} />}
+        offer={day !== null && day.firstOfDay !== true && <ReminderOffer db={db} onChange={setOffering} />}
+        offering={offering}
         actions={
           onContinue !== undefined ? (
             <Action>

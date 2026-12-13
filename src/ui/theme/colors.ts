@@ -60,6 +60,9 @@ export const iconViolet = '#6F5CFF';
 /** The sky at the top of the splash art, behind the native splash too (§14 Start-up); `app.json` repeats it. */
 export const splashSky = '#979DF4';
 
+/** The sky at the top of the mountains behind a session's results, so the art has no edge (§14). */
+export const scenerySky = '#201759';
+
 export const lightPalette: Palette = {
   background: '#FAF8F3',
   surface: '#FFFFFF',
