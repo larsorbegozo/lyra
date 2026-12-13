@@ -45,8 +45,11 @@ The mockups are in `design/redesign/` (`inicio`, `palabras`, `misiones`, `ligas`
 ### Inicio (the path)
 - Header, then Lyra with a bubble ("Continúa tu ruta de aprendizaje" in neutral Spanish) and the lantern prop.
 - A panel with the level and its progress ("A1 · Principiante", "7 / 10 lecciones") and a winding path inside it.
-- Nodes: current (glowing ring, pulse), done (check badge), locked (padlock). Each is one lesson; the node's icon is its
-  topic's. Tapping the current node starts its session; a locked node explains in one line why.
+- Nodes: current (glowing ring, pulse), done (check badge), not reached yet (padlock). Each is one lesson; the node's icon
+  is its topic's. Tapping the current node starts its session; the padlock is only a look, tapping still opens the node
+  (13 December 2026).
+- 13 December 2026: the art is pixel-art PNGs, not Skia shapes, and the details are in DESIGN.md §14 (Pixel-art Inicio),
+  which wins over this section.
 - What a "lesson" is and how nodes unlock comes from `docs/path-without-keys.md` (steps of up to 6 new words, a step is
   done when its words are taught, review nodes every two parts). This file only changes how it is drawn.
 - Practice (Lars, 12 December 2026; not in the mockup): **Repaso** and **Contrarreloj** are two compact tiles docked
