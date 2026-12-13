@@ -10,6 +10,9 @@ import welcomeSky from '../../assets/auth/welcome-sky.png';
 import woodland from '../../assets/auth/woodland.png';
 import wordmark from '../../assets/auth/wordmark.png';
 
+/** The width of Lars's sketch: offsets of the scenery are on it and scale with the screen. */
+export const SKETCH_WIDTH = 400;
+
 export const authArt = {
   mail: { source: mail, width: 24, height: 24 },
   wordmark: { source: wordmark, width: 162, height: 91 },

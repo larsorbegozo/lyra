@@ -34,7 +34,7 @@ interface TextFieldProps
  */
 export function TextField({ label, value, onChangeText, error, icon, ...input }: TextFieldProps) {
   const { colors, radius, size, text, raised } = useTheme();
-  // In a game the box is the pack's focused frame: darker, lit at the edge, with bigger type.
+  // In the raised looks (games, welcome, sign-in) the box is a focused frame: darker, lit at the edge, bigger type.
   const game = raised !== null;
   return (
     <View style={styles.field}>

@@ -51,11 +51,6 @@ interface SignInProps {
   title?: string;
 }
 
-/** The form sits straight on the sign-in scene, not on a card. */
-function Form({ children }: { children: ReactNode }) {
-  return <View style={styles.form}>{children}</View>;
-}
-
 function SignIn({ auth, onAccepted, title }: SignInProps) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>({ name: 'email' });
@@ -112,7 +107,7 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
 
   if (step.name === 'email') {
     return (
-      <Form>
+      <View style={styles.form}>
         <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
           {title ?? t('account.emailTitle')}
         </ThemedText>
@@ -145,13 +140,13 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
         />
         <LegalLinks />
         <Button variant="primary" label={busy ? t('account.sending') : t('account.sendCode')} onPress={submitEmail} />
-      </Form>
+      </View>
     );
   }
 
   const address = step.email;
   return (
-    <Form>
+    <View style={styles.form}>
       <ThemedText variant="title" accessibilityRole="header" style={styles.centered}>
         {t('account.codeTitle')}
       </ThemedText>
@@ -187,7 +182,7 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
           setFailure(null);
         }}
       />
-    </Form>
+    </View>
   );
 }
 
@@ -275,7 +270,7 @@ export function AccountScreen() {
     );
   }
   return (
-    <SignInScene closeLabel={t('account.close')} onClose={close}>
+    <SignInScene close={{ label: t('account.close'), onPress: close }}>
       <AccountPanel title={t('account.welcomeBackTitle')} />
       {/* The welcome is right under this screen, with the way in for someone new. */}
       {from === 'welcome' && <Button variant="ghost" label={t('account.startHere')} onPress={close} />}

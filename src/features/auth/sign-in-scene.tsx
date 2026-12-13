@@ -4,26 +4,21 @@ import type { ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import close from '../../../assets/profile/close.png';
-
-import { authArt } from '@/ui/auth-art';
+import { authArt, SKETCH_WIDTH } from '@/ui/auth-art';
+import { AuthClouds } from '@/ui/auth-clouds';
+import { CloseButton } from '@/ui/close-button';
 import { MascotSlot } from '@/ui/mascot-slot';
-import { PressDown } from '@/ui/press-down';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 
-/** The sketch's width; the clouds' offsets are on it and scale with the screen. */
-const SKETCH = 400;
 const CLOUDS = [
   { left: -20, top: 92, width: 150, mirrored: false },
   { left: 230, top: -12, width: 180, mirrored: true },
   { left: 310, top: 194, width: 135, mirrored: true },
 ];
-const CLOSE = 36;
 
 interface SignInSceneProps {
-  /** 🔒 What a screen reader calls the close button. Without `onClose` there is none. */
-  closeLabel?: string;
-  onClose?: () => void;
+  /** The pixel X, where there is somewhere to close to. */
+  close?: { label: string; onPress: () => void };
   children: ReactNode;
 }
 
@@ -42,12 +37,12 @@ export function SignInScene(props: SignInSceneProps) {
   );
 }
 
-function Scene({ closeLabel, onClose, children }: SignInSceneProps) {
-  const { colors, size } = useTheme();
+function Scene({ close, children }: SignInSceneProps) {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const scale = width / SKETCH;
-  const { loginSky, mountains, cloud } = authArt;
+  const scale = width / SKETCH_WIDTH;
+  const { loginSky, mountains } = authArt;
   const mountainsHeight = width / mountains.ratio;
 
   return (
@@ -60,22 +55,7 @@ function Scene({ closeLabel, onClose, children }: SignInSceneProps) {
         importantForAccessibility="no-hide-descendants"
       >
         <Image source={loginSky.source} resizeMode="stretch" style={[styles.art, styles.fill]} />
-        {CLOUDS.map((at) => (
-          <Image
-            key={at.left}
-            source={cloud.source}
-            style={[
-              styles.art,
-              {
-                left: at.left * scale,
-                top: at.top * scale,
-                width: at.width * scale,
-                height: (at.width * scale) / cloud.ratio,
-                transform: [{ scaleX: at.mirrored ? -1 : 1 }],
-              },
-            ]}
-          />
-        ))}
+        <AuthClouds at={CLOUDS} scale={scale} />
         <Image source={mountains.source} style={[styles.art, { bottom: 0, width, height: mountainsHeight }]} />
       </View>
       <ScrollView
@@ -91,16 +71,8 @@ function Scene({ closeLabel, onClose, children }: SignInSceneProps) {
         </View>
         {children}
       </ScrollView>
-      {onClose !== undefined && (
-        <PressDown
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel={closeLabel}
-          style={[styles.close, { top: insets.top + space.s2 }]}
-          surfaceStyle={() => [styles.center, { width: size.touchMin, height: size.touchMin }]}
-        >
-          <Image source={close} style={{ width: CLOSE, height: CLOSE }} />
-        </PressDown>
+      {close !== undefined && (
+        <CloseButton label={close.label} onPress={close.onPress} style={[styles.close, { top: insets.top + space.s2 }]} />
       )}
     </View>
   );
@@ -113,5 +85,4 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter },
   lyra: { alignItems: 'center' },
   close: { position: 'absolute', end: screenGutter },
-  center: { alignItems: 'center', justifyContent: 'center' },
 });
