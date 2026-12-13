@@ -45,6 +45,9 @@ const yes = () => screen.getByRole('button', { name: 'Sí' });
 /** Waits out the start count. */
 const playing = () => screen.findByRole('button', { name: 'Sí' }, { timeout: 5000 });
 
+/** The word Elige entre 4 asks: the header under the one with what to do. */
+const headword = () => screen.getAllByRole('header')[1]!;
+
 describe('ContrarrelojRunScreen', () => {
   beforeEach(() => {
     mockFormat = undefined;
@@ -55,8 +58,8 @@ describe('ContrarrelojRunScreen', () => {
   it('plays Elige entre 4: the first tap answers and the next card follows by itself', async () => {
     mockFormat = 'choose';
     const db = await open(12);
-    await screen.findByRole('header', {}, { timeout: 5000 });
-    const first = screen.getByRole('header').props.children as string;
+    await screen.findByRole('header', { name: 'Elige la traducción.' }, { timeout: 5000 });
+    const first = headword().props.children as string;
     const words = await listAllWords(db);
     const word = words.find((candidate) => shownTerm(candidate) === first)!;
 
@@ -69,7 +72,7 @@ describe('ContrarrelojRunScreen', () => {
       rating: null,
       exerciseType: 'contrarreloj-choose',
     });
-    await waitFor(() => expect(screen.getByRole('header').props.children).not.toBe(first));
+    await waitFor(() => expect(headword().props.children).not.toBe(first));
     await screen.unmount();
   });
 
@@ -121,7 +124,8 @@ describe('ContrarrelojRunScreen', () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     mockFormat = 'choose';
     await open(12);
-    const word = (await screen.findByRole('header', {}, { timeout: 5000 })).props.children as string;
+    await screen.findByRole('header', { name: 'Elige la traducción.' }, { timeout: 5000 });
+    const word = headword().props.children as string;
 
     expect(announce).toHaveBeenCalledWith(word);
     await screen.unmount();

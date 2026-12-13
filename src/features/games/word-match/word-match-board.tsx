@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { giveFeedback } from '@/ui/feedback';
 import { GamePrompt } from '@/ui/game-prompt';
+import type { Emblem } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
 
 import { clock } from '../clock';
@@ -32,7 +33,8 @@ export function WordMatchBoard({
   round: { pairs },
   onAnswer,
   onComplete,
-}: Pick<BoardProps<WordMatchRound>, 'round' | 'onAnswer' | 'onComplete'>) {
+  emblem,
+}: Pick<BoardProps<WordMatchRound>, 'round' | 'onAnswer' | 'onComplete'> & { emblem?: Emblem }) {
   const { t } = useTranslation();
   const [round, setRound] = useState(() => startRound(pairs, clock()));
   const [flash, setFlash] = useState<Flash>(null);
@@ -79,7 +81,7 @@ export function WordMatchBoard({
   // wraps to more lines the columns stay aligned (rows are not pairs; the translations are shuffled).
   return (
     <View style={styles.game}>
-      <GamePrompt text={t('wordMatch.prompt')} />
+      <GamePrompt emblem={emblem} text={t('wordMatch.prompt')} />
       <View style={styles.board}>
         {pairs.map((pair, row) => {
           const translation = round.translationOrder[row];

@@ -2,12 +2,13 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import book from '../../assets/games/book.png';
 import headphones from '../../assets/games/headphones.png';
+import hourglass from '../../assets/games/hourglass.png';
 import { space } from './theme';
 import { ThemedText } from './themed-text';
 
-const emblems = { book, headphones };
+const emblems = { book, headphones, hourglass };
 
-/** Which emblem a game wears: a book for reading, headphones for listening. */
+/** Which emblem a game wears: a book for reading, headphones for listening, an hourglass against the clock. */
 export type Emblem = keyof typeof emblems;
 
 /** What a game asks, under its emblem (design/DESIGN.md §14, Pixel look of the games). */

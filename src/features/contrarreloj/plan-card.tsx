@@ -41,6 +41,6 @@ export const planCard: Record<RunFormatId, (context: CardContext) => Card> = {
     // Never two tiles that read alike: the round stops before one, which also keeps a word from being on it twice.
     const size = wordMatchRoundSize(next, { fontScale, allWords: others });
     const round = planWordMatchRound(next.slice(0, size), others);
-    return { size, render: (props) => <WordMatchBoard round={round} {...props} /> };
+    return { size, render: (props) => <WordMatchBoard emblem="hourglass" round={round} {...props} /> };
   },
 };

@@ -1159,7 +1159,7 @@ reduce motion both are a `durationFast` fade. The "Continuar" bar of a new word 
 - Layout: `SessionHeader` at the top, the game in the middle, the answer area within thumb reach at the bottom,
   `FeedbackSheet` after each answer.
 
-### Pixel look of the games (decided by Lars, 13 December 2026; shared pieces and Elige el significado built, phone check pending)
+### Pixel look of the games (decided by Lars, 13 December 2026; built, phone check pending)
 
 Targets: `design/redesign/games/01–14` (a 390 × 844 canvas), as close as possible. Art in `assets/games/`, a trimmed copy
 of Lars's pack (`Lyra-Minigames`), copied in by the pull request that first draws each piece. Only the look changes: what
@@ -1502,16 +1502,16 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
   record for that clock and format ("Récord: 34" in tabular figures, or "Sin récord" before the first run).
 - "Jugar" (`primary`). The last clock and format chosen are remembered on the phone (a local setting, not synced).
 
-**The run.** A paper or dark screen like any game (it follows the theme), with:
+**The run.** A night screen like any game (Pixel look of the games), its cards asking under the hourglass, with:
 
 - **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a 160 ms fade with reduce
   motion). The words are planned during it, so the first one appears with no wait.
-- **The clock:** a thin bar across the top that drains on the UI thread, with the seconds left beside it in tabular
-  figures, both in `primary`. In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
+- **The clock:** a thin bar across the top that drains on the UI thread, with a timer icon and the seconds left beside
+  it in tabular figures, both in amber (`starText`). In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
   soft pulse a second (none with reduce motion). No new color: `correct`, `wrong` and `hint` stay reserved for answers
   (§2). No ticking sound and no vibration per second. On the Recarga clock, time won or lost shows as a small "+2" or "−3" that
   floats from the bar and fades (`durationFast`; shown at once and faded with reduce motion).
-- **The score:** right answers so far, top right in `title` with tabular figures. A run of right answers shows a small
+- **The score:** right answers so far, top right beside a trophy, in `title` with tabular figures. A run of right answers shows a small
   combo count under it ("×5") that pops at 5, 10 and 20; it is a feeling only and never changes the score.
 - **A close button** (top left, labelled "Terminar"): ends the run at once and shows its results. Leaving the app (the
   home button, a call, the screen going off) also ends the run at that moment; coming back shows its results. A run is
