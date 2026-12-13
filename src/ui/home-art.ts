@@ -35,6 +35,7 @@ import tileOrange from '../../assets/words/tile-orange.png';
 import tilePink from '../../assets/words/tile-pink.png';
 import tilePurple from '../../assets/words/tile-purple.png';
 import wordsSearch from '../../assets/words/search.png';
+import stopwatch from '../../assets/home/stopwatch.png';
 
 /** The width of the pack's layout grid: a screen scales every piece by its own width over this. */
 export const GRID_WIDTH = 428;
@@ -53,6 +54,7 @@ export const homeArt = {
   constellation: art(constellation, 72, 74),
   speech: art(speech, 184, 70),
   wordsSearch: art(wordsSearch, 32, 32),
+  stopwatch: art(stopwatch, 24, 24),
   wordsRow: art(wordsRow, 408, 68),
   wordsChevron: art(wordsChevron, 12, 16),
   /** The tiles behind the topics' icons, in the order the rows take them. */
