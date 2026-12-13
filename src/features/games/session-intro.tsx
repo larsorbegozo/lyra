@@ -31,7 +31,7 @@ export function SessionIntro({ icon, name, number, onDone }: SessionIntroInfo & 
         accessibilityLabel={part === null ? name : `${name}, ${part}`}
       >
         <Animated.View entering={fade} style={styles.block}>
-          <Icon icon={icon} />
+          <Icon icon={icon} review={number === undefined} />
           <ThemedText variant="title" style={styles.text}>
             {name}
           </ThemedText>
@@ -47,11 +47,12 @@ export function SessionIntro({ icon, name, number, onDone }: SessionIntroInfo & 
 }
 
 // Its own component, so it reads the night screen's colors.
-function Icon({ icon }: { icon: string }) {
+function Icon({ icon, review }: { icon: string; review: boolean }) {
   const { colors } = useTheme();
-  return <GroupIcon name={icon} color={colors.starlight} size={ICON} />;
+  return <GroupIcon name={icon} color={colors.starlight} size={ICON} drawn={review} />;
 }
 
+/** Twice the art's size, so its pixels stay square. */
 const ICON = 96;
 
 const styles = StyleSheet.create({

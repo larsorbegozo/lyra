@@ -536,6 +536,8 @@ word's state or a part's medal (below), never a currency.
 node per step with the group's icon (a clock for a review node): a check badge when done, a padlock ahead, a ring with a
 halo on the next one (still with reduce motion). The path carries no text (Lars, 13 December 2026): names are heard by a screen reader and shown when the session starts.
 Tapping the current node opens on the group's icon, name and part for 1.4 s (a tap skips it), then the session.
+Each group's icon on the path and in that intro is Lars's pixel art (`assets/home/topics/`, named by the pack's icon key;
+made by Lars with ChatGPT, 13 December 2026). Palabras and the group screen show the same art (faded for a group not started). A review node keeps the drawn clock.
 A part has no node of its own (the stars node was removed, Lars, 13 December 2026). Past the last open zone only a foggy band
 with a lock shows, with no nodes and no names, so the learner never sees the whole road. The lock means "not reached yet",
 never a part a currency opens. **Not verified on the A22:** a long scroll, the change of zone, swiping between tabs.
@@ -1048,8 +1050,7 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
 - **The line** repeats the reference's route every six nodes (`camino-geometry.ts`), drawn by Skia, so it needs no art.
   A node not reached yet is dimmed (Lars, 13 December 2026: all nodes looked alike).
-- **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it; node names
-  sit under the first node of each part, with the group icons drawn by Skia. The pack's sparkles on the line and the
+- **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it. The pack's sparkles on the line and the
   rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.
 - **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
   become two icon buttons (48dp, labelled) in a corner of the screen.

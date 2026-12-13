@@ -1,6 +1,8 @@
 import { Canvas, Group, Path } from '@shopify/react-native-skia';
+import { Image } from 'react-native';
 
 import { size as sizes } from './theme';
+import { topicArt } from './topic-art';
 
 const circle = (x: number, y: number, r: number) =>
   `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
@@ -68,18 +70,29 @@ export function GroupIconShape({
   );
 }
 
-/** A group's decorative icon, solid or as an outline. The tile around it carries the label. */
+/** How much of the art shows for a group not started yet. */
+const UNSTARTED = 0.45;
+
+/**
+ * A group's decorative icon: its pixel art, or the drawn shape for an icon without art, in `color`. `outline` marks a group
+ * not started. The tile around it carries the label.
+ */
 export function GroupIcon({
   name,
   color,
   outline = false,
   size: side = sizes.groupIcon,
+  drawn = false,
 }: {
   name: string | null;
   color: string;
   outline?: boolean;
   size?: number;
+  /** The drawn shape even when the icon has art: a review of the path wears the clock the path draws. */
+  drawn?: boolean;
 }) {
+  const art = drawn ? null : topicArt(name);
+  if (art !== null) return <Image source={art} style={{ width: side, height: side, opacity: outline ? UNSTARTED : 1 }} />;
   return (
     <Canvas
       style={{ width: side, height: side }}
