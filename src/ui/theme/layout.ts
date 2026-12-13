@@ -56,7 +56,6 @@ export const size = {
   /** How far the middle of the band's bottom edge dips below its sides, on Palabras. */
   bandCurve: 20,
   /** A language's flag on Inicio's language switch, and in a row of the language menu (design/DESIGN.md §14). */
-  flagSm: 28,
   flagLg: 40,
   /** The avatar on Inicio's profile button, in the editing sheet's grid, and at the top of Perfil (design/DESIGN.md §14 Profile). */
   avatarSm: 36,

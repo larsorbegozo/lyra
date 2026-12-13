@@ -114,10 +114,10 @@ function Empty({ failed }: { failed: boolean }) {
 /** `children` are docked over the bottom of the path, above its main button. */
 function PathView({ camino, today, children }: { camino: Camino; today: Today | null; children: ReactNode }) {
   const { t } = useTranslation();
-  const window = useWindowDimensions();
-  const { width } = window;
+  const viewport = useWindowDimensions();
+  const { width } = viewport;
   // The path lives under the hero, so its height is what the hero leaves.
-  const height = window.height - useHeroHeight();
+  const height = viewport.height - useHeroHeight();
   const clearance = useTabBarClearance();
   const reduceMotion = useReducedMotion();
   const list = useRef<FlatList<CaminoSlice>>(null);

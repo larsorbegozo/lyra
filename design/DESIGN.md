@@ -1062,13 +1062,10 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 How the learner sees which language they are learning and changes it. Today there is one pack, so the menu shows it and
 the languages still to come; choosing another language arrives with the second pair (Building it, below).
 
-**The switch on Inicio.** Top left of the header, on the night band: a chip with the **flag** of the language being learned
-and a small chevron pointing down. No language code and no name beside the flag (Lars: they make the header busy). The
-chip is drawn like the header's quiet chips (`StreakChip` with `quiet`), at least 48dp in both directions
-(🔒 `touchMin`), the flag 28×20dp with `radiusSm` corners. The streak and the avatar stay on the right of the
-same row; "Lyra" and the tagline move to the line under it.
+**The switch in the tabs' header** (Lars, 13 December 2026; it replaced the flag chip): the learner's name with a small
+pixel chevron beside the avatar, at least 48dp tall (🔒 `touchMin`). No flag or language name in the header.
 
-- A screen reader hears one button: "Idioma: inglés. Toca para cambiar de idioma." The flag is decoration; the name
+- A screen reader hears one button: "Idioma: inglés. Toca para cambiar de idioma." The chevron is decoration; the name
   comes from the language's code (`languages.<code>`), never from the flag.
 - Press: the press-down (§4) and the selection haptic, then the sheet opens.
 

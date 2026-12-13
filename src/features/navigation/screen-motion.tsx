@@ -15,6 +15,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
+import { homeArt } from '@/ui/home-art';
 import { TAB_HEADER_ROW } from '@/ui/tab-header-layout';
 import { duration, ease, screenGutter, useTheme } from '@/ui/theme';
 
@@ -136,8 +137,7 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
 function useAvatarPoint(): [number, number, number] {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { size } = useTheme();
-  const inset = screenGutter + size.avatarSm / 2;
+  const inset = screenGutter + homeArt.avatarRim.width / 2;
   return [I18nManager.isRTL ? width - inset : inset, insets.top + TAB_HEADER_ROW / 2, 0];
 }
 
