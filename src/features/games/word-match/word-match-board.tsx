@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { giveFeedback } from '@/ui/feedback';
+import { GamePrompt } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
 
 import { clock } from '../clock';
 import type { BoardProps } from '../game';
@@ -79,7 +79,7 @@ export function WordMatchBoard({
   // wraps to more lines the columns stay aligned (rows are not pairs; the translations are shuffled).
   return (
     <View style={styles.game}>
-      <ThemedText variant="heading">{t('wordMatch.prompt')}</ThemedText>
+      <GamePrompt text={t('wordMatch.prompt')} />
       <View style={styles.board}>
         {pairs.map((pair, row) => {
           const translation = round.translationOrder[row];
@@ -106,7 +106,7 @@ export function WordMatchBoard({
 }
 
 const styles = StyleSheet.create({
-  game: { gap: space.s4 },
-  board: { gap: space.s3 },
+  game: { gap: space.s6 },
+  board: { gap: space.s4 },
   row: { flexDirection: 'row', gap: space.s3 },
 });
