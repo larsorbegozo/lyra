@@ -8,16 +8,17 @@ import { useTabLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { homeArt } from '@/ui/home-art';
+import { PixelPanel } from '@/ui/pixel-panel';
 import { NightHero } from '@/ui/night-hero';
 import type { Piece } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { useTabHeaderHeight } from '@/ui/tab-header-layout';
-import { nightScene, screenGutter, space } from '@/ui/theme';
+import { nightScene, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { loadPalabras, lyraLine } from './palabras';
 import type { GroupTile, LyraLine } from './palabras';
-import { PalabrasTop } from './palabras-top';
+import { PalabrasSearch, PalabrasTitle } from './palabras-top';
 import { TopicRow } from './topic-row';
 import { filterEntries } from './word-entries';
 import type { StateFilter, WordEntry } from './word-entries';
@@ -26,7 +27,7 @@ import { WordRow } from './word-row';
 const FILTERS: readonly StateFilter[] = ['all', ...WORD_STATES];
 
 /** Where Lyra lies on her meadow (the pose brings her books and lantern) and her bubble, on the pack's grid. */
-const LYRA = { center: 120, feet: 210 };
+const LYRA = { center: 120, feet: 202 };
 // Inicio's bubble, a little narrower so it stops short of the constellation; a long topic name grows it upward.
 const BUBBLE: Piece = { art: { ...homeArt.speech, width: 160 }, x: 166, y: 66 };
 
@@ -89,53 +90,56 @@ export function WordsScreen() {
 
   return (
     <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
-      {!listing && <NightHero ground={nightScene.listSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
-      {/* Outside the list, so rows pass under it and never under Lyra, and the search keeps its focus. */}
-      <PalabrasTop
-        searchShown={searchShown}
-        onToggleSearch={toggleSearch}
-        search={search}
-        onSearch={setSearch}
-        filter={filter}
-        onFilter={setFilter}
-        filterOptions={FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }))}
-        filtersShown={filtersShown}
-        onToggleFilters={() => setFiltersShown((value) => !value)}
-        filterLabel={filterLabel}
-      />
-      <FlatList
-        ref={list}
-        data={items}
-        keyExtractor={keyOf}
-        renderItem={({ item, index }) =>
-          item.kind === 'topic' ? <TopicRow tile={item.tile} index={index} /> : <WordRow entry={item.entry} group={item.group} />
-        }
-        ItemSeparatorComponent={listing ? Separator : TopicSeparator}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        contentContainerStyle={[styles.list, { paddingBottom: clearance }]}
-        ListFooterComponent={
-          closedMatches ? (
-            <ThemedText variant="body" color="textMuted" style={styles.footer}>
-              {t('words.closedMatches')}
-            </ThemedText>
-          ) : undefined
-        }
-        ListEmptyComponent={
-          palabras === null ? (
-            <ThemedText variant="body" color={loaded.status === 'failed' ? 'text' : 'textMuted'}>
-              {loaded.status === 'failed' ? t('words.failed') : t('words.loading')}
-            </ThemedText>
-          ) : (
-            <View style={styles.empty}>
-              <ThemedText variant="body" color="textMuted">
-                {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
-              </ThemedText>
-              {palabras.entries.length > 0 && <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />}
-            </View>
-          )
-        }
-      />
+      {!listing && <NightHero ground={nightScene.flatSky} pose="reading" line={t(`words.lyra.${line.key}`, line)} lyra={LYRA} bubble={BUBBLE} />}
+      <View style={[styles.panel, { paddingBottom: clearance }]}>
+        <PixelPanel header={<PalabrasTitle searchShown={searchShown} onToggleSearch={toggleSearch} />}>
+          {searchShown && (
+            <PalabrasSearch
+              search={search}
+              onSearch={setSearch}
+              filter={filter}
+              onFilter={setFilter}
+              filterOptions={FILTERS.map((value) => ({ value, label: t(`words.filter.${value}`) }))}
+              filtersShown={filtersShown}
+              onToggleFilters={() => setFiltersShown((value) => !value)}
+              filterLabel={filterLabel}
+            />
+          )}
+          <FlatList
+            ref={list}
+            data={items}
+            keyExtractor={keyOf}
+            renderItem={({ item, index }) =>
+              item.kind === 'topic' ? <TopicRow tile={item.tile} index={index} /> : <WordRow entry={item.entry} group={item.group} />
+            }
+            ItemSeparatorComponent={listing ? Separator : TopicSeparator}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+            contentContainerStyle={styles.list}
+            ListFooterComponent={
+              closedMatches ? (
+                <ThemedText variant="body" color="textMuted" style={styles.footer}>
+                  {t('words.closedMatches')}
+                </ThemedText>
+              ) : undefined
+            }
+            ListEmptyComponent={
+              palabras === null ? (
+                <ThemedText variant="body" color={loaded.status === 'failed' ? 'text' : 'textMuted'}>
+                  {loaded.status === 'failed' ? t('words.failed') : t('words.loading')}
+                </ThemedText>
+              ) : (
+                <View style={styles.empty}>
+                  <ThemedText variant="body" color="textMuted">
+                    {palabras.entries.length === 0 ? t('words.none') : t('words.noMatch')}
+                  </ThemedText>
+                  {palabras.entries.length > 0 && <Button variant="secondary" label={t('words.clear')} onPress={clearFilters} />}
+                </View>
+              )
+            }
+          />
+        </PixelPanel>
+      </View>
     </View>
   );
 }
@@ -145,8 +149,9 @@ const TopicSeparator = () => <View style={styles.topicSeparator} />;
 
 const styles = StyleSheet.create({
   // Flat, over the night scene the tabs share: the pack's list has no mountains or pines behind it.
-  screen: { flex: 1, backgroundColor: nightScene.listSky },
-  list: { flexGrow: 1, paddingHorizontal: screenGutter },
+  screen: { flex: 1, backgroundColor: nightScene.flatSky },
+  panel: { flex: 1 },
+  list: { flexGrow: 1, padding: space.s3 },
   separator: { height: space.s3 },
   topicSeparator: { height: space.s2 },
   footer: { paddingVertical: space.s4 },

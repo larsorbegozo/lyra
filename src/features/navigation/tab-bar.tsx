@@ -50,14 +50,16 @@ function useKeyboardUp(): boolean {
   return up;
 }
 
+const FLAT_SKY_TABS: readonly string[] = ['index', 'words'];
+
 /** The floating pixel bar (design/DESIGN.md §13). It steps out of the way while the keyboard is up. */
 export function TabBar(props: TabBarProps) {
   const typing = useKeyboardUp();
   if (typing) return null;
   return (
     <>
-      {/* Palabras lies on its own flat night, so the page fades into that there. */}
-      <Fade bottomInset={props.bottomInset} into={props.current === 'words' ? nightScene.listSky : undefined} />
+      {/* Inicio and Palabras lie on a flat night of their own, so the page fades into that there. */}
+      <Fade bottomInset={props.bottomInset} into={FLAT_SKY_TABS.includes(props.current) ? nightScene.flatSky : undefined} />
       <Bar {...props} />
     </>
   );

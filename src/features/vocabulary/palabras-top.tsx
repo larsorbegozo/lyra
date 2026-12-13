@@ -8,7 +8,7 @@ import { homeArt } from '@/ui/home-art';
 import { IconButton } from '@/ui/icon-button';
 import { PixelButton } from '@/ui/pixel-button';
 import { SearchField } from '@/ui/search-field';
-import { duration, exitDurationShare, screenGutter, space, useTheme } from '@/ui/theme';
+import { duration, exitDurationShare, space, useTheme } from '@/ui/theme';
 
 import type { StateFilter } from './word-entries';
 
@@ -16,10 +16,36 @@ import type { StateFilter } from './word-entries';
 const chipsIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.System);
 const chipsOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.System);
 
-interface PalabrasTopProps {
+interface PalabrasTitleProps {
   /** The search and the state filter are out, behind the magnifier. */
   searchShown: boolean;
   onToggleSearch: () => void;
+}
+
+/** The header of Palabras' panel: the title and the magnifier that opens the search and the state filter. */
+export function PalabrasTitle({ searchShown, onToggleSearch }: PalabrasTitleProps) {
+  const { t } = useTranslation();
+  const { text } = useTheme();
+  const { book, wordsSearch } = homeArt;
+  return (
+    <View style={styles.titleRow}>
+      <Image source={book.source} style={{ width: book.width, height: book.height }} />
+      <View style={styles.title}>
+        <FitText variant="title" accessibilityRole="header" style={{ fontFamily: text.panelTitle.fontFamily }}>
+          {t('words.title')}
+        </FitText>
+      </View>
+      <PixelButton
+        icon={wordsSearch}
+        accessibilityLabel={searchShown ? t('words.closeSearch') : t('words.openSearch')}
+        accessibilityState={{ expanded: searchShown }}
+        onPress={onToggleSearch}
+      />
+    </View>
+  );
+}
+
+interface PalabrasSearchProps {
   search: string;
   onSearch: (text: string) => void;
   filter: StateFilter;
@@ -31,45 +57,26 @@ interface PalabrasTopProps {
 }
 
 /**
- * The top of Palabras (design/REDESIGN-2026-12.md): the title and the magnifier that
- * opens the search and the state filter. It stays put above the list, so the search keeps its focus while the list under it
+ * The search and the state filter, above the list and outside it, so the search keeps its focus while the list under it
  * changes from topics to words.
  */
-export function PalabrasTop(props: PalabrasTopProps) {
+export function PalabrasSearch(props: PalabrasSearchProps) {
   const { t } = useTranslation();
-  const { text } = useTheme();
-  const { filter, filtersShown, searchShown } = props;
-  const { book, wordsSearch } = homeArt;
+  const { filter, filtersShown } = props;
   return (
-    <View style={styles.top}>
-      <View style={styles.titleRow}>
-        <Image source={book.source} style={{ width: book.width, height: book.height }} />
-        <View style={styles.title}>
-          <FitText variant="title" accessibilityRole="header" style={{ fontFamily: text.panelTitle.fontFamily }}>
-            {t('words.title')}
-          </FitText>
+    <Animated.View entering={chipsIn} exiting={chipsOut} style={styles.top}>
+      <View style={styles.searchRow}>
+        <View style={styles.search}>
+          <SearchField autoFocus value={props.search} onChangeText={props.onSearch} placeholder={t('words.search')} />
         </View>
-        <PixelButton
-          icon={wordsSearch}
-          accessibilityLabel={searchShown ? t('words.closeSearch') : t('words.openSearch')}
-          accessibilityState={{ expanded: searchShown }}
-          onPress={props.onToggleSearch}
+        <IconButton
+          icon="filter"
+          accessibilityLabel={props.filterLabel}
+          active={filtersShown || filter !== 'all'}
+          filled={filter !== 'all'}
+          onPress={props.onToggleFilters}
         />
       </View>
-      {searchShown && (
-        <Animated.View entering={chipsIn} exiting={chipsOut} style={styles.searchRow}>
-          <View style={styles.search}>
-            <SearchField autoFocus value={props.search} onChangeText={props.onSearch} placeholder={t('words.search')} />
-          </View>
-          <IconButton
-            icon="filter"
-            accessibilityLabel={props.filterLabel}
-            active={filtersShown || filter !== 'all'}
-            filled={filter !== 'all'}
-            onPress={props.onToggleFilters}
-          />
-        </Animated.View>
-      )}
       {filtersShown && (
         <Animated.View entering={chipsIn} exiting={chipsOut}>
           <FilterChips
@@ -80,13 +87,13 @@ export function PalabrasTop(props: PalabrasTopProps) {
           />
         </Animated.View>
       )}
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  top: { gap: space.s4, paddingTop: space.s3, paddingBottom: space.s3, paddingHorizontal: screenGutter },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  titleRow: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingHorizontal: space.s4 },
+  top: { gap: space.s3, paddingTop: space.s3, paddingHorizontal: space.s3 },
   title: { flex: 1 },
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   search: { flex: 1 },
