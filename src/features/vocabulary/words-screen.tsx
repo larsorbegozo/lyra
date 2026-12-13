@@ -84,7 +84,6 @@ export function WordsScreen() {
     }
     setSearchShown(!searchShown);
   };
-  const heroHidden = listing || searchShown;
 
   const top = (
     <PalabrasTop
@@ -103,8 +102,8 @@ export function WordsScreen() {
   );
 
   return (
-    <View style={[styles.screen, heroHidden && { paddingTop: headerHeight }]}>
-      {!heroHidden && <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />}
+    <View style={[styles.screen, listing && { paddingTop: headerHeight }]}>
+      {!listing && <NightHero pose="reading" line={t('words.lyra')} lyra={LYRA} bubble={BUBBLE} />}
       <FlatList
         ref={list}
         data={items}
