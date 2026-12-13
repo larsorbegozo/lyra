@@ -192,7 +192,8 @@ Sizes are sp and scale with the system font size (🔒 never `allowFontScaling={
 | `label` | Figtree 600 | 14 / 20 | Buttons, chips |
 | `caption` | Figtree 400 | 12 / 16 | Metadata. 12sp is the smallest text in the app |
 | `tabLabel` | Figtree 600 | 12 / 16 | Tab bar labels only (§13) |
-| `speech` | Nunito 700 | 14 / 18 | Lyra's bubble on Inicio (§14) |
+| `speech` | Nunito 700 | 14 / 18 | Lyra's bubble and the course panel's small lines on Inicio (§14) |
+| `panelTitle` | Nunito 700 | 16 / 22 | The zone's name on the course panel (§14) |
 
 - **Long words never truncate.** `wordHero` shrinks step by step down to 28sp, then wraps (hyphenation off: a word is
   broken only where the language allows). Answer tiles wrap to 3 lines; while the text needs more, or a word is wider
@@ -1038,7 +1039,7 @@ Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "
 - **No loss on Inicio:** a broken streak shows "0" with the unlit flame, no message. Losing a streak is only ever
   mentioned on the results of the next finished session, and then kindly (§8).
 
-#### Pixel-art Inicio (decided by Lars, 13 December 2026; header and scene built, phone check pending)
+#### Pixel-art Inicio (decided by Lars, 13 December 2026; header, scene and course panel built, phone check pending)
 
 Target: `design/redesign/inicio.webp`, as close as possible. Art in `assets/home/` (a trimmed copy of the pack; its
 layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of the pieces and the path's curves).
@@ -1048,7 +1049,9 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
   the phone before building on it.
 - **Header and scene:** mountains, grass, lantern and constellation; avatar with rim, name with chevron, **streak only**
   (no gems or balance); Lyra on the ledge with a speech bubble. All text is i18n and Nunito Bold, its colors theme tokens.
-- **Course panel:** fixed in place, showing the zone in view: book, zone name, "n / m partes" and the pixel meter.
+- **Course panel:** fixed in place, showing the zone in view: book, zone name, "n / m partes" (completed parts of the
+  zone) and the pixel meter. Today's goal stays as a second line under the zone name until it gets its own place. The
+  frame is cut into a header, a stretched middle and a bottom (`assets/home/progress/panel-*.png`).
 - **Path:** scrolls **inside** the panel over the valley, one winding Skia line through round pixel nodes: current (amber
   glow and rays), done (check), not reached yet (padlock). 🔒 Nothing locks: the padlock is only the look; tapping any
   node still opens it. Review nodes use the same circle; the crossroads stays as today.

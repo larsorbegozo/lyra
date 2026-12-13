@@ -6,6 +6,13 @@ import constellationLight from '../../assets/home/effects/constellation-light.pn
 import grass from '../../assets/home/hero/grass.png';
 import lantern from '../../assets/home/hero/lantern.png';
 import lanternLight from '../../assets/home/effects/lantern-light.png';
+import book from '../../assets/home/progress/book.png';
+import cap from '../../assets/home/progress/cap.png';
+import fill from '../../assets/home/progress/fill.png';
+import panelBottom from '../../assets/home/progress/panel-bottom.png';
+import panelMiddle from '../../assets/home/progress/panel-middle.png';
+import panelTop from '../../assets/home/progress/panel-top.png';
+import track from '../../assets/home/progress/track.png';
 import mountains from '../../assets/home/hero/mountains.png';
 import rays from '../../assets/home/effects/rays.png';
 import sparkles from '../../assets/home/hero/sparkles.png';
@@ -16,6 +23,9 @@ import settings from '../../assets/home/header/settings.png';
 import settingsWell from '../../assets/home/header/settings-well.png';
 import streak from '../../assets/home/header/streak.png';
 import streakWell from '../../assets/home/header/streak-well.png';
+
+/** The width of the pack's layout grid: a screen scales every piece by its own width over this. */
+export const GRID_WIDTH = 428;
 
 const art = (source: number, width: number, height: number) => ({ source, width, height });
 
@@ -36,4 +46,11 @@ export const homeArt = {
   settingsWell: art(settingsWell, 36, 36),
   streak: art(streak, 32, 32),
   streakWell: art(streakWell, 64, 29),
+  book: art(book, 36, 36),
+  track: art(track, 126, 12),
+  fill: art(fill, 122, 10),
+  cap: art(cap, 9, 10),
+  panelTop: art(panelTop, 414, 54),
+  panelMiddle: art(panelMiddle, 414, 1),
+  panelBottom: art(panelBottom, 414, 22),
 };

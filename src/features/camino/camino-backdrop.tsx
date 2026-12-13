@@ -1,5 +1,5 @@
 import { Canvas, LinearGradient, Rect, vec } from '@shopify/react-native-skia';
-import { StyleSheet, useWindowDimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { interpolate, interpolateColor, useDerivedValue } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
@@ -20,15 +20,16 @@ export function zoneAt(y: number, ramp: Ramp): number {
  */
 export function CaminoBackdrop({
   scrollY,
+  width,
   height,
   ramp,
 }: {
   scrollY: SharedValue<number>;
+  width: number;
   height: number;
   ramp: Ramp;
 }) {
   const { colors, category } = useTheme();
-  const { width } = useWindowDimensions();
   const tops = [category.sky.soft, shade(category.violet.fill, 0.55), shade(category.cocoa.fill, 0.5)];
   const bottoms = [category.lime.soft, category.coral.soft, category.amber.soft];
   const zones = [0, 1, 2];

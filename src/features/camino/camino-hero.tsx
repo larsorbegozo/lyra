@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ArtBackdrop } from '@/ui/art-backdrop';
-import { homeArt } from '@/ui/home-art';
+import { GRID_WIDTH, homeArt } from '@/ui/home-art';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { nightScene, size, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-/** The pack's layout grid (assets/home/layout/screen.json): the hero is its top 196dp of 428. */
-const GRID_WIDTH = 428;
+/** The hero is the top of the pack's layout grid (assets/home/layout/screen.json). */
 const HERO_HEIGHT = 196;
 /** The scenery behind the text, back to front, at its place on the grid. */
 const SCENERY = [

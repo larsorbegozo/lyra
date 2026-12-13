@@ -72,12 +72,12 @@ describe('buildCamino', () => {
     expect(placed.slices[0]).toMatchObject({ completed: true, stars: 0, placed: true });
   });
 
-  it('carries each part\'s group icon, and counts the steps done in every zone for the header bar', () => {
+  it('carries each part\'s group icon, and counts the parts completed in every zone for the panel', () => {
     const camino = build(words('a', 12));
     expect(camino.slices[0]?.icon).toBe('book');
     expect(camino.zoneProgress).toHaveLength(ZONE_COUNT);
-    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.done, 0)).toBe(2);
-    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.total, 0)).toBe(5);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.done, 0)).toBe(1);
+    expect(camino.zoneProgress.reduce((sum, zone) => sum + zone.total, 0)).toBe(4);
   });
 
   it('counts how far each slice lies past the next step', () => {
