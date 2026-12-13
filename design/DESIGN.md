@@ -1052,7 +1052,7 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Scale:** the grid is scaled uniformly to the screen width (about 0.9 on the A22). A taller screen gives the extra
   height to the course panel (`scenery/tall-valley`). Pixel art at a non-integer scale can look uneven or soft: check on
   the phone before building on it.
-- **Header and scene:** mountains, grass and constellation, with Lyra in her `happy_lantern` pose (the art brings the
+- **Header and scene:** mountains and constellation, with Lyra in her `happy_lantern` pose (the art brings her grass, the
   lantern and the emphasis marks; Lars, 13 December 2026); avatar with rim, name with chevron, **streak only**
   (no gems or balance); a speech bubble beside her. All text is i18n and Nunito Bold, its colors theme tokens.
 - **Course panel:** fixed in place, showing the zone in view: book, zone name, "n / m partes" (completed parts of the

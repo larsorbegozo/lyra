@@ -2,7 +2,6 @@
 // positions are in assets/home/layout/screen.json.
 import constellation from '../../assets/home/hero/constellation.png';
 import constellationLight from '../../assets/home/effects/constellation-light.png';
-import grass from '../../assets/home/hero/grass.png';
 import book from '../../assets/home/progress/book.png';
 import cap from '../../assets/home/progress/cap.png';
 import fill from '../../assets/home/progress/fill.png';
@@ -29,7 +28,6 @@ export const homeArt = {
   mountains: art(mountains, 428, 196),
   constellationLight: art(constellationLight, 72, 74),
   constellation: art(constellation, 72, 74),
-  grass: art(grass, 172, 30),
   speech: art(speech, 184, 70),
   sparkles: art(sparkles, 16, 15),
   avatarRim: art(avatarRim, 54, 54),

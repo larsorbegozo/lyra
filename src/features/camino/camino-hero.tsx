@@ -15,7 +15,6 @@ const SCENERY = [
   { art: homeArt.mountains, x: 0, y: 0 },
   { art: homeArt.constellationLight, x: 328, y: 67 },
   { art: homeArt.constellation, x: 328, y: 67 },
-  { art: homeArt.grass, x: 4, y: 166 },
 ];
 const BUBBLE = { x: 133, y: 72 };
 /** Where Lyra stands with her lantern: the middle of the art and its ground on the grid. */
@@ -29,7 +28,7 @@ export function useHeroHeight(): number {
 }
 
 /**
- * The top of Inicio: mountains, a grassy ledge and Lyra by her lantern with a speech bubble, scaled from the grid to the
+ * The top of Inicio: mountains and Lyra, on her own grass by her lantern, with a speech bubble, scaled from the grid to the
  * screen's width. The art hangs from the bottom, so a bubble that large text makes taller grows into more sky.
  */
 export function CaminoHero() {
