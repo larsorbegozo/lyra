@@ -44,5 +44,5 @@ export function ChoiceBoard({ prompt, emblem, footer, word, options, choice, onC
 const styles = StyleSheet.create({
   board: { flex: 1, gap: space.s6 },
   // What is asked takes the room between the question and the answers.
-  asked: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.s2 },
+  asked: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.s4 },
 });

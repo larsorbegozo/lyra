@@ -23,6 +23,7 @@ export const textStyleNames = [
   'heroNumber',
   'wordHero',
   'display',
+  'sentence',
   'title',
   'heading',
   'body',
@@ -46,6 +47,7 @@ export const textStyles: Record<TextStyleName, TextStyle> = {
   heroNumber: style('BricolageGrotesque-Bold', 40, 44),
   wordHero: style('BricolageGrotesque-Bold', 48, 54),
   display: style('BricolageGrotesque-Bold', 34, 40),
+  sentence: style('BricolageGrotesque-Bold', 28, 36),
   title: style('BricolageGrotesque-Bold', 24, 30),
   heading: style('Figtree-Bold', 20, 26),
   body: style('Figtree-Regular', 16, 24),
@@ -65,6 +67,7 @@ export const gameTextStyles = {
   // The word asked and the answers are bigger in the pack's references.
   wordHero: style('Nunito-Bold', 60, 68),
   display: style('Nunito-Bold', 42, 50),
+  sentence: style('Nunito-Bold', 32, 42),
   bodyStrong: style('Nunito-Bold', 19, 26),
 };
 

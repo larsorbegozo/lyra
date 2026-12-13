@@ -1192,6 +1192,7 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
   Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
   Elige el significado's look with it.
+- **Also pending:** the "Palabra nueva" card a new word opens with (design in the pack's `Lyra-New-Word`).
 
 ### Word Match (first game)
 
@@ -1242,7 +1243,7 @@ audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 ### Completa la frase (third game)
 
-One word per round: its example sentence with the word blanked out (`title` type, the blank is "_____" to the eye and
+One word per round: its example sentence with the word blanked out (`sentence` type, the blank is "_____" to the eye and
 "espacio en blanco" to a screen reader), the example's translation under it as the clue (`textMuted`), and four terms as
 `AnswerTile`s: the right one and three other pack words. Answering works exactly like Elige el significado (the first tap
 is the answer; a wrong tap shows its X, the right tile is revealed, the rest dim; then the `FeedbackSheet`). After the
