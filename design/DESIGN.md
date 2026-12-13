@@ -1057,7 +1057,10 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
   node still opens it. Review nodes use the same circle; the crossroads stays as today.
 - **The line** repeats the reference's route every six nodes (`camino-geometry.ts`), drawn by Skia, so it needs no art.
   A node not reached yet is dimmed (Lars, 13 December 2026: all nodes looked alike).
-- **Built so far (13 December 2026):** the valley stays put behind the path, its sky color carrying on above it. The pack's sparkles on the line and the
+- **One scene per zone** (Lars, 13 December 2026): valley, enchanted forest, astral summit, in that order. The scene stays
+  put behind the path and the next one fades in over it when the zone in view changes; the panel names the zone after it
+  ("Valle celeste", "Bosque encantado", "Cumbre astral").
+- **Built so far (13 December 2026):** the scene stays put behind the path, its sky color carrying on above it. The pack's sparkles on the line and the
   rays on the current node are not drawn yet, and `scenery/tall-valley` is not used.
 - **Actions:** tapping the current node starts the session (the docked "Empezar" button goes). Repaso and Contrarreloj
   become two icon buttons (48dp, labelled) in a corner of the screen. They sit in a night box that stands out from the valley.

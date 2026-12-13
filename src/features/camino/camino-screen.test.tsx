@@ -6,10 +6,12 @@ import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
 import type { SqlDatabase } from '@/data/sql-database';
 import { createTestDatabase } from '@/data/test-database';
+import { ZONE_COUNT } from '@/core/path';
 import { openSessionRunner } from '@/features/games/session-runner';
 import { useDatabase } from '@/features/startup/database-provider';
 import { renderThemed } from '@/ui/render-themed';
 
+import { ZONE_SCENES } from './camino-scene';
 import { CaminoScreen } from './camino-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
@@ -46,6 +48,10 @@ async function study(db: SqlDatabase, count: number) {
 }
 
 describe('CaminoScreen', () => {
+  it('has a scene for every zone', () => {
+    expect(ZONE_SCENES).toHaveLength(ZONE_COUNT);
+  });
+
   it('starts the session from the next node and shows the goal, and no way into practice before a word is taught', async () => {
     await show(await database());
 

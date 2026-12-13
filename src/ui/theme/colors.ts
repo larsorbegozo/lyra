@@ -263,6 +263,8 @@ export const nightScene = {
   routeEdge: '#D9A8FF',
   /** The top row of the pixel valley, so its sky carries on up the course panel. */
   panelSky: '#2B1666',
+  /** The top row of the pixel forest and summit, the same job for their zones. */
+  zoneSky: '#291957',
   /** `darkPalette.background` with no opacity, the start of the ground's fade (a transparent stop must share its hue). */
   groundClear: 'rgba(18, 16, 39, 0)',
 } as const;
