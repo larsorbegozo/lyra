@@ -1,7 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
+import type { CSSAnimationProperties } from 'react-native-reanimated';
 
 import { AudioButton } from '@/ui/audio-button';
 import { Button } from '@/ui/button';
@@ -14,10 +15,26 @@ import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { ListeningRound } from './round';
 
+// Outside StyleSheet.create, whose types do not know animations.
+const moving: CSSAnimationProperties = {
+  animationName: {
+    from: { transform: [{ scaleY: 1 }] },
+    '50%': { transform: [{ scaleY: 0.5 }] },
+    to: { transform: [{ scaleY: 1 }] },
+  },
+  animationDuration: duration.slow,
+  animationIterationCount: 'infinite',
+};
+
 /** One side of the sound wave: it bounces while the recording plays, and stays still with reduce motion. */
 function Wave({ source, playing }: { source: ImageSourcePropType; playing: boolean }) {
   const reduceMotion = useReducedMotion();
-  return <Animated.Image source={source} style={playing && !reduceMotion ? styles.moving : undefined} />;
+  // The view moves, not the image: the animation styles are typed for views.
+  return (
+    <Animated.View style={playing && !reduceMotion ? moving : undefined}>
+      <Image source={source} />
+    </Animated.View>
+  );
 }
 
 /**
@@ -54,13 +71,4 @@ export function ListenChooseBoard({ round, onAnswer, onComplete, onCannotListen 
 
 const styles = StyleSheet.create({
   listen: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
-  moving: {
-    animationName: {
-      from: { transform: [{ scaleY: 1 }] },
-      '50%': { transform: [{ scaleY: 0.5 }] },
-      to: { transform: [{ scaleY: 1 }] },
-    },
-    animationDuration: duration.slow,
-    animationIterationCount: 'infinite',
-  },
 });
