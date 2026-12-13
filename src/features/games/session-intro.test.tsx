@@ -1,0 +1,19 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { createI18n } from '@/i18n/create-i18n';
+
+import { SessionIntro } from './session-intro';
+
+jest.mock('expo-router', () => ({ useIsFocused: () => true }));
+
+const i18n = createI18n('es');
+
+describe('SessionIntro', () => {
+  it('names the group and part, and goes on at a tap', async () => {
+    const done = jest.fn();
+    await render(<SessionIntro icon="heart" name="Cuerpo y salud" number="1" onDone={done} />);
+    const card = screen.getByRole('button', { name: `Cuerpo y salud, ${i18n.t('group.partShort', { part: '1' })}` });
+    await fireEvent.press(card);
+    expect(done).toHaveBeenCalled();
+  });
+});

@@ -71,7 +71,7 @@ interface MascotSlotProps {
   /** Which of Lyra's moods plays. */
   pose?: MascotPose;
   /**
-   * Her head only, on a violet glow (`primary`) that dissolves into the night band: the art is dark like
+   * Her head only, on a violet glow (`primary`, the app icon's color) that dissolves into the night band: the art is dark like
    * the sky it sits on, so the violet gives it contrast, and the fade keeps the edge from showing. For Home, where the whole dog came out too small (asked by Lars,
    * 6 December 2026).
    */

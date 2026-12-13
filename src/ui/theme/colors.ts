@@ -50,7 +50,7 @@ export interface Palette {
 }
 
 /**
- * The violet of the splash and of Android's icon background (design/DESIGN.md §5, §14 Start-up). Neither follows
+ * The violet of the app icon and of the splash behind it (design/DESIGN.md §5, §14 Start-up). The icon does not follow
  * the theme, so it is one value; `app.json` repeats it because it cannot read tokens (`tooling/native-art.test.ts`).
  */
 export const iconViolet = '#6F5CFF';
