@@ -1,0 +1,180 @@
+{
+  "width": 414,
+  "height": 366,
+  "originInScreen": [
+    7,
+    249
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "center": [
+        151,
+        34
+      ],
+      "icon": "lessons/greetings",
+      "state": "current",
+      "label": "1. Saludos"
+    },
+    {
+      "id": 2,
+      "center": [
+        290,
+        72
+      ],
+      "icon": "lessons/introductions",
+      "state": "completed",
+      "label": "2. Presentarte"
+    },
+    {
+      "id": 3,
+      "center": [
+        92,
+        130
+      ],
+      "icon": "lessons/food",
+      "state": "completed",
+      "label": "3. Comida"
+    },
+    {
+      "id": 4,
+      "center": [
+        192,
+        182
+      ],
+      "icon": "lessons/animals",
+      "state": "completed",
+      "label": "4. Animales"
+    },
+    {
+      "id": 5,
+      "center": [
+        298,
+        211
+      ],
+      "icon": "lessons/lock",
+      "state": "locked",
+      "label": "5. Familia"
+    },
+    {
+      "id": 6,
+      "center": [
+        146,
+        275
+      ],
+      "icon": "lessons/lock",
+      "state": "locked",
+      "label": "6. Rutina"
+    }
+  ],
+  "pathCubics": [
+    [
+      [
+        151,
+        34
+      ],
+      [
+        195,
+        40,
+        267,
+        24,
+        290,
+        72
+      ]
+    ],
+    [
+      [
+        290,
+        72
+      ],
+      [
+        250,
+        112,
+        210,
+        109,
+        150,
+        115
+      ],
+      [
+        126,
+        117,
+        107,
+        120,
+        92,
+        130
+      ]
+    ],
+    [
+      [
+        92,
+        130
+      ],
+      [
+        73,
+        139,
+        32,
+        145,
+        39,
+        174
+      ],
+      [
+        50,
+        228,
+        131,
+        188,
+        165,
+        188
+      ],
+      [
+        175,
+        187,
+        183,
+        184,
+        192,
+        182
+      ]
+    ],
+    [
+      [
+        192,
+        182
+      ],
+      [
+        247,
+        189,
+        276,
+        187,
+        298,
+        211
+      ]
+    ],
+    [
+      [
+        298,
+        211
+      ],
+      [
+        247,
+        275,
+        196,
+        249,
+        146,
+        275
+      ]
+    ],
+    [
+      [
+        146,
+        275
+      ],
+      [
+        103,
+        295,
+        74,
+        300,
+        78,
+        360
+      ]
+    ]
+  ]
+}

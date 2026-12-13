@@ -752,8 +752,8 @@ largest-font and long-text states.
   the constellation, glows, particles, duotone SVG icons (`ImageSVG`) and mascot animations (Skottie plays Lottie files).
   🔒 It replaces react-native-svg and lottie-react-native, which are not added.
 - Pixel art (decided by Lars, 13 December 2026): raster PNGs at 1×, 2× and 3× in `assets/home/`, drawn with React
-  Native's `Image`, are allowed for the night scenes of the redesign. Everything that moves, scales freely or takes theme
-  colors (the path line, meters, glows that pulse, icons) is still Skia.
+  Native's `Image`, are allowed for the night scenes of the redesign (scenery, props, node frames, the pixel meter and its
+  halos). Lines drawn from data (the path), topic icons and anything that takes theme colors are still Skia.
 - `expo-haptics` (installed, approved by Lars on 24 November 2026; in Expo Go): haptics.
 
 ## 13. Navigation
@@ -1040,7 +1040,7 @@ Aprendiendo ("7 palabras flojas"; decided 29 November 2026); with none it says "
 #### Pixel-art Inicio (decided by Lars, 13 December 2026; not built)
 
 Target: `design/redesign/inicio.webp`, as close as possible. Art in `assets/home/` (a trimmed copy of the pack; its
-layout grid is **428 × 704** dp with the positions of the pieces).
+layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of the pieces and the path's curves).
 
 - **Scale:** the grid is scaled uniformly to the screen width (about 0.9 on the A22). A taller screen gives the extra
   height to the course panel (`scenery/tall-valley`). Pixel art at a non-integer scale can look uneven or soft: check on
