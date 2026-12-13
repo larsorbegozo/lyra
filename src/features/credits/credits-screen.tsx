@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { listPackCredits } from '@/data/word-repository';
 import type { PackCredits } from '@/data/word-repository';
@@ -10,8 +9,8 @@ import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { hasLanguageName } from '@/i18n/language-name';
 import { Card } from '@/ui/card';
-import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { ProfilePage } from '@/ui/profile-page';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { FONT_CREDITS, isShareAlike } from './app-credits';
@@ -51,16 +50,12 @@ function PackCard({ pack }: { pack: PackCredits }) {
  */
 export function CreditsScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const load = useCallback(() => listPackCredits(db), [db]);
   const packs = useFocusLoad(load, 'The credits');
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <ScreenHeader title={t('credits.title')} closeLabel={t('credits.back')} onClose={() => router.back()} />
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
+    <ProfilePage title={t('credits.title')} closeLabel={t('credits.back')} onClose={() => router.back()} contentStyle={styles.content}>
         <ThemedText variant="body" color="textMuted">
           {t('credits.intro')}
         </ThemedText>
@@ -84,12 +79,10 @@ export function CreditsScreen() {
           <ThemedText variant="body">{t('credits.icons')}</ThemedText>
           <ThemedText variant="body">{t('credits.sounds')}</ThemedText>
         </Card>
-      </ScrollView>
-    </View>
+    </ProfilePage>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
 });

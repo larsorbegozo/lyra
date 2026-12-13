@@ -3,11 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 import { FitText } from '@/ui/fit-text';
 import { PressDown } from '@/ui/press-down';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import cabin from '../../../assets/profile/cabin.png';
-import close from '../../../assets/profile/close.png';
 
 import { Avatar } from './avatar';
 import type { AvatarLook } from './avatar-drawing';
@@ -16,31 +15,6 @@ import type { AvatarLook } from './avatar-drawing';
 const BANNER_RATIO = 2.5;
 /** The avatar's share of the screen width. */
 const AVATAR_SHARE = 0.36;
-/** The close art at 1x. */
-const CLOSE = 36;
-
-/** "Mi perfil" and the pixel X, fixed over Perfil while it scrolls (design/DESIGN.md §14 Profile). */
-export function ProfileTopBar({ top, onClose }: { top: number; onClose: () => void }) {
-  const { t } = useTranslation();
-  const { size } = useTheme();
-  return (
-    <View style={[styles.bar, { paddingTop: top + space.s2 }]}>
-      {/* As wide as the X, so the title stays centered. */}
-      <View style={{ width: size.touchMin }} />
-      <ThemedText variant="title" accessibilityRole="header" style={styles.title}>
-        {t('profile.myTitle')}
-      </ThemedText>
-      <PressDown
-        onPress={onClose}
-        accessibilityRole="button"
-        accessibilityLabel={t('profile.back')}
-        surfaceStyle={() => [styles.close, { width: size.touchMin, height: size.touchMin }]}
-      >
-        <Image source={close} style={styles.closeArt} />
-      </PressDown>
-    </View>
-  );
-}
 
 interface ProfileHeaderProps {
   look: AvatarLook;
@@ -87,10 +61,6 @@ export function ProfileHeader({ look, name, since, onEdit }: ProfileHeaderProps)
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: screenGutter, paddingBottom: space.s2 },
-  title: { flex: 1, textAlign: 'center' },
-  close: { alignItems: 'center', justifyContent: 'center' },
-  closeArt: { width: CLOSE, height: CLOSE },
   header: { alignItems: 'center', gap: space.s1, paddingBottom: space.s4 },
   who: { alignItems: 'center', gap: space.s3 },
   // An image's own size wins over `absoluteFill` unless it is told to take the box.

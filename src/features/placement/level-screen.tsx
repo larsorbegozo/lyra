@@ -1,12 +1,12 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/ui/button';
-import { ScreenHeader } from '@/ui/screen-header';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { Card } from '@/ui/card';
+import { ProfilePage } from '@/ui/profile-page';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { PlacementScreen } from './placement-screen';
@@ -46,20 +46,16 @@ export function LevelScreen() {
 
 function Overview({ onTest }: { onTest: () => void }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <ScreenHeader title={t('level.title')} closeLabel={t('level.back')} onClose={() => router.back()} />
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
+    <ProfilePage title={t('level.title')} closeLabel={t('level.back')} onClose={() => router.back()} contentStyle={styles.content}>
+      <Card>
         <ThemedText variant="body">{t('level.note')}</ThemedText>
         <Button variant="secondary" label={t('level.retake')} onPress={onTest} />
-      </ScrollView>
-    </View>
+      </Card>
+    </ProfilePage>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
 });
