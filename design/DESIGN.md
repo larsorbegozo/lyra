@@ -1244,7 +1244,7 @@ audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 ### Completa la frase (third game)
 
-One word per round: its example sentence with the word blanked out (`title` type, the blank is "_____" to the eye and
+One word per round: its example sentence with the word blanked out (`sentence` type, the blank is "_____" to the eye and
 "espacio en blanco" to a screen reader), the example's translation under it as the clue (`textMuted`), and four terms as
 `AnswerTile`s: the right one and three other pack words. Answering works exactly like Elige el significado (the first tap
 is the answer; a wrong tap shows its X, the right tile is revealed, the rest dim; then the `FeedbackSheet`). After the

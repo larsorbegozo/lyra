@@ -1,12 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AudioButton } from '@/ui/audio-button';
-import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { ChoiceFeedback } from '../choice/choice-feedback';
-import { ChoiceOptions } from '../choice/choice-options';
+import { ChoiceBoard } from '../choice/choice-board';
 import { useChoice } from '../choice/use-choice';
 import type { BoardProps } from '../game';
 import type { CompleteRound } from './round';
@@ -31,32 +29,26 @@ export function CompleteSentenceBoard({ round, onAnswer, onComplete }: BoardProp
   const spoken = answered ? undefined : `${before}${t('completeSentence.blank')}${after}`;
 
   return (
-    <View style={styles.board}>
-      <View style={styles.prompt}>
-        <ThemedText variant="heading">{t('completeSentence.prompt')}</ThemedText>
-        <View style={styles.sentenceRow}>
-          <ThemedText variant="title" style={styles.sentence} accessibilityLabel={spoken}>
-            {before}
-            <ThemedText variant="title" color={choice.outcome === 'wrong' ? 'wrong' : 'primaryText'}>
-              {blank}
-            </ThemedText>
-            {after}
-          </ThemedText>
-          {sentenceAudio !== null && <AudioButton {...sentenceAudio} accessibilityLabel={t('audio.listenExample')} />}
-        </View>
-        <ThemedText variant="body" color="textMuted">
-          {round.translation}
+    <ChoiceBoard
+      prompt={t('completeSentence.prompt')}
+      word={word}
+      options={round.options}
+      choice={choice}
+      onComplete={onComplete}
+    >
+      <ThemedText variant="sentence" color="headword" style={styles.centered} accessibilityLabel={spoken}>
+        {before}
+        <ThemedText variant="sentence" color={choice.outcome === 'wrong' ? 'wrong' : 'primaryText'}>
+          {blank}
         </ThemedText>
-      </View>
-      <ChoiceOptions options={round.options} correctWordId={word.id} chosen={choice.chosen} onChoose={choice.choose} />
-      <ChoiceFeedback word={word} choice={choice} onContinue={onComplete} />
-    </View>
+        {after}
+      </ThemedText>
+      <ThemedText variant="bodyStrong" color="textMuted" style={styles.centered}>
+        {round.translation}
+      </ThemedText>
+      {sentenceAudio !== null && <AudioButton {...sentenceAudio} accessibilityLabel={t('audio.listenExample')} />}
+    </ChoiceBoard>
   );
 }
 
-const styles = StyleSheet.create({
-  board: { flex: 1, gap: space.s6 },
-  prompt: { gap: space.s4 },
-  sentenceRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  sentence: { flex: 1 },
-});
+const styles = StyleSheet.create({ centered: { textAlign: 'center' } });
