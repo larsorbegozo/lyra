@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
@@ -30,6 +30,9 @@ import { loadCamino } from './load-camino';
 const AnimatedList = Animated.createAnimatedComponent(FlatList<CaminoSlice>);
 const startSession = () => router.push('/session');
 const openPanel = () => router.push('/panel');
+const openPart = (part: string) => router.push({ pathname: '/part-done', params: { part } });
+/** The forks already shown on their own in this run of the app: the sheet opens itself once, then only on a tap. */
+const shownForks = new Set<string>();
 /** A part nearer the learner (lower on screen) paints over the line that reaches up into the part above it. */
 const Cell = ({ index, style, ...rest }: React.ComponentProps<typeof View> & { index: number }) => (
   <View {...rest} style={[style, { zIndex: index }]} />
@@ -52,6 +55,14 @@ export function CaminoScreen() {
   const loaded = useCamino(db);
   useRevealApp(loaded.status !== 'loading');
   const { colors } = useTheme();
+  const forkFrom = loaded.status === 'ready' ? (loaded.data?.forkFrom ?? null) : null;
+  useFocusEffect(
+    useCallback(() => {
+      if (forkFrom === null || shownForks.has(forkFrom)) return;
+      shownForks.add(forkFrom);
+      openPart(forkFrom);
+    }, [forkFrom]),
+  );
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       {loaded.status === 'ready' && loaded.data !== null ? <PathView camino={loaded.data} /> : <Empty failed={loaded.status === 'failed'} />}
@@ -120,7 +131,7 @@ function PathView({ camino }: { camino: Camino }) {
     list.current?.scrollToOffset({ offset: target, animated: !reduceMotion });
   }, [target, reduceMotion]);
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} animate={!reduceMotion} onStart={startSession} />,
+    ({ item }: ListRenderItemInfo<CaminoSlice>) => <CaminoSliceView slice={item} width={width} animate={!reduceMotion} onStart={startSession} onOpenPart={openPart} />,
     [width, reduceMotion],
   );
   const next = camino.next;

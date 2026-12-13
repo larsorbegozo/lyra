@@ -254,6 +254,26 @@ describe('session runner: a review node on the path', () => {
   });
 });
 
+describe('session runner: a part chosen at a crossroads', () => {
+  it('teaches the chosen part, and keeps it on the path afterwards with nothing stored', async () => {
+    const { runner, db } = await setUp('2026-02-01T09:00:00.000Z');
+    const before = await loadPathPosition(db);
+    const parts = before!.groups.flatMap((group) => group.parts);
+    const line = before!.nextNode?.kind === 'step' ? before!.nextNode.partId : null;
+    // Another group's first part: not the one the line starts with, and the farthest down the teaching order.
+    const chosen = before!.groups.map((group) => group.parts[0]!).filter((part) => part.id !== line).at(-1)!;
+
+    const state = await runner.begin({ kind: 'aprender', partId: chosen.id });
+    const taught = state.queue.map((item) => item.wordId);
+    expect(taught.length).toBeGreaterThan(0);
+    expect(taught.every((id) => chosen.wordIds.includes(id))).toBe(true);
+    expect(parts.filter((part) => part.wordIds.some((id) => taught.includes(id)))).toHaveLength(1);
+
+    await playToEnd(runner, { at: new Date('2026-02-01T09:00:00.000Z') }, state);
+    expect((await loadPathPosition(db))?.nextNode).toMatchObject({ partId: chosen.id });
+  });
+});
+
 describe('session runner: Repaso', () => {
   /** Teaches `count` words (three rounds each), all answered right, and leaves the clock a minute after. */
   async function taughtWords(count = 2) {

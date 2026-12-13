@@ -1,4 +1,4 @@
-import { StudySessionScreen } from '@/features/games/study-session-screen';
+import { AprenderScreen } from '@/features/games/aprender-screen';
 import { movingScreen } from '@/features/navigation/screen-motion';
 
-export default movingScreen(StudySessionScreen, 'activity');
+export default movingScreen(AprenderScreen, 'activity');

@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { GroupIconShape } from '@/ui/group-icon';
-import { pointedStar } from '@/ui/pointed-star';
 import { categoryKeyOf, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CaminoLive } from './camino-live';
 import { slotsOf } from './camino-model';
 import type { CaminoSlice } from './camino-model';
+import { PartStars } from './part-stars';
 import { ABOVE, BELOW, CHECK_PATH, LINE, LOCK_BODY, LOCK_SHACKLE, NODE, connectorPath, nodePosition, shade, sliceHeight } from './camino-geometry';
 
 interface Colors {
@@ -30,7 +30,6 @@ const fadeOf = (ahead: number): number => Math.max(0.4, 1 - ahead * 0.1);
 /** The icon inside a node, and the badge of a done one. */
 const ICON = 30;
 const BADGE = 11;
-const STAR = pointedStar(5, 8, 3.4);
 
 // Skia draws in its own React tree, so the theme is not available inside it: colors come in as props.
 function Check({ cx, cy, color, ring }: { cx: number; cy: number; color: string; ring: string }) {
@@ -54,18 +53,6 @@ function Lock({ cx, cy, color }: { cx: number; cy: number; color: string }) {
   );
 }
 
-function Stars({ cx, cy, count, lit, unlit }: { cx: number; cy: number; count: number; lit: string; unlit: string }) {
-  return (
-    <>
-      {[0, 1, 2].map((i) => (
-        <Group key={i} transform={[{ translateX: cx + (i - 1) * 19 }, { translateY: cy + (i === 1 ? -4 : 3) }]}>
-          <Path path={STAR} color={i < count ? lit : unlit} />
-        </Group>
-      ))}
-    </>
-  );
-}
-
 function nodesOf(slice: CaminoSlice, width: number, c: Colors) {
   const slots = slotsOf(slice);
   const drawn = [];
@@ -86,7 +73,7 @@ function nodesOf(slice: CaminoSlice, width: number, c: Colors) {
       drawn.push(
         <Group key="stars" opacity={slice.completed && !slice.placed ? 1 : 0.45}>
           <Circle cx={cx} cy={cy} r={NODE / 2 - 8} color={c.idle} />
-          <Stars cx={cx} cy={cy} count={slice.completed && !slice.placed ? slice.stars : 0} lit={c.star} unlit={c.ink} />
+          <PartStars cx={cx} cy={cy} count={slice.completed && !slice.placed ? slice.stars : 0} lit={c.star} unlit={c.ink} />
         </Group>,
       );
       continue;
@@ -118,6 +105,8 @@ interface CaminoSliceProps {
   /** Whether the halo of the next step moves (not with reduce motion). */
   animate: boolean;
   onStart: () => void;
+  /** Opens the gift of a completed part. */
+  onOpenPart: (partId: string) => void;
 }
 
 /**
@@ -125,7 +114,7 @@ interface CaminoSliceProps {
  * the slices, so scrolling moves finished pictures. What moves (the halo of the next step) is a second, small canvas,
  * only in the slice that has the next step.
  */
-export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, animate, onStart }: CaminoSliceProps) {
+export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, animate, onStart, onOpenPart }: CaminoSliceProps) {
   const { t } = useTranslation();
   const { colors, category } = useTheme();
   const slots = slotsOf(slice);
@@ -156,8 +145,10 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, ani
           stars: slice.stars,
         });
   const first = nodePosition(slice.start, slots, 0, width);
+  // A completed part's stars node opens its gift. It is its own button, so the slice is not one element then.
+  const gift = slice.completed && !slice.placed ? nodePosition(slice.start, slots, slice.tiles.length, width) : null;
   return (
-    <View style={{ height }} accessible={!slice.hasNext} accessibilityLabel={label}>
+    <View style={{ height }} accessible={!slice.hasNext && gift === null} accessibilityLabel={label}>
       <Canvas style={{ position: 'absolute', top: -ABOVE, left: 0, width, height: height + ABOVE + BELOW }} pointerEvents="none">
         <Group transform={[{ translateY: ABOVE }]} opacity={fadeOf(slice.ahead)}>
           {nodesOf(slice, width, palette)}
@@ -179,6 +170,14 @@ export const CaminoSliceView = memo(function CaminoSliceView({ slice, width, ani
           accessibilityRole="button"
           accessibilityLabel={t('camino.startStep')}
           style={{ position: 'absolute', left: next.cx - NODE / 2, top: next.cy - NODE / 2, width: NODE, height: NODE }}
+        />
+      ) : null}
+      {gift !== null ? (
+        <Pressable
+          onPress={() => onOpenPart(slice.id)}
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          style={{ position: 'absolute', left: gift.cx - NODE / 2, top: gift.cy - NODE / 2, width: NODE, height: NODE }}
         />
       ) : null}
       {slice.placed ? (

@@ -561,6 +561,11 @@
   },
   "camino": {
     "zone": "Zona {{number}}",
+    "partDone": "¡Parte completada!",
+    "partDoneLabel": "Parte completada: {{group}} {{number}}, {{stars}} de 3 estrellas",
+    "goOn": "Seguir: {{group}} {{number}}",
+    "switchTo": "Cambiar a {{group}} {{number}}",
+    "closePartDone": "Cerrar",
     "zoneSteps_one": "{{done}} de {{count}} paso",
     "zoneSteps_other": "{{done}} de {{count}} pasos",
     "partTitle": "{{group}} {{number}}",

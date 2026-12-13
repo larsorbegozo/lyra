@@ -18,7 +18,7 @@ import { SheetExitContext } from '@/ui/bottom-sheet';
 import { duration, ease, homeTopSpace, screenGutter, useTheme } from '@/ui/theme';
 
 /** The routes that show a sheet over the screen below rather than a screen of their own. */
-const SHEETS = new Set(['languages', 'edit-profile']);
+const SHEETS = new Set(['languages', 'edit-profile', 'part-done']);
 
 /** The ways a screen is closed. Anything else that removes it (a replace) goes ahead at once. */
 const CLOSING = new Set(['GO_BACK', 'POP', 'POP_TO_TOP']);
