@@ -18,13 +18,15 @@ export const ZONE_SCENES = [
   { name: 'camino.zoneSummit', video: summit, still: summitStill, sky: nightScene.zoneSky },
 ] as const;
 
+export const sceneOf = (zone: number) => ZONE_SCENES[zone] ?? ZONE_SCENES[0];
+
 // The new scene fades in over the old one, which stays solid until covered. A fade is not motion, so it stays with reduce motion.
 const enter = FadeIn.duration(duration.slow).reduceMotion(ReduceMotion.Never);
 const leave = FadeOut.delay(duration.slow).duration(1).reduceMotion(ReduceMotion.Never);
 
 /** The scene behind the path: it stays put, and changes with the zone in view. */
 export function CaminoScene({ zone, width }: { zone: number; width: number }) {
-  const scene = ZONE_SCENES[zone] ?? ZONE_SCENES[0];
+  const scene = sceneOf(zone);
   // The video and the stars over it share the map's shape.
   const size = { width, height: (width * homeArt.mapStars.height) / homeArt.mapStars.width };
   return (

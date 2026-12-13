@@ -9,7 +9,7 @@ import { PixelMeter } from '@/ui/pixel-meter';
 import { PANEL_BORDER, PANEL_HEADER_HEIGHT, PANEL_WIDTH, PixelPanel } from '@/ui/pixel-panel';
 import { ThemedText } from '@/ui/themed-text';
 
-import { ZONE_SCENES } from './camino-scene';
+import { sceneOf } from './camino-scene';
 
 /** The room inside the panel for its content, at the normal text size, given the height left on screen. */
 export function usePanelBody(available: number): { width: number; height: number } {
@@ -35,7 +35,7 @@ export function CoursePanel({ zone, parts, today, children }: CoursePanelProps) 
   const { t } = useTranslation();
   const scale = useWindowDimensions().width / GRID_WIDTH;
   const { book } = homeArt;
-  const name = t((ZONE_SCENES[zone] ?? ZONE_SCENES[0]).name);
+  const name = t(sceneOf(zone).name);
   const partsLine = t('camino.zoneParts', { done: parts.done, count: parts.total });
   const goalLine =
     today === null ? null : t(today.answered < today.goal ? 'home.goalShort' : 'home.goalReached', { done: today.answered, goal: today.goal });
