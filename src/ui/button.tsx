@@ -8,7 +8,8 @@ import { invisible, space, useTheme } from './theme';
 import type { Palette, Theme } from './theme';
 import { ThemedText } from './themed-text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+/** `correct` and `wrong` are the games' pair of answers (Sí and No). */
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'correct' | 'wrong';
 
 interface ButtonProps {
   label: string;
@@ -29,6 +30,10 @@ interface Look {
   background: (pressed: boolean) => string;
   border: string;
   label: keyof Palette;
+  /** Where the icon is not the label's color. */
+  icon?: keyof Palette;
+  /** The games' raised face, where there is one. */
+  raised?: keyof NonNullable<Theme['raised']>;
 }
 
 function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): Look {
@@ -37,9 +42,11 @@ function lookFor(variant: ButtonVariant, disabled: boolean, { colors }: Theme): 
     return { background: () => background, border: 'transparent', label: 'textDisabled' };
   }
   const looks: Record<ButtonVariant, Look> = {
-    primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary' },
+    primary: { background: (pressed) => (pressed ? colors.primaryPressed : colors.primary), border: 'transparent', label: 'onPrimary', raised: 'primary' },
     secondary: { background: (pressed) => (pressed ? colors.surfaceSunken : colors.surface), border: colors.border, label: 'text' },
     danger: { background: (pressed) => (pressed ? colors.wrongSoft : colors.surface), border: colors.wrong, label: 'wrong' },
+    correct: { background: () => colors.correctSoft, border: colors.correct, label: 'text', icon: 'correct', raised: 'correct' },
+    wrong: { background: () => colors.wrongSoft, border: colors.wrong, label: 'text', icon: 'wrong', raised: 'wrong' },
     ghost: { background: (pressed) => (pressed ? colors.primarySoft : invisible(colors.primarySoft)), border: 'transparent', label: 'primaryText' },
   };
   return looks[variant];
@@ -66,10 +73,10 @@ export function Button({ label, onPress, variant, icon, arrow = false, large = f
         styles.surface,
         // The games' buttons are rounded blocks, not pills.
         { minHeight, backgroundColor: look.background(pressed), borderColor: look.border, borderRadius: theme.raised === null ? theme.radius.pill : theme.radius.lg },
-        variant === 'primary' && !disabled && theme.raised?.primary,
+        look.raised !== undefined && theme.raised?.[look.raised],
       ]}
     >
-      {icon !== undefined && <Icon name={icon} color={theme.colors[look.label]} size={theme.size.iconSm} />}
+      {icon !== undefined && <Icon name={icon} color={theme.colors[look.icon ?? look.label]} size={theme.size.iconSm} />}
       <ThemedText variant={large ? 'bodyStrong' : 'label'} color={look.label} style={styles.label}>
         {label}
       </ThemedText>

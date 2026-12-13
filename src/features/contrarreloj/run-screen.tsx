@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
-import { BackHandler, ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,10 +9,11 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { IconButton } from '@/ui/icon-button';
 import { NightScreen } from '@/ui/night-screen';
-import { duration, screenGutter, space, tabularNumbers, useTheme } from '@/ui/theme';
+import { duration, screenGutter, space, tabularNumbers } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 
+import trophy from '../../../assets/games/trophy.png';
 import { clockOf, clockRules, formatOf, MIN_RUN_WORDS } from './formats';
 import { RunClock } from './run-clock';
 import { RunResults } from './run-results';
@@ -36,9 +37,12 @@ function Score({ score, combo }: { score: number; combo: number }) {
 
   return (
     <View accessible accessibilityLabel={t('contrarreloj.score', { count: score })} style={styles.score}>
-      <ThemedText variant="title" style={tabularNumbers}>
-        {number.format(score)}
-      </ThemedText>
+      <View style={styles.tally}>
+        <Image source={trophy} />
+        <ThemedText variant="title" style={tabularNumbers}>
+          {number.format(score)}
+        </ThemedText>
+      </View>
       {combo > 1 && (
         <Animated.View style={style}>
           <ThemedText variant="label" color="primaryText" style={tabularNumbers}>
@@ -58,7 +62,7 @@ function Count({ count }: { count: number }) {
 
   return (
     <Animated.View key={count} entering={enter} style={style}>
-      <ThemedText variant="wordHero" style={[styles.centered, tabularNumbers]}>
+      <ThemedText variant="wordHero" color="headword" style={[styles.centered, tabularNumbers]}>
         {count}
       </ThemedText>
     </Animated.View>
@@ -68,7 +72,6 @@ function Count({ count }: { count: number }) {
 /** A Contrarreloj run (design/DESIGN.md §14). `useTimedRun` runs it; this screen renders each phase. */
 export function ContrarrelojRunScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const params = useLocalSearchParams<{ format?: string; clock?: string }>();
@@ -91,7 +94,8 @@ export function ContrarrelojRunScreen() {
 
   if (phase.kind === 'results') {
     return (
-      <NightScreen seed="contrarreloj" fadeIn>
+      // Its own key, so the results' sky fades in over the game's.
+      <NightScreen key="results" seed="contrarreloj" fadeIn>
         {screenOptions}
         <ScrollView
           contentContainerStyle={[
@@ -108,53 +112,50 @@ export function ContrarrelojRunScreen() {
   }
 
   return (
-    <View
-      style={[
-        styles.screen,
-        { backgroundColor: colors.background, paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 },
-      ]}
-    >
-      {screenOptions}
-      {running && (
-        <View style={styles.header}>
-          <IconButton icon="close" accessibilityLabel={t('contrarreloj.finish')} onPress={stop} />
-          {phase.kind === 'playing' && (
-            <>
-              <RunClock endsAtMs={phase.endsAtMs} totalMs={clockRules(timed, format).capMs} change={phase.change} />
-              <Score score={phase.score} combo={phase.combo} />
-            </>
-          )}
-        </View>
-      )}
-      <ScrollView contentContainerStyle={styles.content}>
-        {phase.kind === 'loading' && (
-          <ThemedText variant="body" color="textMuted" style={styles.centered}>
-            {t('contrarreloj.loading')}
-          </ThemedText>
+    <NightScreen seed="contrarreloj" game>
+      <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
+        {screenOptions}
+        {running && (
+          <View style={styles.header}>
+            <IconButton icon="close" accessibilityLabel={t('contrarreloj.finish')} onPress={stop} />
+            {phase.kind === 'playing' && (
+              <>
+                <RunClock endsAtMs={phase.endsAtMs} totalMs={clockRules(timed, format).capMs} change={phase.change} />
+                <Score score={phase.score} combo={phase.combo} />
+              </>
+            )}
+          </View>
         )}
-        {phase.kind === 'countdown' && (
-          <View style={styles.count}>
+        <ScrollView contentContainerStyle={styles.content}>
+          {phase.kind === 'loading' && (
             <ThemedText variant="body" color="textMuted" style={styles.centered}>
-              {t('contrarreloj.countdown')}
+              {t('contrarreloj.loading')}
             </ThemedText>
-            <Count count={phase.count} />
-          </View>
-        )}
-        {phase.kind === 'playing' && (
-          <Animated.View key={phase.number} entering={cardEnter} style={styles.round}>
-            {phase.card.render({ onAnswer: answer, onComplete: next })}
-          </Animated.View>
-        )}
-        {(phase.kind === 'locked' || phase.kind === 'failed') && (
-          <View style={styles.message}>
-            <ThemedText variant="body">
-              {phase.kind === 'locked' ? t('contrarreloj.locked', { total: MIN_RUN_WORDS }) : t('study.failed')}
-            </ThemedText>
-            <Button variant="primary" label={t('study.back')} onPress={() => router.back()} />
-          </View>
-        )}
-      </ScrollView>
-    </View>
+          )}
+          {phase.kind === 'countdown' && (
+            <View style={styles.count}>
+              <ThemedText variant="body" color="textMuted" style={styles.centered}>
+                {t('contrarreloj.countdown')}
+              </ThemedText>
+              <Count count={phase.count} />
+            </View>
+          )}
+          {phase.kind === 'playing' && (
+            <Animated.View key={phase.number} entering={cardEnter} style={styles.round}>
+              {phase.card.render({ onAnswer: answer, onComplete: next })}
+            </Animated.View>
+          )}
+          {(phase.kind === 'locked' || phase.kind === 'failed') && (
+            <View style={styles.message}>
+              <ThemedText variant="body">
+                {phase.kind === 'locked' ? t('contrarreloj.locked', { total: MIN_RUN_WORDS }) : t('study.failed')}
+              </ThemedText>
+              <Button variant="primary" label={t('study.back')} onPress={() => router.back()} />
+            </View>
+          )}
+        </ScrollView>
+      </View>
+    </NightScreen>
   );
 }
 
@@ -162,6 +163,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.s2, paddingStart: space.s2, paddingEnd: screenGutter },
   score: { alignItems: 'flex-end' },
+  tally: { flexDirection: 'row', alignItems: 'center', gap: space.s1 },
   // The bottom padding keeps the last tile's shadow from being clipped.
   content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingTop: space.s4, paddingBottom: space.s2 },
   centered: { textAlign: 'center' },
