@@ -61,7 +61,7 @@ function Sky({ seed, fadeIn, game, results, children }: SkyProps) {
   return (
     <View style={styles.screen}>
       {focused && <StatusBar style="light" />}
-      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: results ? resultsSky[0] : colors.sky }, results && styles.dusk]}>
+      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: results ? resultsSky.top : colors.sky }, results && styles.dusk]}>
         {game ? (
           // As wide as the screen and standing on its bottom edge; a taller screen has more plain sky above it.
           <AmbientVideo source={scene} poster={sceneStill} style={[styles.scene, { width, height: (width * SCENE.height) / SCENE.width }]} />
@@ -77,7 +77,7 @@ function Sky({ seed, fadeIn, game, results, children }: SkyProps) {
 }
 
 const styles = StyleSheet.create({
-  dusk: { experimental_backgroundImage: `linear-gradient(to bottom, ${resultsSky[0]} 45%, ${resultsSky[1]})` },
+  dusk: { experimental_backgroundImage: resultsSky.gradient },
   screen: { flex: 1 },
   sky: StyleSheet.absoluteFill,
   // Dimmed into the night behind it, so what the game asks stands clear of its clouds, stars and hills.

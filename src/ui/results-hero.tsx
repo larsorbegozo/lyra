@@ -2,7 +2,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { MotionSprite } from './motion-sprite';
 import type { MotionArt } from './motion-sprite';
-import { screenGutter, space, useTheme } from './theme';
+import { resultsSky, screenGutter, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 const MOUNTAINS = {
@@ -55,6 +55,7 @@ export function ResultsHero({ title, art }: { title: string; art: MotionArt }) {
       </View>
       <View style={[styles.scene, { width }]}>
         <MotionSprite {...MOUNTAINS} width={width} height={width * MOUNTAINS_RATIO} style={styles.mountains} />
+        <View style={styles.foot} />
         <MotionSprite {...MOON} {...MOON_SIZE} style={styles.moon} />
         {STARS.map((at) => (
           <Sparkle key={at.left} style={[styles.star, at]} />
@@ -72,6 +73,15 @@ const styles = StyleSheet.create({
   words: { flexShrink: 1, textAlign: 'center' },
   scene: { height: SCENE_HEIGHT, alignItems: 'center' },
   mountains: { position: 'absolute', bottom: 0 },
+  // The art ends in a hard, bluer edge: its base fades into the sky under it.
+  foot: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: space.s9,
+    experimental_backgroundImage: `linear-gradient(to bottom, ${resultsSky.footClear}, ${resultsSky.foot})`,
+  },
   moon: { position: 'absolute', left: space.s4, top: space.s9 },
   lyra: { position: 'absolute', bottom: LYRA_BOTTOM },
   sparkle: { width: space.s3, height: space.s3, alignItems: 'center', justifyContent: 'center' },

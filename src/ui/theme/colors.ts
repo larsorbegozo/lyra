@@ -176,10 +176,20 @@ export const gameRaised = {
 export const gameRaisedShade = '#180E38';
 
 /**
- * The screens after a session (§14, Session results, Lars's mockup of 13 December 2026): the games' palette with a
- * solid violet button and white on it. The sky starts at the mountains' own top row, so the art has no edge.
+ * Their sky, measured on the mockup: the mountains' own top row down to where they end, then turning violet. `foot` is
+ * the sky where the mountains stand on it, which their base fades into, from `footClear`.
  */
-export const resultsSky = ['#201759', '#3A1E68'] as const;
+export const resultsSky = {
+  gradient: 'linear-gradient(to bottom, #201759 30%, #261A55 40%, #2E1B58 52%, #361D61 75%, #3C2364)',
+  top: '#201759',
+  foot: '#261A55',
+  footClear: 'rgba(38, 26, 85, 0)',
+} as const;
+
+/**
+ * The screens after a session (§14, Session results, Lars's mockup of 13 December 2026): the games' palette with a
+ * solid violet button and white on it.
+ */
 export const resultsPalette: Palette = { ...gamePalette, onPrimary: '#FFFFFF', correct: '#5FAE45' };
 export const resultsRaised = {
   primary: { face: ['#AC55EC', '#8636C9'], edge: '#D9A6FF', lip: '#4E1D80' },
