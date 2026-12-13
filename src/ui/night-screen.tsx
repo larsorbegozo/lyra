@@ -71,5 +71,6 @@ function Sky({ seed, fadeIn, game, children }: SkyProps) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   sky: StyleSheet.absoluteFill,
-  scene: { position: 'absolute', bottom: 0 },
+  // Dimmed into the night behind it, so what the game asks stands clear of its clouds, stars and hills.
+  scene: { position: 'absolute', bottom: 0, opacity: 0.45 },
 });
