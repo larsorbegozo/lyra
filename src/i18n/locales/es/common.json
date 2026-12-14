@@ -117,12 +117,7 @@
     "goalOption_one": "{{count}} respuesta al día",
     "goalOption_other": "{{count}} respuestas al día",
     "sounds": "Sonidos",
-    "soundsNote": "Al acertar, al fallar y al terminar.",
-    "theme": "Tema",
-    "themeNote": "Algunas pantallas se ven siempre de noche.",
-    "themeSystem": "Automático",
-    "themeLight": "Claro",
-    "themeDark": "Oscuro"
+    "soundsNote": "Al acertar, al fallar y al terminar."
   },
   "listenChoose": {
     "prompt": "¿Qué significa lo que oyes?"
@@ -578,7 +573,7 @@
     "save": "Guardar",
     "closeEdit": "Cerrar sin guardar",
     "sectionStudy": "Estudio",
-    "sectionLook": "Apariencia y sonido",
+    "sectionLook": "Sonido y vibración",
     "sectionAccount": "Tu cuenta",
     "sectionMore": "Más",
     "since": "Aprendiendo {{language}} desde {{month}}",

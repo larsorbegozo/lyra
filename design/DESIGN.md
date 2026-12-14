@@ -31,7 +31,9 @@ the games are calm and premium; the games and the moments of progress are vivid,
 4. **Touch is always 60 fps.** Anything the learner touches runs at 60 fps on the Galaxy A22 5G (see §6).
 5. **Built from shared pieces.** Screens use only the tokens in `src/ui/theme` and components in `src/ui`. A new pattern is
    designed here first.
-6. **Light and dark, both designed**, following the system, with a manual override in settings.
+6. **Dark only** (Lars, 13 December 2026): no theme setting, and the app does not follow the phone's. A part that is paper
+   (the welcome, a quest card) asks for the light palette itself. Where this document still says how something looks in
+   light mode, that applies only to such a part.
 7. **No guilt, no dark patterns.** No guilt-trip copy, fake countdowns, confirm-shaming, or purchase prompts inside a session.
 8. **Language-neutral.** Layouts survive text 30% longer than the Spanish, right-to-left scripts and the largest system font.
    No design assumes the target, learner's or interface language.
@@ -985,8 +987,7 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 **The native splash** (Lars, 13 December 2026): the sky at the top of the splash art (`splashSky`, `#979DF4`) and
 nothing else, the same in both of the phone's modes. It holds no picture because Android 12 and later keep only a small
-circle of a splash icon. `tooling/native-art.test.ts` keeps `app.json` on `splashSky`. The splash is native, so it does
-not follow Tema. Only a release build shows it as it is, not Expo Go or a development build.
+circle of a splash icon. `tooling/native-art.test.ts` keeps `app.json` on `splashSky`. Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything Lars's full-screen pixel art of
 Lyra asleep in a meadow, filling the screen and cropped at the sides on narrower phones (13 December 2026). When the first
@@ -1596,11 +1597,7 @@ Reached from Perfil (§13; until 29 November 2026, a button on Home). A `ScreenH
 Built 26 November 2026. These are choices for this phone only. The rest of the Profile settings (§14, Profile) joins this screen when its
 feature exists; nothing is shown before it does.
 
-**Tema (asked and approved by Lars, 29 November 2026):** a card between "Recordatorio" and the switches, titled "Tema",
-with one `caption` line ("La constelación y los resultados son siempre de noche.") and a `SegmentedControl` of Automático, Claro and Oscuro. Automático
-follows the phone and is chosen until the learner changes it. A change applies at once to the whole app, the keyboard and
-system dialogs included; night screens stay night, and so do the five tabs. It is a choice for this
-phone only. The splash screen (§14, Start-up) and the loading line before the app is ready still follow the phone.
+There is no theme setting: the app is dark (§1, rule 6; the Tema card of 29 November 2026 was removed on 13 December).
 
 **Meta diaria (decided by Lars, 27 November 2026):** a card above the switches, titled "Meta diaria", with one `caption`
 line ("Respuestas al día") and a `SegmentedControl` of 10, 20, 30 and 50; 20 is chosen until the learner changes it. A
@@ -1850,8 +1847,7 @@ removed on 8 December 2026.
 Perfil and the screens it opens take the pixel look, from Lars's reference. What the rows do, the states, the data and
 the accessibility rules below stay as they are; only the look changes.
 
-- **Always night**, violet, in the light and the dark theme, like Inicio and Misiones. The Tema choice still applies to the
-  rest of the app. The base is `#281353`; the colors become tokens in `src/ui/theme`.
+- **Always night**, violet, like Inicio and Misiones. The base is `#281353`; the colors become tokens in `src/ui/theme`.
 - **Font:** Nunito Bold for all of it (§3).
 - **Top bar**, fixed while the screen scrolls: "Mi perfil" centered, a pixel X at the right that closes.
 - **Header:** the cabin banner (`assets/profile/cabin.png`, full width, 2.5 : 1) replaces the gradient band and the drawn
@@ -1882,7 +1878,7 @@ the accessibility rules below stay as they are; only the look changes.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 
-Stats (words by state, accuracy, retention, this week's answers, best streak), settings (session size, theme,
+Stats (words by state, accuracy, retention, this week's answers, best streak), settings (session size,
 sounds, haptics, notifications, interface language), account. Stats are derived from events and say so where it matters.
 
 **Built with the tab bar (29 November 2026):** Perfil opens from the avatar beside Home's brand: a `ScreenHeader` and
@@ -1910,7 +1906,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   2. **Estudio:** Meta diaria (the 10/20/30/50 `SegmentedControl` under the row's line), Recordatorio (the switch, with its
      permission, time and refused-permission states exactly as in Recordatorio diario below, expanding under the row),
      Juegos de escucha, Audio de palabras nuevas.
-  3. **Apariencia y sonido:** Tema (Automático, Claro, Oscuro, under the row's line), Sonidos, Vibración.
+  3. **Sonido y vibración:** Sonidos, Vibración.
   4. **Tu cuenta:** signed out, a `primarySoft` card (not a row) with "Guarda tu progreso", one line ("Entra con un código
      por correo y recupéralo en otro teléfono. Sin contraseñas.") and a `primary` "Entrar" button; signed in, one
      row with the address and a chevron. Both open Cuenta (§14 Cuenta), unchanged.
