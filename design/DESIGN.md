@@ -1876,6 +1876,9 @@ the accessibility rules below stay as they are; only the look changes.
 - **Prueba de nivel** (Lars's reference): a landscape with the moon and the observatory, its edges melted into the sky;
   "¿Por dónde empezar?"; a card "Cómo funciona" with three steps, each with its picture, naming the language being
   learned; a light lilac "Empezar la prueba" and "Ahora no", which goes back.
+- **Créditos** (Lars's reference): a lantern beside "Detrás de Lyra"; a card per word pack and one for the app, one
+  open at a time (the first pack at first), each source with its attribution word for word, its license as a badge and
+  a button for the source and for the license.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 
