@@ -1,9 +1,8 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import forest from '../../../assets/profile/forest.png';
 import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
@@ -48,12 +47,7 @@ export function ProfileScreen() {
       : null;
 
   return (
-    <ProfilePage
-      title={t('profile.myTitle')}
-      closeLabel={t('profile.back')}
-      onClose={() => router.back()}
-      foot={<Image source={forest} style={styles.forest} />}
-    >
+    <ProfilePage title={t('profile.myTitle')} closeLabel={t('profile.back')} onClose={() => router.back()}>
       <ProfileHeader look={look} name={name} since={since} onEdit={() => router.push('/edit-profile')} />
       {/* The header is the screen's own scene, so it stays still; everything under it arrives. */}
       <Arrive index={0}>
@@ -104,5 +98,4 @@ export function ProfileScreen() {
 const styles = StyleSheet.create({
   groups: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s5 },
   version: { textAlign: 'center' },
-  forest: { width: '100%', height: undefined, aspectRatio: 390 / 96, marginTop: space.s4 },
 });

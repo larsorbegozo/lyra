@@ -1862,7 +1862,8 @@ the accessibility rules below stay as they are; only the look changes.
 - **Sections:** violet cards with a lilac border under a Nunito heading; each row has its 40dp pixel tile in place of the
   drawn icon (the flame, book and chevron are the ones Inicio and Palabras already ship). Segmented controls are lilac-bordered
   pills with the chosen option filled violet; switches are violet with a white knob.
-- **Foot:** the version, then the forest (full width, transparent).
+- **Foot:** the version, then the forest (full width, transparent). Every Perfil screen ends with the forest, at the
+  bottom of the screen when the page is short, over a violet sky that glows low (`profileSky`).
 - **The other screens** (Estadísticas, Cuenta, Nivel, Créditos, the editing sheet) have no reference: they use this
   screen's background, top bar, cards, rows and font.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
@@ -1900,7 +1901,7 @@ one screen, because three flat buttons and a separate list of cards read as a fo
   4. **Tu cuenta:** signed out, a `primarySoft` card (not a row) with "Guarda tu progreso", one line ("Entra con un código
      por correo y recupéralo en otro teléfono. Sin contraseñas.") and a `primary` "Entrar" button; signed in, one
      row with the address and a chevron. Both open Cuenta (§14 Cuenta), unchanged.
-  5. **Más:** Nivel (`/level`, "Empezar por otro punto") and Créditos (`/credits`).
+  5. **Más:** Prueba de nivel (`/level`, "Descubre por dónde empezar") and Créditos (`/credits`).
   A `SegmentedControl` sits under its row's title and note, full width, and not at the row's end as the sketch had it:
   "Automático, Claro, Oscuro" does not fit beside a title on a 360dp phone. A row's hairline is drawn above the row and
   the card clips the first, so a group can take rows from another component.

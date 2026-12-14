@@ -210,6 +210,8 @@ export const profilePalette: Palette = {
   onPrimary: '#FFFFFF',
   correct: gamePalette.correct,
 };
+/** Perfil's sky: the violet night, glowing low on the screen behind the forest. */
+export const profileSky = 'linear-gradient(to bottom, #29144D, #301757 86%, #8A349D)';
 /** The welcome (§14 Onboarding): violet on cream under a night sky, the same in both themes. */
 export const welcomePalette: Palette = {
   ...lightPalette,

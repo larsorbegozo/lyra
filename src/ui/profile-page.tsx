@@ -1,12 +1,14 @@
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import forest from '../../assets/profile/forest.png';
+
 import { CloseButton } from './close-button';
-import { screenGutter, space, ThemeProvider, useTheme } from './theme';
+import { profileSky, screenGutter, space, ThemeProvider, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface ProfilePageProps {
@@ -15,14 +17,12 @@ interface ProfilePageProps {
   closeLabel: string;
   onClose: () => void;
   contentStyle?: StyleProp<ViewStyle>;
-  /** Art that stands on the foot of the page, behind the system bar. Without it the page ends with room for that bar. */
-  foot?: ReactNode;
   children: ReactNode;
 }
 
 /**
  * Perfil and the screens it opens (design/DESIGN.md §14, Pixel-art Perfil): violet night in both themes, the title and the
- * pixel X fixed over content that scrolls. Everything inside renders in this look.
+ * pixel X fixed over content that scrolls, the forest at the foot. Everything inside renders in this look.
  */
 export function ProfilePage(props: ProfilePageProps) {
   const focused = useIsFocused();
@@ -35,11 +35,11 @@ export function ProfilePage(props: ProfilePageProps) {
   );
 }
 
-function Page({ title, closeLabel, onClose, contentStyle, foot, children }: ProfilePageProps) {
+function Page({ title, closeLabel, onClose, contentStyle, children }: ProfilePageProps) {
   const { colors, size } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, styles.sky, { backgroundColor: colors.background }]}>
       <View style={[styles.bar, { paddingTop: insets.top + space.s2 }]}>
         {/* As wide as the X, so the title stays centered. */}
         <View style={{ width: size.touchMin }} />
@@ -50,10 +50,11 @@ function Page({ title, closeLabel, onClose, contentStyle, foot, children }: Prof
       </View>
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[contentStyle, foot === undefined && { paddingBottom: insets.bottom + space.s6 }]}
+        contentContainerStyle={styles.scroll}
       >
-        {children}
-        {foot}
+        <View style={[styles.content, contentStyle]}>{children}</View>
+        {/* Behind the system bar: at the end of a long page, at the bottom of the screen on a short one. */}
+        <Image source={forest} style={styles.forest} />
       </ScrollView>
     </View>
   );
@@ -61,6 +62,10 @@ function Page({ title, closeLabel, onClose, contentStyle, foot, children }: Prof
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  sky: { experimental_backgroundImage: profileSky },
+  scroll: { flexGrow: 1 },
+  content: { paddingBottom: space.s4 },
+  forest: { width: '100%', height: undefined, aspectRatio: 390 / 96, marginTop: 'auto' },
   bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   title: { flex: 1, textAlign: 'center' },
 });
