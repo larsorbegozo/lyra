@@ -49,6 +49,8 @@ function Page({ title, closeLabel, onClose, contentStyle, children }: ProfilePag
         <CloseButton label={closeLabel} onPress={onClose} />
       </View>
       <ScrollView
+        // A bounce would pull the forest off the bottom edge and show bare sky under it.
+        bounces={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.scroll}
       >

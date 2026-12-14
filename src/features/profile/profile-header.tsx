@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { FitText } from '@/ui/fit-text';
 import { PressDown } from '@/ui/press-down';
-import { screenGutter, space } from '@/ui/theme';
+import { profileBannerFade, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import cabin from '../../../assets/profile/cabin.png';
@@ -43,6 +43,8 @@ export function ProfileHeader({ look, name, since, onEdit }: ProfileHeaderProps)
       >
         <View style={{ width, height: width / BANNER_RATIO }}>
           <Image source={cabin} style={styles.cabin} />
+          <View style={[styles.fade, styles.fadeTop]} />
+          <View style={[styles.fade, styles.fadeBottom]} />
           <View style={styles.avatar}>
             <Avatar look={look} size={width * AVATAR_SHARE} ring />
           </View>
@@ -65,6 +67,9 @@ const styles = StyleSheet.create({
   who: { alignItems: 'center', gap: space.s3 },
   // An image's own size wins over `absoluteFill` unless it is told to take the box.
   cabin: { position: 'absolute', width: '100%', height: '100%' },
+  fade: { position: 'absolute', left: 0, right: 0, height: '30%' },
+  fadeTop: { top: 0, experimental_backgroundImage: profileBannerFade.top },
+  fadeBottom: { bottom: 0, experimental_backgroundImage: profileBannerFade.bottom },
   avatar: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   name: { textAlign: 'center', paddingHorizontal: screenGutter },
   since: { textAlign: 'center', paddingHorizontal: screenGutter },

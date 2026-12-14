@@ -1855,7 +1855,7 @@ the accessibility rules below stay as they are; only the look changes.
 - **Font:** Nunito Bold for all of it (§3).
 - **Top bar**, fixed while the screen scrolls: "Mi perfil" centered, a pixel X at the right that closes.
 - **Header:** the cabin banner (`assets/profile/cabin.png`, full width, 2.5 : 1) replaces the gradient band and the drawn
-  stars. The avatar, about 36% of the screen width, sits centered on it inside the gold pixel ring; under the banner the
+  stars. Its top and bottom edges fade into the sky. The avatar, about 36% of the screen width, sits centered on it inside the gold pixel ring; under the banner the
   name and "Aprendiendo … desde …". The avatar and the name still open the editing sheet. The pencil badge goes, as the
   reference has none; the avatar button keeps its "Editar perfil" label.
 - **Stat tiles:** flame and racha, open book and palabras, side by side with a lilac border.

@@ -212,6 +212,11 @@ export const profilePalette: Palette = {
 };
 /** Perfil's sky: the violet night, glowing low on the screen behind the forest. */
 export const profileSky = 'linear-gradient(to bottom, #29144D, #301757 86%, #8A349D)';
+/** The edges of Perfil's banner melt into that sky: its colour where the banner starts and where it ends. */
+export const profileBannerFade = {
+  top: 'linear-gradient(to bottom, #29144D, rgba(41, 20, 77, 0))',
+  bottom: 'linear-gradient(to top, #2C154F, rgba(44, 21, 79, 0))',
+} as const;
 /** The welcome (§14 Onboarding): violet on cream under a night sky, the same in both themes. */
 export const welcomePalette: Palette = {
   ...lightPalette,
