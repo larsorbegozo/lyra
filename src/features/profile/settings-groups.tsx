@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
 import { DAILY_GOALS } from '@/core/stats';
-import { THEME_CHOICES } from '@/data/settings-repository';
 import type { Preferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { ReminderRows } from '@/features/reminders/reminder-rows';
@@ -12,12 +11,6 @@ import { SettingRow } from '@/ui/setting-row';
 import { SwitchRow } from '@/ui/switch-row';
 
 import type { Choices, SettingsChoices } from './use-settings-choices';
-
-const THEME_LABELS = {
-  system: 'settings.themeSystem',
-  light: 'settings.themeLight',
-  dark: 'settings.themeDark',
-} as const;
 
 interface SwitchSetting {
   name: keyof Preferences;
@@ -81,26 +74,13 @@ export function StudyGroup({ db, settings }: { db: SqlDatabase; settings: Settin
   );
 }
 
-/** "Apariencia y sonido": the theme, the sounds and the vibration. Choices for this phone only. */
+/** "Sonido y vibración": both switches. Choices for this phone only. */
 export function LookGroup({ settings }: { settings: SettingsChoices }) {
   const { t } = useTranslation();
   const { choices } = settings;
   if (choices === null) return null;
   return (
     <RowGroup title={t('profile.sectionLook')}>
-      <SettingRow
-        art={profileArt.theme}
-        title={t('settings.theme')}
-        note={t('settings.themeNote')}
-        below={
-          <SegmentedControl
-            options={THEME_CHOICES.map((value) => ({ value, label: t(THEME_LABELS[value]) }))}
-            value={choices.theme}
-            onChange={settings.changeTheme}
-            accessibilityLabel={t('settings.theme')}
-          />
-        }
-      />
       <Switches list={LOOK_SWITCHES} settings={settings} choices={choices} />
     </RowGroup>
   );

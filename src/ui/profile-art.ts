@@ -22,13 +22,12 @@ import sparkles from '../../assets/profile/sparkles-large.png';
 import statistics from '../../assets/profile/statistics.png';
 import streak from '../../assets/profile/streak-large.png';
 import target from '../../assets/profile/target.png';
-import theme from '../../assets/profile/theme.png';
 import valley from '../../assets/profile/valley-large.png';
 import vibration from '../../assets/profile/vibration.png';
 
 export const PROFILE_TILE = 40;
 
-export const profileArt = { account, credits, goal, level, listening, newWordAudio, reminder, sounds, statistics, theme, vibration };
+export const profileArt = { account, credits, goal, level, listening, newWordAudio, reminder, sounds, statistics, vibration };
 
 /** The bigger pieces of Estadísticas, each at the size it is drawn in dp. The large ones are pre-scaled to stay crisp. */
 export const statsArt = {

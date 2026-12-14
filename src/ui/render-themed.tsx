@@ -13,7 +13,7 @@ const metrics = { frame: { x: 0, y: 0, width: 400, height: 800 }, insets: { top:
 
 createI18n('es');
 
-export function renderThemed(ui: ReactElement, scheme: ColorScheme = 'light') {
+export function renderThemed(ui: ReactElement, scheme: ColorScheme = 'dark') {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <GestureHandlerRootView>
       <SafeAreaProvider initialMetrics={metrics}>
