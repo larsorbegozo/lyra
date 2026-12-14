@@ -117,7 +117,7 @@ describe('ProfileScreen', () => {
       await show({ withPack: true });
       await fireEvent.press(await screen.findByRole('button', { name: /^Estadísticas\./ }));
       expect(router.push).toHaveBeenLastCalledWith('/stats');
-      await fireEvent.press(screen.getByRole('button', { name: /^Nivel\./ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Prueba de nivel\./ }));
       expect(router.push).toHaveBeenLastCalledWith('/level');
       await fireEvent.press(screen.getByRole('button', { name: 'Créditos' }));
       expect(router.push).toHaveBeenLastCalledWith('/credits');

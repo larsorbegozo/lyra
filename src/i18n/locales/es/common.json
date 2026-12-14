@@ -296,7 +296,7 @@
     "continue": "Seguir"
   },
   "level": {
-    "title": "Nivel",
+    "title": "Prueba de nivel",
     "back": "Volver",
     "retake": "Hacer la prueba",
     "note": "La prueba abre las partes que ya sabes. No cierra ninguna ni cambia lo que has estudiado.",
@@ -577,7 +577,7 @@
     "accountCta": "Guarda tu progreso",
     "accountCtaNote": "Entra con un código por correo y recupéralo en otro teléfono. Sin contraseñas.",
     "accountEnter": "Entrar",
-    "levelNote": "Empezar por otro punto",
+    "levelNote": "Descubre por dónde empezar",
     "version": "Versión {{version}}",
     "photo": "Foto",
     "photoChange": "Cambiar foto",
