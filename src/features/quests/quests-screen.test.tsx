@@ -30,7 +30,8 @@ describe('QuestsScreen', () => {
     expect(await screen.findByText('Progreso diario')).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'Diarias' })).toBeSelected();
     expect(screen.getByText('Nuevas mañana')).toBeOnTheScreen();
-    expect(screen.getByText('0 / 3')).toBeOnTheScreen();
+    // The board's bar: on some days a quest's own count reads "0 / 3" too.
+    expect(screen.getByLabelText('Progreso diario, 0 / 3')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('tab', { name: 'Semanales' }));
     expect(screen.getByText('Progreso semanal')).toBeOnTheScreen();
     expect(screen.getByText('Nuevas el lunes')).toBeOnTheScreen();
