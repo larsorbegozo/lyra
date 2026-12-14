@@ -70,7 +70,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   sky: { experimental_backgroundImage: profileSky },
   page: { flex: 1 },
-  scroll: { flexGrow: 1 },
+  // As tall as the fade, so nothing at rest sits under it.
+  scroll: { flexGrow: 1, paddingTop: space.s6 },
   fade: { position: 'absolute', top: 0, left: 0, right: 0, height: space.s6, experimental_backgroundImage: profileFade.top },
   content: { paddingBottom: space.s4 },
   forest: { width: '100%', height: undefined, aspectRatio: 390 / 96, marginTop: 'auto' },
