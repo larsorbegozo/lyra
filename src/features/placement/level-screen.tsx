@@ -1,14 +1,8 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { BackHandler, StyleSheet } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { BackHandler } from 'react-native';
 
-import { Button } from '@/ui/button';
-import { Card } from '@/ui/card';
-import { ProfilePage } from '@/ui/profile-page';
-import { screenGutter, space } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
-
+import { LevelIntro } from './level-intro';
 import { PlacementScreen } from './placement-screen';
 
 /**
@@ -38,24 +32,8 @@ export function LevelScreen() {
       {testing ? (
         <PlacementScreen onBack={overview} onFromZero={overview} onPlaced={() => undefined} onContinue={overview} />
       ) : (
-        <Overview onTest={() => setTesting(true)} />
+        <LevelIntro onTest={() => setTesting(true)} />
       )}
     </>
   );
 }
-
-function Overview({ onTest }: { onTest: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <ProfilePage title={t('level.title')} closeLabel={t('level.back')} onClose={() => router.back()} contentStyle={styles.content}>
-      <Card>
-        <ThemedText variant="body">{t('level.note')}</ThemedText>
-        <Button variant="secondary" label={t('level.retake')} onPress={onTest} />
-      </Card>
-    </ProfilePage>
-  );
-}
-
-const styles = StyleSheet.create({
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingVertical: space.s4 },
-});

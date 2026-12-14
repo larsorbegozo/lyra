@@ -40,11 +40,19 @@ async function database() {
 }
 
 describe('LevelScreen', () => {
-  it('offers only taking the test', async () => {
+  it('explains the test, in the language being learned, and starts it', async () => {
     await database();
     await renderThemed(<LevelScreen />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Hacer la prueba' }));
+    expect(await screen.findByText(/preguntas sobre palabras en inglés/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar la prueba' }));
     expect(screen.getByText('Unas 20 palabras, unos 2 minutos.')).toBeOnTheScreen();
+  });
+
+  it('goes back when the learner says not now', async () => {
+    await database();
+    await renderThemed(<LevelScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Ahora no' }));
+    expect(router.back).toHaveBeenCalled();
   });
 
   it('opens on the test when asked to', async () => {
