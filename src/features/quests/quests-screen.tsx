@@ -15,7 +15,6 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
-import { MedalsHeader } from './medals-header';
 import { useMedalMotion } from './use-medal-motion';
 import { QuestBoard } from './quest-board';
 import { QuestCard } from './quest-card';
@@ -57,7 +56,7 @@ function TabContent({ tab, quests, animate }: { tab: QuestTab; quests: Quests; a
   );
 }
 
-/** Misiones (design/DESIGN.md §14): Lyra (the trophy on Logros), and a panel with the day's quests, the week's and the achievements. */
+/** Misiones (design/DESIGN.md §14): Lyra, and a panel with the day's quests, the week's and the achievements. */
 export function QuestsScreen() {
   const { t } = useTranslation();
   const clearance = useTabBarClearance();
@@ -71,9 +70,9 @@ export function QuestsScreen() {
   const today = loaded.status === 'ready' ? loaded.data : null;
   const mood = today && lyraMood(today.daily.map(({ quest }) => quest));
 
-  // One watch for the header and the medals; only what is on screen loops.
   const animate = useMedalMotion(tab === 'achievements');
-  const earned = today?.achievements.filter(({ completedOn }) => completedOn !== null).length;
+  let line = today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests');
+  if (tab === 'achievements') line = t('quests.medal.lyra');
 
   const open = (next: QuestTab) => {
     setTab(next);
@@ -83,18 +82,14 @@ export function QuestsScreen() {
 
   return (
     <View style={styles.screen}>
-      {tab === 'achievements' ? (
-        <MedalsHeader animate={animate} count={today && { earned: earned ?? 0, total: today.achievements.length }} />
-      ) : (
-        <NightHero
-          scene="misiones"
-          ground={nightScene.flatSky}
-          pose={mood === 'allDone' ? 'love' : 'alert_resting'}
-          line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
-          lyra={LYRA}
-          bubble={BUBBLE}
-        />
-      )}
+      <NightHero
+        scene="misiones"
+        ground={nightScene.flatSky}
+        pose={tab === 'achievements' || mood === 'allDone' ? 'love' : 'alert_resting'}
+        line={line}
+        lyra={LYRA}
+        bubble={BUBBLE}
+      />
       <View style={[styles.panel, { paddingBottom: clearance }]}>
         <PixelPanel header={<QuestTabs value={tab} onChange={open} />}>
           <ScrollView ref={scroll} contentContainerStyle={styles.content}>

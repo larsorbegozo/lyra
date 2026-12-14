@@ -1,11 +1,11 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import type { Achievement } from '@/core/quests';
 import { gameRaised, space, stackedFontScale, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { MEDAL_ART, SHINES, shineLocked } from './medal-art';
+import { MEDAL_ART, SHINES, shineLocked, trophy, trophyMotion } from './medal-art';
 import { MedalImage } from './medal-image';
 import { medals, TIERS } from './medals';
 import type { Medal } from './medals';
@@ -17,12 +17,22 @@ export function AchievementsTab({ achievements, animate }: { achievements: reado
   const { t } = useTranslation();
   const { radius, size } = useTheme();
   const columns = useWindowDimensions().fontScale >= stackedFontScale ? 2 : COLUMNS;
+  const earned = achievements.filter(({ completedOn }) => completedOn !== null).length;
   return (
-    <View style={styles.tab}>
-      <ThemedText variant="title" accessibilityRole="header">
+    <View style={[styles.box, { borderRadius: radius.xl, borderWidth: size.questBorder, borderColor: gameRaised.panel.edge }]}>
+      <MedalImage still={trophy} motion={trophyMotion} animate={animate} style={styles.trophy} />
+      <ThemedText variant="bodyStrong" style={styles.text}>
+        <Trans
+          i18nKey="quests.medal.unlocked"
+          count={earned}
+          values={{ total: achievements.length }}
+          components={{ gold: <ThemedText variant="bodyStrong" color="star" /> }}
+        />
+      </ThemedText>
+      <ThemedText variant="title" accessibilityRole="header" style={styles.text}>
         {t('quests.medal.collection')}
       </ThemedText>
-      <View style={[styles.grid, { borderRadius: radius.xl, borderWidth: size.questBorder, borderColor: gameRaised.panel.edge }]}>
+      <View style={styles.grid}>
         {medals(achievements).map((medal, index) => (
           <MedalCell key={medal.family} medal={medal} column={index % columns} columns={columns} animate={animate} />
         ))}
@@ -60,8 +70,10 @@ function MedalCell({ medal, column, columns, animate }: { medal: Medal; column: 
 }
 
 const styles = StyleSheet.create({
-  tab: { gap: space.s2 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space.s4, paddingVertical: space.s3 },
+  box: { gap: space.s2, paddingVertical: space.s3 },
+  // The art is 480x258.
+  trophy: { width: '45%', aspectRatio: 480 / 258, alignSelf: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space.s4 },
   cell: { alignItems: 'center', paddingHorizontal: space.s1 },
   medal: { width: '90%', aspectRatio: 1 },
   text: { textAlign: 'center' },

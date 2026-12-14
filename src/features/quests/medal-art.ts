@@ -12,8 +12,6 @@ import shine0 from '../../../assets/achievements/shine-0.webp';
 import shine1 from '../../../assets/achievements/shine-1.webp';
 import shine2 from '../../../assets/achievements/shine-2.webp';
 import shineLocked from '../../../assets/achievements/shine-locked.webp';
-import skyMotion from '../../../assets/achievements/sky-motion.webp';
-import sky from '../../../assets/achievements/sky.png';
 import streak7 from '../../../assets/achievements/streak-7-bronze.png';
 import streak30 from '../../../assets/achievements/streak-30-silver.png';
 import streak100 from '../../../assets/achievements/streak-100-gold.png';
@@ -44,4 +42,4 @@ export const MEDAL_ART: Record<Family, { levels: readonly number[]; locked: numb
 
 /** The looping glints over the earned medals, one per column so they do not blink together. */
 export const SHINES = [shine0, shine1, shine2];
-export { shineLocked, sky, skyMotion, trophy, trophyMotion };
+export { shineLocked, trophy, trophyMotion };

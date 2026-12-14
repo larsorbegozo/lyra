@@ -662,6 +662,7 @@
     "weeklyProgress": "Progreso semanal",
     "medal": {
       "collection": "Mi colección",
+      "lyra": "Mira todo lo que llevas.",
       "unlocked_one": "<gold>{{count}} de {{total}}</gold> desbloqueado",
       "unlocked_other": "<gold>{{count}} de {{total}}</gold> desbloqueados",
       "family": {
