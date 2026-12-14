@@ -1873,6 +1873,9 @@ the accessibility rules below stay as they are; only the look changes.
 - **Cuenta, signed in** (Lars's reference): the learner's own avatar with the gold ring between two clouds, their name
   and address; a card with a green check that says the session is on; "Privacidad y condiciones" with a row per page;
   Cerrar sesión, with what stays on the phone under it; Borrar cuenta in pink. Signing out and deleting work as before.
+- **Prueba de nivel** (Lars's reference): a landscape with the moon and the observatory, its edges melted into the sky;
+  "¿Por dónde empezar?"; a card "Cómo funciona" with three steps, each with its picture, naming the language being
+  learned; a light lilac "Empezar la prueba" and "Ahora no", which goes back.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 
