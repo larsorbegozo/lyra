@@ -59,7 +59,7 @@ describe('AccountView', () => {
     expect(test.sent).toEqual(['ana@example.com']);
 
     await type('Código', '12ab3456');
-    await screen.findByText('Tu cuenta es ana@example.com.');
+    await screen.findByText('Sesión iniciada');
     expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
 
     await fireEvent.press(screen.getByText('Cerrar sesión'));
@@ -75,7 +75,7 @@ describe('AccountView', () => {
     test.failNext(ERRORS.expired);
     await type('Código', '123456');
     await screen.findByText('El código no es correcto o ya venció. Pide uno nuevo.');
-    expect(screen.queryByText('Tu cuenta es ana@example.com.')).toBeNull();
+    expect(screen.queryByText('Sesión iniciada')).toBeNull();
     // The wrong code is cleared so the next one can be typed straight away.
     expect(screen.getByLabelText('Código').props.value).toBe('');
   });
@@ -89,7 +89,7 @@ describe('AccountView', () => {
     await type('Código', '12345');
     expect(test.verified).toEqual([]);
     await type('Código', '123456');
-    await screen.findByText('Tu cuenta es ana@example.com.');
+    await screen.findByText('Sesión iniciada');
     expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
   });
 
@@ -163,7 +163,7 @@ describe('AccountView', () => {
     expect(onAccepted).not.toHaveBeenCalled();
 
     await type('Código', '123456');
-    await screen.findByText('Tu cuenta es ana@example.com.');
+    await screen.findByText('Sesión iniciada');
     expect(onAccepted).toHaveBeenCalledWith('user-1');
     expect(onAccepted).toHaveBeenCalledTimes(1);
   });

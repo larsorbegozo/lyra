@@ -10,7 +10,7 @@ import { ThemedText } from './themed-text';
 
 interface SettingRowProps {
   /** The pixel tile at the start of the row (`profileArt`). Decoration only. */
-  art: number;
+  art?: number;
   title: string;
   /** One line saying what the setting does. */
   note?: string;
@@ -46,7 +46,7 @@ export function SettingRow({
   const line = (
     <>
       {/* No `accessibilityLabel`: a screen reader skips it and reads the row's words. */}
-      <Image source={art} style={styles.art} />
+      {art !== undefined && <Image source={art} style={styles.art} />}
       <View style={styles.text}>
         <ThemedText variant="bodyStrong">{title}</ThemedText>
         {note !== undefined && (
