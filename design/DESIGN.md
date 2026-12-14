@@ -987,8 +987,7 @@ nivel") with "Hacer la prueba" and "Ahora no"; either answers it for good.
 
 **The native splash** (Lars, 13 December 2026): the sky at the top of the splash art (`splashSky`, `#979DF4`) and
 nothing else, the same in both of the phone's modes. It holds no picture because Android 12 and later keep only a small
-circle of a splash icon. `tooling/native-art.test.ts` keeps `app.json` on `splashSky`. The splash is native, so it does
-not follow Tema. Only a release build shows it as it is, not Expo Go or a development build.
+circle of a splash icon. `tooling/native-art.test.ts` keeps `app.json` on `splashSky`. Only a release build shows it as it is, not Expo Go or a development build.
 
 **The animation** (`SplashIntro`): from the first frame the app draws over everything Lars's full-screen pixel art of
 Lyra asleep in a meadow, filling the screen and cropped at the sides on narrower phones (13 December 2026). When the first
