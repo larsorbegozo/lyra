@@ -30,7 +30,8 @@ describe('QuestsScreen', () => {
     expect(await screen.findByText('Progreso diario')).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'Diarias' })).toBeSelected();
     expect(screen.getByText('Nuevas mañana')).toBeOnTheScreen();
-    expect(screen.getByText('0 / 3')).toBeOnTheScreen();
+    // The day's total comes first. Some days a quest of 3 says the same under it.
+    expect(screen.getAllByText('0 / 3')[0]).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('tab', { name: 'Semanales' }));
     expect(screen.getByText('Progreso semanal')).toBeOnTheScreen();
     expect(screen.getByText('Nuevas el lunes')).toBeOnTheScreen();
