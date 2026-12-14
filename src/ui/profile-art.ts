@@ -23,8 +23,6 @@ import sky1 from '../../assets/profile/sky1-large.png';
 import sky2 from '../../assets/profile/sky2-large.png';
 import sparkles from '../../assets/profile/sparkles-large.png';
 import statistics from '../../assets/profile/statistics.png';
-import streak from '../../assets/profile/streak-large.png';
-import streakMoving from '../../assets/profile/streak-motion.webp';
 import target from '../../assets/profile/target.png';
 import valley from '../../assets/profile/valley-large.png';
 import vibration from '../../assets/profile/vibration.png';
@@ -35,7 +33,6 @@ export const profileArt = { account, credits, goal, level, listening, newWordAud
 
 /** The bigger pieces of Estadísticas, each at the size it is drawn in dp. The large ones are pre-scaled to stay crisp. */
 export const statsArt = {
-  streak: { source: streak, moving: streakMoving, width: 81, height: 81 },
   sparkles: { source: sparkles, width: 29, height: 27 },
   books: { source: books, width: 48, height: 43 },
   target: { source: target, width: 36, height: 36 },

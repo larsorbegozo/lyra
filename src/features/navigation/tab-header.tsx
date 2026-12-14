@@ -53,6 +53,7 @@ export function TabHeader() {
       </View>
       {streak !== null && (
         <StreakChip
+          days={streak.days}
           count={number.format(streak.days)}
           lit={streak.countsToday}
           accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', { count: streak.days })}

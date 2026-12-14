@@ -8,11 +8,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Button } from '@/ui/button';
-import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
-import { PACK_ICONS } from '@/ui/pack-icons';
 import { ResultsHero } from '@/ui/results-hero';
 import { screenGutter, space, tabularNumbers } from '@/ui/theme';
+import { StreakFlame } from '@/ui/streak-flame';
 import { ThemedText } from '@/ui/themed-text';
 import { usePop } from '@/ui/use-pop';
 import { WeekPanel } from '@/ui/week-panel';
@@ -70,7 +69,8 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
             style={styles.block}
           >
             <View style={styles.count}>
-              <MotionSprite {...PACK_ICONS.flame} width={FLAME_SIZE} />
+              {/* The count's own day, so the flame changes as it pops to a new milestone. */}
+              <StreakFlame days={shown} size={FLAME_SIZE} moving />
               <Animated.View style={style}>
                 <ThemedText variant="wordHero" color="starText" style={tabularNumbers}>
                   {new Intl.NumberFormat(i18n.language).format(shown)}
@@ -87,7 +87,12 @@ export function StreakScreen({ day: { streak, week }, offer, onContinue }: Strea
               <WeekPanel
                 // The screen only follows a session finished today, so the last counted day is today.
                 today={week.findLast((entry) => entry.status === 'counted')?.date}
-                days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status }))}
+                days={week.map((entry) => ({
+                  key: entry.date,
+                  initial: format(entry.date, 'narrow'),
+                  status: entry.status,
+                  streak: entry.streak,
+                }))}
               />
             </View>
           </View>

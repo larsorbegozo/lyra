@@ -8,9 +8,9 @@ import { Twinkle } from '@/ui/ambient-art';
 import { Arrive } from '@/ui/arrive';
 import { homeArt } from '@/ui/home-art';
 import type { Art } from '@/ui/home-art';
-import { MotionSprite } from '@/ui/motion-sprite';
 import { statsArt } from '@/ui/profile-art';
 import { ProfilePage } from '@/ui/profile-page';
+import { StreakFlame } from '@/ui/streak-flame';
 import { profileStats, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 import { useLoop } from '@/ui/use-loop';
@@ -21,6 +21,7 @@ import { WordsCard } from './words-card';
 
 /** At least this wide, in dp, so at large text sizes the two figures stack instead of squeezing. */
 const FIGURE_BASIS = 140;
+const FLAME_DP = 81;
 
 interface FigureProps {
   value: string;
@@ -70,12 +71,7 @@ function StreakCard({ current, best }: { current: number; best: number }) {
         </ThemedText>
       </View>
       <View style={styles.flame}>
-        <MotionSprite
-          moving={statsArt.streak.moving}
-          still={statsArt.streak.source}
-          width={statsArt.streak.width}
-          style={styles.flameArt}
-        />
+        <StreakFlame days={current} size={FLAME_DP} moving style={styles.flameArt} />
         <Twinkle time={sparkle} cycles={1} low={0.12} style={styles.sparkles}>
           <Image source={statsArt.sparkles.source} style={statsArt.sparkles} />
         </Twinkle>

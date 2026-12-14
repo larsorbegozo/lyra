@@ -1,20 +1,15 @@
-import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
-import { MotionSprite } from './motion-sprite';
-import { PACK_ICONS } from './pack-icons';
+import { StreakFlame } from './streak-flame';
 import { radius, size, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 import type { WeekStripDay } from './week-strip';
 
-/** A day without a session, gone by or still to come. */
-const UNLIT_OPACITY = 0.3;
-
 /**
- * The streak screen's week (design/DESIGN.md §11, WeekStrip): a panel with a pixel flame for every day, dim when the day
- * has no session, and today's column framed with its flame burning. Decoration, as `WeekStrip` is.
+ * The streak screen's week (design/DESIGN.md §11, WeekStrip): a panel with a pixel flame for every day, the one the
+ * streak had reached then or grey without a session, and today's column framed with its flame burning. Decoration, as `WeekStrip` is.
  */
-export function WeekPanel({ days, today }: { days: readonly WeekStripDay[]; today: string | undefined }) {
+export function WeekPanel({ days, today }: { days: readonly (WeekStripDay & { streak: number })[]; today: string | undefined }) {
   const { colors } = useTheme();
   return (
     <View
@@ -30,11 +25,7 @@ export function WeekPanel({ days, today }: { days: readonly WeekStripDay[]; toda
             key={day.key}
             style={[styles.day, isToday && { borderColor: colors.starText, backgroundColor: colors.surfaceSunken }]}
           >
-            {isToday ? (
-              <MotionSprite {...PACK_ICONS.flame} width={size.iconMd} />
-            ) : (
-              <Image source={PACK_ICONS.flame.still} style={[styles.flame, !lit && styles.unlit]} />
-            )}
+            <StreakFlame days={day.streak} size={size.iconMd} moving={isToday} />
             <ThemedText variant="caption" color={lit || day.status === 'pending' ? 'text' : 'textMuted'}>
               {day.initial}
             </ThemedText>
@@ -56,6 +47,4 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
     borderRadius: radius.md,
   },
-  flame: { width: size.iconMd, height: size.iconMd },
-  unlit: { opacity: UNLIT_OPACITY },
 });

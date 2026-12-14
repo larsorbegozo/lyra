@@ -97,13 +97,15 @@ export function streaks(activeDates: ReadonlySet<string>, today: string): Streak
     while (activeDates.has(addDays(date, length))) length += 1;
     best = Math.max(best, length);
   }
-  let current = 0;
-  let day = activeDates.has(today) ? today : addDays(today, -1);
-  while (activeDates.has(day)) {
-    current += 1;
-    day = addDays(day, -1);
-  }
+  const current = runEndingOn(activeDates, activeDates.has(today) ? today : addDays(today, -1));
   return { current, best };
+}
+
+/** How many days in a row, ending on `date`, are in `dates`. */
+function runEndingOn(dates: ReadonlySet<string>, date: string): number {
+  let length = 0;
+  while (dates.has(addDays(date, -length))) length += 1;
+  return length;
 }
 
 /** How many words are in each state. A word with no card is new. */
@@ -145,6 +147,8 @@ export interface WeekDay {
   date: string;
   /** `pending` is today before it counts; `missed` a past day that did not. */
   status: 'counted' | 'missed' | 'pending' | 'future';
+  /** Days in a row up to and including this one; 0 when it did not count. */
+  streak: number;
 }
 
 /** The Monday-to-Sunday week of `today`, with which days the streak counts. */
@@ -152,8 +156,8 @@ export function weekOf(dates: ReadonlySet<string>, today: string): WeekDay[] {
   const monday = addDays(today, -weekdayOf(today));
   return Array.from({ length: 7 }, (_, weekday) => {
     const date = addDays(monday, weekday);
-    if (dates.has(date)) return { date, status: 'counted' };
-    return { date, status: date === today ? 'pending' : date < today ? 'missed' : 'future' };
+    if (dates.has(date)) return { date, status: 'counted', streak: runEndingOn(dates, date) };
+    return { date, status: date === today ? 'pending' : date < today ? 'missed' : 'future', streak: 0 };
   });
 }
 

@@ -76,6 +76,11 @@ describe('weekOf', () => {
       'future',
     ]);
   });
+
+  it('counts each day of a streak that began the week before', () => {
+    const dates = new Set(['2026-01-04', '2026-01-05', '2026-01-07']);
+    expect(weekOf(dates, '2026-01-07').map((day) => day.streak)).toEqual([2, 0, 1, 0, 0, 0, 0]);
+  });
 });
 
 describe('studyAnswersOn', () => {

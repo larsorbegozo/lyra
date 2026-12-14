@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { Loaded } from '@/features/data-loading/use-focus-load';
 import { homeArt } from '@/ui/home-art';
 import { PressDown } from '@/ui/press-down';
+import { StreakFlame } from '@/ui/streak-flame';
 import { screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
@@ -12,6 +13,7 @@ import type { ProfileSummary } from './use-profile-summary';
 
 /** At least this wide, in dp, so at the largest text size the tiles wrap onto two rows instead of squeezing. */
 const TILE_BASIS = 140;
+const FLAME_DP = 32;
 
 /**
  * Two numbers under Perfil's header (design/DESIGN.md §14 Profile): the streak and the words known. Each opens where it is explained. While they load, each shows a dash.
@@ -23,13 +25,13 @@ export function StatTiles({ summary }: { summary: Loaded<ProfileSummary> }) {
   const number = new Intl.NumberFormat(i18n.language);
 
   const tiles = [
-    { count: data?.streakDays ?? null, label: (count: number) => t('profile.streakTile', { count }), href: '/stats', art: homeArt.streak },
-    { count: data?.knownWords ?? null, label: (count: number) => t('profile.wordsTile', { count }), href: '/words', art: homeArt.book },
+    { count: data?.streakDays ?? null, label: (count: number) => t('profile.streakTile', { count }), href: '/stats', picture: <StreakFlame days={data?.streakDays ?? 0} size={FLAME_DP} /> },
+    { count: data?.knownWords ?? null, label: (count: number) => t('profile.wordsTile', { count }), href: '/words', picture: <Image source={homeArt.book.source} style={homeArt.book} /> },
   ] as const;
 
   return (
     <View style={styles.row}>
-      {tiles.map(({ count, label, href, art }) => {
+      {tiles.map(({ count, label, href, picture }) => {
         const words = label(count ?? 0);
         return (
           <PressDown
@@ -44,7 +46,7 @@ export function StatTiles({ summary }: { summary: Loaded<ProfileSummary> }) {
               { backgroundColor: colors.surface, borderRadius: radius.lg, minHeight: size.touchMin },
             ]}
           >
-            <Image source={art.source} style={{ width: art.width, height: art.height }} />
+            {picture}
             <View style={styles.text}>
               <ThemedText variant="display" style={styles.number}>
                 {count === null ? t('stats.noData') : number.format(count)}
