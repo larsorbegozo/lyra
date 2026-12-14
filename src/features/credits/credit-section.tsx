@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { creditsArt } from '@/ui/profile-art';
 import { PressDown } from '@/ui/press-down';
-import { invisible, space, useTheme } from '@/ui/theme';
+import { duration, invisible, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 const ART = 34;
@@ -22,6 +23,7 @@ interface CreditSectionProps {
 /** A card of Créditos that opens and closes from its header (design/DESIGN.md §14). */
 export function CreditSection({ art, title, open, onToggle, children }: CreditSectionProps) {
   const { colors, elevation, radius } = useTheme();
+  const reduceMotion = useReducedMotion();
   return (
     <View style={[elevation[1], styles.card, { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
       <PressDown
@@ -35,7 +37,15 @@ export function CreditSection({ art, title, open, onToggle, children }: CreditSe
         <ThemedText variant="heading" style={styles.title}>
           {title}
         </ThemedText>
-        <Image source={creditsArt.expand} style={[styles.expand, open && styles.opened]} />
+        <Animated.View
+          style={{
+            transform: [{ rotate: open ? '180deg' : '0deg' }],
+            transitionProperty: 'transform',
+            transitionDuration: reduceMotion ? 0 : duration.base,
+          }}
+        >
+          <Image source={creditsArt.expand} style={styles.expand} />
+        </Animated.View>
       </PressDown>
       {open && <View style={styles.body}>{children}</View>}
     </View>
@@ -48,6 +58,5 @@ const styles = StyleSheet.create({
   art: { width: ART, height: ART },
   title: { flex: 1 },
   expand: { width: 16, height: 16 },
-  opened: { transform: [{ rotate: '180deg' }] },
   body: { paddingHorizontal: space.s5, paddingBottom: space.s4 },
 });

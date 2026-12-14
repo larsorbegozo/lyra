@@ -284,7 +284,7 @@ export function AccountScreen() {
   const close = () => router.back();
   if (client === null || session.status === 'signedIn') {
     return (
-      <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={close} contentStyle={styles.body}>
+      <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={close} contentStyle={styles.body} clouds={session.status !== 'signedIn'}>
         {session.status === 'signedIn' && <AccountHeader email={session.email} />}
         <AccountPanel />
       </ProfilePage>

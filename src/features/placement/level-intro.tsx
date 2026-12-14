@@ -7,6 +7,7 @@ import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { loadCurrentLanguage } from '@/features/languages/language-menu';
 import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
+import { TwinklingStars } from '@/ui/ambient-art';
 import { Button } from '@/ui/button';
 import { Card } from '@/ui/card';
 import { EdgeFades } from '@/ui/edge-fades';
@@ -28,7 +29,7 @@ function Landscape() {
   return (
     <View style={{ width, height: HERO_HEIGHT * scale, overflow: 'hidden' }}>
       <Image source={levelArt.valley} style={[layer, { top: -134 * scale }]} />
-      <Image source={levelArt.stars} style={[layer, { top: -15 * scale }]} />
+      <TwinklingStars width={width} top={-15 * scale} />
       <Image
         source={levelArt.moon}
         style={{ position: 'absolute', left: 54 * scale, top: 25 * scale, width: 103 * scale, height: 79.46 * scale }}

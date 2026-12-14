@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { listPackCredits } from '@/data/word-repository';
@@ -16,6 +16,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { FONT_CREDITS, isShareAlike } from './app-credits';
 import { CreditEntry } from './credit-entry';
 import { CreditSection } from './credit-section';
+import { Lantern } from './lantern';
 
 /** The section that stands for the app itself; a pack's is its id. */
 const APP = 'app';
@@ -73,7 +74,7 @@ export function CreditsScreen() {
   return (
     <ProfilePage title={t('credits.title')} closeLabel={t('credits.back')} onClose={() => router.back()} contentStyle={styles.content}>
       <View style={styles.hero}>
-        <Image source={creditsArt.lantern} style={styles.lantern} />
+        <Lantern />
         <View style={styles.heroText}>
           <ThemedText variant="title" accessibilityRole="header">
             {t('credits.heading')}
@@ -110,7 +111,6 @@ export function CreditsScreen() {
 const styles = StyleSheet.create({
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   hero: { flexDirection: 'row', alignItems: 'center', gap: space.s4, paddingBottom: space.s2 },
-  lantern: { width: 49, height: 61 },
   heroText: { flex: 1, gap: space.s1 },
   note: { paddingTop: space.s4, borderTopWidth: StyleSheet.hairlineWidth },
 });

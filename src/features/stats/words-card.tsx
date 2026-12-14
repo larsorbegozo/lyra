@@ -1,10 +1,11 @@
 import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import type { WordState } from '@/core/learning';
 import { Card } from '@/ui/card';
 import { statsArt } from '@/ui/profile-art';
-import { profileStats, size, space, useTheme } from '@/ui/theme';
+import { duration, profileStats, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 /** The states the learner has started on, most known first: the order the bar fills and the rows read in. */
@@ -17,6 +18,7 @@ const SHOWN = ['mastered', 'familiar', 'learning'] as const;
 export function WordsCard({ words }: { words: Record<WordState, number> }) {
   const { t, i18n } = useTranslation();
   const { colors, radius } = useTheme();
+  const reduceMotion = useReducedMotion();
   const number = new Intl.NumberFormat(i18n.language);
   const known = words.familiar + words.mastered;
 
@@ -41,6 +43,22 @@ export function WordsCard({ words }: { words: Record<WordState, number> }) {
         {SHOWN.map((state) => (
           <View key={state} style={{ flex: words[state], backgroundColor: profileStats[state] }} />
         ))}
+        {/* A cover that draws back to the right, so the bar fills from the left when the card appears. */}
+        {!reduceMotion && (
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              {
+                backgroundColor: colors.surfaceSunken,
+                transformOrigin: 'right',
+                transform: [{ scaleX: 0 }],
+                animationName: { from: { transform: [{ scaleX: 1 }] } },
+                animationDuration: duration.base * 4,
+                animationFillMode: 'backwards',
+              },
+            ]}
+          />
+        )}
       </View>
       <View>
         {SHOWN.map((state) => (

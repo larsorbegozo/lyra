@@ -4,13 +4,16 @@ import { useTranslation } from 'react-i18next';
 
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
+import { Twinkle } from '@/ui/ambient-art';
 import { Arrive } from '@/ui/arrive';
 import { homeArt } from '@/ui/home-art';
 import type { Art } from '@/ui/home-art';
+import { MotionSprite } from '@/ui/motion-sprite';
 import { statsArt } from '@/ui/profile-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { profileStats, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
+import { useLoop } from '@/ui/use-loop';
 
 import { useStats } from './use-stats';
 import { WeekCard } from './week-card';
@@ -50,6 +53,7 @@ function Figure({ value, label, note, art }: FigureProps) {
 function StreakCard({ current, best }: { current: number; best: number }) {
   const { t } = useTranslation();
   const { elevation, radius } = useTheme();
+  const sparkle = useLoop(1600);
   return (
     <View
       accessible
@@ -66,8 +70,15 @@ function StreakCard({ current, best }: { current: number; best: number }) {
         </ThemedText>
       </View>
       <View style={styles.flame}>
-        <Image source={statsArt.streak.source} style={[styles.flameArt, statsArt.streak]} />
-        <Image source={statsArt.sparkles.source} style={[styles.sparkles, statsArt.sparkles]} />
+        <MotionSprite
+          moving={statsArt.streak.moving}
+          still={statsArt.streak.source}
+          width={statsArt.streak.width}
+          style={styles.flameArt}
+        />
+        <Twinkle time={sparkle} cycles={1} low={0.12} style={styles.sparkles}>
+          <Image source={statsArt.sparkles.source} style={statsArt.sparkles} />
+        </Twinkle>
       </View>
     </View>
   );

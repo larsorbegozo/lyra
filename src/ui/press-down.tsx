@@ -11,7 +11,8 @@ interface PressDownProps extends Omit<PressableProps, 'style' | 'children'> {
   surfaceStyle: (pressed: boolean) => StyleProp<ViewStyle>;
   /** Outer style of the touch area: margins, flex, alignment. */
   style?: StyleProp<ViewStyle>;
-  children: React.ReactNode;
+  /** A function gets whether it is pressed, for a part that reacts on its own. */
+  children: React.ReactNode | ((pressed: boolean) => React.ReactNode);
 }
 
 /**
@@ -38,7 +39,7 @@ export function PressDown({ surfaceStyle, style, children, disabled, ...rest }: 
               },
             ]}
           >
-            {children}
+            {typeof children === 'function' ? children(pressed) : children}
           </Animated.View>
         );
       }}
