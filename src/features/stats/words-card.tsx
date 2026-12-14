@@ -1,51 +1,54 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { WORD_STATES } from '@/core/learning';
 import type { WordState } from '@/core/learning';
 import { Card } from '@/ui/card';
-import { StateBadge } from '@/ui/state-badge';
-import { size, space, useTheme } from '@/ui/theme';
+import { statsArt } from '@/ui/profile-art';
+import { profileStats, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-/** Most known first: the order the bar fills and the rows read in. */
-const MOST_KNOWN_FIRST = [...WORD_STATES].reverse();
+/** The states the learner has started on, most known first: the order the bar fills and the rows read in. */
+const SHOWN = ['mastered', 'familiar', 'learning'] as const;
 
 /**
- * The words the learner knows (Familiar and Dominada, as in Perfil), over a bar of the whole pack and a row per state.
- * The bar is decoration: the rows say the same in numbers.
+ * The words the learner knows (Familiar and Dominada, as in Perfil), over a bar of the words started and a row per
+ * state. The bar is decoration: the rows say the same in numbers.
  */
 export function WordsCard({ words }: { words: Record<WordState, number> }) {
   const { t, i18n } = useTranslation();
   const { colors, radius } = useTheme();
   const number = new Intl.NumberFormat(i18n.language);
   const known = words.familiar + words.mastered;
-  const fills: Record<WordState, string> = {
-    mastered: colors.star,
-    familiar: colors.familiarText,
-    learning: colors.primary,
-    new: colors.surfaceSunken,
-  };
 
   return (
-    <Card title={t('stats.words')}>
-      <View accessible style={styles.known}>
-        <ThemedText variant="display">{number.format(known)}</ThemedText>
-        <ThemedText variant="bodyStrong">{t('stats.knownWords', { count: known })}</ThemedText>
+    <Card>
+      <View style={styles.header}>
+        <Image source={statsArt.books.source} style={statsArt.books} />
+        <View accessible style={styles.title}>
+          <ThemedText variant="heading" accessibilityRole="header">
+            {t('stats.words')}
+          </ThemedText>
+          <ThemedText variant="bodyStrong" color="textMuted">
+            {t('stats.knownWords', { count: known, number: number.format(known) })}
+          </ThemedText>
+        </View>
       </View>
       <View
-        style={[styles.bar, { borderRadius: radius.pill }]}
+        style={[styles.bar, { borderRadius: radius.pill, backgroundColor: colors.surfaceSunken }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {MOST_KNOWN_FIRST.map((state) => (
-          <View key={state} style={{ flex: words[state], backgroundColor: fills[state] }} />
+        {SHOWN.map((state) => (
+          <View key={state} style={{ flex: words[state], backgroundColor: profileStats[state] }} />
         ))}
       </View>
       <View>
-        {MOST_KNOWN_FIRST.map((state) => (
+        {SHOWN.map((state) => (
           <View key={state} accessible style={styles.row}>
-            <StateBadge state={state} />
+            <View style={[styles.swatch, { backgroundColor: profileStats[state] }]} />
+            <ThemedText variant="bodyStrong" color="textMuted" style={styles.label}>
+              {t(`stats.${state}`)}
+            </ThemedText>
             <ThemedText variant="bodyStrong">{number.format(words[state])}</ThemedText>
           </View>
         ))}
@@ -55,7 +58,10 @@ export function WordsCard({ words }: { words: Record<WordState, number> }) {
 }
 
 const styles = StyleSheet.create({
-  known: { gap: space.s1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
+  title: { flex: 1 },
   bar: { flexDirection: 'row', height: size.progressBarHeight, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: space.s8 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.s3, minHeight: space.s8 },
+  swatch: { width: space.s3, height: space.s3, borderRadius: space.s1 },
+  label: { flex: 1 },
 });

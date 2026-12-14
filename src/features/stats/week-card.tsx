@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { weekActivity } from '@/core/stats';
 import { formatWeekday, parseLocalDate } from '@/features/vocabulary/format-date';
 import { Card } from '@/ui/card';
-import { space, useTheme } from '@/ui/theme';
+import { profileStats, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 /** Height of the busiest day's bar, in dp. */
-const TALLEST = 72;
+const TALLEST = 100;
+/** A day with no answers still shows a line. */
+const EMPTY = 3;
 
 interface WeekCardProps {
   /** Answers per local date. */
@@ -18,30 +20,35 @@ interface WeekCardProps {
 }
 
 /**
- * The answers of this week, a bar per day from Monday, against the week's busiest day. A screen reader hears the total,
- * not seven bars.
+ * The answers of this week, a bar per day from Monday, against the week's busiest day, today's in another color. A
+ * screen reader hears the total, not seven bars.
  */
 export function WeekCard({ activity, today }: WeekCardProps) {
   const { t, i18n } = useTranslation();
-  const { colors, radius } = useTheme();
+  const { radius } = useTheme();
   const week = weekActivity(activity, today);
   const total = week.reduce((sum, day) => sum + day.count, 0);
   const busiest = Math.max(1, ...week.map((day) => day.count));
 
   return (
-    <Card title={t('stats.week')}>
-      <ThemedText variant="body" color="textMuted">
-        {t('stats.weekAnswers', { count: total })}
-      </ThemedText>
+    <Card>
+      <View style={styles.header}>
+        <ThemedText variant="heading" accessibilityRole="header">
+          {t('stats.week')}
+        </ThemedText>
+        <ThemedText variant="bodyStrong" style={styles.total}>
+          {t('stats.weekAnswers', { count: total })}
+        </ThemedText>
+      </View>
       <View style={styles.week} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {week.map(({ date, count }) => (
           <View key={date} style={styles.day}>
             <View style={styles.track}>
               <View
                 style={{
-                  height: count === 0 ? space.s1 : Math.max(space.s2, (count / busiest) * TALLEST),
-                  borderRadius: radius.sm / 2,
-                  backgroundColor: count === 0 ? colors.surfaceSunken : colors.primary,
+                  height: count === 0 ? EMPTY : Math.max(space.s2, (count / busiest) * TALLEST),
+                  borderRadius: count === 0 ? EMPTY / 2 : radius.sm,
+                  backgroundColor: count === 0 ? profileStats.barEmpty : date === today ? profileStats.barToday : profileStats.bar,
                 }}
               />
             </View>
@@ -56,7 +63,9 @@ export function WeekCard({ activity, today }: WeekCardProps) {
 }
 
 const styles = StyleSheet.create({
+  header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.s2 },
+  total: { color: profileStats.gold },
   week: { flexDirection: 'row', gap: space.s2 },
   day: { flex: 1, alignItems: 'center', gap: space.s1 },
-  track: { height: TALLEST, alignSelf: 'stretch', justifyContent: 'flex-end' },
+  track: { height: TALLEST, width: '75%', justifyContent: 'flex-end' },
 });

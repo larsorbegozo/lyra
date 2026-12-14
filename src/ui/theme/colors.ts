@@ -217,6 +217,17 @@ export const profileFade = {
   top: 'linear-gradient(to bottom, #29144D, rgba(41, 20, 77, 0))',
   bottom: 'linear-gradient(to top, #2C154F, rgba(44, 21, 79, 0))',
 } as const;
+/** Estadísticas in Perfil's look (§14 Profile): the streak's own card, the week's bars and the words by state. */
+export const profileStats = {
+  streakCard: '#4D236B',
+  gold: '#FFDA91',
+  bar: '#C084FF',
+  barToday: '#FFBB69',
+  barEmpty: '#775492',
+  mastered: '#FFDA91',
+  familiar: '#83DFFF',
+  learning: '#EE92FB',
+} as const;
 /** The welcome (§14 Onboarding): violet on cream under a night sky, the same in both themes. */
 export const welcomePalette: Palette = {
   ...lightPalette,

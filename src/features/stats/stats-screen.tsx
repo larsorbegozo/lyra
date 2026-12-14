@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
-import { Card } from '@/ui/card';
 import { homeArt } from '@/ui/home-art';
+import { statsArt } from '@/ui/profile-art';
 import { ProfilePage } from '@/ui/profile-page';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { profileStats, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useStats } from './use-stats';
@@ -18,19 +18,52 @@ import { WordsCard } from './words-card';
 /** At least this wide, in dp, so at large text sizes the two figures stack instead of squeezing. */
 const FIGURE_BASIS = 140;
 
-/** One figure on its own card: a big number, what it measures and how it is worked out. */
-function Figure({ value, label, note }: { value: string; label: string; note: string }) {
+interface FigureProps {
+  value: string;
+  label: string;
+  note: string;
+  art: { source: number; width: number; height: number };
+}
+
+/** One figure on its own card: a big number, its picture, what it measures and how it is worked out. */
+function Figure({ value, label, note, art }: FigureProps) {
   const { colors, elevation, radius } = useTheme();
   return (
     <View
       accessible
       style={[styles.figure, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}
     >
-      <ThemedText variant="display">{value}</ThemedText>
+      <View style={styles.figureTop}>
+        <ThemedText variant="display">{value}</ThemedText>
+        <Image source={art.source} style={{ width: art.width, height: art.height }} />
+      </View>
       <ThemedText variant="bodyStrong">{label}</ThemedText>
       <ThemedText variant="caption" color="textMuted">
         {note}
       </ThemedText>
+    </View>
+  );
+}
+
+/** The streak on a card of its own color, with a big flame. */
+function StreakCard({ current, best }: { current: number; best: number }) {
+  const { t } = useTranslation();
+  const { elevation, radius } = useTheme();
+  return (
+    <View accessible style={[styles.streak, elevation[1], { borderRadius: radius.xl }]}>
+      <View style={styles.streakText}>
+        <ThemedText variant="bodyStrong" accessibilityRole="header">
+          {t('stats.streak')}
+        </ThemedText>
+        <ThemedText variant="display">{t('stats.days', { count: current })}</ThemedText>
+        <ThemedText variant="bodyStrong" style={styles.best}>
+          {t('stats.bestStreak', { count: best })}
+        </ThemedText>
+      </View>
+      <View style={styles.flame}>
+        <Image source={statsArt.streak.source} style={[styles.flameArt, statsArt.streak]} />
+        <Image source={statsArt.sparkles.source} style={[styles.sparkles, statsArt.sparkles]} />
+      </View>
     </View>
   );
 }
@@ -67,17 +100,7 @@ export function StatsScreen() {
           ) : (
             <>
               <Arrive index={0}>
-                <Card title={t('stats.streak')}>
-                  <View accessible style={styles.streak}>
-                    <View style={styles.streakText}>
-                      <ThemedText variant="display">{t('stats.days', { count: stats.streaks.current })}</ThemedText>
-                      <ThemedText variant="body" color="textMuted">
-                        {t('stats.bestStreak', { count: stats.streaks.best })}
-                      </ThemedText>
-                    </View>
-                    <Image source={homeArt.streak.source} style={{ width: homeArt.streak.width, height: homeArt.streak.height }} />
-                  </View>
-                </Card>
+                <StreakCard current={stats.streaks.current} best={stats.streaks.best} />
               </Arrive>
               <Arrive index={1}>
                 <WeekCard activity={stats.activity} today={stats.today} />
@@ -88,8 +111,9 @@ export function StatsScreen() {
                     value={rate(stats.accuracy)}
                     label={t('stats.accuracy')}
                     note={t('stats.accuracyNote', { correct: stats.accuracy.correct, total: stats.accuracy.total })}
+                    art={statsArt.target}
                   />
-                  <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} />
+                  <Figure value={rate(stats.retention)} label={t('stats.retention')} note={t('stats.retentionNote')} art={homeArt.book} />
                 </View>
               </Arrive>
             </>
@@ -107,6 +131,11 @@ const styles = StyleSheet.create({
   content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   figures: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s4 },
   figure: { flexGrow: 1, flexBasis: FIGURE_BASIS, gap: space.s1, padding: space.s4 },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
+  figureTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s2 },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s6, backgroundColor: profileStats.streakCard },
   streakText: { flex: 1, gap: space.s1 },
+  best: { color: profileStats.gold },
+  flame: { width: 96, height: 92 },
+  flameArt: { position: 'absolute', left: 0, bottom: 0 },
+  sparkles: { position: 'absolute', top: 0, right: 0 },
 });

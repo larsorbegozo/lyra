@@ -23,8 +23,6 @@ jest.mock('expo-router', () => {
   };
 });
 
-const packSize = BUNDLED_PACKS[0]!.words.length;
-
 async function database(answers: boolean[], finish = true): Promise<SqlDatabase> {
   const db = createTestDatabase();
   await migrate(db);
@@ -58,27 +56,27 @@ describe('StatsScreen', () => {
   it('invites a first session when nothing was answered, over the words by state', async () => {
     await show(await database([]));
     expect(await screen.findByText(/Todavía no has respondido nada/)).toBeOnTheScreen();
-    expect(screen.getByText('palabras que ya sabes')).toBeOnTheScreen();
-    expect(screen.getByText('Nueva')).toBeOnTheScreen();
-    expect(screen.getByText(new Intl.NumberFormat('es').format(packSize))).toBeOnTheScreen();
+    expect(screen.getByText('0 palabras que ya sabes')).toBeOnTheScreen();
+    expect(screen.getByText('En aprendizaje')).toBeOnTheScreen();
+    expect(screen.queryByText('Nueva')).toBeNull();
     expect(screen.queryByText('Esta semana')).toBeNull();
   });
 
   it('shows a one-day streak, the week, accuracy from the first tries and no retention yet', async () => {
     await show(await database([true, true, true, false]));
     expect(await screen.findByText('75 %', { exact: false })).toBeOnTheScreen();
-    expect(screen.getByText('9 de 12 respuestas, a la primera')).toBeOnTheScreen();
+    expect(screen.getByText('9 de 12 respuestas correctas al primer intento.')).toBeOnTheScreen();
     expect(screen.getAllByText('—').length).toBeGreaterThan(0); // no word seen twice: retention is unknown, not 0 %
     expect(screen.getByText('1 día')).toBeOnTheScreen();
-    expect(screen.getByText('Mejor: 1 día')).toBeOnTheScreen();
+    expect(screen.getByText('Mejor racha · 1 día')).toBeOnTheScreen();
     expect(screen.getByText('12 respuestas')).toBeOnTheScreen();
-    expect(screen.getByText('Aprendiendo')).toBeOnTheScreen();
+    expect(screen.getByText('En aprendizaje')).toBeOnTheScreen();
   });
 
   it('counts no streak day for answers of a session that was not finished', async () => {
     await show(await database([true, true], false));
     expect(await screen.findByText('0 días')).toBeOnTheScreen();
-    expect(screen.getByText('Mejor: 0 días')).toBeOnTheScreen();
+    expect(screen.getByText('Mejor racha · 0 días')).toBeOnTheScreen();
   });
 
   it('closes back to Home', async () => {
