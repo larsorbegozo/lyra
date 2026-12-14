@@ -21,7 +21,6 @@ import avatarRim from '../../assets/home/header/avatar-rim.png';
 import chevron from '../../assets/home/header/chevron.png';
 import settings from '../../assets/home/header/settings.png';
 import settingsWell from '../../assets/home/header/settings-well.png';
-import streak from '../../assets/home/header/streak.png';
 import streakWell from '../../assets/home/header/streak-well.png';
 import wordsChevron from '../../assets/words/chevron.png';
 import wordsRow from '../../assets/words/row.png';
@@ -57,7 +56,6 @@ export const homeArt = {
   chevron: art(chevron, 14, 8),
   settings: art(settings, 32, 32),
   settingsWell: art(settingsWell, 36, 36),
-  streak: art(streak, 32, 32),
   streakWell: art(streakWell, 64, 29),
   mapStars: art(mapStars, 414, 366),
   navBar: art(navBar, 414, 68),

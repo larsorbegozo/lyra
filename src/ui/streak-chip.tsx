@@ -1,15 +1,18 @@
 import { useEffect, useRef } from 'react';
-import { Image, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { ArtBackdrop } from './art-backdrop';
 import { homeArt } from './home-art';
 import { PressDown } from './press-down';
+import { StreakFlame } from './streak-flame';
 import { space, tabularNumbers, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 import { usePop } from './use-pop';
 
 interface StreakChipProps {
+  /** Days in a row, which pick the flame. */
+  days: number;
   /** The count, already formatted for the interface language. */
   count: string;
   /** Today already counts. */
@@ -19,17 +22,17 @@ interface StreakChipProps {
   onPress: () => void;
 }
 
-/** The unlit flame is the same pixel art, faded: the label says in words whether today counts. */
-/** The flame's share of the pack's size, as Lars asked. */
-const FLAME = 0.8;
+/** The flame's place: 0.8 of the pack's 32dp, as Lars asked. */
+const FLAME_DP = 25.6;
+/** Today does not count yet; the label says so in words too. */
 const UNLIT_OPACITY = 0.4;
 
 /** The streak: a pixel flame and the days in a row in a pixel well (design/DESIGN.md §11, StreakChip). */
-export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakChipProps) {
+export function StreakChip({ days, count, lit, accessibilityLabel, onPress }: StreakChipProps) {
   const { size } = useTheme();
   const { style, pop } = usePop();
   const shownCount = useRef(count);
-  const { streak, streakWell } = homeArt;
+  const { streakWell } = homeArt;
 
   // Pops when the count changes while on screen (coming back from a session), never on first appearance.
   useEffect(() => {
@@ -50,7 +53,7 @@ export function StreakChip({ count, lit, accessibilityLabel, onPress }: StreakCh
           style={{ minWidth: streakWell.width, minHeight: streakWell.height }}
           contentStyle={styles.well}
         >
-          <Image source={streak.source} style={[styles.flame, { width: streak.width * FLAME, height: streak.height * FLAME, opacity: lit ? 1 : UNLIT_OPACITY }]} />
+          <StreakFlame days={days} size={FLAME_DP} style={[styles.flame, { opacity: lit ? 1 : UNLIT_OPACITY }]} />
           <ThemedText variant="label" color={lit ? 'text' : 'textMuted'} style={tabularNumbers}>
             {count}
           </ThemedText>

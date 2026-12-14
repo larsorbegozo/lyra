@@ -37,6 +37,7 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Pixel art of Inicio | `assets/home/` | Made by Lars for Lyra (13 December 2026): scenery with ChatGPT (OpenAI) image generation, the other pieces drawn on a pixel grid; no third-party artwork |
 | Pixel art of the welcome and sign-in screens | `assets/auth/` | Provided by Lars for Lyra (13 December 2026); no third-party artwork |
 | Pixel art of Perfil | `assets/profile/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
+| Streak flames by milestone | `assets/streak/` | Provided by Lars for Lyra (14 December 2026), scaled up for Lyra; no third-party artwork |
 | Pixel art of the games | `assets/games/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
 | Pixel art of Logros | `assets/achievements/` | Made by Lars for Lyra (13 December 2026); no third-party artwork |
 | Pixel-art animations (`Lyra-Motion-V1` and its taller forest, `Lyra-Motion-V1-Forest`) | `assets/motion/` | Provided by Lars for Lyra (13 December 2026); the floor shadow of the jumping pose removed for Lyra |

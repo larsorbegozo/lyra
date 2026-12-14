@@ -1198,6 +1198,10 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   pack's still sprites), hidden before the answer. Its title is green ("¡Muy bien!") or rose ("Casi…"), the line under
   it explains, and "Continuar" is the primary button.
 - **Font:** Nunito Bold for all of it (§3).
+- **StreakFlame** (Lars's pack, 14 December 2026): the flame shows how long the streak is: grey at 0, orange from 1 day,
+  rose from 7, violet from 30, blue from 100, white and gold from 365. The same on Inicio, Mi perfil, Estadísticas and the
+  streak screen; in that screen's week each day shows the flame the streak had reached then, grey without a session, and
+  only today's burns. Achievement medals keep the orange one.
 - **Order of work (Lars):** the shared pieces first, shown on Elige el significado (02, 12, 13); then one pull request per
   game: Elige la palabra (03), Escucha y elige (06), Completa la frase (04), Word Match (01), Ordena la frase (05),
   Escribe la palabra (08), Escucha y escribe (07), then Contrarreloj (09–11). The quick check and the placement test take
@@ -1876,7 +1880,7 @@ the accessibility rules below stay as they are; only the look changes.
   open at a time (the first pack at first), each source with its attribution word for word, its license as a badge and
   a button for the source and for the license.
 - **Motion** (Lars's motion pack, 14 December 2026). Behind every Perfil screen the stars twinkle in three layers and two
-  clouds cross slowly. Estadísticas: the flame in use everywhere, drawn large, its sparkle, and the week and word bars
+  clouds cross slowly. Estadísticas: the streak's flame, drawn large, its sparkle, and the week and word bars
   filling on entry. Cuenta: its own two clouds cross every 30 s instead, and the sparkle twinkles. Prueba de nivel: the
   stars over the landscape twinkle. Créditos: the lantern's light breathes and the arrow turns. A row's tile sinks a
   little more than its row when pressed. The forest, the cabin, the moon and the landscape stay still. All of it is

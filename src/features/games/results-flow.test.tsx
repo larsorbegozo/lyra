@@ -24,6 +24,7 @@ const day: DayResult = {
   week: ['05', '06', '07', '08', '09', '10', '11'].map((d, i) => ({
     date: `2026-01-${d}`,
     status: i < 3 ? 'counted' : i === 3 ? 'pending' : 'future',
+    streak: i < 3 ? i + 1 : 0,
   })),
 };
 const completed: Completed = {
