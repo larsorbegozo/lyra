@@ -80,13 +80,7 @@ Grupos and Partidas, no Chat).
 - Names and faces in the mockup are placeholders; avatars of other people wait for the profile moderation plan.
 
 ### Bienvenida and login
-- **Bienvenida:** a paper-colored sky with the Lyra wordmark, one line of neutral Spanish ("Aprende vocabulario,
-  practica todos los días y alcanza tus metas."), **Crear cuenta** (primary) and **Iniciar sesión** (outline), Lyra asleep
-  by the lantern at the bottom. The guest-first rule from §14 Onboarding is unchanged: the app is usable without an
-  account, so this screen must not be a wall.
-- **Login:** Lyra with the "¡Volvamos a aprender!" title, the email field, the same code step as today, the
-  "Iniciar sesión" button, and the line "¿No tienes cuenta? Regístrate". No password field, no "o continuar con" row
-  until Google and Apple are approved (decision 4).
+Built from Lars's sketch of 13 December 2026, which replaces what was here (see `DESIGN.md` §14, Onboarding and Cuenta).
 
 ## Art needed (blocks the visuals, not the logic)
 
