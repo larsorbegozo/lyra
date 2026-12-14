@@ -246,6 +246,9 @@ export const signInPalette: Palette = {
 };
 export const signInPrimaryEdge = '#F0BCFF';
 
+/** The line between the languages still to come, in the language menu (design/DESIGN.md §14). */
+export const languageRule = '#48295D';
+
 /** The cream cards of those screens and what is written on them. */
 export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0', track: '#E3CCD9' } as const;
 

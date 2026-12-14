@@ -32,6 +32,8 @@ interface BottomSheetProps {
   closeLabel: string;
   /** Rows of the sheet are this far apart. */
   gap?: number;
+  /** Art that draws the sheet, its handle included, instead of the plain surface. It does not scroll. */
+  backdrop?: ReactNode;
   children: ReactNode;
 }
 
@@ -42,7 +44,7 @@ interface BottomSheetProps {
  * showing it is see-through and fades in (`_layout.tsx`); the sheet itself slides up, and slides back down as it closes
  * while the scrim fades.
  */
-export function BottomSheet({ closeLabel, gap = space.s1, children }: BottomSheetProps) {
+export function BottomSheet({ closeLabel, gap = space.s1, backdrop, children }: BottomSheetProps) {
   const { colors, size } = useTheme();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
@@ -84,11 +86,21 @@ export function BottomSheet({ closeLabel, gap = space.s1, children }: BottomShee
       <Animated.View
         // With reduce motion the whole screen fades in instead (the route's animation, design/DESIGN.md §6).
         entering={reduceMotion ? undefined : slideUpSoft}
-        style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.s4 }, sheetStyle]}
+        style={[
+          styles.sheet,
+          backdrop === undefined && [styles.plain, { backgroundColor: colors.surface }],
+          { paddingBottom: insets.bottom + space.s4 },
+          sheetStyle,
+        ]}
       >
+        {backdrop !== undefined && (
+          <View style={[StyleSheet.absoluteFill, styles.backdrop]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {backdrop}
+          </View>
+        )}
         <GestureDetector gesture={pan}>
           <View style={[styles.grip, { minHeight: size.touchMin }]}>
-            <View style={[styles.handle, { backgroundColor: colors.border }]} />
+            {backdrop === undefined && <View style={[styles.handle, { backgroundColor: colors.border }]} />}
           </View>
         </GestureDetector>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap }}>
@@ -104,9 +116,9 @@ const styles = StyleSheet.create({
   sheet: {
     maxHeight: '85%',
     paddingHorizontal: screenGutter,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
   },
+  plain: { borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
+  backdrop: { pointerEvents: 'none' },
   // The band the sheet is dragged by: the handle, with room around it to be grabbed.
   grip: { alignItems: 'center', justifyContent: 'center' },
   handle: { width: space.s8, height: space.s1, borderRadius: radius.pill },

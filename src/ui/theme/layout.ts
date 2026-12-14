@@ -46,8 +46,6 @@ export const size = {
   pathRail: 28,
   /** How far the middle of the band's bottom edge dips below its sides, on Palabras. */
   bandCurve: 20,
-  /** A language's flag on Inicio's language switch, and in a row of the language menu (design/DESIGN.md §14). */
-  flagLg: 40,
   /** The avatar on Inicio's profile button, in the editing sheet's grid, and at the top of Perfil (design/DESIGN.md §14 Profile). */
   avatarSm: 36,
   avatarGrid: 52,

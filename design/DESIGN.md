@@ -1066,7 +1066,7 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
 - **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Perfil
   until Ajustes has its own screen. **Open:** today's goal and the placement offer have no place in the mockup.
 
-### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; not built)
+### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; pixel art, 13 December 2026)
 
 How the learner sees which language they are learning and changes it. Today there is one pack, so the menu shows it and
 the languages still to come; choosing another language arrives with the second pair (Building it, below).
@@ -1081,34 +1081,31 @@ pixel chevron beside the avatar, at least 48dp tall (🔒 `touchMin`). No flag o
 **The flag is data.** A flag belongs to a country and a language does not, so the code never maps a language to a
 country: each pack names the flag it shows (a key the app knows, like a group's `icon`). The en-es pack shows the **United
 States flag**, because its recordings are US English (Lars, 1 December 2026). English is one target language with one
-accent; there are no separate US and UK packs. Flags are public-domain designs drawn in Skia in `src/ui` (§12), simplified
-to read at 28×20dp (the US flag: stripes and a plain blue canton, no stars at this size), the same in light and dark,
-with a 1dp hairline around them so a white field still has an edge: `starlight` at 12% (`faint`) on the sky, `border` in
-the sheet.
+accent; there are no separate US and UK packs. The flags are Lars's pixel art (`assets/languages`), 42×28 on the pack's
+grid, and only the menu draws one.
 
 **The sheet.** Its own route over Inicio (`/languages`): the screen is see-through and fades in with the `scrim`, and the
-sheet slides up on `springSoft`, like the feedback sheet (with reduce motion only the fade). `surface`, `radiusXl` top
-corners, a grab handle in a 48dp band at the top. It closes with a drag down on that band (120dp, or a fast flick), a tap
-on the scrim or Android back, and pressing the current language closes it too; closing fades the whole screen out.
+sheet slides up on `springSoft`, like the feedback sheet (with reduce motion only the fade). **Always night** (Lars,
+13 December 2026): Perfil's violet palette and Nunito in both themes, on the pixel panel, whose grab handle is part of
+the art; behind the title, the mountains and the globe on its books, placed on a grid 420 wide. It closes with a drag
+down on the top 48dp (120dp, or a fast flick), a tap on the scrim or Android back, and pressing the current language
+closes it too; closing fades the whole screen out. Nothing in it animates on its own.
 
-- **Title** "¿Qué quieres aprender?" in `title` (it shrinks before it would split a word, as screen titles do), then "Desde español" in `textMuted` (the learner's language, from
+- **Title** "¿Qué quieres aprender?" in `title` (it shrinks before it would split a word, as screen titles do), then "Desde español" (the learner's language, from
   `languages.<code>` through a `{{language}}` placeholder), so a learner of another language reads their own.
-- **Aprendiendo:** a `caption` label, then one row per language this learner has started, current first. A row is the
-  flag at 40×28dp, the name in `bodyStrong`, and under it in `textMuted` what that language holds ("142 estrellas ·
-  3 grupos", plural keys). The current one has a `primarySoft` fill, a 1dp `primary` border and a check in `primary`;
-  its screen reader label adds "seleccionado". Today this is one row.
-- **Próximamente:** a `caption` label, then one row per language planned for this learner's language. The flag is
-  **blurred and greyed in Skia** (drawn once, nothing animates), the name in `textMuted`, and a "Pronto" chip
-  (`surfaceSunken`, `caption`, `textMuted`) on the right. **No lock:** in Lyra a lock on the Camino means a zone not reached yet (§9),
-  and a language is never reached by finishing a zone. The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no
-  date and ask for nothing (no "Avísame"). A screen reader hears "Francés, pronto".
+- **Aprendiendo:** a section label, then one row per language this learner has started, current first. A row is the
+  flag, the name, and under it a small star with what that language holds ("142 estrellas · 3 grupos", plural keys). The
+  current one sits on the lit card with a pixel check; its screen reader label adds "seleccionado". Today this is one row.
+- **Próximamente:** a section label, then one row per language planned for this learner's language, ruled apart. The flag
+  is at half strength, the name greyer, and a **pixel lock** on the right (Lars, 13 December 2026; it replaced the
+  "Pronto" chip). The rows cannot be pressed, and like the "Pronto" screens (§13) they promise no date and ask for
+  nothing (no "Avísame"). A screen reader hears "Francés, pronto".
 - **Which languages are "Pronto"** is content, not code: a list in `content/` per learner's language (target language
   code and flag), `content/upcoming-languages.json`, built into the app. Only languages we actually plan go on it; with
-  an empty list the section is not shown. For Spanish speakers (Lars, 1 December 2026): portugués (Portugal's flag),
-  francés, italiano and alemán, in that order.
-- **Long text:** names and the line under them wrap and never truncate; rows grow. From `stackedFontScale` (as in
-  Palabras) the "Pronto" chip goes under the name, so a name never splits. The sheet is at most 85% of the screen, and
-  everything under the handle scrolls, title included, so every row can be reached at the largest text sizes.
+  an empty list the section is not shown. For Spanish speakers (Lars, 1 December 2026): portugués (Brazil's flag, 13
+  December 2026), francés, italiano and alemán, in that order.
+- **Long text:** names and the line under them wrap and never truncate; rows grow. The sheet is at most 85% of the screen,
+  and everything under the handle scrolls, title included, so every row can be reached at the largest text sizes.
 
 **What belongs to a language** (decided by Lars, 1 December 2026). The **streak is the learner's**: sessions in any
 language count toward the same days (as already built). **Everything else follows the chosen language:** Aprender and
