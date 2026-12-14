@@ -198,7 +198,7 @@ function SignedIn({ auth }: { auth: AuthClient }) {
   const { t } = useTranslation();
   const [failure, setFailure] = useState<AuthFailure | null>(null);
   return (
-    <View style={styles.form}>
+    <View style={styles.signedInPage}>
       <Card>
         <View style={styles.signedIn}>
           <Image source={accountArt.check.source} style={accountArt.check} />
@@ -213,7 +213,7 @@ function SignedIn({ auth }: { auth: AuthClient }) {
         </View>
       </Card>
       <LegalLinks />
-      <View style={styles.heading}>
+      <View style={styles.signOut}>
         {failure !== null && (
           <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite" style={styles.centered}>
             {t(FAILURE_KEYS[failure])}
@@ -224,7 +224,7 @@ function SignedIn({ auth }: { auth: AuthClient }) {
           {t('account.signOutNote')}
         </ThemedText>
       </View>
-      <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.register}>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.delete}>
         <ThemedText variant="bodyStrong" color="wrong" style={styles.centered}>
           {t('account.delete')}
         </ThemedText>
@@ -312,6 +312,9 @@ const styles = StyleSheet.create({
   body: { gap: space.s6, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   signedIn: { flexDirection: 'row', gap: space.s3 },
   signedInText: { flex: 1, gap: space.s2 },
+  signedInPage: { gap: space.s6 },
+  signOut: { gap: space.s2 },
+  delete: { minHeight: size.touchMin, justifyContent: 'center' },
   form: { gap: space.s6 },
   heading: { gap: space.s2 },
   lyra: { alignItems: 'center' },
