@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { FitText } from '@/ui/fit-text';
 import { PressDown } from '@/ui/press-down';
-import { profileBannerFade, screenGutter, space } from '@/ui/theme';
+import { profileFade, screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import cabin from '../../../assets/profile/cabin.png';
@@ -68,8 +68,8 @@ const styles = StyleSheet.create({
   // An image's own size wins over `absoluteFill` unless it is told to take the box.
   cabin: { position: 'absolute', width: '100%', height: '100%' },
   fade: { position: 'absolute', left: 0, right: 0, height: '30%' },
-  fadeTop: { top: 0, experimental_backgroundImage: profileBannerFade.top },
-  fadeBottom: { bottom: 0, experimental_backgroundImage: profileBannerFade.bottom },
+  fadeTop: { top: 0, experimental_backgroundImage: profileFade.top },
+  fadeBottom: { bottom: 0, experimental_backgroundImage: profileFade.bottom },
   avatar: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   name: { textAlign: 'center', paddingHorizontal: screenGutter },
   since: { textAlign: 'center', paddingHorizontal: screenGutter },

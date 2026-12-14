@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import forest from '../../assets/profile/forest.png';
 
 import { CloseButton } from './close-button';
-import { profileSky, screenGutter, space, ThemeProvider, useTheme } from './theme';
+import { profileFade, profileSky, screenGutter, space, ThemeProvider, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface ProfilePageProps {
@@ -48,16 +48,20 @@ function Page({ title, closeLabel, onClose, contentStyle, children }: ProfilePag
         </ThemedText>
         <CloseButton label={closeLabel} onPress={onClose} />
       </View>
-      <ScrollView
-        // A bounce would pull the forest off the bottom edge and show bare sky under it.
-        bounces={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.scroll}
-      >
-        <View style={[styles.content, contentStyle]}>{children}</View>
-        {/* Behind the system bar: at the end of a long page, at the bottom of the screen on a short one. */}
-        <Image source={forest} style={styles.forest} />
-      </ScrollView>
+      <View style={styles.page}>
+        <ScrollView
+          // A bounce would pull the forest off the bottom edge and show bare sky under it.
+          bounces={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.scroll}
+        >
+          <View style={[styles.content, contentStyle]}>{children}</View>
+          {/* Behind the system bar: at the end of a long page, at the bottom of the screen on a short one. */}
+          <Image source={forest} style={styles.forest} />
+        </ScrollView>
+        {/* What scrolls away melts into the sky under the title instead of being cut by it. */}
+        <View pointerEvents="none" style={styles.fade} />
+      </View>
     </View>
   );
 }
@@ -65,7 +69,9 @@ function Page({ title, closeLabel, onClose, contentStyle, children }: ProfilePag
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   sky: { experimental_backgroundImage: profileSky },
+  page: { flex: 1 },
   scroll: { flexGrow: 1 },
+  fade: { position: 'absolute', top: 0, left: 0, right: 0, height: space.s6, experimental_backgroundImage: profileFade.top },
   content: { paddingBottom: space.s4 },
   forest: { width: '100%', height: undefined, aspectRatio: 390 / 96, marginTop: 'auto' },
   bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: screenGutter, paddingBottom: space.s2 },

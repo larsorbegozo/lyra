@@ -212,8 +212,8 @@ export const profilePalette: Palette = {
 };
 /** Perfil's sky: the violet night, glowing low on the screen behind the forest. */
 export const profileSky = 'linear-gradient(to bottom, #29144D, #301757 86%, #8A349D)';
-/** The edges of Perfil's banner melt into that sky: its colour where the banner starts and where it ends. */
-export const profileBannerFade = {
+/** Edges that melt into that sky: Perfil's banner, and whatever scrolls under a Perfil screen's title. */
+export const profileFade = {
   top: 'linear-gradient(to bottom, #29144D, rgba(41, 20, 77, 0))',
   bottom: 'linear-gradient(to top, #2C154F, rgba(44, 21, 79, 0))',
 } as const;
