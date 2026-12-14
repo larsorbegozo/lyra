@@ -50,7 +50,11 @@ function StreakCard({ current, best }: { current: number; best: number }) {
   const { t } = useTranslation();
   const { elevation, radius } = useTheme();
   return (
-    <View accessible style={[styles.streak, elevation[1], { borderRadius: radius.xl }]}>
+    <View
+      accessible
+      // After the elevation, which brings the plain card's surface.
+      style={[styles.streak, elevation[1], { backgroundColor: profileStats.streakCard, borderRadius: radius.xl }]}
+    >
       <View style={styles.streakText}>
         <ThemedText variant="bodyStrong" accessibilityRole="header">
           {t('stats.streak')}
@@ -132,7 +136,7 @@ const styles = StyleSheet.create({
   figures: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s4 },
   figure: { flexGrow: 1, flexBasis: FIGURE_BASIS, gap: space.s1, padding: space.s4 },
   figureTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s2 },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s6, backgroundColor: profileStats.streakCard },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: space.s3, padding: space.s6 },
   streakText: { flex: 1, gap: space.s1 },
   best: { color: profileStats.gold },
   flame: { width: 96, height: 92 },
