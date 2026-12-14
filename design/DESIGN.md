@@ -1875,6 +1875,12 @@ the accessibility rules below stay as they are; only the look changes.
 - **Créditos** (Lars's reference): a lantern beside "Detrás de Lyra"; a card per word pack and one for the app, one
   open at a time (the first pack at first), each source with its attribution word for word, its license as a badge and
   a button for the source and for the license.
+- **Motion** (Lars's motion pack, 14 December 2026). Behind every Perfil screen the stars twinkle in three layers and two
+  clouds cross slowly. Estadísticas: the flame in use everywhere, drawn large, its sparkle, and the week and word bars
+  filling on entry. Cuenta: its own two clouds cross every 30 s instead, and the sparkle twinkles. Prueba de nivel: the
+  stars over the landscape twinkle. Créditos: the lantern's light breathes and the arrow turns. A row's tile sinks a
+  little more than its row when pressed. The forest, the cabin, the moon and the landscape stay still. All of it is
+  ambient (§6): it stops out of view, with reduce motion and below 45 fps.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 

@@ -7,7 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import forest from '../../assets/profile/forest.png';
 
+import { AmbientScope } from './ambient-scope';
 import { CloseButton } from './close-button';
+import { ProfileBackdrop } from './profile-backdrop';
 import { profileFade, profileSky, screenGutter, space, ThemeProvider, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
@@ -17,12 +19,15 @@ interface ProfilePageProps {
   closeLabel: string;
   onClose: () => void;
   contentStyle?: StyleProp<ViewStyle>;
+  /** False for a screen that brings its own clouds. */
+  clouds?: boolean;
   children: ReactNode;
 }
 
 /**
  * Perfil and the screens it opens (design/DESIGN.md §14, Pixel-art Perfil): violet night in both themes, the title and the
- * pixel X fixed over content that scrolls, the forest at the foot. Everything inside renders in this look.
+ * pixel X fixed over content that scrolls, the forest at the foot, under a sky that moves.
+ * Everything inside renders in this look.
  */
 export function ProfilePage(props: ProfilePageProps) {
   const focused = useIsFocused();
@@ -30,16 +35,19 @@ export function ProfilePage(props: ProfilePageProps) {
     <ThemeProvider scheme="profile">
       {/* A screen covered by another stays mounted, so the light status bar is only asked for while in view. */}
       {focused && <StatusBar style="light" />}
-      <Page {...props} />
+      <AmbientScope>
+        <Page {...props} />
+      </AmbientScope>
     </ThemeProvider>
   );
 }
 
-function Page({ title, closeLabel, onClose, contentStyle, children }: ProfilePageProps) {
+function Page({ title, closeLabel, onClose, contentStyle, clouds = true, children }: ProfilePageProps) {
   const { colors, size } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.screen, styles.sky, { backgroundColor: colors.background }]}>
+      <ProfileBackdrop clouds={clouds} />
       <View style={[styles.bar, { paddingTop: insets.top + space.s2 }]}>
         {/* As wide as the X, so the title stays centered. */}
         <View style={{ width: size.touchMin }} />

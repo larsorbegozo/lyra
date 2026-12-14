@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { AccessibilityState } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { homeArt } from './home-art';
 import { PressDown } from './press-down';
 import { PROFILE_TILE } from './profile-art';
-import { invisible, space, useTheme } from './theme';
+import { duration, invisible, pressedScale, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface SettingRowProps {
@@ -43,10 +44,22 @@ export function SettingRow({
   below,
 }: SettingRowProps) {
   const { colors, radius, size } = useTheme();
-  const line = (
+  const reduceMotion = useReducedMotion();
+  const line = (pressed: boolean) => (
     <>
       {/* No `accessibilityLabel`: a screen reader skips it and reads the row's words. */}
-      {art !== undefined && <Image source={art} style={styles.art} />}
+      {art !== undefined && (
+        <Animated.View
+          style={{
+            // The tile sinks a little further than its row.
+            transform: [{ scale: pressed && !reduceMotion ? pressedScale : 1 }, { translateY: pressed && !reduceMotion ? 2 : 0 }],
+            transitionProperty: 'transform',
+            transitionDuration: duration.instant,
+          }}
+        >
+          <Image source={art} style={styles.art} />
+        </Animated.View>
+      )}
       <View style={styles.text}>
         <ThemedText variant="bodyStrong">{title}</ThemedText>
         {note !== undefined && (
@@ -62,7 +75,7 @@ export function SettingRow({
   return (
     <View style={[styles.row, { borderTopColor: colors.border }]}>
       {onPress === undefined ? (
-        <View style={[styles.line, { minHeight: size.listRowMin }]}>{line}</View>
+        <View style={[styles.line, { minHeight: size.listRowMin }]}>{line(false)}</View>
       ) : (
         <PressDown
           onPress={onPress}
