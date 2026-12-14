@@ -1,18 +1,13 @@
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import close from '../../assets/profile/close.png';
-
-import { PressDown } from './press-down';
+import { CloseButton } from './close-button';
 import { screenGutter, space, ThemeProvider, useTheme } from './theme';
 import { ThemedText } from './themed-text';
-
-/** The close art at 1x. */
-const CLOSE = 36;
 
 interface ProfilePageProps {
   title: string;
@@ -51,14 +46,7 @@ function Page({ title, closeLabel, onClose, contentStyle, foot, children }: Prof
         <ThemedText variant="title" accessibilityRole="header" style={styles.title}>
           {title}
         </ThemedText>
-        <PressDown
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel={closeLabel}
-          surfaceStyle={() => [styles.close, { width: size.touchMin, height: size.touchMin }]}
-        >
-          <Image source={close} style={styles.closeArt} />
-        </PressDown>
+        <CloseButton label={closeLabel} onPress={onClose} />
       </View>
       <ScrollView
         keyboardShouldPersistTaps="handled"
@@ -75,6 +63,4 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: screenGutter, paddingBottom: space.s2 },
   title: { flex: 1, textAlign: 'center' },
-  close: { alignItems: 'center', justifyContent: 'center' },
-  closeArt: { width: CLOSE, height: CLOSE },
 });

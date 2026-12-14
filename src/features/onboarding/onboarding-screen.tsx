@@ -156,7 +156,7 @@ function Steps({ start }: { start: Start }) {
     return (
       <>
         {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
-        <Welcome onStart={() => setStep('level')} onHaveAccount={() => router.push('/account')} />
+        <Welcome onStart={() => setStep('level')} onHaveAccount={() => router.push({ pathname: '/account', params: { from: 'welcome' } })} />
       </>
     );
   }

@@ -5,14 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Arrive } from '@/ui/arrive';
-import { authArt } from '@/ui/auth-art';
+import { authArt, SKETCH_WIDTH } from '@/ui/auth-art';
 import { Button } from '@/ui/button';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { screenGutter, space, ThemeProvider, useTheme, woodlandFoot } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-/** The sketch's width; the scenery's offsets below are on it and scale with the screen. */
-const SKETCH = 400;
 /** The two clouds in the night, as the sketch places them. */
 const CLOUDS = [
   { left: -8, top: 86, width: 158, mirrored: false },
@@ -47,7 +45,7 @@ export function Welcome(props: WelcomeProps) {
 
 function Sky({ scale }: { scale: number }) {
   const { welcomeSky, cloud, creamClouds } = authArt;
-  const width = SKETCH * scale;
+  const width = SKETCH_WIDTH * scale;
   return (
     <View
       style={{ height: SKY_HEIGHT * scale }}
@@ -82,7 +80,7 @@ function Sky({ scale }: { scale: number }) {
 function Hills({ scale }: { scale: number }) {
   const { woodland } = authArt;
   const { size } = useTheme();
-  const width = SKETCH * scale;
+  const width = SKETCH_WIDTH * scale;
   return (
     <View
       style={{ height: width / woodland.ratio }}
@@ -104,7 +102,7 @@ function Page({ onStart, onHaveAccount }: WelcomeProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const scale = width / SKETCH;
+  const scale = width / SKETCH_WIDTH;
   const { wordmark, sparkGold, sparkViolet } = authArt;
 
   return (

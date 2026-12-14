@@ -1988,11 +1988,14 @@ are not offered (Lars, 13 December 2026).
 
 **The sign-in look** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`). The same wherever the form is
 shown (Cuenta while signed out, which is what "Iniciar sesión" on the welcome opens, and the end of onboarding): a night
-sky in both themes with clouds, Lyra sitting alert (pose `curious`), a centered title, lilac-edged fields and a lilac
-button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guarda tu progreso" at the end of
-onboarding, where nobody is coming back yet. Under the form, "¿No tienes cuenta?" needs no link: one code both creates
-an account and signs in, and the line under the field says so. Cuenta keeps its close button; signed in, it keeps the
-Perfil look.
+sky in both themes with clouds, Lyra sitting
+alert and large (pose `curious`, `home` size; on the address step only, not over the code), a centered title, lilac-edged fields and a lilac
+button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guardar mi progreso" at the end of
+onboarding, where nobody is coming back yet. Opened from the welcome, it has "¿No tienes cuenta? Regístrate",
+which goes back there; there is no separate sign-up, since one code both creates an
+account and signs in. Cuenta keeps its close button; signed in, it keeps the
+Perfil look. The terms and privacy links sit inside the
+checkbox's sentence (from his second drawing, `assets/Lyra-Auth/Redesign`), an inline-text exception to the 48dp target.
 
 - **Signed out, address:** the title, one line saying a code is coming and there are no passwords, a
   `TextField` with a mail icon for the email, a `Checkbox` ("Tengo 13 años o más y acepto los Términos de uso y la Política de

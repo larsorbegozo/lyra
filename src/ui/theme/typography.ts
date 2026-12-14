@@ -64,6 +64,16 @@ export const nunitoTextStyles = Object.fromEntries(
   textStyleNames.map((name) => [name, { ...textStyles[name], fontFamily: 'Nunito-Bold' }]),
 ) as Record<TextStyleName, TextStyle>;
 
+/** The sign-in form's sizes, from its drawing: the title, the buttons' words and what is typed. */
+export const signInTextStyles = {
+  ...nunitoTextStyles,
+  display: style('Nunito-Bold', 32, 40),
+  label: style('Nunito-Bold', 18, 24),
+  heading: style('Nunito-Bold', 17, 24),
+  // The terms sentence and the errors.
+  caption: style('Nunito-Bold', 14, 21),
+};
+
 /** Nunito for the pixel look of the games (design/DESIGN.md §3). */
 export const gameTextStyles = {
   ...nunitoTextStyles,

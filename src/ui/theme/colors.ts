@@ -234,18 +234,17 @@ export const signInPalette: Palette = {
   background: '#2D1856',
   sky: '#2D1856',
   surface: '#3F2C66',
-  surfaceRaised: '#3F2C66',
-  border: '#D493ED',
+  surfaceRaised: '#46306A',
+  border: '#DDA4ED',
   text: '#FFEAD1',
-  textMuted: '#E3CBEF',
-  primary: '#CB82E6',
-  primaryPressed: '#BC6BD9',
-  primaryText: '#EAA1F8',
+  textMuted: '#ECD4F9',
+  primary: '#D799FA',
+  primaryPressed: '#C27FE8',
+  primaryText: '#FFABE2',
   primarySoft: '#45296F',
-  onPrimary: '#291448',
+  onPrimary: '#2B124E',
 };
-export const signInPrimaryShade = 'inset 0px -4px 0px 0px #BC6BD9';
-export const signInPrimaryEdge = '#F7CFFF';
+export const signInPrimaryEdge = '#F0BCFF';
 
 /** The cream cards of those screens and what is written on them. */
 export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0', track: '#E3CCD9' } as const;
