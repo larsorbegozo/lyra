@@ -15,6 +15,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { AchievementsTab } from './achievements-tab';
 import { lyraMood, lyraVariant } from './lyra-line';
+import { useMedalMotion } from './use-medal-motion';
 import { QuestBoard } from './quest-board';
 import { QuestCard } from './quest-card';
 import { QUEST_TABS, QuestTabs } from './quest-tabs';
@@ -28,19 +29,19 @@ const LYRA = { center: 96, feet: 196 };
 // A little narrower than Inicio's, so it stops short of the constellation.
 const BUBBLE = { art: { ...homeArt.speech, width: 172 }, x: 144, y: 66 };
 
-function TabContent({ tab, quests }: { tab: QuestTab; quests: Quests }) {
+function TabContent({ tab, quests, animate }: { tab: QuestTab; quests: Quests; animate: boolean }) {
   const { t } = useTranslation();
-  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} />;
+  if (tab === 'achievements') return <AchievementsTab achievements={quests.achievements} animate={animate} />;
   const daily = tab === 'daily';
-  const shown = daily ? quests.daily : quests.weekly;
+  const list = daily ? quests.daily : quests.weekly;
   return (
     <QuestBoard
       title={t(daily ? 'quests.dailyProgress' : 'quests.weeklyProgress')}
-      done={shown.filter(({ quest }) => quest.completedOn !== null).length}
-      total={shown.length}
+      done={list.filter(({ quest }) => quest.completedOn !== null).length}
+      total={list.length}
       renewal={t(daily ? 'quests.newTomorrow' : 'quests.newMonday')}
     >
-      {shown.map(({ quest, key, seen }) => (
+      {list.map(({ quest, key, seen }) => (
         <QuestCard
           key={key}
           seen={seen}
@@ -69,6 +70,10 @@ export function QuestsScreen() {
   const today = loaded.status === 'ready' ? loaded.data : null;
   const mood = today && lyraMood(today.daily.map(({ quest }) => quest));
 
+  const animate = useMedalMotion(tab === 'achievements');
+  let line = today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests');
+  if (tab === 'achievements') line = t('quests.medal.lyra');
+
   const open = (next: QuestTab) => {
     setTab(next);
     setOpened(new Set([...opened, next]));
@@ -80,8 +85,8 @@ export function QuestsScreen() {
       <NightHero
         scene="misiones"
         ground={nightScene.flatSky}
-        pose={mood === 'allDone' ? 'love' : 'alert_resting'}
-        line={today && mood ? t(`quests.lyra.${mood}.${lyraVariant(today.date)}`) : t('tabs.quests')}
+        pose={tab === 'achievements' || mood === 'allDone' ? 'love' : 'alert_resting'}
+        line={line}
         lyra={LYRA}
         bubble={BUBBLE}
       />
@@ -98,7 +103,7 @@ export function QuestsScreen() {
               QUEST_TABS.filter((each) => opened.has(each)).map((each) => (
                 <View key={each} style={each !== tab && styles.hidden}>
                   <Arrive index={0}>
-                    <TabContent tab={each} quests={loaded.data} />
+                    <TabContent tab={each} quests={loaded.data} animate={animate} />
                   </Arrive>
                 </View>
               ))}

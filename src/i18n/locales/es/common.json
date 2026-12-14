@@ -623,8 +623,6 @@
         "c": "Todo hecho por hoy. Mañana, más."
       }
     },
-    "readEarned": "{{title}}, conseguido el {{date}}",
-    "got": "Conseguidos",
     "readProgress": "{{title}}, {{progress}} de {{target}}",
     "readDone": "{{title}}, {{status}}",
     "title": {
@@ -644,18 +642,13 @@
       "partsFinished_other": "Completa {{count}} partes"
     },
     "achievement": {
-      "sessions_one": "Primera sesión",
-      "sessions_other": "{{count}} sesiones",
-      "partsFinished_one": "Primera parte completada",
-      "partsFinished_other": "{{count}} partes completadas",
-      "streak_one": "Racha de {{count}} día",
-      "streak_other": "Racha de {{count}} días",
-      "wordsLearned_one": "{{count}} palabra aprendida",
-      "wordsLearned_other": "{{count}} palabras aprendidas",
-      "wholeParts_one": "Una parte entera aprendida",
-      "wholeParts_other": "{{count}} partes enteras aprendidas",
-      "games_one": "{{count}} juego probado",
-      "games_other": "{{count}} juegos distintos"
+      "sessions": "{{count}} sesiones",
+      "streak": "Racha de {{count}} días",
+      "wordsLearned": "{{count}} palabras aprendidas",
+      "rightAnswers": "{{count}} respuestas correctas",
+      "zone1": "Zona 1 completada",
+      "zone2": "Zona 2 completada",
+      "zone3": "Zona 3 completada"
     },
     "completed_one": "Misión cumplida: {{title}}",
     "completed_other": "{{count}} misiones cumplidas",
@@ -667,7 +660,28 @@
     },
     "dailyProgress": "Progreso diario",
     "weeklyProgress": "Progreso semanal",
-    "earnedOn": "Conseguido el {{date}}"
+    "medal": {
+      "collection": "Mi colección",
+      "lyra": "Mira todo lo que llevas.",
+      "unlocked_one": "<gold>{{count}} de {{total}}</gold> desbloqueado",
+      "unlocked_other": "<gold>{{count}} de {{total}}</gold> desbloqueados",
+      "family": {
+        "sessions": "Sesiones",
+        "streak": "Racha",
+        "words": "Palabras",
+        "answers": "Aciertos",
+        "zones": "Zonas"
+      },
+      "tier": {
+        "bronze": "medalla de bronce",
+        "silver": "medalla de plata",
+        "gold": "medalla de oro",
+        "diamond": "medalla de diamante"
+      },
+      "none": "sin medalla",
+      "read": "{{family}}, {{level}}, {{progress}} de {{target}} para la {{next}}",
+      "readDone": "{{family}}, {{level}}, completa"
+    }
   },
   "contrarreloj": {
     "title": "Contrarreloj",

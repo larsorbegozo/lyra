@@ -10,8 +10,6 @@ interface QuestBoardProps {
   title: string;
   done: number;
   total: number;
-  /** The bar's color: gold for the achievements. */
-  tone?: 'primary' | 'star';
   /** When the next quests come. */
   renewal?: string;
   /** The rows of the cream card. */
@@ -19,7 +17,7 @@ interface QuestBoardProps {
 }
 
 /** The framed box of a tab of Misiones: how many are done, then a cream card with a row each. */
-export function QuestBoard({ title, done, total, tone = 'primary', renewal, children }: QuestBoardProps) {
+export function QuestBoard({ title, done, total, renewal, children }: QuestBoardProps) {
   const { t } = useTranslation();
   const { radius, size } = useTheme();
   const count = t('quests.count', { progress: done, target: total });
@@ -36,7 +34,7 @@ export function QuestBoard({ title, done, total, tone = 'primary', renewal, chil
       <View style={styles.bar}>
         <ProgressBar
           progress={done / Math.max(1, total)}
-          tone={tone}
+          tone="primary"
           track={gameRaised.idle.face[1]}
           accessibilityLabel={`${title}, ${count}`}
         />

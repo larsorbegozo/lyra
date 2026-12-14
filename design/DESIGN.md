@@ -2133,23 +2133,23 @@ Each state has at least three lines. The local date picks one, so it holds all d
 States: loading as other tabs load; if the data cannot be read, one line saying so (studying is not affected); offline
 it works fully, since everything is on the phone. Rows are not tappable; the tabs are the only controls.
 
-**Logros (the third tab)** (redesigned by Lars, 13 December 2026, from his reference video; not built yet): five families
+**Logros (the third tab)** (redesigned by Lars, 13 December 2026, from his reference video; built, phone checks pending): five families
 of medals, one badge each. The catalog, the targets and what each counts are in `docs/ARCHITECTURE.md` (Misiones).
 
-- **Header:** while Logros is shown, a night scene takes the place of Lyra's hero: the pixel sky with its constellation,
-  the gold trophy with laurels, and under it "3 de 19 desbloqueados" (the number earned in gold). No back arrow and no
-  second title: it is a tab.
-- **The panel:** "Mi colección" and, in a framed box, a grid of 3 columns (2 at a large font size): Sesiones, Racha,
-  Palabras, Aciertos, Zonas, in that order, which never changes.
+- **Hero:** Lyra's, as on the other tabs (the three tabs act alike). On Logros she lies with her heart (`love`) and
+  says "Mira todo lo que llevas.".
+- **The panel:** one framed box with the gold trophy and its laurels, under it "3 de 19 desbloqueados" (the number earned
+  in gold), then "Mi colección" and a grid of 3 columns (2 at a large font size): Sesiones, Racha, Palabras, Aciertos,
+  Zonas, in that order, which never changes.
 - **A badge** shows the art of the **highest level earned** (bronze, silver, gold, diamond; Zonas stops at gold), or the
   family's locked art when none is; under it the family's name and the progress to the **next** level, "34 / 100" in
   tabular numbers. A family with every level earned shows its top art and "500 / 500". Zonas counts parts of the zone
   being worked on ("12 / 20" of zone 1, then of zone 2), the lowest one not yet earned.
 - Badges are not tappable.
 
-**Art** (`assets/achievements/`): a still PNG for each of the 19 levels and 5 locked medals, the sky and the trophy, and
+**Art** (`assets/achievements/`): a still PNG for each of the 19 levels and 5 locked medals and the trophy, and
 shared looping WebP overlays (`shine-0` to `shine-2` for earned medals, one per column so they do not blink together,
-`shine-locked`, `sky-motion`, `trophy-motion`) drawn over the still.
+`shine-locked`, `trophy-motion`) drawn over the still.
 
 **Motion** (all on the UI thread, no sound or haptic: the results already celebrated; none ambient except on Logros):
 
@@ -2161,7 +2161,7 @@ shared looping WebP overlays (`shine-0` to `shine-2` for earned medals, one per 
   Numbers show their final value at once.
 - **The seal:** a quest completed since the last visit gets its seal with `springPop` and one gold ring that spreads and
   fades, once, after its bar has filled.
-- **Ambient, Logros only:** the overlays loop on the sky, the trophy and the badges. They are ambient animation (§6):
+- **Ambient, Logros only:** the overlays loop on the trophy and the badges. They are ambient animation (§6):
   never below 45 fps on the A22, and they play only while the Logros tab is the one shown. If they miss that, the locked
   medals' overlay goes first, then the earned medals'.
 - **Reduce motion:** everything is shown in its final state with a 160 ms fade (§6), and the overlays are not drawn.
@@ -2175,7 +2175,7 @@ milestone, and never two milestones at once.
 
 **Accessibility and text:** a row reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and a tab says
 whether it is selected. Lyra's line is read from her bubble. A medal reads as one sentence ("Racha, medalla de plata, 34 de
-100 para la de oro"; "Zonas, sin medalla, 12 de 20"), and the header art is decorative.
+100 para la de oro"; "Zonas, sin medalla, 12 de 20"), and the trophy is decorative.
 Progress never rests on a bar or a color alone (numbers, dates and the check carry
 it). Titles wrap freely at large font scales. Titles and Lyra's lines
 are checked with long text and in every interface language.
