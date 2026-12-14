@@ -12,6 +12,7 @@ import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { Checkbox } from '@/ui/checkbox';
 import { CodeField } from '@/ui/code-field';
+import { MascotSlot } from '@/ui/mascot-slot';
 import { authArt } from '@/ui/auth-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { TextField } from '@/ui/text-field';
@@ -108,6 +109,9 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
   if (step.name === 'email') {
     return (
       <View style={styles.form}>
+        <View style={styles.lyra}>
+          <MascotSlot size="home" pose="curious" />
+        </View>
         <View style={styles.heading}>
           <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
             {title ?? t('account.emailTitle')}
@@ -155,13 +159,15 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
 
   const address = step.email;
   return (
-    <View style={styles.form}>
-      <ThemedText variant="title" accessibilityRole="header" style={styles.centered}>
-        {t('account.codeTitle')}
-      </ThemedText>
-      <ThemedText variant="body" color="textMuted" style={styles.centered}>
-        {t('account.codeIntro', { email: address, length: CODE_LENGTH })}
-      </ThemedText>
+    <View style={[styles.form, styles.codeStep]}>
+      <View style={styles.heading}>
+        <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
+          {t('account.codeTitle')}
+        </ThemedText>
+        <ThemedText variant="body" color="textMuted" style={styles.centered}>
+          {t('account.codeIntro', { email: address, length: CODE_LENGTH })}
+        </ThemedText>
+      </View>
       <CodeField
         label={t('account.codeLabel')}
         value={code}
@@ -301,6 +307,9 @@ const styles = StyleSheet.create({
   card: { gap: space.s4, padding: space.s6 },
   form: { gap: space.s6 },
   heading: { gap: space.s2 },
+  lyra: { alignItems: 'center' },
+  // Without her, the title starts below the close button.
+  codeStep: { paddingTop: size.touchMin + space.s8 },
   register: { minHeight: size.touchMin, justifyContent: 'center' },
   centered: { textAlign: 'center' },
 });

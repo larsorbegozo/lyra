@@ -64,8 +64,7 @@ export const size = {
   mascotLg: 200,
   /** Lyra on Inicio's ledge: her art with the lantern fills about two thirds of the slot. */
   mascotHero: 160,
-  /** Lyra over the sign-in form; then that form's field, shorter than the games'. */
-  mascotSignIn: 128,
+  /** The sign-in form's field, shorter than the games'. */
   signInField: 52,
   /** One of the ten bars of Palabras' band. */
   bandBarWidth: 5,

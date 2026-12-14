@@ -1988,7 +1988,8 @@ are not offered (Lars, 13 December 2026).
 
 **The sign-in look** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`). The same wherever the form is
 shown (Cuenta while signed out, which is what "Iniciar sesión" on the welcome opens, and the end of onboarding): a night
-sky in both themes with clouds, Lyra sitting alert (pose `curious`), a centered title, lilac-edged fields and a lilac
+sky in both themes with clouds, Lyra sitting
+alert and large (pose `curious`, `home` size; on the address step only, not over the code), a centered title, lilac-edged fields and a lilac
 button, and a forest at the foot. The title is "¡Volvamos a aprender!" in Cuenta and "Guardar mi progreso" at the end of
 onboarding, where nobody is coming back yet. Opened from the welcome, it has "¿No tienes cuenta? Regístrate",
 which goes back there; there is no separate sign-up, since one code both creates an
