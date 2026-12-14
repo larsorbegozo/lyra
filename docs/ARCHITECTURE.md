@@ -607,13 +607,28 @@ word) is skipped, judged on the state at the **start** of that day or week (even
 halfway through. Targets are fixed numbers in the catalog, not scaled from the daily goal, because the goal is a setting
 for one phone and two devices would disagree.
 
-**First metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
-moved up a state; days studied this week; a part completed; every game played at least once (by exercise type). The
-achievements reuse them over all history (first session, first part completed, streak of 7 and 30 days, 50, 100 and 250 words
-learned, every word of one part learned, five different games played). Every target is a fixed number, never "all there
-are", which would take an achievement away when a game is added. Which games exist is passed in with the facts, since
-`src/core` cannot read the registry; the quick check is not a game here. A whole group is not an achievement: words
-added to it later would take it back. The exact list and numbers are content to retune with closed-test data.
+**Quest metrics:** right answers (rated); finished sessions; new words met (a word's first rated answer); words that
+moved up a state; days studied this week; a part completed; every game played at least once (by exercise type). Which
+games exist is passed in with the facts, since `src/core` cannot read the registry; the quick check is not a game here.
+
+**Achievements** (five families, 19 levels; decided by Lars, 13 December 2026; not built yet), over all history:
+
+| Family | Counts | Levels |
+| --- | --- | --- |
+| Sessions | finished sessions | 50, 100, 250, 500 |
+| Streak | the best run of days with a finished session | 7, 30, 100, 365 |
+| Words | words learned (`src/core/keys`) | 50, 100, 250, 500 |
+| Answers | rated right answers | 100, 1000, 5000, 10000 |
+| Zones | completed parts of zone 1, 2 and 3 | 20, 17, 11 |
+
+A part is completed here as on the path: all its steps done, so a part the placement test skipped counts. **A zone's
+target is the number of parts it has in the first pack today, not "the whole zone":** a pack update that adds a topic adds
+a part to zone 1, which must not take the medal away. Every target is a fixed number for the same reason.
+
+The first catalog (first session, first part completed, streaks of 7 and 30, 50, 100 and 250 words, a whole part
+learned, five games) is replaced. The levels without a family (first session, first part, whole part, games) are dropped,
+once, before the first release. Nothing about achievements is stored, so no data changes. The exact numbers are content
+to retune with closed-test data.
 
 **Counting rules:**
 
