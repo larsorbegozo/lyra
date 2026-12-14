@@ -6,6 +6,7 @@ import type { Share } from '@/core/stats';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
 import { homeArt } from '@/ui/home-art';
+import type { Art } from '@/ui/home-art';
 import { statsArt } from '@/ui/profile-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { profileStats, screenGutter, space, useTheme } from '@/ui/theme';
@@ -22,7 +23,7 @@ interface FigureProps {
   value: string;
   label: string;
   note: string;
-  art: { source: number; width: number; height: number };
+  art: Art;
 }
 
 /** One figure on its own card: a big number, its picture, what it measures and how it is worked out. */
