@@ -9,6 +9,8 @@ export const MASCOT_POSES = [
   'listening',
   'celebrating',
   'sleepy',
+  /** Lying down, at ease: the welcome. */
+  'resting',
   'sad',
   'surprised',
   /** Sitting by her lantern, pleased: Inicio. */

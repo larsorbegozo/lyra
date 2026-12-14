@@ -210,6 +210,43 @@ export const profilePalette: Palette = {
   onPrimary: '#FFFFFF',
   correct: gamePalette.correct,
 };
+/** The welcome (§14 Onboarding): violet on cream under a night sky, the same in both themes. */
+export const welcomePalette: Palette = {
+  ...lightPalette,
+  background: '#FFEAD1',
+  surface: '#FFEAD1',
+  surfaceSunken: '#F3D8BC',
+  border: '#32164E',
+  text: '#2B164F',
+  textMuted: '#2B164F',
+  primary: '#602686',
+  primaryPressed: '#491D6C',
+  primaryText: '#602686',
+  primarySoft: '#F3D8BC',
+  onPrimary: '#FFEAD1',
+};
+/** The woodland's last row: the welcome goes on in it below the art, behind the system bar. */
+export const woodlandFoot = '#301750';
+export const welcomePrimaryShade = 'inset 0px 3px 0px 0px #A95AC0, inset 0px -4px 0px 0px #491D6C';
+/** The sign-in form (§14 Cuenta): night in both themes, lilac edges. */
+export const signInPalette: Palette = {
+  ...profilePalette,
+  background: '#2D1856',
+  sky: '#2D1856',
+  surface: '#3F2C66',
+  surfaceRaised: '#3F2C66',
+  border: '#D493ED',
+  text: '#FFEAD1',
+  textMuted: '#E3CBEF',
+  primary: '#CB82E6',
+  primaryPressed: '#BC6BD9',
+  primaryText: '#EAA1F8',
+  primarySoft: '#45296F',
+  onPrimary: '#291448',
+};
+export const signInPrimaryShade = 'inset 0px -4px 0px 0px #BC6BD9';
+export const signInPrimaryEdge = '#F7CFFF';
+
 /** The cream cards of those screens and what is written on them. */
 export const paper = { face: '#FBEDE4', lip: '#A676B4', ink: '#2B1255', inkSoft: '#874A92', good: '#1F7A45', value: '#6B2CB0', track: '#E3CCD9' } as const;
 
