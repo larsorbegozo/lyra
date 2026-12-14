@@ -4,17 +4,15 @@ import type { ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { authArt, SKETCH_WIDTH } from '@/ui/auth-art';
-import { AuthClouds } from '@/ui/auth-clouds';
+import { authArt } from '@/ui/auth-art';
 import { CloseButton } from '@/ui/close-button';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 
-const CLOUDS = [
-  { left: -20, top: 92, width: 150, mirrored: false },
-  { left: 230, top: -12, width: 180, mirrored: true },
-  { left: 310, top: 194, width: 135, mirrored: true },
-];
+/** Lars's drawing is this wide; Lyra's area starts this far down it, and is this tall (assets/Lyra-Auth/Redesign). */
+const DRAWING_WIDTH = 390;
+const LYRA_TOP = 135;
+const LYRA_AREA = 112;
 
 interface SignInSceneProps {
   /** The pixel X, where there is somewhere to close to. */
@@ -23,7 +21,7 @@ interface SignInSceneProps {
 }
 
 /**
- * The sign-in look (design/DESIGN.md §14, Cuenta): a night sky with clouds, Lyra sitting alert, the form, and a forest at
+ * The sign-in look (design/DESIGN.md §14, Cuenta): a night sky with stars and clouds, Lyra sitting alert, the form, and a forest at
  * the foot. Night in both themes. It scrolls when the form and large text do not fit.
  */
 export function SignInScene(props: SignInSceneProps) {
@@ -41,9 +39,9 @@ function Scene({ close, children }: SignInSceneProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const scale = width / SKETCH_WIDTH;
-  const { loginSky, mountains } = authArt;
-  const mountainsHeight = width / mountains.ratio;
+  const scale = width / DRAWING_WIDTH;
+  const { signInSky, signInHead, signInFoot } = authArt;
+  const footHeight = width / signInFoot.ratio;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -54,20 +52,20 @@ function Scene({ close, children }: SignInSceneProps) {
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <Image source={loginSky.source} resizeMode="stretch" style={[styles.art, styles.fill]} />
-        <AuthClouds at={CLOUDS} scale={scale} />
-        <Image source={mountains.source} style={[styles.art, { bottom: 0, width, height: mountainsHeight }]} />
+        <Image source={signInSky.source} resizeMode="stretch" style={[styles.art, styles.fill]} />
+        <Image source={signInHead.source} style={[styles.art, { top: 0, width, height: width / signInHead.ratio }]} />
+        <Image source={signInFoot.source} style={[styles.art, { bottom: 0, width, height: footHeight }]} />
       </View>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space.s6, paddingBottom: insets.bottom + mountainsHeight / 2 },
+          { paddingTop: Math.max(insets.top + space.s6, LYRA_TOP * scale), paddingBottom: insets.bottom + footHeight / 2 },
         ]}
       >
-        <View style={styles.lyra}>
-          <MascotSlot size="lg" pose="curious" />
+        <View style={[styles.lyra, { height: LYRA_AREA * scale }]}>
+          <MascotSlot size="signIn" pose="curious" />
         </View>
         {children}
       </ScrollView>
@@ -83,6 +81,6 @@ const styles = StyleSheet.create({
   art: { position: 'absolute' },
   fill: { width: '100%', height: '100%' },
   content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter },
-  lyra: { alignItems: 'center' },
+  lyra: { alignItems: 'center', justifyContent: 'center' },
   close: { position: 'absolute', end: screenGutter },
 });

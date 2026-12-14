@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { recordTermsAcceptance } from '@/data/terms-acceptance';
@@ -15,12 +15,12 @@ import { CodeField } from '@/ui/code-field';
 import { authArt } from '@/ui/auth-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { TextField } from '@/ui/text-field';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
 import type { AuthClient, AuthFailure } from './auth-api';
-import { LegalLinks } from './legal-links';
+import { LegalLinks, TermsSentence } from './legal-links';
 import { MINIMUM_AGE, TERMS_VERSION } from './terms';
 import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
 import { SignInScene } from './sign-in-scene';
@@ -108,12 +108,14 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
   if (step.name === 'email') {
     return (
       <View style={styles.form}>
-        <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
-          {title ?? t('account.emailTitle')}
-        </ThemedText>
-        <ThemedText variant="body" color="textMuted" style={styles.centered}>
-          {t('account.emailIntro', { length: CODE_LENGTH })}
-        </ThemedText>
+        <View style={styles.heading}>
+          <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
+            {title ?? t('account.emailTitle')}
+          </ThemedText>
+          <ThemedText variant="body" color="textMuted" style={styles.centered}>
+            {t('account.emailIntro', { length: CODE_LENGTH })}
+          </ThemedText>
+        </View>
         <TextField
           label={t('account.emailLabel')}
           icon={authArt.mail}
@@ -137,8 +139,15 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
             setTermsMissing(false);
           }}
           error={termsMissing ? t('account.errors.termsMissing') : undefined}
-        />
-        <LegalLinks />
+        >
+          <TermsSentence
+            age={MINIMUM_AGE}
+            onPress={() => {
+              setAccepted(!accepted);
+              setTermsMissing(false);
+            }}
+          />
+        </Checkbox>
         <Button variant="primary" label={busy ? t('account.sending') : t('account.sendCode')} onPress={submitEmail} />
       </View>
     );
@@ -272,8 +281,17 @@ export function AccountScreen() {
   return (
     <SignInScene close={{ label: t('account.close'), onPress: close }}>
       <AccountPanel title={t('account.welcomeBackTitle')} />
-      {/* The welcome is right under this screen, with the way in for someone new. */}
-      {from === 'welcome' && <Button variant="ghost" label={t('account.startHere')} onPress={close} />}
+      {/* One code both creates an account and signs in: "Regístrate" goes back to the welcome under this screen. */}
+      {from === 'welcome' && (
+        <Pressable accessibilityRole="link" onPress={close} style={styles.register}>
+          <ThemedText variant="body" style={styles.centered}>
+            {t('account.noAccount')}{' '}
+            <ThemedText variant="body" color="primaryText">
+              {t('account.register')}
+            </ThemedText>
+          </ThemedText>
+        </Pressable>
+      )}
     </SignInScene>
   );
 }
@@ -281,6 +299,8 @@ export function AccountScreen() {
 const styles = StyleSheet.create({
   body: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
   card: { gap: space.s4, padding: space.s6 },
-  form: { gap: space.s4 },
+  form: { gap: space.s6 },
+  heading: { gap: space.s2 },
+  register: { minHeight: size.touchMin, justifyContent: 'center' },
   centered: { textAlign: 'center' },
 });

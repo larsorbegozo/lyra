@@ -1,10 +1,10 @@
 import type { ViewStyle } from 'react-native';
 
-import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, profilePalette, resultsPalette, resultsRaised, signInPalette, signInPrimaryEdge, signInPrimaryShade, welcomePalette, welcomePrimaryShade } from './colors';
+import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, profilePalette, resultsPalette, resultsRaised, signInPalette, signInPrimaryEdge, welcomePalette, welcomePrimaryShade } from './colors';
 import type { CategoryColor, CategoryColorKey, ColorScheme, Palette, Raised } from './colors';
 import { duration, ease, spring } from './motion';
 import { elevationStyle, radius, size, space } from './layout';
-import { gameTextStyles, nunitoTextStyles, textStyles } from './typography';
+import { gameTextStyles, nunitoTextStyles, signInTextStyles, textStyles } from './typography';
 
 export interface Theme {
   scheme: ColorScheme;
@@ -87,8 +87,8 @@ export const profileTheme: Theme = {
   solidSelection: true,
 };
 
-/** A sketch button: flat, a 2dp edge and a shade inside it. The other game faces come along for the type. */
-const sketchFaces = (edge: string, shade: string) => ({
+/** A sketch button: flat, a 2dp edge and, on the welcome, a shade inside it. The other game faces come along for the type. */
+const sketchFaces = (edge: string, shade?: string) => ({
   ...gameFaces,
   primary: { borderColor: edge, borderWidth: 2, boxShadow: shade },
   secondary: { borderWidth: 2 },
@@ -104,6 +104,6 @@ export const welcomeTheme: Theme = {
 /** The sign-in form's look (§14 Cuenta). */
 export const signInTheme: Theme = {
   ...createTheme('dark', signInPalette, darkCategoryColors),
-  text: nunitoTextStyles,
-  raised: sketchFaces(signInPrimaryEdge, signInPrimaryShade),
+  text: signInTextStyles,
+  raised: sketchFaces(signInPrimaryEdge),
 };

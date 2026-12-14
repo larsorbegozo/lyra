@@ -23,7 +23,10 @@ interface TextFieldProps
   onChangeText: (text: string) => void;
   /** What went wrong with the value. Said in words under the box, with a `wrong` border (never color alone). */
   error?: string;
-  /** A pixel icon inside the box, at its start. The label then shows inside the box, until something is typed. */
+  /**
+   * A pixel icon inside the box, at its start: the sign-in's field. The label then shows inside the box until something
+   * is typed, and the box is shorter, with a quieter edge.
+   */
   icon?: { source: number; width: number; height: number };
 }
 
@@ -65,11 +68,11 @@ export function TextField({ label, value, onChangeText, error, icon, ...input }:
             {
               // A line height would clip or drop the typed text at large font sizes; the box grows from its padding.
               lineHeight: undefined,
-              minHeight: game ? size.buttonHeightLarge : size.touchMin,
+              minHeight: icon !== undefined ? size.signInField : game ? size.buttonHeightLarge : size.touchMin,
               borderRadius: game ? radius.xl : radius.lg,
               borderWidth: game ? 2 : 1,
               backgroundColor: game ? colors.surfaceRaised : colors.surface,
-              borderColor: error !== undefined ? colors.wrong : game ? colors.primaryText : colors.border,
+              borderColor: error !== undefined ? colors.wrong : game && icon === undefined ? colors.primaryText : colors.border,
               color: colors.text,
             },
           ]}

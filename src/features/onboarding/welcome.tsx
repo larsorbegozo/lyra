@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Arrive } from '@/ui/arrive';
 import { authArt, SKETCH_WIDTH } from '@/ui/auth-art';
-import { AuthClouds } from '@/ui/auth-clouds';
 import { Button } from '@/ui/button';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { screenGutter, space, ThemeProvider, useTheme, woodlandFoot } from '@/ui/theme';
@@ -45,7 +44,7 @@ export function Welcome(props: WelcomeProps) {
 }
 
 function Sky({ scale }: { scale: number }) {
-  const { welcomeSky, creamClouds } = authArt;
+  const { welcomeSky, cloud, creamClouds } = authArt;
   const width = SKETCH_WIDTH * scale;
   return (
     <View
@@ -54,7 +53,22 @@ function Sky({ scale }: { scale: number }) {
       importantForAccessibility="no-hide-descendants"
     >
       <Image source={welcomeSky.source} style={[styles.art, { width, height: width / welcomeSky.ratio }]} />
-      <AuthClouds at={CLOUDS} scale={scale} />
+      {CLOUDS.map((at) => (
+        <Image
+          key={at.left}
+          source={cloud.source}
+          style={[
+            styles.art,
+            {
+              left: at.left * scale,
+              top: at.top * scale,
+              width: at.width * scale,
+              height: (at.width * scale) / cloud.ratio,
+              transform: [{ scaleX: at.mirrored ? -1 : 1 }],
+            },
+          ]}
+        />
+      ))}
       <Image
         source={creamClouds.source}
         style={[styles.art, { top: CREAM_TOP * scale, width, height: width / creamClouds.ratio }]}
