@@ -39,10 +39,23 @@ describe('CreditsScreen', () => {
     expect(await screen.findByText('Palabras en inglés')).toBeOnTheScreen();
     for (const source of sources) {
       expect(screen.getAllByText(source.attribution!).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(`Licencia: ${source.license}`).length).toBeGreaterThan(0);
+      expect(screen.getAllByLabelText(`Licencia: ${source.license}`).length).toBeGreaterThan(0);
     }
     expect(screen.getByText(/se comparte bajo CC BY-SA 4.0/)).toBeOnTheScreen();
+    expect(screen.queryByText('Tipografía Figtree')).toBeNull();
+  });
+
+  it('opens one section at a time, and closes it again', async () => {
+    await show();
+    const words = await screen.findByRole('button', { name: 'Palabras en inglés' });
+    expect(words).toBeExpanded();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'La app' }));
     expect(screen.getByText('Tipografía Figtree')).toBeOnTheScreen();
+    expect(words).toBeCollapsed();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'La app' }));
+    expect(screen.queryByText('Tipografía Figtree')).toBeNull();
   });
 
   it('has a license page for every license the app and its packs name', () => {

@@ -1,12 +1,17 @@
 // The pixel tiles of Perfil's rows (design/DESIGN.md §14, Pixel-art Perfil). Each is a 40dp piece at 1×. The flame, the
 // book and the chevron are Inicio's and Palabras' (`home-art.ts`).
+import gear from '../../assets/home/header/settings.png';
 import mapStars from '../../assets/home/map/stars.png';
+import book from '../../assets/home/progress/book.png';
 import account from '../../assets/profile/account.png';
 import books from '../../assets/profile/books-large.png';
 import check from '../../assets/profile/check-large.png';
 import cloud from '../../assets/profile/cloud-large.png';
 import credits from '../../assets/profile/credits.png';
+import expand from '../../assets/profile/expand.png';
+import external from '../../assets/profile/external.png';
 import goal from '../../assets/profile/goal.png';
+import lantern from '../../assets/profile/lantern-large.png';
 import level from '../../assets/profile/level.png';
 import listening from '../../assets/profile/listening.png';
 import moon from '../../assets/profile/moon-large.png';
@@ -38,3 +43,6 @@ export const accountArt = { cloud, sparkles: statsArt.sparkles, check: { source:
 
 /** The landscape and the step pictures of the level test's introduction. */
 export const levelArt = { valley, stars: mapStars, moon, books, path: level, check };
+
+/** The pictures of Créditos. The gear and the book are Inicio's. */
+export const creditsArt = { lantern, book, settings: gear, expand, external };

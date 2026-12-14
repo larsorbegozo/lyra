@@ -461,7 +461,8 @@
   "credits": {
     "title": "Créditos",
     "back": "Volver",
-    "intro": "Lyra está hecha con trabajo de otras personas. Aquí está cada fuente, con su licencia.",
+    "heading": "Detrás de Lyra",
+    "intro": "Conoce las fuentes y licencias de los recursos que usamos.",
     "loading": "Reuniendo los créditos…",
     "failed": "No se pudieron cargar los créditos de tus palabras. Cierra la app y ábrela de nuevo.",
     "pack": "Palabras en {{language}}",
