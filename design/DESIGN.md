@@ -1866,6 +1866,10 @@ the accessibility rules below stay as they are; only the look changes.
   bottom of the screen when the page is short, over a violet sky that glows low (`profileSky`).
 - **The other screens** (Estadísticas, Cuenta, Nivel, Créditos, the editing sheet) have no reference: they use this
   screen's background, top bar, cards, rows and font.
+- **Estadísticas** (Lars's reference, 13 December 2026): the streak on a lighter violet card with a big flame and
+  sparkles; the week's bars under "Esta semana" and the gold total, today's bar orange and an empty day a line; Aciertos
+  and Recuerdo side by side, each with its picture; "Tu vocabulario" with the books, a bar of Dominadas, Familiares and
+  En aprendizaje, and a row for each. Words not started are not listed.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 

@@ -1,6 +1,7 @@
 // The pixel tiles of Perfil's rows (design/DESIGN.md §14, Pixel-art Perfil). Each is a 40dp piece at 1×. The flame, the
 // book and the chevron are Inicio's and Palabras' (`home-art.ts`).
 import account from '../../assets/profile/account.png';
+import books from '../../assets/profile/books-large.png';
 import credits from '../../assets/profile/credits.png';
 import goal from '../../assets/profile/goal.png';
 import level from '../../assets/profile/level.png';
@@ -8,10 +9,21 @@ import listening from '../../assets/profile/listening.png';
 import newWordAudio from '../../assets/profile/new-word-audio.png';
 import reminder from '../../assets/profile/reminder.png';
 import sounds from '../../assets/profile/sounds.png';
+import sparkles from '../../assets/profile/sparkles-large.png';
 import statistics from '../../assets/profile/statistics.png';
+import streak from '../../assets/profile/streak-large.png';
+import target from '../../assets/profile/target.png';
 import theme from '../../assets/profile/theme.png';
 import vibration from '../../assets/profile/vibration.png';
 
 export const PROFILE_TILE = 40;
 
 export const profileArt = { account, credits, goal, level, listening, newWordAudio, reminder, sounds, statistics, theme, vibration };
+
+/** The bigger pieces of Estadísticas, each at the size it is drawn in dp. The large ones are pre-scaled to stay crisp. */
+export const statsArt = {
+  streak: { source: streak, width: 81, height: 81 },
+  sparkles: { source: sparkles, width: 29, height: 27 },
+  books: { source: books, width: 48, height: 43 },
+  target: { source: target, width: 36, height: 36 },
+};
