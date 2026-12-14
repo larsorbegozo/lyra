@@ -1870,6 +1870,9 @@ the accessibility rules below stay as they are; only the look changes.
   sparkles; the week's bars under "Esta semana" and the gold total, today's bar orange and an empty day a line; Aciertos
   and Recuerdo side by side, each with its picture; "Tu vocabulario" with the books, a bar of Dominadas, Familiares and
   En aprendizaje, and a row for each. Words not started are not listed.
+- **Cuenta, signed in** (Lars's reference): the learner's own avatar with the gold ring between two clouds, their name
+  and address; a card with a green check that says the session is on; "Privacidad y condiciones" with a row per page;
+  Cerrar sesión, with what stays on the phone under it; Borrar cuenta in pink. Signing out and deleting work as before.
 - Art (`assets/profile/`): provided by Lars (`content/LICENSES.md`). Pixel tiles stay at whole multiples of their grid
   where the screen allows; check crispness and large system text on the A22.
 

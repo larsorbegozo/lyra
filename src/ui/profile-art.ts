@@ -2,6 +2,8 @@
 // book and the chevron are Inicio's and Palabras' (`home-art.ts`).
 import account from '../../assets/profile/account.png';
 import books from '../../assets/profile/books-large.png';
+import check from '../../assets/profile/check-large.png';
+import cloud from '../../assets/profile/cloud-large.png';
 import credits from '../../assets/profile/credits.png';
 import goal from '../../assets/profile/goal.png';
 import level from '../../assets/profile/level.png';
@@ -27,3 +29,6 @@ export const statsArt = {
   books: { source: books, width: 48, height: 43 },
   target: { source: target, width: 36, height: 36 },
 };
+
+/** The pieces of Cuenta. The clouds take their size from the screen. */
+export const accountArt = { cloud, sparkles: statsArt.sparkles, check: { source: check, width: 28, height: 28 } };

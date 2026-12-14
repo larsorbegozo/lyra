@@ -1,22 +1,24 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { recordTermsAcceptance } from '@/data/terms-acceptance';
 import { IN_PLACE } from '@/features/navigation/screen-motion';
+import { AccountHeader } from '@/features/profile/account-header';
 import { openRestoreWhenWorthShowing } from '@/features/sync/restore-gate';
 import { requestSync } from '@/features/sync/syncer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
+import { Card } from '@/ui/card';
 import { Checkbox } from '@/ui/checkbox';
 import { CodeField } from '@/ui/code-field';
 import { MascotSlot } from '@/ui/mascot-slot';
 import { authArt } from '@/ui/auth-art';
+import { accountArt } from '@/ui/profile-art';
 import { ProfilePage } from '@/ui/profile-page';
 import { TextField } from '@/ui/text-field';
-import { screenGutter, size, space, useTheme } from '@/ui/theme';
+import { screenGutter, size, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
@@ -31,15 +33,6 @@ import { useResendCooldown } from './use-resend-cooldown';
 
 /** Where the learner is in signing in: typing an address, or typing the code sent to it. */
 type Step = { name: 'email' } | { name: 'code'; email: string };
-
-function Card({ children }: { children: ReactNode }) {
-  const { colors, elevation, radius } = useTheme();
-  return (
-    <View style={[styles.card, elevation[1], { backgroundColor: colors.surface, borderRadius: radius.xl }]}>
-      {children}
-    </View>
-  );
-}
 
 /** Called once a code signed someone in after they ticked the terms box. */
 type OnTermsAccepted = (userId: string) => void;
@@ -201,30 +194,42 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
   );
 }
 
-function SignedIn({ auth, email }: { auth: AuthClient; email: string }) {
+function SignedIn({ auth }: { auth: AuthClient }) {
   const { t } = useTranslation();
   const [failure, setFailure] = useState<AuthFailure | null>(null);
   return (
-    <Card>
-      <ThemedText variant="title" accessibilityRole="header">
-        {t('account.signedInTitle')}
-      </ThemedText>
-      <ThemedText variant="body">{t('account.signedInAs', { email })}</ThemedText>
-      <ThemedText variant="caption" color="textMuted">
-        {t('account.syncSoon')}
-      </ThemedText>
-      {failure !== null && (
-        <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite">
-          {t(FAILURE_KEYS[failure])}
-        </ThemedText>
-      )}
-      <Button variant="secondary" label={t('account.signOut')} onPress={() => void signOut(auth).then(setFailure)} />
-      <ThemedText variant="caption" color="textMuted">
-        {t('account.signOutNote')}
-      </ThemedText>
+    <View style={styles.form}>
+      <Card>
+        <View style={styles.signedIn}>
+          <Image source={accountArt.check.source} style={accountArt.check} />
+          <View style={styles.signedInText}>
+            <ThemedText variant="heading" accessibilityRole="header">
+              {t('account.signedInTitle')}
+            </ThemedText>
+            <ThemedText variant="body" color="textMuted">
+              {t('account.syncSoon')}
+            </ThemedText>
+          </View>
+        </View>
+      </Card>
       <LegalLinks />
-      <Button variant="ghost" label={t('account.delete')} onPress={() => router.push('/delete-account')} />
-    </Card>
+      <View style={styles.heading}>
+        {failure !== null && (
+          <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite" style={styles.centered}>
+            {t(FAILURE_KEYS[failure])}
+          </ThemedText>
+        )}
+        <Button variant="secondary" label={t('account.signOut')} onPress={() => void signOut(auth).then(setFailure)} />
+        <ThemedText variant="caption" color="textMuted" style={styles.centered}>
+          {t('account.signOutNote')}
+        </ThemedText>
+      </View>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.register}>
+        <ThemedText variant="bodyStrong" color="wrong" style={styles.centered}>
+          {t('account.delete')}
+        </ThemedText>
+      </Pressable>
+    </View>
   );
 }
 
@@ -239,7 +244,7 @@ export function AccountView({ auth, onAccepted, title }: SignInProps) {
       </ThemedText>
     );
   }
-  return session.status === 'signedIn' ? <SignedIn auth={auth} email={session.email} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
+  return session.status === 'signedIn' ? <SignedIn auth={auth} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
 }
 
 /**
@@ -274,12 +279,13 @@ export function AccountPanel({ title }: { title?: string }) {
 export function AccountScreen() {
   const { t } = useTranslation();
   const client = useSupabaseClient();
-  const signedIn = useAuthSession(client?.auth ?? null).status === 'signedIn';
+  const session = useAuthSession(client?.auth ?? null);
   const { from } = useLocalSearchParams<{ from?: 'welcome' }>();
   const close = () => router.back();
-  if (client === null || signedIn) {
+  if (client === null || session.status === 'signedIn') {
     return (
       <ProfilePage title={t('account.title')} closeLabel={t('account.close')} onClose={close} contentStyle={styles.body}>
+        {session.status === 'signedIn' && <AccountHeader email={session.email} />}
         <AccountPanel />
       </ProfilePage>
     );
@@ -303,8 +309,9 @@ export function AccountScreen() {
 }
 
 const styles = StyleSheet.create({
-  body: { paddingHorizontal: screenGutter, paddingTop: space.s4 },
-  card: { gap: space.s4, padding: space.s6 },
+  body: { gap: space.s6, paddingHorizontal: screenGutter, paddingTop: space.s4 },
+  signedIn: { flexDirection: 'row', gap: space.s3 },
+  signedInText: { flex: 1, gap: space.s2 },
   form: { gap: space.s6 },
   heading: { gap: space.s2 },
   lyra: { alignItems: 'center' },
