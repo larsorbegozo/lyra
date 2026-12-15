@@ -13,6 +13,7 @@ import { renderThemed } from '@/ui/render-themed';
 
 import { ZONE_SCENES } from './camino-scene';
 import { CaminoScreen } from './camino-screen';
+import { sessionScene } from '@/features/games/session-scenes';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-router', () => {
@@ -57,6 +58,10 @@ describe('CaminoScreen', () => {
 
     await fireEvent.press(await screen.findByRole('button', { name: /^Empezar ·/ }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/session', params: expect.objectContaining({ name: expect.any(String), number: 1 }) });
+    // The group's own id in the pack, which has a scene before the session.
+    const pushed = jest.mocked(router.push).mock.lastCall?.[0];
+    const group = typeof pushed === 'object' ? (pushed.params as { group?: string }).group : undefined;
+    expect(sessionScene(group)).not.toBeNull();
     expect(await screen.findByText(/^Meta: 0 de \d+/)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Repaso|Contrarreloj/ })).toBeNull();
   });

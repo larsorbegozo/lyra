@@ -14,7 +14,7 @@ const words = (prefix: string, count: number) => Array.from({ length: count }, (
 const groups = [group('verbs', [words('a', 12), words('b', 6)]), group('food', [words('c', 6), words('d', 6)])];
 const nodes = buildPath(groups);
 const facts = new Map<string, PartFacts>(
-  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupTitle: g.id, number: i + 1, icon: 'book', wordIds: p.wordIds }] as const)),
+  groups.flatMap((g) => g.parts.map((p, i) => [p.id, { groupId: g.id, groupTitle: g.id, number: i + 1, icon: 'book', wordIds: p.wordIds }] as const)),
 );
 /** Every answer in these tests was given at this time; a session began after it, so a review node opens as soon as its parts are taught. */
 const taught = (ids: readonly string[]) => ({

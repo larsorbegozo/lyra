@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { SESSION_ROUNDS } from '@/core/session';
@@ -199,6 +199,22 @@ describe('StudySessionScreen', () => {
       correct: false,
       rating: 'again',
     });
+  });
+
+  it('loads while held behind the intro, and asks nothing and plays nothing until it is let go', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
+    jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
+    mockPlayer.play.mockClear();
+    const view = await renderThemed(<StudySessionScreen held />);
+    // Long enough for the session to load from the test database.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 1000)));
+    expect(screen.queryByText('Palabra nueva')).toBeNull();
+    expect(mockPlayer.play).not.toHaveBeenCalled();
+    await view.rerender(<StudySessionScreen held={false} />);
+    expect(await screen.findByText('Palabra nueva')).toBeOnTheScreen();
+    expect(mockPlayer.play).toHaveBeenCalledTimes(1);
   });
 
   it('says there is nothing to study when no words are installed', async () => {

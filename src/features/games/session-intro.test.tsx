@@ -16,4 +16,11 @@ describe('SessionIntro', () => {
     await fireEvent.press(card);
     expect(done).toHaveBeenCalled();
   });
+
+  it('shows a group with a scene on it, and goes on at a tap', async () => {
+    const done = jest.fn();
+    await render(<SessionIntro icon="apple" group="food" name="Comida y bebida" number="2" onDone={done} />);
+    await fireEvent.press(screen.getByRole('button', { name: `Comida y bebida, ${i18n.t('group.partShort', { part: '2' })}` }));
+    expect(done).toHaveBeenCalled();
+  });
 });

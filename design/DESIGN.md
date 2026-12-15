@@ -544,8 +544,13 @@ word's state or a part's medal (below), never a currency.
 **The Camino** is Inicio (§14): a flat winding line of round nodes drawn in Skia, one canvas per part, virtualized. One
 node per step with the group's icon (a clock for a review node): a check badge when done, a padlock ahead, a ring with a
 halo on the next one (still with reduce motion). The path carries no text (Lars, 13 December 2026): names are heard by a screen reader and shown when the session starts.
-Tapping the current node opens on the group's icon, name and part for 1.4 s (a tap skips it), then the session.
-Each group's icon on the path and in that intro is Lars's pixel art (`assets/home/topics/`, named by the pack's icon key;
+Tapping the current node opens on the **session intro** for 2.5 s (a tap skips it), then the session, which loads behind it
+(held: nothing is asked, played or timed until the intro has gone; Lars, 15 December 2026). A group with a scene
+(`assets/session-intro/`, named by the pack's group id; made by Lars with ChatGPT) shows its silent background loop, standing
+on the screen's bottom edge as wide as the screen with `sessionSky` above it, its icon playing once (2 s at 24 fps, then
+holding its last frame) centred at 39% of the scene, and the name and part in Nunito under it at 53%. Reduce motion shows
+the scene's still and the icon's last frame. A review node, and a group with no scene, keep the night sky with the icon below.
+Each group's icon on the path is Lars's pixel art (`assets/home/topics/`, named by the pack's icon key;
 made by Lars with ChatGPT, 13 December 2026). Palabras and the group screen show the same art (faded for a group not started). A review node keeps the drawn clock.
 A part has no node of its own (the stars node was removed, Lars, 13 December 2026). Past the last open zone only a foggy band
 with a lock shows, with no nodes and no names, so the learner never sees the whole road. The lock means "not reached yet",

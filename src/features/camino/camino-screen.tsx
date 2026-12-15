@@ -168,7 +168,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
       const params =
         slice.kind === 'review'
           ? { icon: 'clock', name: t('camino.reviewTitle') }
-          : { icon: slice.icon ?? 'plain', name: slice.groupTitle, number: slice.number };
+          : { icon: slice.icon ?? 'plain', group: slice.groupId, name: slice.groupTitle, number: slice.number };
       router.push({ pathname: '/session', params });
     },
     [t],

@@ -136,14 +136,20 @@ async function completedWithin(db: SqlDatabase, session: FinishedSession): Promi
 /**
  * Runs an Aprender session or a Repaso (design/DESIGN.md §14): plans rounds from the session queue, introduces new
  * words, saves each first attempt through the session runner and ends on the results. The screen only renders the phase.
- * `initialPlan` is read once: changing it later starts nothing.
+ * `initialPlan` is read once: changing it later starts nothing. While `held`, it loads but asks nothing, so the first
+ * exercise is not shown or timed behind what covers it (the session intro).
  */
-export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): StudySession {
+export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan, held = false): StudySession {
   const { fontScale } = useWindowDimensions();
   const [phase, setPhase] = useState<StudyPhase>({ kind: 'loading' });
   const [session, setSession] = useState<SessionState>(() => startSession([]));
   const [newWordAudio, setNewWordAudio] = useState(true);
   const [plan] = useState(initialPlan);
+  const heldRef = useRef(held);
+  useEffect(() => {
+    heldRef.current = held;
+  }, [held]);
+  const loadedWhileHeld = useRef(false);
   const live = useRef<Live>({
     runner: null,
     session: startSession([]),
@@ -254,12 +260,19 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan): Stud
     // A session reached without passing Home still has its results' history worked out while it is played.
     warmQuestHistory(db);
     setSession(next);
-    advance();
+    if (heldRef.current) loadedWhileHeld.current = true;
+    else advance();
   }, [db, plan, advance]);
 
   useEffect(() => {
     start().catch(fail);
   }, [start, fail]);
+
+  useEffect(() => {
+    if (held || !loadedWhileHeld.current) return;
+    loadedWhileHeld.current = false;
+    advance();
+  }, [held, advance]);
 
   const onResult = (result: GameResult) => {
     const state = live.current;

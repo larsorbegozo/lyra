@@ -45,12 +45,12 @@ const COPY = {
  * An Aprender session or a Repaso (design/DESIGN.md §14). `useStudySession` runs it; this screen renders each phase.
  * Every answer is saved as it is given, so closing never loses one and needs no confirmation.
  */
-export function StudySessionScreen({ plan = APRENDER, guided }: { plan?: SessionPlan; guided?: GuidedSession }) {
+export function StudySessionScreen({ plan = APRENDER, guided, held }: { plan?: SessionPlan; guided?: GuidedSession; held?: boolean }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const clips = useWordClips();
-  const study = useStudySession(db, plan);
+  const study = useStudySession(db, plan, held);
   const copy = COPY[plan.kind];
   const { phase } = study;
   const onResults = guided?.onResults;

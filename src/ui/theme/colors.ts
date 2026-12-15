@@ -313,6 +313,8 @@ export const nightScene = {
   panelCount: '#F5CEF7',
   /** A topic's word count on Palabras. */
   topicCount: '#EBA6FF',
+  /** The top row of every scene before a session (§14, Session intro), so its sky carries on above it on a tall screen. */
+  sessionSky: '#241A5F',
   /** The flat night under the hero of Inicio and Palabras (assets/Lyra-Palabras/layout/screen.json). */
   flatSky: '#241858',
   /** The path's line on Inicio and its lighter edge. */
