@@ -3,7 +3,7 @@ import type { StoredWord } from '@/data/word-repository';
 // How a word's texts are shown. A pack may give a word a citation form, the way it is named on its own (an English verb
 // as "to eat"): screens show it everywhere the word stands alone, never inside a sentence. A word can also have several
 // translations, synonyms and gender or number variants: screens show the first and the rest only where a word is
-// presented (design/DESIGN.md §11, GameCard). All of them still count when a game makes sure no two options are right.
+// presented (design/DESIGN.md §11, One translation on screen). All of them still count when a game makes sure no two options are right.
 
 export const shownTerm = (word: StoredWord): string => word.citationForm ?? word.term;
 

@@ -39,6 +39,7 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Pixel art of Perfil | `assets/profile/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
 | Streak flames by milestone | `assets/streak/` | Made by Lars for Lyra (14 December 2026) with ChatGPT (OpenAI) image generation, scaled up for Lyra; no third-party artwork |
 | Pixel art of the games | `assets/games/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
+| Pixel icons of the word page (book, check, X) | `assets/words/detail/` | From the pixel art of the games, made by Lars for Lyra (13 December 2026); no third-party artwork |
 | Pixel art of Logros | `assets/achievements/` | Made by Lars for Lyra (13 December 2026); no third-party artwork |
 | Pixel-art animations (`Lyra-Motion-V1` and its taller forest, `Lyra-Motion-V1-Forest`) | `assets/motion/` | Provided by Lars for Lyra (13 December 2026); the floor shadow of the jumping pose removed for Lyra |
 | Pixel art of Misiones | `assets/quests/` | Provided by Lars for Lyra (13 December 2026), part of the Misiones motion pack; no third-party artwork |

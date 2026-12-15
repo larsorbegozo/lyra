@@ -689,8 +689,8 @@ largest-font and long-text states.
   🔒 A tile never changes size with its state: the icon has a reserved `iconSm` slot on each side in every state, so a
   check or X appearing never re-wraps the text (found on the A22, 24 November 2026). A tile fills the height its parent
   gives it, so tiles side by side are always the same height.
-- **GameCard:** the word being studied. (In a study session a new word's card has the pixel look: §14, Palabra nueva.) `surface`, `radiusXl`, `elevation2`, `wordHero`, optional audio button and hint
-  row. A thin category-colored accent along the top.
+- **GameCard:** the word being studied: the word with its audio, translations, hint and example panel, in the pixel look
+  (§14, Palabra nueva and Word page).
 - **Verbs are named "to eat" (Lars, 29 November 2026):** a pack may give a word a citation form, shown wherever the word
   stands on its own (cards, prompts, tiles, the feedback sheet, the Palabras list) and said by its recording. Completa
   la frase keeps the bare word, which goes inside the sentence. Escribe la palabra accepts it with or without the
@@ -1233,7 +1233,16 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
 - **Palabra nueva** (14): the card a new word opens with. The emblem and "Palabra nueva", the word with its audio
   button, its translation (other translations and the hint small under it), and a panel with the example and its
   translation, the word picked out in amber in each where it appears as written, over "Escuchar" and "Lento". "Seguir"
-  with an arrow sits at the bottom. A word's page in Palabras keeps its own card.
+  with an arrow sits at the bottom. A word's page in Palabras shows the same word and example (Word page, below).
+
+### Word page (Lars, 15 December 2026)
+
+One word, opened from Palabras. A night screen with the games' scene and pixel look: a pixel book and "Palabra" with the
+close X at the end; the word, its audio, translations, hint and example panel exactly as on Palabra nueva; then the
+word's state (the pixel star of Aprendiendo, Familiar and Dominada; Nueva keeps its outline icon) with the next review
+at the end of the row; then "Historial", a panel with one row per answer between thin dividers (date over the game's
+name, and the pixel check or X with "Acierto" or "Fallo"). The state's star and the first three marks pop once, one
+after another; nothing moves with reduce motion.
 
 ### Word Match (first game)
 

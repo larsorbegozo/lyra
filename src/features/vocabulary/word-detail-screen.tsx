@@ -1,27 +1,62 @@
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { use } from 'react';
+import type { ImageSourcePropType } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import Animated, { Keyframe } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { isDue, wordState } from '@/core/learning';
-import type { ReviewEvent } from '@/core/learning';
+import type { ReviewEvent, WordState } from '@/core/learning';
 import { useWordClips } from '@/features/audio/use-word-clips';
 import { useDatabase } from '@/features/startup/database-provider';
-import { GameCard } from '@/ui/game-card';
-import { Icon } from '@/ui/icon';
-import { ScreenHeader } from '@/ui/screen-header';
+import { ArrivalWait } from '@/ui/arrive';
+import { CloseButton } from '@/ui/close-button';
+import { NightScreen } from '@/ui/night-screen';
 import { StateBadge } from '@/ui/state-badge';
-import { screenGutter, size, space, useTheme } from '@/ui/theme';
+import { duration, screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import completeIcon from '../../../assets/words/group/complete.png';
+import familiarIcon from '../../../assets/words/group/familiar.png';
+import learningIcon from '../../../assets/words/group/learning.png';
+import bookIcon from '../../../assets/words/detail/book.png';
+import noIcon from '../../../assets/words/detail/no.png';
+import yesIcon from '../../../assets/words/detail/yes.png';
 import { exerciseNameKey } from './exercise-names';
 import { formatDay, parseLocalDate } from './format-date';
-import { otherTranslations, shownTerm, shownTranslation } from './word-text';
+import { WordFace } from './word-face';
 import { useWordDetail } from './use-word-detail';
 import type { WordDetail } from './use-word-detail';
 
-/** The line under the state: when the word is next due, in words. Judged at the moment the word was read. */
+/** A Nueva word has no pixel star: it keeps the badge's outline icon. */
+const stateLooks = {
+  learning: { icon: learningIcon, color: 'primaryText' },
+  familiar: { icon: familiarIcon, color: 'familiarText' },
+  mastered: { icon: completeIcon, color: 'starText' },
+} as const;
+
+/** How many of the history's marks pop as the screen opens. */
+const POPPING_MARKS = 3;
+
+/** A pixel icon that grows once and settles back. Reanimated leaves it still with reduce motion. */
+function Pop({ source, side, delay }: { source: ImageSourcePropType; side: number; delay: number | null }) {
+  const wait = use(ArrivalWait);
+  const entering =
+    delay === null
+      ? undefined
+      : new Keyframe({
+          0: { transform: [{ scale: 1 }] },
+          40: { transform: [{ scale: 1.16 }] },
+          100: { transform: [{ scale: 1 }] },
+        })
+          .duration(duration.slow)
+          .delay(wait + delay);
+  return <Animated.Image entering={entering} source={source} resizeMode="contain" style={{ width: side, height: side }} />;
+}
+
+/** When the word is next due, in words. Judged at the moment the word was read. */
 function nextReviewText(detail: WordDetail, t: TFunction, language: string): string {
   const { card, loadedAt } = detail;
   if (card === null) return t('wordDetail.neverStudied');
@@ -29,12 +64,26 @@ function nextReviewText(detail: WordDetail, t: TFunction, language: string): str
   return t('wordDetail.dueOn', { date: formatDay(language, new Date(card.dueAt)) });
 }
 
-function HistoryRow({ event }: { event: ReviewEvent }) {
+function State({ state }: { state: WordState }) {
+  const { t } = useTranslation();
+  if (state === 'new') return <StateBadge state={state} />;
+  const look = stateLooks[state];
+  return (
+    <View style={styles.inline}>
+      <Pop source={look.icon} side={size.iconMd} delay={duration.fast} />
+      <ThemedText variant="bodyStrong" color={look.color}>
+        {t(`wordState.${state}`)}
+      </ThemedText>
+    </View>
+  );
+}
+
+function HistoryRow({ event, index }: { event: ReviewEvent; index: number }) {
   const { t, i18n } = useTranslation();
-  const { colors, size: sizes } = useTheme();
+  const { colors } = useTheme();
   const nameKey = exerciseNameKey(event.exerciseType);
   return (
-    <View style={styles.historyRow}>
+    <View style={[styles.historyRow, index > 0 && [styles.divider, { borderTopColor: colors.border }]]}>
       <View style={styles.historyText}>
         <ThemedText variant="bodyStrong">{formatDay(i18n.language, parseLocalDate(event.localDate))}</ThemedText>
         <ThemedText variant="caption" color="textMuted">
@@ -42,11 +91,11 @@ function HistoryRow({ event }: { event: ReviewEvent }) {
         </ThemedText>
       </View>
       {/* The result is an icon and a word, never color alone (design/DESIGN.md §1). */}
-      <View style={styles.result}>
-        <Icon
-          name={event.correct ? 'check' : 'close'}
-          color={event.correct ? colors.correct : colors.wrong}
-          size={sizes.iconSm}
+      <View style={styles.inline}>
+        <Pop
+          source={event.correct ? yesIcon : noIcon}
+          side={size.iconSm}
+          delay={index < POPPING_MARKS ? duration.slow + index * duration.fast : null}
         />
         <ThemedText variant="body">{event.correct ? t('wordDetail.right') : t('wordDetail.wrong')}</ThemedText>
       </View>
@@ -54,13 +103,9 @@ function HistoryRow({ event }: { event: ReviewEvent }) {
   );
 }
 
-/**
- * One word (design/DESIGN.md §14, Learn): the word with its translation, audio and example, its state, when it is next
- * due and the history of its answers.
- */
-export function WordDetailScreen({ wordId }: { wordId: string }) {
+function WordPage({ wordId }: { wordId: string }) {
   const { t, i18n } = useTranslation();
-  const { colors } = useTheme();
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { db } = useDatabase();
   const loaded = useWordDetail(db, wordId);
@@ -68,8 +113,14 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
   const detail = loaded.status === 'ready' ? loaded.data : null;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <ScreenHeader closeLabel={t('words.backToList')} onClose={() => router.back()} />
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <View style={styles.header}>
+        <Image source={bookIcon} style={styles.book} />
+        <ThemedText variant="title" accessibilityRole="header" style={styles.title}>
+          {t('wordDetail.title')}
+        </ThemedText>
+        <CloseButton label={t('words.backToList')} onPress={() => router.back()} style={styles.close} />
+      </View>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.s6 }]}>
         {loaded.status === 'loading' && (
           <ThemedText variant="body" color="textMuted">
@@ -82,36 +133,30 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
         )}
         {detail !== null && (
           <>
-            <GameCard
+            <WordFace
               key={detail.word.id}
-              term={shownTerm(detail.word)}
-              translation={shownTranslation(detail.word)}
-              otherTranslations={otherTranslations(detail.word)}
-              hint={detail.word.hint}
-              example={detail.word.example}
-              exampleTranslation={detail.word.exampleTranslation}
-              termAudio={clips.clipFor(detail.word.packId, detail.word.audio)}
-              exampleAudio={clips.clipFor(detail.word.packId, detail.word.exampleAudio)}
-              exampleSlowAudio={clips.clipFor(detail.word.packId, detail.word.exampleSlowAudio)}
-              accent="primary"
+              word={detail.word}
+              clip={(path) => clips.clipFor(detail.word.packId, path)}
             />
-            <View style={styles.section}>
-              <StateBadge state={wordState(detail.card)} />
-              <ThemedText variant="body" color="textMuted">
+            <View style={styles.state}>
+              <State state={wordState(detail.card)} />
+              <ThemedText variant="body" color="textMuted" style={styles.shrink}>
                 {nextReviewText(detail, t, i18n.language)}
               </ThemedText>
             </View>
-            <View style={styles.section}>
+            <View style={styles.history}>
               <ThemedText variant="heading" accessibilityRole="header">
                 {t('wordDetail.history')}
               </ThemedText>
-              {detail.history.length === 0 ? (
-                <ThemedText variant="body" color="textMuted">
-                  {t('wordDetail.noHistory')}
-                </ThemedText>
-              ) : (
-                detail.history.map((event) => <HistoryRow key={event.id} event={event} />)
-              )}
+              <View style={[styles.panel, theme.raised?.panel, { borderRadius: theme.radius.xl }]}>
+                {detail.history.length === 0 ? (
+                  <ThemedText variant="body" color="textMuted" style={styles.empty}>
+                    {t('wordDetail.noHistory')}
+                  </ThemedText>
+                ) : (
+                  detail.history.map((event, index) => <HistoryRow key={event.id} event={event} index={index} />)
+                )}
+              </View>
             </View>
           </>
         )}
@@ -120,11 +165,30 @@ export function WordDetailScreen({ wordId }: { wordId: string }) {
   );
 }
 
+/** One word (design/DESIGN.md §14, Word page). */
+export function WordDetailScreen({ wordId }: { wordId: string }) {
+  return (
+    <NightScreen seed="word" look="game">
+      <WordPage wordId={wordId} />
+    </NightScreen>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { gap: space.s6, paddingHorizontal: screenGutter, paddingTop: space.s2 },
-  section: { gap: space.s3 },
-  historyRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3, minHeight: size.touchMin },
+  // The title stays in the middle: the close button's width is kept free on both sides of it.
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s3, minHeight: size.touchMin, paddingHorizontal: size.touchMin + space.s2 },
+  book: { width: 44, height: 40 },
+  title: { flexShrink: 1 },
+  close: { position: 'absolute', right: space.s2 },
+  content: { gap: space.s6, paddingHorizontal: screenGutter, paddingTop: space.s5 },
+  state: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.s2 },
+  inline: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  shrink: { flexShrink: 1 },
+  history: { gap: space.s3 },
+  panel: { paddingHorizontal: space.s4 },
+  empty: { paddingVertical: space.s4 },
+  historyRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3, minHeight: size.listRowMin, paddingVertical: space.s2 },
   historyText: { flex: 1 },
-  result: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
+  divider: { borderTopWidth: 1 },
 });

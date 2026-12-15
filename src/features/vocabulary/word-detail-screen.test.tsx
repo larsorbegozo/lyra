@@ -24,6 +24,7 @@ jest.mock('expo-router', () => {
     router: { push: jest.fn(), back: jest.fn() },
     Stack: { Screen: () => null },
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
+    useIsFocused: () => true,
   };
 });
 
@@ -72,6 +73,13 @@ describe('WordDetailScreen', () => {
   it('marks a mistake with a word, not only a color', async () => {
     await open('wrong');
     expect((await screen.findAllByText('Fallo')).length).toBeGreaterThan(0);
+  });
+
+  it('offers the word, its example and the example said slowly', async () => {
+    const word = await open('none');
+    expect(await screen.findByRole('button', { name: `Escuchar «${shownTerm(word)}»` })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Escuchar' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Lento' })).toBeOnTheScreen();
   });
 
   it('says so when the word is not in the pack any more', async () => {
