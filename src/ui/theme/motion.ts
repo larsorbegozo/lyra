@@ -13,8 +13,10 @@ export const duration = {
   screen: 300,
   /** Entrances (§6): how long the blocks of an arriving screen wait for it. */
   screenBlocks: 200,
-  /** How long the icon and name stay before a session of the path (§14). */
-  sessionIntro: 1400,
+  /** How long the icon and name stay before a session of the path (§14): the group's icon plays (2 s), then holds a moment. */
+  sessionIntro: 2500,
+  /** The same before a review or a Contrarreloj, whose icon takes 3 s to play (§14): it holds a moment after. */
+  reviewIntro: 3300,
   /** One pass of the lighter band across the silhouettes of something loading. */
   shimmer: 900,
   /** Entrances (§6): each block of a screen arrives this long after the one above it. */

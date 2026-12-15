@@ -1,3 +1,4 @@
+import type { ParseKeys } from 'i18next';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { BackHandler, Image, ScrollView, StyleSheet, View } from 'react-native';
@@ -5,6 +6,9 @@ import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import type { TimedClock } from '@/core/contrarreloj';
+import { IntroGate } from '@/features/games/intro-gate';
+import { CONTRARRELOJ_SCENE } from '@/features/games/session-scenes';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
 import { IconButton } from '@/ui/icon-button';
@@ -15,6 +19,7 @@ import { usePop } from '@/ui/use-pop';
 
 import trophy from '../../../assets/games/trophy.png';
 import { clockOf, clockRules, formatOf, MIN_RUN_WORDS } from './formats';
+import type { RunFormat } from './formats';
 import { RunClock } from './run-clock';
 import { RunResults } from './run-results';
 import { useTimedRun } from './use-timed-run';
@@ -69,15 +74,32 @@ function Count({ count }: { count: number }) {
   );
 }
 
-/** A Contrarreloj run (design/DESIGN.md §14). `useTimedRun` runs it; this screen renders each phase. */
+/**
+ * A Contrarreloj run (design/DESIGN.md §14). It opens on its scene, the stopwatch, named by the mode being played
+ * ("Sí o no · 60 segundos"), while the run loads behind it; the count starts when the scene leaves.
+ */
 export function ContrarrelojRunScreen() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
-  const { db } = useDatabase();
   const params = useLocalSearchParams<{ format?: string; clock?: string }>();
   const format = formatOf(params.format);
   const timed = clockOf(params.clock);
-  const { phase, answer, next, stop, restart } = useTimedRun(db, format, timed);
+  const intro = {
+    icon: 'timer',
+    group: CONTRARRELOJ_SCENE,
+    name: t('contrarreloj.title'),
+    subtitle: t('contrarreloj.mode', { format: t(format.title), clock: t(clockLabel[timed]) }),
+  };
+  return <IntroGate intro={intro}>{(held) => <Run format={format} timed={timed} held={held} />}</IntroGate>;
+}
+
+const clockLabel = { 'fixed-60': 'contrarreloj.clockMinute', refill: 'contrarreloj.clockRefill' } as const satisfies Record<TimedClock, ParseKeys>;
+
+/** The run itself: `useTimedRun` runs it and this renders each phase. */
+function Run({ format, timed, held }: { format: RunFormat; timed: TimedClock; held: boolean }) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const { db } = useDatabase();
+  const { phase, answer, next, stop, restart } = useTimedRun(db, format, timed, held);
   const running = phase.kind === 'countdown' || phase.kind === 'playing';
 
   // Android's back ends the run like the close button, instead of leaving it half way.

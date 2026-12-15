@@ -30,6 +30,9 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ format: mockFormat, clock: mockClock }),
 }));
 
+// The intro that precedes a run has its own test (run-intro.test.tsx); here the run starts at once.
+jest.mock('@/features/games/intro-gate', () => ({ IntroGate: ({ children }: { children: (held: boolean) => unknown }) => children(false) }));
+
 jest.setTimeout(30_000);
 
 async function open(taught: number): Promise<SqlDatabase> {

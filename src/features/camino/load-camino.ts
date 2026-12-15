@@ -2,6 +2,7 @@ import { wordState } from '@/core/learning';
 import { ZONE_COUNT, crossroads, masteryStars } from '@/core/path';
 import type { WordLevels } from '@/core/path';
 import { listCards } from '@/data/review-repository';
+import { groupIdInPack } from '@/data/import-pack';
 import { loadFirstPackPath } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWords } from '@/data/word-repository';
@@ -19,7 +20,7 @@ async function loadPath(db: SqlDatabase) {
   const { groups, learned, nodes, placed, done, introducedAt } = path;
   const parts = new Map<string, PartFacts>(
     groups.flatMap((group) =>
-      group.parts.map((part, index) => [part.id, { groupTitle: group.title, number: index + 1, icon: group.icon, wordIds: part.wordIds }] as const),
+      group.parts.map((part, index) => [part.id, { groupId: groupIdInPack(group.id), groupTitle: group.title, number: index + 1, icon: group.icon, wordIds: part.wordIds }] as const),
     ),
   );
   const states = new Map([...cards].map(([wordId, card]) => [wordId, wordState(card)] as const));

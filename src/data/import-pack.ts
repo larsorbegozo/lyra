@@ -14,6 +14,8 @@ function packRowId(pack: Pick<Pack, 'targetLanguage' | 'learnerLanguage'>): stri
 export const chapterRowId = (packId: string, chapterId: string): string => `${packId}/${chapterId}`;
 /** Group and part ids are made unique across packs the same way. */
 export const groupRowId = (packId: string, groupId: string): string => `${packId}/${groupId}`;
+/** The group's own id in its pack, from its row id (a pack's id is two language codes, so it holds no slash). */
+export const groupIdInPack = (rowId: string): string => rowId.slice(rowId.indexOf('/') + 1);
 export const partRowId = (packId: string, partId: string): string => `${packId}/${partId}`;
 
 interface Placement {

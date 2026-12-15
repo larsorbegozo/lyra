@@ -734,6 +734,7 @@
     "clock": "Reloj",
     "clockMinute": "60 segundos",
     "clockRefill": "Recarga",
+    "mode": "{{format}} · {{clock}}",
     "pitchRefill": "Acierta para ganar tiempo. ¿Cuánto aguantas?"
   }
 }
