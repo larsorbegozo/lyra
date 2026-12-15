@@ -535,8 +535,9 @@ export const faint = (color: string): string => `${color}1F`;
 export const palabrasSky = {
   sky: '#31194F',
   star: '#FFEEDC',
-  // The clouds melt into the sky at their left edge.
-  cloudFade: 'linear-gradient(to right, #31194F, rgba(49, 25, 79, 0))',
+  // What melts a scrolling list into the sky at its top and bottom edges.
+  fadeTop: 'linear-gradient(to bottom, #31194F, rgba(49, 25, 79, 0))',
+  fadeBottom: 'linear-gradient(to bottom, rgba(49, 25, 79, 0), #31194F)',
   panel: '#44295D',
   border: '#E09CF5',
   cream: '#FFEEDC',

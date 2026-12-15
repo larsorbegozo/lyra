@@ -97,11 +97,16 @@ function GroupBody() {
               <View style={styles.fill}>
                 {part.open ? (
                   // Keyed by place: another part then updates the cards instead of mounting new ones. It starts at the top.
-                  <ScrollView key={index} contentContainerStyle={styles.words}>
-                    {part.entries.map((entry, place) => (
-                      <WordCard key={place} entry={entry} />
-                    ))}
-                  </ScrollView>
+                  <>
+                    <ScrollView key={index} contentContainerStyle={styles.words}>
+                      {part.entries.map((entry, place) => (
+                        <WordCard key={place} entry={entry} />
+                      ))}
+                    </ScrollView>
+                    {/* The cards melt into the sky at both ends instead of being cut. */}
+                    <View style={[styles.fade, styles.fadeTop]} />
+                    <View style={[styles.fade, styles.fadeBottom]} />
+                  </>
                 ) : (
                   <View style={styles.closed}>
                     <Icon name="lock" color={palabrasSky.muted} size={size.iconLg} />
@@ -221,7 +226,10 @@ const styles = StyleSheet.create({
   },
   finished: { flexDirection: 'row', alignItems: 'center', gap: space.s2, marginTop: space.s1 },
   fill: { flex: 1 },
-  words: { gap: space.s2, paddingVertical: space.s2 },
+  words: { gap: space.s2, paddingTop: space.s3, paddingBottom: space.s7 },
+  fade: { position: 'absolute', left: 0, right: 0, pointerEvents: 'none' },
+  fadeTop: { top: 0, height: space.s4, experimental_backgroundImage: palabrasSky.fadeTop },
+  fadeBottom: { bottom: 0, height: space.s7, experimental_backgroundImage: palabrasSky.fadeBottom },
   closed: {
     alignItems: 'center',
     gap: space.s3,
