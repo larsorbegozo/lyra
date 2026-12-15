@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useNavigation, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
-import { I18nManager, StyleSheet, useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -10,14 +10,11 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
-import { homeArt } from '@/ui/home-art';
-import { TAB_HEADER_ROW } from '@/ui/tab-header-layout';
-import { duration, ease, screenGutter, useTheme } from '@/ui/theme';
+import { duration, ease, useTheme } from '@/ui/theme';
 
 /** The routes that show a sheet over the screen below rather than a screen of their own. */
 const SHEETS = new Set(['languages', 'edit-profile', 'part-done']);
@@ -37,31 +34,21 @@ interface Leg {
  * how long each way takes and how soon it is solid. A screen that goes back a short distance leaves on the standard curve: on the exit curve
  * it hardly moved before it was gone, which read as a cut.
  */
-const MOTIONS = {
+export const MOTIONS = {
   /** A step further into what the learner was reading. */
   step: {
     enter: { ms: duration.screen, curve: ease.standard },
     exit: { ms: duration.base, curve: ease.standard },
     from: { x: 0.25, y: 0, scale: 1 },
     solidAt: 2,
-    fromAvatar: false,
   },
-  /** Perfil: it grows out of the avatar that opens it, as a round bubble that squares off as it fills the screen. */
-  avatar: {
-    enter: { ms: duration.slow, curve: ease.grow },
-    exit: { ms: duration.base, curve: ease.standard },
-    from: { x: 0, y: 0, scale: 0.1 },
-    // Solid sooner: the bubble has to be seen while it is small.
-    solidAt: 5,
-    fromAvatar: true,
-  },
-  /** Starting to do something. */
+  /** Starting to do something, and Perfil. */
   activity: {
-    enter: { ms: duration.slow, curve: ease.standard },
+    enter: { ms: duration.activity, curve: ease.enter },
     exit: { ms: duration.base, curve: ease.exit },
-    from: { x: 0, y: 0.12, scale: 0.96 },
+    // It settles from a touch larger than the screen, so no edge ever shows while it scales.
+    from: { x: 0, y: 0, scale: 1.025 },
     solidAt: 2,
-    fromAvatar: false,
   },
 };
 
@@ -133,14 +120,6 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
   return away;
 }
 
-/** Where the middle of the tabs' avatar is: at the start of the header's row (`TabHeader`). */
-function useAvatarPoint(): [number, number, number] {
-  const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const inset = screenGutter + homeArt.avatarRim.width / 2;
-  return [I18nManager.isRTL ? width - inset : inset, insets.top + TAB_HEADER_ROW / 2, 0];
-}
-
 /**
  * A screen that opens over another moves in and out with its content on it, or fades with reduce motion
  * (design/DESIGN.md §6, Screens). Its route is see-through (`_layout.tsx`), so this paints the page and the screen below
@@ -150,12 +129,11 @@ function useAvatarPoint(): [number, number, number] {
  * the stack for a `usePreventRemove` called from inside that screen.
  */
 export function movingScreen<Props extends object>(Screen: ComponentType<Props>, kind: ScreenKind = 'step') {
-  const { enter, exit, from, solidAt, fromAvatar } = MOTIONS[kind];
+  const { enter, exit, from, solidAt } = MOTIONS[kind];
   return function MovingScreen(props: Props) {
     const { colors } = useTheme();
     const reduceMotion = useReducedMotion();
     const { width, height } = useWindowDimensions();
-    const avatar = useAvatarPoint();
     const params = useLocalSearchParams();
     // Read once: a route's params can change while it is open, and it must not arrive twice.
     const [inPlace] = useState(() => isInPlace(params));
@@ -166,7 +144,6 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
       return {
         // Solid early (`solidAt` 2 is halfway), so the two screens are not read through each other for long.
         opacity: Math.min(1, (1 - gone) * solidAt),
-        borderRadius: fromAvatar ? (gone * width) / 2 : 0,
         transform: [
           { translateX: gone * from.x * width },
           { translateY: gone * from.y * height },
@@ -179,7 +156,6 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
         style={[
           styles.screen,
           { backgroundColor: colors.background },
-          fromAvatar && { transformOrigin: avatar },
           style,
         ]}
       >

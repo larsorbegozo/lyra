@@ -24,6 +24,7 @@ export function WordRow({ entry, group }: { entry: WordEntry; group?: string }) 
 
   return (
     <PressDown
+      large
       onPress={() => router.push({ pathname: '/words/[id]', params: { id: word.id } })}
       accessibilityRole="button"
       accessibilityLabel={

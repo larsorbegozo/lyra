@@ -35,6 +35,7 @@ export function StatTiles({ summary }: { summary: Loaded<ProfileSummary> }) {
         const words = label(count ?? 0);
         return (
           <PressDown
+            large
             key={href}
             onPress={() => router.push(href)}
             accessibilityRole="button"

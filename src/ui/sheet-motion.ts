@@ -1,13 +1,37 @@
-import { withSpring } from 'react-native-reanimated';
-import type { EntryAnimationsValues, LayoutAnimation } from 'react-native-reanimated';
+import { Easing, withTiming } from 'react-native-reanimated';
+import type { LayoutAnimation } from 'react-native-reanimated';
 
-import { spring } from './theme';
+import { duration, ease, exitDurationShare, space } from './theme';
 
-/** A sheet coming in: it slides up from below its own height with `springSoft` (no wobble). */
-export function slideUpSoft(values: EntryAnimationsValues): LayoutAnimation {
+/** How far a sheet starts small and low: it settles into its place instead of travelling to it. */
+export const SETTLE_SCALE = 0.96;
+const SETTLE_LIFT = space.s2;
+
+/**
+ * A sheet or panel arriving (design/DESIGN.md §6): it fades in from a little smaller and lower, anchored at its bottom
+ * edge, and settles on `easeEnter`. It never crosses the screen, so the screen below stays still.
+ */
+export function settleIn(): LayoutAnimation {
   'worklet';
+  const timing = { duration: duration.base, easing: Easing.bezier(...ease.enter) };
   return {
-    initialValues: { transform: [{ translateY: values.targetHeight }] },
-    animations: { transform: [{ translateY: withSpring(0, spring.soft) }] },
+    initialValues: { opacity: 0, transform: [{ translateY: SETTLE_LIFT }, { scale: SETTLE_SCALE }] },
+    animations: {
+      opacity: withTiming(1, timing),
+      transform: [{ translateY: withTiming(0, timing) }, { scale: withTiming(1, timing) }],
+    },
+  };
+}
+
+/** The way out: quicker, back to a little smaller, fading. */
+export function settleOut(): LayoutAnimation {
+  'worklet';
+  const timing = { duration: Math.round(duration.base * exitDurationShare), easing: Easing.bezier(...ease.exit) };
+  return {
+    initialValues: { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
+    animations: {
+      opacity: withTiming(0, timing),
+      transform: [{ translateY: withTiming(SETTLE_LIFT, timing) }, { scale: withTiming(SETTLE_SCALE, timing) }],
+    },
   };
 }

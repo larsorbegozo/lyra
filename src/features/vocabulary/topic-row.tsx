@@ -36,6 +36,7 @@ export function TopicRow({ tile, index }: { tile: GroupTile; index: number }) {
 
   return (
     <PressDown
+      large
       onPress={() =>
         router.push({
           pathname: '/group',

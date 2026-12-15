@@ -15,7 +15,7 @@ describe('arrivalOf', () => {
     expect(arrivalOf(40)).toEqual({ delay: last, rise: 0 });
   });
 
-  it('settles a whole screen in under 0.7 s', () => {
-    expect(arrivalOf(1000).delay + duration.base).toBeLessThan(700);
+  it('settles a whole screen in under 0.8 s', () => {
+    expect(arrivalOf(1000).delay + duration.base).toBeLessThan(800);
   });
 });

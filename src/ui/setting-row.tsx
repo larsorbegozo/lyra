@@ -78,6 +78,7 @@ export function SettingRow({
         <View style={[styles.line, { minHeight: size.listRowMin }]}>{line(false)}</View>
       ) : (
         <PressDown
+          large
           onPress={onPress}
           accessibilityRole={accessibilityRole}
           accessibilityLabel={accessibilityLabel ?? (note === undefined ? title : `${title}. ${note}`)}

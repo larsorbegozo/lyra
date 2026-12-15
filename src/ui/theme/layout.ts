@@ -77,7 +77,10 @@ export const size = {
 export const stackedFontScale = 1.3;
 
 /** Scale of a pressed element (the press-down). */
-export const pressedScale = 0.97;
+export const pressedScale = 0.96;
+
+/** Scale of a pressed card or full-width row: large surfaces move less, or they read as jumping. */
+export const pressedScaleLarge = 0.985;
 
 export type ElevationLevel = 0 | 1 | 2;
 
