@@ -1,5 +1,5 @@
 import { Easing, withTiming } from 'react-native-reanimated';
-import type { EntryAnimationsValues, ExitAnimationsValues, LayoutAnimation } from 'react-native-reanimated';
+import type { LayoutAnimation } from 'react-native-reanimated';
 
 import { duration, ease, exitDurationShare, space } from './theme';
 
@@ -11,7 +11,7 @@ const SETTLE_LIFT = space.s2;
  * A sheet or panel arriving (design/DESIGN.md §6): it fades in from a little smaller and lower, anchored at its bottom
  * edge, and settles on `easeEnter`. It never crosses the screen, so the screen below stays still.
  */
-export function settleIn(_values: EntryAnimationsValues): LayoutAnimation {
+export function settleIn(): LayoutAnimation {
   'worklet';
   const timing = { duration: duration.base, easing: Easing.bezier(...ease.enter) };
   return {
@@ -24,7 +24,7 @@ export function settleIn(_values: EntryAnimationsValues): LayoutAnimation {
 }
 
 /** The way out: quicker, back to a little smaller, fading. */
-export function settleOut(_values: ExitAnimationsValues): LayoutAnimation {
+export function settleOut(): LayoutAnimation {
   'worklet';
   const timing = { duration: Math.round(duration.base * exitDurationShare), easing: Easing.bezier(...ease.exit) };
   return {
