@@ -352,17 +352,11 @@
     "partsLabel": "Parte",
     "partOpen": "Parte {{part}}, abierta",
     "partClosed": "Parte {{part}}, cerrada",
-    "expand": "Ver la constelación en grande",
     "wordsHidden": "Las palabras aparecen al abrir la parte.",
-    "skyStar": "{{term}}, {{state}}",
-    "skyDetail": "Ver detalles",
-    "label_one": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendida",
-    "label_other": "{{title}}, parte {{current}}: {{count}} de {{total}} estrellas encendidas",
-    "closedLabel": "{{title}}, parte {{current}}: cerrada",
     "closed": "Cerrada. Llegarás a ella por el camino.",
     "nextOnPath": "Es la siguiente en tu camino.",
     "viewPath": "Ver el camino",
-    "finished": "Parte terminada.",
+    "finished": "Parte terminada",
     "repaso": "Repasar este grupo"
   },
   "restore": {

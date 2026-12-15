@@ -1,5 +1,6 @@
 import { createContext, use, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
 
 import { arriveStaggered, duration, ease, space } from './theme';
@@ -40,7 +41,7 @@ export function arrivalOf(index: number): { delay: number; rise: number } {
  * after the blocks above it. A tab stays mounted, so there that is once per run of the app. With reduce motion it only
  * fades.
  */
-export function Arrive({ index, children }: { index: number; children: ReactNode }) {
+export function Arrive({ index, style, children }: { index: number; style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
   const wait = use(ArrivalWait);
   const { delay, rise } = arrivalOf(index);
@@ -51,6 +52,8 @@ export function Arrive({ index, children }: { index: number; children: ReactNode
         .easing(Easing.bezier(...ease.enter))
         .withInitialValues({ transform: [{ translateY: rise }] });
   return (
-    <Animated.View entering={entering}>{children}</Animated.View>
+    <Animated.View entering={entering} style={style}>
+      {children}
+    </Animated.View>
   );
 }

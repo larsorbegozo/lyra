@@ -10,7 +10,6 @@ import { PressDown } from '@/ui/press-down';
 import { nightScene, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { openingParams } from '../groups/group-opening';
 import { learnedShare } from './palabras';
 import type { GroupTile } from './palabras';
 
@@ -40,8 +39,7 @@ export function TopicRow({ tile, index }: { tile: GroupTile; index: number }) {
       onPress={() =>
         router.push({
           pathname: '/group',
-          // Its looks go along, so its screen slides in already looking like itself.
-          params: { id: tile.id, ...openingParams({ ...tile, parts: tile.parts.length }) },
+          params: { id: tile.id },
         })
       }
       accessibilityRole="button"

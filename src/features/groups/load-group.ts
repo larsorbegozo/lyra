@@ -1,12 +1,10 @@
-// What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its stars.
+// What the "inside a group" screen shows (design/DESIGN.md §9): the group's parts, each with its words.
 
 import { listCards } from '@/data/review-repository';
 import { listFailedPartIds, loadCheckWordIds, loadPackPath } from '@/data/session-candidates';
 import type { SqlDatabase } from '@/data/sql-database';
 import { getWordGroup, getWords } from '@/data/word-repository';
-import type { SkyStar } from '@/ui/constellation';
 
-import { partSky } from '../constellation/part-sky';
 import { buildEntries } from '../vocabulary/word-entries';
 import type { WordEntry } from '../vocabulary/word-entries';
 
@@ -16,9 +14,6 @@ export interface GroupPart {
   open: boolean;
   /** The words with their states, in the order they are taught. Empty while closed, so no name can be shown. */
   entries: WordEntry[];
-  stars: SkyStar[];
-  /** Joins the words of each small constellation whose words are all known. Empty while closed. */
-  lines: [string, string][];
   /** How many stars are lit: the words started. */
   lit: number;
   finished: boolean;
@@ -28,11 +23,8 @@ export interface GroupPart {
 
 export interface Group {
   title: string;
-  /** Keys of the group's look, as its pack names them. */
-  color: string | null;
+  /** The key of the group's icon, as its pack names it. */
   icon: string | null;
-  /** A part is open or a word was studied: it takes its color, as its tile in Palabras does. */
-  started: boolean;
   packId: string;
   packVersion: number;
   parts: GroupPart[];
@@ -64,14 +56,10 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
       now,
       checks,
     );
-    // The same places whether the part is open or closed, so opening it lights the dots where they were.
-    const { stars, lines } = partSky(entries);
     return {
       id,
       open,
       entries: open ? entries : [],
-      stars,
-      lines: open ? lines : [],
       lit: entries.filter((entry) => entry.state !== 'new').length,
       finished,
       next: nextPartId === id,
@@ -82,9 +70,7 @@ export async function loadGroup(db: SqlDatabase, groupId: string, now: Date): Pr
   const lastOpen = parts.map((part) => part.open).lastIndexOf(true);
   return {
     title: info.title,
-    color: group.color,
     icon: group.icon,
-    started: parts.some((part) => part.open || part.lit > 0),
     packId: info.packId,
     packVersion: info.packVersion,
     parts,

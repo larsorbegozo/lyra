@@ -2,10 +2,10 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 
-import cloudHigh from '../../assets/words/sky/cloud-high.png';
-import cloudLow from '../../assets/words/sky/cloud-low.png';
 import star from '../../assets/words/sky/star.png';
 import valley from '../../assets/words/sky/valley.png';
+import { DriftingClouds } from './ambient-art';
+import { accountArt } from './profile-art';
 import { palabrasSky } from './theme';
 import { useLoop } from './use-loop';
 
@@ -28,14 +28,13 @@ const STARS = [
   [157, 43, 1.6, 11300],
   [318, 86, 2, 3400],
 ] as const;
-/** Each cloud bank: its left edge, top, width and lap (ms). The far one is slower. */
-const BANKS = [
-  { source: cloudHigh, left: 309, top: -11, width: 114, ms: 24000 },
-  { source: cloudLow, left: 351, top: 43, width: 81, ms: 12000 },
+/** Perfil's clouds, two laps of different speed, drawn where Lars's video has its banks. They cross the whole screen. */
+const CLOUDS = [
+  { ms: 48000, clouds: [{ size: 0.28, at: 0.77, top: 8 }] },
+  { ms: 36000, clouds: [{ size: 0.2, at: 0.1, top: 43 }] },
 ] as const;
 
 /** The art's own proportions. */
-const CLOUD_RATIO = 34 / 96;
 const VALLEY_RATIO = 86 / 320;
 /** Big stars rest at 65% and dots at 48%; a big one swells over 1.05 s each side of its peak, a dot over 0.58 s. */
 const BIG = { rest: 0.65, span: 1050 };
@@ -58,39 +57,12 @@ export function PalabrasSky() {
       style={[StyleSheet.absoluteFill, styles.sky]}
     >
       <Image source={valley} style={{ position: 'absolute', bottom: 0, width, height: width * VALLEY_RATIO }} />
-      {BANKS.map((bank) => (
-        <Bank key={bank.ms} {...bank} unit={unit} />
+      {CLOUDS.map(({ ms, clouds }) => (
+        <DriftingClouds key={ms} source={accountArt.cloud} width={width} ms={ms} clouds={clouds.map((cloud) => ({ ...cloud, top: cloud.top * unit }))} />
       ))}
       {STARS.map(([x, y, size, peak]) => (
         <Star key={`${x}-${y}`} x={x * unit} y={y * unit} size={size * unit} peak={peak / PERIOD_MS} big={size > 4} lap={lap} />
       ))}
-    </View>
-  );
-}
-
-interface BankProps {
-  source: (typeof BANKS)[number]['source'];
-  left: number;
-  top: number;
-  width: number;
-  ms: number;
-  unit: number;
-}
-
-/** Two copies of a cloud bank side by side slide right by one copy per lap, so the end of one meets the start of the next. */
-function Bank({ source, left, top, width, ms, unit }: BankProps) {
-  const copy = width * unit;
-  const time = useLoop(ms);
-  const slid = useAnimatedStyle(() => ({ transform: [{ translateX: copy * (time.value - 1) }] }));
-  return (
-    <View style={[styles.bank, { left: left * unit, top: top * unit, height: copy * CLOUD_RATIO }]}>
-      <Animated.View style={[{ width: 2 * copy, height: '100%' }, slid]}>
-        {[0, 1].map((place) => (
-          // A hair wider than its slot, so no seam shows between the two.
-          <Image key={place} source={source} resizeMode="stretch" style={{ position: 'absolute', left: copy * place, width: copy + 0.4, height: '100%' }} />
-        ))}
-      </Animated.View>
-      <View style={styles.fade} />
     </View>
   );
 }
@@ -124,6 +96,4 @@ function Star({ x, y, size, peak, big, lap }: StarProps) {
 
 const styles = StyleSheet.create({
   sky: { backgroundColor: palabrasSky.sky, overflow: 'hidden' },
-  bank: { position: 'absolute', right: 0, overflow: 'hidden' },
-  fade: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '32%', experimental_backgroundImage: palabrasSky.cloudFade },
 });
