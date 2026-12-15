@@ -1,11 +1,8 @@
-import { isRated } from '../learning';
-import type { ReviewEvent, WordState } from '../learning';
+import type { WordState } from '../learning';
 import { hash, seeded } from '../random';
-import { compareText } from '../text/compare';
 
-// The constellation of design/DESIGN.md §9 as plain data: how bright each star is, the order words were learned in and
-// which star a tap picks; where a part's stars sit and which are joined is in clusters.ts. Pure and deterministic, so a
-// sky looks the same on every device and after a reinstall. Nothing here draws; the Skia view in src/ui does.
+// The constellation of design/DESIGN.md §9 as plain data: how bright each star is and where a decorative sky scatters its
+// stars. Pure and deterministic, so a sky looks the same on every device and after a reinstall. Nothing here draws.
 
 export interface Point {
   /** 0 (left) to 1 (right). */
@@ -46,36 +43,4 @@ export interface StarLook {
   state: WordState;
   /** A review is waiting: one step dimmer, and the star pulses. */
   due: boolean;
-}
-
-/**
- * The words in the order each was first answered, oldest first. Words never answered are absent. Answers with no rating
- * (the placement test) are left out: they measure, they do not teach, and they never light a star.
- */
-export function learningOrder(events: readonly ReviewEvent[]): string[] {
-  const first = new Map<string, ReviewEvent>();
-  for (const event of events.filter(isRated)) {
-    const seen = first.get(event.wordId);
-    if (seen === undefined || event.answeredAt < seen.answeredAt) first.set(event.wordId, event);
-  }
-  return [...first.values()]
-    .sort((a, b) => compareText(a.answeredAt, b.answeredAt) || compareText(a.id, b.id))
-    .map((event) => event.wordId);
-}
-
-export interface PlacedStar extends Point {
-  id: string;
-}
-
-/**
- * The star nearest to a tap, or null when none is within `reach`. Coordinates are in the same unit (dp on the card), so a
- * finger, which is wider than a star, can still choose one.
- */
-export function nearestStar(stars: readonly PlacedStar[], tap: Point, reach: number): string | null {
-  let nearest: { id: string; gap: number } | null = null;
-  for (const star of stars) {
-    const gap = Math.hypot(star.x - tap.x, star.y - tap.y);
-    if (gap <= reach && (nearest === null || gap < nearest.gap)) nearest = { id: star.id, gap };
-  }
-  return nearest === null ? null : nearest.id;
 }
