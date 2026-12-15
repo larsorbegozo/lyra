@@ -2,15 +2,19 @@
 
 export const duration = {
   /** Press feedback, toggles. */
-  instant: 100,
+  instant: 80,
   /** Small fades, exits. */
-  fast: 160,
+  fast: 120,
   /** Screen and sheet entry, most transitions. */
   base: 240,
   /** Large movement, constellation reveal steps. */
   slow: 360,
   /** A screen arriving (§6, Screens); an activity takes `slow`. */
-  screen: 300,
+  screen: 280,
+  /** Starting an activity (§6, Screens): a session, Repaso, a Contrarreloj run, onboarding. */
+  activity: 320,
+  /** One exercise arriving in a session (§6); the one answered leaves in `exitDurationShare` of it. */
+  exercise: 220,
   /** Entrances (§6): how long the blocks of an arriving screen wait for it. */
   screenBlocks: 200,
   /** How long the icon and name stay before a session of the path (§14): the group's icon plays (2 s), then holds a moment. */
@@ -39,13 +43,13 @@ export const ease = {
   /** Things that move on screen. */
   standard: [0.2, 0, 0, 1],
   /** Arriving. */
-  enter: [0, 0, 0, 1],
+  enter: [0.16, 1, 0.3, 1],
   /** Growing out of something small (§6, Screens): it starts gently, so where it comes from is seen. */
   grow: [0.4, 0, 0.2, 1],
   /** Leaving. Use about 70% of the matching enter duration. */
-  exit: [0.3, 0, 1, 1],
+  exit: [0.4, 0, 1, 1],
   /** Letting go of something pressed: it goes a little past its size and comes back. */
-  release: [0.34, 1.56, 0.64, 1],
+  release: [0.34, 1.3, 0.64, 1],
 } as const;
 
 /** Entrances (§6): how many blocks of a screen arrive one after another; any after them only fade in. */
@@ -56,7 +60,7 @@ export const exitDurationShare = 0.7;
 
 export const spring = {
   /** Correct match pop, badges appearing, stars brightening. */
-  pop: { dampingRatio: 0.55, duration: 350 },
+  pop: { dampingRatio: 0.65, duration: 350 },
   /** Tiles sliding into place, drag release. */
   settle: { dampingRatio: 0.8, duration: 400 },
   /** Sheets, cards, anything that must not wobble. */

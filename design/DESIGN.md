@@ -249,7 +249,7 @@ items `8–12`, between groups `24–32`. Nothing uses a value outside the scale
 | `elevation2` | shadow y 6, blur 20, `text` at 10% | `surfaceRaised` (`#24224A`), `border` 1dp |
 
 Cards and answer tiles sit at `elevation1`; sheets and the focused game card at `elevation2`. Nothing goes higher. When
-pressed, an element drops one level and scales to 0.97 (the press-down).
+pressed, an element drops one level and scales to 0.96, a card or row to 0.985 (the press-down).
 
 ## 5. Iconography and imagery
 
@@ -289,20 +289,22 @@ eased movement; ambient life (twinkling stars, drifting sky) lives on Home, Lear
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `durationInstant` | 100 ms | Press feedback, toggles |
-| `durationFast` | 160 ms | Small fades, exits |
+| `durationInstant` | 80 ms | Press feedback, toggles |
+| `durationFast` | 120 ms | Small fades, exits |
 | `durationBase` | 240 ms | Screen and sheet entry, most transitions |
 | `durationSlow` | 360 ms | Large movement |
-| `durationScreen` | 300 ms | A screen arriving (Screens, below) |
+| `durationScreen` | 280 ms | A screen arriving (Screens, below) |
+| `durationActivity` | 320 ms | An activity arriving (Screens, below) |
+| `durationExercise` | 220 ms | An exercise arriving in a session; the one answered leaves in 70% of it |
 | `durationScreenBlocks` | 200 ms | How long an arriving screen's blocks wait for it |
 | `durationArriveStep` | 60 ms | Gap between blocks arriving on a screen (Entrances, below) |
 | `durationCelebrate` | 600–1200 ms | Results and milestone sequences (whole sequence ≤ 2.5 s, skippable by tap) |
 | `easeStandard` | cubic-bezier(0.2, 0, 0, 1) | Things that move on screen |
-| `easeEnter` | cubic-bezier(0, 0, 0, 1) | Arriving |
-| `easeExit` | cubic-bezier(0.3, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
+| `easeEnter` | cubic-bezier(0.16, 1, 0.3, 1) | Arriving |
+| `easeExit` | cubic-bezier(0.4, 0, 1, 1) | Leaving (about 70% of the matching enter duration) |
 | `easeGrow` | cubic-bezier(0.4, 0, 0.2, 1) | Growing out of something small: starts gently, so its origin is seen |
-| `easeRelease` | cubic-bezier(0.34, 1.56, 0.64, 1) | Letting go of something pressed: past its size and back |
-| `springPop` | dampingRatio 0.55, duration 350 ms | Correct match pop, badges appearing, stars brightening |
+| `easeRelease` | cubic-bezier(0.34, 1.3, 0.64, 1) | Letting go of something pressed: past its size and back |
+| `springPop` | dampingRatio 0.65, duration 350 ms | Correct match pop, badges appearing, stars brightening |
 | `springSettle` | dampingRatio 0.8, duration 400 ms | Tiles sliding into place, drag release |
 | `springSoft` | dampingRatio 1.0, duration 300 ms | Sheets, cards, anything that must not wobble |
 
@@ -313,6 +315,15 @@ when implementing.
 - Leaving is quicker than arriving.
 - 🔒 **Animations run on the UI thread** with Reanimated shared values and worklets, or inside Skia. Never React state per
   frame.
+
+Retuned on 15 December 2026 (Lars): durations, the enter and exit curves, the pop and the press-down follow a motion
+brief Lars chose; the architecture and the tab swipe stay. The **Laboratorio de movimiento** (`src/features/motion-lab`,
+from Perfil in development builds only) plays each preset from these tokens, with controls for duration, curve, damping,
+distance, scale and speed; what is tuned there is copied into `src/ui/theme/motion.ts` by hand.
+
+**Exercises** hand over in `durationExercise`: the one answered leaves `space.s6` to the left on `easeExit`, the next
+arrives from `space.s6` to the right on `easeEnter`, overlapping. **Pressing** scales a control to 0.96 and a card or
+full-width row to 0.985 (`PressDown`'s `large`).
 
 ### Screens (decided with Lars, 8 December 2026; sketch "Transiciones de Lyra"; built, phone check pending)
 
@@ -326,7 +337,7 @@ screen for its way out when asked from inside it (a navigator's `screenLayout` i
 | --- | --- | --- |
 | A step further in | Everything not below: Estadísticas, a group, a word, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
 | Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
-| Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Rises 12% of the height from 96%, fading in, `durationSlow` |
+| Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Settles from 102.5% of its size, fading in, `durationActivity` on `easeEnter`: a touch larger than the screen, so no edge shows |
 | In another's place | Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides |
 | Sheets and tabs | §13 | As §13 says |
 
@@ -389,7 +400,7 @@ confirmed by Lars on the A22.
 
 | Normally | With reduce motion |
 | --- | --- |
-| Springs and slides | 160 ms opacity fade |
+| Springs and slides | `durationFast` opacity fade |
 | Ambient twinkle, drifting sky, parallax | Off, still image |
 | Particles, confetti, constellation draw-in | Final state shown at once, with a short fade; the haptic and sound still play |
 | Wrong-answer shake | None; the X icon and color carry it |
@@ -654,7 +665,7 @@ largest-font and long-text states.
 
 - **ThemedText:** every piece of text, in one type-scale style and one palette color. Nothing sets `fontFamily` or a size
   by hand.
-- **Press-down (shared by everything tappable):** the surface scales to 0.97 and drops one elevation level while pressed.
+- **Press-down (shared by everything tappable):** the surface scales to 0.96 (a card or full-width row to 0.985) and drops one elevation level while pressed.
   Color, border and scale changes run as Reanimated CSS transitions on the UI thread: `durationInstant` going down; let
   go, the scale springs back in `durationBase` going a little past its size (`easeRelease`; plain and quick with reduce
   motion).
@@ -670,7 +681,7 @@ largest-font and long-text states.
   outline are checked for contrast on `background` and `surface` in both schemes (`contrastPairs`). Avoid disabled buttons: keep them enabled and explain on tap; when truly disabled, use
   `textDisabled` and say why next to it.
 - **AnswerTile:** `surface`, `radiusLg`, `elevation1`, min height 64dp, `bodyStrong`, wraps to 3 lines. States: idle,
-  pressed (drop + 0.97), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
+  pressed (drop + 0.96), selected (`primarySoft` + 2dp `primary` border), correct (`correctSoft` + `correct` border + check
   icon), wrong (`wrongSoft` + `wrong` border + X icon), disabled-after-answer (50% opacity of content, not of the tile).
   🔒 A tile never changes size with its state: the icon has a reserved `iconSm` slot on each side in every state, so a
   check or X appearing never re-wraps the text (found on the A22, 24 November 2026). A tile fills the height its parent
@@ -690,7 +701,7 @@ largest-font and long-text states.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
   `springSettle`. A session's bar lights up for an instant each time it grows (`onPrimary` at half strength, in
   `durationInstant`, out in `durationSlow`; none with reduce motion).
-- **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a 160 ms fade with reduce motion; leaves
+- **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a `durationFast` fade with reduce motion; leaves
   with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
   `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
   icon, "Incorrecto", "Respuesta correcta: **jacket** (chaqueta)", audio, "Seguir". Never covers the answer the learner gave.
@@ -1526,7 +1537,7 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
 
 **The run.** A night screen like any game (Pixel look of the games), its cards asking under the hourglass, with:
 
-- **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a 160 ms fade with reduce
+- **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a `durationFast` fade with reduce
   motion). The words are planned during it, so the first one appears with no wait.
 - **The clock:** a thin bar across the top that drains on the UI thread, with a timer icon and the seconds left beside
   it in tabular figures, both in amber (`starText`). In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
@@ -2198,7 +2209,7 @@ shared looping WebP overlays (`shine-0` to `shine-2` for earned medals, one per 
 - **Ambient, Logros only:** the overlays loop on the trophy and the badges. They are ambient animation (§6):
   never below 45 fps on the A22, and they play only while the Logros tab is the one shown. If they miss that, the locked
   medals' overlay goes first, then the earned medals'.
-- **Reduce motion:** everything is shown in its final state with a 160 ms fade (§6), and the overlays are not drawn.
+- **Reduce motion:** everything is shown in its final state with a `durationFast` fade (§6), and the overlays are not drawn.
 
 What was last seen is kept on the phone only (`docs/ARCHITECTURE.md`, Misiones).
 

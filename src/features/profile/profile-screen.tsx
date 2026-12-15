@@ -22,7 +22,7 @@ import { useAvatarLook, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
 import { useSettingsChoices } from './use-settings-choices';
 
-const open = (href: '/stats' | '/level' | '/credits') => () => router.push(href);
+const open = (href: '/stats' | '/level' | '/credits' | '/motion-lab') => () => router.push(href);
 
 /**
  * Perfil (design/DESIGN.md §14 Profile), from the avatar on Inicio: who the learner is, how they are doing, and every
@@ -84,6 +84,8 @@ export function ProfileScreen() {
               chevron
             />
             <SettingRow art={profileArt.credits} title={t('settings.credits')} onPress={open('/credits')} chevron />
+            {/* Development builds only: tuning screen and app motion (design/DESIGN.md §6). */}
+            {__DEV__ && <SettingRow title={t('motionLab.title')} onPress={open('/motion-lab')} chevron />}
           </RowGroup>
         </Arrive>
         {settings.failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}

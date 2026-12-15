@@ -37,7 +37,7 @@ interface Leg {
  * how long each way takes and how soon it is solid. A screen that goes back a short distance leaves on the standard curve: on the exit curve
  * it hardly moved before it was gone, which read as a cut.
  */
-const MOTIONS = {
+export const MOTIONS = {
   /** A step further into what the learner was reading. */
   step: {
     enter: { ms: duration.screen, curve: ease.standard },
@@ -57,9 +57,10 @@ const MOTIONS = {
   },
   /** Starting to do something. */
   activity: {
-    enter: { ms: duration.slow, curve: ease.standard },
+    enter: { ms: duration.activity, curve: ease.enter },
     exit: { ms: duration.base, curve: ease.exit },
-    from: { x: 0, y: 0.12, scale: 0.96 },
+    // It settles from a touch larger than the screen, so no edge ever shows while it scales.
+    from: { x: 0, y: 0, scale: 1.025 },
     solidAt: 2,
     fromAvatar: false,
   },
