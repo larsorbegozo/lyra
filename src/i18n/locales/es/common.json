@@ -256,6 +256,7 @@
     "topicLabel": "{{title}}. {{words}}. {{percent}} aprendido"
   },
   "wordDetail": {
+    "title": "Palabra",
     "neverStudied": "Aún no la has estudiado.",
     "dueNow": "Toca repasarla ahora.",
     "dueOn": "Próximo repaso: {{date}}",
