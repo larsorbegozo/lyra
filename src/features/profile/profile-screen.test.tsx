@@ -1,10 +1,10 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { BUNDLED_PACKS } from '@/data/bundled-packs';
 import { installPacks } from '@/data/install-packs';
 import { migrate } from '@/data/migrate';
-import { loadDailyGoal, loadPreferences, saveProfile } from '@/data/settings-repository';
+import { saveProfile } from '@/data/settings-repository';
 import { createTestDatabase } from '@/data/test-database';
 import { useSignedInEmail } from '@/features/auth/use-signed-in-email';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -81,34 +81,13 @@ describe('ProfileScreen', () => {
     });
   });
 
-  describe('the settings', () => {
-    it('shows every switch on and saves the one turned off', async () => {
-      const db = await show();
-      const listening = await screen.findByRole('switch', { name: /Juegos de escucha/ });
-      expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(4);
-      await fireEvent.press(listening);
-      await waitFor(async () => expect((await loadPreferences(db)).listeningGames).toBe(false));
-      expect(screen.getAllByRole('switch', { checked: true })).toHaveLength(3);
-    });
-
-    it('starts with a daily goal of 20 and saves the one chosen', async () => {
-      const db = await show();
-      expect(await screen.findByRole('radio', { name: '20 respuestas al día', checked: true })).toBeOnTheScreen();
-      await fireEvent.press(screen.getByRole('radio', { name: '50 respuestas al día' }));
-      await waitFor(async () => expect(await loadDailyGoal(db)).toBe(50));
-      expect(screen.getByRole('radio', { name: '50 respuestas al día', checked: true })).toBeOnTheScreen();
-    });
-  });
-
   describe('the rows that lead elsewhere', () => {
-    it('opens Estadísticas, Nivel and Créditos', async () => {
+    it('opens Estadísticas and Nivel', async () => {
       await show({ withPack: true });
       await fireEvent.press(await screen.findByRole('button', { name: /^Estadísticas\./ }));
       expect(router.push).toHaveBeenLastCalledWith('/stats');
       await fireEvent.press(screen.getByRole('button', { name: /^Prueba de nivel\./ }));
       expect(router.push).toHaveBeenLastCalledWith('/level');
-      await fireEvent.press(screen.getByRole('button', { name: 'Créditos' }));
-      expect(router.push).toHaveBeenLastCalledWith('/credits');
     });
   });
 

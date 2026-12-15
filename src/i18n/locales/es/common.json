@@ -103,7 +103,15 @@
   "chooseMeaning": {
     "prompt": "¿Qué significa?"
   },
+  "streakSheet": {
+    "close": "Cerrar la racha",
+    "counted": "Hoy ya cuenta. Mañana puedes sumar otro día.",
+    "pending": "Hoy todavía no cuenta. Una sesión mantiene la racha.",
+    "stats": "Ver estadísticas"
+  },
   "settings": {
+    "title": "Ajustes",
+    "version": "Versión {{version}}",
     "failed": "No se pudieron leer o guardar los ajustes.",
     "listening": "Juegos de escucha",
     "listeningNote": "Repasos en los que hay que oír la palabra.",
@@ -575,7 +583,6 @@
     "sectionStudy": "Estudio",
     "sectionLook": "Sonido y vibración",
     "sectionAccount": "Tu cuenta",
-    "sectionMore": "Más",
     "since": "Aprendiendo {{language}} desde {{month}}",
     "streakTile_one": "día de racha",
     "streakTile_other": "días de racha",
@@ -586,7 +593,6 @@
     "accountCtaNote": "Entra con un código por correo y recupéralo en otro teléfono. Sin contraseñas.",
     "accountEnter": "Entrar",
     "levelNote": "Descubre por dónde empezar",
-    "version": "Versión {{version}}",
     "photo": "Foto",
     "photoChange": "Cambiar foto",
     "photoFailed": "No se pudo cargar esa foto. Prueba con otra."
