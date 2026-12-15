@@ -22,8 +22,8 @@ interface StreakChipProps {
   onPress: () => void;
 }
 
-/** The flame's place: 0.8 of the pack's 32dp, as Lars asked. */
-const FLAME_DP = 25.6;
+/** The flame's place: the pack's 32dp. It was 0.8 of that until Lars found it small (15 Dec 2026). */
+const FLAME_DP = 32;
 /** Today does not count yet; the label says so in words too. */
 const UNLIT_OPACITY = 0.4;
 
@@ -65,6 +65,7 @@ export function StreakChip({ days, count, lit, accessibilityLabel, onPress }: St
 
 const styles = StyleSheet.create({
   touch: { alignItems: 'center', justifyContent: 'center' },
-  well: { flexDirection: 'row', alignItems: 'center', gap: space.s1, paddingRight: space.s3 },
-  flame: { marginVertical: -space.s1 },
+  // The flame at the left, the count towards the right edge, instead of both huddled in the middle.
+  well: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s1, paddingLeft: space.s2, paddingRight: space.s3 },
+  flame: { marginVertical: -space.s2 },
 });
