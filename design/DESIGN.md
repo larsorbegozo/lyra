@@ -133,7 +133,7 @@ is declared for it.
 ### Night screens (decided with Lars, 27 November 2026)
 
 The screens where the learner's sky is the point are **night screens**: the three screens of the session results
-(§14) and the full-screen sky of a part (§9) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
+(§14) and a group's word list (§9; the full-screen sky of a part went on 15 December 2026) (and Constelación, until the language sky was taken out on 2 December 2026; Home until 30 November 2026, when
 it took the horizon below). On them the whole screen is the sky, in light mode too, instead of
 a sky card on paper:
 
@@ -576,36 +576,35 @@ never a part a currency opens. **Not verified on the A22:** a long scroll, the c
 crossroads, one primary "Seguir: …" and up to two secondary "Cambiar a …", then the part's words with their translations.
 Lyra rests over the title (`2-resting`, 200dp; 13 December 2026). The buttons come before the words so they are never below a long list. It opens by itself, only at a crossroads.
 
-**Inside a group**, redesigned with Lars on 1 December 2026 and kept: it is the group's screen, reached from Palabras
-(§14, Learn), and it follows the theme. It shows where each part stands on the path (its steps, its stars, "Ya lo sabías"
-when placed) and has no button to open anything.
+**Inside a group** (redone from Lars's video "Lyra-Palabras", 15 December 2026; PR 1 built the sky, PR 2 builds the screen,
+phone check pending): the group's screen, reached from Palabras (§14, Learn). **A night screen whatever the theme**, with a
+plum sky of its own (`PalabrasSky`, `src/ui/palabras-sky.tsx`; `palabrasSky` in the theme) and Nunito. It shows where each
+part stands on the path and has no button to open anything.
 
-- **Header card,** top to bottom: the back button and the group's icon; the group's name; the **preview** of the part in
-  view on a `sky` card. The card takes the tile's look (§14 Learn): the category `tile` tone with `onTile` for a group
-  started, else `surfaceSunken`, a dashed border and an outline icon. A system font that grows the name grows the card.
-- **Small constellations** (decided with Lars, 1 December 2026): a part's words, in the order they are taught, are cut
-  into groups of **4 to 7** (a part of fewer than 4 is one group; `clusterSizes`). A group is a small constellation of its
-  own, scattered in a place of its own, and **its lines are drawn only once all its words are Familiar or better**. So a
-  line is something earned, and the words that share one were taught together. Lines form a tree over the group (each star
-  joined to the nearest one already joined), not a chain. No line joins words of two groups.
-- **Preview:** the groups take bands of the strip **from left to right in the order they are taught**, so the stars light
-  and the lines appear from the left as the part is learned. Inside its band a group is scattered freely, seeded from the
-  word ids so it is the same on every device. A star's look is its word's state (§9, as everywhere). At most 20 stars,
-  scaled to fit; no names. The whole card is one button, "Ver la constelación en grande".
-- **Full screen** (a night screen): the group's name as the title with "Parte 1" under it, and a close button. The same
-  small constellations one under the other, each scattered over a few rows (columns of four, three when a term would be
-  split or the system font is large, two from a font scale above 2), **each word's term under its star** (up to two
-  lines). It scrolls. Pressing a star rings it and shows a card at the bottom with the term, its translation and its
-  audio; pressing the card opens the word's detail. A screen reader hears one button per star, "water, Familiar".
-- **Parts:** a row of chips, "Parte 1", "Parte 2"…, wrapping when they do not fit. Sliding the header sideways also changes
-  part (`src/ui/swipe-pager.tsx`). A screen reader hears the chips as one choice. A part the path has not reached yet shows
-  its preview as faint dots, not pressable, with no words, and says whether the path reaches it next.
-- **Repasar este grupo** (decided by Lars, 28 November 2026; Repaso in §14): the screen's primary button, **pinned at the
-  bottom**, shown once any word of the group has been taught or checked; before that it is left out, not shown disabled.
-  It opens `/repaso?group=<id>` (`/repaso` with no group is the whole pack, for Home's row) and practises the group's taught
-  words of every part, not only the one in view.
-- Nothing animates but the existing due pulse (still with reduce motion). **To check on the A22:** the preview's 20 stars
-  at that size, the full screen's frame rate, and the chips of a 4-part group at 360dp.
+- **Top to bottom:** a back button "‹ Palabras"; the group's pixel icon (Lars's, `assets/home/topics/`, 40dp) on a pixel panel
+  beside the group's name in two lines and, when the part in view is finished (the path's steps of the part all done, not
+  its words' states), a green check and "Parte terminada" under it; the **part tabs**; the part's words; the pinned button.
+- **Part tabs:** one panel with a tab per part, equal widths, "Parte 1" … "Parte 4"; the one in view is filled lilac with plum
+  text, the others have a thin lilac divider between them. A group with one part has no tabs. A part the path has not
+  reached carries a small padlock in its tab. Tabs are the only way to change part (no swiping). A screen reader hears
+  them as tabs, one selected. The finished check settles with a small spring when the screen opens and when a finished
+  part is chosen (still with reduce motion).
+- **Word cards:** one panel per word, in teaching order: the term (bold) over its translation (muted) on the left, its state
+  on the right with the "Para repasar" line under it when it is due. The panel's right end takes the state's tone over a
+  gradient (Familiar teal, Aprendiendo amber; Dominada gold, Por comprobar pink; Nueva none, plain panel). Each state has its
+  small pixel icon beside its name. A card is pressable and opens the word's detail. The list scrolls.
+- **A part the path has not reached** names no word: a pixel panel with a padlock and "Las palabras aparecen al abrir la
+  parte." takes the list's place, and the pinned button is "Ver el camino" (only if the path reaches this part next, else
+  the line "Cerrada. Llegarás a ella por el camino." alone).
+- **Repasar este grupo** (decided by Lars, 28 November 2026; Repaso in §14): the screen's lilac button, **pinned at the
+  bottom** above the valley, shown once any word of the group has been taught or checked; before that it is left out. Its
+  arrows turn half a turn when pressed. It opens `/repaso?group=<id>` and practises the group's taught words of every part.
+- **The sky:** the screen's whole background. 11 stars (one big, ten dots) swell in turn over a 12 s lap, rest at 65% / 48%;
+  two cloud banks cross, melting into the sky at their left edge; a valley stands at the foot. It runs on the UI thread, is
+  still with reduce motion and stops itself if frames are slow (§6 budget, `useLoop`).
+- **Entering:** the usual screen slide, then the blocks arrive with `Arrive`. No silhouette of the group is shown first.
+- **To check on the A22:** the sky's frame rate behind a scrolling list in a release build, the valley under the button on a
+  short screen, the tabs of a 4-part group at 360dp, long names and large system fonts.
 
 **What the results show** (built 28 November 2026, redrawn 2 December 2026): the preview of the part being studied, the one
 holding the word most recently taught, with a chip naming the group and the part. See §14, Session results.
@@ -614,6 +613,9 @@ holding the word most recently taught, with a chip naming the group and the part
 (`/keys`), the spend-a-key list and the "the key turns" screen, the three free picks and the chooser of starting groups in
 onboarding, "Abrir parte N · 1 llave" on the group screen, and the language sky (`/sky`, taken out on 2 December 2026;
 Palabras is the map of the groups).
+Gone with the group screen of 15 December 2026: the constellation preview on top of the group, the "Ver la constelación en
+grande" screen (`/group-sky`), the small constellations of a part, swiping the header between parts, and the chips of
+parts. A part's stars on the Camino and the session results keep their own previews.
 
 ## 10. The mascot: Lyra
 

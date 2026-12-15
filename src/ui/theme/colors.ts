@@ -530,3 +530,11 @@ export const invisible = (color: string): string => `${color}00`;
 
 /** The same color at 12% opacity: a faint inner line on a filled surface. */
 export const faint = (color: string): string => `${color}1F`;
+
+/** The sky of a group's word list (§14 Learn, Lars's video of 15 December 2026): plum, with a cream for its dot stars. */
+export const palabrasSky = {
+  sky: '#31194F',
+  star: '#FFEEDC',
+  // The clouds melt into the sky at their left edge.
+  cloudFade: 'linear-gradient(to right, #31194F, rgba(49, 25, 79, 0))',
+} as const;
