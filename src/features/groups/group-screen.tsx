@@ -92,7 +92,8 @@ function GroupBody() {
                 <PartTabs group={group} index={index} onChange={setChosen} />
               </Arrive>
             )}
-            <Arrive index={2}>
+            {/* It takes the room between the tabs and the button, so the words scroll inside it. */}
+            <Arrive index={2} style={styles.fill}>
               <View style={styles.fill}>
                 {part.open ? (
                   // Keyed by place: another part then updates the cards instead of mounting new ones. It starts at the top.
