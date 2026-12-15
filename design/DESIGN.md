@@ -1085,8 +1085,10 @@ layout grid is **428 × 704** dp; `assets/home/layout/` gives the positions of t
   become two icon buttons (48dp, labelled) in a corner of the screen. They sit in a night box that stands out from the valley.
   When the next step is scrolled out of view, a gold "Volver" button in the same kind of box, bottom right, scrolls back to it
   (Lars, 13 December 2026).
-- **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Perfil
-  until Ajustes has its own screen. **Open:** today's goal and the placement offer have no place in the mockup.
+- **Header controls (Lars, 13 December 2026):** the language switch lives behind the name's chevron; the gear opens Ajustes, a screen of
+  its own with Estudio, Sonido y vibración, Créditos and the version (decided by Lars, 15 December 2026); Perfil keeps the
+  avatar, the stat tiles, Estadísticas, Prueba de nivel and Cuenta. The language switch shows the language's flag, and the
+  streak chip opens a sheet (`/streak`) with the week and a way on to Estadísticas. **Open:** today's goal and the placement offer have no place in the mockup.
 
 ### Language menu (decided with Lars, 1 December 2026; sketch "Menú de idiomas"; pixel art, 13 December 2026)
 

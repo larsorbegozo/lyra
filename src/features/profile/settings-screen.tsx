@@ -44,7 +44,7 @@ export function SettingsScreen() {
         </Arrive>
         {settings.failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
         <ThemedText variant="caption" color="textMuted" style={styles.version}>
-          {t('profile.version', { version: Constants.expoConfig?.version ?? '' })}
+          {t('settings.version', { version: Constants.expoConfig?.version ?? '' })}
         </ThemedText>
       </View>
     </ProfilePage>
