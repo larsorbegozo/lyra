@@ -18,6 +18,8 @@ export function WordCard({ entry }: { entry: WordEntry }) {
   const { t } = useTranslation();
   const { word, state, due, toCheck } = entry;
   const tone = palabrasState[toCheck ? 'toCheck' : state];
+  // A word to check is drawn as a new one, named apart.
+  const shown = toCheck ? 'new' : state;
   const stateName = toCheck ? t('wordState.toCheck') : t(`wordState.${state}`);
   // At large system fonts the state moves under the word, so nothing is split to make room for it.
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
@@ -44,7 +46,7 @@ export function WordCard({ entry }: { entry: WordEntry }) {
       </View>
       <View style={!stacked && styles.status}>
         <View style={styles.state}>
-          <StateMark state={toCheck ? 'new' : state} color={tone.label} />
+          <StateMark state={shown} color={tone.label} />
           <ThemedText variant="label" style={{ color: tone.label }}>
             {stateName}
           </ThemedText>

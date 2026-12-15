@@ -20,7 +20,7 @@ import { Button } from '@/ui/button';
 import { GroupIcon } from '@/ui/group-icon';
 import { Icon } from '@/ui/icon';
 import { PalabrasSky } from '@/ui/palabras-sky';
-import { palabrasSky, radius, screenGutter, size, space, ThemeProvider } from '@/ui/theme';
+import { duration, palabrasSky, radius, screenGutter, size, space, ThemeProvider } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { useReloadableFocusLoad } from '../data-loading/use-focus-load';
@@ -32,6 +32,13 @@ import { WordCard } from './word-card';
 import backIcon from '../../../assets/words/group/back.png';
 import completeIcon from '../../../assets/words/group/complete.png';
 import reviewIcon from '../../../assets/words/group/review.png';
+
+/** Sizes of the video's art, in dp (design/DESIGN.md §9): the icon's panel, the small marks and the Repaso arrows. */
+const ICON_PANEL = { width: 63, height: 60 };
+const MARK = 18;
+const REVIEW_ICON = 29;
+/** Room kept under the button for the valley, on a screen with no inset of its own. */
+const VALLEY_ROOM = 76;
 
 /**
  * Inside a group (design/DESIGN.md §9, "Inside a group"): a night screen with the group's name and icon, a tab per part
@@ -69,7 +76,7 @@ function GroupBody() {
     <View style={styles.screen}>
       <StatusBar style="light" />
       <PalabrasSky />
-      <View style={[styles.content, { paddingTop: Math.max(insets.top, space.s4), paddingBottom: Math.max(insets.bottom + space.s3, 76) }]}>
+      <View style={[styles.content, { paddingTop: Math.max(insets.top, space.s4), paddingBottom: Math.max(insets.bottom + space.s3, VALLEY_ROOM) }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('group.back')} onPress={() => router.back()} style={styles.back}>
           <Image source={backIcon} style={styles.small} />
           <ThemedText variant="label" style={{ color: palabrasSky.cream }}>
@@ -194,7 +201,7 @@ function ReviewButton({ onPress }: { onPress: () => void }) {
       onPress={() => {
         if (!reduceMotion) {
           turn.value = 0;
-          turn.value = withTiming(1, { duration: 360, easing: Easing.out(Easing.cubic) });
+          turn.value = withTiming(1, { duration: duration.slow, easing: Easing.out(Easing.cubic) });
         }
         onPress();
       }}
@@ -212,11 +219,10 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palabrasSky.sky },
   content: { flex: 1, gap: space.s3, paddingHorizontal: screenGutter },
   back: { flexDirection: 'row', alignItems: 'center', gap: space.s2, minHeight: size.touchMin, alignSelf: 'flex-start' },
-  small: { width: 18, height: 18 },
+  small: { width: MARK, height: MARK },
   title: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
   icon: {
-    width: 63,
-    height: 60,
+    ...ICON_PANEL,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: palabrasSky.panel,
@@ -242,5 +248,5 @@ const styles = StyleSheet.create({
   centered: { textAlign: 'center' },
   footer: { gap: space.s2 },
   review: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s4, minHeight: size.buttonHeight, borderRadius: radius.lg },
-  reviewIcon: { width: 29, height: 29 },
+  reviewIcon: { width: REVIEW_ICON, height: REVIEW_ICON },
 });
