@@ -780,9 +780,8 @@ largest-font and long-text states.
   destructive confirmations.
 - **EmptyState:** mascot pose, one line of copy (humor allowed), one action.
 - **Toast:** short confirmations at the bottom above the tab bar, 3 s, never for errors that need an action.
-- **Constellation:** the Skia view from §9, with no background of its own (it draws on whatever sky it sits on, with its
-  category glow), in a static mode (lists, thumbnails) and a live mode (Home, Learn, results). Live
-  mode lets a tap choose a star and pulses the stars that are due; static mode only draws.
+- **Constellation:** removed on 15 December 2026 with the last screen that drew one (the group screen); the star marks and the
+  scattered night sky (`StarMark`, `StarField`) remain.
 - **MascotSlot:** fixed-size frame (48, 96 or 200dp, and 150dp for Home) that shows a mascot pose or the placeholder, a Dominada
   word's star (§10). Decoration: screen readers skip it. It takes a pose once there is art to choose from.
 
