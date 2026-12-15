@@ -53,13 +53,13 @@ describe('TabHeader', () => {
     expect(router.push).toHaveBeenCalledWith('/profile');
   });
 
-  it('opens the language menu from the name and Perfil from the gear', async () => {
+  it('opens the language menu from the name and Ajustes from the gear', async () => {
     const db = await emptyDatabase();
     await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
     await show(db);
     fireEvent.press(await screen.findByLabelText(/^Idioma/));
     expect(router.push).toHaveBeenCalledWith('/languages');
     fireEvent.press(screen.getByLabelText('Ajustes'));
-    expect(router.push).toHaveBeenCalledWith('/profile');
+    expect(router.push).toHaveBeenCalledWith('/settings');
   });
 });

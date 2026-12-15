@@ -22,7 +22,7 @@ const AVATAR = 52;
 /**
  * The top of the five tabs (design/DESIGN.md §14, Pixel-art Inicio): the learner's avatar (Perfil), their name with the
  * language menu behind it, the streak and the gear. It floats over the tab screens and stays still while they slide.
- * There is no balance, and the gear opens Perfil until Ajustes has its own screen.
+ * There is no balance. The avatar opens Perfil and the gear opens Ajustes.
  */
 export function TabHeader() {
   const { t, i18n } = useTranslation();
@@ -57,10 +57,10 @@ export function TabHeader() {
           count={number.format(streak.days)}
           lit={streak.countsToday}
           accessibilityLabel={t(streak.countsToday ? 'home.streakCounted' : 'home.streakPending', { count: streak.days })}
-          onPress={() => router.push('/stats')}
+          onPress={() => router.push('/streak')}
         />
       )}
-      <PixelButton icon={homeArt.settings} accessibilityLabel={t('home.settings')} onPress={() => router.push('/profile')} />
+      <PixelButton icon={homeArt.settings} accessibilityLabel={t('home.settings')} onPress={() => router.push('/settings')} />
     </View>
   );
 }

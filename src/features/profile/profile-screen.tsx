@@ -1,4 +1,3 @@
-import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -11,22 +10,19 @@ import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
 import { ProfilePage } from '@/ui/profile-page';
 import { screenGutter, space } from '@/ui/theme';
-import { ThemedText } from '@/ui/themed-text';
 import { parseLocalDate } from '@/features/vocabulary/format-date';
 
 import { AccountGroup } from './account-group';
 import { ProfileHeader } from './profile-header';
-import { LookGroup, StudyGroup } from './settings-groups';
 import { StatTiles } from './stat-tiles';
 import { useAvatarLook, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
-import { useSettingsChoices } from './use-settings-choices';
 
-const open = (href: '/stats' | '/level' | '/credits' | '/motion-lab') => () => router.push(href);
+const open = (href: '/stats' | '/level') => () => router.push(href);
 
 /**
- * Perfil (design/DESIGN.md §14 Profile), from the avatar on Inicio: who the learner is, how they are doing, and every
- * choice for this phone, in one place. Ajustes is part of it. A night screen in both themes.
+ * Perfil (design/DESIGN.md §14 Profile), from the avatar on Inicio: who the learner is and how they are doing. The
+ * choices for this phone are Ajustes, behind the gear. A night screen.
  */
 export function ProfileScreen() {
   const { t, i18n } = useTranslation();
@@ -34,7 +30,6 @@ export function ProfileScreen() {
   const profile = useProfile(db);
   const look = useAvatarLook(profile);
   const summary = useProfileSummary(db);
-  const settings = useSettingsChoices(db);
   const name = profile.status === 'ready' ? profile.data.name : '';
 
   const data = summary.status === 'ready' ? summary.data : null;
@@ -66,16 +61,7 @@ export function ProfileScreen() {
           </RowGroup>
         </Arrive>
         <Arrive index={2}>
-          <StudyGroup db={db} settings={settings} />
-        </Arrive>
-        <Arrive index={3}>
-          <LookGroup settings={settings} />
-        </Arrive>
-        <Arrive index={4}>
-          <AccountGroup />
-        </Arrive>
-        <Arrive index={5}>
-          <RowGroup title={t('profile.sectionMore')}>
+          <RowGroup>
             <SettingRow
               art={profileArt.level}
               title={t('level.title')}
@@ -83,15 +69,11 @@ export function ProfileScreen() {
               onPress={open('/level')}
               chevron
             />
-            <SettingRow art={profileArt.credits} title={t('settings.credits')} onPress={open('/credits')} chevron />
-            {/* Development builds only: tuning screen and app motion (design/DESIGN.md §6). */}
-            {__DEV__ && <SettingRow title={t('motionLab.title')} onPress={open('/motion-lab')} chevron />}
           </RowGroup>
         </Arrive>
-        {settings.failed && <ThemedText variant="body">{t('settings.failed')}</ThemedText>}
-        <ThemedText variant="caption" color="textMuted" style={styles.version}>
-          {t('profile.version', { version: Constants.expoConfig?.version ?? '' })}
-        </ThemedText>
+        <Arrive index={3}>
+          <AccountGroup />
+        </Arrive>
       </View>
     </ProfilePage>
   );
@@ -99,5 +81,4 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   groups: { gap: space.s5, paddingHorizontal: screenGutter, paddingTop: space.s5 },
-  version: { textAlign: 'center' },
 });

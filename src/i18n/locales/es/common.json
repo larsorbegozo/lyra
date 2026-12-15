@@ -103,7 +103,14 @@
   "chooseMeaning": {
     "prompt": "¿Qué significa?"
   },
+  "streakSheet": {
+    "close": "Cerrar la racha",
+    "counted": "Hoy ya cuenta. Mañana puedes sumar otro día.",
+    "pending": "Hoy todavía no cuenta. Una sesión mantiene la racha.",
+    "stats": "Ver estadísticas"
+  },
   "settings": {
+    "title": "Ajustes",
     "failed": "No se pudieron leer o guardar los ajustes.",
     "listening": "Juegos de escucha",
     "listeningNote": "Repasos en los que hay que oír la palabra.",
@@ -575,7 +582,6 @@
     "sectionStudy": "Estudio",
     "sectionLook": "Sonido y vibración",
     "sectionAccount": "Tu cuenta",
-    "sectionMore": "Más",
     "since": "Aprendiendo {{language}} desde {{month}}",
     "streakTile_one": "día de racha",
     "streakTile_other": "días de racha",
