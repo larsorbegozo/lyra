@@ -316,6 +316,8 @@ when implementing.
 - 🔒 **Animations run on the UI thread** with Reanimated shared values and worklets, or inside Skia. Never React state per
   frame.
 
+**Speed:** Lars found the first tuning too quick to enjoy, so everything that moves (`base`, `slow`, `screen`, `screenBlocks`, `activity`, `exercise`) takes 1 / `motionSpeed` as long, 0.75 for now; press feedback, `fast` and the stagger step keep their times. **Nothing slides up from the bottom:** sheets and the FeedbackSheet settle in place (`settleIn`, `src/ui/sheet-motion.ts`).
+
 Retuned on 15 December 2026 (Lars): durations, the enter and exit curves, the pop and the press-down follow a motion
 brief Lars chose; the architecture and the tab swipe stay. The **Laboratorio de movimiento** (`src/features/motion-lab`,
 from Perfil in development builds only) plays each preset from these tokens, with controls for duration, curve, damping,
@@ -336,8 +338,7 @@ screen for its way out when asked from inside it (a navigator's `screenLayout` i
 | Kind | Screens | Arrives |
 | --- | --- | --- |
 | A step further in | Everything not below: Estadísticas, a group, a word, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
-| Perfil | Perfil | Grows out of the avatar, a round bubble at a tenth of the size that squares off as it fills the screen, `durationSlow` on `easeGrow` |
-| Starting an activity | Session, Repaso, a Contrarreloj run, onboarding | Settles from 102.5% of its size, fading in, `durationActivity` on `easeEnter`: a touch larger than the screen, so no edge shows |
+| Starting an activity | Session, Repaso, a Contrarreloj run, onboarding, Perfil (Lars, 15 December 2026: Perfil no longer grows out of the avatar) | Settles from 102.5% of its size, fading in, `durationActivity` on `easeEnter`: a touch larger than the screen, so no edge shows |
 | In another's place | Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides |
 | Sheets and tabs | §13 | As §13 says |
 
@@ -363,7 +364,7 @@ When a screen's content is ready, its blocks arrive one after another instead of
 - Each block rises `space.s3` and fades in over `durationBase` with `easeEnter`, `durationArriveStep` (60 ms) after the
   block above it.
 - **Only the first 8 blocks are staggered.** Any block after them only fades in, as the eighth starts, so a screen is
-  settled in under 0.7 s, plus the wait for a slide, and nothing waits on blocks below the fold.
+  settled in under 0.8 s, plus the wait for a slide, and nothing waits on blocks below the fold.
 - **A tab plays it once per run of the app** (Lars): tabs stay mounted, so coming back to one shows it as it was. A screen
   that opens over another plays it each time it opens.
 - Screens that are plain lists of settings (Ajustes, Cuenta, Créditos) have no stagger: their slide is enough (Lars).
@@ -701,7 +702,7 @@ largest-font and long-text states.
 - **ProgressBar:** pill track in `surfaceSunken`, fill in `primary` (session) or category color (pack). Animates with
   `springSettle`. A session's bar lights up for an instant each time it grows (`onPrimary` at half strength, in
   `durationInstant`, out in `durationSlow`; none with reduce motion).
-- **FeedbackSheet:** slides up from the bottom after each answer (`springSoft`; a `durationFast` fade with reduce motion; leaves
+- **FeedbackSheet:** settles in at the bottom after each answer (fades in from a little smaller and lower, `durationBase` on `easeEnter`; a `durationFast` fade with reduce motion; leaves
   with `easeExit` in 70% of `durationBase`). Background `correctSoft` / `wrongSoft`, so the headline can be set in
   `correct` / `wrong` at 4.5:1. Correct: check icon, "Correcto", "**jacket**: chaqueta", audio button, "Seguir". Wrong: X
   icon, "Incorrecto", "Respuesta correcta: **jacket** (chaqueta)", audio, "Seguir". Never covers the answer the learner gave.
@@ -773,7 +774,7 @@ largest-font and long-text states.
   cumplida" in `starText` with a 16dp check (`size.iconXs`) in `star` before it (decorative). A screen reader reads the line only.
 - **TabBar:** a floating pill with the five tabs of §13, duotone icons with labels always visible, active tab filled
   `primary`. A tab whose feature is not built yet shows as "Pronto" (§13).
-- **Sheet and Dialog:** sheets from the bottom with `radiusXl` top corners, `springSoft`, `scrim` behind; dialogs only for
+- **Sheet and Dialog:** sheets at the bottom with `radiusXl` top corners, settling in like the FeedbackSheet (no sliding), `scrim` behind; dialogs only for
   destructive confirmations.
 - **EmptyState:** mascot pose, one line of copy (humor allowed), one action.
 - **Toast:** short confirmations at the bottom above the tab bar, 3 s, never for errors that need an action.
@@ -855,7 +856,7 @@ to the groups.
   A22 (§6). Screen readers move between tabs with the bar.
 - **Closing** (3 December 2026; the way out changed on 8 December 2026, phone check pending): every screen opened over another moves out the way it came,
   with its content on it (§6 Screens), and only then leaves the stack, because Android's own closing animation can start
-  with the screen already emptied. A sheet (the language menu, editing the profile) slides down while its scrim fades
+  with the screen already emptied. A sheet (the language menu, editing the profile) fades out a little smaller while its scrim fades
   (`durationBase`, `easeExit`). With reduce motion both are a `durationFast` fade. A replace is not a closing.
 - **Where it shows:** on the five tab screens only. Everything opened from them (session, sky, group, word detail, Perfil,
   Ajustes, onboarding, the placement test) opens over the bar and hides it, as screens open today.
@@ -1106,7 +1107,7 @@ accent; there are no separate US and UK packs. The flags are Lars's pixel art (`
 grid, and only the menu draws one.
 
 **The sheet.** Its own route over Inicio (`/languages`): the screen is see-through and fades in with the `scrim`, and the
-sheet slides up on `springSoft`, like the feedback sheet (with reduce motion only the fade). **Always night** (Lars,
+sheet settles in like the feedback sheet (with reduce motion only the fade). **Always night** (Lars,
 13 December 2026): Perfil's violet palette and Nunito in both themes, on the pixel panel, whose grab handle is part of
 the art; behind the title, the mountains and the globe on its books, placed on a grid 420 wide. It closes with a drag
 down on the top 48dp (120dp, or a fast flick), a tap on the scrim or Android back, and pressing the current language
@@ -1213,7 +1214,7 @@ each game asks, rates and stores, its hints, "No lo sé" and "Ahora no puedo esc
   answer line of Ordena la frase, the pair card and its divider for Sí o no.
 - **Audio:** the round audio button (medium beside a word, small beside "Escuchar"); listening games put it between two
   wave halves that can move on their own.
-- **After an answer:** the `FeedbackSheet` becomes the pack's dark panel rising from the bottom, with Lyra standing on its
+- **After an answer:** the `FeedbackSheet` becomes the pack's dark panel at the bottom, with Lyra standing on its
   top edge at the left: the app's animated `happy` pose after a right answer, `curious` after a wrong one (Lars; not the
   pack's still sprites), hidden before the answer. Its title is green ("¡Muy bien!") or rose ("Casi…"), the line under
   it explains, and "Continuar" is the primary button.
@@ -1268,7 +1269,7 @@ entre 4, the quick check and the placement test) lays its tiles out as a **2×2 
 2026): tiles in a row share a height, an odd last tile keeps its column's width, and from a system font scale of 1.3
 they go one under the other. Tap one: the right tile pops (`springPop`, none with reduce motion) and shows its check; if
 the tap was wrong, that tile shows its X and shakes as a wrong Word Match pair does (none with reduce motion), the other
-tiles go dim, and the right tile is revealed. The `FeedbackSheet` then slides up with the word, its translation and
+tiles go dim, and the right tile is revealed. The `FeedbackSheet` then settles in with the word, its translation and
 audio; "Seguir" ends the round. Recognition game: it never earns Easy.
 
 - **Used for:** new words (right after their GameCard) and retries (the easier game after a mistake, §14 Session). Reviews

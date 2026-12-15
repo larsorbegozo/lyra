@@ -2,11 +2,9 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Trans, useTranslation } from 'react-i18next';
 import Animated, {
-  Easing,
   FadeIn,
   FadeOut,
   ReduceMotion,
-  SlideOutDown,
   useReducedMotion,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,8 +13,8 @@ import { AudioButton } from './audio-button';
 import { Button } from './button';
 import { giveFeedback } from './feedback';
 import { MascotSlot } from './mascot-slot';
-import { slideUpSoft } from './sheet-motion';
-import { duration, ease, exitDurationShare, screenGutter, space, useTheme } from './theme';
+import { settleIn, settleOut } from './sheet-motion';
+import { duration, exitDurationShare, screenGutter, space, useTheme } from './theme';
 import type { Palette } from './theme';
 import type { MascotPose } from './mascot-poses';
 import { ThemedText } from './themed-text';
@@ -41,8 +39,6 @@ const looks = {
   wrong: { tone: 'wrong', pose: 'curious', title: 'feedback.wrong', answer: 'feedback.wrongAnswer' },
 } as const satisfies Record<AnswerOutcome, { tone: keyof Palette; pose: MascotPose; title: string; answer: string }>;
 
-const exitDuration = Math.round(duration.base * exitDurationShare);
-const slideDown = SlideOutDown.duration(exitDuration).easing(Easing.bezier(...ease.exit));
 // With reduce motion the sheet fades instead of sliding; a fade is still shown so nothing pops (design/DESIGN.md §6).
 const fadeIn = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never);
 const fadeOut = FadeOut.duration(Math.round(duration.fast * exitDurationShare)).reduceMotion(ReduceMotion.Never);
@@ -67,8 +63,8 @@ export function FeedbackSheet({ outcome, term, translation, audio, onContinue, p
 
   return (
     <Animated.View
-      entering={reduceMotion ? fadeIn : slideUpSoft}
-      exiting={reduceMotion ? fadeOut : slideDown}
+      entering={reduceMotion ? fadeIn : settleIn}
+      exiting={reduceMotion ? fadeOut : settleOut}
       accessibilityLiveRegion="polite"
       style={[
         styles.sheet,

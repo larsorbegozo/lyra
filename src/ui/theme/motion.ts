@@ -1,22 +1,30 @@
 // Motion tokens from design/DESIGN.md §6. Durations in ms; springs as Reanimated 4 `withSpring` duration configs.
 
+/**
+ * How fast the app's movement plays, against the brief it was first tuned to (1). Lars found it too quick to enjoy at
+ * 1, so screens, hand-overs and entrances take 1 / 0.75 as long (15 December 2026). Press feedback, small fades and
+ * everything that is not movement keep their own times. One number to change if it should be quicker or slower.
+ */
+export const motionSpeed = 0.75;
+const slowed = (ms: number) => Math.round(ms / motionSpeed);
+
 export const duration = {
   /** Press feedback, toggles. */
   instant: 80,
   /** Small fades, exits. */
   fast: 120,
   /** Screen and sheet entry, most transitions. */
-  base: 240,
+  base: slowed(240),
   /** Large movement, constellation reveal steps. */
-  slow: 360,
+  slow: slowed(360),
   /** A screen arriving (§6, Screens); an activity takes `slow`. */
-  screen: 280,
+  screen: slowed(280),
   /** Starting an activity (§6, Screens): a session, Repaso, a Contrarreloj run, onboarding. */
-  activity: 320,
+  activity: slowed(320),
   /** One exercise arriving in a session (§6); the one answered leaves in `exitDurationShare` of it. */
-  exercise: 220,
+  exercise: slowed(220),
   /** Entrances (§6): how long the blocks of an arriving screen wait for it. */
-  screenBlocks: 200,
+  screenBlocks: slowed(200),
   /** How long the icon and name stay before a session of the path (§14): the group's icon plays (2 s), then holds a moment. */
   sessionIntro: 2500,
   /** The same before a review or a Contrarreloj, whose icon takes 3 s to play (§14): it holds a moment after. */

@@ -744,7 +744,6 @@
     "kinds": {
       "tabs": "Pestañas",
       "step": "Paso",
-      "avatar": "Perfil",
       "activity": "Actividad",
       "exercise": "Ejercicio",
       "sheet": "Hoja",
@@ -754,10 +753,9 @@
     "notes": {
       "tabs": "Nativo, no se puede ajustar aquí: el paginador del sistema mueve las pestañas al deslizar o tocar.",
       "step": "Simulado. Una pantalla que se abre un paso más adentro, desde la derecha.",
-      "avatar": "Simulado. Perfil crece desde el avatar de Inicio.",
       "activity": "Simulado. Empezar una sesión, Repaso o Contrarreloj.",
       "exercise": "Simulado. Un ejercicio da paso al siguiente dentro de la sesión.",
-      "sheet": "Simulado. Una hoja sube desde abajo con un resorte sin rebote.",
+      "sheet": "Simulado. Una hoja o panel aparece en su lugar, más chico y más abajo, y se asienta. No cruza la pantalla.",
       "press": "Componentes reales. Mantené presionado para ver cómo se hunden.",
       "reward": "Simulado. El premio aparece con un resorte, después el texto y el botón."
     },

@@ -17,6 +17,7 @@ import { MOTIONS } from '@/features/navigation/screen-motion';
 import { Button } from '@/ui/button';
 import { FilterChips } from '@/ui/filter-chips';
 import { IconButton } from '@/ui/icon-button';
+import { SETTLE_SCALE } from '@/ui/sheet-motion';
 import { ProfilePage } from '@/ui/profile-page';
 import { RowGroup } from '@/ui/row-group';
 import { SegmentedControl } from '@/ui/segmented-control';
@@ -25,7 +26,7 @@ import { duration, ease, exitDurationShare, radius, screenGutter, space, spring,
 import { ThemedText } from '@/ui/themed-text';
 
 /** The previews, in the order the prompt of 15 December 2026 lists them. */
-const KINDS = ['tabs', 'step', 'avatar', 'activity', 'exercise', 'sheet', 'press', 'reward'] as const;
+const KINDS = ['tabs', 'step', 'activity', 'exercise', 'sheet', 'press', 'reward'] as const;
 type Kind = (typeof KINDS)[number];
 
 const SPEEDS = [0.25, 0.5, 1, 1.5] as const;
@@ -56,14 +57,12 @@ export function labDefaults(kind: Kind, stageWidth: number): LabMotion | null {
   switch (kind) {
     case 'step':
       return { ...timed(MOTIONS.step.enter.ms, 'standard'), axis: 'x', distance: MOTIONS.step.from.x * stageWidth, scale: 1, solidAt: MOTIONS.step.solidAt };
-    case 'avatar':
-      return { ...timed(MOTIONS.avatar.enter.ms, 'grow'), axis: 'x', distance: 0, scale: MOTIONS.avatar.from.scale, solidAt: MOTIONS.avatar.solidAt };
     case 'activity':
       return { ...timed(MOTIONS.activity.enter.ms, 'enter'), axis: 'y', distance: 0, scale: MOTIONS.activity.from.scale, solidAt: MOTIONS.activity.solidAt };
     case 'exercise':
       return { ...timed(duration.exercise, 'enter'), axis: 'x', distance: exerciseTravel, scale: 1, solidAt: 1 };
     case 'sheet':
-      return { ms: spring.soft.duration, ease: 'standard', damping: spring.soft.dampingRatio, axis: 'y', distance: STAGE_HEIGHT, scale: 1, solidAt: 0 };
+      return { ...timed(duration.base, 'enter'), axis: 'y', distance: space.s2, scale: SETTLE_SCALE, solidAt: 1 };
     case 'reward':
       return { ms: spring.pop.duration, ease: 'standard', damping: spring.pop.dampingRatio, axis: 'y', distance: 0, scale: 0.85, solidAt: 2 };
     case 'tabs':
@@ -102,8 +101,6 @@ function Stepper({ label, value, onLess, onMore }: StepperProps) {
 function Stage({ kind, motion, speed, run }: { kind: Kind; motion: LabMotion; speed: Speed; run: number }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { width } = useWindowDimensions();
-  const stageWidth = width - 2 * screenGutter;
   // 1 is where it starts, 0 in place; `left` runs 0 to 1 for the exercise that leaves.
   const away = useSharedValue(0);
   const left = useSharedValue(0);
@@ -140,7 +137,7 @@ function Stage({ kind, motion, speed, run }: { kind: Kind; motion: LabMotion; sp
     const travel = gone * motion.distance;
     return {
       opacity: motion.solidAt === 0 ? 1 : Math.min(1, (1 - gone) * motion.solidAt),
-      borderRadius: kind === 'avatar' ? (gone * stageWidth) / 2 : radius.md,
+      borderRadius: radius.md,
       transform: [
         { translateX: motion.axis === 'x' ? travel : 0 },
         { translateY: motion.axis === 'y' ? travel : 0 },
