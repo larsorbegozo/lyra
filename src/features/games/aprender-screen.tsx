@@ -6,6 +6,7 @@ import Animated, { FadeOut } from 'react-native-reanimated';
 import { duration } from '@/ui/theme';
 
 import { SessionIntro } from './session-intro';
+import { REVIEW_SCENE } from './session-scenes';
 import { StudySessionScreen } from './study-session-screen';
 
 const leave = FadeOut.duration(duration.base);
@@ -27,9 +28,9 @@ export function AprenderScreen() {
   const done = useCallback(() => setIntro(false), []);
   useEffect(() => {
     if (!intro) return;
-    const timer = setTimeout(done, duration.sessionIntro);
+    const timer = setTimeout(done, group === REVIEW_SCENE ? duration.reviewIntro : duration.sessionIntro);
     return () => clearTimeout(timer);
-  }, [intro, done]);
+  }, [intro, done, group]);
   return (
     <View style={styles.screen}>
       <View style={styles.screen} importantForAccessibility={intro ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={intro}>

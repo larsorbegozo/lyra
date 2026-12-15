@@ -77,6 +77,7 @@ interface SceneProps {
 /** The scene is 9:16 and stands on the screen's bottom edge, as wide as the screen; a taller screen has more sky above. */
 function Scene({ scene, label, onDone, children }: SceneProps) {
   const { width, height } = useWindowDimensions();
+  const iconSize = scene.iconSize(width);
   const sceneHeight = (width * 16) / 9;
   const top = height - sceneHeight;
   return (
@@ -88,8 +89,8 @@ function Scene({ scene, label, onDone, children }: SceneProps) {
         <View style={[styles.seam, { top, backgroundImage: `linear-gradient(to bottom, ${scene.sky}, ${invisible(scene.sky)})` }]} />
         <MotionSprite
           {...scene.icon}
-          width={scene.iconSize}
-          style={[styles.icon, { top: top + sceneHeight * ICON_CENTER - scene.iconSize / 2, left: (width - scene.iconSize) / 2 }]}
+          width={iconSize}
+          style={[styles.icon, { top: top + sceneHeight * ICON_CENTER - iconSize / 2, left: (width - iconSize) / 2 }]}
         />
         <Animated.View entering={fade} style={[styles.sceneText, { top: top + sceneHeight * TEXT_TOP }]}>
           {children}

@@ -6,11 +6,13 @@ export interface SessionScene {
   video: number;
   poster: number;
   icon: MotionArt;
-  /** The icon's size on screen, dp: twice its art's pixels at most, so they stay square. */
-  iconSize: number;
+  /** The icon's size on screen in dp, from the screen's width. */
+  iconSize: (screenWidth: number) => number;
   /** The scene's top row, so the sky above it on a tall screen is the same colour. */
   sky: string;
 }
+
+const GROUP_ICON = 160;
 
 type Art = Omit<SessionScene, 'sky' | 'iconSize'>;
 
@@ -124,14 +126,14 @@ export const REVIEW_SCENE = 'review';
 const REVIEW: Art = {
   video: require('../../../assets/session-intro/review.mp4'),
   poster: require('../../../assets/session-intro/review.jpg'),
-  // The book is a still, shown at twice its 64 px art so its pixels stay square.
-  icon: { moving: require('../../../assets/session-intro/review-icon.png'), still: require('../../../assets/session-intro/review-icon.png') },
+  // The book opens and closes once (3 s at 24 fps); its transparent canvas has room for the cover to open.
+  icon: { moving: require('../../../assets/session-intro/review-icon.webp'), still: require('../../../assets/session-intro/review-icon-still.png') },
 };
 
 /** The scene of a group, of the review nodes (`REVIEW_SCENE`), or null for a group with no art yet. */
 export function sessionScene(key: string | undefined): SessionScene | null {
   if (key === undefined) return null;
-  if (key === REVIEW_SCENE) return { ...REVIEW, iconSize: 128, sky: nightScene.reviewSky };
+  if (key === REVIEW_SCENE) return { ...REVIEW, iconSize: (width) => (width * 2) / 3, sky: nightScene.reviewSky };
   const art = SCENES[key];
-  return art === undefined ? null : { ...art, iconSize: 160, sky: nightScene.sessionSky };
+  return art === undefined ? null : { ...art, iconSize: () => GROUP_ICON, sky: nightScene.sessionSky };
 }
