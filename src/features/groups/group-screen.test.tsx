@@ -1,7 +1,5 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { State } from 'react-native-gesture-handler';
-import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { partsInTeachingOrder } from '@/core/keys';
 import { createScheduler } from '@/core/learning';
@@ -61,38 +59,23 @@ async function learn(db: SqlDatabase, wordIds: readonly string[]) {
 
 const termsOf = async (db: SqlDatabase, ids: readonly string[]) => [...(await getWords(db, ids)).values()].map(shownTerm);
 const row = (term: string) => screen.queryByRole('button', { name: new RegExp(`^${term},`) });
-const closedPart = (number: number) => screen.getByRole('image', { name: new RegExp(`parte ${number}: cerrada$`) });
-const next = () => fireEvent.press(screen.getByRole('radio', { name: /^Parte 2,/ }));
+const hidden = () => screen.getByText('Las palabras aparecen al abrir la parte.');
+const next = () => fireEvent.press(screen.getByRole('tab', { name: /^Parte 2,/ }));
 const shown = (number: number) =>
-  expect(screen.getByRole('radio', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityState.checked).toBe(true);
+  expect(screen.getByRole('tab', { name: new RegExp(`^Parte ${number},`) }).props.accessibilityState.selected).toBe(true);
 const loaded = () => screen.findByRole('header', { name: suggested.title });
-
-/** A finger sliding the stars sideways by `x` and lifting. */
-const slide = (x: number) =>
-  act(async () => {
-    fireGestureHandler(getByGestureTestId('group-parts'), [
-      { state: State.BEGAN },
-      { state: State.ACTIVE, translationX: x },
-      { state: State.END, translationX: x, velocityX: 0 },
-    ]);
-  });
 
 describe('GroupScreen', () => {
   beforeEach(() => {
     jest.mocked(router.push).mockClear();
   });
 
-  it('shows the part being studied: its stars and its words', async () => {
+  it('shows the part being studied: its words', async () => {
     const db = await database();
     await learn(db, first!.wordIds.slice(0, 2));
     await renderThemed(<GroupScreen />);
     expect(await loaded()).toBeOnTheScreen();
     shown(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Ver la constelación en grande' }));
-    expect(router.push).toHaveBeenCalledWith({
-      pathname: '/group-sky',
-      params: { id: `${packId}/${suggested.id}`, part: `${packId}/${first!.id}` },
-    });
     for (const term of await termsOf(db, first!.wordIds)) expect(row(term)).toBeOnTheScreen();
   });
 
@@ -101,12 +84,9 @@ describe('GroupScreen', () => {
     await renderThemed(<GroupScreen />);
     await loaded();
     await next();
-    expect(closedPart(2)).toBeOnTheScreen();
     expect(screen.getByText('Las palabras aparecen al abrir la parte.')).toBeOnTheScreen();
     expect(screen.getByText('Cerrada. Llegarás a ella por el camino.')).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Ver la constelación en grande' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Repasar este grupo' })).toBeNull();
-    expect(screen.queryByRole('progressbar')).toBeNull();
     for (const term of await termsOf(db, second!.wordIds)) {
       expect(row(term)).toBeNull();
       expect(screen.queryByText(term)).toBeNull();
@@ -117,14 +97,14 @@ describe('GroupScreen', () => {
     const db = await database();
     await learn(db, first!.wordIds.slice(0, needed));
     await renderThemed(<GroupScreen />);
-    expect(await screen.findByText('Parte terminada.')).toBeOnTheScreen();
+    expect(await screen.findByText('Parte terminada')).toBeOnTheScreen();
   });
 
   it('keeps every part of a group not started closed', async () => {
     await database(other.id);
     await renderThemed(<GroupScreen />);
     await screen.findByRole('header', { name: other.title });
-    expect(closedPart(1)).toBeOnTheScreen();
+    expect(hidden()).toBeOnTheScreen();
   });
 
   it('sends a closed part the path reaches next to the path, and says nothing of the others', async () => {
@@ -150,18 +130,20 @@ describe('GroupScreen', () => {
     shown(2);
   });
 
-  it('changes part by sliding the header, and stays put at the ends and on a short slide', async () => {
+  it('changes part with its tab, and has no tabs when the group has one part', async () => {
     await database();
     await renderThemed(<GroupScreen />);
     await loaded();
-    await slide(300);
     shown(1);
-    await slide(-300);
+    await next();
     shown(2);
-    await slide(-20);
-    shown(2);
-    await slide(300);
-    shown(1);
+    await screen.unmount();
+
+    const single = pack.groups.find((group) => group.parts.length === 1)!;
+    await database(single.id);
+    await renderThemed(<GroupScreen />);
+    await screen.findByRole('header', { name: single.title });
+    expect(screen.queryByRole('tab')).toBeNull();
   });
 
   it('opens a word whose row is pressed', async () => {

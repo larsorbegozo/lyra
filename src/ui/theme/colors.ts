@@ -531,10 +531,28 @@ export const invisible = (color: string): string => `${color}00`;
 /** The same color at 12% opacity: a faint inner line on a filled surface. */
 export const faint = (color: string): string => `${color}1F`;
 
-/** The sky of a group's word list (§14 Learn, Lars's video of 15 December 2026): plum, with a cream for its dot stars. */
+/** The sky and panels of a group's word list (§9, Lars's video of 15 December 2026): plum, with cream and lilac on it. */
 export const palabrasSky = {
   sky: '#31194F',
   star: '#FFEEDC',
   // The clouds melt into the sky at their left edge.
   cloudFade: 'linear-gradient(to right, #31194F, rgba(49, 25, 79, 0))',
+  panel: '#44295D',
+  border: '#E09CF5',
+  cream: '#FFEEDC',
+  lilac: '#DC9BF7',
+  lilacPressed: '#CB87EC',
+  plum: '#31194F',
+  muted: '#E6BBFA',
+  due: '#EDCEFF',
+} as const;
+
+const toneRight = (tone: string) => `linear-gradient(to right, #44295D 0%, #44295D 56%, ${tone} 94%)`;
+/** A word card's right end by state: the gradient over the panel and the color of its label. A new word is a plain panel. */
+export const palabrasState = {
+  new: { gradient: null, label: '#E6BBFA' },
+  learning: { gradient: toneRight('#704332'), label: '#FFBE52' },
+  familiar: { gradient: toneRight('#154952'), label: '#87F5EB' },
+  mastered: { gradient: toneRight('#6B5420'), label: '#FFD76A' },
+  toCheck: { gradient: toneRight('#6A2D55'), label: '#FF9FC0' },
 } as const;
