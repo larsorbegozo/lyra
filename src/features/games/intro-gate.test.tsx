@@ -34,7 +34,9 @@ describe('IntroGate', () => {
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
     await renderThemed(<IntroGate intro={{ icon: 'clock', group: REVIEW_SCENE, name: 'Repaso' }} plan={{ kind: 'repaso', groupId: null }} />);
     expect(screen.getByRole('button', { name: 'Repaso' })).toBeOnTheScreen();
+    expect(screen.queryByText('Nada que repasar')).toBeNull();
     await act(() => new Promise((resolve) => setTimeout(resolve, duration.reviewIntro + 200)));
-    expect(screen.queryByRole('button', { name: 'Repaso' })).toBeNull();
+    // The session was held while its scene stood and is let go as the scene starts to leave (the fade itself is not run here).
+    expect(screen.getByText('Nada que repasar')).toBeOnTheScreen();
   });
 });
