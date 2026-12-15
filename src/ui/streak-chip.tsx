@@ -22,8 +22,8 @@ interface StreakChipProps {
   onPress: () => void;
 }
 
-/** The flame's place: the pack's 32dp. It was 0.8 of that until Lars found it small (15 Dec 2026). */
-const FLAME_DP = 32;
+/** The flame's place: 28 of the pack's 32dp, between 0.8 (too small) and 1 (too big) by Lars's eye (15 Dec 2026). */
+const FLAME_DP = 28;
 /** Today does not count yet; the label says so in words too. */
 const UNLIT_OPACITY = 0.4;
 
@@ -67,5 +67,6 @@ const styles = StyleSheet.create({
   touch: { alignItems: 'center', justifyContent: 'center' },
   // The flame at the left, the count towards the right edge, instead of both huddled in the middle.
   well: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s1, paddingLeft: space.s2, paddingRight: space.s3 },
-  flame: { marginVertical: -space.s2 },
+  // Lifted: the art's weight sits low, so centred it read as sinking in the well.
+  flame: { marginVertical: -space.s2, transform: [{ translateY: -space.s1 }] },
 });
