@@ -549,7 +549,8 @@ Tapping the current node opens on the **session intro** for 2.5 s (a tap skips i
 (`assets/session-intro/`, named by the pack's group id; made by Lars with ChatGPT) shows its silent background loop, standing
 on the screen's bottom edge as wide as the screen with `sessionSky` above it, its icon playing once (2 s at 24 fps, then
 holding its last frame) centred at 39% of the scene, and the name and part in Nunito under it at 53%. Reduce motion shows
-the scene's still and the icon's last frame. A review node has its own scene (Lars, 15 December 2026): the floating islands with the red book, which opens and closes once
+the scene's still and the icon's last frame. The Repaso button of Inicio and a group's practice open on the same scene, and the intro gives way to the session in a
+`slow` opacity fade while the first exercise arrives under it. A review node has its own scene (Lars, 15 December 2026): the floating islands with the red book, which opens and closes once
 (3 s; the intro holds 3.3 s) and is two thirds of the screen's width. A group with no scene keeps the night sky with the icon below.
 Each group's icon on the path is Lars's pixel art (`assets/home/topics/`, named by the pack's icon key;
 made by Lars with ChatGPT, 13 December 2026). Palabras and the group screen show the same art (faded for a group not started). A review node keeps the drawn clock.
