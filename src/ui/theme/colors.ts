@@ -317,6 +317,8 @@ export const nightScene = {
   sessionSky: '#241A5F',
   /** The same for the review's scene, whose sky is a little darker. */
   reviewSky: '#1E104B',
+  /** And for Contrarreloj's. */
+  contrarrelojSky: '#330C44',
   /** The flat night under the hero of Inicio and Palabras (assets/Lyra-Palabras/layout/screen.json). */
   flatSky: '#241858',
   /** The path's line on Inicio and its lighter edge. */

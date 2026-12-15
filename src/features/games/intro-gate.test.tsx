@@ -10,6 +10,7 @@ import { duration } from '@/ui/theme';
 
 import { IntroGate } from './intro-gate';
 import { REVIEW_SCENE } from './session-scenes';
+import { StudySessionScreen } from './study-session-screen';
 
 jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn() }));
 jest.mock('expo-audio', () => ({
@@ -32,7 +33,11 @@ describe('IntroGate', () => {
     await migrate(db);
     await installPacks(db, BUNDLED_PACKS, new Date('2026-01-01T00:00:00.000Z'));
     jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
-    await renderThemed(<IntroGate intro={{ icon: 'clock', group: REVIEW_SCENE, name: 'Repaso' }} plan={{ kind: 'repaso', groupId: null }} />);
+    await renderThemed(
+      <IntroGate intro={{ icon: 'clock', group: REVIEW_SCENE, name: 'Repaso' }}>
+        {(held) => <StudySessionScreen plan={{ kind: 'repaso', groupId: null }} held={held} />}
+      </IntroGate>,
+    );
     expect(screen.getByRole('button', { name: 'Repaso' })).toBeOnTheScreen();
     expect(screen.queryByText('Nada que repasar')).toBeNull();
     await act(() => new Promise((resolve) => setTimeout(resolve, duration.reviewIntro + 200)));

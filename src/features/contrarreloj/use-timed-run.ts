@@ -81,9 +81,9 @@ interface Live {
 
 /**
  * Runs one Contrarreloj run (design/DESIGN.md §14): the start count, the cards against the clock, and the results. Every
- * answer is saved as it is given. The screen only renders the phase.
+ * answer is saved as it is given. The screen only renders the phase. While `held` (the intro), it loads but does not count.
  */
-export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedClock) {
+export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedClock, held = false) {
   const [phase, setPhase] = useState<RunPhase>({ kind: 'loading' });
   /** Which run this screen is on: "Otra vez" starts the next. */
   const [attempt, setAttempt] = useState(0);
@@ -191,7 +191,8 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
 
   const count = phase.kind === 'countdown' ? phase.count : null;
   useEffect(() => {
-    if (count === null) return;
+    // Held behind the intro, the run is loaded but its count has not started.
+    if (count === null || held) return;
     const timer = setTimeout(() => {
       const run = live.current;
       if (run === null) return;
@@ -204,7 +205,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
       show();
     }, duration.countStep);
     return () => clearTimeout(timer);
-  }, [count, show]);
+  }, [count, show, held]);
 
   const endsAtMs = phase.kind === 'playing' ? phase.endsAtMs : null;
   useEffect(() => {

@@ -1,5 +1,5 @@
 import type { MotionArt } from '@/ui/motion-sprite';
-import { nightScene } from '@/ui/theme';
+import { duration, nightScene } from '@/ui/theme';
 
 /** A group's scene before its sessions (design/DESIGN.md §14, Session intro): a silent loop, its still, and the icon that plays once. */
 export interface SessionScene {
@@ -8,13 +8,15 @@ export interface SessionScene {
   icon: MotionArt;
   /** The icon's size on screen in dp, from the screen's width. */
   iconSize: (screenWidth: number) => number;
+  /** How long the scene stands before the session: its icon's animation, then a moment to hold. */
+  introMs: number;
   /** The scene's top row, so the sky above it on a tall screen is the same colour. */
   sky: string;
 }
 
 const GROUP_ICON = 160;
 
-type Art = Omit<SessionScene, 'sky' | 'iconSize'>;
+type Art = Omit<SessionScene, 'sky' | 'iconSize' | 'introMs'>;
 
 // Keyed by the pack's group id, never its name. Lars's art, made with ChatGPT (assets/session-intro).
 const SCENES: Readonly<Record<string, Art>> = {
@@ -130,10 +132,21 @@ const REVIEW: Art = {
   icon: { moving: require('../../../assets/session-intro/review-icon.webp'), still: require('../../../assets/session-intro/review-icon-still.png') },
 };
 
-/** The scene of a group, of the review nodes (`REVIEW_SCENE`), or null for a group with no art yet. */
+/** The key of Contrarreloj's scene: the stopwatch over the racetrack (Lars, 15 December 2026). */
+export const CONTRARRELOJ_SCENE = 'contrarreloj';
+
+const CONTRARRELOJ: Art = {
+  video: require('../../../assets/session-intro/contrarreloj.mp4'),
+  poster: require('../../../assets/session-intro/contrarreloj.jpg'),
+  // The stopwatch plays once (3 s at 24 fps) and holds its last frame.
+  icon: { moving: require('../../../assets/session-intro/contrarreloj-icon.webp'), still: require('../../../assets/session-intro/contrarreloj-icon-still.png') },
+};
+
+/** The scene of a group, of the review nodes (`REVIEW_SCENE`), of Contrarreloj, or null for a group with no art yet. */
 export function sessionScene(key: string | undefined): SessionScene | null {
   if (key === undefined) return null;
-  if (key === REVIEW_SCENE) return { ...REVIEW, iconSize: (width) => (width * 2) / 3, sky: nightScene.reviewSky };
+  if (key === REVIEW_SCENE) return { ...REVIEW, iconSize: (width) => (width * 2) / 3, introMs: duration.reviewIntro, sky: nightScene.reviewSky };
+  if (key === CONTRARRELOJ_SCENE) return { ...CONTRARRELOJ, iconSize: () => GROUP_ICON, introMs: duration.reviewIntro, sky: nightScene.contrarrelojSky };
   const art = SCENES[key];
-  return art === undefined ? null : { ...art, iconSize: () => GROUP_ICON, sky: nightScene.sessionSky };
+  return art === undefined ? null : { ...art, iconSize: () => GROUP_ICON, introMs: duration.sessionIntro, sky: nightScene.sessionSky };
 }

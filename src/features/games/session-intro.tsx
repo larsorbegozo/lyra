@@ -23,6 +23,8 @@ export interface SessionIntroInfo {
   name: string;
   /** The part's number inside its group; a review has none. */
   number?: string;
+  /** A line under the name instead of the part's number (Contrarreloj's mode). */
+  subtitle?: string;
 }
 
 const fade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -31,9 +33,9 @@ const fade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
  * The icon and name shown for a moment before a session of the path (design/DESIGN.md §14, Session intro); a tap goes on
  * at once. A group with a scene shows it, the rest the night sky.
  */
-export function SessionIntro({ icon, group, name, number, onDone }: SessionIntroInfo & { onDone: () => void }) {
+export function SessionIntro({ icon, group, name, number, subtitle, onDone }: SessionIntroInfo & { onDone: () => void }) {
   const { t } = useTranslation();
-  const part = number === undefined ? null : t('group.partShort', { part: number });
+  const part = subtitle ?? (number === undefined ? null : t('group.partShort', { part: number }));
   const scene = sessionScene(group);
   const label = part === null ? name : `${name}, ${part}`;
   const title = (
