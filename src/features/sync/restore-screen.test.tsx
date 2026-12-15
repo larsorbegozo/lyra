@@ -32,7 +32,7 @@ describe('RestoreScreen', () => {
       syncProgress.count({ restored: 412 });
       syncProgress.reach('journey');
     });
-    expect(screen.getByRole('header', { name: 'Trayendo tu progreso' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Recuperando tu progreso' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Respuestas: hecho')).toBeOnTheScreen();
     expect(screen.getByText('412 respuestas')).toBeOnTheScreen();
     expect(screen.getByLabelText('Racha y partes: en curso')).toBeOnTheScreen();
@@ -52,9 +52,11 @@ describe('RestoreScreen', () => {
       syncProgress.finish();
       jest.advanceTimersByTime(800);
     });
-    expect(screen.getByRole('header', { name: 'Todo en su sitio' })).toBeOnTheScreen();
-    expect(screen.getByText('286 palabras conocidas')).toBeOnTheScreen();
-    expect(screen.getByText('Racha de 12 días')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: '¡Todo en su sitio!' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('286 palabras conocidas')).toBeOnTheScreen();
+    expect(screen.getByText('286')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Racha de 12 días')).toBeOnTheScreen();
+    expect(screen.getByText('12 días')).toBeOnTheScreen();
     expect(screen.getByText('Lo que estudiaste en este teléfono ya está en tu cuenta.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     expect(router.back).toHaveBeenCalled();
@@ -73,14 +75,27 @@ describe('RestoreScreen', () => {
     expect(screen.queryByText(/Lo que estudiaste/)).toBeNull();
   });
 
-  it('is plain about a pass that stopped partway', async () => {
+  it('says so when the phone is offline', async () => {
     await renderThemed(<RestoreScreen />);
     await act(async () => {
       syncProgress.begin();
-      syncProgress.fail();
+      syncProgress.fail(true);
+      jest.advanceTimersByTime(800);
+    });
+    expect(screen.getByRole('header', { name: 'Sin conexión' })).toBeOnTheScreen();
+    expect(screen.getByText('Cuando vuelva la conexión, sincronizaremos el resto.')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Seguir' })).toBeOnTheScreen();
+  });
+
+  it('is plain about a pass that stopped partway for another reason, without blaming the connection', async () => {
+    await renderThemed(<RestoreScreen />);
+    await act(async () => {
+      syncProgress.begin();
+      syncProgress.fail(false);
       jest.advanceTimersByTime(800);
     });
     expect(screen.getByRole('header', { name: 'Ahora no se pudo' })).toBeOnTheScreen();
+    expect(screen.queryByText(/conexión/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Seguir' })).toBeOnTheScreen();
   });
 });

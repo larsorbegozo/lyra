@@ -1,7 +1,7 @@
 import { syncProgress } from './sync-progress';
 import type { SyncProgressStore } from './sync-progress';
 
-/** A first pass that ends within this long is never shown (design/DESIGN.md §14, Trayendo tu progreso): no flash. */
+/** A first pass that ends within this long is never shown (design/DESIGN.md §14, Recuperando tu progreso): no flash. */
 export const RESTORE_QUICK_MS = 400;
 
 /**

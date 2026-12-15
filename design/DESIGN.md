@@ -339,7 +339,7 @@ screen for its way out when asked from inside it (a navigator's `screenLayout` i
 | --- | --- | --- |
 | A step further in | Everything not below: Estadísticas, a group, a word, Cuenta, Créditos | From a quarter of the width to the right, fading in, `durationScreen` |
 | Starting an activity | Session, Repaso, a Contrarreloj run, onboarding, Perfil (Lars, 15 December 2026: Perfil no longer grows out of the avatar) | Settles from 102.5% of its size, fading in, `durationActivity` on `easeEnter`: a touch larger than the screen, so no edge shows |
-| In another's place | Trayendo tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides |
+| In another's place | Recuperando tu progreso (§14) | Only fades in, over the screen it replaces. Nothing slides |
 | Sheets and tabs | §13 | As §13 says |
 
 With reduce motion every one is a `durationFast` fade. The night of a part opened from the group's own button fades in
@@ -2064,10 +2064,10 @@ checkbox's sentence (from his second drawing, `assets/Lyra-Auth/Redesign`), an i
 An address Lyra has not seen creates the account with the same code. Learners signed in before the checkbox existed are
 not asked (§16).
 
-Once a code works, the first sync of that sign-in plays on its own night screen, "Trayendo tu progreso" (below), before
+Once a code works, the first sync of that sign-in plays on its own night screen, "Recuperando tu progreso" (below), before
 the card shows the signed-in state.
 
-### Trayendo tu progreso (after signing in; decided with Lars, 9 December 2026; built, phone check pending)
+### Recuperando tu progreso (after signing in; decided with Lars, 9 December 2026; pixel art by Lars, 15 December 2026; built, phone check pending)
 
 **Why:** signing in after studying as a guest flipped the card to "Sesión iniciada" at once while the sync carried on
 unseen; a couple of seconds later Home read everything again and its stars, streak and avatar changed in one jump
@@ -2084,20 +2084,23 @@ stays invisible, as now. Signing out and in again on the same phone shows it aga
   "Seguir mientras termina" appears (it fades in, nothing jumps), and leaving lets the pass finish in the background as
   any other. Android back does the same as that button.
 
-**Layout:** a night screen (§2, `NightScreen`, dark palette whatever the theme, the still star field), with one column
-centered on it: Lyra at 200dp (`MascotSlot`), a title, one line, the steps, and the button at the bottom over the safe
-area. It fades in over the screen it opens on (§6, "In another's place") and closes back to it: Cuenta then shows
+**Layout:** Lars's pixel-art reference (`Lyra-Sync-v2`, 390 × 848): the sign-in's night (`signIn` theme, Nunito) with
+its own picture of clouds and forest stretched to the screen and twinkling stars over its top fifth, one column from the
+top: Lyra's animated pose in a 288 × 224dp frame (smaller on a narrower phone), a title, its line, the phase's card, and
+the button at the bottom over the safe area. The art is built from Lars's sheets by `tooling/sync-art/build.swift`,
+scaled up by whole pixels so it stays crisp; reduce motion and a slow phone show each piece's rest frame (`MotionSprite`). It fades in over the screen it opens on (§6, "In another's place") and closes back to it: Cuenta then shows
 "Sesión iniciada", and the end of onboarding offers "Listo". With reduce motion both are the usual `durationFast` fade.
 Each phase fades in over the one before (`durationBase`) as the title changes.
 
 | State | Lyra | Title (draft) | Below it |
 | --- | --- | --- | --- |
-| Bringing | `listening` | "Trayendo tu progreso" | "Lyra va a buscar tus estrellas." and the three steps |
-| Done | `happy` | "Todo en su sitio" | What came back, then the `primary` button "Seguir" |
-| Stopped partway | `sleepy` | "Ahora no se pudo" | That the account is ready, what is on this phone is safe and the rest comes with the next sync, when there is a connection; "Seguir" |
+| Bringing | reading, with a lantern | "Recuperando tu progreso" | "Lyra está reuniendo tus estrellas." and the three steps in a card |
+| Done | happy | "¡Todo en su sitio!" | "Ya puedes seguir donde lo dejaste.", two cards (words known with the book, the streak with the flame), then the `primary` button "Seguir" |
+| Offline | asleep, under a struck-out cloud | "Sin conexión" | That the account is ready and this phone's data is safe; that the rest syncs when the connection is back; "Seguir" |
+| Stopped partway (any other reason) | asleep | "Ahora no se pudo" | That the account is ready, this phone's data is safe and the rest comes with the next sync; "Seguir" |
 
 - **The steps are the sync's own, never a made-up bar (principle 1):** "Respuestas" (terms and events), "Racha y partes"
-  (placements, sessions, opened parts) and "Perfil". Each is waiting (an empty ring), running (a filled dot) or done (a
+  (placements, sessions, opened parts) and "Perfil". Each is waiting (an empty ring), running (the pixel spinner) or done (a
   check): shape as well as color (principle 3). Once the pass has moved past "Respuestas" it carries the count the server
   gave back ("412 respuestas"), when there is one. A step moves only when the pass reaches it. No percentage and no
   countdown. The steps are shown only while bringing.
@@ -2108,7 +2111,9 @@ Each phase fades in over the one before (`durationBase`) as the title changes.
   cuenta."
 - **A pass that stopped partway is not an error dialog:** it is an expected state (§10: Lyra may appear), plainly worded
   with no joke (§8: account text). A pass that fails is shown at once, however quick. Nothing is lost and the next pass carries on.
-- **Copy:** the strings above are drafts for the native-speaker review (§16). At most one exclamation mark; none is used.
+- **Offline or not:** the pass says whether it stopped because the phone could not reach the server (`isOfflineError`,
+  decided with Lars, 15 December 2026). Only then does the screen blame the connection.
+- **Copy:** the strings above are drafts for the native-speaker review (§16). At most one exclamation mark: the done title's.
 - **Accessibility:** the title is the header; each step change is announced politely; "Seguir" and "Seguir mientras
   termina" are 48dp; the column scrolls at the largest font and with text 30% longer.
 - **Built from:** the sync runner writes where its pass is (`src/features/sync/sync-progress.ts`); the screen reads it

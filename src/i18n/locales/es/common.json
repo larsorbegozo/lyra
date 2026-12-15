@@ -366,8 +366,8 @@
     "repaso": "Repasar este grupo"
   },
   "restore": {
-    "bringingTitle": "Trayendo tu progreso",
-    "bringingLine": "Lyra va a buscar tus estrellas.",
+    "bringingTitle": "Recuperando tu progreso",
+    "bringingLine": "Lyra está reuniendo tus estrellas.",
     "steps": {
       "answers": "Respuestas",
       "journey": "Racha y partes",
@@ -381,15 +381,24 @@
       "running": "en curso",
       "done": "hecho"
     },
-    "doneTitle": "Todo en su sitio",
+    "doneTitle": "¡Todo en su sitio!",
+    "doneLine": "Ya puedes seguir donde lo dejaste.",
     "doneWords_one": "{{count}} palabra conocida",
     "doneWords_other": "{{count}} palabras conocidas",
     "doneStreak_one": "Racha de {{count}} día",
     "doneStreak_other": "Racha de {{count}} días",
+    "wordsLabel_one": "palabra conocida",
+    "wordsLabel_other": "palabras conocidas",
+    "streakValue_one": "{{count}} día",
+    "streakValue_other": "{{count}} días",
+    "streakLabel": "de racha",
     "doneEmpty": "Tu progreso se guardará en tu cuenta.",
     "doneSent": "Lo que estudiaste en este teléfono ya está en tu cuenta.",
     "failedTitle": "Ahora no se pudo",
-    "failedLine": "Tu cuenta está lista y lo de este teléfono está a salvo. El resto llegará en la próxima sincronización, cuando haya conexión.",
+    "failedLine": "Tu cuenta está lista y los datos de este teléfono están a salvo. El resto llegará en la próxima sincronización.",
+    "offlineTitle": "Sin conexión",
+    "offlineLine": "Tu cuenta está lista y los datos de este teléfono están a salvo.",
+    "offlineLater": "Cuando vuelva la conexión, sincronizaremos el resto.",
     "continue": "Seguir",
     "continueWhileWaiting": "Seguir mientras termina"
   },

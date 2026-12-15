@@ -26,7 +26,7 @@ describe('restoreIsWorthShowing', () => {
     const progress = createSyncProgress();
     progress.begin();
     const worth = restoreIsWorthShowing(progress, 400);
-    progress.fail();
+    progress.fail(false);
     await expect(worth).resolves.toBe(true);
   });
 

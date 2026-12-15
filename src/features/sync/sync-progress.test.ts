@@ -1,4 +1,4 @@
-import { createSyncProgress } from './sync-progress';
+import { createSyncProgress, isOfflineError } from './sync-progress';
 
 describe('the sync progress', () => {
   it('starts at the first step with nothing moved, and moves only forward', () => {
@@ -25,10 +25,17 @@ describe('the sync progress', () => {
     progress.count({ restored: 5 });
     expect(progress.get()).toEqual({ status: 'idle' });
     progress.begin();
-    progress.fail();
-    expect(progress.get()).toEqual({ status: 'failed' });
+    progress.fail(true);
+    expect(progress.get()).toEqual({ status: 'failed', offline: true });
     progress.finish();
-    expect(progress.get()).toEqual({ status: 'failed' });
+    expect(progress.get()).toEqual({ status: 'failed', offline: true });
+  });
+
+  it('tells a phone that cannot reach the server from a server that answered with an error', () => {
+    expect(isOfflineError(new TypeError('Network request failed'))).toBe(true);
+    expect(isOfflineError(new Error('The server did not accept the events: TypeError: Network request failed'))).toBe(true);
+    expect(isOfflineError(new Error('The server did not accept the events: permission denied'))).toBe(false);
+    expect(isOfflineError('Network request failed')).toBe(false);
   });
 
   it('tells listeners of each change until they stop, and forgets everything on reset', () => {

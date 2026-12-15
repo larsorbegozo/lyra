@@ -23,7 +23,7 @@ import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import { useDatabase } from '@/features/startup/database-provider';
 
-import { syncProgress } from './sync-progress';
+import { isOfflineError, syncProgress } from './sync-progress';
 import { notifySyncFinished, setSyncRequest } from './syncer';
 
 /**
@@ -61,7 +61,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
         await syncEverything();
         syncProgress.finish();
       } catch (error) {
-        syncProgress.fail();
+        syncProgress.fail(isOfflineError(error));
         throw error;
       } finally {
         // What was restored, even by a pass that stopped partway, is on the phone: screens read it again.
