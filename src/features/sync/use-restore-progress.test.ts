@@ -50,10 +50,10 @@ describe('useRestoreProgress', () => {
     const { progress, result } = await show();
     await act(async () => {
       progress.begin();
-      progress.fail();
+      progress.fail(true);
       jest.advanceTimersByTime(800);
     });
-    expect(result.current.view).toEqual({ phase: 'failed' });
+    expect(result.current.view).toEqual({ phase: 'failed', offline: true });
   });
 
   it('lets the learner leave early only once it has taken a while', async () => {

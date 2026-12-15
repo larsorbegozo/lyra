@@ -12,7 +12,7 @@ export const RESTORE_LEAVE_MS = 4000;
 export type RestoreView =
   | { phase: 'bringing'; step: SyncStep; restored: number }
   | { phase: 'done'; restored: number; sent: number }
-  | { phase: 'failed' };
+  | { phase: 'failed'; offline: boolean };
 
 type Ended = Extract<SyncProgress, { status: 'done' | 'failed' }>;
 
@@ -44,7 +44,7 @@ export function useRestoreProgress(
 
   if (ended !== null && minPassed) {
     const view: RestoreView =
-      ended.status === 'done' ? { phase: 'done', restored: ended.restored, sent: ended.sent } : { phase: 'failed' };
+      ended.status === 'done' ? { phase: 'done', restored: ended.restored, sent: ended.sent } : { phase: 'failed', offline: ended.offline };
     return { view, canLeaveEarly: false };
   }
   const view: RestoreView =
