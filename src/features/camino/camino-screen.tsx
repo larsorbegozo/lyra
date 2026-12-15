@@ -18,6 +18,7 @@ import { PlacementOffer, usePlacementOffer } from '@/features/placement/placemen
 import { warmQuestHistory } from '@/features/quests/warm-quests';
 import { useDatabase } from '@/features/startup/database-provider';
 import { useRevealApp } from '@/features/startup/splash';
+import { REVIEW_SCENE } from '@/features/games/session-scenes';
 import { useHeroHeight } from '@/ui/night-hero';
 import { useTabBarClearance } from '@/ui/tab-bar-layout';
 import { nightScene, screenGutter, space } from '@/ui/theme';
@@ -167,7 +168,7 @@ function PathView({ camino, today, children }: { camino: Camino; today: Today | 
     (slice: CaminoSlice) => {
       const params =
         slice.kind === 'review'
-          ? { icon: 'clock', name: t('camino.reviewTitle') }
+          ? { icon: 'clock', group: REVIEW_SCENE, name: t('camino.reviewTitle') }
           : { icon: slice.icon ?? 'plain', group: slice.groupId, name: slice.groupTitle, number: slice.number };
       router.push({ pathname: '/session', params });
     },

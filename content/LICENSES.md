@@ -42,7 +42,7 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Pixel art of Logros | `assets/achievements/` | Made by Lars for Lyra (13 December 2026); no third-party artwork |
 | Pixel-art animations (`Lyra-Motion-V1` and its taller forest, `Lyra-Motion-V1-Forest`) | `assets/motion/` | Provided by Lars for Lyra (13 December 2026); the floor shadow of the jumping pose removed for Lyra |
 | Pixel art of Misiones | `assets/quests/` | Provided by Lars for Lyra (13 December 2026), part of the Misiones motion pack; no third-party artwork |
-| Session intro scenes and icons | `assets/session-intro/` | Made by Lars for Lyra (15 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; the stills are each video's first frame and the icons' WebP files are cut from his sprite sheets; no third-party artwork |
+| Session intro scenes and icons | `assets/session-intro/` | Made by Lars for Lyra (15 December 2026) (the review's scene and red book too, from `Lyra-Repasos-Magia`) with ChatGPT (OpenAI) image generation and pixel-grid drawing; the stills are each video's first frame and the icons' WebP files are cut from his sprite sheets; no third-party artwork |
 | Background videos and their stills | `assets/video/` | Provided by Lars for Lyra (13 December 2026), made from the pixel art of Inicio (header, map) and the games. The forest and summit scenes of the map were made by Lars with ChatGPT (OpenAI) image generation and pixel-grid drawing and rendered from their animation files; no third-party artwork |
 
 ## Sources we allow, and how

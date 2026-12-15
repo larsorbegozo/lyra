@@ -1,14 +1,21 @@
 import type { MotionArt } from '@/ui/motion-sprite';
+import { nightScene } from '@/ui/theme';
 
 /** A group's scene before its sessions (design/DESIGN.md §14, Session intro): a silent loop, its still, and the icon that plays once. */
 export interface SessionScene {
   video: number;
   poster: number;
   icon: MotionArt;
+  /** The icon's size on screen, dp: twice its art's pixels at most, so they stay square. */
+  iconSize: number;
+  /** The scene's top row, so the sky above it on a tall screen is the same colour. */
+  sky: string;
 }
 
+type Art = Omit<SessionScene, 'sky' | 'iconSize'>;
+
 // Keyed by the pack's group id, never its name. Lars's art, made with ChatGPT (assets/session-intro).
-const SCENES: Readonly<Record<string, SessionScene>> = {
+const SCENES: Readonly<Record<string, Art>> = {
   connectors: {
     video: require('../../../assets/session-intro/connectors.mp4'),
     poster: require('../../../assets/session-intro/connectors.jpg'),
@@ -111,6 +118,20 @@ const SCENES: Readonly<Record<string, SessionScene>> = {
   },
 };
 
-/** The scene of a group, or null for a review node and a group with no art yet. */
-export const sessionScene = (groupId: string | undefined): SessionScene | null =>
-  groupId === undefined ? null : (SCENES[groupId] ?? null);
+/** The key of the review nodes' scene: the red book of the Repasos (Lars, 15 December 2026). */
+export const REVIEW_SCENE = 'review';
+
+const REVIEW: Art = {
+  video: require('../../../assets/session-intro/review.mp4'),
+  poster: require('../../../assets/session-intro/review.jpg'),
+  // The book is a still, shown at twice its 64 px art so its pixels stay square.
+  icon: { moving: require('../../../assets/session-intro/review-icon.png'), still: require('../../../assets/session-intro/review-icon.png') },
+};
+
+/** The scene of a group, of the review nodes (`REVIEW_SCENE`), or null for a group with no art yet. */
+export function sessionScene(key: string | undefined): SessionScene | null {
+  if (key === undefined) return null;
+  if (key === REVIEW_SCENE) return { ...REVIEW, iconSize: 128, sky: nightScene.reviewSky };
+  const art = SCENES[key];
+  return art === undefined ? null : { ...art, iconSize: 160, sky: nightScene.sessionSky };
+}

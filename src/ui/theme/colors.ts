@@ -315,6 +315,8 @@ export const nightScene = {
   topicCount: '#EBA6FF',
   /** The top row of every scene before a session (§14, Session intro), so its sky carries on above it on a tall screen. */
   sessionSky: '#241A5F',
+  /** The same for the review's scene, whose sky is a little darker. */
+  reviewSky: '#1E104B',
   /** The flat night under the hero of Inicio and Palabras (assets/Lyra-Palabras/layout/screen.json). */
   flatSky: '#241858',
   /** The path's line on Inicio and its lighter edge. */

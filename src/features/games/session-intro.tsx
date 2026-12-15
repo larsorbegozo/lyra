@@ -8,7 +8,7 @@ import { AmbientVideo } from '@/ui/ambient-video';
 import { GroupIcon } from '@/ui/group-icon';
 import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
-import { duration, invisible, nightScene, space, ThemeProvider, useTheme } from '@/ui/theme';
+import { duration, invisible, space, ThemeProvider, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import { sessionScene } from './session-scenes';
@@ -82,14 +82,14 @@ function Scene({ scene, label, onDone, children }: SceneProps) {
   return (
     <ThemeProvider scheme="game">
       <StatusBar style="light" />
-      <Pressable onPress={onDone} style={styles.scene} accessibilityRole="button" accessibilityLabel={label}>
+      <Pressable onPress={onDone} style={[styles.scene, { backgroundColor: scene.sky }]} accessibilityRole="button" accessibilityLabel={label}>
         <AmbientVideo source={scene.video} poster={scene.poster} style={[styles.video, { width, height: sceneHeight }]} />
         {/* The video's top row is not quite the sky's colour on every phone, so its edge fades into the sky. */}
-        <View style={[styles.seam, { top }]} />
+        <View style={[styles.seam, { top, backgroundImage: `linear-gradient(to bottom, ${scene.sky}, ${invisible(scene.sky)})` }]} />
         <MotionSprite
           {...scene.icon}
-          width={SCENE_ICON}
-          style={[styles.icon, { top: top + sceneHeight * ICON_CENTER - SCENE_ICON / 2, left: (width - SCENE_ICON) / 2 }]}
+          width={scene.iconSize}
+          style={[styles.icon, { top: top + sceneHeight * ICON_CENTER - scene.iconSize / 2, left: (width - scene.iconSize) / 2 }]}
         />
         <Animated.View entering={fade} style={[styles.sceneText, { top: top + sceneHeight * TEXT_TOP }]}>
           {children}
@@ -107,8 +107,7 @@ function Icon({ icon, review }: { icon: string; review: boolean }) {
 
 /** Twice the art's size, so its pixels stay square. */
 const ICON = 96;
-/** The scene's icon, and where it and the name sit on the scene, from the art's 360 × 640 layout. */
-const SCENE_ICON = 160;
+/** Where the scene's icon (its middle) and the name sit on the scene, from the art's 360 × 640 layout. */
 const ICON_CENTER = 0.39;
 const TEXT_TOP = 0.53;
 
@@ -116,14 +115,13 @@ const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s6 },
   block: { alignItems: 'center', gap: space.s3 },
   text: { textAlign: 'center' },
-  scene: { flex: 1, backgroundColor: nightScene.sessionSky },
+  scene: { flex: 1 },
   video: { position: 'absolute', bottom: 0, left: 0 },
   seam: {
     position: 'absolute',
     left: 0,
     right: 0,
     height: space.s6,
-    backgroundImage: `linear-gradient(to bottom, ${nightScene.sessionSky}, ${invisible(nightScene.sessionSky)})`,
   },
   icon: { position: 'absolute' },
   sceneText: { position: 'absolute', left: space.s6, right: space.s6, alignItems: 'center', gap: space.s1 },
