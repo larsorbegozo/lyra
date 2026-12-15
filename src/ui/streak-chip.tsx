@@ -22,8 +22,8 @@ interface StreakChipProps {
   onPress: () => void;
 }
 
-/** The flame's place: 28 of the pack's 32dp, between 0.8 (too small) and 1 (too big) by Lars's eye (15 Dec 2026). */
-const FLAME_DP = 28;
+/** The flame's place: 24 of the pack's 32dp, settled by Lars's eye (15 Dec 2026). */
+const FLAME_DP = 24;
 /** Today does not count yet; the label says so in words too. */
 const UNLIT_OPACITY = 0.4;
 
