@@ -145,7 +145,7 @@ function Heading({ title, lines }: { title: string; lines: string[] }) {
         {title}
       </ThemedText>
       {lines.map((line, index) => (
-        <ThemedText key={line} variant="body" color="textMuted" style={[styles.centered, index > 0 && styles.paragraph]}>
+        <ThemedText key={line} variant="body" color="textMuted" style={[styles.line, index > 0 && styles.paragraph]}>
           {line}
         </ThemedText>
       ))}
@@ -267,6 +267,8 @@ const styles = StyleSheet.create({
   column: { alignItems: 'center', gap: space.s5 },
   heading: { alignItems: 'center', gap: space.s2 },
   centered: { textAlign: 'center' },
+  // As narrow as the drawing's lines, a little wider than Lyra.
+  line: { textAlign: 'center', maxWidth: HERO_WIDTH + space.s6 },
   paragraph: { marginTop: space.s3 },
   card: { borderWidth: 1.5, borderRadius: radius.xl },
   steps: { alignSelf: 'stretch', gap: space.s4, paddingVertical: space.s5, paddingHorizontal: space.s7 },
