@@ -70,8 +70,12 @@ describe('the wait between two codes', () => {
 describe('deleting an account', () => {
   it('asks for a confirmation code without creating an account', async () => {
     const test = createTestAuth('ana@example.com');
+    const spy = jest.spyOn(test.auth, 'signInWithOtp');
     expect(await sendDeletionCode(test.auth, 'ana@example.com')).toBeNull();
-    expect(test.mayCreate).toEqual([false]);
+    expect(spy).toHaveBeenCalledWith({
+      email: 'ana@example.com',
+      options: { shouldCreateUser: false, emailRedirectTo: 'lyra://delete-account' },
+    });
   });
 
   it('succeeds when the server deletes the account', async () => {
