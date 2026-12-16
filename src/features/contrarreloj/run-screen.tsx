@@ -127,6 +127,8 @@ export function ContrarrelojRunScreen() {
   const intro = {
     icon: 'timer',
     group: CONTRARRELOJ_SCENE,
+    // The run stands on the same racetrack.
+    overScene: true,
     name: t('contrarreloj.title'),
     subtitle: t('contrarreloj.mode', { format: t(format.title), clock: t(clockLabel[timed]) }),
   };
@@ -171,7 +173,14 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
           </Animated.View>
         </ScrollView>
       ) : (
-      <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
+      // Out of sight under the intro, which is see-through here, and in as it leaves.
+      <Animated.View
+        style={[
+          styles.screen,
+          { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 },
+          { opacity: held ? 0 : 1, transitionProperty: 'opacity', transitionDuration: duration.slow },
+        ]}
+      >
         {(running || phase.kind === 'loading') && (
           <View style={[styles.header, phase.kind !== 'playing' && styles.headerEnd]}>
             <CloseButton
@@ -219,7 +228,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
               </View>
             ))}
         </ScrollView>
-      </View>
+      </Animated.View>
       )}
     </NightScreen>
   );
