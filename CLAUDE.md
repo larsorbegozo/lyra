@@ -30,6 +30,7 @@ Exact versions live in `package.json`; these are the ones that matter when readi
   react-native-keyboard-controller (study sessions follow the keyboard frame by frame; approved by Lars on
   30 November 2026),
   expo-video (the looping background scenes, `src/ui/ambient-video.tsx`; approved by Lars on 13 December 2026),
+  expo-secure-store (the signed-in session, `src/data/session-storage.ts`; approved by Lars on 16 December 2026),
   expo-audio + expo-asset (playback of the clips in word packs; expo-asset is expo-audio's required peer dependency, `src/features/audio`),
   expo-image-picker (choosing a profile photo from the library through the system picker; no camera, no permission;
   approved by Lars on 2 December 2026, `src/features/profile`)
