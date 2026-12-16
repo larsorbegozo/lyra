@@ -714,7 +714,8 @@ ends; offline or failing just leaves the events waiting.
 **Restore (built 25 November 2026).** Before uploading, the same pass reads the account's events it does not have yet:
 pages of 500 ordered by the server's own `received_at` (then `id`), after a cursor per account and server table kept in
 the local `download_cursors` table (finished sessions are restored the same way). The server's clock is used, not the answer's time, so an event another phone uploaded late is
-still read. Each page is stored in one transaction with the cards it changes and the cursor: events are checked
+still read. A trigger stamps `received_at` on insert, whatever the client sent; a new synced table needs that trigger too
+(`tooling/server-received-at.test.ts`). Each page is stored in one transaction with the cards it changes and the cursor: events are checked
 (`parseServerEvent`), inserted if new, marked as uploaded, and each affected word's card is rebuilt by replaying all of that
 word's answers, the phone's own included. Two limits: an event for a word whose pack is not installed on the phone is
 left out, so installing a pack later must reset the cursor (to do with pack downloads); and Home shows the restored
