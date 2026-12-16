@@ -19,7 +19,7 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { CODE_LENGTH, callAccountDeletion, sendDeletionCode, signOut, verifyCode } from './auth-api';
 import type { AuthFailure, DeleteAccountClient } from './auth-api';
-import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
+import { useAuthRequest, useFailureText } from './use-auth-request';
 import { useAuthSession } from './use-auth-session';
 import { useSupabaseClient } from './use-supabase-client';
 
@@ -48,6 +48,7 @@ export function DeleteAccountView({
   const [phoneChoice, setPhoneChoice] = useState<PhoneChoice>('keep');
   const [code, setCode] = useState('');
   const { failure, setFailure, busy, run } = useAuthRequest();
+  const failureText = useFailureText();
   // Once the server has deleted the account there is nothing to confirm again: a retry only finishes this phone.
   const serverDone = useRef(false);
   // The code works once: after it checked out, a retry (the photo could not be removed) must not ask for it again.
@@ -135,10 +136,7 @@ export function DeleteAccountView({
   }
 
   const { email } = session;
-  const error =
-    failure === null
-      ? undefined
-      : t(failure === 'short-code' ? 'account.errors.shortCode' : FAILURE_KEYS[failure], { length: CODE_LENGTH });
+  const error = failure === null ? undefined : failureText(failure);
 
   if (step === 'choose') {
     return (

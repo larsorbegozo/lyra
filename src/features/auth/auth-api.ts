@@ -7,7 +7,15 @@ import type { PhotosClient } from '@/data/supabase-profile-photos';
 export type AuthClient = Pick<SupabaseClient['auth'], 'signInWithOtp' | 'verifyOtp' | 'signOut' | 'onAuthStateChange'>;
 
 /** What went wrong, in the terms the screen explains to the learner. `null` from the calls below means it worked. */
-export type AuthFailure = 'invalid-email' | 'wrong-code' | 'rate-limited' | 'network' | 'server' | 'unknown';
+export type AuthFailure =
+  | 'invalid-email'
+  | 'wrong-code'
+  | 'rate-limited'
+  | 'network'
+  | 'server'
+  | 'unknown'
+  /** A code was sent to this address moments ago; Supabase says how long until it will send another. */
+  | { waitSeconds: number };
 
 /**
  * How many digits the emailed code has. It is a Supabase setting (Authentication > Sign In / Providers > Email > Email
@@ -27,7 +35,9 @@ export function classifyAuthError(error: AuthError, step: Step): AuthFailure {
   // A 500 from signing in is the mail server behind Supabase refusing or failing to send, not something the learner did.
   if (error.status !== undefined && error.status >= 500) return 'server';
   if (error.status === 429 || error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit') {
-    return 'rate-limited';
+    // Only the per-address limit names a wait. If Supabase ever words it differently, this is the general message again.
+    const wait = /after (\d+) seconds?/.exec(error.message);
+    return wait ? { waitSeconds: Number(wait[1]) } : 'rate-limited';
   }
   // An expired code and a wrong one are the same to the learner: ask for a new one.
   if (error.code === 'otp_expired') return 'wrong-code';

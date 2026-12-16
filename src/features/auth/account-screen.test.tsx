@@ -1,4 +1,5 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { AuthApiError } from '@supabase/supabase-js';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { openBrowserAsync } from 'expo-web-browser';
 
 import { renderThemed } from '@/ui/render-themed';
@@ -133,6 +134,18 @@ describe('AccountView', () => {
     await fireEvent.press(screen.getByText('Entrar'));
     expect(screen.getByText('Escribe los 6 dígitos del código.')).toBeTruthy();
     expect(test.verified).toEqual([]);
+  });
+
+  it('counts down the wait for another code, and clears it when it is over', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const test = createTestAuth();
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
+    test.failNext(new AuthApiError('For security purposes, you can only request this after 2 seconds.', 429, 'over_email_send_rate_limit'));
+    await askForCode('ana@example.com');
+    await screen.findByText('Podrás pedir otro código en 2 segundos.');
+    // Real seconds: fake timers break Reanimated's frame callbacks on this screen.
+    await screen.findByText('Podrás pedir otro código en 1 segundo.', {}, { timeout: 2000 });
+    await waitFor(() => expect(screen.queryByText(/Podrás pedir otro código/)).toBeNull(), { timeout: 2000 });
   });
 
   it('explains a missing connection when asking for the code', async () => {
