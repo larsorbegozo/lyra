@@ -23,6 +23,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
+import { useAmbientInView } from './ambient-scope';
 import { fadeStops, rgbOf } from './radial-fade';
 import { mascotArtwork } from './mascot-poses';
 import type { MascotFraming, MascotPose } from './mascot-poses';
@@ -167,6 +168,7 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   const animation = animationOf(framing);
   const art = mascotArtwork(framing);
   const reduceMotion = useReducedMotion();
+  const inView = useAmbientInView();
   const stopped = useFrameWatchdog(!reduceMotion && animation !== null);
 
   const { from, to } = art.segments[pose];
@@ -178,13 +180,13 @@ export function MascotSlot({ size: slot, pose = 'idle', avatar = false }: Mascot
   );
 
   useEffect(() => {
-    if (animation === null || reduceMotion) return;
+    if (animation === null || reduceMotion || !inView) return;
     // A loop's last frame is its first, so it runs `from` to `to - 1` and starts again without showing either twice.
     const last = to - 1;
     playing.set(from);
     playing.set(withRepeat(withTiming(last, { duration: ((last - from) / fps) * 1000, easing: Easing.linear }), -1));
     return () => cancelAnimation(playing);
-  }, [from, to, fps, reduceMotion, animation, playing]);
+  }, [from, to, fps, reduceMotion, inView, animation, playing]);
 
   return (
     <Canvas

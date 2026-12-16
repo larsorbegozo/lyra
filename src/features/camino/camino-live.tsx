@@ -1,7 +1,8 @@
 import { Canvas, Circle } from '@shopify/react-native-skia';
 import { useEffect } from 'react';
-import { Easing, useDerivedValue, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { cancelAnimation, Easing, useDerivedValue, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
+import { useAmbientInView } from '@/ui/ambient-scope';
 import { useTheme } from '@/ui/theme';
 
 import { ABOVE, BELOW, NODE } from './camino-geometry';
@@ -13,10 +14,15 @@ import { ABOVE, BELOW, NODE } from './camino-geometry';
 export function CaminoLive({ cx, cy, width, height, animate }: { cx: number; cy: number; width: number; height: number; animate: boolean }) {
   const { colors } = useTheme();
   const loop = useSharedValue(0);
+  const inView = useAmbientInView();
   useEffect(() => {
-    if (!animate) return;
+    if (!animate || !inView) return;
     loop.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.out(Easing.quad) }), -1, false);
-  }, [animate, loop]);
+    return () => {
+      cancelAnimation(loop);
+      loop.value = 0;
+    };
+  }, [animate, inView, loop]);
   const radius = useDerivedValue(() => NODE / 2 + 4 + (animate ? loop.value * 14 : 0));
   const alpha = useDerivedValue(() => (animate ? 0.75 * (1 - loop.value) : 0.5));
   return (
