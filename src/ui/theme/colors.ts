@@ -155,6 +155,9 @@ export const gamePalette: Palette = {
   sky: '#1D104F',
 };
 
+/** What dims Contrarreloj's racetrack behind text and cards, clear over the track itself. */
+export const raceShade = 'linear-gradient(to bottom, rgba(22, 6, 49, 0.27), rgba(37, 16, 70, 0.4) 65%, rgba(33, 10, 63, 0.4) 81%, rgba(33, 10, 63, 0) 91%)';
+
 /** A raised pixel button: its face's gradient (top to bottom), its edge and the edge of the lip under it. */
 export interface Raised {
   face: readonly [string, string];

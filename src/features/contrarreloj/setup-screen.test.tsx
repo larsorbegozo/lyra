@@ -12,7 +12,8 @@ jest.mock('@/features/startup/database-provider', () => ({ useDatabase: jest.fn(
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
-    router: { push: jest.fn(), back: jest.fn() },
+    router: { push: jest.fn(), back: jest.fn(), dismissTo: jest.fn() },
+    useIsFocused: () => true,
     Stack: { Screen: () => null },
     useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]),
   };
@@ -35,5 +36,16 @@ describe('ContrarrelojSetupScreen', () => {
     const chosen = { format: 'match', clock: 'refill' };
     expect(router.push).toHaveBeenCalledWith({ pathname: '/contrarreloj/run', params: chosen });
     expect(await loadRunChoice(db)).toEqual(chosen);
+  });
+
+  it('sends a learner with too few words to Palabras', async () => {
+    const db = await databaseWithTaughtWords(3);
+    jest.mocked(useDatabase).mockReturnValue({ db, startupMs: 1 });
+    await renderThemed(<ContrarrelojSetupScreen />);
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ir a Palabras' }));
+
+    expect(router.dismissTo).toHaveBeenCalledWith('/words');
+    expect(screen.queryByRole('button', { name: 'Jugar' })).toBeNull();
   });
 });
