@@ -319,7 +319,7 @@ export const nightScene = {
   reviewSky: '#1E104B',
   /** And for Contrarreloj's. */
   contrarrelojSky: '#330C44',
-  /** The flat night under the hero of Inicio and Palabras (assets/Lyra-Palabras/layout/screen.json). */
+  /** The flat night under the hero of Inicio and Palabras (lyra-packs/Lyra-Palabras/layout/screen.json). */
   flatSky: '#241858',
   /** The path's line on Inicio and its lighter edge. */
   route: '#9D5BE0',

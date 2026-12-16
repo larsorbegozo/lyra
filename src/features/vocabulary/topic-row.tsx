@@ -13,7 +13,7 @@ import { ThemedText } from '@/ui/themed-text';
 import { learnedShare } from './palabras';
 import type { GroupTile } from './palabras';
 
-/** Sizes on the pack's grid (assets/Lyra-Palabras/layout/screen.json). */
+/** Sizes on the pack's grid (lyra-packs/Lyra-Palabras/layout/screen.json). */
 const ROW_HEIGHT = 68;
 const ICON = 40;
 const METER_WIDTH = 92;
