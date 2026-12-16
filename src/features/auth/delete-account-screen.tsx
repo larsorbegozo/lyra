@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { erasePhoneProgress, forgetAccountSync } from '@/data/erase-progress';
+import { exclusively } from '@/features/sync/exclusively';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import type { SqlDatabase } from '@/data/sql-database';
 import { removeProfilePhoto } from '@/data/supabase-profile-photos';
@@ -74,13 +75,16 @@ export function DeleteAccountView({
       serverDone.current = true;
     }
     try {
-      await (phoneChoice === 'erase' ? erasePhoneProgress(db) : forgetAccountSync(db));
+      // Signed out before any sync gets a turn, or one would claim the clean phone for the account that is gone.
+      await exclusively(async () => {
+        await (phoneChoice === 'erase' ? erasePhoneProgress(db) : forgetAccountSync(db));
+        await signOut(client.auth);
+      });
       requestReminders();
     } catch (error) {
       console.error('This phone could not be cleaned after deleting the account.', error);
       return 'unknown';
     }
-    await signOut(client.auth);
     return null;
   }
 

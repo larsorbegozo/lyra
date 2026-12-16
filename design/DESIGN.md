@@ -2087,7 +2087,8 @@ checkbox's sentence (from his second drawing, `lyra-packs/Lyra-Auth/Redesign`), 
 - **Signed in:** "Sesión iniciada", the address, a line saying the answers are saved to the account when there
   is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
   waits while offline), "Cerrar sesión" as
-  `secondary`, a note that signing out removes nothing studied on this phone (events and cards stay in SQLite), and
+  `secondary`, a note that signing out saves the progress to the account and takes it off this phone (if it cannot all
+  be saved, the learner stays signed in unless they confirm losing the rest), and
   the same two legal `ghost` buttons, and "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an

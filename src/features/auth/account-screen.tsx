@@ -7,6 +7,8 @@ import { recordTermsAcceptance } from '@/data/terms-acceptance';
 import { IN_PLACE } from '@/features/navigation/screen-motion';
 import { AccountHeader } from '@/features/profile/account-header';
 import { openRestoreWhenWorthShowing } from '@/features/sync/restore-gate';
+import { leaveAccount } from '@/features/sync/leave-account';
+import type { SignOutResult } from '@/features/sync/leave-account';
 import { requestSync } from '@/features/sync/syncer';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -21,8 +23,8 @@ import { TextField } from '@/ui/text-field';
 import { screenGutter, size, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { CODE_LENGTH, looksLikeEmail, sendCode, signOut, verifyCode } from './auth-api';
-import type { AuthClient, AuthFailure } from './auth-api';
+import { CODE_LENGTH, looksLikeEmail, sendCode, verifyCode } from './auth-api';
+import type { AuthClient } from './auth-api';
 import { LegalLinks, TermsSentence } from './legal-links';
 import { MINIMUM_AGE, TERMS_VERSION } from './terms';
 import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
@@ -194,9 +196,25 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
   );
 }
 
-function SignedIn({ auth }: { auth: AuthClient }) {
+/** Signs out, taking the account's progress off the phone; `discardUnsaved` does it even if not all of it was saved. */
+type OnSignOut = (discardUnsaved: boolean) => Promise<SignOutResult>;
+
+function SignedIn({ onSignOut }: { onSignOut: OnSignOut }) {
   const { t } = useTranslation();
-  const [failure, setFailure] = useState<AuthFailure | null>(null);
+  const [result, setResult] = useState<SignOutResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const leave = async (discardUnsaved: boolean) => {
+    if (busy) return;
+    setBusy(true);
+    setResult(null);
+    const outcome = await onSignOut(discardUnsaved).catch((error: unknown): SignOutResult => {
+      console.error('Signing out did not finish.', error);
+      return 'unknown';
+    });
+    setResult(outcome);
+    setBusy(false);
+  };
   return (
     <View style={styles.signedInPage}>
       <Card>
@@ -214,15 +232,22 @@ function SignedIn({ auth }: { auth: AuthClient }) {
       </Card>
       <LegalLinks />
       <View style={styles.signOut}>
-        {failure !== null && (
+        {result !== null && result !== 'signed-out' && (
           <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite" style={styles.centered}>
-            {t(FAILURE_KEYS[failure])}
+            {t(result === 'not-saved' ? 'account.signOutNotSaved' : FAILURE_KEYS[result])}
           </ThemedText>
         )}
-        <Button variant="secondary" label={t('account.signOut')} onPress={() => void signOut(auth).then(setFailure)} />
+        <Button variant="secondary" label={t(busy ? 'account.signingOut' : 'account.signOut')} onPress={() => void leave(false)} />
         <ThemedText variant="caption" color="textMuted" style={styles.centered}>
           {t('account.signOutNote')}
         </ThemedText>
+        {result === 'not-saved' && (
+          <Button
+            variant="ghost"
+            label={t(confirming ? 'account.signOutLoseConfirm' : 'account.signOutLose')}
+            onPress={() => (confirming ? void leave(true) : setConfirming(true))}
+          />
+        )}
       </View>
       <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.delete}>
         <ThemedText variant="bodyStrong" color="wrong" style={styles.centered}>
@@ -234,7 +259,7 @@ function SignedIn({ auth }: { auth: AuthClient }) {
 }
 
 /** What the account screen shows for a given Supabase Auth client. Separate from the screen so tests can pass a fake. */
-export function AccountView({ auth, onAccepted, title }: SignInProps) {
+export function AccountView({ auth, onAccepted, onSignOut, title }: SignInProps & { onSignOut: OnSignOut }) {
   const { t } = useTranslation();
   const session = useAuthSession(auth);
   if (session.status === 'loading') {
@@ -244,7 +269,7 @@ export function AccountView({ auth, onAccepted, title }: SignInProps) {
       </ThemedText>
     );
   }
-  return session.status === 'signedIn' ? <SignedIn auth={auth} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
+  return session.status === 'signedIn' ? <SignedIn onSignOut={onSignOut} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
 }
 
 /**
@@ -268,7 +293,12 @@ export function AccountPanel({ title }: { title?: string }) {
       {t('account.unavailable')}
     </ThemedText>
   ) : (
-    <AccountView auth={client.auth} onAccepted={saveAcceptance} title={title} />
+    <AccountView
+      auth={client.auth}
+      onAccepted={saveAcceptance}
+      onSignOut={(discardUnsaved) => leaveAccount(client, db, { discardUnsaved })}
+      title={title}
+    />
   );
 }
 

@@ -1,3 +1,4 @@
+import { FORGET_OWNER_SQL } from './phone-owner';
 import type { SqlDatabase } from './sql-database';
 import { withWriteTransaction } from './write-transaction';
 
@@ -10,6 +11,7 @@ import { withWriteTransaction } from './write-transaction';
 export function forgetAccountSync(db: SqlDatabase): Promise<void> {
   return withWriteTransaction(db, async () => {
     await db.execAsync(`
+      ${FORGET_OWNER_SQL}
       DELETE FROM event_uploads;
       DELETE FROM download_cursors;
       UPDATE placements SET uploaded_at = NULL;
@@ -21,18 +23,21 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
 
 /**
  * Erases everything the learner did on this phone: every review event, card, finished session, placement and opened part,
- * the name, avatar and photo they chose, what Misiones last showed, and the sync marks. Words and packs stay (they are
- * content), and so does the device id.
+ * the name, avatar and photo they chose, what Misiones last showed, the terms they accepted and the sync marks. Words and
+ * packs stay (they are content), and so does the device id. `keepTermsOf` spares the acceptances of the account that is
+ * about to use the phone.
  *
- * This is the one place the app deletes review events, finished sessions and opened parts, and it is the learner's own request (deleting
- * their account and choosing to erase this phone too). The append-only triggers are dropped and put back in the same
+ * This is the one place the app deletes review events, finished sessions and opened parts, and only when the learner asks
+ * for it: deleting their account and choosing to erase this phone too, signing out, or starting another account on it. The append-only triggers are dropped and put back in the same
  * transaction, so a failure leaves everything as it was, and nothing else can delete a row. The trigger texts must stay the
  * same as in migrations 1, 12, 14 and 15; a test proves deleting is blocked again afterwards.
  */
-export function erasePhoneProgress(db: SqlDatabase): Promise<void> {
+export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null = null): Promise<void> {
   return withWriteTransaction(db, async () => {
+    await db.runAsync('DELETE FROM terms_acceptances WHERE user_id IS NOT ?', [keepTermsOf]);
     await db.execAsync(`
       DROP TRIGGER review_events_no_delete;
+      ${FORGET_OWNER_SQL}
       DELETE FROM event_uploads;
       DELETE FROM download_cursors;
       DELETE FROM cards;

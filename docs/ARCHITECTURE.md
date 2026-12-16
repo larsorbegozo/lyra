@@ -819,3 +819,17 @@ learning loop alone.
 
 NativeWind, PowerSync, PostHog (until testers exist), Next.js, a monorepo, leagues, PvP, iOS release, web release,
 subscriptions.
+
+## One account's progress per phone
+
+What is stored on a phone belongs to one account at a time (decided by Lars, 16 December 2026, after a security review found
+that the next account to sign in received the previous one's answers, name and photo). Each account's progress lives on the
+server, and the tables on the phone are not partitioned by account:
+
+- The first account to sync becomes the owner (`claimPhone`, a key in `local_settings`). Guest progress goes with it.
+- Signing out sends everything first and then erases the phone (`leaveAccount`). If it cannot all be sent, the learner
+  stays signed in unless they confirm losing the rest.
+- Another account signing in on an owned phone (the owner's session ended without signing out) syncs nothing, and
+  `OtherAccountGate` asks: sign out, or erase and continue.
+- Sync passes and account changes run one at a time (`exclusively`), and each request of a pass is bound to the account
+  that started it (`onlyAs`).

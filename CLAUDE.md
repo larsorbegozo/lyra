@@ -72,8 +72,10 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
 
 ### Learning and data
 - **Review events are append-only.** Every answer is stored as an immutable `review_events` row and is never updated or
-  deleted by the app. The one exception is the learner deleting their account and choosing to erase this phone too
-  (`erasePhoneProgress` in `src/data/erase-progress.ts`). Card state (FSRS), XP, accuracy, the daily goal and every stat are derived from events. If a derived value
+  deleted by the app. The one exception is erasing the phone at the learner's request (`erasePhoneProgress` in
+  `src/data/erase-progress.ts`): deleting their account and choosing to erase this phone too, signing out (only after
+  everything was uploaded, or after they confirm losing what was not), or starting their account on a phone that holds
+  another account's progress (decided by Lars, 16 December 2026). Card state (FSRS), XP, accuracy, the daily goal and every stat are derived from events. If a derived value
   is cached for speed, it can always be rebuilt from events and is never the source of truth.
 - The **streak** counts days with a finished session. Events cannot say a session finished, so each one is recorded in
   the append-only `study_sessions` table (same rules and same one exception as `review_events`), and the streak is
