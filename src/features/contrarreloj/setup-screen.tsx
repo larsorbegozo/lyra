@@ -71,10 +71,15 @@ export function ContrarrelojSetupScreen() {
   return (
     <NightScreen seed="contrarreloj" look="race">
       <Stack.Screen options={{ headerShown: false }} />
+      {/* First, so a screen reader meets it first; over the content by its z-index. */}
+      <CloseButton
+        label={t('contrarreloj.back')}
+        onPress={() => router.back()}
+        style={[styles.close, { top: insets.top + space.s2 }]}
+      />
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          data?.playable === false && styles.locked,
           { paddingTop: insets.top + space.s2, paddingBottom: insets.bottom + space.s6 },
         ]}
       >
@@ -102,11 +107,6 @@ export function ContrarrelojSetupScreen() {
           </>
         )}
       </ScrollView>
-      <CloseButton
-        label={t('contrarreloj.back')}
-        onPress={() => router.back()}
-        style={[styles.close, { top: insets.top + space.s2 }]}
-      />
     </NightScreen>
   );
 }
@@ -127,7 +127,7 @@ function Locked() {
   const { t } = useTranslation();
   const { radius, raised } = useTheme();
   return (
-    <>
+    <View style={styles.locked}>
       <MotionSprite {...LYRA_ART.reading} width={LYRA_SIZE} style={styles.lyra} />
       <View style={[styles.notice, { borderRadius: radius.lg }, raised?.panel]}>
         <ThemedText variant="heading" accessibilityRole="header" style={styles.centered}>
@@ -140,7 +140,7 @@ function Locked() {
           <Button variant="primary" label={t('contrarreloj.lockedAction')} onPress={() => router.dismissTo('/words')} />
         </View>
       </View>
-    </>
+    </View>
   );
 }
 
@@ -150,10 +150,10 @@ const LYRA_SIZE = 188;
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter },
-  locked: { justifyContent: 'center', gap: space.s0 },
+  locked: { flexGrow: 1, justifyContent: 'center' },
   head: { alignItems: 'center', gap: space.s1 },
   centered: { textAlign: 'center' },
-  close: { position: 'absolute', end: space.s2 },
+  close: { position: 'absolute', end: space.s2, zIndex: 1 },
   mark: { width: space.s5, height: space.s5 },
   lyra: { alignSelf: 'center' },
   notice: { gap: space.s2, padding: space.s5 },

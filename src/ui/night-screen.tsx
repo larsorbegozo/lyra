@@ -29,9 +29,11 @@ interface NightScreenProps {
   children: ReactNode;
 }
 
-const SCENE = { width: 390, height: 844 };
-
-const RACE = { source: race, poster: raceStill };
+/** The looks that stand on a looping scene: its art, its height for its width, and the sky above it on a taller screen. */
+const SCENES = {
+  game: { source: scene, poster: sceneStill, ratio: 844 / 390, sky: null },
+  race: { source: race, poster: raceStill, ratio: 16 / 9, sky: nightScene.contrarrelojSky },
+};
 
 const skyFade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
 
@@ -60,22 +62,20 @@ interface SkyProps {
 function Sky({ seed, fadeIn, look, children }: SkyProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
-  const race = look === 'race';
+  const backdrop = look === 'game' || look === 'race' ? SCENES[look] : null;
   const results = look === 'results';
   // A screen covered by another stays mounted, so the light status bar is only asked for while this one is in view.
   const focused = useIsFocused();
   return (
     <View style={styles.screen}>
       {focused && <StatusBar style="light" />}
-      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: race ? nightScene.contrarrelojSky : results ? resultsSky.top : colors.sky }, results && styles.dusk]}>
-        {race ? (
+      <Animated.View entering={fadeIn ? skyFade : undefined} style={[styles.sky, { backgroundColor: results ? resultsSky.top : (backdrop?.sky ?? colors.sky) }, results && styles.dusk]}>
+        {backdrop !== null ? (
           <>
-            <AmbientVideo source={RACE.source} poster={RACE.poster} style={[styles.race, { width, height: (width * 16) / 9 }]} />
-            <View style={styles.shade} />
+            {/* As wide as the screen and standing on its bottom edge. */}
+            <AmbientVideo source={backdrop.source} poster={backdrop.poster} style={[styles.scene, look === 'game' && styles.dimmed, { width, height: width * backdrop.ratio }]} />
+            {look === 'race' && <View style={styles.shade} />}
           </>
-        ) : look === 'game' ? (
-          // As wide as the screen and standing on its bottom edge; a taller screen has more plain sky above it.
-          <AmbientVideo source={scene} poster={sceneStill} style={[styles.scene, { width, height: (width * SCENE.height) / SCENE.width }]} />
         ) : results ? (
           <ResultsForest />
         ) : (
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
   dusk: { experimental_backgroundImage: resultsSky.gradient },
   screen: { flex: 1 },
   sky: StyleSheet.absoluteFill,
-  race: { position: 'absolute', bottom: 0 },
   shade: { ...StyleSheet.absoluteFill, experimental_backgroundImage: raceShade },
+  scene: { position: 'absolute', bottom: 0 },
   // Dimmed into the night behind it, so what the game asks stands clear of its clouds, stars and hills.
-  scene: { position: 'absolute', bottom: 0, opacity: 0.45 },
+  dimmed: { opacity: 0.45 },
 });
