@@ -40,6 +40,8 @@ export const duration = {
   countStep: 700,
   /** How long "¡Ya!" stands before a run's clock starts. */
   countGo: 500,
+  /** How long a run's score takes to count up on its results. */
+  countUp: 800,
   answerRight: 300,
   answerWrong: 800,
   /** Home (§14): how long Lyra celebrates after a session before she settles and says something new. */

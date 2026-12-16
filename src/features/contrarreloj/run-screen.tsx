@@ -158,7 +158,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
   if (phase.kind === 'results') {
     return (
       // Its own key, so the results' sky fades in over the game's.
-      <NightScreen key="results" seed="contrarreloj" fadeIn>
+      <NightScreen key="results" seed="contrarreloj" look="race" fadeIn>
         {screenOptions}
         <ScrollView
           contentContainerStyle={[

@@ -17,7 +17,7 @@ import { usePop } from '@/ui/use-pop';
 import { WeekPanel } from '@/ui/week-panel';
 
 import type { DayResult } from './day-result';
-import { ownLine } from './streak-block';
+import { ownLine } from './streak-line';
 
 const FLAME_SIZE = 48;
 /** How long the day before shows before today's count pops in. */
