@@ -58,21 +58,23 @@ export const sendDeletionCode = (auth: AuthClient, email: string) => emailCode(a
  * The part of the Supabase client that deleting an account uses: sign-in with a code, the server function, and the
  * storage that holds the account's photo (which the server function cannot remove).
  */
+/** The server's side of deleting an account: asking to, checking that it may happen, and doing it. */
+export type DeletionFunction = 'request_account_deletion' | 'check_account_deletion' | 'delete_my_account';
+
 export interface DeleteAccountClient extends PhotosClient {
   auth: AuthClient;
-  rpc(fn: 'delete_my_account'): PromiseLike<{ error: { code: string; message: string } | null; status: number }>;
+  rpc(fn: DeletionFunction): PromiseLike<{ error: { code: string; message: string } | null; status: number }>;
 }
 
 /**
- * Deletes the signed-in learner's account and every answer stored for it on the server. The server accepts it only for a
- * sign-in with an emailed code from the last 5 minutes, so the code has to be checked just before. Nothing on this phone
- * changes here.
+ * Calls one step of deleting the signed-in learner's account. The server only checks or deletes for a sign-in with an
+ * emailed code that is recent (5 minutes) and came after `request_account_deletion`. Nothing on this phone changes here.
  */
-export async function deleteAccountOnServer(client: DeleteAccountClient): Promise<AuthFailure | null> {
-  const { error, status } = await client.rpc('delete_my_account');
+export async function callAccountDeletion(client: DeleteAccountClient, fn: DeletionFunction): Promise<AuthFailure | null> {
+  const { error, status } = await client.rpc(fn);
   if (!error) return null;
-  console.warn(`Account deletion failed (status ${status}, code ${error.code}): ${error.message}`);
-  // 42501: the sign-in is too old, which the learner fixes with a new code, like a wrong one.
+  console.warn(`${fn} failed (status ${status}, code ${error.code}): ${error.message}`);
+  // 42501: the sign-in is too old or older than the request, which the learner fixes with a new code, like a wrong one.
   if (error.code === '42501') return 'wrong-code';
   // Status 0 means the request never got an answer.
   if (status === 0) return 'network';
