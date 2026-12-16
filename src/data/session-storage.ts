@@ -57,7 +57,12 @@ export function createSessionStorage(secure: SecureItems, legacy: LegacyItems) {
     await secure.setItemAsync(key, `${generation}:${keys.length}`);
     known.set(key, value);
     legacy.removeItem(key);
-    if (previous) await deleteParts(partKeys(key, previous.generation, previous.parts));
+    if (previous) {
+      // The new value is already saved: leftovers of the old one are not a failed save.
+      await deleteParts(partKeys(key, previous.generation, previous.parts)).catch((error: unknown) =>
+        console.warn('Parts of the previous session could not be deleted.', error),
+      );
+    }
   }
 
   return {
