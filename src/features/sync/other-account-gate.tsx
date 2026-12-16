@@ -71,7 +71,7 @@ export function OtherAccountGate() {
   const session = useAuthSession(client?.auth ?? null);
   const found = useOtherAccountFound();
   const { db } = useDatabase();
-  if (client === null || !found || session.status !== 'signedIn') return null;
+  if (client === null || session.status !== 'signedIn' || found !== session.userId) return null;
   return (
     <Modal visible animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => undefined}>
       <OtherAccountView

@@ -67,6 +67,19 @@ describe('leaveAccount', () => {
     expect(await placements(db)).toBe(1);
   });
 
+  it('keeps what was studied while the sign-out was on its way', async () => {
+    const db = await phoneOfA();
+    const { client, signOut } = clientSignedInAs('a');
+    const signOutNow = signOut.getMockImplementation();
+    signOut.mockImplementation(async () => {
+      await db.runAsync('UPDATE placements SET uploaded_at = NULL', []);
+      return signOutNow!();
+    });
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: false }, uploads(db))).toBe('signed-out');
+    expect(await placements(db)).toBe(1);
+    expect(await claimPhone(db, 'b', now)).toBe(false);
+  });
+
   it('removes unsaved progress only when the learner chose to lose it', async () => {
     const db = await phoneOfA();
     const { client } = clientSignedInAs('a');
@@ -97,6 +110,12 @@ describe('leaveAccount', () => {
 });
 
 describe('takeOverPhone', () => {
+  it('erases nothing on a phone that is already theirs', async () => {
+    const db = await phoneOfA();
+    await takeOverPhone(db, 'a');
+    expect(await placements(db)).toBe(1);
+  });
+
   it("erases A's progress so the phone can become B's", async () => {
     const db = await phoneOfA();
     await takeOverPhone(db, 'b');

@@ -26,14 +26,26 @@ describe('claimPhone', () => {
   ])('is free again once %s', async (_name, release) => {
     const db = await emptyDatabase();
     await claimPhone(db, 'a', now);
+    await db.execAsync(`INSERT INTO terms_acceptances (id, user_id, terms_version, accepted_at, uploaded_at)
+      VALUES ('t', 'a', '1', '2026-01-02T10:00:00.000Z', '2026-01-02T10:00:00.000Z')`);
     await release(db);
     expect(await claimPhone(db, 'b', now)).toBe(true);
   });
 
-  it('knows the owner of a phone from before owners were recorded', async () => {
+  it.each([
+    [
+      'downloaded as them',
+      `INSERT INTO download_cursors (user_id, stream, received_at, row_id)
+       VALUES ('a', 'review_events', '2026-01-02T11:00:00.000Z', 'e1')`,
+    ],
+    [
+      'only ever uploaded as them',
+      `INSERT INTO terms_acceptances (id, user_id, terms_version, accepted_at, uploaded_at)
+       VALUES ('t', 'a', '1', '2026-01-02T10:00:00.000Z', '2026-01-02T10:00:00.000Z')`,
+    ],
+  ])('knows the owner of a phone from before owners were recorded, which %s', async (_name, sql) => {
     const db = await emptyDatabase();
-    await db.execAsync(`INSERT INTO download_cursors (user_id, stream, received_at, row_id)
-      VALUES ('a', 'review_events', '2026-01-02T11:00:00.000Z', 'e1')`);
+    await db.execAsync(sql);
     expect(await claimPhone(db, 'b', now)).toBe(false);
     expect(await claimPhone(db, 'a', now)).toBe(true);
   });

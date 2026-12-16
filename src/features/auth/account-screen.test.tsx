@@ -88,6 +88,10 @@ describe('AccountView', () => {
 
     await fireEvent.press(screen.getByText('Cerrar sesión sin guardar'));
     expect(onSignOut).not.toHaveBeenCalledWith('user-1', true);
+    // Trying the safe way again, and failing again, asks for the confirmation again.
+    await fireEvent.press(screen.getByText('Cerrar sesión'));
+    await fireEvent.press(await screen.findByText('Cerrar sesión sin guardar'));
+    expect(onSignOut).not.toHaveBeenCalledWith('user-1', true);
     await fireEvent.press(screen.getByText('Sí, perder lo que no se guardó'));
     expect(onSignOut).toHaveBeenCalledWith('user-1', true);
   });

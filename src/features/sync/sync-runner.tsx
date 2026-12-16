@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { coalesce } from '@/core/background/background-task';
+import { claimPhone } from '@/data/phone-owner';
 import { useAuthSession } from '@/features/auth/use-auth-session';
 import { useSupabaseClient } from '@/features/auth/use-supabase-client';
 import { useDatabase } from '@/features/startup/database-provider';
@@ -35,7 +36,10 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
         exclusively(async () => {
           syncProgress.begin();
           try {
-            setOtherAccountFound(!(await pass()));
+            // Settled before anything that needs the network, so a phone just taken over is not left behind the question.
+            const owns = await claimPhone(db, userId, new Date());
+            setOtherAccountFound(owns ? null : userId);
+            if (owns) await pass();
             syncProgress.finish();
           } catch (error) {
             syncProgress.fail(isOfflineError(error));
@@ -56,7 +60,7 @@ function SyncWhileSignedIn({ client }: { client: SupabaseClient }) {
       subscription.remove();
       setSyncRequest(null);
       syncProgress.reset();
-      setOtherAccountFound(false);
+      setOtherAccountFound(null);
     };
   }, [userId, db, client]);
 

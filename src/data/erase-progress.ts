@@ -12,6 +12,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
   return withWriteTransaction(db, async () => {
     await db.execAsync(`
       ${FORGET_OWNER_SQL}
+      DELETE FROM terms_acceptances;
       DELETE FROM event_uploads;
       DELETE FROM download_cursors;
       UPDATE placements SET uploaded_at = NULL;

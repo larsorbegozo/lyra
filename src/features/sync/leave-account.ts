@@ -47,13 +47,16 @@ export function leaveAccount(
     // still reports that it could not tell the server: what counts is whether the session is gone.
     const failure = await signOut(client.auth);
     if (failure !== null && (await client.auth.getSession()).data.session !== null) return failure;
-    if (owns) await erase(db, null);
+    // Asked again: the app stays usable while signing out, and what was answered meanwhile waits here for this account.
+    if (owns && (discardUnsaved || !(await hasUnsavedProgress(db, userId)))) await erase(db, null);
     return 'signed-out';
   });
 }
 
 /** The learner signed in on a phone with another account's progress and chose to start theirs on it. */
 export async function takeOverPhone(db: SqlDatabase, userId: string): Promise<void> {
-  await exclusively(() => erase(db, userId));
+  await exclusively(async () => {
+    if (!(await claimPhone(db, userId, new Date()))) await erase(db, userId);
+  });
   requestSync();
 }

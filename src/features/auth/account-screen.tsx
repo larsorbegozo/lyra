@@ -208,6 +208,7 @@ function SignedIn({ userId, onSignOut }: { userId: string; onSignOut: OnSignOut 
     if (busy) return;
     setBusy(true);
     setResult(null);
+    setConfirming(false);
     const outcome = await onSignOut(userId, discardUnsaved).catch((error: unknown): SignOutResult => {
       console.error('Signing out did not finish.', error);
       return 'unknown';
