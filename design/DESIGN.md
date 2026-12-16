@@ -1541,12 +1541,25 @@ tile it is left out until a word is taught; with fewer than 10 taught words (wor
 current pack) it is muted, its line reads "Aprende 10 palabras para jugar.", and it opens nothing. It keeps the
 plain tile look, with no identity of its own (decided by Lars, 30 November 2026).
 
-**Before a run (`/contrarreloj`).** One screen, two choices and one primary action:
+**Pixel look (Lars's reference, 15 December 2026).** Contrarreloj's screens stand on the racetrack of its session intro
+(`NightScreen`, `look="race"`: the loop as wide as the screen on its bottom edge, `contrarrelojSky` above it, `raceShade`
+over it), in the games' theme. Decided with the reference: the run itself keeps its layout and gets the racetrack behind
+it; the results count the score up from 0 in pixel digits, their cards rise one after another and today's flame lights
+last; the start count is "3, 2, 1, ¡Ya!" in pixel digits; the reference's Lyra `happy` and `celebrating` are used here
+only, the other screens keep theirs. **Built so far:** the setup and its locked state. The run, its count and the results
+are still as described below until their own pull requests.
 
-- **Reloj:** "60 segundos" or "Recarga" (a `SegmentedControl`, §11).
-- **Formato:** "Sí o no", "Elige entre 4" or "Une las parejas", each a row with a one-line description and the personal
-  record for that clock and format ("Récord: 34" in tabular figures, or "Sin récord" before the first run).
-- "Jugar" (`primary`). The last clock and format chosen are remembered on the phone (a local setting, not synced).
+**Before a run (`/contrarreloj`).** The stopwatch (plays once) over the title, the pixel X top right, then two choices and
+one primary action:
+
+- **Reloj:** "60 segundos" (with the clock icon) or "Recarga" (with a bolt glyph) (a `SegmentedControl`, §11), and under it
+  the clock's one line.
+- **Formato:** "Sí o no", "Elige entre 4" or "Une las parejas", each a raised row with a check box, a one-line description
+  and, at its end, the personal record for that clock and format in amber over "Récord" (or a dash over "Sin récord" before
+  the first run). Rows grow with their text.
+- "Jugar" (`primary`), under the rows. The last clock and format chosen are remembered on the phone (a local setting, not synced).
+- **Locked** (fewer than 10 taught words): Lyra reading over a card, "Contrarreloj bloqueado", "Aprende 10 palabras para
+  desbloquear este desafío." and "Ir a Palabras" (`primary`).
 
 **The run.** A night screen like any game (Pixel look of the games), its cards asking under the hourglass, with:
 
@@ -1604,8 +1617,8 @@ haptics follow §7: one "session complete" haptic, and a new record never adds a
 
 **Copy (es, first version, reviewed with the rest before the closed test):** card "Contrarreloj" / "¿Cuántas palabras
 sabes en 60 segundos?" / locked "Aprende 10 palabras para jugar."; setup "Reloj", "60 segundos", "Recarga", "Formato",
-"Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro significados."), "Une las parejas"
-("Palabras con sus traducciones."), "Récord: {{count}}", "Sin récord", "Jugar", for the Recarga clock "Acierta para ganar tiempo. ¿Cuánto aguantas?"; run "Terminar", "Sí", "No";
+"Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro opciones."), "Une las parejas"
+("Cada palabra con su traducción."), "Récord: {{count}}", "Sin récord", "Jugar", for the Recarga clock "Cada acierto te da más tiempo."; run "Terminar", "Sí", "No";
 results "Contrarreloj", "palabras", "Partida sin terminar: no cuenta para el récord ni la racha.", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
 names the formats "Contrarreloj · Sí o no" and so on.
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { PressDown } from './press-down';
@@ -5,8 +6,8 @@ import { invisible, space, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 interface SegmentedControlProps<Value extends string | number> {
-  /** `accessibilityLabel` says more than a short label does, for example "20 respuestas al día". */
-  options: readonly { value: Value; label: string; accessibilityLabel?: string }[];
+  /** `accessibilityLabel` says more than a short label does, for example "20 respuestas al día". `leading` is decoration before the label. */
+  options: readonly { value: Value; label: string; accessibilityLabel?: string; leading?: ReactNode }[];
   value: Value;
   onChange: (value: Value) => void;
   /** What a screen reader says for the group, for example "Ítems por sesión". */
@@ -58,6 +59,7 @@ export function SegmentedControl<Value extends string | number>({
               },
             ]}
           >
+            {option.leading}
             <ThemedText variant="label" color={selected ? chosen.text : 'textMuted'} style={styles.label}>
               {option.label}
             </ThemedText>
@@ -72,6 +74,6 @@ const styles = StyleSheet.create({
   track: { flexDirection: 'row', flexWrap: 'wrap', padding: space.s1, gap: space.s1 },
   segment: { flexGrow: 1 },
   // Fills its row's height, so a segment with a two-line label does not leave its neighbours shorter.
-  surface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s3, borderWidth: 2 },
-  label: { textAlign: 'center' },
+  surface: { flexGrow: 1, flexDirection: 'row', gap: space.s2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s3, borderWidth: 2 },
+  label: { textAlign: 'center', flexShrink: 1 },
 });
