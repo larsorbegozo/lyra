@@ -422,7 +422,11 @@
     "signedInTitle": "Sesión iniciada",
     "syncSoon": "Cuando tienes conexión, tus respuestas se guardan en tu cuenta. Inicia sesión en otro teléfono para recuperar tu progreso.",
     "signOut": "Cerrar sesión",
-    "signOutNote": "Tu progreso en este teléfono se conservará.",
+    "signingOut": "Guardando tu progreso…",
+    "signOutNote": "Guardaremos tu progreso en tu cuenta y lo quitaremos de este teléfono. Vuelve cuando inicies sesión.",
+    "signOutNotSaved": "No pudimos guardar todo tu progreso, así que no cerramos tu sesión. Conéctate a internet e inténtalo de nuevo.",
+    "signOutLose": "Cerrar sesión sin guardar",
+    "signOutLoseConfirm": "Sí, perder lo que no se guardó",
     "legalTitle": "Privacidad y condiciones",
     "delete": "Borrar cuenta",
     "acceptTerms": "Tengo {{age}} años o más y acepto los Términos de uso y la Política de privacidad.",
@@ -439,6 +443,14 @@
       "server": "No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "otherAccount": {
+    "title": "Este teléfono tiene el progreso de otra cuenta",
+    "body": "Para no mezclar los dos, puedes cerrar sesión y entrar con esa cuenta, o borrar su progreso de este teléfono y seguir con la tuya.",
+    "takeOver": "Borrar y usar esta cuenta",
+    "confirmBody": "Lo que esa cuenta no haya guardado en internet se perderá para siempre. Lo que ya guardó seguirá en su cuenta.",
+    "confirm": "Borrar definitivamente",
+    "cancel": "Cancelar"
   },
   "deleteAccount": {
     "title": "Borrar mi cuenta",

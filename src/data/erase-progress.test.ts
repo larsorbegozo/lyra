@@ -22,6 +22,8 @@ async function studiedDatabase(): Promise<SqlDatabase> {
         learner_language, uploaded_at)
       VALUES ('s1', '2026-01-02T10:00:00.000Z', '2026-01-02T10:05:00.000Z', '2026-01-02', 1, 'device-a', 'en', 'es',
         '2026-01-02T11:00:00.000Z');
+    INSERT INTO terms_acceptances (id, user_id, terms_version, accepted_at) VALUES
+      ('t1', 'u1', '1', '2026-01-02T10:00:00.000Z'), ('t2', 'u2', '1', '2026-01-03T10:00:00.000Z');
     INSERT INTO device_meta (key, value) VALUES ('device_id', 'device-a');
     INSERT INTO local_settings (key, value, updated_at) VALUES
       ('profile_name', 'Lars', '2026-01-02T10:00:00.000Z'), ('profile_avatar', 'photo', '2026-01-02T10:00:00.000Z'), ('profile_photo', 'AAAA', '2026-01-02T10:00:00.000Z'), ('theme', 'dark', '2026-01-02T10:00:00.000Z'),
@@ -64,6 +66,14 @@ describe('erasePhoneProgress', () => {
     expect(await count(db, 'words')).toBe(1);
     expect(await count(db, 'word_packs')).toBe(1);
     expect(await count(db, 'device_meta')).toBe(1);
+  });
+
+  it('erases the accepted terms, except those of the account about to use the phone', async () => {
+    const db = await studiedDatabase();
+    await erasePhoneProgress(db, 'u2');
+    expect(await db.getAllAsync('SELECT user_id FROM terms_acceptances', [])).toEqual([{ user_id: 'u2' }]);
+    await erasePhoneProgress(db);
+    expect(await count(db, 'terms_acceptances')).toBe(0);
   });
 
   it('erases the name, avatar and photo, and keeps the other choices for this phone', async () => {

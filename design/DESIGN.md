@@ -1930,7 +1930,7 @@ the accessibility rules below stay as they are; only the look changes.
   En aprendizaje, and a row for each. Words not started are not listed.
 - **Cuenta, signed in** (Lars's reference): the learner's own avatar with the gold ring between two clouds, their name
   and address; a card with a green check that says the session is on; "Privacidad y condiciones" with a row per page;
-  Cerrar sesión, with what stays on the phone under it; Borrar cuenta in pink. Signing out and deleting work as before.
+  Cerrar sesión, with what happens to the progress under it; Borrar cuenta in pink.
 - **Prueba de nivel** (Lars's reference): a landscape with the moon and the observatory, its edges melted into the sky;
   "¿Por dónde empezar?"; a card "Cómo funciona" with three steps, each with its picture, naming the language being
   learned; a light lilac "Empezar la prueba" and "Ahora no", which goes back.
@@ -2087,7 +2087,8 @@ checkbox's sentence (from his second drawing, `lyra-packs/Lyra-Auth/Redesign`), 
 - **Signed in:** "Sesión iniciada", the address, a line saying the answers are saved to the account when there
   is a connection and come back when signing in on another phone (all in the background: it never blocks studying and
   waits while offline), "Cerrar sesión" as
-  `secondary`, a note that signing out removes nothing studied on this phone (events and cards stay in SQLite), and
+  `secondary`, a note that signing out saves the progress to the account and takes it off this phone (if it cannot all
+  be saved, the learner stays signed in unless they confirm losing the rest), and
   the same two legal `ghost` buttons, and "Borrar cuenta" as a `ghost` button that opens the deletion flow below.
 - **Errors, in words under the field:** not an address, a code with missing digits, wrong or expired code (asking for a new
   one), too many codes, no connection (the request got no answer), the server failing or being slow (it answered with an

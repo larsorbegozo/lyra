@@ -4,7 +4,11 @@ import { openBrowserAsync } from 'expo-web-browser';
 import { renderThemed } from '@/ui/render-themed';
 
 import { AccountView } from './account-screen';
+import type { SignOutResult } from '@/features/sync/leave-account';
+
 import { createTestAuth, ERRORS } from './test-auth';
+
+jest.mock('@/features/sync/leave-account', () => ({ leaveAccount: jest.fn() }));
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() } }));
 
@@ -12,6 +16,7 @@ jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ 
 
 const ACCEPT = 'Tengo 13 años o más y acepto los Términos de uso y la Política de privacidad.';
 const onAccepted = jest.fn();
+const onSignOut = jest.fn<Promise<SignOutResult>, [string, boolean]>();
 
 beforeEach(() => jest.clearAllMocks());
 
@@ -33,7 +38,7 @@ async function askForCode(address: string) {
 describe('AccountView', () => {
   it('asks for an address and refuses one that is not an address, without spending an email', async () => {
     const { auth, sent } = createTestAuth();
-    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await type('Correo electrónico', 'ana');
     await fireEvent.press(screen.getByText('Enviar código'));
     expect(screen.getByText('Revisa el correo: no parece una dirección válida.')).toBeTruthy();
@@ -42,7 +47,7 @@ describe('AccountView', () => {
 
   it('takes the error away as soon as the address is corrected', async () => {
     const { auth } = createTestAuth();
-    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await type('Correo electrónico', 'ana');
     await fireEvent.press(screen.getByText('Enviar código'));
     expect(screen.getByText('Revisa el correo: no parece una dirección válida.')).toBeTruthy();
@@ -52,7 +57,7 @@ describe('AccountView', () => {
 
   it('signs in with the emailed code, then signs out', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
 
     await askForCode(' ana@example.com ');
     await screen.findByText('Enviamos un código de 6 dígitos a ana@example.com.');
@@ -62,13 +67,38 @@ describe('AccountView', () => {
     await screen.findByText('Sesión iniciada');
     expect(test.verified).toEqual([{ email: 'ana@example.com', token: '123456' }]);
 
+    onSignOut.mockImplementation(async () => {
+      await test.auth.signOut();
+      return 'signed-out';
+    });
     await fireEvent.press(screen.getByText('Cerrar sesión'));
     await screen.findByText('Guardar mi progreso');
+    expect(onSignOut).toHaveBeenCalledWith('user-1', false);
+  });
+
+  it('stays signed in when the progress could not be saved, and loses it only after a confirmation', async () => {
+    const test = createTestAuth('ana@example.com');
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
+    expect(screen.queryByText('Cerrar sesión sin guardar')).toBeNull();
+
+    onSignOut.mockResolvedValue('not-saved');
+    await fireEvent.press(screen.getByText('Cerrar sesión'));
+    await screen.findByText(/No pudimos guardar todo tu progreso/);
+    expect(screen.getByText('Sesión iniciada')).toBeTruthy();
+
+    await fireEvent.press(screen.getByText('Cerrar sesión sin guardar'));
+    expect(onSignOut).not.toHaveBeenCalledWith('user-1', true);
+    // Trying the safe way again, and failing again, asks for the confirmation again.
+    await fireEvent.press(screen.getByText('Cerrar sesión'));
+    await fireEvent.press(await screen.findByText('Cerrar sesión sin guardar'));
+    expect(onSignOut).not.toHaveBeenCalledWith('user-1', true);
+    await fireEvent.press(screen.getByText('Sí, perder lo que no se guardó'));
+    expect(onSignOut).toHaveBeenCalledWith('user-1', true);
   });
 
   it('says why a code did not work and lets the learner try again', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await askForCode('ana@example.com');
     await screen.findByText('Revisa tu correo');
 
@@ -82,7 +112,7 @@ describe('AccountView', () => {
 
   it('sends the code as soon as the sixth digit is typed', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await askForCode('ana@example.com');
     await screen.findByText('Revisa tu correo');
 
@@ -95,7 +125,7 @@ describe('AccountView', () => {
 
   it('checks the code from the button too', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await askForCode('ana@example.com');
     await screen.findByText('Revisa tu correo');
 
@@ -107,7 +137,7 @@ describe('AccountView', () => {
 
   it('explains a missing connection when asking for the code', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     test.failNext(ERRORS.offline);
     await askForCode('ana@example.com');
     await screen.findByText('No hay conexión. Conéctate a internet e inténtalo de nuevo.');
@@ -116,7 +146,7 @@ describe('AccountView', () => {
 
   it('does not blame the connection when the server is the one that failed', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     test.failNext(ERRORS.serverTimeout);
     await askForCode('ana@example.com');
     await screen.findByText('No pudimos enviar el código ahora. Inténtalo de nuevo en un momento.');
@@ -124,7 +154,7 @@ describe('AccountView', () => {
 
   it('makes the learner wait before asking for another code, and lets them change the address', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await askForCode('ana@example.com');
     await screen.findByText('Reenviar código en 60 segundos');
 
@@ -137,7 +167,7 @@ describe('AccountView', () => {
 
   it('asks for no code, so stores no address, until the terms box is ticked', async () => {
     const { auth, sent } = createTestAuth();
-    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await type('Correo electrónico', 'ana@example.com');
     await fireEvent.press(screen.getByText('Enviar código'));
     expect(screen.getByText('Para crear tu cuenta o entrar, marca la casilla.')).toBeTruthy();
@@ -152,7 +182,7 @@ describe('AccountView', () => {
 
   it('reports the acceptance for the account only once the code has worked', async () => {
     const test = createTestAuth();
-    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={test.auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await askForCode('ana@example.com');
     await screen.findByText('Revisa tu correo');
     expect(onAccepted).not.toHaveBeenCalled();
@@ -173,7 +203,7 @@ describe('AccountView', () => {
     ['signed in', 'ana@example.com'],
   ])('opens the published legal pages while %s', async (_state, signedInAs) => {
     const { auth } = createTestAuth(signedInAs);
-    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} />);
+    await renderThemed(<AccountView auth={auth} onAccepted={onAccepted} onSignOut={onSignOut} />);
     await fireEvent.press(screen.getByText('Términos de uso'));
     await fireEvent.press(screen.getByText('Política de privacidad'));
     expect(jest.mocked(openBrowserAsync).mock.calls).toEqual([

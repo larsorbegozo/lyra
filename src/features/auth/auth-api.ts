@@ -91,7 +91,7 @@ export async function verifyCode(auth: AuthClient, email: string, code: string):
   return data.user ? { failure: null, userId: data.user.id } : { failure: 'unknown' };
 }
 
-/** Signs out of this phone only. Nothing the learner studied is removed: events and cards stay in SQLite. */
+/** Signs out of this phone only, and removes nothing by itself. Signing out from Cuenta goes through `leaveAccount`. */
 export async function signOut(auth: AuthClient): Promise<AuthFailure | null> {
   const { error } = await auth.signOut({ scope: 'local' });
   return error ? 'unknown' : null;

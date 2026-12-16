@@ -12,6 +12,7 @@ import { ReminderRunner } from '@/features/reminders/reminder-runner';
 import { DatabaseProvider } from '@/features/startup/database-provider';
 import { holdSplash, useSplashLimit } from '@/features/startup/splash';
 import { SplashIntro } from '@/features/startup/splash-intro';
+import { OtherAccountGate } from '@/features/sync/other-account-gate';
 import { SyncRunner } from '@/features/sync/sync-runner';
 import { fontAssets, invisible, ThemeProvider, useTheme } from '@/ui/theme';
 
@@ -89,6 +90,7 @@ export default function RootLayout() {
             <SyncRunner />
             <ReminderRunner />
             <ThemedStack />
+            <OtherAccountGate />
           </DatabaseProvider>
         </ThemeProvider>
       )}
