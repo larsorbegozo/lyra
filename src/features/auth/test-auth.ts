@@ -2,7 +2,7 @@
 import { AuthApiError, AuthRetryableFetchError } from '@supabase/supabase-js';
 import type { AuthChangeEvent, AuthError, Session } from '@supabase/supabase-js';
 
-import type { AuthClient, DeleteAccountClient } from './auth-api';
+import type { AuthClient, DeleteAccountClient, DeletionFunction } from './auth-api';
 
 export const ERRORS = {
   expired: new AuthApiError('Token has expired or is invalid', 403, 'otp_expired'),
@@ -34,6 +34,8 @@ export interface TestAuth {
   auth: AuthClient;
   /** The same auth plus the server function that deletes the account. */
   client: DeleteAccountClient;
+  /** The server functions called and the codes sent, in order. */
+  calls: string[];
   /** How many times the server was asked to delete the account. */
   deletions: () => number;
   /** The photos asked to be removed, in order. */
@@ -41,7 +43,7 @@ export interface TestAuth {
   /** The next photo removal fails like this. */
   failNextPhotoRemoval: (message: string) => void;
   /** The next deletion fails like this (a Postgres error code, and the HTTP status). */
-  failNextDeletion: (error: { code: string; message: string }, status: number) => void;
+  failNextDeletion: (error: { code: string; message: string }, status: number, fn?: DeletionFunction) => void;
   /** The addresses a code was asked for, in order. */
   sent: string[];
   /** For each code asked, whether it could have created an account (false when it only confirms an existing one). */
@@ -57,6 +59,7 @@ type Listener = (event: AuthChangeEvent, session: Session | null) => void;
 export function createTestAuth(signedInAs?: string): TestAuth {
   const listeners = new Set<Listener>();
   const sent: string[] = [];
+  const calls: string[] = [];
   const mayCreate: boolean[] = [];
   const verified: { email: string; token: string }[] = [];
   let next: AuthError | null = null;
@@ -66,13 +69,14 @@ export function createTestAuth(signedInAs?: string): TestAuth {
     return error;
   };
   let deletions = 0;
-  let deletionFailure: { error: { code: string; message: string }; status: number } | null = null;
+  let deletionFailure: { error: { code: string; message: string }; status: number; fn: DeletionFunction } | null = null;
   const emit: Listener = (event, session) => listeners.forEach((listener) => listener(event, session));
 
   const auth: AuthClient = {
     signInWithOtp: async (credentials) => {
       if ('email' in credentials) {
         sent.push(credentials.email);
+        calls.push('send code');
         mayCreate.push(credentials.options?.shouldCreateUser ?? true);
       }
       const error = takeFailure();
@@ -117,20 +121,23 @@ export function createTestAuth(signedInAs?: string): TestAuth {
         },
       }),
     },
-    rpc: async () => {
-      deletions += 1;
+    rpc: async (fn) => {
+      calls.push(fn);
+      if (fn === 'delete_my_account') deletions += 1;
+      if (deletionFailure?.fn !== fn) return { error: null, status: 204 };
       const failure = deletionFailure;
       deletionFailure = null;
-      return failure ?? { error: null, status: 204 };
+      return failure;
     },
   };
   return {
     auth,
     client,
+    calls,
     deletions: () => deletions,
     removedPhotos,
     failNextPhotoRemoval: (message) => (photoFailure = message),
-    failNextDeletion: (error, status) => (deletionFailure = { error, status }),
+    failNextDeletion: (error, status, fn = 'delete_my_account') => (deletionFailure = { error, status, fn }),
     sent,
     mayCreate,
     verified,

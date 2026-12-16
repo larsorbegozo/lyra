@@ -47,6 +47,39 @@ describe('DeleteAccountView', () => {
     expect(test.deletions()).toBe(0);
   });
 
+  it('tells the server it is asking to delete before the code is sent', async () => {
+    const test = createTestAuth('ana@example.com');
+    await openCodeStep(test, await studiedDatabase());
+    expect(test.calls).toEqual(['request_account_deletion', 'send code']);
+  });
+
+  it('sends no code when the request could not be recorded', async () => {
+    const test = createTestAuth('ana@example.com');
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    test.failNextDeletion({ code: '', message: 'Failed to fetch' }, 0, 'request_account_deletion');
+    await renderThemed(<DeleteAccountView client={test.client} db={await studiedDatabase()} onFinished={jest.fn()} />);
+    await fireEvent.press(await screen.findByText('Enviar código'));
+    await screen.findByText('No hay conexión. Conéctate a internet e inténtalo de nuevo.');
+    expect(test.sent).toEqual([]);
+  });
+
+  it('keeps the photo and the account when the server would refuse, and checks a new code next time', async () => {
+    const test = createTestAuth('ana@example.com');
+    await openCodeStep(test, await studiedDatabase());
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    test.failNextDeletion({ code: '42501', message: 'ask for a deletion code' }, 403, 'check_account_deletion');
+    await fireEvent.changeText(screen.getByLabelText('Código'), '123456');
+    await fireEvent.press(screen.getByText('Borrar cuenta'));
+    await screen.findByText('El código no es correcto o ya venció. Pide uno nuevo.');
+    expect(test.removedPhotos).toEqual([]);
+    expect(test.deletions()).toBe(0);
+
+    await fireEvent.changeText(screen.getByLabelText('Código'), '654321');
+    await fireEvent.press(screen.getByText('Borrar cuenta'));
+    await screen.findByText('Cuenta borrada');
+    expect(test.verified.map((attempt) => attempt.token)).toEqual(['123456', '654321']);
+  });
+
   it('does not delete when the sixth digit is typed, only when the button is pressed', async () => {
     const test = createTestAuth('ana@example.com');
     await openCodeStep(test, await studiedDatabase());

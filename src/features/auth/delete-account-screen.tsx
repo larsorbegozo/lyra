@@ -16,7 +16,7 @@ import { ProfilePage } from '@/ui/profile-page';
 import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { CODE_LENGTH, deleteAccountOnServer, sendDeletionCode, signOut, verifyCode } from './auth-api';
+import { CODE_LENGTH, callAccountDeletion, sendDeletionCode, signOut, verifyCode } from './auth-api';
 import type { AuthFailure, DeleteAccountClient } from './auth-api';
 import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
 import { useAuthSession } from './use-auth-session';
@@ -52,6 +52,19 @@ export function DeleteAccountView({
   // The code works once: after it checked out, a retry (the photo could not be removed) must not ask for it again.
   const confirmedUser = useRef<string | null>(null);
 
+  function afterRefusal(failure: AuthFailure): AuthFailure {
+    // The code is no longer good enough, so the next try has to check a new one.
+    if (failure === 'wrong-code') {
+      confirmedUser.current = null;
+      setCode('');
+    }
+    return failure;
+  }
+
+  // Recorded before the code is sent: the server only accepts a code that came after it.
+  const askForCode = async (email: string) =>
+    (await callAccountDeletion(client, 'request_account_deletion')) ?? sendDeletionCode(client.auth, email);
+
   async function deleteEverything(email: string, digits: string): Promise<AuthFailure | null> {
     if (!serverDone.current) {
       if (confirmedUser.current === null) {
@@ -62,6 +75,9 @@ export function DeleteAccountView({
         }
         confirmedUser.current = checked.userId;
       }
+      // Asked first, so a deletion the server would refuse does not cost the learner their photo.
+      const refused = await callAccountDeletion(client, 'check_account_deletion');
+      if (refused !== null) return afterRefusal(refused);
       // The photo is a file the account's deletion cannot remove, so it goes first; if it fails, pressing again retries.
       try {
         await removeProfilePhoto(client, confirmedUser.current);
@@ -69,8 +85,8 @@ export function DeleteAccountView({
         console.warn('The photo could not be removed, so the account was not deleted.', error);
         return 'unknown';
       }
-      const deleted = await deleteAccountOnServer(client);
-      if (deleted !== null) return deleted;
+      const deleted = await callAccountDeletion(client, 'delete_my_account');
+      if (deleted !== null) return afterRefusal(deleted);
       serverDone.current = true;
     }
     try {
@@ -149,7 +165,7 @@ export function DeleteAccountView({
           label={busy ? t('deleteAccount.sending') : t('deleteAccount.sendCode')}
           onPress={() =>
             void run(
-              () => sendDeletionCode(client.auth, email),
+              () => askForCode(email),
               () => setStep('code'),
             )
           }

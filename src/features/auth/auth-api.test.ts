@@ -1,6 +1,6 @@
 import {
   classifyAuthError,
-  deleteAccountOnServer,
+  callAccountDeletion,
   looksLikeEmail,
   sendCode,
   sendDeletionCode,
@@ -63,7 +63,7 @@ describe('deleting an account', () => {
 
   it('succeeds when the server deletes the account', async () => {
     const test = createTestAuth('ana@example.com');
-    expect(await deleteAccountOnServer(test.client)).toBeNull();
+    expect(await callAccountDeletion(test.client, 'delete_my_account')).toBeNull();
     expect(test.deletions()).toBe(1);
   });
 
@@ -76,7 +76,7 @@ describe('deleting an account', () => {
     const test = createTestAuth('ana@example.com');
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     test.failNextDeletion(error, status);
-    expect(await deleteAccountOnServer(test.client)).toBe(failure);
+    expect(await callAccountDeletion(test.client, 'delete_my_account')).toBe(failure);
   });
 });
 

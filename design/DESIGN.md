@@ -2171,8 +2171,8 @@ choice chips line up with the gutter. Plain, serious copy (🔒 §8: no jokes in
    cleared; errors reuse Cuenta's wording (wrong or expired code, no connection, server, too many codes).
 3. **Done:** "Cuenta borrada", one line saying what happened to the server and to this phone, and `primary` "Listo".
 
-Order of events: the code is checked, the server deletes the account (the server also insists on a code from the last
-5 minutes), then this phone is cleaned in one transaction, then it signs out. If only the phone cleanup fails, the same
+Order of events: the request is recorded on the server, the code is sent and checked, the server confirms it will delete
+(a code from the last 5 minutes, asked for in order to delete), the photo is removed, the server deletes the account, then this phone is cleaned in one transaction, then it signs out. If only the phone cleanup fails, the same
 button finishes the phone without asking for another code. This step has no `primary`: the `danger` button is the
 action, and "Cancelar" stays `ghost`.
 

@@ -733,8 +733,10 @@ their phones would stop uploading.
 **Account deletion (server side built 25 November 2026; the screen comes next).** The signed-in learner calls the
 `delete_my_account()` Postgres function (`security definer`, executable only by `authenticated`) through the API. It
 deletes the learner's `auth.users` row and the cascade removes their rows (`review_events`, `terms_acceptances`, `placements`, `study_sessions`). An Edge Function is not needed. The
-function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes, so the app asks
-for a fresh code first and a bypassed app still cannot delete an account from an old session. This is the one way events
+function refuses unless the token's `amr` claim shows a sign-in with an emailed code in the last 5 minutes **and** that
+sign-in came after the app recorded that it was asking to delete (`request_account_deletion()`, valid 15 minutes), so an
+ordinary sign-in is never enough. The app calls `check_account_deletion()` before it removes the profile photo, and
+`delete_my_account()` checks again itself. This is the one way events
 leave the server; the app still has no delete policy or privilege on `review_events`.
 
 **On the phone (built 25 November 2026).** The screen (design/DESIGN.md, Borrar cuenta) checks a fresh emailed code, calls
