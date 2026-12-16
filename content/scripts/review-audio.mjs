@@ -1,12 +1,13 @@
 // A local page to listen to every recording of a pack and mark the bad ones. It never touches the app or its data.
 //
 //   npm run review:audio -- en-es          open http://localhost:4321 on this computer
-//   npm run review:audio -- en-es --lan    also reachable from a phone on the same Wi-Fi (the address is printed)
+//   npm run review:audio -- en-es --lan    also reachable from a phone on the same Wi-Fi (open the printed address: it
+//                                          carries a token that changes every run)
 //
 // Marks are written to content/packs/<pack>/audio-review.json as you go, so a review can stop and continue another day.
 // Each mark keeps a hash of the sound it was made on: when generate-audio.py renders a clip so that it sounds different,
 // the page shows it as "changed" until it is heard and marked again.
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
@@ -20,6 +21,7 @@ const MAX_NOTE_LENGTH = 300;
 const args = process.argv.slice(2);
 const packName = args.find((arg) => !arg.startsWith('--'));
 const lan = args.includes('--lan');
+const token = randomBytes(16).toString('hex');
 const packsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'packs');
 const packDir = packName === undefined ? undefined : join(packsDir, packName);
 if (packDir === undefined || !/^[a-z0-9-]+$/i.test(packName) || !existsSync(join(packDir, 'pack.json'))) {
@@ -162,8 +164,33 @@ function saveMark(request, response) {
   });
 }
 
+/** Answers a request that may not go on (and the first visit with the token, which trades it for a cookie). */
+function turnedAway(request, response, url) {
+  const { origin, host, cookie } = request.headers;
+  // A browser names the page a POST comes from: another site must not be able to write marks.
+  if (request.method === 'POST' && origin !== undefined && origin !== `http://${host}`) {
+    sendJson(response, 403, { error: 'wrong origin' });
+    return true;
+  }
+  if (!lan) {
+    // A website can point its own domain at 127.0.0.1 (DNS rebinding), and then its Origin and Host agree.
+    if (host === `localhost:${PORT}` || host === `127.0.0.1:${PORT}`) return false;
+    sendJson(response, 403, { error: 'wrong host' });
+    return true;
+  }
+  if (url.searchParams.get('token') === token) {
+    response.writeHead(303, { location: '/', 'set-cookie': `review=${token}; HttpOnly; SameSite=Lax; Path=/` });
+    response.end();
+    return true;
+  }
+  if ((cookie ?? '').split(/;\s*/).includes(`review=${token}`)) return false;
+  sendJson(response, 401, { error: 'open the address printed in the terminal, with its token' });
+  return true;
+}
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
+  if (turnedAway(request, response, url)) return;
   if (request.method === 'GET' && url.pathname === '/') {
     response.writeHead(200, {
       'content-type': 'text/html; charset=utf-8',
@@ -186,11 +213,12 @@ const server = createServer((request, response) => {
 });
 
 server.listen(PORT, lan ? '0.0.0.0' : '127.0.0.1', () => {
-  console.log(`Reviewing ${packName}: http://localhost:${PORT}`);
+  const query = lan ? `/?token=${token}` : '';
+  console.log(`Reviewing ${packName}: http://localhost:${PORT}${query}`);
   if (lan) {
     for (const address of Object.values(networkInterfaces()).flat()) {
       if (address?.family === 'IPv4' && !address.internal)
-        console.log(`On the phone (same Wi-Fi): http://${address.address}:${PORT}`);
+        console.log(`On the phone (same Wi-Fi): http://${address.address}:${PORT}${query}`);
     }
   }
   console.log(`Marks are saved to ${marksPath}. Stop with Ctrl+C.`);
