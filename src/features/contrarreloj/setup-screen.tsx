@@ -9,20 +9,19 @@ import type { TimedClock } from '@/core/contrarreloj';
 import { loadRunChoice, saveRunChoice } from '@/data/settings-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
-import { LYRA_ART } from '@/features/lyra/lyra-art';
 import { Button } from '@/ui/button';
 import { CloseButton } from '@/ui/close-button';
 import { MotionSprite } from '@/ui/motion-sprite';
 import { NightScreen } from '@/ui/night-screen';
 import { SegmentedControl } from '@/ui/segmented-control';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { screenGutter, space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import stopwatchStill from '../../../assets/session-intro/contrarreloj-icon-still.png';
-import stopwatch from '../../../assets/session-intro/contrarreloj-icon.webp';
 import minuteIcon from '../../../assets/words/group/learning.png';
+import { STOPWATCH } from './art';
 import { FormatList } from './format-list';
-import { clockOf, formatOf, MIN_RUN_WORDS, RUN_FORMAT_IDS, RUN_FORMATS } from './formats';
+import { LockedNotice } from './notice';
+import { clockOf, formatOf, RUN_FORMAT_IDS, RUN_FORMATS } from './formats';
 import type { RunFormatId } from './formats';
 import { loadRecords, loadRunWords, runCategory } from './run-data';
 
@@ -84,7 +83,7 @@ export function ContrarrelojSetupScreen() {
         ]}
       >
         {loaded.status === 'failed' && <ThemedText variant="body" style={styles.centered}>{t('study.failed')}</ThemedText>}
-        {data?.playable === false && <Locked />}
+        {data?.playable === false && <LockedNotice />}
         {data?.playable === true && (
           <>
             <View style={styles.head}>
@@ -122,40 +121,12 @@ function ClockMark({ clock }: { clock: TimedClock }) {
   );
 }
 
-/** Too few taught words to play: what it takes, and where to go for them. */
-function Locked() {
-  const { t } = useTranslation();
-  const { radius, raised } = useTheme();
-  return (
-    <View style={styles.locked}>
-      <MotionSprite {...LYRA_ART.reading} width={LYRA_SIZE} style={styles.lyra} />
-      <View style={[styles.notice, { borderRadius: radius.lg }, raised?.panel]}>
-        <ThemedText variant="heading" accessibilityRole="header" style={styles.centered}>
-          {t('contrarreloj.lockedTitle')}
-        </ThemedText>
-        <ThemedText variant="label" color="textMuted" style={styles.centered}>
-          {t('contrarreloj.lockedBody', { total: MIN_RUN_WORDS })}
-        </ThemedText>
-        <View style={styles.noticeAction}>
-          <Button variant="primary" label={t('contrarreloj.lockedAction')} onPress={() => router.dismissTo('/words')} />
-        </View>
-      </View>
-    </View>
-  );
-}
-
-const STOPWATCH = { moving: stopwatch, still: stopwatchStill };
 const STOPWATCH_SIZE = 112;
-const LYRA_SIZE = 188;
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: space.s4, paddingHorizontal: screenGutter },
-  locked: { flexGrow: 1, justifyContent: 'center' },
   head: { alignItems: 'center', gap: space.s1 },
   centered: { textAlign: 'center' },
   close: { position: 'absolute', end: space.s2, zIndex: 1 },
   mark: { width: space.s5, height: space.s5 },
-  lyra: { alignSelf: 'center' },
-  notice: { gap: space.s2, padding: space.s5 },
-  noticeAction: { marginTop: space.s3 },
 });

@@ -38,6 +38,8 @@ export const duration = {
   celebrateMax: 1200,
   /** Contrarreloj (§14): one number of the start count, and how long an answer stays before the next card. */
   countStep: 700,
+  /** How long "¡Ya!" stands before a run's clock starts. */
+  countGo: 500,
   answerRight: 300,
   answerWrong: 800,
   /** Home (§14): how long Lyra celebrates after a session before she settles and says something new. */

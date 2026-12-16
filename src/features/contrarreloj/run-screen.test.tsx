@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { AccessibilityInfo } from 'react-native';
 
-import { listReviewEvents } from '@/data/review-repository';
+import * as reviews from '@/data/review-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { listUnuploadedStudySessions } from '@/data/study-session-repository';
 import { listAllWords } from '@/data/word-repository';
@@ -24,7 +24,7 @@ jest.mock('expo-haptics', () => ({
 let mockFormat: string | undefined;
 let mockClock: string | undefined;
 jest.mock('expo-router', () => ({
-  router: { back: jest.fn() },
+  router: { back: jest.fn(), dismissTo: jest.fn() },
   Stack: { Screen: () => null },
   useIsFocused: () => true,
   useLocalSearchParams: () => ({ format: mockFormat, clock: mockClock }),
@@ -42,7 +42,7 @@ async function open(taught: number): Promise<SqlDatabase> {
   return db;
 }
 
-const runAnswers = async (db: SqlDatabase) => (await listReviewEvents(db)).filter((event) => event.runId !== undefined);
+const runAnswers = async (db: SqlDatabase) => (await reviews.listReviewEvents(db)).filter((event) => event.runId !== undefined);
 const yes = () => screen.getByRole('button', { name: 'Sí' });
 
 /** Waits out the start count. */
@@ -118,9 +118,32 @@ describe('ContrarrelojRunScreen', () => {
 
   it('stays locked with fewer than 10 taught words', async () => {
     await open(9);
-    expect(await screen.findByText('Aprende 10 palabras para jugar.')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Volver' }));
-    expect(router.back).toHaveBeenCalled();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ir a Palabras' }));
+    expect(router.dismissTo).toHaveBeenCalledWith('/words');
+  });
+
+  it('counts 3, 2, 1 and says ¡Ya! before the first card', async () => {
+    await open(12);
+    expect(await screen.findByLabelText('3', {}, { timeout: 5000 })).toBeOnTheScreen();
+    expect(await screen.findByLabelText('¡Ya!', {}, { timeout: 5000 })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Sí' })).toBeNull();
+    await playing();
+    await screen.unmount();
+  });
+
+  it('says so when an answer could not be stored', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    await open(12);
+    await playing();
+    // After the words are taught, which stores unrated answers too.
+    jest.spyOn(reviews, 'saveUnratedAnswer').mockImplementation(async () => {
+      throw new Error('disk full');
+    });
+
+    await fireEvent.press(yes());
+
+    expect(await screen.findByRole('header', { name: 'No se guardó tu última respuesta' })).toBeOnTheScreen();
+    await screen.unmount();
   });
 
   it('says each card to a screen reader as it appears', async () => {
