@@ -1,3 +1,5 @@
+import type { AuthError } from '@supabase/supabase-js';
+
 import {
   classifyAuthError,
   callAccountDeletion,
@@ -51,6 +53,17 @@ describe('the calls', () => {
     const spy = jest.spyOn(auth, 'signOut');
     expect(await signOut(auth)).toBeNull();
     expect(spy).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});
+
+describe('the wait between two codes', () => {
+  it.each([
+    ['For security purposes, you can only request this after 33 seconds.', { waitSeconds: 33 }],
+    ['For security purposes, you can only request this after 1 second.', { waitSeconds: 1 }],
+    ['Email rate limit exceeded', 'rate-limited'],
+  ])('reads %p', (message, failure) => {
+    const error = { name: 'AuthApiError', status: 429, code: 'over_email_send_rate_limit', message } as unknown as AuthError;
+    expect(classifyAuthError(error, 'send')).toEqual(failure);
   });
 });
 

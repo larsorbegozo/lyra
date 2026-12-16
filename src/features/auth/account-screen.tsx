@@ -27,7 +27,7 @@ import { CODE_LENGTH, looksLikeEmail, sendCode, verifyCode } from './auth-api';
 import type { AuthClient } from './auth-api';
 import { LegalLinks, TermsSentence } from './legal-links';
 import { MINIMUM_AGE, TERMS_VERSION } from './terms';
-import { FAILURE_KEYS, useAuthRequest } from './use-auth-request';
+import { useAuthRequest, useFailureText } from './use-auth-request';
 import { SignInScene } from './sign-in-scene';
 import { useAuthSession } from './use-auth-session';
 import { useSupabaseClient } from './use-supabase-client';
@@ -56,6 +56,7 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
   const [accepted, setAccepted] = useState(false);
   const [termsMissing, setTermsMissing] = useState(false);
   const { failure, setFailure, busy, run } = useAuthRequest();
+  const failureText = useFailureText();
   const cooldown = useResendCooldown();
 
   const send = (address: string) =>
@@ -99,7 +100,7 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
     if (digits.length === CODE_LENGTH) submitCode(address, digits);
   };
 
-  const error = failure === null ? undefined : t(FAILURE_KEYS[failure], { length: CODE_LENGTH });
+  const error = failure === null ? undefined : failureText(failure);
 
   if (step.name === 'email') {
     return (
@@ -201,6 +202,7 @@ type OnSignOut = (userId: string, discardUnsaved: boolean) => Promise<SignOutRes
 
 function SignedIn({ userId, onSignOut }: { userId: string; onSignOut: OnSignOut }) {
   const { t } = useTranslation();
+  const failureText = useFailureText();
   const [result, setResult] = useState<SignOutResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -235,7 +237,7 @@ function SignedIn({ userId, onSignOut }: { userId: string; onSignOut: OnSignOut 
       <View style={styles.signOut}>
         {result !== null && result !== 'signed-out' && (
           <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite" style={styles.centered}>
-            {t(result === 'not-saved' ? 'account.signOutNotSaved' : FAILURE_KEYS[result])}
+            {result === 'not-saved' ? t('account.signOutNotSaved') : failureText(result)}
           </ThemedText>
         )}
         <Button variant="secondary" label={t(busy ? 'account.signingOut' : 'account.signOut')} onPress={() => void leave(false)} />
