@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
 
@@ -54,7 +55,7 @@ export function WeekStrip({ days, today, lightAfterMs }: WeekStripProps) {
 }
 
 /** Grows from nothing once its wait is over (already there with reduce motion). */
-function Igniting({ afterMs, children }: { afterMs: number; children: React.ReactNode }) {
+function Igniting({ afterMs, children }: { afterMs: number; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
   const scale = useSharedValue(reduceMotion ? 1 : 0);
   useEffect(() => {

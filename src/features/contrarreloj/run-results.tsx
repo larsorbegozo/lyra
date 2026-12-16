@@ -38,9 +38,11 @@ function useCountUp(value: number): number {
   return Math.round((value * step) / COUNT_STEPS);
 }
 
-/** What comes in after the score has counted up, each a moment after the one before. */
+/** When the thing at `order` comes in: after the score has counted up, each a moment after the one before. */
+const arrivalMs = (order: number) => duration.countUp + order * STAGGER_MS;
+
 function Arriving({ order, children }: { order: number; children: ReactNode }) {
-  return <Animated.View entering={FadeInDown.delay(duration.countUp + order * STAGGER_MS).duration(duration.base)}>{children}</Animated.View>;
+  return <Animated.View entering={FadeInDown.delay(arrivalMs(order)).duration(duration.base)}>{children}</Animated.View>;
 }
 
 function Panel({ children, label }: { children: ReactNode; label?: string }) {
@@ -52,12 +54,16 @@ function Panel({ children, label }: { children: ReactNode; label?: string }) {
   );
 }
 
+/** Never claimed when the old record could not be read. */
+const beatsRecord = ({ score, previousRecord }: Pick<Results, 'score' | 'previousRecord'>): boolean =>
+  previousRecord !== undefined && score > (previousRecord ?? 0);
+
 /** How the score stands against the record. Nothing when there is nothing to compare or the record could not be read. */
 function RecordBadge({ score, previousRecord }: Pick<Results, 'score' | 'previousRecord'>) {
   const { t, i18n } = useTranslation();
   if (previousRecord === undefined) return null;
   let label: string;
-  if (score > (previousRecord ?? 0)) label = t(previousRecord === null ? 'contrarreloj.firstRecord' : 'contrarreloj.newRecord');
+  if (beatsRecord({ score, previousRecord })) label = t(previousRecord === null ? 'contrarreloj.firstRecord' : 'contrarreloj.newRecord');
   else if (previousRecord !== null) label = t('contrarreloj.yourRecord', { score: new Intl.NumberFormat(i18n.language).format(previousRecord) });
   else return null;
   return (
@@ -119,17 +125,17 @@ function StreakCard({ day: { streak, week }, order }: { day: DayResult; order: n
       <WeekStrip
         // A finished run has just counted its day, so the last counted day is today.
         today={counted.at(-1)?.date}
-        lightAfterMs={duration.countUp + (order + 1) * STAGGER_MS + duration.base}
+        lightAfterMs={arrivalMs(order + 1) + duration.base}
         days={week.map((entry) => ({ key: entry.date, initial: format(entry.date, 'narrow'), status: entry.status, streak: entry.streak }))}
       />
     </Panel>
   );
 }
 
-function artFor({ score, finished, previousRecord, day }: Results) {
-  if (!finished) return LYRA_RESULTS.curious;
-  if (day?.streak.kind === 'milestone') return LYRA_RESULTS.love;
-  if (previousRecord !== undefined && score > (previousRecord ?? 0)) return LYRA_RESULTS.celebrating;
+function artFor(results: Results) {
+  if (!results.finished) return LYRA_RESULTS.curious;
+  if (results.day?.streak.kind === 'milestone') return LYRA_RESULTS.love;
+  if (beatsRecord(results)) return LYRA_RESULTS.celebrating;
   return LYRA_RESULTS.happy;
 }
 
