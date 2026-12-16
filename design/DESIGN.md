@@ -1739,7 +1739,7 @@ one, else on the summary.
 > earlier path and are kept for the group screen and the word list until they are rewritten.
 >
 > **Pixel art (13 December 2026, decided by Lars; in milestones; the hero is built, phone check pending).** Palabras follows
-> the reference in `assets/Lyra-Palabras/` (the pack, not shipped; 428 × 704 grid). (1) Hero: Inicio's mountains and
+> the reference in `lyra-packs/Lyra-Palabras/` (the pack, not shipped; 428 × 704 grid). (1) Hero: Inicio's mountains and
 > constellation, Lyra in her `reading` pose (it brings her meadow, books and lantern), and her speech bubble, shared with
 > Inicio (`src/ui/night-hero.tsx`); a search hides it. (2) The rows sit in Inicio's pixel frame
 > (`src/ui/pixel-panel.tsx`); its header holds the title and a magnifier button that
@@ -2045,7 +2045,7 @@ onboarding, where nobody is coming back yet. Opened from the welcome, it has "¿
 which goes back there; there is no separate sign-up, since one code both creates an
 account and signs in. Cuenta keeps its close button; signed in, it keeps the
 Perfil look. The terms and privacy links sit inside the
-checkbox's sentence (from his second drawing, `assets/Lyra-Auth/Redesign`), an inline-text exception to the 48dp target.
+checkbox's sentence (from his second drawing, `lyra-packs/Lyra-Auth/Redesign`), an inline-text exception to the 48dp target.
 
 - **Signed out, address:** the title, one line saying a code is coming and there are no passwords, a
   `TextField` with a mail icon for the email, a `Checkbox` ("Tengo 13 años o más y acepto los Términos de uso y la Política de
