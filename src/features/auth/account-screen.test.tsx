@@ -16,7 +16,7 @@ jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ 
 
 const ACCEPT = 'Tengo 13 años o más y acepto los Términos de uso y la Política de privacidad.';
 const onAccepted = jest.fn();
-const onSignOut = jest.fn<Promise<SignOutResult>, [boolean]>();
+const onSignOut = jest.fn<Promise<SignOutResult>, [string, boolean]>();
 
 beforeEach(() => jest.clearAllMocks());
 
@@ -73,7 +73,7 @@ describe('AccountView', () => {
     });
     await fireEvent.press(screen.getByText('Cerrar sesión'));
     await screen.findByText('Guardar mi progreso');
-    expect(onSignOut).toHaveBeenCalledWith(false);
+    expect(onSignOut).toHaveBeenCalledWith('user-1', false);
   });
 
   it('stays signed in when the progress could not be saved, and loses it only after a confirmation', async () => {
@@ -87,9 +87,9 @@ describe('AccountView', () => {
     expect(screen.getByText('Sesión iniciada')).toBeTruthy();
 
     await fireEvent.press(screen.getByText('Cerrar sesión sin guardar'));
-    expect(onSignOut).not.toHaveBeenCalledWith(true);
+    expect(onSignOut).not.toHaveBeenCalledWith('user-1', true);
     await fireEvent.press(screen.getByText('Sí, perder lo que no se guardó'));
-    expect(onSignOut).toHaveBeenCalledWith(true);
+    expect(onSignOut).toHaveBeenCalledWith('user-1', true);
   });
 
   it('says why a code did not work and lets the learner try again', async () => {

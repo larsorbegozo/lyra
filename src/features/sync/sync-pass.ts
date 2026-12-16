@@ -29,7 +29,11 @@ import { syncProgress } from './sync-progress';
  */
 export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: string): () => Promise<boolean> {
   // The client sends every request with whoever is signed in at that moment, so each request checks it is still `userId`.
-  const bound = onlyAs(userId, async () => (await client.auth.getSession()).data.session?.user.id ?? null);
+  const bound = onlyAs(userId, async () => {
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    return data.session?.user.id ?? null;
+  });
   const send = bound(sendEventsToSupabase(client));
   const fetchPage = bound(fetchEventsFromSupabase(client));
   const sendTerms = bound(sendTermsToSupabase(client));

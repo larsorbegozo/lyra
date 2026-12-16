@@ -197,9 +197,9 @@ function SignIn({ auth, onAccepted, title }: SignInProps) {
 }
 
 /** Signs out, taking the account's progress off the phone; `discardUnsaved` does it even if not all of it was saved. */
-type OnSignOut = (discardUnsaved: boolean) => Promise<SignOutResult>;
+type OnSignOut = (userId: string, discardUnsaved: boolean) => Promise<SignOutResult>;
 
-function SignedIn({ onSignOut }: { onSignOut: OnSignOut }) {
+function SignedIn({ userId, onSignOut }: { userId: string; onSignOut: OnSignOut }) {
   const { t } = useTranslation();
   const [result, setResult] = useState<SignOutResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -208,7 +208,7 @@ function SignedIn({ onSignOut }: { onSignOut: OnSignOut }) {
     if (busy) return;
     setBusy(true);
     setResult(null);
-    const outcome = await onSignOut(discardUnsaved).catch((error: unknown): SignOutResult => {
+    const outcome = await onSignOut(userId, discardUnsaved).catch((error: unknown): SignOutResult => {
       console.error('Signing out did not finish.', error);
       return 'unknown';
     });
@@ -269,7 +269,7 @@ export function AccountView({ auth, onAccepted, onSignOut, title }: SignInProps 
       </ThemedText>
     );
   }
-  return session.status === 'signedIn' ? <SignedIn onSignOut={onSignOut} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
+  return session.status === 'signedIn' ? <SignedIn userId={session.userId} onSignOut={onSignOut} /> : <SignIn auth={auth} onAccepted={onAccepted} title={title} />;
 }
 
 /**
@@ -296,7 +296,7 @@ export function AccountPanel({ title }: { title?: string }) {
     <AccountView
       auth={client.auth}
       onAccepted={saveAcceptance}
-      onSignOut={(discardUnsaved) => leaveAccount(client, db, { discardUnsaved })}
+      onSignOut={(userId, discardUnsaved) => leaveAccount(client, db, userId, { discardUnsaved })}
       title={title}
     />
   );

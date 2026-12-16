@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { erasePhoneProgress } from '@/data/erase-progress';
-import { hasUnsavedProgress } from '@/data/phone-owner';
+import { claimPhone, hasUnsavedProgress } from '@/data/phone-owner';
 import type { SqlDatabase } from '@/data/sql-database';
 import { signOut } from '@/features/auth/auth-api';
 import type { AuthFailure } from '@/features/auth/auth-api';
@@ -28,25 +28,25 @@ async function erase(db: SqlDatabase, keepTermsOf: string | null): Promise<void>
 export function leaveAccount(
   client: SupabaseClient,
   db: SqlDatabase,
+  userId: string,
   { discardUnsaved }: { discardUnsaved: boolean },
   createPass: typeof createSyncPass = createSyncPass,
 ): Promise<SignOutResult> {
   return exclusively(async () => {
-    const userId = (await client.auth.getSession()).data.session?.user.id;
-    if (userId === undefined) return 'signed-out';
-    let owns = true;
-    if (!discardUnsaved) {
+    const owns = await claimPhone(db, userId, new Date());
+    if (owns && !discardUnsaved) {
       try {
-        owns = await createPass(client, db, userId)();
+        await createPass(client, db, userId)();
       } catch (error) {
         console.warn('Not signing out: the progress could not be saved first.', error);
         return 'not-saved';
       }
-      if (owns && (await hasUnsavedProgress(db, userId))) return 'not-saved';
+      if (await hasUnsavedProgress(db, userId)) return 'not-saved';
     }
-    // Signed out before erasing: if signing out fails, nothing has been removed yet.
+    // Signed out before erasing, so a session that stays keeps its progress. Offline, Supabase removes the session and
+    // still reports that it could not tell the server: what counts is whether the session is gone.
     const failure = await signOut(client.auth);
-    if (failure !== null) return failure;
+    if (failure !== null && (await client.auth.getSession()).data.session !== null) return failure;
     if (owns) await erase(db, null);
     return 'signed-out';
   });

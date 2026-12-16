@@ -12,10 +12,15 @@ jest.mock('./sync-pass', () => ({ createSyncPass: jest.fn() }));
 
 const now = new Date('2026-12-16T10:00:00.000Z');
 
-function clientSignedInAs(userId: string, signOutError: Error | null = null) {
-  const signOut = jest.fn(async () => ({ error: signOutError }));
+/** Like Supabase with `scope: 'local'`: the session goes even when the server cannot be told, unless `keepsSession`. */
+function clientSignedInAs(userId: string, signOutError: Error | null = null, keepsSession = false) {
+  let session: { user: { id: string } } | null = { user: { id: userId } };
+  const signOut = jest.fn(async () => {
+    if (!keepsSession) session = null;
+    return { error: signOutError };
+  });
   const client = {
-    auth: { getSession: async () => ({ data: { session: { user: { id: userId } } } }), signOut },
+    auth: { getSession: async () => ({ data: { session }, error: null }), signOut },
   } as unknown as SupabaseClient;
   return { client, signOut };
 }
@@ -46,7 +51,7 @@ describe('leaveAccount', () => {
   it('saves everything, signs out and leaves nothing of A for B', async () => {
     const db = await phoneOfA();
     const { client } = clientSignedInAs('a');
-    expect(await leaveAccount(client, db, { discardUnsaved: false }, uploads(db))).toBe('signed-out');
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: false }, uploads(db))).toBe('signed-out');
     expect(await placements(db)).toBe(0);
     expect(await claimPhone(db, 'b', now)).toBe(true);
   });
@@ -57,7 +62,7 @@ describe('leaveAccount', () => {
   ])('stays signed in and removes nothing when %s', async (_name, pass) => {
     const db = await phoneOfA();
     const { client, signOut } = clientSignedInAs('a');
-    expect(await leaveAccount(client, db, { discardUnsaved: false }, pass)).toBe('not-saved');
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: false }, pass)).toBe('not-saved');
     expect(signOut).not.toHaveBeenCalled();
     expect(await placements(db)).toBe(1);
   });
@@ -65,22 +70,29 @@ describe('leaveAccount', () => {
   it('removes unsaved progress only when the learner chose to lose it', async () => {
     const db = await phoneOfA();
     const { client } = clientSignedInAs('a');
-    expect(await leaveAccount(client, db, { discardUnsaved: true }, offline)).toBe('signed-out');
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: true }, offline)).toBe('signed-out');
     expect(await placements(db)).toBe(0);
   });
 
   it('removes nothing when signing out itself fails', async () => {
     const db = await phoneOfA();
-    const { client } = clientSignedInAs('a', new Error('boom'));
-    expect(await leaveAccount(client, db, { discardUnsaved: true }, offline)).toBe('unknown');
+    const { client } = clientSignedInAs('a', new Error('boom'), true);
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: true }, offline)).toBe('unknown');
     expect(await placements(db)).toBe(1);
   });
 
-  it("leaves another account's phone as it is", async () => {
+  it.each([false, true])("leaves another account's phone as it is (discardUnsaved: %s)", async (discardUnsaved) => {
     const db = await phoneOfA();
     const { client } = clientSignedInAs('b');
-    expect(await leaveAccount(client, db, { discardUnsaved: false }, () => async () => false)).toBe('signed-out');
+    expect(await leaveAccount(client, db, 'b', { discardUnsaved }, offline)).toBe('signed-out');
     expect(await placements(db)).toBe(1);
+  });
+
+  it('erases when the session is gone even though the server could not be told', async () => {
+    const db = await phoneOfA();
+    const { client } = clientSignedInAs('a', new Error('Network request failed'));
+    expect(await leaveAccount(client, db, 'a', { discardUnsaved: true }, offline)).toBe('signed-out');
+    expect(await placements(db)).toBe(0);
   });
 });
 

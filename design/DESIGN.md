@@ -1930,7 +1930,7 @@ the accessibility rules below stay as they are; only the look changes.
   En aprendizaje, and a row for each. Words not started are not listed.
 - **Cuenta, signed in** (Lars's reference): the learner's own avatar with the gold ring between two clouds, their name
   and address; a card with a green check that says the session is on; "Privacidad y condiciones" with a row per page;
-  Cerrar sesión, with what stays on the phone under it; Borrar cuenta in pink. Signing out and deleting work as before.
+  Cerrar sesión, with what happens to the progress under it; Borrar cuenta in pink.
 - **Prueba de nivel** (Lars's reference): a landscape with the moon and the observatory, its edges melted into the sky;
   "¿Por dónde empezar?"; a card "Cómo funciona" with three steps, each with its picture, naming the language being
   learned; a light lilac "Empezar la prueba" and "Ahora no", which goes back.
