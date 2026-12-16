@@ -70,6 +70,18 @@ function Hud({ children }: { children: ReactNode }) {
   return <View style={[styles.hud, { borderRadius: radius.lg }, raised?.panel]}>{children}</View>;
 }
 
+/** Before the first card: what is being waited for, over the mode about to be played. */
+function Waiting({ mode, children }: { mode: string; children: ReactNode }) {
+  return (
+    <View style={styles.wait}>
+      {children}
+      <ThemedText variant="label" color="textMuted" style={styles.centered}>
+        {mode}
+      </ThemedText>
+    </View>
+  );
+}
+
 /** The start count: each number drops in and pops, then "¡Ya!". With reduce motion it only fades. */
 function Count({ count }: { count: number }) {
   const { t } = useTranslation();
@@ -165,68 +177,55 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
   return (
     <NightScreen seed="contrarreloj" look="race">
       {screenOptions}
-          <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
-            {phase.kind === 'loading' && (
-              <View style={styles.header}>
-                <View style={styles.spring} />
-                <CloseButton label={t('contrarreloj.back')} onPress={() => router.back()} />
-              </View>
-            )}
-            {phase.kind === 'countdown' && (
-              <View style={styles.header}>
-                <View style={styles.spring} />
-                <CloseButton label={t('contrarreloj.finish')} onPress={stop} />
-              </View>
-            )}
+      <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
+        {(running || phase.kind === 'loading') && (
+          <View style={[styles.header, phase.kind !== 'playing' && styles.headerEnd]}>
+            <CloseButton
+              label={t(running ? 'contrarreloj.finish' : 'contrarreloj.back')}
+              onPress={running ? stop : () => router.back()}
+            />
             {phase.kind === 'playing' && (
-              <View style={styles.header}>
-                <CloseButton label={t('contrarreloj.finish')} onPress={stop} />
-                <Hud>
-                  <RunClock endsAtMs={phase.endsAtMs} totalMs={clockRules(timed, format).capMs} change={phase.change} />
-                  <Score score={phase.score} combo={phase.combo} />
-                </Hud>
-              </View>
+              <Hud>
+                <RunClock endsAtMs={phase.endsAtMs} totalMs={clockRules(timed, format).capMs} change={phase.change} />
+                <Score score={phase.score} combo={phase.combo} />
+              </Hud>
             )}
-            <ScrollView contentContainerStyle={styles.content}>
-              {phase.kind === 'loading' && (
-                <View style={styles.wait}>
-                  <MotionSprite {...STOPWATCH} width={STOPWATCH_SIZE} />
-                  <ThemedText variant="heading" style={styles.centered}>
-                    {t('contrarreloj.loading')}
-                  </ThemedText>
-                  <ThemedText variant="label" color="textMuted" style={styles.centered}>
-                    {mode}
-                  </ThemedText>
-                </View>
-              )}
-              {phase.kind === 'countdown' && (
-                <View style={styles.wait}>
-                  <ThemedText variant="title" style={styles.centered}>
-                    {t('contrarreloj.countdown')}
-                  </ThemedText>
-                  <Count count={phase.count} />
-                  <ThemedText variant="label" color="textMuted" style={styles.centered}>
-                    {mode}
-                  </ThemedText>
-                </View>
-              )}
-              {phase.kind === 'playing' && (
-                <Animated.View key={phase.number} entering={cardEnter} style={styles.round}>
-                  {phase.card.render({ onAnswer: answer, onComplete: next })}
-                </Animated.View>
-              )}
-              {phase.kind === 'locked' && <LockedNotice />}
-              {phase.kind === 'failed' &&
-                (phase.unsaved ? (
-                  <UnsavedNotice />
-                ) : (
-                  <View style={styles.message}>
-                    <ThemedText variant="body">{t('study.failed')}</ThemedText>
-                    <Button variant="primary" label={t('study.back')} onPress={() => router.back()} />
-                  </View>
-                ))}
-            </ScrollView>
           </View>
+        )}
+        <ScrollView contentContainerStyle={styles.content}>
+          {phase.kind === 'loading' && (
+            <Waiting mode={mode}>
+              <MotionSprite {...STOPWATCH} width={STOPWATCH_SIZE} />
+              <ThemedText variant="heading" style={styles.centered}>
+                {t('contrarreloj.loading')}
+              </ThemedText>
+            </Waiting>
+          )}
+          {phase.kind === 'countdown' && (
+            <Waiting mode={mode}>
+              <ThemedText variant="title" style={styles.centered}>
+                {t('contrarreloj.countdown')}
+              </ThemedText>
+              <Count count={phase.count} />
+            </Waiting>
+          )}
+          {phase.kind === 'playing' && (
+            <Animated.View key={phase.number} entering={cardEnter} style={styles.round}>
+              {phase.card.render({ onAnswer: answer, onComplete: next })}
+            </Animated.View>
+          )}
+          {phase.kind === 'locked' && <LockedNotice />}
+          {phase.kind === 'failed' &&
+            (phase.unsaved ? (
+              <UnsavedNotice />
+            ) : (
+              <View style={styles.message}>
+                <ThemedText variant="body">{t('study.failed')}</ThemedText>
+                <Button variant="primary" label={t('study.back')} onPress={() => router.back()} />
+              </View>
+            ))}
+        </ScrollView>
+      </View>
     </NightScreen>
   );
 }
@@ -234,7 +233,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.s1, paddingHorizontal: space.s2 },
-  spring: { flex: 1 },
+  headerEnd: { justifyContent: 'flex-end' },
   hud: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingHorizontal: space.s3, paddingVertical: space.s2, marginEnd: space.s2 },
   score: { alignItems: 'flex-end' },
   tally: { flexDirection: 'row', alignItems: 'center', gap: space.s1 },
