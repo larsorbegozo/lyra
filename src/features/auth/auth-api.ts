@@ -43,16 +43,23 @@ function failed(error: AuthError, step: Step): AuthFailure {
   return classifyAuthError(error, step);
 }
 
-async function emailCode(auth: AuthClient, email: string, shouldCreateUser: boolean): Promise<AuthFailure | null> {
-  const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser } });
+type CodeOptions = { shouldCreateUser: boolean; emailRedirectTo?: string };
+
+async function emailCode(auth: AuthClient, email: string, options: CodeOptions): Promise<AuthFailure | null> {
+  const { error } = await auth.signInWithOtp({ email, options });
   return error ? failed(error, 'send') : null;
 }
 
 /** Emails a code. An address Lyra has not seen creates the account (the same code signs both in). */
-export const sendCode = (auth: AuthClient, email: string) => emailCode(auth, email, true);
+export const sendCode = (auth: AuthClient, email: string) => emailCode(auth, email, { shouldCreateUser: true });
 
-/** Emails a code to confirm deleting the account of this address. It never creates an account. */
-export const sendDeletionCode = (auth: AuthClient, email: string) => emailCode(auth, email, false);
+/**
+ * Emails a code to confirm deleting the account of this address. It never creates an account. Nothing opens the address:
+ * it is how the email template (one for every code) knows to word this email as a deletion, so it must equal the one in
+ * the template and be in Supabase's allowed redirect URLs.
+ */
+export const sendDeletionCode = (auth: AuthClient, email: string) =>
+  emailCode(auth, email, { shouldCreateUser: false, emailRedirectTo: 'lyra://delete-account' });
 
 /**
  * The part of the Supabase client that deleting an account uses: sign-in with a code, the server function, and the
