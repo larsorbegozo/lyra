@@ -155,11 +155,11 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
 
   const screenOptions = <Stack.Screen options={{ headerShown: false, gestureEnabled: !running }} />;
 
-  if (phase.kind === 'results') {
-    return (
-      // Its own key, so the results' sky fades in over the game's.
-      <NightScreen key="results" seed="contrarreloj" look="race" fadeIn>
-        {screenOptions}
+  // One night screen for every phase, so the racetrack keeps playing from the count to the results and back.
+  return (
+    <NightScreen seed="contrarreloj" look="race" dim={phase.kind === 'playing'}>
+      {screenOptions}
+      {phase.kind === 'results' ? (
         <ScrollView
           contentContainerStyle={[
             styles.results,
@@ -170,13 +170,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
             <RunResults results={phase} onDone={() => router.back()} onAgain={restart} />
           </Animated.View>
         </ScrollView>
-      </NightScreen>
-    );
-  }
-
-  return (
-    <NightScreen seed="contrarreloj" look="race" dim={phase.kind === 'playing'}>
-      {screenOptions}
+      ) : (
       <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
         {(running || phase.kind === 'loading') && (
           <View style={[styles.header, phase.kind !== 'playing' && styles.headerEnd]}>
@@ -226,6 +220,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
             ))}
         </ScrollView>
       </View>
+      )}
     </NightScreen>
   );
 }
