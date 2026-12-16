@@ -1546,8 +1546,8 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
 over it), in the games' theme. Decided with the reference: the run itself keeps its layout and gets the racetrack behind
 it; the results count the score up from 0 in pixel digits, their cards rise one after another and today's flame lights
 last; the start count is "3, 2, 1, ¡Ya!" in pixel digits; the reference's Lyra `happy` and `celebrating` are used here
-only, the other screens keep theirs. **Built so far:** the setup and its locked state. The run, its count and the results
-are still as described below until their own pull requests.
+only, the other screens keep theirs. **Built so far:** the setup, its locked state, and the run with its count. The results are still as described below until
+their own pull request.
 
 **Before a run (`/contrarreloj`).** The stopwatch (plays once) over the title, the pixel X top right, then two choices and
 one primary action:
@@ -1563,8 +1563,14 @@ one primary action:
 
 **The run.** A night screen like any game (Pixel look of the games), its cards asking under the hourglass, with:
 
-- **A start count** "3, 2, 1" in `wordHero` before the clock starts (each number `springPop`; a `durationFast` fade with reduce
-  motion). The words are planned during it, so the first one appears with no wait.
+- **A start count** "3, 2, 1" in pixel digits (`PixelDigits`) and then "¡Ya!" for `durationCountGo`, before the clock
+  starts, under "Prepárate" and over the mode ("Sí o no · 60 segundos"), with the pixel X top right. Each drops in and pops
+  (`springPop`; a `durationFast` fade with reduce motion). The words are planned during it, so the first one appears with no
+  wait. While the run is still loading ("Otra vez"), the stopwatch stands there with "Preparando la partida…".
+- **The clock and the score** share one raised panel beside the pixel X. The racetrack dims (`raceDim`, a `durationSlow`
+  fade) while the cards are on screen, so they stand clear of it (Lars, 16 December 2026).
+- **An answer that could not be stored** ends the run on Lyra puzzled over a card: "No se guardó tu última respuesta", "Tus
+  respuestas anteriores están guardadas. Vuelve a empezar la partida para continuar." and "Volver".
 - **The clock:** a thin bar across the top that drains on the UI thread, with a timer icon and the seconds left beside
   it in tabular figures, both in amber (`starText`). In the last 10 seconds the seconds grow from `bodyStrong` to `title` and the bar gives one
   soft pulse a second (none with reduce motion). No new color: `correct`, `wrong` and `hint` stay reserved for answers

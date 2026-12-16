@@ -158,6 +158,12 @@ export const gamePalette: Palette = {
 /** What dims Contrarreloj's racetrack behind text and cards, clear over the track itself. */
 export const raceShade = 'linear-gradient(to bottom, rgba(22, 6, 49, 0.27), rgba(37, 16, 70, 0.4) 65%, rgba(33, 10, 63, 0.4) 81%, rgba(33, 10, 63, 0) 91%)';
 
+/** What the racetrack dims under while a run is being played. */
+export const raceDim = 'rgba(16, 4, 34, 0.45)';
+
+/** The big pixel digits: their face from the top, then the two shadows under them. */
+export const pixelDigits = { top: '#FFF6CD', middle: '#FFDF84', bottom: '#FFBF5C', lip: '#BB5A46', shade: '#26072E' } as const;
+
 /** A raised pixel button: its face's gradient (top to bottom), its edge and the edge of the lip under it. */
 export interface Raised {
   face: readonly [string, string];

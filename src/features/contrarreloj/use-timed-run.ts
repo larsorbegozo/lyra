@@ -23,7 +23,7 @@ import type { Card } from './plan-card';
 import { loadRecords, loadRunWords, openRunStore, runCategory } from './run-data';
 import type { RunStore, RunWords } from './run-data';
 
-/** The start count: 3, 2, 1. */
+/** The start count: 3, 2, 1, and then 0, which is "¡Ya!". */
 const COUNT_FROM = 3;
 
 export interface RunResults {
@@ -41,7 +41,8 @@ export interface RunResults {
 export type RunPhase =
   | { kind: 'loading' }
   | { kind: 'locked' }
-  | { kind: 'failed' }
+  /** `unsaved`: what failed was storing an answer. */
+  | { kind: 'failed'; unsaved: boolean }
   | { kind: 'countdown'; count: number }
   | {
       kind: 'playing';
@@ -89,11 +90,13 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
   const [attempt, setAttempt] = useState(0);
   const live = useRef<Live | null>(null);
 
-  const fail = useCallback((error: unknown) => {
+  const failAs = useCallback((unsaved: boolean, error: unknown) => {
     console.error('The timed run could not continue.', error);
     if (live.current !== null) live.current.ended = true;
-    setPhase({ kind: 'failed' });
+    // The first failure is the cause: what was waiting on it fails after it.
+    setPhase((now) => (now.kind === 'failed' ? now : { kind: 'failed', unsaved }));
   }, []);
+  const fail = useCallback((error: unknown) => failAs(false, error), [failAs]);
 
   useEffect(() => {
     let wanted = true;
@@ -196,14 +199,14 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
     const timer = setTimeout(() => {
       const run = live.current;
       if (run === null) return;
-      if (count > 1) {
+      if (count > 0) {
         setPhase({ kind: 'countdown', count: count - 1 });
         return;
       }
       run.startedAt = clock();
       run.endsAtMs = run.startedAt + run.rules.startMs;
       show();
-    }, duration.countStep);
+    }, count === 0 ? duration.countGo : duration.countStep);
     return () => clearTimeout(timer);
   }, [count, show, held]);
 
@@ -235,7 +238,7 @@ export function useTimedRun(db: SqlDatabase, format: RunFormat, timed: TimedCloc
       return;
     }
     run.saving = run.saving.then(() => run.store.submit(given, new Date(now)));
-    run.saving.catch(fail);
+    run.saving.catch((error: unknown) => failAs(true, error));
     if (given.correct) run.score += 1;
     run.combo = given.correct ? run.combo + 1 : 0;
     run.answers += 1;
