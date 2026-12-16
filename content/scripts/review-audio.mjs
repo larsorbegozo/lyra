@@ -172,7 +172,12 @@ function turnedAway(request, response, url) {
     sendJson(response, 403, { error: 'wrong origin' });
     return true;
   }
-  if (!lan) return false;
+  if (!lan) {
+    // A website can point its own domain at 127.0.0.1 (DNS rebinding), and then its Origin and Host agree.
+    if (host === `localhost:${PORT}` || host === `127.0.0.1:${PORT}`) return false;
+    sendJson(response, 403, { error: 'wrong host' });
+    return true;
+  }
   if (url.searchParams.get('token') === token) {
     response.writeHead(303, { location: '/', 'set-cookie': `review=${token}; HttpOnly; SameSite=Lax; Path=/` });
     response.end();
