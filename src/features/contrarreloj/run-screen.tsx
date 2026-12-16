@@ -175,7 +175,7 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
   }
 
   return (
-    <NightScreen seed="contrarreloj" look="race">
+    <NightScreen seed="contrarreloj" look="race" dim={phase.kind === 'playing'}>
       {screenOptions}
       <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
         {(running || phase.kind === 'loading') && (

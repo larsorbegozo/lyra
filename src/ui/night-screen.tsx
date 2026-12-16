@@ -11,7 +11,7 @@ import scene from '../../assets/video/games.mp4';
 import { AmbientVideo } from './ambient-video';
 import { ResultsForest } from './results-forest';
 import { StarField } from './star-field';
-import { duration, nightScene, raceShade, resultsSky, ThemeProvider, useTheme } from './theme';
+import { duration, nightScene, raceDim, raceShade, resultsSky, ThemeProvider, useTheme } from './theme';
 
 interface NightScreenProps {
   /** Seeds the star field, so each night screen has its own sky that never moves between visits. */
@@ -26,6 +26,8 @@ interface NightScreenProps {
    * screens after a session, a violet sky with the forest at the bottom; `race`, Contrarreloj's racetrack in the games' look.
    */
   look?: 'game' | 'results' | 'race';
+  /** The racetrack steps back while a run is being played, fading there and back. */
+  dim?: boolean;
   children: ReactNode;
 }
 
@@ -42,10 +44,10 @@ const skyFade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
  * inside renders with the dark palette, over a still star field, with light status bar content while the screen is the
  * one in view. Children bring no background of their own.
  */
-export function NightScreen({ seed, fadeIn = false, look, children }: NightScreenProps) {
+export function NightScreen({ seed, fadeIn = false, look, dim = false, children }: NightScreenProps) {
   return (
     <ThemeProvider scheme={look === 'race' ? 'game' : (look ?? 'dark')}>
-      <Sky seed={seed} fadeIn={fadeIn} look={look}>
+      <Sky seed={seed} fadeIn={fadeIn} look={look} dim={dim}>
         {children}
       </Sky>
     </ThemeProvider>
@@ -56,10 +58,11 @@ interface SkyProps {
   seed: string;
   fadeIn: boolean;
   look: NightScreenProps['look'];
+  dim: boolean;
   children: ReactNode;
 }
 
-function Sky({ seed, fadeIn, look, children }: SkyProps) {
+function Sky({ seed, fadeIn, look, dim, children }: SkyProps) {
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const backdrop = look === 'game' || look === 'race' ? SCENES[look] : null;
@@ -74,7 +77,14 @@ function Sky({ seed, fadeIn, look, children }: SkyProps) {
           <>
             {/* As wide as the screen and standing on its bottom edge. */}
             <AmbientVideo source={backdrop.source} poster={backdrop.poster} style={[styles.scene, look === 'game' && styles.dimmed, { width, height: width * backdrop.ratio }]} />
-            {look === 'race' && <View style={styles.shade} />}
+            {look === 'race' && (
+              <>
+                <View style={styles.shade} />
+                <Animated.View
+                  style={[styles.sky, { backgroundColor: raceDim, opacity: dim ? 1 : 0, transitionProperty: 'opacity', transitionDuration: duration.slow }]}
+                />
+              </>
+            )}
           </>
         ) : results ? (
           <ResultsForest />
