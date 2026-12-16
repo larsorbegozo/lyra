@@ -25,6 +25,11 @@ export interface SessionIntroInfo {
   number?: string;
   /** A line under the name instead of the part's number (Contrarreloj's mode). */
   subtitle?: string;
+  /**
+   * The screen behind already plays this scene, so the intro draws only its icon and name over it. Two players of one
+   * video, one fading out over the other, paint black on Android.
+   */
+  overScene?: boolean;
 }
 
 const fade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -33,7 +38,7 @@ const fade = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
  * The icon and name shown for a moment before a session of the path (design/DESIGN.md §14, Session intro); a tap goes on
  * at once. A group with a scene shows it, the rest the night sky.
  */
-export function SessionIntro({ icon, group, name, number, subtitle, onDone }: SessionIntroInfo & { onDone: () => void }) {
+export function SessionIntro({ icon, group, name, number, subtitle, overScene = false, onDone }: SessionIntroInfo & { onDone: () => void }) {
   const { t } = useTranslation();
   const part = subtitle ?? (number === undefined ? null : t('group.partShort', { part: number }));
   const scene = sessionScene(group);
@@ -52,7 +57,7 @@ export function SessionIntro({ icon, group, name, number, subtitle, onDone }: Se
   );
   if (scene !== null) {
     return (
-      <Scene scene={scene} label={label} onDone={onDone}>
+      <Scene scene={scene} overScene={overScene} label={label} onDone={onDone}>
         {title}
       </Scene>
     );
@@ -71,13 +76,14 @@ export function SessionIntro({ icon, group, name, number, subtitle, onDone }: Se
 
 interface SceneProps {
   scene: SessionScene;
+  overScene: boolean;
   label: string;
   onDone: () => void;
   children: ReactNode;
 }
 
 /** The scene is 9:16 and stands on the screen's bottom edge, as wide as the screen; a taller screen has more sky above. */
-function Scene({ scene, label, onDone, children }: SceneProps) {
+function Scene({ scene, overScene, label, onDone, children }: SceneProps) {
   const { width, height } = useWindowDimensions();
   const iconSize = scene.iconSize(width);
   const sceneHeight = (width * 16) / 9;
@@ -85,10 +91,14 @@ function Scene({ scene, label, onDone, children }: SceneProps) {
   return (
     <ThemeProvider scheme="game">
       <StatusBar style="light" />
-      <Pressable onPress={onDone} style={[styles.scene, { backgroundColor: scene.sky }]} accessibilityRole="button" accessibilityLabel={label}>
-        <AmbientVideo source={scene.video} poster={scene.poster} style={[styles.video, { width, height: sceneHeight }]} />
-        {/* The video's top row is not quite the sky's colour on every phone, so its edge fades into the sky. */}
-        <View style={[styles.seam, { top, backgroundImage: `linear-gradient(to bottom, ${scene.sky}, ${invisible(scene.sky)})` }]} />
+      <Pressable onPress={onDone} style={[styles.scene, !overScene && { backgroundColor: scene.sky }]} accessibilityRole="button" accessibilityLabel={label}>
+        {!overScene && (
+          <>
+            <AmbientVideo source={scene.video} poster={scene.poster} style={[styles.video, { width, height: sceneHeight }]} />
+            {/* The video's top row is not quite the sky's colour on every phone, so its edge fades into the sky. */}
+            <View style={[styles.seam, { top, backgroundImage: `linear-gradient(to bottom, ${scene.sky}, ${invisible(scene.sky)})` }]} />
+          </>
+        )}
         <MotionSprite
           {...scene.icon}
           width={iconSize}

@@ -1,9 +1,12 @@
+import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
 
 import type { WeekDay } from '@/core/stats';
 
-import { Flame } from './icon';
-import { size, space, useTheme } from './theme';
+import { StreakFlame } from './streak-flame';
+import { size, space, spring, useTheme } from './theme';
 import { ThemedText } from './themed-text';
 
 export interface WeekStripDay {
@@ -11,21 +14,38 @@ export interface WeekStripDay {
   /** The weekday's initial in the interface language. */
   initial: string;
   status: WeekDay['status'];
+  /** Days in a row the streak had reached, which pick the flame. */
+  streak: number;
+}
+
+interface WeekStripProps {
+  days: readonly WeekStripDay[];
+  /** The day whose flame lights up last, and how long it waits. */
+  today: string | undefined;
+  lightAfterMs: number;
 }
 
 /**
  * A week of the streak, a column per day (design/DESIGN.md §11, WeekStrip). Decoration: the block it belongs to says the
  * same in words.
  */
-export function WeekStrip({ days }: { days: readonly WeekStripDay[] }) {
+export function WeekStrip({ days, today, lightAfterMs }: WeekStripProps) {
   return (
     <View style={styles.week} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {days.map((day) => (
         <View key={day.key} style={styles.day}>
           <View style={styles.mark}>
-            <Mark status={day.status} />
+            {day.status !== 'counted' ? (
+              <Dot />
+            ) : day.key === today ? (
+              <Igniting afterMs={lightAfterMs}>
+                <StreakFlame days={day.streak} size={size.iconMd} moving />
+              </Igniting>
+            ) : (
+              <StreakFlame days={day.streak} size={size.iconMd} />
+            )}
           </View>
-          <ThemedText variant="caption" color={day.status === 'pending' ? 'text' : 'textMuted'}>
+          <ThemedText variant="caption" color="textMuted">
             {day.initial}
           </ThemedText>
         </View>
@@ -34,18 +54,26 @@ export function WeekStrip({ days }: { days: readonly WeekStripDay[] }) {
   );
 }
 
-/** A lit flame, a ring for today still to count, or a dot: a neutral one for a day gone by, never a cross. */
-function Mark({ status }: { status: WeekStripDay['status'] }) {
+/** Grows from nothing once its wait is over (already there with reduce motion). */
+function Igniting({ afterMs, children }: { afterMs: number; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(reduceMotion ? 1 : 0);
+  useEffect(() => {
+    if (!reduceMotion) scale.set(withDelay(afterMs, withSpring(1, spring.pop)));
+  }, [afterMs, reduceMotion, scale]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
+/** A day without a flame: a neutral dot, never a cross. */
+function Dot() {
   const { colors } = useTheme();
-  if (status === 'counted') return <Flame lit />;
-  if (status === 'pending') return <View style={[styles.ring, { borderColor: colors.primary }]} />;
-  return <View style={[styles.dot, { backgroundColor: status === 'missed' ? colors.textMuted : colors.border }]} />;
+  return <View style={[styles.dot, { backgroundColor: colors.border }]} />;
 }
 
 const styles = StyleSheet.create({
   week: { flexDirection: 'row' },
   day: { flex: 1, alignItems: 'center', gap: space.s1 },
   mark: { width: size.iconMd, height: size.iconMd, alignItems: 'center', justifyContent: 'center' },
-  ring: { width: size.iconMd, height: size.iconMd, borderRadius: size.iconMd / 2, borderWidth: 2 },
   dot: { width: space.s2, height: space.s2, borderRadius: space.s1 },
 });

@@ -566,3 +566,6 @@ export const palabrasState = {
   mastered: { gradient: toneRight('#6B5420'), label: '#FFD76A' },
   toCheck: { gradient: toneRight('#6A2D55'), label: '#FF9FC0' },
 } as const;
+
+/** From the sky above the racetrack into the racetrack's top row. */
+export const raceSeam = `linear-gradient(to bottom, ${nightScene.contrarrelojSky}, ${nightScene.contrarrelojSky}00)`;

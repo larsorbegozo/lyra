@@ -16,8 +16,8 @@ const LEAVE = { duration: duration.slow, easing: Easing.bezier(...ease.exit) };
 
 /**
  * A session or a run that opens on its intro (design/DESIGN.md §14, Session intro) while it loads behind it, held:
- * nothing is asked or timed until the intro starts to leave. `children` is told whether it is held. Without `intro` it
- * starts at once.
+ * nothing is asked or timed until the intro starts to leave, or until it is gone when it is see-through (`overScene`),
+ * since its icon would sit on top of what starts. `children` is told whether it is held. Without `intro` it starts at once.
  */
 export function IntroGate({ intro, children }: { intro: SessionIntroInfo | null; children: (held: boolean) => ReactNode }) {
   // 'showing' holds what is behind; 'leaving' lets it go while the scene fades; 'gone' removes the scene.
@@ -42,7 +42,7 @@ export function IntroGate({ intro, children }: { intro: SessionIntroInfo | null;
   return (
     <View style={styles.screen}>
       <View style={styles.screen} importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={covered}>
-        {children(covered)}
+        {children(intro?.overScene ? stage !== 'gone' : covered)}
       </View>
       {stage !== 'gone' && intro !== null && (
         <Animated.View style={[StyleSheet.absoluteFill, fade]} pointerEvents={covered ? 'auto' : 'none'}>

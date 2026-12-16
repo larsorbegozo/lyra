@@ -11,7 +11,7 @@ import scene from '../../assets/video/games.mp4';
 import { AmbientVideo } from './ambient-video';
 import { ResultsForest } from './results-forest';
 import { StarField } from './star-field';
-import { duration, nightScene, raceDim, raceShade, resultsSky, ThemeProvider, useTheme } from './theme';
+import { duration, nightScene, raceDim, raceSeam, raceShade, resultsSky, space, ThemeProvider, useTheme } from './theme';
 
 interface NightScreenProps {
   /** Seeds the star field, so each night screen has its own sky that never moves between visits. */
@@ -79,6 +79,8 @@ function Sky({ seed, fadeIn, look, dim, children }: SkyProps) {
             <AmbientVideo source={backdrop.source} poster={backdrop.poster} style={[styles.scene, look === 'game' && styles.dimmed, { width, height: width * backdrop.ratio }]} />
             {look === 'race' && (
               <>
+                {/* The scene's top edge fades into the sky above it, also while the scene is still loading in. */}
+                <View style={[styles.seam, { bottom: width * backdrop.ratio - space.s6, experimental_backgroundImage: raceSeam }]} />
                 <View style={styles.shade} />
                 <Animated.View
                   style={[styles.sky, { backgroundColor: raceDim, opacity: dim ? 1 : 0, transitionProperty: 'opacity', transitionDuration: duration.slow }]}
@@ -103,6 +105,7 @@ const styles = StyleSheet.create({
   sky: StyleSheet.absoluteFill,
   shade: { ...StyleSheet.absoluteFill, experimental_backgroundImage: raceShade },
   scene: { position: 'absolute', bottom: 0 },
+  seam: { position: 'absolute', left: 0, right: 0, height: space.s6 },
   // Dimmed into the night behind it, so what the game asks stands clear of its clouds, stars and hills.
   dimmed: { opacity: 0.45 },
 });

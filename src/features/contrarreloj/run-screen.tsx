@@ -127,6 +127,8 @@ export function ContrarrelojRunScreen() {
   const intro = {
     icon: 'timer',
     group: CONTRARRELOJ_SCENE,
+    // The run stands on the same racetrack.
+    overScene: true,
     name: t('contrarreloj.title'),
     subtitle: t('contrarreloj.mode', { format: t(format.title), clock: t(clockLabel[timed]) }),
   };
@@ -155,11 +157,11 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
 
   const screenOptions = <Stack.Screen options={{ headerShown: false, gestureEnabled: !running }} />;
 
-  if (phase.kind === 'results') {
-    return (
-      // Its own key, so the results' sky fades in over the game's.
-      <NightScreen key="results" seed="contrarreloj" fadeIn>
-        {screenOptions}
+  // One night screen for every phase, so the racetrack keeps playing from the count to the results and back.
+  return (
+    <NightScreen seed="contrarreloj" look="race" dim={phase.kind === 'playing'}>
+      {screenOptions}
+      {phase.kind === 'results' ? (
         <ScrollView
           contentContainerStyle={[
             styles.results,
@@ -170,14 +172,15 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
             <RunResults results={phase} onDone={() => router.back()} onAgain={restart} />
           </Animated.View>
         </ScrollView>
-      </NightScreen>
-    );
-  }
-
-  return (
-    <NightScreen seed="contrarreloj" look="race" dim={phase.kind === 'playing'}>
-      {screenOptions}
-      <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 }]}>
+      ) : (
+      // Out of sight under the intro, which is see-through here, and in as it leaves.
+      <Animated.View
+        style={[
+          styles.screen,
+          { paddingTop: insets.top, paddingBottom: insets.bottom + space.s4 },
+          { opacity: held ? 0 : 1, transitionProperty: 'opacity', transitionDuration: duration.slow },
+        ]}
+      >
         {(running || phase.kind === 'loading') && (
           <View style={[styles.header, phase.kind !== 'playing' && styles.headerEnd]}>
             <CloseButton
@@ -225,7 +228,8 @@ function Run({ format, timed, mode, held }: { format: RunFormat; timed: TimedClo
               </View>
             ))}
         </ScrollView>
-      </View>
+      </Animated.View>
+      )}
     </NightScreen>
   );
 }

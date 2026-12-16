@@ -1,10 +1,11 @@
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { AmbientScope, useAmbientInView } from './ambient-scope';
+import { duration } from './theme';
 import { useSlowFrames } from './use-slow-frames';
 
 interface AmbientVideoProps {
@@ -22,19 +23,25 @@ interface AmbientVideoProps {
  */
 export function AmbientVideo({ source, poster, style }: AmbientVideoProps) {
   const reduceMotion = useReducedMotion();
+  const [drawn, setDrawn] = useState(false);
   return (
     <View style={style} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Image source={poster} resizeMode="stretch" style={styles.fill} />
       {!reduceMotion && (
         <AmbientScope>
-          <Loop source={source} />
+          <Loop source={source} onFirstFrame={() => setDrawn(true)} />
         </AmbientScope>
       )}
+      {/* Over the video, which Android can paint black until it has a frame. It waits a moment past that frame. */}
+      <Animated.View
+        style={[styles.fill, { opacity: drawn ? 0 : 1, transitionProperty: 'opacity', transitionDelay: duration.base, transitionDuration: duration.base }]}
+      >
+        <Image source={poster} resizeMode="stretch" fadeDuration={0} style={styles.fill} />
+      </Animated.View>
     </View>
   );
 }
 
-function Loop({ source }: { source: number }) {
+function Loop({ source, onFirstFrame }: { source: number; onFirstFrame: () => void }) {
   const player = useVideoPlayer(source, (p) => {
     p.loop = true;
     p.muted = true;
@@ -52,7 +59,7 @@ function Loop({ source }: { source: number }) {
 
   return (
     // A texture view, so it fades, clips and slides with the screens like any other view on Android.
-    <VideoView player={player} style={styles.fill} contentFit="fill" nativeControls={false} surfaceType="textureView" />
+    <VideoView player={player} style={styles.fill} contentFit="fill" nativeControls={false} surfaceType="textureView" onFirstFrameRender={onFirstFrame} />
   );
 }
 

@@ -1546,8 +1546,7 @@ plain tile look, with no identity of its own (decided by Lars, 30 November 2026)
 over it), in the games' theme. Decided with the reference: the run itself keeps its layout and gets the racetrack behind
 it; the results count the score up from 0 in pixel digits, their cards rise one after another and today's flame lights
 last; the start count is "3, 2, 1, ¡Ya!" in pixel digits; the reference's Lyra `happy` and `celebrating` are used here
-only, the other screens keep theirs. **Built so far:** the setup, its locked state, and the run with its count. The results are still as described below until
-their own pull request.
+only, the other screens keep theirs. All of it is built: the setup, its locked state, the run with its count, and the results.
 
 **Before a run (`/contrarreloj`).** The stopwatch (plays once) over the title, the pixel X top right, then two choices and
 one primary action:
@@ -1567,6 +1566,7 @@ one primary action:
   starts, under "Prepárate" and over the mode ("Sí o no · 60 segundos"), with the pixel X top right. Each drops in and pops
   (`springPop`; a `durationFast` fade with reduce motion). The words are planned during it, so the first one appears with no
   wait. While the run is still loading ("Otra vez"), the stopwatch stands there with "Preparando la partida…".
+- **The intro** draws only the stopwatch and the mode over the run's own racetrack: one video from the intro to the results.
 - **The clock and the score** share one raised panel beside the pixel X. The racetrack dims (`raceDim`, a `durationSlow`
   fade) while the cards are on screen, so they stand clear of it (Lars, 16 December 2026).
 - **An answer that could not be stored** ends the run on Lyra puzzled over a card: "No se guardó tu última respuesta", "Tus
@@ -1613,19 +1613,26 @@ one primary action:
   word is matched. A wrong answer that empties the clock still gets its pause, with the right translation on screen,
   before the results.
 
-**Results.** A night screen (§2) with one centered block, like the session results were before 2 December 2026 but with no constellation (nothing
-brightens): "Contrarreloj" as a `label` in `starText`, the score as a big number ("34" in `wordHero`, "palabras" under it,
-read as one sentence), then one pill: "Nuevo récord" (`starText`, `springPop`) when it beats the record for that clock and
-format, or "Récord: 41" otherwise. Under it, the streak block of the session results (a finished run counts for the
-streak) and any quest it completed. A run ended early shows its score with no record pill and no streak block, and one
-`caption`: "Partida sin terminar: no cuenta para el récord ni la racha.". Buttons: "Listo" and "Otra vez" (same clock and format, a new seed). Milestone
-haptics follow §7: one "session complete" haptic, and a new record never adds a second one.
+**Results.** On the racetrack, one centered block: "Contrarreloj" in small capitals, Lyra, and the score in `PixelDigits`
+counting up from 0 (`durationCountUp`, a dozen steps; at once with reduce motion) over "palabras", read as one sentence.
+Lyra celebrates a record, is happy otherwise, is puzzled after a run ended early and loves a streak milestone. After the
+count, each arrives a moment after the one before:
+
+- **The record**, beside a trophy in `starText`: "¡Primer récord!", "¡Nuevo récord!" or "Tu récord · 41".
+- **What the run completed**, one panel with a row for the quest and one for the achievement: the kind in `starText` over
+  its name. With this panel and the streak's both on screen, Lyra stands beside the number.
+- **The streak** (a finished run counts for it): one panel with the streak in words (a milestone says its own line) over
+  the week, a pixel flame per day studied and a dot for the rest. Today's flame lights last.
+
+A run ended early shows its score and one panel instead: "Partida sin terminar", "Esta partida no cuenta para el récord ni
+para la racha.". Buttons: "Listo" and "Otra vez" (same clock and format, a new seed). Milestone haptics follow §7: one
+"session complete" haptic, and a new record never adds a second one.
 
 **Copy (es, first version, reviewed with the rest before the closed test):** card "Contrarreloj" / "¿Cuántas palabras
 sabes en 60 segundos?" / locked "Aprende 10 palabras para jugar."; setup "Reloj", "60 segundos", "Recarga", "Formato",
 "Sí o no" ("¿Es la traducción correcta?"), "Elige entre 4" ("Una palabra, cuatro opciones."), "Une las parejas"
 ("Cada palabra con su traducción."), "Récord: {{count}}", "Sin récord", "Jugar", for the Recarga clock "Cada acierto te da más tiempo."; run "Terminar", "Sí", "No";
-results "Contrarreloj", "palabras", "Partida sin terminar: no cuenta para el récord ni la racha.", "Nuevo récord", "Récord: {{count}}", "Listo", "Otra vez". The word detail's history
+results "Contrarreloj", "palabras", "Partida sin terminar", "¡Primer récord!", "¡Nuevo récord!", "Tu récord · {{score}}", "Listo", "Otra vez". The word detail's history
 names the formats "Contrarreloj · Sí o no" and so on.
 
 **Accessibility.** The clock is the point of the mode, so it cannot be turned off (an essential time limit); Aprender and
@@ -1739,8 +1746,7 @@ pinned at the bottom. From the top, leaving out what is zero or absent:
 - No score ("7 de 10"), no streak block and no week strip: the streak has its screen. The summary scrolls above its
   buttons at large text.
 
-**Contrarreloj's results** keep the single centered block they had (a night screen, §14 Contrarreloj, with its streak block
-and pills): this redesign does not touch them.
+**Contrarreloj's results** have their own screen (§14 Contrarreloj, Results).
 
 **The reminder offer (decided by Lars, 27 November 2026; placed under the week of the streak screen, 2 December 2026):** on
 the results of the first finished session after the reminder exists (onboarding's first session included), a card:
@@ -2251,9 +2257,7 @@ shared looping WebP overlays (`shine-0` to `shine-2` for earned medals, one per 
 What was last seen is kept on the phone only (`docs/ARCHITECTURE.md`, Misiones).
 
 **On the session results (since 2 December 2026):** what a session completed has its own screen, the missions screen (§14,
-Session results). **Contrarreloj's results** keep the pills described here: a quest a run completed is one pill, "Misión
-cumplida: Acierta 15 palabras", or "2 misiones cumplidas" when there are more; an achievement pops like the streak's
-milestone, and never two milestones at once.
+Session results). **Contrarreloj's results** show what a run completed in a panel of their own (§14 Contrarreloj, Results).
 
 **Accessibility and text:** a row reads as one sentence ("Acierta 15 palabras, 9 de 15", "…, cumplida"), and a tab says
 whether it is selected. Lyra's line is read from her bubble. A medal reads as one sentence ("Racha, medalla de plata, 34 de

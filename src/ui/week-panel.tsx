@@ -9,7 +9,7 @@ import type { WeekStripDay } from './week-strip';
  * The streak screen's week (design/DESIGN.md §11, WeekStrip): a panel with a pixel flame for every day, the one the
  * streak had reached then or grey without a session, and today's column framed with its flame burning. Decoration, as `WeekStrip` is.
  */
-export function WeekPanel({ days, today }: { days: readonly (WeekStripDay & { streak: number })[]; today: string | undefined }) {
+export function WeekPanel({ days, today }: { days: readonly WeekStripDay[]; today: string | undefined }) {
   const { colors } = useTheme();
   return (
     <View
