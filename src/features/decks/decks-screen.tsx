@@ -1,76 +1,104 @@
-import { Redirect, router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import { useCallback } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { fetchPremiumUntil, hasPremium, savePremiumUntil } from '@/data/premium';
-import { useAuthSession } from '@/features/auth/use-auth-session';
-import { useSupabaseClient } from '@/features/auth/use-supabase-client';
+import { listDecks, setDeleted } from '@/data/deck-repository';
+import type { Deck } from '@/data/deck-repository';
 import { useReloadableFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
-import { onlyAs } from '@/features/sync/only-as';
 import { Button } from '@/ui/button';
-import { ProfilePage } from '@/ui/profile-page';
-import { screenGutter, space } from '@/ui/theme';
+import { RowGroup } from '@/ui/row-group';
+import { SettingRow } from '@/ui/setting-row';
+import { space } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
-import { decksEnabled } from './decks-enabled';
+import { DecksPage } from './decks-page';
+import { DeleteButton } from './delete-button';
+import { useChange } from './use-change';
 
-type Access = 'signedOut' | 'locked' | 'open';
-
-/**
- * Whether Mis mazos is open for whoever uses this phone. What the phone remembers answers at once, offline too; while
- * signed in, the server is asked again each time the screen comes into view.
- */
-function useAccess(): Access | 'loading' {
-  const { db } = useDatabase();
-  const client = useSupabaseClient();
-  const session = useAuthSession(client?.auth ?? null);
-  const userId = session.status === 'signedIn' ? session.userId : null;
-
-  const load = useCallback(() => hasPremium(db, new Date()), [db]);
-  const [premium, reload] = useReloadableFocusLoad(load, 'Premium');
-
-  useFocusEffect(
-    useCallback(() => {
-      if (client === null || userId === null) return;
-      const signedInAs = async () => (await client.auth.getSession()).data.session?.user.id ?? null;
-      onlyAs(userId, signedInAs)(() => fetchPremiumUntil(client))()
-        .then((until) => savePremiumUntil(db, until, new Date()))
-        .then(reload, (error: unknown) => console.warn('Premium could not be refreshed.', error));
-    }, [client, userId, db, reload]),
+function Message({ state }: { state: 'signedOut' | 'locked' | 'empty' }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <ThemedText variant="title" accessibilityRole="header" style={styles.text}>
+        {t(`decks.${state}.title`)}
+      </ThemedText>
+      <ThemedText variant="body" color="textMuted" style={styles.text}>
+        {t(`decks.${state}.body`)}
+      </ThemedText>
+    </>
   );
-
-  if (session.status === 'loading' || premium.status === 'loading') return 'loading';
-  if (session.status === 'signedOut') return 'signedOut';
-  return premium.status === 'ready' && premium.data ? 'open' : 'locked';
 }
 
-/** Mis mazos (docs/ARCHITECTURE.md): for now, only whether it is open. Decks themselves come in the next steps. */
+function OpenDecks({ decks }: { decks: readonly Deck[] }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {decks.length === 0 ? (
+        <Message state="empty" />
+      ) : (
+        <RowGroup>
+          {decks.map((deck) => (
+            <SettingRow
+              key={deck.id}
+              title={deck.name}
+              note={t('decks.cards', { count: deck.cards })}
+              onPress={() => router.push({ pathname: '/decks/deck', params: { id: deck.id } })}
+              chevron
+            />
+          ))}
+        </RowGroup>
+      )}
+      <Button variant="primary" label={t('decks.create')} onPress={() => router.push('/decks/deck-form')} />
+      <Button variant="ghost" label={t('decks.trash.title')} onPress={() => router.push('/decks/trash')} />
+    </>
+  );
+}
+
+/** Without Premium the decks can't be opened, but they can always be deleted. */
+function LockedDecks({ decks, onDeleted }: { decks: readonly Deck[]; onDeleted: () => void }) {
+  const { t } = useTranslation();
+  const { change, failed } = useChange();
+  return (
+    <>
+      <Message state="locked" />
+      {decks.map((deck) => (
+        <DeleteButton
+          key={deck.id}
+          label={t('decks.deleteNamed', { name: deck.name })}
+          onDelete={() => void change((db) => setDeleted(db, 'decks', deck.id, true, new Date())).then(onDeleted)}
+        />
+      ))}
+      {failed && <ThemedText variant="body">{t('decks.failed')}</ThemedText>}
+    </>
+  );
+}
+
+/** Mis mazos (docs/ARCHITECTURE.md): the learner's decks, or why they are closed. */
 export function DecksScreen() {
   const { t } = useTranslation();
-  const access = useAccess();
-  if (!decksEnabled) return <Redirect href="/" />;
+  const { db } = useDatabase();
+  const load = useCallback(() => listDecks(db), [db]);
+  const [decks, reload] = useReloadableFocusLoad(load, 'The decks');
   return (
-    <ProfilePage title={t('decks.title')} closeLabel={t('decks.back')} onClose={() => router.back()}>
-      {access !== 'loading' && (
-        <View style={styles.content}>
-          <ThemedText variant="title" accessibilityRole="header" style={styles.text}>
-            {t(`decks.${access}.title`)}
-          </ThemedText>
-          <ThemedText variant="body" color="textMuted" style={styles.text}>
-            {t(`decks.${access}.body`)}
-          </ThemedText>
-          {access === 'signedOut' && (
-            <Button variant="primary" label={t('decks.signedOut.action')} onPress={() => router.push('/account')} />
-          )}
-        </View>
-      )}
-    </ProfilePage>
+    <DecksPage title={t('decks.title')}>
+      {(access) => {
+        if (access === 'signedOut')
+          return (
+            <>
+              <Message state="signedOut" />
+              <Button variant="primary" label={t('decks.signedOut.action')} onPress={() => router.push('/account')} />
+            </>
+          );
+        if (decks.status === 'loading') return null;
+        if (decks.status === 'failed') return <ThemedText variant="body">{t('decks.loadFailed')}</ThemedText>;
+        return access === 'open' ? <OpenDecks decks={decks.data} /> : <LockedDecks decks={decks.data} onDeleted={() => void reload()} />;
+      }}
+    </DecksPage>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { gap: space.s4, paddingHorizontal: screenGutter, paddingTop: space.s7 },
-  text: { textAlign: 'center' },
+  text: { textAlign: 'center', paddingTop: space.s2 },
 });
