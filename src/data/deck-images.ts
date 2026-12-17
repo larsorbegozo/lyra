@@ -64,7 +64,9 @@ export async function syncDeckImages(db: SqlDatabase, store: DeckImageStore, now
 
   const shown = new Set(
     await ids(
-      `SELECT image_id AS id FROM deck_cards WHERE image_id IS NOT NULL AND (deleted_at IS NULL OR deleted_at > ?)`,
+      // A deck in the trash takes its cards' pictures with it: deleting it does not mark its cards.
+      `SELECT c.image_id AS id FROM deck_cards c JOIN decks d ON d.id = c.deck_id
+       WHERE c.image_id IS NOT NULL AND COALESCE(c.deleted_at > ?1, 1) AND COALESCE(d.deleted_at > ?1, 1)`,
       [new Date(now.getTime() - TRASH_DAYS * DAY_MS).toISOString()],
     ),
   );

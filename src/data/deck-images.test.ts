@@ -68,6 +68,16 @@ describe('card pictures', () => {
     expect(server.has(imageId)).toBe(false);
   });
 
+  it('removes the pictures of a deck whose time in the trash is over', async () => {
+    const { db, deckId, imageId, server, store } = await phone();
+    server.set(imageId, { jpeg: '', createdAt: old });
+    await setDeleted(db, 'decks', deckId, true, new Date(old));
+    await syncDeckImages(db, store, now);
+    expect(server.has(imageId)).toBe(true);
+    await syncDeckImages(db, store, new Date('2027-01-05T12:00:00.000Z'));
+    expect(server.has(imageId)).toBe(false);
+  });
+
   it('leaves with everything else when the phone is erased', async () => {
     const { db, imageId } = await phone();
     await erasePhoneProgress(db);
