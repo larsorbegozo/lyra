@@ -18,7 +18,7 @@ import { createTestDatabase } from './test-database';
 const now = new Date('2026-12-17T12:00:00.000Z');
 const days = (count: number) => new Date(now.getTime() + count * 86_400_000);
 const fields: DeckFields = { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay: 10 };
-const card: CardFields = { term: 'luggage', translations: ['equipaje', 'valijas'], hint: null, example: null, exampleTranslation: null };
+const card: CardFields = { term: 'luggage', translations: ['equipaje', 'valijas'], hint: null, example: null, exampleTranslation: null, imageId: null };
 
 async function withDeck() {
   const db = createTestDatabase();

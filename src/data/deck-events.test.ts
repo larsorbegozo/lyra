@@ -39,7 +39,7 @@ async function phone() {
   await migrate(db);
   await createDeck(db, { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay: 10 }, now);
   const [deck] = await listDecks(db);
-  await createCard(db, deck.id, { term: 'luggage', translations: ['equipaje'], hint: null, example: null, exampleTranslation: null }, now);
+  await createCard(db, deck.id, { term: 'luggage', translations: ['equipaje'], hint: null, example: null, exampleTranslation: null, imageId: null }, now);
   const [card] = await listCards(db, deck.id);
   return { db, deckId: deck.id, cardId: card.id };
 }

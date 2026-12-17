@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { saveDeckImage } from '@/data/deck-images';
 import { createCard, loadCard, MAX_TEXT_LENGTH, setDeleted, updateCard } from '@/data/deck-repository';
 import type { Card, CardFields } from '@/data/deck-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
@@ -12,6 +13,8 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { EditingPage } from './decks-page';
 import { DeleteButton } from './delete-button';
+import { PictureField } from './picture-field';
+import type { PictureDraft } from './picture-field';
 import { useChange } from './use-change';
 
 const orNull = (text: string): string | null => text.trim() || null;
@@ -24,6 +27,7 @@ function CardForm({ deckId, card }: { deckId: string; card: Card | null }) {
   const [hint, setHint] = useState(card?.hint ?? '');
   const [example, setExample] = useState(card?.example ?? '');
   const [exampleTranslation, setExampleTranslation] = useState(card?.exampleTranslation ?? '');
+  const [picture, setPicture] = useState<PictureDraft>(card?.imageId ? { kind: 'stored', id: card.imageId } : null);
   const [tried, setTried] = useState(false);
   const [full, setFull] = useState(false);
 
@@ -34,7 +38,7 @@ function CardForm({ deckId, card }: { deckId: string; card: Card | null }) {
     setTried(true);
     setFull(false);
     if (term.trim() === '' || answers.length === 0 || orphanTranslation) return;
-    const fields: CardFields = {
+    const fields: Omit<CardFields, 'imageId'> = {
       term: term.trim(),
       translations: answers,
       hint: orNull(hint),
@@ -42,9 +46,11 @@ function CardForm({ deckId, card }: { deckId: string; card: Card | null }) {
       exampleTranslation: orNull(exampleTranslation),
     };
     void change(async (db) => {
+      const now = new Date();
+      const imageId = picture === null ? null : picture.kind === 'stored' ? picture.id : await saveDeckImage(db, picture.jpeg, now);
       if (card === null) {
-        if (!(await createCard(db, deckId, fields, new Date()))) return setFull(true);
-      } else await updateCard(db, card.id, fields, new Date());
+        if (!(await createCard(db, deckId, { ...fields, imageId }, now))) return setFull(true);
+      } else await updateCard(db, card.id, { ...fields, imageId }, now);
       router.back();
     });
   };
@@ -59,6 +65,7 @@ function CardForm({ deckId, card }: { deckId: string; card: Card | null }) {
       <TextField label={t('decks.card.hint')} value={hint} onChangeText={setHint} maxLength={MAX_TEXT_LENGTH} />
       <TextField label={t('decks.card.example')} value={example} onChangeText={setExample} maxLength={MAX_TEXT_LENGTH} />
       <TextField label={t('decks.card.exampleTranslation')} value={exampleTranslation} onChangeText={setExampleTranslation} maxLength={MAX_TEXT_LENGTH} error={tried && orphanTranslation ? t('decks.card.exampleMissing') : undefined} />
+      <PictureField value={picture} onChange={setPicture} />
       {full && <ThemedText variant="body">{t('decks.card.deckFull')}</ThemedText>}
       {failed && <ThemedText variant="body">{t('decks.failed')}</ThemedText>}
       <Button variant="primary" label={t('decks.save')} onPress={save} />

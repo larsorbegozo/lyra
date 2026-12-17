@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { StoredWord } from '@/data/word-repository';
 import type { Clip } from '@/features/audio/use-word-clips';
+import { CardPicture } from '@/features/decks/card-picture';
 import { WordFace } from '@/features/vocabulary/word-face';
 import { GamePrompt } from '@/ui/game-prompt';
 import { space } from '@/ui/theme';
@@ -13,6 +14,7 @@ export function NewWordCard({ word, clip }: { word: StoredWord; clip: (path: str
   return (
     <View style={styles.card}>
       <GamePrompt text={t('study.newWord')} />
+      {word.imageId ? <CardPicture id={word.imageId} /> : null}
       <WordFace word={word} clip={clip} />
     </View>
   );

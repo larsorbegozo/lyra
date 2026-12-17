@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { createScheduler } from '@/core/learning';
 import { restoreDeckEvents, uploadPendingDeckEvents } from '@/data/deck-events';
+import { syncDeckImages } from '@/data/deck-images';
 import { syncDecks } from '@/data/deck-sync';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
@@ -12,6 +13,7 @@ import { syncProfile } from '@/data/profile-sync';
 import type { SqlDatabase } from '@/data/sql-database';
 import { restoreStudySessions, uploadPendingStudySessions } from '@/data/study-session-sync';
 import { fetchDeckEventsFromSupabase, sendDeckEventsToSupabase } from '@/data/supabase-deck-events';
+import { deckImagesOnSupabase } from '@/data/supabase-deck-images';
 import { fetchDeckRowsFromSupabase, sendDeckRowsToSupabase } from '@/data/supabase-decks';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
 import { fetchPartUnlocksFromSupabase, sendPartUnlocksToSupabase } from '@/data/supabase-part-unlocks';
@@ -56,6 +58,8 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
   const fetchDecks = { decks: bound(fetchDeckRowsFromSupabase(client, 'decks')), deck_cards: bound(fetchDeckRowsFromSupabase(client, 'deck_cards')) };
   const sendDeckEvents = bound(sendDeckEventsToSupabase(client));
   const fetchDeckEvents = bound(fetchDeckEventsFromSupabase(client));
+  const rawImages = deckImagesOnSupabase(client, userId);
+  const images = { upload: bound(rawImages.upload), download: bound(rawImages.download), list: bound(rawImages.list), remove: bound(rawImages.remove) };
   const now = () => new Date();
   const scheduler = createScheduler();
 
@@ -82,6 +86,7 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
       await uploadPendingDeckEvents(db, sendDeckEvents, now);
       await restoreDeckEvents(db, userId, fetchDeckEvents, now);
       await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
+      await syncDeckImages(db, images, now());
     }
     // What was restored, opened parts included, can change what there is to remind about.
     requestReminders();

@@ -133,6 +133,7 @@ describe('migrate', () => {
     await migrate(db);
     expect(await version(db)).toBe(LATEST);
     expect(await tables(db)).toEqual(['cards', 'chapters', 'deck_cards',
+      'deck_images',
       'deck_review_events', 'decks', 'device_meta', 'download_cursors', 'event_uploads', 'local_settings', 'part_unlocks', 'placements', 'review_events', 'study_sessions', 'terms_acceptances', 'word_groups', 'word_packs', 'word_parts', 'words']);
   });
 

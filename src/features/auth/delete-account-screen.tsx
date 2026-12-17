@@ -7,6 +7,7 @@ import { erasePhoneProgress, forgetAccountSync } from '@/data/erase-progress';
 import { exclusively } from '@/features/sync/exclusively';
 import { requestReminders } from '@/features/reminders/request-reminders';
 import type { SqlDatabase } from '@/data/sql-database';
+import { removeDeckImages } from '@/data/supabase-deck-images';
 import { removeProfilePhoto } from '@/data/supabase-profile-photos';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -80,11 +81,13 @@ export function DeleteAccountView({
       // Asked first, so a deletion the server would refuse does not cost the learner their photo.
       const refused = await callAccountDeletion(client, 'check_account_deletion');
       if (refused !== null) return afterRefusal(refused);
-      // The photo is a file the account's deletion cannot remove, so it goes first; if it fails, pressing again retries.
+      // The photo and the cards' pictures are files the account's deletion cannot remove, so they go first; if that
+      // fails, pressing again retries.
       try {
         await removeProfilePhoto(client, confirmedUser.current);
+        await removeDeckImages(client, confirmedUser.current);
       } catch (error) {
-        console.warn('The photo could not be removed, so the account was not deleted.', error);
+        console.warn('The photos could not be removed, so the account was not deleted.', error);
         return 'unknown';
       }
       const deleted = await callAccountDeletion(client, 'delete_my_account');

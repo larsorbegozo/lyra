@@ -374,12 +374,15 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
 - **Images:** from the gallery only, through expo-image-picker (no camera). **Audio:** recorded with the microphone
   (expo-audio's recorder) or chosen as a file. The microphone permission is asked only when the learner first taps
   record; refusing it leaves file upload working.
-- **Limits (to tune later):** 2,000 cards per deck, 1 MB per image or clip, 30 s per recording. An image over the limit is
-  shrunk by the picker's quality option or refused with a clear message, never stored half-done.
+- **Limits (to tune later):** 2,000 cards per deck, 1 MB per image or clip, 30 s per recording. A chosen image is scaled
+  to 640 px on its long side and stored as JPEG before it is kept; one that cannot be read is refused with a clear message.
 - **Offline first:** a deck is made, edited and studied offline; rows and media upload when there is a connection,
   as events already do. Media lives in a private Storage bucket under the owner's id (RLS: the owner only) and is kept
   on the phone, so studying never needs the network. `audioSource` stays the only place that turns a stored path into a
-  playable clip; images get the same single function.
+  playable clip; images get the same single function (`deckImageUri`). An image is a row of `deck_images` on the phone
+  and `<account id>/<image id>.jpg` in the `deck-images` bucket; it never changes, a new picture is a new id, and the
+  card's `image_id` says which one it shows. Images sync after the cards, and the same pass removes from the bucket the
+  ones no card has shown for 30 days of trash or since they were replaced (the scheduled job cannot delete Storage files).
 
 ### CSV and Anki import, CSV export
 

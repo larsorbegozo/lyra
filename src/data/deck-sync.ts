@@ -17,7 +17,7 @@ export type SendDeckRows = (table: DeckTable, rows: readonly DeckRow[]) => Promi
 
 const COLUMNS: Record<DeckTable, readonly string[]> = {
   decks: ['id', 'name', 'target_language', 'learner_language', 'new_per_day', 'created_at', 'updated_at', 'deleted_at'],
-  deck_cards: ['id', 'deck_id', 'term', 'translations', 'hint', 'example', 'example_translation', 'created_at', 'updated_at', 'deleted_at'],
+  deck_cards: ['id', 'deck_id', 'term', 'translations', 'hint', 'example', 'example_translation', 'image_id', 'created_at', 'updated_at', 'deleted_at'],
 };
 
 export const serverColumns = (table: DeckTable): string => [...COLUMNS[table], 'received_at'].join(', ');
@@ -61,6 +61,7 @@ export function parseServerDeckRow(table: DeckTable, row: unknown): SqlValue[] {
         optionalText('hint'),
         optionalText('example'),
         optionalText('example_translation'),
+        optionalText('image_id'),
         ...common,
       ];
 }

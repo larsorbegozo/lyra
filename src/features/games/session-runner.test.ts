@@ -391,7 +391,7 @@ describe('a deck session', () => {
     await createDeck(db, { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay: 2 }, at);
     const [deck] = await listDecks(db);
     for (const term of ['luggage', 'ticket', 'gate', 'seat']) {
-      await createCard(db, deck.id, { term, translations: [term], hint: null, example: null, exampleTranslation: null }, at);
+      await createCard(db, deck.id, { term, translations: [term], hint: null, example: null, exampleTranslation: null, imageId: null }, at);
     }
     const runner = await openSessionRunner({ db, now: () => at });
     let state = await runner.begin({ kind: 'deck', deckId: deck.id });

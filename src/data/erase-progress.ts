@@ -21,6 +21,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
       UPDATE part_unlocks SET uploaded_at = NULL;
       UPDATE decks SET dirty = 1;
       UPDATE deck_cards SET dirty = 1;
+      UPDATE deck_images SET uploaded_at = NULL;
       UPDATE deck_review_events SET uploaded_at = NULL;
     `);
   });
@@ -53,6 +54,7 @@ export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null =
       CREATE TRIGGER deck_review_events_no_delete BEFORE DELETE ON deck_review_events
       BEGIN SELECT RAISE(ABORT, 'deck_review_events is append-only'); END;
       DELETE FROM deck_cards;
+      DELETE FROM deck_images;
       DELETE FROM decks;
       DELETE FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'profile_photo', 'quests_seen', 'premium_until');
       DROP TRIGGER part_unlocks_no_delete;

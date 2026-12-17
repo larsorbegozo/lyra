@@ -36,6 +36,7 @@ const serverCard = {
   hint: null,
   example: null,
   example_translation: null,
+  image_id: null,
   created_at: now.toISOString(),
   updated_at: now.toISOString(),
   deleted_at: null,
@@ -60,7 +61,7 @@ describe('syncDecks', () => {
   it('sends a new deck and its cards, decks first, and then has nothing unsaved', async () => {
     const db = await phone();
     const id = await createDeck(db, { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay: 10 }, now);
-    await createCard(db, id, { term: 'luggage', translations: ['equipaje'], hint: null, example: null, exampleTranslation: null }, now);
+    await createCard(db, id, { term: 'luggage', translations: ['equipaje'], hint: null, example: null, exampleTranslation: null, imageId: null }, now);
     const { sent, fetchPage, send } = server();
     await syncDecks(db, 'a', fetchPage, send);
     expect(sent.map((batch) => batch.table)).toEqual(['decks', 'deck_cards']);

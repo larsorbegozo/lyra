@@ -648,6 +648,11 @@
       "example": "Frase de ejemplo (opcional)",
       "exampleTranslation": "Traducción de la frase (opcional)",
       "exampleMissing": "Escribe primero la frase de ejemplo.",
+      "image": "Imagen",
+      "imageAdd": "Agregar imagen",
+      "imageChange": "Cambiar imagen",
+      "imageRemove": "Quitar imagen",
+      "imageFailed": "No se pudo usar esa imagen. Prueba con otra.",
       "deckFull": "Este mazo llegó al máximo de 2000 tarjetas.",
       "delete": "Borrar tarjeta"
     },

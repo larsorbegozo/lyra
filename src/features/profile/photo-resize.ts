@@ -26,3 +26,22 @@ export async function squarePhotoFromUri(uri: string): Promise<string> {
   surface.flush();
   return surface.makeImageSnapshot().encodeToBase64(ImageFormat.JPEG, QUALITY);
 }
+
+/** The long side, in pixels, a card's picture is kept at: sharp on a phone's width, well under the server's 1 MB. */
+const CARD_PICTURE_SIDE = 640;
+
+/** As `squarePhotoFromUri`, for a card of the learner's own deck: the whole picture, scaled down to fit. */
+export async function cardPictureFromUri(uri: string): Promise<string> {
+  const image = Skia.Image.MakeImageFromEncoded(await Skia.Data.fromURI(uri));
+  if (image === null) throw new Error('The chosen picture could not be read.');
+  const scale = Math.min(1, CARD_PICTURE_SIDE / Math.max(image.width(), image.height()));
+  const width = Math.round(image.width() * scale);
+  const height = Math.round(image.height() * scale);
+  const surface = Skia.Surface.MakeOffscreen(width, height);
+  if (surface === null) throw new Error('The phone could not make a surface to scale the picture on.');
+  surface
+    .getCanvas()
+    .drawImageRect(image, Skia.XYWHRect(0, 0, image.width(), image.height()), Skia.XYWHRect(0, 0, width, height), Skia.Paint());
+  surface.flush();
+  return surface.makeImageSnapshot().encodeToBase64(ImageFormat.JPEG, QUALITY);
+}
