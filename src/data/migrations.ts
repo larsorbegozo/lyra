@@ -423,4 +423,36 @@ export const MIGRATIONS: readonly Migration[] = [
       ALTER TABLE words ADD COLUMN example_order TEXT CHECK (example_order IN ('one', 'free'));
     `,
   },
+  {
+    version: 25,
+    sql: `
+      -- Mis mazos (docs/ARCHITECTURE.md): the learner's own decks and their cards. They are content the learner edits, so
+      -- unlike events a row changes; 'dirty' is 1 while the server does not have this version of it.
+      CREATE TABLE decks (
+        id TEXT PRIMARY KEY NOT NULL,
+        name TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        new_per_day INTEGER NOT NULL CHECK (new_per_day >= 0),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        dirty INTEGER NOT NULL CHECK (dirty IN (0, 1))
+      );
+      CREATE TABLE deck_cards (
+        id TEXT PRIMARY KEY NOT NULL,
+        deck_id TEXT NOT NULL REFERENCES decks (id),
+        term TEXT NOT NULL,
+        translations TEXT NOT NULL,
+        hint TEXT,
+        example TEXT,
+        example_translation TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        dirty INTEGER NOT NULL CHECK (dirty IN (0, 1))
+      );
+      CREATE INDEX deck_cards_deck ON deck_cards (deck_id, id);
+    `,
+  },
 ];

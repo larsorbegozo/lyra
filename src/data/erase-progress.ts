@@ -19,13 +19,15 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
       UPDATE placements SET uploaded_at = NULL;
       UPDATE study_sessions SET uploaded_at = NULL;
       UPDATE part_unlocks SET uploaded_at = NULL;
+      UPDATE decks SET dirty = 1;
+      UPDATE deck_cards SET dirty = 1;
     `);
   });
 }
 
 /**
  * Erases everything the learner did on this phone: every review event, card, finished session, placement and opened part,
- * the name, avatar and photo they chose, the account's Premium date, what Misiones last showed, the terms they accepted and the sync marks. Words and
+ * their own decks, the name, avatar and photo they chose, the account's Premium date, what Misiones last showed, the terms they accepted and the sync marks. Words and
  * packs stay (they are content), and so does the device id. `keepTermsOf` spares the acceptances of the account that is
  * about to use the phone.
  *
@@ -45,6 +47,8 @@ export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null =
       DELETE FROM cards;
       DELETE FROM review_events;
       DELETE FROM placements;
+      DELETE FROM deck_cards;
+      DELETE FROM decks;
       DELETE FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'profile_photo', 'quests_seen', 'premium_until');
       DROP TRIGGER part_unlocks_no_delete;
       DELETE FROM part_unlocks;

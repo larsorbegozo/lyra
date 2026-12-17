@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { createScheduler } from '@/core/learning';
+import { syncDecks } from '@/data/deck-sync';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
 import { restorePartUnlocks, uploadPendingPartUnlocks } from '@/data/part-unlock-sync';
@@ -9,6 +10,7 @@ import { restorePlacements, uploadPendingPlacements } from '@/data/placement-syn
 import { syncProfile } from '@/data/profile-sync';
 import type { SqlDatabase } from '@/data/sql-database';
 import { restoreStudySessions, uploadPendingStudySessions } from '@/data/study-session-sync';
+import { fetchDeckRowsFromSupabase, sendDeckRowsToSupabase } from '@/data/supabase-decks';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
 import { fetchPartUnlocksFromSupabase, sendPartUnlocksToSupabase } from '@/data/supabase-part-unlocks';
 import { fetchPlacementsFromSupabase, sendPlacementsToSupabase } from '@/data/supabase-placements';
@@ -17,6 +19,7 @@ import { fetchProfileFromSupabase, sendProfileToSupabase } from '@/data/supabase
 import { fetchStudySessionsFromSupabase, sendStudySessionsToSupabase } from '@/data/supabase-study-sessions';
 import { sendTermsToSupabase } from '@/data/supabase-terms';
 import { uploadPendingTerms } from '@/data/terms-acceptance';
+import { decksEnabled } from '@/features/decks/decks-enabled';
 import { requestReminders } from '@/features/reminders/request-reminders';
 
 import { onlyAs } from './only-as';
@@ -24,7 +27,7 @@ import { syncProgress } from './sync-progress';
 
 /**
  * One full pass between this phone and `userId`'s account: the terms first, then the answers both ways, then placements,
- * finished sessions, opened parts and the profile. Resolves to false, having touched nothing, when the phone holds another
+ * finished sessions, opened parts, the profile and the learner's own decks. Resolves to false, having touched nothing, when the phone holds another
  * account's progress. Run it inside `exclusively`.
  */
 export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: string): () => Promise<boolean> {
@@ -47,6 +50,8 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
   const sendProfile = bound(sendProfileToSupabase(client, userId));
   const rawPhotos = profilePhotosOnSupabase(client, userId);
   const photos = { upload: bound(rawPhotos.upload), download: bound(rawPhotos.download) };
+  const sendDecks = bound(sendDeckRowsToSupabase(client, userId));
+  const fetchDecks = { decks: bound(fetchDeckRowsFromSupabase(client, 'decks')), deck_cards: bound(fetchDeckRowsFromSupabase(client, 'deck_cards')) };
   const now = () => new Date();
   const scheduler = createScheduler();
 
@@ -67,6 +72,8 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
     await restorePartUnlocks(db, userId, fetchUnlocks, now);
     syncProgress.reach('profile');
     await syncProfile(db, fetchProfile, sendProfile, photos);
+    // Last, so a change the server refuses (Premium ended) holds back nothing else.
+    if (decksEnabled) await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
     // What was restored, opened parts included, can change what there is to remind about.
     requestReminders();
     return true;

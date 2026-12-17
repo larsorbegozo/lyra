@@ -2342,6 +2342,15 @@ gems are above). Rules already fixed for them:
 
 ### Mis mazos (test builds only)
 
-Perfil has a "Mis mazos" row above the account, only in development and preview builds. Its screen is a Perfil-style night
-page. Until decks exist it says one of three things, centred, a title and one short paragraph: sign in (with the primary
-button that opens Cuenta), Premium only (locked), or Premium is on and decks are coming.
+Perfil has a "Mis mazos" row above the account, only in development and preview builds. Every screen of it is a
+Perfil-style night page.
+
+- **Closed:** signed out, a centred title and paragraph with the primary button that opens Cuenta. Without Premium, the
+  same message and, under it, one danger button per deck: deleting never needs Premium.
+- **Open:** the decks as rows (name, card count), "Crear mazo" as the primary button and "Papelera" as a ghost one. A deck
+  shows its cards as rows (word, translations), then "Agregar tarjeta" (primary) and "Editar mazo" (secondary).
+- **Forms** are labelled fields down the page, errors under their field on save. A deck's two languages are chosen once,
+  each in a field that opens a pop-up with the languages and their flags (the chosen one carries the language menu's
+  check), and are not offered again when editing.
+- **Deleting is asked twice** in place: the danger button turns into "Sí, mandar a la papelera". The trash lists what was
+  deleted in the last 30 days; tapping a row restores it.

@@ -596,9 +596,55 @@
       "title": "Mis mazos es Premium",
       "body": "Por ahora está abierto solo para algunas cuentas de prueba. Si acaban de activártelo, conéctate a internet y vuelve a entrar aquí."
     },
-    "open": {
-      "title": "Ya tienes Premium",
-      "body": "Estamos construyendo Mis mazos. Pronto vas a poder crear el primero desde aquí."
+    "empty": {
+      "title": "Todavía no tienes mazos",
+      "body": "Crea uno con las palabras que quieras aprender: de una serie, de tu trabajo, de un viaje."
+    },
+    "create": "Crear mazo",
+    "save": "Guardar",
+    "cards_one": "{{count}} tarjeta",
+    "cards_other": "{{count}} tarjetas",
+    "noCards": "Este mazo todavía no tiene tarjetas.",
+    "addCard": "Agregar tarjeta",
+    "editDeck": "Editar mazo",
+    "more": "Ver más",
+    "deleteDeck": "Borrar mazo",
+    "deleteNamed": "Borrar «{{name}}»",
+    "deleteConfirm": "Sí, mandar a la papelera",
+    "failed": "No se pudo guardar. Inténtalo de nuevo.",
+    "loadFailed": "No se pudo abrir. Sal y vuelve a entrar.",
+    "form": {
+      "newTitle": "Nuevo mazo",
+      "name": "Nombre",
+      "nameMissing": "Ponle un nombre al mazo.",
+      "target": "Idioma que aprendes",
+      "learner": "Idioma de las traducciones",
+      "choose": "Elegir idioma",
+      "languagesMissing": "Elige los dos idiomas. Después no se pueden cambiar.",
+      "newPerDay": "Tarjetas nuevas por día",
+      "newPerDayInvalid": "Escribe un número del 0 al 999."
+    },
+    "card": {
+      "newTitle": "Nueva tarjeta",
+      "editTitle": "Editar tarjeta",
+      "term": "Palabra",
+      "termMissing": "Escribe la palabra.",
+      "translations": "Traducción",
+      "translationsMissing": "Escribe al menos una traducción.",
+      "translationsHelp": "Si hay más de una respuesta correcta, sepáralas con punto y coma.",
+      "hint": "Pista (opcional)",
+      "example": "Frase de ejemplo (opcional)",
+      "exampleTranslation": "Traducción de la frase (opcional)",
+      "exampleMissing": "Escribe primero la frase de ejemplo.",
+      "deckFull": "Este mazo llegó al máximo de 2000 tarjetas.",
+      "delete": "Borrar tarjeta"
+    },
+    "trash": {
+      "title": "Papelera",
+      "intro": "Lo que borras se queda aquí 30 días. Toca algo para recuperarlo.",
+      "empty": "La papelera está vacía.",
+      "restoreDeck": "Mazo. Toca para recuperarlo",
+      "restoreCard": "Tarjeta. Toca para recuperarla"
     }
   },
   "profile": {
