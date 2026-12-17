@@ -20,8 +20,8 @@ import { ThemedText } from '@/ui/themed-text';
 
 import { EditingPage } from './decks-page';
 import { DeleteButton } from './delete-button';
-import { LanguageGrid } from './language-grid';
-import type { DeckLanguage } from './language-grid';
+import { LanguageSelect } from './language-select';
+import type { DeckLanguage } from './language-select';
 import { useChange } from './use-change';
 
 function DeckForm({ deck }: { deck: Deck | null }) {
@@ -63,8 +63,8 @@ function DeckForm({ deck }: { deck: Deck | null }) {
       />
       {deck === null && (
         <>
-          <LanguageGrid label={t('decks.form.target')} value={target} onChange={setTarget} />
-          <LanguageGrid label={t('decks.form.learner')} value={learner} onChange={setLearner} />
+          <LanguageSelect label={t('decks.form.target')} value={target} onChange={setTarget} />
+          <LanguageSelect label={t('decks.form.learner')} value={learner} onChange={setLearner} />
           {tried && languagesMissing && (
             <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite">
               {t('decks.form.languagesMissing')}

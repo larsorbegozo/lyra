@@ -2350,7 +2350,7 @@ Perfil-style night page.
 - **Open:** the decks as rows (name, card count), "Crear mazo" as the primary button and "Papelera" as a ghost one. A deck
   shows its cards as rows (word, translations), then "Agregar tarjeta" (primary) and "Editar mazo" (secondary).
 - **Forms** are labelled fields down the page, errors under their field on save. A deck's two languages are chosen once,
-  in a two-column grid of flag tiles (the chosen one has a lit border and the language menu's check), and are not offered
-  again when editing.
+  each in a field that opens a pop-up with the languages and their flags (the chosen one carries the language menu's
+  check), and are not offered again when editing.
 - **Deleting is asked twice** in place: the danger button turns into "Sí, mandar a la papelera". The trash lists what was
   deleted in the last 30 days; tapping a row restores it.

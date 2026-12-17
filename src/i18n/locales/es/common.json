@@ -619,6 +619,7 @@
       "nameMissing": "Ponle un nombre al mazo.",
       "target": "Idioma que aprendes",
       "learner": "Idioma de las traducciones",
+      "choose": "Elegir idioma",
       "languagesMissing": "Elige los dos idiomas. Después no se pueden cambiar.",
       "newPerDay": "Tarjetas nuevas por día",
       "newPerDayInvalid": "Escribe un número del 0 al 999."
