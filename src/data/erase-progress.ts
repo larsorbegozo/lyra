@@ -21,6 +21,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
       UPDATE part_unlocks SET uploaded_at = NULL;
       UPDATE decks SET dirty = 1;
       UPDATE deck_cards SET dirty = 1;
+      UPDATE deck_review_events SET uploaded_at = NULL;
     `);
   });
 }
@@ -34,7 +35,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
  * This is the one place the app deletes review events, finished sessions and opened parts, and only when the learner asks
  * for it: deleting their account and choosing to erase this phone too, signing out, or starting another account on it. The append-only triggers are dropped and put back in the same
  * transaction, so a failure leaves everything as it was, and nothing else can delete a row. The trigger texts must stay the
- * same as in migrations 1, 12, 14 and 15; a test proves deleting is blocked again afterwards.
+ * same as in migrations 1, 12, 14, 15 and 26; a test proves deleting is blocked again afterwards.
  */
 export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null = null): Promise<void> {
   return withWriteTransaction(db, async () => {
@@ -47,6 +48,10 @@ export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null =
       DELETE FROM cards;
       DELETE FROM review_events;
       DELETE FROM placements;
+      DROP TRIGGER deck_review_events_no_delete;
+      DELETE FROM deck_review_events;
+      CREATE TRIGGER deck_review_events_no_delete BEFORE DELETE ON deck_review_events
+      BEGIN SELECT RAISE(ABORT, 'deck_review_events is append-only'); END;
       DELETE FROM deck_cards;
       DELETE FROM decks;
       DELETE FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'profile_photo', 'quests_seen', 'premium_until');

@@ -2,7 +2,9 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { createScheduler } from '@/core/learning';
 import { listCards, loadDeck } from '@/data/deck-repository';
+import { loadDeckStudy } from '@/data/deck-study';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Button } from '@/ui/button';
@@ -10,6 +12,7 @@ import { RowGroup } from '@/ui/row-group';
 import { SettingRow } from '@/ui/setting-row';
 import { ThemedText } from '@/ui/themed-text';
 
+import { DeckStudyActions } from './deck-study-actions';
 import { EditingPage } from './decks-page';
 
 // shortcut: cards are drawn 50 at a time inside the page's ScrollView, move to a FlatList if decks of hundreds feel slow.
@@ -21,7 +24,14 @@ export function DeckScreen() {
   const { db } = useDatabase();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [shown, setShown] = useState(PAGE);
-  const load = useCallback(async () => ({ deck: await loadDeck(db, id), cards: await listCards(db, id) }), [db, id]);
+  const load = useCallback(
+    async () => ({
+      deck: await loadDeck(db, id),
+      cards: await listCards(db, id),
+      study: await loadDeckStudy(db, await createScheduler(), id),
+    }),
+    [db, id],
+  );
   const loaded = useFocusLoad(load, 'The deck');
 
   if (loaded.status === 'ready' && loaded.data.deck === null) return <Redirect href="/decks" />;
@@ -31,6 +41,7 @@ export function DeckScreen() {
       {loaded.status === 'failed' && <ThemedText variant="body">{t('decks.loadFailed')}</ThemedText>}
       {loaded.status === 'ready' && (
         <>
+          {loaded.data.study !== null && <DeckStudyActions deckId={id} study={loaded.data.study} />}
           {loaded.data.cards.length === 0 ? (
             <ThemedText variant="body" color="textMuted">
               {t('decks.noCards')}
@@ -51,7 +62,7 @@ export function DeckScreen() {
           {loaded.data.cards.length > shown && (
             <Button variant="ghost" label={t('decks.more')} onPress={() => setShown(shown + PAGE)} />
           )}
-          <Button variant="primary" label={t('decks.addCard')} onPress={() => router.push({ pathname: '/decks/card-form', params: { deck: id } })} />
+          <Button variant="secondary" label={t('decks.addCard')} onPress={() => router.push({ pathname: '/decks/card-form', params: { deck: id } })} />
           <Button variant="secondary" label={t('decks.editDeck')} onPress={() => router.push({ pathname: '/decks/deck-form', params: { id } })} />
         </>
       )}

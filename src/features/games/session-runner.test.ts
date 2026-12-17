@@ -17,6 +17,8 @@ import { createTestDatabase } from '@/data/test-database';
 
 import { loadPlacementPack, recordPlacement } from '@/features/placement/start-point';
 
+import { listDeckEvents } from '@/data/deck-events';
+import { createCard, createDeck, listDecks } from '@/data/deck-repository';
 import { openSessionRunner } from './session-runner';
 import type { SessionRunner } from './session-runner';
 
@@ -378,5 +380,29 @@ describe('session runner: Repaso', () => {
     const state = await runner.begin({ kind: 'repaso', groupId: groupId });
     expect(new Set(state.queue.map((item) => item.wordId))).toEqual(new Set(taught));
     expect((await runner.begin({ kind: 'repaso', groupId: 'no-such-group' })).queue).toEqual([]);
+  });
+});
+
+describe('a deck session', () => {
+  it('teaches its cards in three rounds, rates each once and is recorded as a deck session', async () => {
+    const db = createTestDatabase();
+    await migrate(db);
+    const at = new Date('2026-12-17T12:00:00.000Z');
+    await createDeck(db, { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay: 2 }, at);
+    const [deck] = await listDecks(db);
+    for (const term of ['luggage', 'ticket', 'gate', 'seat']) {
+      await createCard(db, deck.id, { term, translations: [term], hint: null, example: null, exampleTranslation: null }, at);
+    }
+    const runner = await openSessionRunner({ db, now: () => at });
+    let state = await runner.begin({ kind: 'deck', deckId: deck.id });
+    expect(state.queue).toHaveLength(6);
+    while (state.queue.length > 0) {
+      state = await runner.submit(state, { wordId: state.queue[0].wordId, exerciseType: 'type-word', recallKind: 'production', correct: true, hintsUsed: 0, responseTimeMs: 900 });
+    }
+    const events = await listDeckEvents(db, deck.id);
+    expect(events).toHaveLength(6);
+    expect(events.filter((event) => event.rating !== null)).toHaveLength(2);
+    expect(await listReviewEvents(db)).toEqual([]);
+    expect(await runner.finish(state)).toMatchObject({ deckId: deck.id, targetLanguage: 'en', answers: 6 });
   });
 });

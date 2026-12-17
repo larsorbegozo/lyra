@@ -186,6 +186,8 @@ export interface FinishedSession {
   learnerLanguage: string;
   /** Set when the session was a timed run that reached the end of its clock. */
   run?: TimedRun;
+  /** Set when the session studied one of the learner's own decks: it counts for the streak and not for the path. */
+  deckId?: string;
 }
 
 export interface SessionState {

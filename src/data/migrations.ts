@@ -455,4 +455,41 @@ export const MIGRATIONS: readonly Migration[] = [
       CREATE INDEX deck_cards_deck ON deck_cards (deck_id, id);
     `,
   },
+  {
+    version: 26,
+    sql: `
+      -- The answers to the cards of the learner's own decks: append-only, like review_events. No foreign key to
+      -- deck_cards: the server removes a trashed card for good, and its answers still arrive on a new phone.
+      CREATE TABLE deck_review_events (
+        id TEXT PRIMARY KEY NOT NULL,
+        card_id TEXT NOT NULL,
+        exercise_type TEXT NOT NULL,
+        rating TEXT CHECK (rating IN ('again', 'hard', 'good', 'easy')),
+        correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+        hints_used INTEGER NOT NULL CHECK (hints_used >= 0),
+        response_time_ms INTEGER NOT NULL CHECK (response_time_ms >= 0),
+        answered_at TEXT NOT NULL,
+        local_date TEXT NOT NULL,
+        device_id TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        learner_language TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+      CREATE INDEX deck_review_events_card ON deck_review_events (card_id, answered_at);
+      CREATE INDEX deck_review_events_local_date ON deck_review_events (local_date);
+      CREATE TRIGGER deck_review_events_no_update BEFORE UPDATE OF id, card_id, exercise_type, rating, correct,
+        hints_used, response_time_ms, answered_at, local_date, device_id, target_language, learner_language
+        ON deck_review_events
+      BEGIN SELECT RAISE(ABORT, 'deck_review_events is append-only'); END;
+      CREATE TRIGGER deck_review_events_no_delete BEFORE DELETE ON deck_review_events
+      BEGIN SELECT RAISE(ABORT, 'deck_review_events is append-only'); END;
+
+      -- The deck a finished session studied, null for the path's own sessions.
+      ALTER TABLE study_sessions ADD COLUMN deck_id TEXT;
+      DROP TRIGGER study_sessions_no_update;
+      CREATE TRIGGER study_sessions_no_update BEFORE UPDATE OF id, started_at, completed_at, local_date, answers,
+        device_id, target_language, learner_language, timed_clock, timed_format, timed_seed, deck_id ON study_sessions
+      BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
+    `,
+  },
 ];
