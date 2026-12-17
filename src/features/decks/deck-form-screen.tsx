@@ -14,45 +14,23 @@ import {
 import type { Deck } from '@/data/deck-repository';
 import { useFocusLoad } from '@/features/data-loading/use-focus-load';
 import { useDatabase } from '@/features/startup/database-provider';
-import { hasLanguageTitle } from '@/i18n/language-name';
-import { fallbackLanguage, resources } from '@/i18n/resources';
 import { Button } from '@/ui/button';
-import { ChoiceList } from '@/ui/choice-list';
 import { TextField } from '@/ui/text-field';
 import { ThemedText } from '@/ui/themed-text';
 
 import { EditingPage } from './decks-page';
 import { DeleteButton } from './delete-button';
+import { LanguageGrid } from './language-grid';
+import type { DeckLanguage } from './language-grid';
 import { useChange } from './use-change';
-
-const LANGUAGES = Object.keys(resources[fallbackLanguage].common.languageTitles).filter(hasLanguageTitle);
-
-type Language = (typeof LANGUAGES)[number];
-
-function LanguageField({ label, value, onChange }: { label: string; value: Language | null; onChange: (code: Language) => void }) {
-  const { t } = useTranslation();
-  return (
-    <>
-      <ThemedText variant="heading" accessibilityRole="header">
-        {label}
-      </ThemedText>
-      <ChoiceList
-        accessibilityLabel={label}
-        value={value}
-        onChange={onChange}
-        options={LANGUAGES.map((code) => ({ value: code, label: t(`languageTitles.${code}`) }))}
-      />
-    </>
-  );
-}
 
 function DeckForm({ deck }: { deck: Deck | null }) {
   const { t } = useTranslation();
   const { change, failed } = useChange();
   const [name, setName] = useState(deck?.name ?? '');
   const [perDay, setPerDay] = useState(String(deck?.newPerDay ?? DEFAULT_NEW_PER_DAY));
-  const [target, setTarget] = useState<Language | null>(null);
-  const [learner, setLearner] = useState<Language | null>(null);
+  const [target, setTarget] = useState<DeckLanguage | null>(null);
+  const [learner, setLearner] = useState<DeckLanguage | null>(null);
   const [tried, setTried] = useState(false);
 
   const newPerDay = /^\d+$/.test(perDay) && Number(perDay) <= MAX_NEW_PER_DAY ? Number(perDay) : null;
@@ -85,8 +63,8 @@ function DeckForm({ deck }: { deck: Deck | null }) {
       />
       {deck === null && (
         <>
-          <LanguageField label={t('decks.form.target')} value={target} onChange={setTarget} />
-          <LanguageField label={t('decks.form.learner')} value={learner} onChange={setLearner} />
+          <LanguageGrid label={t('decks.form.target')} value={target} onChange={setTarget} />
+          <LanguageGrid label={t('decks.form.learner')} value={learner} onChange={setLearner} />
           {tried && languagesMissing && (
             <ThemedText variant="caption" color="wrong" accessibilityLiveRegion="polite">
               {t('decks.form.languagesMissing')}

@@ -1,0 +1,8 @@
+[
+  { "language": "en", "flag": "us" },
+  { "language": "es", "flag": "es" },
+  { "language": "pt", "flag": "br" },
+  { "language": "fr", "flag": "fr" },
+  { "language": "it", "flag": "it" },
+  { "language": "de", "flag": "de" }
+]
