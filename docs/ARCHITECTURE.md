@@ -404,9 +404,9 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
   it. Copying runs on the server (an Edge Function, because it copies Storage media between owners): it checks the token,
   that the receiver is Premium, and copies the deck as it is at that moment.
 - **A deck imported from an `.apkg` cannot be shared** (Lars, 17 December 2026): it is content Lyra did not make, and
-  copying it to another account through Lyra's servers would be redistribution. The deck stores that it came from an
-  `.apkg`, set when it is created and never changed, cards imported from an `.apkg` into an existing deck mark that deck
-  too, and the server refuses to create or use a share link for it.
+  copying it to another account through Lyra's servers would be redistribution. The deck stores whether it has ever received cards
+  from an `.apkg`, a flag that can be set and never cleared, and the server refuses to create or use a share link for a
+  flagged deck. The flag is reported by the app, so it stops the ordinary case and cannot stop a modified client.
 
 ### Premium
 
@@ -414,7 +414,9 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
   learner can read but never write (RLS), set by Lars by hand for testers. Play Billing (or RevenueCat) is its own
   project, with its own approval.
 - **The server enforces it:** RLS refuses inserts and updates to `decks`, `deck_cards`, `deck_shares` and media for an
-  account without an active entitlement; the app's checks are only for the interface.
+  account without an active entitlement; the app's checks are only for the interface. **Deleting is never gated:** the
+  owner can set `deleted_at` on their decks and cards and revoke their share links with or without Premium, and the
+  locked screen offers it, because the terms promise they can delete their content at any time.
 - **When it ends, Mis mazos locks** (Lars): decks can be neither studied nor edited. The phone keeps the last
   `premium_until` it read and locks once that date passes, even offline. **Locking deletes nothing:** renewing brings
   every deck back with its progress. This is the one exception to "Offline study is never behind a paywall" (Pack
@@ -430,7 +432,7 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
   `erasePhoneProgress` and the server's deletion include the new tables.
 
 **Build order (one pull request each):** 1. this plan; 2. the Premium entitlement and the build flag (server table, RLS,
-the locked and unlocked states); 3. decks and cards with text only: tables, migrations, create, edit, trash, sync, the
+the locked and unlocked states, the Premium date in the privacy policy); 3. decks and cards with text only: tables, migrations, create, edit, trash, sync, the
 privacy policy and terms; 4. studying a deck (`deck_review_events`, new per day, the games, streak, daily goal,
 Misiones); 5. images; 6. audio (recording and files, microphone permission); 7. CSV import and export; 8. `.apkg`
 import; 9. share links; 10. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
