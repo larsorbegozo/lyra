@@ -1,3 +1,4 @@
+import { readSetting, writeSetting } from './settings-repository';
 import type { SqlDatabase } from './sql-database';
 
 // Until when the signed-in account has Premium, as last read from the server. Kept on the phone so that what is locked
@@ -31,15 +32,11 @@ export async function savePremiumUntil(db: SqlDatabase, until: Date | null, now:
     await db.runAsync('DELETE FROM local_settings WHERE key = ?', [KEY]);
     return;
   }
-  await db.runAsync(
-    `INSERT INTO local_settings (key, value, updated_at) VALUES (?, ?, ?)
-     ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-    [KEY, until.toISOString(), now.toISOString()],
-  );
+  await writeSetting(db, KEY, until.toISOString(), now);
 }
 
 /** Whether the last Premium date read from the server is still ahead. */
 export async function hasPremium(db: SqlDatabase, now: Date): Promise<boolean> {
-  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM local_settings WHERE key = ?', [KEY]);
-  return row !== null && row !== undefined && Date.parse(row.value) > now.getTime();
+  const stored = await readSetting(db, KEY);
+  return stored !== undefined && Date.parse(stored) > now.getTime();
 }

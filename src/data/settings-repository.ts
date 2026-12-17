@@ -26,12 +26,12 @@ const CONTRARRELOJ_CLOCK_KEY = 'contrarreloj_clock';
 /** Also written by migration 10, for phones that had answers before onboarding existed. */
 const ONBOARDING_KEY = 'onboarding_completed_at';
 
-async function read(db: SqlDatabase, key: string): Promise<string | undefined> {
+export async function readSetting(db: SqlDatabase, key: string): Promise<string | undefined> {
   const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM local_settings WHERE key = ?', [key]);
   return row?.value;
 }
 
-async function write(db: SqlDatabase, key: string, value: string, now: Date): Promise<void> {
+export async function writeSetting(db: SqlDatabase, key: string, value: string, now: Date): Promise<void> {
   await db.runAsync(
     `INSERT INTO local_settings (key, value, updated_at) VALUES (?, ?, ?)
      ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
@@ -41,7 +41,7 @@ async function write(db: SqlDatabase, key: string, value: string, now: Date): Pr
 
 /** The session size the learner picked, or null before they picked one. */
 export async function loadChosenSessionSize(db: SqlDatabase): Promise<SessionSize | null> {
-  const stored = await read(db, SESSION_SIZE_KEY);
+  const stored = await readSetting(db, SESSION_SIZE_KEY);
   return SESSION_SIZES.find((size) => String(size) === stored) ?? null;
 }
 
@@ -50,16 +50,16 @@ export const loadSessionSize = async (db: SqlDatabase): Promise<SessionSize> =>
   (await loadChosenSessionSize(db)) ?? DEFAULT_SESSION_SIZE;
 
 export const saveSessionSize = (db: SqlDatabase, size: SessionSize, now: Date): Promise<void> =>
-  write(db, SESSION_SIZE_KEY, String(size), now);
+  writeSetting(db, SESSION_SIZE_KEY, String(size), now);
 
 /** Study answers the learner wants to give each day. */
 export async function loadDailyGoal(db: SqlDatabase): Promise<DailyGoal> {
-  const stored = await read(db, DAILY_GOAL_KEY);
+  const stored = await readSetting(db, DAILY_GOAL_KEY);
   return DAILY_GOALS.find((goal) => String(goal) === stored) ?? DEFAULT_DAILY_GOAL;
 }
 
 export const saveDailyGoal = (db: SqlDatabase, goal: DailyGoal, now: Date): Promise<void> =>
-  write(db, DAILY_GOAL_KEY, String(goal), now);
+  writeSetting(db, DAILY_GOAL_KEY, String(goal), now);
 
 /** The daily reminder as the learner set it. A null time is the automatic one. */
 export interface ReminderSettings {
@@ -71,48 +71,48 @@ export interface ReminderSettings {
 const clockTime = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 export async function loadReminderSettings(db: SqlDatabase): Promise<ReminderSettings> {
-  const [enabled, time] = await Promise.all([read(db, REMINDER_ENABLED_KEY), read(db, REMINDER_TIME_KEY)]);
+  const [enabled, time] = await Promise.all([readSetting(db, REMINDER_ENABLED_KEY), readSetting(db, REMINDER_TIME_KEY)]);
   const chosen = clockTime.exec(time ?? '');
   return { enabled: enabled === 'on', time: chosen ? Number(chosen[1]) * 60 + Number(chosen[2]) : null };
 }
 
 export const saveReminderEnabled = (db: SqlDatabase, enabled: boolean, now: Date): Promise<void> =>
-  write(db, REMINDER_ENABLED_KEY, enabled ? 'on' : OFF, now);
+  writeSetting(db, REMINDER_ENABLED_KEY, enabled ? 'on' : OFF, now);
 
 export function saveReminderTime(db: SqlDatabase, time: number | null, now: Date): Promise<void> {
   const two = (value: number) => String(value).padStart(2, '0');
   const stored = time === null ? 'auto' : `${two(Math.floor(time / 60))}:${two(time % 60)}`;
-  return write(db, REMINDER_TIME_KEY, stored, now);
+  return writeSetting(db, REMINDER_TIME_KEY, stored, now);
 }
 
 /** Whether the one-time offer of the reminder was already shown. */
 export const loadReminderOfferSeen = async (db: SqlDatabase): Promise<boolean> =>
-  (await read(db, REMINDER_OFFER_KEY)) !== undefined;
+  (await readSetting(db, REMINDER_OFFER_KEY)) !== undefined;
 
 export const saveReminderOfferSeen = (db: SqlDatabase, now: Date): Promise<void> =>
-  write(db, REMINDER_OFFER_KEY, now.toISOString(), now);
+  writeSetting(db, REMINDER_OFFER_KEY, now.toISOString(), now);
 
 /** What the learner said they know, or null before they were asked. */
 export async function loadStartLevel(db: SqlDatabase): Promise<StartLevel | null> {
-  const stored = await read(db, START_LEVEL_KEY);
+  const stored = await readSetting(db, START_LEVEL_KEY);
   return START_LEVELS.find((level) => level === stored) ?? null;
 }
 
 export const saveStartLevel = (db: SqlDatabase, level: StartLevel, now: Date): Promise<void> =>
-  write(db, START_LEVEL_KEY, level, now);
+  writeSetting(db, START_LEVEL_KEY, level, now);
 
 export const loadOnboardingDone = async (db: SqlDatabase): Promise<boolean> =>
-  (await read(db, ONBOARDING_KEY)) !== undefined;
+  (await readSetting(db, ONBOARDING_KEY)) !== undefined;
 
 export const saveOnboardingDone = (db: SqlDatabase, now: Date): Promise<void> =>
-  write(db, ONBOARDING_KEY, now.toISOString(), now);
+  writeSetting(db, ONBOARDING_KEY, now.toISOString(), now);
 
 /** Whether Home's one-time offer of the placement test was already answered. */
 export const loadPlacementOfferSeen = async (db: SqlDatabase): Promise<boolean> =>
-  (await read(db, PLACEMENT_OFFER_KEY)) !== undefined;
+  (await readSetting(db, PLACEMENT_OFFER_KEY)) !== undefined;
 
 export const savePlacementOfferSeen = (db: SqlDatabase, now: Date): Promise<void> =>
-  write(db, PLACEMENT_OFFER_KEY, now.toISOString(), now);
+  writeSetting(db, PLACEMENT_OFFER_KEY, now.toISOString(), now);
 
 /** The switches of the Ajustes screen (design/DESIGN.md §14). Each is on until the learner turns it off. */
 export interface Preferences {
@@ -130,7 +130,7 @@ const PREFERENCE_KEYS: Record<keyof Preferences, string> = {
 };
 
 export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
-  const isOn = async (name: keyof Preferences) => (await read(db, PREFERENCE_KEYS[name])) !== OFF;
+  const isOn = async (name: keyof Preferences) => (await readSetting(db, PREFERENCE_KEYS[name])) !== OFF;
   const [listeningGames, haptics, sounds, newWordAudio] = await Promise.all([
     isOn('listeningGames'),
     isOn('haptics'),
@@ -141,7 +141,7 @@ export async function loadPreferences(db: SqlDatabase): Promise<Preferences> {
 }
 
 export const savePreference = (db: SqlDatabase, name: keyof Preferences, on: boolean, now: Date): Promise<void> =>
-  write(db, PREFERENCE_KEYS[name], on ? 'on' : OFF, now);
+  writeSetting(db, PREFERENCE_KEYS[name], on ? 'on' : OFF, now);
 
 /**
  * The learner's avatar: their initial drawn in stars (`auto`), their own photo (`photo`, which reads as `auto` while the
@@ -178,9 +178,9 @@ export const cleanProfileName = (name: string): string => [...name.trim()].slice
 /** What the learner chose for their profile. A key this version does not know reads as the automatic avatar. */
 export async function loadProfile(db: SqlDatabase): Promise<Profile> {
   const [name, avatar, photo] = await Promise.all([
-    read(db, PROFILE_NAME_KEY),
-    read(db, PROFILE_AVATAR_KEY),
-    read(db, PROFILE_PHOTO_KEY),
+    readSetting(db, PROFILE_NAME_KEY),
+    readSetting(db, PROFILE_AVATAR_KEY),
+    readSetting(db, PROFILE_PHOTO_KEY),
   ]);
   return {
     name: cleanProfileName(name ?? ''),
@@ -208,14 +208,14 @@ export async function saveProfile(
   profile: Omit<Profile, 'photo'> & { photo?: string | null },
   now: Date,
 ): Promise<void> {
-  await write(db, PROFILE_NAME_KEY, cleanProfileName(profile.name), now);
-  await write(db, PROFILE_AVATAR_KEY, profile.avatar, now);
-  if (profile.photo !== undefined) await write(db, PROFILE_PHOTO_KEY, profile.photo ?? '', now);
+  await writeSetting(db, PROFILE_NAME_KEY, cleanProfileName(profile.name), now);
+  await writeSetting(db, PROFILE_AVATAR_KEY, profile.avatar, now);
+  if (profile.photo !== undefined) await writeSetting(db, PROFILE_PHOTO_KEY, profile.photo ?? '', now);
 }
 
 /** The Contrarreloj choices played last, as the feature wrote them; undefined before the first run. */
 export async function loadRunChoice(db: SqlDatabase): Promise<{ format?: string; clock?: string }> {
-  const [format, clock] = await Promise.all([read(db, CONTRARRELOJ_FORMAT_KEY), read(db, CONTRARRELOJ_CLOCK_KEY)]);
+  const [format, clock] = await Promise.all([readSetting(db, CONTRARRELOJ_FORMAT_KEY), readSetting(db, CONTRARRELOJ_CLOCK_KEY)]);
   return { format, clock };
 }
 
@@ -224,8 +224,8 @@ export async function saveRunChoice(
   { format, clock }: { format: string; clock: string },
   now: Date,
 ): Promise<void> {
-  await write(db, CONTRARRELOJ_FORMAT_KEY, format, now);
-  await write(db, CONTRARRELOJ_CLOCK_KEY, clock, now);
+  await writeSetting(db, CONTRARRELOJ_FORMAT_KEY, format, now);
+  await writeSetting(db, CONTRARRELOJ_CLOCK_KEY, clock, now);
 }
 
 /**
@@ -233,7 +233,7 @@ export async function saveRunChoice(
  * and nothing is derived from it, so a missing or unreadable value reads as nothing seen.
  */
 export async function loadQuestsSeen(db: SqlDatabase): Promise<Record<string, number>> {
-  const stored = await read(db, QUESTS_SEEN_KEY);
+  const stored = await readSetting(db, QUESTS_SEEN_KEY);
   let parsed: unknown = null;
   try {
     parsed = JSON.parse(stored ?? 'null');
@@ -247,4 +247,4 @@ export async function loadQuestsSeen(db: SqlDatabase): Promise<Record<string, nu
 }
 
 export const saveQuestsSeen = (db: SqlDatabase, seen: Record<string, number>, now: Date): Promise<void> =>
-  write(db, QUESTS_SEEN_KEY, JSON.stringify(seen), now);
+  writeSetting(db, QUESTS_SEEN_KEY, JSON.stringify(seen), now);
