@@ -363,7 +363,7 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
 ### Making and changing decks
 
 - **Tables:** `decks` (id, owner, name, target language, learner's language, new per day, `created_at`, `updated_at`,
-  `deleted_at`, the share origin if it is a copy) and `deck_cards` (id, deck id, position, the fields above, media paths,
+  `deleted_at`, the share origin if it is a copy, whether it holds `.apkg` content) and `deck_cards` (id, deck id, position, the fields above, media paths,
   `updated_at`, `deleted_at`). UUIDv7 ids from the device. These rows are **content the learner owns**, so unlike events
   they are edited: on sync the later `updated_at` wins, row by row.
 - **Delete is a trash of 30 days** (Lars): deleting a deck or a card sets `deleted_at`, the trash lists them and can
@@ -403,8 +403,10 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
 - A `deck_shares` row (id, deck id, an unguessable token, `created_at`, `revoked_at`) backs the link; the owner can revoke
   it. Copying runs on the server (an Edge Function, because it copies Storage media between owners): it checks the token,
   that the receiver is Premium, and copies the deck as it is at that moment.
-- **Open question for Lars:** a deck imported from someone else's `.apkg` is content Lyra did not make. Sharing it copies
-  it through Lyra's servers, which is redistribution. Proposed: decks imported from `.apkg` cannot be shared.
+- **A deck imported from an `.apkg` cannot be shared** (Lars, 17 December 2026): it is content Lyra did not make, and
+  copying it to another account through Lyra's servers would be redistribution. The deck stores that it came from an
+  `.apkg`, set when it is created and never changed, cards imported from an `.apkg` into an existing deck mark that deck
+  too, and the server refuses to create or use a share link for it.
 
 ### Premium
 
