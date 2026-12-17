@@ -29,8 +29,14 @@ export function AmbientScope({ children }: { children: ReactNode }) {
 
 export const useAmbientScope = () => useContext(AmbientContext);
 
-/** Whether ambient animation may run here: always, unless an `AmbientScope` says its screen is not in view. */
-export const useAmbientInView = () => useContext(AmbientContext)?.inView ?? true;
+/**
+ * Whether ambient animation may run here: with the app in front and, inside an `AmbientScope`, its screen in view. A loop
+ * depends on this to start again when the learner comes back, since backgrounding can leave it dead.
+ */
+export function useAmbientInView(): boolean {
+  const appActive = useAppActive();
+  return useContext(AmbientContext)?.inView ?? appActive;
+}
 
 /** False while the app is in the background (or, on iOS, behind a system overlay). */
 function useAppActive(): boolean {
