@@ -1,6 +1,7 @@
 import { createScheduler, wordState } from '@/core/learning';
 import type { CardState, ReviewEvent, Scheduler, WordState } from '@/core/learning';
 import { loadDeckCardState, saveDeckAnswer } from '@/data/deck-events';
+import { loadDeck } from '@/data/deck-repository';
 import { loadDeckStudy } from '@/data/deck-study';
 import type { DeckStudy } from '@/data/deck-study';
 import {
@@ -96,8 +97,10 @@ function deckStore(db: SqlDatabase, deckId: string): WordStore {
       return new Map(words.map(({ id }) => [id, wordState(cards.get(id) ?? null)]));
     },
     async packInfo() {
-      const { targetLanguage, learnerLanguage } = await read();
-      return { targetLanguage, learnerLanguage, packVersion: 1 };
+      // Asked on every answer, so it reads only the deck's row: no cards, no replay.
+      const deck = await loadDeck(db, deckId);
+      if (deck === null) throw new Error(`Deck "${deckId}" does not exist.`);
+      return { targetLanguage: deck.targetLanguage, learnerLanguage: deck.learnerLanguage, packVersion: 1 };
     },
     card: (scheduler, cardId) => loadDeckCardState(db, scheduler, cardId),
     save: (event) => saveDeckAnswer(db, event),

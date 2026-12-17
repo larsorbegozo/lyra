@@ -13,6 +13,7 @@ import type { StoredWord } from './word-repository';
 export const MIN_CARDS_TO_STUDY = 4;
 
 export interface DeckStudy {
+  name: string;
   targetLanguage: string;
   learnerLanguage: string;
   /** The deck's cards as the games take them: a card has the shape of a pack word, with the deck as its pack. */
@@ -28,6 +29,7 @@ export async function loadDeckStudy(db: SqlDatabase, scheduler: Scheduler, deckI
   const [deck, cards, events] = await Promise.all([loadDeck(db, deckId), listCards(db, deckId), listDeckEvents(db, deckId)]);
   if (deck === null) return null;
   return {
+    name: deck.name,
     targetLanguage: deck.targetLanguage,
     learnerLanguage: deck.learnerLanguage,
     newPerDay: deck.newPerDay,

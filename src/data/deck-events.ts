@@ -35,8 +35,8 @@ const COLUMNS = `id, card_id, exercise_type, rating, correct, hints_used, respon
   device_id, target_language, learner_language`;
 
 /** A stored or downloaded row is checked by the same parser as any event that crosses a boundary. */
-function eventOf(row: unknown, correct: unknown, cardId: unknown): ReviewEvent {
-  return parseServerEvent({ ...(row as object), correct, word_id: cardId, pack_version: DECK_PACK_VERSION });
+function eventOf(row: object, correct: unknown, cardId: unknown): ReviewEvent {
+  return parseServerEvent({ ...row, correct, word_id: cardId, pack_version: DECK_PACK_VERSION });
 }
 
 const fromRow = (row: Row): ReviewEvent => eventOf(row, row.correct === 1, row.card_id);
