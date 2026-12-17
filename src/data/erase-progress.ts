@@ -13,6 +13,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
     await db.execAsync(`
       ${FORGET_OWNER_SQL}
       DELETE FROM terms_acceptances;
+      DELETE FROM local_settings WHERE key = 'premium_until';
       DELETE FROM event_uploads;
       DELETE FROM download_cursors;
       UPDATE placements SET uploaded_at = NULL;
@@ -24,7 +25,7 @@ export function forgetAccountSync(db: SqlDatabase): Promise<void> {
 
 /**
  * Erases everything the learner did on this phone: every review event, card, finished session, placement and opened part,
- * the name, avatar and photo they chose, what Misiones last showed, the terms they accepted and the sync marks. Words and
+ * the name, avatar and photo they chose, the account's Premium date, what Misiones last showed, the terms they accepted and the sync marks. Words and
  * packs stay (they are content), and so does the device id. `keepTermsOf` spares the acceptances of the account that is
  * about to use the phone.
  *
@@ -44,7 +45,7 @@ export function erasePhoneProgress(db: SqlDatabase, keepTermsOf: string | null =
       DELETE FROM cards;
       DELETE FROM review_events;
       DELETE FROM placements;
-      DELETE FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'profile_photo', 'quests_seen');
+      DELETE FROM local_settings WHERE key IN ('profile_name', 'profile_avatar', 'profile_photo', 'quests_seen', 'premium_until');
       DROP TRIGGER part_unlocks_no_delete;
       DELETE FROM part_unlocks;
       CREATE TRIGGER part_unlocks_no_delete BEFORE DELETE ON part_unlocks

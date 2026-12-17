@@ -583,6 +583,24 @@
     "leagues": "Aquí habrá ligas semanales para medirte con otras personas.",
     "community": "Aquí habrá amistades, clanes y partidas privadas."
   },
+  "decks": {
+    "title": "Mis mazos",
+    "back": "Cerrar",
+    "note": "Tus propias palabras, a tu manera",
+    "signedOut": {
+      "title": "Entra para usar Mis mazos",
+      "body": "Tus mazos se guardan en tu cuenta, así los tienes en cualquier teléfono.",
+      "action": "Entrar"
+    },
+    "locked": {
+      "title": "Mis mazos es Premium",
+      "body": "Por ahora está abierto solo para algunas cuentas de prueba. Si acaban de activártelo, conéctate a internet y vuelve a entrar aquí."
+    },
+    "open": {
+      "title": "Ya tienes Premium",
+      "body": "Estamos construyendo Mis mazos. Pronto vas a poder crear el primero desde aquí."
+    }
+  },
   "profile": {
     "title": "Perfil",
     "myTitle": "Mi perfil",

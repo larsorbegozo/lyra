@@ -2339,3 +2339,9 @@ gems are above). Rules already fixed for them:
   drawn for Lyra in `src/ui/icon.tsx` (`assets/icons/LICENSE.md`).
 - Asking a signed-in learner to accept: those signed in before the checkbox, and everyone when the terms change. Needed
   before the server requires an acceptance to upload answers (`docs/ARCHITECTURE.md`, Terms acceptance).
+
+### Mis mazos (test builds only)
+
+Perfil has a "Mis mazos" row above the account, only in development and preview builds. Its screen is a Perfil-style night
+page. Until decks exist it says one of three things, centred, a title and one short paragraph: sign in (with the primary
+button that opens Cuenta), Premium only (locked), or Premium is on and decks are coming.

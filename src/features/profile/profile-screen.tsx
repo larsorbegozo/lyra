@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { decksEnabled } from '@/features/decks/decks-enabled';
 import { languageName } from '@/features/languages/language-name';
 import { useDatabase } from '@/features/startup/database-provider';
 import { Arrive } from '@/ui/arrive';
@@ -18,7 +19,7 @@ import { StatTiles } from './stat-tiles';
 import { useAvatarLook, useProfile } from './use-profile';
 import { useProfileSummary } from './use-profile-summary';
 
-const open = (href: '/stats' | '/level') => () => router.push(href);
+const open = (href: '/stats' | '/level' | '/decks') => () => router.push(href);
 
 /**
  * Perfil (design/DESIGN.md §14 Profile), from the avatar on Inicio: who the learner is and how they are doing. The
@@ -71,7 +72,20 @@ export function ProfileScreen() {
             />
           </RowGroup>
         </Arrive>
-        <Arrive index={3}>
+        {decksEnabled && (
+          <Arrive index={3}>
+            <RowGroup>
+              <SettingRow
+                art={profileArt.decks}
+                title={t('decks.title')}
+                note={t('decks.note')}
+                onPress={open('/decks')}
+                chevron
+              />
+            </RowGroup>
+          </Arrive>
+        )}
+        <Arrive index={4}>
           <AccountGroup />
         </Arrive>
       </View>
