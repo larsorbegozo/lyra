@@ -40,6 +40,7 @@ export function PlacementScreen(props: PlacementScreenProps) {
   if (started) return <PlacementTest {...props} />;
   return (
     <StepFrame
+      pose="listening"
       onBack={onBack}
       actions={
         <>
@@ -134,7 +135,7 @@ function Result({ result, onContinue }: { result: PlacementResult; onContinue: (
   const { t } = useTranslation();
   const { startPart, opened, wordsToCheck } = result;
   return (
-    <StepFrame actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
+    <StepFrame pose="celebrating" actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
       <ThemedText variant="title" accessibilityRole="header">
         {t('placement.done')}
       </ThemedText>

@@ -168,7 +168,7 @@ function Steps({ start }: { start: Start }) {
 
   return (
     <>
-      <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
+      <StepFrame step={step} pose={step === 'level' ? 'curious' : 'happy'} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
         {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
         {failed && (

@@ -916,16 +916,20 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   (`MascotSlot` `home`, pose `resting`, which draws her lantern and books). Sky and hills are anchored to the top and bottom, the cream
   between them stretches. The text and buttons scroll when the system font is large. Scenery and Lyra are decoration,
   hidden from a screen reader.
-- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the groups step,
-  the size step, or, once the size was chosen, back in the first session.
-- **First session:** an ordinary Aprender session of 6 items (8 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
+- **Look of the steps** (Lars, 17 December 2026): level, session size and the placement test's intro, loading and result
+  share `StepFrame`, which is the games' pixel look (`NightScreen` `game`) with Lyra over the content (`MascotSlot` `hero`):
+  `curious` at the level, `happy` at the size, `listening` at the test's intro, `celebrating` at its result, none while
+  loading or on an error.
+- Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
+  or, once the size was chosen, back in the first session.
+- **First session:** an ordinary Aprender session of 9 items (12 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
   size step; answers already given are kept. Its results have one button, "Seguir". Onboarding counts as finished as
   soon as those results show.
 - **Account offer:** the Cuenta card ("Guardar mi progreso", with its terms and age checkbox and legal links) with
   `ghost` "Ahora no" at the bottom, which becomes `primary` "Listo" once signed in. Both, and Android back, go Home.
   Nothing before this step needs a connection. A build without Supabase settings skips the offer.
 - **"Sé algo" takes the placement test** (Prueba de nivel, below; it replaced asking every new word before teaching it,
-  27 November 2026), and its first session has 8 words instead of 6. A right guess among four is possible; the first
+  27 November 2026), and its first session has 12 items instead of 9. A right guess among four is possible; the first
   review corrects it.
 - Step 2 is skipped while there is one pair to learn: the level step says "Vas a aprender inglés." The picker comes with
   the second pair, together with filtering sessions, words, sky and stats by it.
