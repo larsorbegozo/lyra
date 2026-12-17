@@ -19,6 +19,7 @@ import { fetchProfileFromSupabase, sendProfileToSupabase } from '@/data/supabase
 import { fetchStudySessionsFromSupabase, sendStudySessionsToSupabase } from '@/data/supabase-study-sessions';
 import { sendTermsToSupabase } from '@/data/supabase-terms';
 import { uploadPendingTerms } from '@/data/terms-acceptance';
+import { decksEnabled } from '@/features/decks/decks-enabled';
 import { requestReminders } from '@/features/reminders/request-reminders';
 
 import { onlyAs } from './only-as';
@@ -72,7 +73,7 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
     syncProgress.reach('profile');
     await syncProfile(db, fetchProfile, sendProfile, photos);
     // Last, so a change the server refuses (Premium ended) holds back nothing else.
-    await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
+    if (decksEnabled) await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
     // What was restored, opened parts included, can change what there is to remind about.
     requestReminders();
     return true;

@@ -38,11 +38,11 @@ create index deck_cards_by_arrival on public.deck_cards (user_id, received_at, i
 create index deck_cards_by_deck on public.deck_cards (deck_id, user_id);
 
 -- Premium is enforced here. Writing content needs an edit made while the account had Premium (a phone that was offline
--- may deliver it up to 30 days after Premium ended). Deleting never needs Premium.
+-- may deliver it up to 30 days after Premium ended). Deleting never needs Premium: a row that arrives deleted is taken as
+-- it is, with any edit it carries, and the purge below removes it. Bringing one back is a write like any other.
 create function public.guard_deck_write() returns trigger
 language plpgsql set search_path = '' as $$
 declare
-  unchanging constant text[] := array['deleted_at', 'updated_at', 'received_at'];
   exists_already boolean;
 begin
   new.received_at := now();
@@ -51,9 +51,6 @@ begin
     if new.updated_at < old.updated_at then
       return null;
     end if;
-    if new.deleted_at is not null and to_jsonb(new) - unchanging = to_jsonb(old) - unchanging then
-      return new;
-    end if;
   else
     -- An upsert of a row that is already here fires this first; the update it turns into is what gets judged.
     execute format('select exists (select 1 from public.%I where id = $1)', tg_table_name) into exists_already using new.id;
@@ -61,7 +58,7 @@ begin
       return new;
     end if;
   end if;
-  if auth.uid() is null or exists (
+  if new.deleted_at is not null or auth.uid() is null or exists (
     select 1 from public.premium
     where user_id = auth.uid()
       and premium_until > now() - interval '30 days'

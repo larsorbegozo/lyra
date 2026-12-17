@@ -116,13 +116,14 @@ const cardValues = (card: CardFields) => [
 /** Adds a card. False, and nothing stored, when the deck is full. */
 export async function createCard(db: SqlDatabase, deckId: string, card: CardFields, now: Date): Promise<boolean> {
   const at = now.toISOString();
-  const { changes } = (await db.runAsync(
+  const added = await db.getFirstAsync(
     `INSERT INTO deck_cards (id, deck_id, term, translations, hint, example, example_translation, created_at, updated_at, dirty)
      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 1
-     WHERE (SELECT COUNT(*) FROM deck_cards WHERE deck_id = ? AND deleted_at IS NULL) < ?`,
+     WHERE (SELECT COUNT(*) FROM deck_cards WHERE deck_id = ? AND deleted_at IS NULL) < ?
+     RETURNING id`,
     [await newId(db, now), deckId, ...cardValues(card), at, at, deckId, MAX_CARDS_PER_DECK],
-  )) as { changes: number | bigint };
-  return Number(changes) === 1;
+  );
+  return added !== null;
 }
 
 export async function updateCard(db: SqlDatabase, id: string, card: CardFields, now: Date): Promise<void> {

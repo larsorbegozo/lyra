@@ -27,7 +27,9 @@ import { useChange } from './use-change';
 
 const LANGUAGES = Object.keys(resources[fallbackLanguage].common.languageTitles).filter(hasLanguageTitle);
 
-function LanguageField({ label, value, onChange }: { label: string; value: string | null; onChange: (code: string) => void }) {
+type Language = (typeof LANGUAGES)[number];
+
+function LanguageField({ label, value, onChange }: { label: string; value: Language | null; onChange: (code: Language) => void }) {
   const { t } = useTranslation();
   return (
     <>
@@ -38,7 +40,7 @@ function LanguageField({ label, value, onChange }: { label: string; value: strin
         accessibilityLabel={label}
         value={value}
         onChange={onChange}
-        options={LANGUAGES.map((code) => ({ value: code as string, label: t(`languageTitles.${code}`) }))}
+        options={LANGUAGES.map((code) => ({ value: code, label: t(`languageTitles.${code}`) }))}
       />
     </>
   );
@@ -49,8 +51,8 @@ function DeckForm({ deck }: { deck: Deck | null }) {
   const { change, failed } = useChange();
   const [name, setName] = useState(deck?.name ?? '');
   const [perDay, setPerDay] = useState(String(deck?.newPerDay ?? DEFAULT_NEW_PER_DAY));
-  const [target, setTarget] = useState<string | null>(null);
-  const [learner, setLearner] = useState<string | null>(null);
+  const [target, setTarget] = useState<Language | null>(null);
+  const [learner, setLearner] = useState<Language | null>(null);
   const [tried, setTried] = useState(false);
 
   const newPerDay = /^\d+$/.test(perDay) && Number(perDay) <= MAX_NEW_PER_DAY ? Number(perDay) : null;

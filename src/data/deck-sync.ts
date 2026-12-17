@@ -36,11 +36,11 @@ async function upload(db: SqlDatabase, table: DeckTable, send: SendDeckRows): Pr
     let settled = 0;
     for (const row of rows) {
       // Only the version that was sent is clean: a row edited while it travelled goes again on the next pass.
-      const { changes } = (await db.runAsync(`UPDATE ${table} SET dirty = 0 WHERE id = ? AND updated_at = ?`, [
+      const clean = await db.getFirstAsync(`UPDATE ${table} SET dirty = 0 WHERE id = ? AND updated_at = ? RETURNING id`, [
         row.id ?? null,
         row.updated_at ?? null,
-      ])) as { changes: number | bigint };
-      settled += Number(changes);
+      ]);
+      if (clean !== null) settled += 1;
     }
     if (settled === 0 || rows.length < UPLOAD_BATCH_SIZE) return;
   }
