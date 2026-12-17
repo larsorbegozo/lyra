@@ -319,6 +319,121 @@ the 60-second clock and the results (the first playable version, tried on the A2
 parejas; 6. the Recarga clock; 7. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
 motion, the A22 5G at 60 fps).
 
+## Mis mazos: the learner's own decks (decided by Lars, 17 December 2026; not built)
+
+A **Premium** learner can make their own decks, as in Anki: create one from nothing, import one from CSV or an Anki
+`.apkg`, edit and delete its cards, share a private copy by link, and study it with FSRS and the games Lyra already has.
+It is a separate mode, **Mis mazos**: a deck never enters the path, the stars, placement, Repaso or Contrarreloj, and the
+path stays the same for every learner. **It ships only in test builds**, never in 1.0.0 (Lars): the whole feature is
+behind a build flag that is on in the `preview` and development profiles and off in production.
+
+### A card is a word
+
+A card has the shape of a pack word, not Anki's free front and back, so every game works on it unchanged:
+
+- **Fields:** `term` (target language, required), `translations` (one or more, all accepted, the first shown; required),
+  `hint`, `example`, `exampleTranslation` (only with `example`), `image` (one), `audio` (the term) and `exampleAudio`.
+  The same rules as `parsePack`: a hint for senses, an example translation only with an example.
+- **A deck declares its target language and its learner's language** (BCP 47, chosen when it is made, never changed
+  afterwards). The typing check, the games and the interface read them from the deck, never assume a pair.
+- **No reverse cards, cloze or text formatting** for now (Lars). One card is one word, as one pack word is one sense.
+- **The games pick themselves.** The registry already serves each item only to games that can show its word: a card
+  without an example never reaches Completa la frase or Ordena la frase, one without audio never reaches Escucha y elige.
+  Wrong options come from the same deck; a deck with too few cards for a choice game simply gets the games that need none.
+  Ordena la frase only takes examples marked `one` (Data, Example word order), which a learner's card never is, so it is
+  left out of Mis mazos. `GameResult`, the exercise types, `rateResult` and the FSRS parameters do not change.
+
+### Studying a deck
+
+- **A new card is taught in the three rounds** with one rating, exactly as a new word on the path (`rateResult`). Due
+  reviews come first, then new cards in the deck's order.
+- **New cards per day** is a setting of each deck, as in Anki (default 10). It counts the deck's cards first answered on
+  the learner's local date, derived from events, never stored as a counter.
+- **The answers go to their own append-only table, `deck_review_events`**: the same columns and rules as `review_events`
+  (UUIDv7 id from the device, rating null or one of four, exercise type, local date, never updated or deleted) with
+  `card_id` in place of `word_id` and no `pack_version`. `review_events.word_id` references `words`, and everything the
+  path, the stars and Stats derive reads that table, so keeping deck answers apart means none of them changes. Card state
+  is rebuilt by the same `replayEvents` in `src/core/learning` from a deck card's events.
+- **Counts for the streak, the daily goal and Misiones** (Lars). A finished deck session writes its `study_sessions` row
+  like any session, with the deck's languages and a new nullable `deck_id`; the daily goal and the quest facts add the
+  rated deck answers of the day. Contrarreloj on decks is a later, low-priority feature (logged in Notion).
+- **Editing a card keeps its progress** (Lars): the card id stays, so its events still apply. Only a card that is deleted
+  stops being asked.
+
+### Making and changing decks
+
+- **Tables:** `decks` (id, owner, name, target language, learner's language, new per day, `created_at`, `updated_at`,
+  `deleted_at`, the share origin if it is a copy) and `deck_cards` (id, deck id, position, the fields above, media paths,
+  `updated_at`, `deleted_at`). UUIDv7 ids from the device. These rows are **content the learner owns**, so unlike events
+  they are edited: on sync the later `updated_at` wins, row by row.
+- **Delete is a trash of 30 days** (Lars): deleting a deck or a card sets `deleted_at`, the trash lists them and can
+  restore them, and after 30 days the server removes them and their media for good (a scheduled job). The phone never
+  hard-deletes; their events stay, as every event does.
+- **Images:** from the gallery only, through expo-image-picker (no camera). **Audio:** recorded with the microphone
+  (expo-audio's recorder) or chosen as a file. The microphone permission is asked only when the learner first taps
+  record; refusing it leaves file upload working.
+- **Limits (to tune later):** 2,000 cards per deck, 1 MB per image or clip, 30 s per recording. An image over the limit is
+  shrunk by the picker's quality option or refused with a clear message, never stored half-done.
+- **Offline first:** a deck is made, edited and studied offline; rows and media upload when there is a connection,
+  as events already do. Media lives in a private Storage bucket under the owner's id (RLS: the owner only) and is kept
+  on the phone, so studying never needs the network. `audioSource` stays the only place that turns a stored path into a
+  playable clip; images get the same single function.
+
+### CSV and Anki import, CSV export
+
+- **CSV:** UTF-8, a header row naming the columns (`term`, `translations` with `;` between answers, `hint`, `example`,
+  `example_translation`). A preview shows the first rows and every row that will be refused (missing term or
+  translation, over the limit) before anything is stored. **Export** writes the same CSV, text only; media stays out of
+  the file.
+- **Anki `.apkg`:** an `.apkg` is a zip with a SQLite collection and its media. Anki 2.1.50 and later write the
+  collection compressed with zstd (`collection.anki21b`) beside an old-format stub, and a media list in protobuf; both
+  formats are read (to confirm on real decks before building). The learner **maps the note's fields** (which one is the
+  term, the translation, the example) with a preview; HTML is stripped to plain text, the first `[sound:…]` becomes the
+  audio and the first `<img>` the image. **Anki's review history is not imported:** each card starts new, so every event
+  stays one Lyra answer. The deck is the learner's own and is never redistributed by Lyra (`CLAUDE.md`, Content).
+- **New dependencies (approved by Lars, 17 December 2026):** a zip reader (fflate) and a zstd decompressor (fzstd), both
+  pure JavaScript; expo-document-picker to choose CSV, `.apkg` and audio files; expo-file-system if it is not already
+  a direct dependency. expo-sqlite (installed) opens the unpacked collection. Recording turns on expo-audio's microphone
+  options in `app.json`, so the feature needs a development build.
+
+### Sharing a private copy
+
+- **By link** (Lars): the owner makes a share link for a deck; whoever opens it gets **their own copy** (new ids, their
+  own progress, edited freely, unaffected by later changes to the original). The receiver must be Premium too.
+- A `deck_shares` row (id, deck id, an unguessable token, `created_at`, `revoked_at`) backs the link; the owner can revoke
+  it. Copying runs on the server (an Edge Function, because it copies Storage media between owners): it checks the token,
+  that the receiver is Premium, and copies the deck as it is at that moment.
+- **Open question for Lars:** a deck imported from someone else's `.apkg` is content Lyra did not make. Sharing it copies
+  it through Lyra's servers, which is redistribution. Proposed: decks imported from `.apkg` cannot be shared.
+
+### Premium
+
+- **No payments yet.** Premium is an entitlement on the server: a `premium_until` date per account in a table the
+  learner can read but never write (RLS), set by Lars by hand for testers. Play Billing (or RevenueCat) is its own
+  project, with its own approval.
+- **The server enforces it:** RLS refuses inserts and updates to `decks`, `deck_cards`, `deck_shares` and media for an
+  account without an active entitlement; the app's checks are only for the interface.
+- **When it ends, Mis mazos locks** (Lars): decks can be neither studied nor edited. The phone keeps the last
+  `premium_until` it read and locks once that date passes, even offline. **Locking deletes nothing:** renewing brings
+  every deck back with its progress. This is the one exception to "Offline study is never behind a paywall" (Pack
+  distribution), which stays true for Lyra's own packs.
+
+### Privacy, terms, deletion
+
+- **Privacy policy** (same pull request as the data): decks, cards, the learner's images and recordings, deck answers,
+  share links, the Premium date; the microphone permission and that recordings are stored privately and synced.
+- **Terms** (Lars, 17 December 2026): the learner's content is theirs, they need the right to use what they upload,
+  and they can delete it at any time.
+- **Account deletion and erasing the phone** remove decks, cards, deck answers, shares and the media in Storage;
+  `erasePhoneProgress` and the server's deletion include the new tables.
+
+**Build order (one pull request each):** 1. this plan; 2. the Premium entitlement and the build flag (server table, RLS,
+the locked and unlocked states); 3. decks and cards with text only: tables, migrations, create, edit, trash, sync, the
+privacy policy and terms; 4. studying a deck (`deck_review_events`, new per day, the games, streak, daily goal,
+Misiones); 5. images; 6. audio (recording and files, microphone permission); 7. CSV import and export; 8. `.apkg`
+import; 9. share links; 10. the checks the shipping bar asks for (long text, largest font, TalkBack, dark, reduce
+motion, the A22 5G at 60 fps).
+
 ## Data
 
 - **Part of speech** (29 November 2026): each pack word may say what kind it is (`noun`, `verb`, `adjective`, `adverb`,

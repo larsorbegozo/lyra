@@ -106,6 +106,11 @@ dumping grounds: code lives with the feature that owns it, or in `ui/` or `core/
   its run's `run_id`. Aprender and Repaso never show a clock. Its formats are not in the game registry, scores and records
   are derived from events and finished runs (rows of `study_sessions`), and any score others see is computed on the server
   (`docs/ARCHITECTURE.md`, Contrarreloj; decided by Lars, 29 November 2026).
+- **Mis mazos** (the learner's own decks, Premium, test builds only, never in 1.0.0) is a separate mode: a deck never
+  enters the path, stars, placement, Repaso or Contrarreloj. A card has a pack word's shape, a deck declares its two
+  languages, and its answers go to the append-only `deck_review_events` (same rules and same one exception as
+  `review_events`). Premium is enforced by the server; when it ends the decks lock but nothing is deleted
+  (`docs/ARCHITECTURE.md`, Mis mazos; decided by Lars, 17 December 2026).
 - Every game returns the same `GameResult` shape (word, exercise type, correct, hints used, response time). Only the rating
   policy in `src/core/learning` turns a result into an FSRS rating. A new game never touches `src/core`.
 - Every event stores its exercise type. FSRS parameters are never tuned per game.
@@ -270,7 +275,8 @@ Graphify indexes `larsorbegozo/lyra` from `main`. Use it for code structure; use
 Recorded here so nobody assumes them. Remove a line once it is decided and written into the rules above.
 
 - Regional Spanish: plain `es` for everyone for now; add `es-MX`, `es-AR` etc. overrides only when real wording differs.
-- Business model: subscriptions are not decided (`docs/ARCHITECTURE.md`, "Not now"). The no-NC license rule holds either
+- Business model: subscriptions are not decided (`docs/ARCHITECTURE.md`, "Not now"); Premium exists only as an
+  entitlement Lars sets by hand for testers (Mis mazos). The no-NC license rule holds either
   way, so a later paid tier never forces a content rewrite.
 - Google Play: personal account created after November 13, 2023, so production needs a closed test with 12 testers opted in
   for 14 continuous days. Decided by Lars (24 November 2026): the account and the tester checklist wait until the app is close
