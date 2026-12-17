@@ -29,7 +29,7 @@ import vibration from '../../assets/profile/vibration.png';
 
 export const PROFILE_TILE = 40;
 
-export const profileArt = { account, credits, goal, level, listening, newWordAudio, reminder, sounds, statistics, vibration };
+export const profileArt = { account, credits, decks: book, goal, level, listening, newWordAudio, reminder, sounds, statistics, vibration };
 
 /** The bigger pieces of Estadísticas, each at the size it is drawn in dp. The large ones are pre-scaled to stay crisp. */
 export const statsArt = {
