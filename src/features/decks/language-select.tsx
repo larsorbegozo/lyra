@@ -7,7 +7,7 @@ import { Flag } from '@/ui/flag';
 import { homeArt } from '@/ui/home-art';
 import { languageArt } from '@/ui/language-art';
 import { PressDown } from '@/ui/press-down';
-import { screenGutter, space, useTheme } from '@/ui/theme';
+import { languageRule, screenGutter, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 import languages from '../../../content/deck-languages.json';
@@ -66,13 +66,13 @@ export function LanguageSelect({ label, value, onChange }: LanguageSelectProps) 
             <ThemedText variant="heading" accessibilityRole="header" style={styles.title}>
               {label}
             </ThemedText>
-            <ScrollView accessibilityRole="radiogroup" contentContainerStyle={styles.options}>
-              {OPTIONS.map(({ language, flag }) => {
+            <ScrollView accessibilityRole="radiogroup">
+              {OPTIONS.map(({ language, flag }, index) => {
                 const selected = language === value;
                 const name = t(`languageTitles.${language}`);
                 return (
+                  <View key={language} style={index > 0 && styles.ruled}>
                   <PressDown
-                    key={language}
                     onPress={() => {
                       onChange(language);
                       close();
@@ -92,6 +92,7 @@ export function LanguageSelect({ label, value, onChange }: LanguageSelectProps) 
                     {/* Never told apart by color alone. */}
                     {selected && <Image source={languageArt.selected} style={styles.check} />}
                   </PressDown>
+                  </View>
                 );
               })}
             </ScrollView>
@@ -111,6 +112,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, justifyContent: 'center', paddingHorizontal: screenGutter, paddingVertical: space.s10 },
   popup: { maxHeight: '100%', borderWidth: 1, padding: space.s2 },
   title: { textAlign: 'center', paddingVertical: space.s3 },
-  options: { gap: space.s1 },
+  ruled: { borderTopWidth: 1, borderTopColor: languageRule },
   check: { width: 28, height: 28 },
 });
