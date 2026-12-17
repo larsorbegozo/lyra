@@ -19,10 +19,11 @@ interface StudySessionRow {
   timed_clock: string | null;
   timed_format: string | null;
   timed_seed: string | null;
+  deck_id: string | null;
 }
 
 const COLUMNS = `id, started_at, completed_at, local_date, answers, device_id, target_language, learner_language,
-  timed_clock, timed_format, timed_seed`;
+  timed_clock, timed_format, timed_seed, deck_id`;
 
 const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
   id: row.id,
@@ -34,11 +35,12 @@ const sessionFromRow = (row: StudySessionRow): FinishedSession => ({
   targetLanguage: row.target_language,
   learnerLanguage: row.learner_language,
   ...timedRun(row.timed_clock, row.timed_format, row.timed_seed),
+  ...(row.deck_id === null ? {} : { deckId: row.deck_id }),
 });
 
 /** Adds a session. An id already stored is left as it is, so reading the same one from the server twice is harmless. */
 export async function insertStudySession(db: SqlDatabase, session: FinishedSession): Promise<void> {
-  const sql = `INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`;
+  const sql = `INSERT INTO study_sessions (${COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`;
   await db.runAsync(sql, [
     session.id,
     session.startedAt,
@@ -51,6 +53,7 @@ export async function insertStudySession(db: SqlDatabase, session: FinishedSessi
     session.run?.clock ?? null,
     session.run?.format ?? null,
     session.run?.seed ?? null,
+    session.deckId ?? null,
   ]);
 }
 
@@ -68,9 +71,9 @@ export async function listStudyDates(db: SqlDatabase, without: string | null = n
   return new Set(rows.map((row) => row.local_date));
 }
 
-/** When the latest finished session began (UTC, ISO 8601), or null before any. */
+/** When the path's latest finished session began (UTC, ISO 8601), or null before any. A deck session is not one. */
 export async function loadLastSessionStartedAt(db: SqlDatabase): Promise<string | null> {
-  const row = await db.getFirstAsync<{ last: string | null }>('SELECT MAX(started_at) AS last FROM study_sessions', []);
+  const row = await db.getFirstAsync<{ last: string | null }>('SELECT MAX(started_at) AS last FROM study_sessions WHERE deck_id IS NULL', []);
   return row?.last ?? null;
 }
 

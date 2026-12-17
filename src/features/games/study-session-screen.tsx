@@ -39,6 +39,7 @@ const APRENDER: SessionPlan = { kind: 'aprender' };
 const COPY = {
   aprender: { complete: 'study.complete', more: 'study.more', emptyTitle: 'study.emptyTitle', empty: 'study.empty' },
   repaso: { complete: 'repaso.complete', more: 'repaso.again', emptyTitle: 'repaso.emptyTitle', empty: 'repaso.empty' },
+  deck: { complete: 'study.complete', more: 'study.more', emptyTitle: 'decks.study.emptyTitle', empty: 'decks.study.empty' },
 } as const;
 
 /**

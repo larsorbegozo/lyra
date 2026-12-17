@@ -5,19 +5,28 @@ import type { FinishedSession, SessionItem, SessionState } from '@/core/session'
 import { localDateOf } from '@/core/time/local-date';
 import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
-import { loadCard, loadWordPackInfo, saveAnswer, saveUnratedAnswer } from '@/data/review-repository';
+import { deckCandidates } from '@/data/deck-study';
 import { loadReviewNodeWordIds, loadSessionCandidates, loadTaughtWords } from '@/data/session-candidates';
 import type { TaughtWord } from '@/data/session-candidates';
 import { loadSessionSize } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
 import { saveStudySession } from '@/data/study-session-repository';
 
+import { requireDeckStudy, wordStoreOf } from './word-store';
+import type { WordStore } from './word-store';
+
 /**
  * What a session studies. Aprender: what is due and what is new right now, of the learner's session size unless given.
  * Repaso: the words already taught, of one word group or, with null, of all of them; empty when none is taught
- * (docs/ARCHITECTURE.md, Repaso).
+ * (docs/ARCHITECTURE.md, Repaso). Deck: the due and new cards of one of the learner's own decks (Mis mazos).
  */
-export type SessionPlan = { kind: 'aprender'; size?: number; partId?: string } | { kind: 'repaso'; groupId: string | null };
+export type SessionPlan =
+  | { kind: 'aprender'; size?: number; partId?: string }
+  | { kind: 'repaso'; groupId: string | null }
+  | { kind: 'deck'; deckId: string };
+
+/** The deck a plan studies, or undefined for the plans over the installed packs. */
+export const deckIdOf = (plan: SessionPlan): string | undefined => (plan.kind === 'deck' ? plan.deckId : undefined);
 
 export interface SessionRunner {
   /** Plans the session right now. */
@@ -81,14 +90,23 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
   const [scheduler, deviceId] = await Promise.all([createScheduler(), getDeviceId(db, now())]);
   /** When the session still to be recorded began; null once it is. */
   let startedAt: Date | null = null;
+  /** Where the session begun last keeps its words and answers, and the deck it studies, if it is one. */
+  let store: WordStore = wordStoreOf(db, undefined);
+  let deckId: string | undefined;
   const planItems = async (plan: SessionPlan, at: Date): Promise<SessionItem[]> => {
     if (plan.kind === 'aprender') return planNextSession(db, at, plan.size, plan.partId);
+    if (plan.kind === 'deck') {
+      const [study, size] = await Promise.all([requireDeckStudy(db, scheduler, plan.deckId), loadSessionSize(db)]);
+      return planSession(deckCandidates(study, at), size);
+    }
     return repasoOf(await loadTaughtWords(db, at, plan.groupId), scheduler, at, REPASO_SIZE);
   };
   return {
     async begin(plan) {
       const at = now();
       startedAt = at;
+      deckId = deckIdOf(plan);
+      store = wordStoreOf(db, deckId);
       return startSession(mixSession(await planItems(plan, at), random));
     },
     async finish(state) {
@@ -97,7 +115,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
       if (began === null || !isSessionComplete(state) || wordId === undefined) return null;
       startedAt = null;
       const at = now();
-      const [pack, id] = await Promise.all([loadWordPackInfo(db, wordId), newId(db, at)]);
+      const [pack, id] = await Promise.all([store.packInfo(wordId), newId(db, at)]);
       const session: FinishedSession = {
         id,
         startedAt: began.toISOString(),
@@ -107,6 +125,7 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
         deviceId,
         targetLanguage: pack.targetLanguage,
         learnerLanguage: pack.learnerLanguage,
+        ...(deckId === undefined ? {} : { deckId }),
       };
       await saveStudySession(db, session);
       return session;
@@ -115,13 +134,13 @@ export async function openSessionRunner({ db, now, random }: RunnerOptions): Pro
       const at = now();
       const recorded = recordAnswer(state, result.wordId, result.correct, result.hintsUsed > 0);
       if (recorded.firstAttempt) {
-        const [pack, eventId] = await Promise.all([loadWordPackInfo(db, result.wordId), newId(db, at)]);
+        const [pack, eventId] = await Promise.all([store.packInfo(result.wordId), newId(db, at)]);
         const context = { eventId, at, localDate: localDateOf(at), deviceId, ...pack };
         if (recorded.purpose === 'unrated') {
-          await saveUnratedAnswer(db, unratedAnswer(result, context));
+          await store.save(unratedAnswer(result, context), null);
         } else {
-          const next = answer(scheduler, await loadCard(db, result.wordId), result, context, recorded.earlier);
-          await saveAnswer(db, next.event, next.card);
+          const next = answer(scheduler, await store.card(scheduler, result.wordId), result, context, recorded.earlier);
+          await store.save(next.event, next.card);
         }
       }
       return recorded.state;

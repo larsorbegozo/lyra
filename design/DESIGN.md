@@ -2349,6 +2349,9 @@ Perfil-style night page.
   same message and, under it, one danger button per deck: deleting never needs Premium.
 - **Open:** the decks as rows (name, card count), "Crear mazo" as the primary button and "Papelera" as a ghost one. A deck
   shows its cards as rows (word, translations), then "Agregar tarjeta" (primary) and "Editar mazo" (secondary).
+- **Studying:** above a deck's cards, a muted line says what there is today ("3 para repasar · 5 nuevas") with "Estudiar"
+  as the primary button ("Agregar tarjeta" is then secondary). With fewer than 4 cards the line asks for the missing ones,
+  and with nothing left today it says so; neither shows the button. The session itself is the same screen as Aprender.
 - **Forms** are labelled fields down the page, errors under their field on save. A deck's two languages are chosen once,
   each in a field that opens a pop-up with the languages and their flags (the chosen one carries the language menu's
   check), and are not offered again when editing.

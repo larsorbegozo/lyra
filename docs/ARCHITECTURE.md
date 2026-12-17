@@ -339,7 +339,7 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
 - **No reverse cards, cloze or text formatting** for now (Lars). One card is one word, as one pack word is one sense.
 - **The games pick themselves.** The registry already serves each item only to games that can show its word: a card
   without an example never reaches Completa la frase or Ordena la frase, one without audio never reaches Escucha y elige.
-  Wrong options come from the same deck; a deck with too few cards for a choice game simply gets the games that need none.
+  Wrong options come from the same deck, so a deck is studied from **4 cards** on.
   Ordena la frase only takes examples marked `one` (Data, Example word order), which a learner's card never is, so it is
   left out of Mis mazos. `GameResult`, the exercise types, `rateResult` and the FSRS parameters do not change.
 
@@ -353,7 +353,9 @@ A card has the shape of a pack word, not Anki's free front and back, so every ga
   (UUIDv7 id from the device, rating null or one of four, exercise type, local date, never updated or deleted) with
   `card_id` in place of `word_id` and no `pack_version`. `review_events.word_id` references `words`, and everything the
   path, the stars and Stats derive reads that table, so keeping deck answers apart means none of them changes. Card state
-  is rebuilt by the same `replayEvents` in `src/core/learning` from a deck card's events.
+  is rebuilt by the same `replayEvents` in `src/core/learning` from a deck card's events, each time it is needed: there is
+  no cached card table for decks. The session runner and screen reach words, cards and answers through a `WordStore`
+  (`src/features/games/word-store.ts`), which is either the installed packs or one deck.
 - **Counts for the streak, the daily goal and Misiones** (Lars). A finished deck session writes its `study_sessions` row
   like any session, with the deck's languages and a new nullable `deck_id`; the daily goal and the quest facts add the
   rated deck answers of the day. Contrarreloj on decks is a later, low-priority feature (logged in Notion).

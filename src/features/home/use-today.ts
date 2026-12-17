@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { streaks, studyAnswersOn } from '@/core/stats';
 import type { DailyGoal } from '@/core/stats';
 import { localDateOf } from '@/core/time/local-date';
+import { listRatedDeckEvents } from '@/data/deck-events';
 import { listEventsOfDate } from '@/data/review-repository';
 import { loadDailyGoal } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
@@ -24,16 +25,17 @@ export interface Today {
 export function useToday(db: SqlDatabase): Loaded<Today> {
   const load = useCallback(async () => {
     const today = localDateOf(new Date());
-    const [dates, events, goal, finished] = await Promise.all([
+    const [dates, events, deckEvents, goal, finished] = await Promise.all([
       listStudyDates(db),
       listEventsOfDate(db, today),
+      listRatedDeckEvents(db, today),
       loadDailyGoal(db),
       countStudySessionsOn(db, today),
     ]);
     return {
       streak: dates.size === 0 ? null : { days: streaks(dates, today).current, countsToday: dates.has(today) },
       goal,
-      answered: studyAnswersOn(events, today),
+      answered: studyAnswersOn([...events, ...deckEvents], today),
       finished,
     };
   }, [db]);

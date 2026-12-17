@@ -39,6 +39,7 @@ export function parseServerStudySession(row: unknown): FinishedSession {
     targetLanguage: text('target_language'),
     learnerLanguage: text('learner_language'),
     ...timedRun(field('timed_clock'), field('timed_format'), field('timed_seed')),
+    ...(field('deck_id') == null ? {} : { deckId: text('deck_id') }),
   };
 }
 

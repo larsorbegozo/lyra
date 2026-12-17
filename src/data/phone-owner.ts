@@ -36,6 +36,7 @@ export async function hasUnsavedProgress(db: SqlDatabase, userId: string): Promi
        OR EXISTS (SELECT 1 FROM part_unlocks WHERE uploaded_at IS NULL)
        OR EXISTS (SELECT 1 FROM decks WHERE dirty = 1)
        OR EXISTS (SELECT 1 FROM deck_cards WHERE dirty = 1)
+       OR EXISTS (SELECT 1 FROM deck_review_events WHERE uploaded_at IS NULL)
        OR EXISTS (SELECT 1 FROM terms_acceptances WHERE uploaded_at IS NULL AND user_id = ?) AS unsaved`,
     [userId],
   );

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { createScheduler } from '@/core/learning';
+import { restoreDeckEvents, uploadPendingDeckEvents } from '@/data/deck-events';
 import { syncDecks } from '@/data/deck-sync';
 import { restoreEvents } from '@/data/event-download';
 import { uploadPendingEvents } from '@/data/event-upload';
@@ -10,6 +11,7 @@ import { restorePlacements, uploadPendingPlacements } from '@/data/placement-syn
 import { syncProfile } from '@/data/profile-sync';
 import type { SqlDatabase } from '@/data/sql-database';
 import { restoreStudySessions, uploadPendingStudySessions } from '@/data/study-session-sync';
+import { fetchDeckEventsFromSupabase, sendDeckEventsToSupabase } from '@/data/supabase-deck-events';
 import { fetchDeckRowsFromSupabase, sendDeckRowsToSupabase } from '@/data/supabase-decks';
 import { fetchEventsFromSupabase, sendEventsToSupabase } from '@/data/supabase-events';
 import { fetchPartUnlocksFromSupabase, sendPartUnlocksToSupabase } from '@/data/supabase-part-unlocks';
@@ -52,6 +54,8 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
   const photos = { upload: bound(rawPhotos.upload), download: bound(rawPhotos.download) };
   const sendDecks = bound(sendDeckRowsToSupabase(client, userId));
   const fetchDecks = { decks: bound(fetchDeckRowsFromSupabase(client, 'decks')), deck_cards: bound(fetchDeckRowsFromSupabase(client, 'deck_cards')) };
+  const sendDeckEvents = bound(sendDeckEventsToSupabase(client));
+  const fetchDeckEvents = bound(fetchDeckEventsFromSupabase(client));
   const now = () => new Date();
   const scheduler = createScheduler();
 
@@ -72,8 +76,13 @@ export function createSyncPass(client: SupabaseClient, db: SqlDatabase, userId: 
     await restorePartUnlocks(db, userId, fetchUnlocks, now);
     syncProgress.reach('profile');
     await syncProfile(db, fetchProfile, sendProfile, photos);
-    // Last, so a change the server refuses (Premium ended) holds back nothing else.
-    if (decksEnabled) await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
+    // Last, so a change the server refuses (Premium ended) holds back nothing else; deck answers, which are never
+    // refused, go before the decks for the same reason.
+    if (decksEnabled) {
+      await uploadPendingDeckEvents(db, sendDeckEvents, now);
+      await restoreDeckEvents(db, userId, fetchDeckEvents, now);
+      await syncDecks(db, userId, (table) => fetchDecks[table], sendDecks);
+    }
     // What was restored, opened parts included, can change what there is to remind about.
     requestReminders();
     return true;

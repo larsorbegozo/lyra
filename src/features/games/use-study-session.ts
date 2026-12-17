@@ -7,11 +7,9 @@ import type { GameResult, WordState } from '@/core/learning';
 import type { Completed } from '@/core/quests';
 import { deferItem, isSessionComplete, startSession } from '@/core/session';
 import type { FinishedSession, SessionState } from '@/core/session';
-import { loadWordProgress } from '@/data/review-repository';
 import type { WordProgress } from '@/data/review-repository';
 import { loadPreferences } from '@/data/settings-repository';
 import type { SqlDatabase } from '@/data/sql-database';
-import { getWords, listAllWords } from '@/data/word-repository';
 import type { StoredWord } from '@/data/word-repository';
 import type { SessionAnswers } from '@/features/lyra/session-moment';
 import { loadCompleted } from '@/features/quests/load-completed';
@@ -20,18 +18,15 @@ import { requestReminders } from '@/features/reminders/request-reminders';
 import { requestSync } from '@/features/sync/syncer';
 import { giveFeedback } from '@/ui/feedback';
 
-import { distractorPool } from './choice/choice';
 import { loadDayResult } from './day-result';
 import type { DayResult } from './day-result';
 import type { GameRound } from './game';
 import { planRound } from './plan-round';
-import { GAMES, LISTENING_EXERCISES } from './registry';
-import { openSessionRunner } from './session-runner';
+import { GAMES } from './registry';
+import { deckIdOf, openSessionRunner } from './session-runner';
 import type { SessionPlan, SessionRunner } from './session-runner';
-import { loadWordStates } from './word-states';
-
-/** Pack words outside the session that games can use as distractors or unrated fillers. */
-const OTHERS_PER_KIND = 40;
+import { wordStoreOf } from './word-store';
+import type { WordStore } from './word-store';
 
 export type StudyPhase =
   | { kind: 'loading' }
@@ -95,9 +90,9 @@ interface Live {
 }
 
 /** The states only decorate the results, so ones that cannot be read cost the results their summary, not the session. */
-async function readStates(db: SqlDatabase): Promise<ReadonlyMap<string, WordState> | null> {
+async function readStates(store: WordStore): Promise<ReadonlyMap<string, WordState> | null> {
   try {
-    return await loadWordStates(db, new Date());
+    return await store.states(new Date());
   } catch (error) {
     console.error('The word states could not be read for the results.', error);
     return null;
@@ -145,6 +140,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan, held 
   const [session, setSession] = useState<SessionState>(() => startSession([]));
   const [newWordAudio, setNewWordAudio] = useState(true);
   const [plan] = useState(initialPlan);
+  const [store] = useState(() => wordStoreOf(db, deckIdOf(initialPlan)));
   const heldRef = useRef(held);
   useEffect(() => {
     heldRef.current = held;
@@ -188,7 +184,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan, held 
     // together. A screen of its own comes before the summary when a session completed something.
     const [day, statesAfter, completed] = await Promise.all([
       recorded === null ? null : dayWithin(db, recorded),
-      state.statesBefore === null ? null : readStates(db),
+      state.statesBefore === null ? null : readStates(store),
       recorded === null ? null : completedWithin(db, recorded),
     ]);
     const summary =
@@ -207,7 +203,7 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan, held 
     // The signed-in learner's answers and session go up. Nothing here waits for it.
     requestSync();
     requestReminders();
-  }, [db]);
+  }, [db, store]);
 
   const advance = useCallback(() => {
     const state = live.current;
@@ -241,28 +237,23 @@ export function useStudySession(db: SqlDatabase, initialPlan: SessionPlan, held 
       return;
     }
     const ids = next.queue.map((item) => item.wordId);
-    const [words, wordProgress, allWords, preferences] = await Promise.all([
-      getWords(db, ids),
-      loadWordProgress(db, ids, LISTENING_EXERCISES),
-      listAllWords(db),
-      loadPreferences(db),
-    ]);
+    const [loaded, preferences] = await Promise.all([store.load(ids), loadPreferences(db)]);
     state.session = next;
-    state.words = words;
-    state.wordProgress = wordProgress;
-    state.allWords = allWords;
-    state.others = distractorPool(allWords, new Set(ids), OTHERS_PER_KIND);
+    state.words = loaded.words;
+    state.wordProgress = loaded.progress;
+    state.allWords = loaded.allWords;
+    state.others = loaded.others;
     state.firstAnswers = new Map();
     state.practiceOnly = new Set(next.queue.filter((item) => item.purpose === 'unrated' && item.round === undefined).map((item) => item.wordId));
     state.listening = preferences.listeningGames;
     setNewWordAudio(preferences.newWordAudio);
-    state.statesBefore = await readStates(db);
+    state.statesBefore = await readStates(store);
     // A session reached without passing Home still has its results' history worked out while it is played.
     warmQuestHistory(db);
     setSession(next);
     if (heldRef.current) loadedWhileHeld.current = true;
     else advance();
-  }, [db, plan, advance]);
+  }, [db, store, plan, advance]);
 
   useEffect(() => {
     start().catch(fail);

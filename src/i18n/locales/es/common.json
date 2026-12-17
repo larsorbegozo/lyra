@@ -584,6 +584,18 @@
     "community": "Aquí habrá amistades, clanes y partidas privadas."
   },
   "decks": {
+    "study": {
+      "start": "Estudiar",
+      "due_one": "{{count}} para repasar",
+      "due_other": "{{count}} para repasar",
+      "new_one": "{{count}} nueva",
+      "new_other": "{{count}} nuevas",
+      "needCards_one": "Agrega {{count}} tarjeta más para poder estudiar este mazo.",
+      "needCards_other": "Agrega {{count}} tarjetas más para poder estudiar este mazo.",
+      "doneToday": "Por hoy no queda nada en este mazo.",
+      "emptyTitle": "Nada por hoy",
+      "empty": "Ya estudiaste lo que tocaba en este mazo. Vuelve otro día o agrega tarjetas."
+    },
     "title": "Mis mazos",
     "back": "Cerrar",
     "note": "Tus propias palabras, a tu manera",
