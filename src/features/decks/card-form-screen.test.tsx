@@ -22,6 +22,7 @@ jest.mock('expo-router', () => {
   };
 });
 jest.mock('expo-haptics', () => ({}));
+jest.mock('./picture-field', () => ({ PictureField: () => null }));
 
 describe('CardFormScreen', () => {
   async function show() {

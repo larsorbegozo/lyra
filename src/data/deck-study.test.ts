@@ -15,7 +15,7 @@ async function deckOf(terms: string[], newPerDay: number) {
   await createDeck(db, { name: 'Viajes', targetLanguage: 'en', learnerLanguage: 'es', newPerDay }, day(1));
   const [deck] = await listDecks(db);
   for (const [index, term] of terms.entries()) {
-    await createCard(db, deck.id, { term, translations: [term], hint: null, example: null, exampleTranslation: null }, new Date(day(1).getTime() + index));
+    await createCard(db, deck.id, { term, translations: [term], hint: null, example: null, exampleTranslation: null, imageId: null }, new Date(day(1).getTime() + index));
   }
   const ids = (await listCards(db, deck.id)).map((card) => card.id);
   let n = 0;

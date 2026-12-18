@@ -2355,5 +2355,8 @@ Perfil-style night page.
 - **Forms** are labelled fields down the page, errors under their field on save. A deck's two languages are chosen once,
   each in a field that opens a pop-up with the languages and their flags (the chosen one carries the language menu's
   check), and are not offered again when editing.
+- **Pictures:** a card's form offers "Agregar imagen" under its fields, then the picture with "Cambiar imagen" and
+  "Quitar imagen". When studying, the picture sits above the word on the card a new word opens with, whole and never
+  cropped, 180 dp tall. A picture that has not reached this phone yet takes no room.
 - **Deleting is asked twice** in place: the danger button turns into "Sí, mandar a la papelera". The trash lists what was
   deleted in the last 30 days; tapping a row restores it.

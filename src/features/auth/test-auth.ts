@@ -113,6 +113,7 @@ export function createTestAuth(signedInAs?: string): TestAuth {
       from: () => ({
         upload: async () => ({ error: null }),
         createSignedUrl: async () => ({ data: null, error: { message: 'Object not found' } }),
+        list: async () => ({ data: [], error: null }),
         remove: async (paths) => {
           removedPhotos.push(...paths);
           const failure = photoFailure;

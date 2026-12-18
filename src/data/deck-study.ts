@@ -52,6 +52,7 @@ export async function loadDeckStudy(db: SqlDatabase, scheduler: Scheduler, deckI
       soundsLike: [],
       packId: deckId,
       chapterId: null,
+      imageId: card.imageId,
     })),
   };
 }

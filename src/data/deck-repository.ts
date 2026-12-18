@@ -29,6 +29,8 @@ export interface CardFields {
   hint: string | null;
   example: string | null;
   exampleTranslation: string | null;
+  /** The picture it shows (`deck_images`), if it has one. */
+  imageId: string | null;
 }
 
 export interface Card extends CardFields {
@@ -50,7 +52,7 @@ interface CardRow extends Omit<Card, 'translations'> {
   translations: string;
 }
 
-const CARD_COLUMNS = `id, deck_id AS deckId, term, translations, hint, example, example_translation AS exampleTranslation`;
+const CARD_COLUMNS = `id, deck_id AS deckId, term, translations, hint, example, example_translation AS exampleTranslation, image_id AS imageId`;
 
 const toCard = (row: CardRow): Card => ({ ...row, translations: parseTranslations(row.translations) });
 
@@ -111,14 +113,15 @@ const cardValues = (card: CardFields) => [
   card.hint,
   card.example,
   card.exampleTranslation,
+  card.imageId,
 ];
 
 /** Adds a card. False, and nothing stored, when the deck is full. */
 export async function createCard(db: SqlDatabase, deckId: string, card: CardFields, now: Date): Promise<boolean> {
   const at = now.toISOString();
   const added = await db.getFirstAsync(
-    `INSERT INTO deck_cards (id, deck_id, term, translations, hint, example, example_translation, created_at, updated_at, dirty)
-     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 1
+    `INSERT INTO deck_cards (id, deck_id, term, translations, hint, example, example_translation, image_id, created_at, updated_at, dirty)
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1
      WHERE (SELECT COUNT(*) FROM deck_cards WHERE deck_id = ? AND deleted_at IS NULL) < ?
      RETURNING id`,
     [await newId(db, now), deckId, ...cardValues(card), at, at, deckId, MAX_CARDS_PER_DECK],
@@ -128,7 +131,7 @@ export async function createCard(db: SqlDatabase, deckId: string, card: CardFiel
 
 export async function updateCard(db: SqlDatabase, id: string, card: CardFields, now: Date): Promise<void> {
   await db.runAsync(
-    `UPDATE deck_cards SET term = ?, translations = ?, hint = ?, example = ?, example_translation = ?, updated_at = ?, dirty = 1
+    `UPDATE deck_cards SET term = ?, translations = ?, hint = ?, example = ?, example_translation = ?, image_id = ?, updated_at = ?, dirty = 1
      WHERE id = ?`,
     [...cardValues(card), now.toISOString(), id],
   );

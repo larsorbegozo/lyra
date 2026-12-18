@@ -492,4 +492,16 @@ export const MIGRATIONS: readonly Migration[] = [
       BEGIN SELECT RAISE(ABORT, 'study_sessions is append-only'); END;
     `,
   },
+  {
+    version: 27,
+    sql: `
+      -- The pictures on the learner's cards, as base64 JPEG. A picture never changes; a card points at the one it shows.
+      CREATE TABLE deck_images (
+        id TEXT PRIMARY KEY NOT NULL,
+        data TEXT NOT NULL,
+        uploaded_at TEXT
+      );
+      ALTER TABLE deck_cards ADD COLUMN image_id TEXT;
+    `,
+  },
 ];

@@ -32,6 +32,8 @@ export interface StoredWord {
   packId: string;
   /** The chapter that teaches the word (its row id in `chapters`), or null before its pack was installed with chapters. */
   chapterId: string | null;
+  /** The picture on a card of the learner's own deck (`deck_images`). Pack words have none. */
+  imageId?: string | null;
 }
 
 /** The language a pack teaches (BCP 47), from its id. */
