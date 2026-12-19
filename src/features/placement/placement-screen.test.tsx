@@ -63,7 +63,7 @@ describe('PlacementScreen', () => {
     expect(await screen.findByText('¡Prueba terminada!')).toBeOnTheScreen();
     expect(screen.getByText('Empezamos por el principio. Así no se te escapa nada.')).toBeOnTheScreen();
     // The start is named as Home names it: the zone, the group and the part.
-    expect(screen.getByLabelText(/^Tu punto de partida\. Valle celeste · .+ 1$/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Valle celeste · .+ 1$/)).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(asked);
     expect(events.every((event) => event.exerciseType === 'placement-test' && event.rating === null && !event.correct)).toBe(true);

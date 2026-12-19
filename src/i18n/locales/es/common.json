@@ -303,7 +303,8 @@
     "about": "Vamos a ver qué palabras ya conoces para elegir dónde empezar.",
     "words": "Unas 20 palabras",
     "time": "Unos 2 min",
-    "startPoint": "Tu punto de partida"
+    "startPoint": "Tu punto de partida",
+    "startTitle": "{{zone}} · {{part}}"
   },
   "level": {
     "title": "Prueba de nivel",

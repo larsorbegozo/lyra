@@ -85,7 +85,6 @@ function SizeCard({ words, selected, onPress }: { words: number; selected: boole
     <PressDown
       onPress={onPress}
       accessibilityRole="radio"
-      accessibilityLabel={`${words} ${t('onboarding.words')}`}
       accessibilityState={{ checked: selected }}
       style={styles.size}
       surfaceStyle={() => [

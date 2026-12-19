@@ -44,11 +44,13 @@ export function PlacementResultStep({ result, onContinue }: { result: PlacementR
 function StartCard({ start }: { start: StartShown }) {
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
-  const title = `${t(sceneOf(start.zone).name)} · ${t('camino.partTitle', { group: start.groupTitle, number: start.number })}`;
+  const title = t('placement.startTitle', {
+    zone: t(sceneOf(start.zone).name),
+    part: t('camino.partTitle', { group: start.groupTitle, number: start.number }),
+  });
   return (
     <View
       accessible
-      accessibilityLabel={`${t('placement.startPoint')}. ${title}`}
       style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.lg }]}
     >
       <ThemedText variant="label" color="starText">
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
   card: { alignItems: 'center', gap: space.s2, padding: space.s4, borderWidth: 2 },
   centered: { textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.s4, marginTop: space.s2 },
-  node: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  startNode: { width: 48, height: 48 },
+  node: { width: space.s8, height: space.s8, alignItems: 'center', justifyContent: 'center' },
+  startNode: { width: space.s9, height: space.s9 },
   star: { width: size.iconMd, height: size.iconMd },
 });
