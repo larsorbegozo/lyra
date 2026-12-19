@@ -10,6 +10,7 @@ import scene from '../../assets/onboarding/scene.png';
 import { IconButton } from '@/ui/icon-button';
 import { MascotSlot } from '@/ui/mascot-slot';
 import type { MascotPose } from '@/ui/mascot-poses';
+import { ThemedText } from '@/ui/themed-text';
 import { duration, onboardingFade, onboardingSky, screenGutter, space, ThemeProvider, useTheme } from '@/ui/theme';
 
 const enter = FadeIn.duration(duration.base).reduceMotion(ReduceMotion.Never);
@@ -109,7 +110,25 @@ function Step({ step, header, onBack, actions, children }: StepFrameProps) {
   );
 }
 
+/** A step's title and the line under it. */
+export function StepTitle({ title, note }: { title: string; note?: string }) {
+  return (
+    <View style={styles.titles}>
+      <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
+        {title}
+      </ThemedText>
+      {note !== undefined && (
+        <ThemedText variant="body" color="textMuted" style={styles.centered}>
+          {note}
+        </ThemedText>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  titles: { gap: space.s2 },
+  centered: { textAlign: 'center' },
   screen: { flex: 1 },
   header: { overflow: 'hidden' },
   art: { position: 'absolute' },

@@ -94,16 +94,10 @@ export const onboardingTheme: Theme = {
   raised: { ...gameFaces, secondary: gameFaces.panel },
 };
 
-/** A sketch button: flat, a 2dp edge. The other game faces come along for the type. */
-const sketchFaces = (edge: string) => ({
-  ...gameFaces,
-  primary: { borderColor: edge, borderWidth: 2 },
-  secondary: { borderWidth: 2 },
-});
-
 /** The sign-in form's look (§14 Cuenta). */
 export const signInTheme: Theme = {
   ...createTheme('dark', signInPalette, darkCategoryColors),
   text: signInTextStyles,
-  raised: sketchFaces(signInPrimaryEdge),
+  // Flat sketch buttons with a 2dp edge. The other game faces come along for the type.
+  raised: { ...gameFaces, primary: { borderColor: signInPrimaryEdge, borderWidth: 2 }, secondary: { borderWidth: 2 } },
 };

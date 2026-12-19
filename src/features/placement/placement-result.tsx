@@ -3,10 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import star from '../../../assets/onboarding/star.png';
 import { CaminoScene, sceneOf } from '@/features/camino/camino-scene';
-import { StepTitle } from '@/features/onboarding/steps';
 import { Button } from '@/ui/button';
 import { GroupIcon } from '@/ui/group-icon';
-import { StepFrame } from '@/ui/step-frame';
+import { StepFrame, StepTitle } from '@/ui/step-frame';
 import { onboardingFade, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 

@@ -9,26 +9,11 @@ import type { SessionSize, StartLevel } from '@/core/session';
 import { hasLanguageName } from '@/i18n/language-name';
 import { ChoiceList } from '@/ui/choice-list';
 import { PressDown } from '@/ui/press-down';
+import { StepTitle } from '@/ui/step-frame';
 import { size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
 // What each onboarding step shows under its picture. The screen owns the choices and the buttons.
-
-/** A step's title and the line under it. */
-export function StepTitle({ title, note }: { title: string; note?: string }) {
-  return (
-    <View style={styles.titles}>
-      <ThemedText variant="display" accessibilityRole="header" style={styles.centered}>
-        {title}
-      </ThemedText>
-      {note !== undefined && (
-        <ThemedText variant="body" color="textMuted" style={styles.centered}>
-          {note}
-        </ThemedText>
-      )}
-    </View>
-  );
-}
 
 interface LevelChoiceProps {
   /** The only language there is to learn, or null when there is none or more than one. */
@@ -107,7 +92,6 @@ function SizeCard({ words, selected, onPress }: { words: number; selected: boole
 }
 
 const styles = StyleSheet.create({
-  titles: { gap: space.s2 },
   centered: { textAlign: 'center' },
   sizes: { flexDirection: 'row', gap: space.s3 },
   size: { flex: 1 },
