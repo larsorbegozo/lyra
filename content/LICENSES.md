@@ -36,7 +36,7 @@ Share-alike: the NGSL list is CC BY-SA 4.0, so the packs built from it are relea
 | Font Nunito Bold (pixel-art Inicio and games) | `assets/fonts/Nunito-Bold.ttf`, https://github.com/googlefonts/nunito | SIL Open Font License (`Nunito-OFL.txt`) |
 | Pixel art of Inicio | `assets/home/` | Made by Lars for Lyra (13 December 2026): scenery with ChatGPT (OpenAI) image generation, the other pieces drawn on a pixel grid; no third-party artwork |
 | Pixel art of the sign-in screens | `assets/auth/` | Provided by Lars for Lyra (13 December 2026); no third-party artwork |
-| Pixel art of the onboarding | `assets/onboarding/` | Provided by Lars for Lyra (19 December 2026), from his `Lyra-Onboarding-Expo` pack; no third-party artwork |
+| Pixel art of the onboarding | `assets/onboarding/` | Made by Lars for Lyra (19 December 2026) with ChatGPT (OpenAI) image generation, his `Lyra-Onboarding-Expo` pack; no third-party artwork |
 | Font Jersey 10 (onboarding) | `assets/fonts/Jersey10-Regular.ttf`, https://github.com/scfried/soft-type-jersey | SIL Open Font License (`Jersey10-OFL.txt`) |
 | Pixel art of Perfil | `assets/profile/` | Made by Lars for Lyra (13 December 2026) with ChatGPT (OpenAI) image generation and pixel-grid drawing; no third-party artwork |
 | Streak flames by milestone | `assets/streak/` | Made by Lars for Lyra (14 December 2026) with ChatGPT (OpenAI) image generation, scaled up for Lyra; no third-party artwork |
