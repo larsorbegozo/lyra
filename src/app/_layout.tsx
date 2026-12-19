@@ -20,7 +20,8 @@ import { fontAssets, invisible, ThemeProvider, useTheme } from '@/ui/theme';
 holdSplash();
 
 // The keyboard and system dialogs are dark like the app, whatever the phone is set to.
-Appearance.setColorScheme('dark');
+// Optional call: the build also renders the routes for web, whose `Appearance` has no such function.
+Appearance.setColorScheme?.('dark');
 
 /**
  * The navigator, painted in Lyra's colors. Its own theme shows behind and between screens while they slide, so both the
