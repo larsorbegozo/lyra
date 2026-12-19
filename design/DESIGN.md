@@ -918,8 +918,8 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
   hidden from a screen reader.
 - **Look of the steps** (Lars, 17 December 2026): level, session size and the placement test's intro, loading and result
   share `StepFrame`, which is the games' pixel look (`NightScreen` `game`) with Lyra over the content (`MascotSlot` `hero`):
-  `curious` at the level, `happy` at the size, `listening` at the test's intro, `celebrating` at its result, none while
-  loading or on an error.
+  `curious` at the level, `happy` at the size, `listening` at the test's intro; none on its result (Lars, 19 December
+  2026: redundant there), while loading or on an error.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
   or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 9 items (12 with "Sé algo"), as a guest. Closing it (or Android back) returns to the

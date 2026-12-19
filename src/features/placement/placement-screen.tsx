@@ -135,7 +135,7 @@ function Result({ result, onContinue }: { result: PlacementResult; onContinue: (
   const { t } = useTranslation();
   const { startPart, opened, wordsToCheck } = result;
   return (
-    <StepFrame pose="celebrating" actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
+    <StepFrame actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
       <ThemedText variant="title" accessibilityRole="header">
         {t('placement.done')}
       </ThemedText>
