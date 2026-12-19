@@ -237,24 +237,26 @@ export const profileStats = {
   familiar: '#83DFFF',
   learning: '#EE92FB',
 } as const;
-/** The welcome (§14 Onboarding): violet on cream under a night sky, the same in both themes. */
-export const welcomePalette: Palette = {
-  ...lightPalette,
-  background: '#FFEAD1',
-  surface: '#FFEAD1',
-  surfaceSunken: '#F3D8BC',
-  border: '#32164E',
-  text: '#2B164F',
-  textMuted: '#2B164F',
-  primary: '#602686',
-  primaryPressed: '#491D6C',
-  primaryText: '#602686',
-  primarySoft: '#F3D8BC',
-  onPrimary: '#FFEAD1',
+/** The onboarding (§14): Lars's violet night, the same in both themes. */
+export const onboardingPalette: Palette = {
+  ...gamePalette,
+  background: '#140E39',
+  sky: '#140E39',
+  surface: '#2C1B59',
+  surfaceRaised: '#2C1B59',
+  border: '#8967BC',
+  text: '#FFF6E6',
+  textMuted: '#D9CCF5',
+  primary: '#EDBAFF',
+  primaryText: '#EDBAFF',
+  primarySoft: '#49257A',
+  onPrimary: '#281144',
+  starText: '#FFDA8A',
 };
-/** The woodland's last row: the welcome goes on in it below the art, behind the system bar. */
-export const woodlandFoot = '#301750';
-export const welcomePrimaryShade = 'inset 0px 3px 0px 0px #A95AC0, inset 0px -4px 0px 0px #491D6C';
+/** Behind a step: the scene's own night, lifting a little low on the screen. */
+export const onboardingSky = 'linear-gradient(to bottom, #140E39 50%, #211349 80%, #150D36)';
+/** The scene's foot melts into that night. */
+export const onboardingFade = 'linear-gradient(to bottom, rgba(20, 14, 57, 0), #140E39)';
 /** The sign-in form (§14 Cuenta): night in both themes, lilac edges. */
 export const signInPalette: Palette = {
   ...profilePalette,
