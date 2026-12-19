@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Icon } from './icon';
@@ -11,6 +12,8 @@ interface ChoiceOption<Value extends string> {
   value: Value;
   label: string;
   description?: string;
+  /** A small drawing before the label. */
+  image?: ImageSourcePropType;
   badge?: string;
 }
 
@@ -66,6 +69,7 @@ function ChoiceCard({ option, selected, onPress }: ChoiceCardProps) {
         },
       ]}
     >
+      {option.image !== undefined && <Image source={option.image} style={{ width: size.iconLg, height: size.iconLg }} />}
       <View style={styles.text}>
         {option.badge !== undefined && (
           <View style={[styles.badge, { borderRadius: radius.pill, borderColor: colors.star }]}>

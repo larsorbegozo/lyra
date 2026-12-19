@@ -1,10 +1,10 @@
 import type { ViewStyle } from 'react-native';
 
-import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, profilePalette, resultsPalette, resultsRaised, signInPalette, signInPrimaryEdge, welcomePalette, welcomePrimaryShade } from './colors';
+import { darkCategoryColors, darkPalette, gamePalette, gameRaised, gameRaisedShade, lightCategoryColors, lightPalette, profilePalette, resultsPalette, resultsRaised, signInPalette, signInPrimaryEdge, onboardingPalette } from './colors';
 import type { CategoryColor, CategoryColorKey, ColorScheme, Palette, Raised } from './colors';
 import { duration, ease, spring } from './motion';
 import { elevationStyle, radius, size, space } from './layout';
-import { gameTextStyles, nunitoTextStyles, signInTextStyles, textStyles } from './typography';
+import { gameTextStyles, nunitoTextStyles, onboardingTextStyles, signInTextStyles, textStyles } from './typography';
 
 export interface Theme {
   scheme: ColorScheme;
@@ -87,19 +87,19 @@ export const profileTheme: Theme = {
   solidSelection: true,
 };
 
-/** A sketch button: flat, a 2dp edge and, on the welcome, a shade inside it. The other game faces come along for the type. */
-const sketchFaces = (edge: string, shade?: string) => ({
+/** The onboarding's look (§14 Onboarding): the games' raised buttons, the quieter one as a panel. */
+export const onboardingTheme: Theme = {
+  ...createTheme('dark', onboardingPalette, darkCategoryColors),
+  text: onboardingTextStyles,
+  raised: { ...gameFaces, secondary: gameFaces.panel },
+};
+
+/** A sketch button: flat, a 2dp edge. The other game faces come along for the type. */
+const sketchFaces = (edge: string) => ({
   ...gameFaces,
-  primary: { borderColor: edge, borderWidth: 2, boxShadow: shade },
+  primary: { borderColor: edge, borderWidth: 2 },
   secondary: { borderWidth: 2 },
 });
-
-/** The welcome's look (§14 Onboarding). */
-export const welcomeTheme: Theme = {
-  ...createTheme('light', welcomePalette, lightCategoryColors),
-  text: nunitoTextStyles,
-  raised: sketchFaces(welcomePalette.border, welcomePrimaryShade),
-};
 
 /** The sign-in form's look (§14 Cuenta). */
 export const signInTheme: Theme = {

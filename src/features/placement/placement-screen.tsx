@@ -1,22 +1,26 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import book from '../../../assets/onboarding/book.png';
+import clock from '../../../assets/onboarding/clock.png';
 import { PLACEMENT_MAX_ITEMS } from '@/core/placement';
+import { StepTitle } from '@/features/onboarding/steps';
 import { NightScreen } from '@/ui/night-screen';
-import { StepFrame } from '@/ui/step-frame';
+import { StepFrame, ValleyHeader } from '@/ui/step-frame';
 import { useDatabase } from '@/features/startup/database-provider';
 import { AnswerGrid } from '@/ui/answer-grid';
 import { AnswerTile } from '@/ui/answer-tile';
 import { Button } from '@/ui/button';
 import { SessionHeader } from '@/ui/session-header';
-import { duration, screenGutter, space } from '@/ui/theme';
+import { duration, screenGutter, size, space, useTheme } from '@/ui/theme';
 import { ThemedText } from '@/ui/themed-text';
 
+import { PlacementResultStep } from './placement-result';
 import { usePlacementTest } from './use-placement-test';
-import type { PlacementResult, PlacementState } from './use-placement-test';
+import type { PlacementState } from './use-placement-test';
 import { shownTerm } from '@/features/vocabulary/word-text';
 
 const enter = FadeIn.duration(duration.fast).reduceMotion(ReduceMotion.Never);
@@ -40,23 +44,42 @@ export function PlacementScreen(props: PlacementScreenProps) {
   if (started) return <PlacementTest {...props} />;
   return (
     <StepFrame
-      pose="listening"
+      header={<ValleyHeader pose="listening" />}
       onBack={onBack}
       actions={
         <>
-          <Button variant="primary" label={t('placement.start')} onPress={() => setStarted(true)} />
+          <Button variant="primary" large label={t('placement.start')} onPress={() => setStarted(true)} />
           <Button variant="ghost" label={t('placement.fromZero')} onPress={onFromZero} />
         </>
       }
     >
-      <ThemedText variant="title" accessibilityRole="header">
-        {t('placement.title')}
-      </ThemedText>
-      <ThemedText variant="body">{t('placement.intro')}</ThemedText>
-      <ThemedText variant="body" color="textMuted">
+      <StepTitle title={t('placement.title')} note={t('placement.about')} />
+      <Facts />
+      <ThemedText variant="body" color="textMuted" style={styles.centered}>
         {t('placement.tip')}
       </ThemedText>
     </StepFrame>
+  );
+}
+
+/** How long the test is, in words and in time. */
+function Facts() {
+  const { t } = useTranslation();
+  const { colors, radius } = useTheme();
+  return (
+    <View style={[styles.facts, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.lg }]}>
+      {[
+        { image: book, text: t('placement.words') },
+        { image: clock, text: t('placement.time') },
+      ].map((fact) => (
+        <View key={fact.text} style={styles.fact}>
+          <Image source={fact.image} style={styles.factImage} />
+          <ThemedText variant="heading" style={styles.centered}>
+            {fact.text}
+          </ThemedText>
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -72,14 +95,15 @@ function PlacementTest({ onBack, onFromZero, onPlaced, onContinue }: PlacementSc
       </NightScreen>
     );
   }
-  if (state.kind === 'result') return <Result result={state.result} onContinue={onContinue} />;
+  if (state.kind === 'result') return <PlacementResultStep result={state.result} onContinue={onContinue} />;
   const failed = state.kind === 'failed';
   return (
     <StepFrame
+      header={<ValleyHeader />}
       onBack={onBack}
-      actions={failed ? <Button variant="primary" label={t('placement.fromZero')} onPress={onFromZero} /> : null}
+      actions={failed ? <Button variant="primary" large label={t('placement.fromZero')} onPress={onFromZero} /> : null}
     >
-      <ThemedText variant="body" color={failed ? 'text' : 'textMuted'} accessibilityLiveRegion="polite">
+      <ThemedText variant="body" color={failed ? 'text' : 'textMuted'} accessibilityLiveRegion="polite" style={styles.centered}>
         {t(failed ? 'placement.failed' : 'placement.loading')}
       </ThemedText>
     </StepFrame>
@@ -131,28 +155,13 @@ function Question({ state, onAnswer, onClose }: QuestionProps) {
   );
 }
 
-function Result({ result, onContinue }: { result: PlacementResult; onContinue: () => void }) {
-  const { t } = useTranslation();
-  const { startPart, opened, wordsToCheck } = result;
-  return (
-    <StepFrame actions={<Button variant="primary" label={t('placement.continue')} onPress={onContinue} />}>
-      <ThemedText variant="title" accessibilityRole="header">
-        {t('placement.done')}
-      </ThemedText>
-      {startPart === 0 && <ThemedText variant="body">{t('placement.fromStart')}</ThemedText>}
-      {startPart > 0 && (
-        <ThemedText variant="body">
-          {opened > 0 ? t('placement.opened', { count: opened }) : t('placement.nothingNew')}
-        </ThemedText>
-      )}
-      {wordsToCheck > 0 && <ThemedText variant="body">{t('placement.toCheck', { count: wordsToCheck })}</ThemedText>}
-    </StepFrame>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: screenGutter, paddingTop: space.s4 },
   question: { flexGrow: 1, gap: space.s6 },
   prompt: { gap: space.s3 },
+  centered: { textAlign: 'center' },
+  facts: { flexDirection: 'row', borderWidth: 2, paddingVertical: space.s4 },
+  fact: { flex: 1, alignItems: 'center', gap: space.s2 },
+  factImage: { width: size.iconLg, height: size.iconLg },
 });

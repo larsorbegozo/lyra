@@ -8,6 +8,7 @@ import { getDeviceId } from '@/data/device';
 import { newId } from '@/data/new-id';
 import { loadWordPackInfo, saveUnratedAnswer } from '@/data/review-repository';
 import { loadCheckWordIds } from '@/data/session-candidates';
+import { loadCamino } from '@/features/camino/load-camino';
 import type { SqlDatabase } from '@/data/sql-database';
 import { clock } from '@/features/games/clock';
 import { planMeaningRound } from '@/features/games/choose-meaning/round';
@@ -16,6 +17,8 @@ import { duration } from '@/ui/theme';
 
 import { loadPlacementPack, recordPlacement } from './start-point';
 import type { PlacementPack } from './start-point';
+import { startShown } from './start-shown';
+import type { StartShown } from './start-shown';
 
 export interface PlacementResult {
   /** Index of the start part in the teaching order; 0 means from the beginning. */
@@ -24,6 +27,8 @@ export interface PlacementResult {
   opened: number;
   /** Words still to be checked: those of parts a test opened that were never studied. */
   wordsToCheck: number;
+  /** The start part as the path draws it, null when there is no path to draw. */
+  start: StartShown | null;
 }
 
 export type PlacementState =
@@ -122,8 +127,9 @@ export function usePlacementTest(db: SqlDatabase, onPlaced: () => void): Placeme
     }
     const opened = await recordPlacement(db, pack, step.startPart, new Date());
     onPlaced();
-    const checks = await loadCheckWordIds(db);
-    setState({ kind: 'result', result: { startPart: step.startPart, opened, wordsToCheck: checks.size } });
+    const [checks, camino] = await Promise.all([loadCheckWordIds(db), loadCamino(db)]);
+    const start = camino === null ? null : startShown(camino, pack.parts[step.startPart]!.id);
+    setState({ kind: 'result', result: { startPart: step.startPart, opened, wordsToCheck: checks.size, start } });
   };
 
   const answer = (optionWordId: string | null) => {

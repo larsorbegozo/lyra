@@ -48,20 +48,22 @@ async function dontKnowEverything(): Promise<number> {
 describe('PlacementScreen', () => {
   it('introduces the test and lets the learner start from zero instead', async () => {
     const { props } = await show();
-    expect(screen.getByText('Unas 20 palabras, unos 2 minutos.')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Mejor empiezo de cero' }));
+    expect(screen.getByText('Unas 20 palabras')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Prefiero empezar de cero' }));
     expect(props.onFromZero).toHaveBeenCalled();
     expect(props.onPlaced).not.toHaveBeenCalled();
   });
 
   it('stores every answer unrated, teaches nothing and places the learner at the end', async () => {
     const { db, props } = await show();
-    await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar prueba' }));
     await screen.findByText('¿Qué significa?');
     const asked = await dontKnowEverything();
 
-    expect(await screen.findByText('Prueba terminada')).toBeOnTheScreen();
+    expect(await screen.findByText('¡Prueba terminada!')).toBeOnTheScreen();
     expect(screen.getByText('Empezamos por el principio. Así no se te escapa nada.')).toBeOnTheScreen();
+    // The start is named as Home names it: the zone, the group and the part.
+    expect(screen.getByLabelText(/^Tu punto de partida\. Valle celeste · .+ 1$/)).toBeOnTheScreen();
     const events = await listReviewEvents(db);
     expect(events).toHaveLength(asked);
     expect(events.every((event) => event.exerciseType === 'placement-test' && event.rating === null && !event.correct)).toBe(true);
@@ -72,13 +74,13 @@ describe('PlacementScreen', () => {
     expect((await loadKeyState(db, pack.packId)).placedPartIds.size).toBe(0);
     expect(props.onPlaced).toHaveBeenCalledTimes(1);
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar' }));
     expect(props.onContinue).toHaveBeenCalled();
   }, 20_000);
 
   it('places nothing when the learner leaves halfway', async () => {
     const { db, props } = await show();
-    await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar prueba' }));
     await screen.findByText('¿Qué significa?');
     await fireEvent.press(screen.getByRole('button', { name: 'No lo sé' }));
     await act(async () => new Promise((resolve) => setTimeout(resolve, 200)));

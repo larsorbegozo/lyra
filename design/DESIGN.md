@@ -174,8 +174,8 @@ Dark is designed, not inverted. Surfaces separate by tone and a 1dp `border`, no
 Both are SIL Open Font License; the TTF files and their `OFL.txt` live in `assets/fonts/` and load with `expo-font`
 (already installed; `useFonts` in the root layout keeps the splash screen up until they are ready). Bricolage is the default
 optical-size cut (`BricolageGrotesque-Bold.ttf`), Figtree the static Regular, SemiBold and Bold files. 🔒 Only these four font files ship, plus Nunito Bold for the pixel-art Inicio, the pixel-art game
-screens and the pixel-art Perfil (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`). Another family or weight is a
-change to this file.
+screens and the pixel-art Perfil (§14; decided by Lars, 13 December 2026; `assets/fonts/Nunito-Bold.ttf`), and Jersey 10 for
+the titles and big buttons of the onboarding (§14; Lars's pack, 19 December 2026). Another family or weight is a change to this file.
 
 ### Scale
 
@@ -905,21 +905,21 @@ Every screen is designed for: empty, loading, error, offline, long text, largest
 
 - The app opens on onboarding until it is finished. A phone that already had answers when onboarding arrived counts as
   finished and never sees it.
-- One screen with three steps, each fading in: welcome (below), level (`ChoiceList`, "Empiezo de cero" already chosen)
-  and session size (`SegmentedControl`, 20 already chosen, with the minutes at 15 seconds an item). A chevron
-  `IconButton` and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
+- One screen with three steps, each fading in: welcome, level (two `ChoiceList` cards, "Empiezo de cero" already chosen)
+  and session size (three cards, 10 / 20 / 30, 20 already chosen, with the minutes at 15 seconds an item). A back button
+  over the picture and Android back go one step back; on the welcome, back leaves the app. Actions stay at the bottom and
   the content scrolls when it does not fit.
-- **Welcome** (Lars, 13 December 2026, from his sketch; art in `assets/auth/`; its own layout, not `StepFrame`). The same in
-  light and dark. Top to bottom: a night sky with a moon and two clouds, ending in cream cloud banks; on cream, the
-  wordmark between a gold and a violet spark, one line ("Aprende vocabulario, practica todos los días y alcanza tus
-  metas."), a solid violet "Empezar" and an outline "Iniciar sesión"; at the foot, violet hills with Lyra resting
-  (`MascotSlot` `home`, pose `resting`, which draws her lantern and books). Sky and hills are anchored to the top and bottom, the cream
-  between them stretches. The text and buttons scroll when the system font is large. Scenery and Lyra are decoration,
-  hidden from a screen reader.
-- **Look of the steps** (Lars, 17 December 2026): level, session size and the placement test's intro, loading and result
-  share `StepFrame`, which is the games' pixel look (`NightScreen` `game`) with Lyra over the content (`MascotSlot` `hero`):
-  `curious` at the level, `happy` at the size, `listening` at the test's intro; none on its result (Lars, 19 December
-  2026: redundant there), while loading or on an error.
+- **Look** (Lars's `Lyra-Onboarding-Expo` pack, 19 December 2026; art in `assets/onboarding/`). The same in light and dark: its
+  own `onboarding` theme, violet night with the games' raised buttons, Jersey 10 for titles and big buttons.
+  - **Welcome:** the valley and its observatory fill the screen; the pixel wordmark, one line ("Aprende {language} a tu
+    ritmo, palabra por palabra."), Lyra resting (`MascotSlot` `home`, pose `resting`), then "Empezar" and "Iniciar sesión".
+  - **Level, size and the test's intro** (`StepFrame` with `ValleyHeader`): the top of the same scene with Lyra on the grass
+    (`curious`, `happy`, `listening`), melting into the night. The intro shows the test's length in words and in time.
+  - **The test's result:** no Lyra (Lars: redundant there). The scene of the start's zone, as Home draws it, and a card
+    "Tu punto de partida" naming the zone and the part as Home does, over up to four parts of that zone by their icons,
+    the start one with a star.
+  - Scenery and Lyra are decoration, hidden from a screen reader. The pack's buttons are not used as images: they are drawn,
+    so they grow with the text. No settings button: there is nothing to set before the first session.
 - Each choice is saved as its step is passed, so a learner who closed the app halfway resumes with it: at the size step,
   or, once the size was chosen, back in the first session.
 - **First session:** an ordinary Aprender session of 9 items (12 with "Sé algo"), as a guest. Closing it (or Android back) returns to the
@@ -948,16 +948,16 @@ know without the app pretending they know everything below their level. Parts th
 **Flow in onboarding** (step 3, level):
 
 1. "Empiezo de cero": nothing is opened by a test and nothing is checked.
-2. "Sé algo" → **test intro**: one line ("Unas 20 palabras, unos 2 minutos.") and one tip, said plainly: "Si no la
-   sabes, toca «No lo sé». Adivinar solo te pone donde no toca." `primary` "Empezar", `ghost` "Mejor empiezo de cero".
+2. "Ya sé algo" → **test intro**: what it is for, its length ("Unas 20 palabras", "Unos 2 min") and one tip: "Si dudas, toca
+   «No lo sé». Así podemos ubicarte mejor." `primary` "Empezar prueba", `ghost` "Prefiero empezar de cero".
 3. **The test**: about 20 items, one word per screen, in the Elige el significado layout (§14): the word in `wordHero`
    with its hint, four `AnswerTile`s and a fifth, quieter `ghost` "No lo sé" under them. **No `FeedbackSheet` and no
    right/wrong colors**: the tapped tile is acknowledged (a short press state) and the next word slides in, so the test
    is fast (about 5–6 s an item) and no mistake is held up in front of the learner. A wrong or "No lo sé" answer never opens the word's GameCard:
    nothing is taught during the test, which always runs to its end to measure the level. The `SessionHeader` shows progress
    only. Audio is not played by itself and the test does not need it, so it works with "Juegos de escucha" off.
-4. **Result**: "Prueba terminada", how many parts were opened ("Hemos abierto 12 partes que parece que ya sabes.") and
-   how many words will be checked, then `primary` "Seguir" (to the first session; there is no step to choose the starting groups any more). A result at the very beginning says so
+4. **Result**: "¡Prueba terminada!", how many parts were opened ("Hemos abierto 12 partes que parece que ya sabes.") and
+   how many words will be checked, the start point's card, then `primary` "Continuar" (to the first session; there is no step to choose the starting groups any more). A result at the very beginning says so
    kindly and works like "Empiezo de cero". A later test that opens nothing new says that.
 5. Leaving the test (back or close) before it ends returns to the level step with nothing placed. Answers already given
    stay stored (they are append-only) but place nothing.
