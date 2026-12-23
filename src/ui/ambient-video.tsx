@@ -1,5 +1,6 @@
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useEffect, useState } from 'react';
+import { createContext, use, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
@@ -7,6 +8,17 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { AmbientScope, useAmbientInView } from './ambient-scope';
 import { duration } from './theme';
 import { useSlowFrames } from './use-slow-frames';
+
+const LeavingContext = createContext(false);
+
+/**
+ * Wraps a layer that fades out. While `when`, its videos give way to their stills: Android paints a video's box black
+ * as its layer fades, so only an image may fade.
+ */
+export function Leaving({ when, children }: { when: boolean; children: ReactNode }) {
+  const outer = use(LeavingContext);
+  return <LeavingContext value={outer || when}>{children}</LeavingContext>;
+}
 
 interface AmbientVideoProps {
   /** A silent loop (assets/video). */
@@ -24,16 +36,26 @@ interface AmbientVideoProps {
 export function AmbientVideo({ source, poster, style }: AmbientVideoProps) {
   const reduceMotion = useReducedMotion();
   const [drawn, setDrawn] = useState(false);
+  const leaving = use(LeavingContext);
   return (
     <View style={style} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {!reduceMotion && (
+      {!reduceMotion && !leaving && (
         <AmbientScope>
           <Loop source={source} onFirstFrame={() => setDrawn(true)} />
         </AmbientScope>
       )}
       {/* Over the video, which Android can paint black until it has a frame. It waits a moment past that frame. */}
       <Animated.View
-        style={[styles.fill, { opacity: drawn ? 0 : 1, transitionProperty: 'opacity', transitionDelay: duration.base, transitionDuration: duration.base }]}
+        // Leaving, the still is there at once.
+        style={[
+          styles.fill,
+          {
+            opacity: drawn && !leaving ? 0 : 1,
+            transitionProperty: 'opacity',
+            transitionDelay: leaving ? 0 : duration.base,
+            transitionDuration: leaving ? 0 : duration.base,
+          },
+        ]}
       >
         <Image source={poster} resizeMode="stretch" fadeDuration={0} style={styles.fill} />
       </Animated.View>
