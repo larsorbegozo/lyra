@@ -1,0 +1,6 @@
+# Text files are checked out with LF on every PC, whatever core.autocrlf says.
+# Some tests compare file contents byte for byte and fail on CRLF.
+* text=auto eol=lf
+
+# A downloaded source list, kept exactly as published (it uses CRLF).
+content/ngsl/NGSL_12_stats.csv -text
