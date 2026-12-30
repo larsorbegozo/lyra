@@ -381,6 +381,8 @@ Inicio, Palabras, Misiones and the games have a silent looping video behind them
 `AmbientVideo`). It pauses when its screen is not in view or frames drop under the budget below, and reduce motion shows
 a still. **In the games it keeps moving while an answer is being given**, an exception to the pause rule below, to be
 confirmed by Lars on the A22.
+When a session intro or a screen fades away, its video gives way to the still (`Leaving`): in the release build Android
+paints a video's box black as its layer fades.
 
 ### Performance budget on the A22 5G (🔒)
 

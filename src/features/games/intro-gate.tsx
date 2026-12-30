@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { Leaving } from '@/ui/ambient-video';
 import { duration, ease } from '@/ui/theme';
 
 import { SessionIntro } from './session-intro';
@@ -47,7 +48,9 @@ export function IntroGate({ intro, children }: { intro: SessionIntroInfo | null;
       {stage !== 'gone' && intro !== null && (
         <Animated.View style={[StyleSheet.absoluteFill, fade]} pointerEvents={covered ? 'auto' : 'none'}>
           <Stack.Screen options={{ headerShown: false }} />
-          <SessionIntro {...intro} onDone={leave} />
+          <Leaving when={stage === 'leaving'}>
+            <SessionIntro {...intro} onDone={leave} />
+          </Leaving>
         </Animated.View>
       )}
     </View>

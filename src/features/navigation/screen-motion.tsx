@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { Leaving } from '@/ui/ambient-video';
 import { ArrivalWait } from '@/ui/arrive';
 import { SheetExitContext } from '@/ui/bottom-sheet';
 import { duration, ease, useTheme } from '@/ui/theme';
@@ -117,7 +118,7 @@ function useAwayProgress(exit: Leg, enter?: Leg) {
     if (phase === 'gone') remove.current();
   }, [phase]);
 
-  return away;
+  return { away, leaving: phase !== 'open' };
 }
 
 /**
@@ -137,7 +138,7 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
     const params = useLocalSearchParams();
     // Read once: a route's params can change while it is open, and it must not arrive twice.
     const [inPlace] = useState(() => isInPlace(params));
-    const away = useAwayProgress(exit, inPlace ? undefined : enter);
+    const { away, leaving } = useAwayProgress(exit, inPlace ? undefined : enter);
     const style = useAnimatedStyle(() => {
       const gone = away.get();
       if (reduceMotion) return { opacity: 1 - gone };
@@ -161,7 +162,9 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
       >
         {/* Its blocks wait for it to be nearly in place (design/DESIGN.md §6, Entrances). */}
         <ArrivalWait value={duration.screenBlocks}>
-          <Screen {...props} />
+          <Leaving when={leaving}>
+            <Screen {...props} />
+          </Leaving>
         </ArrivalWait>
       </Animated.View>
     );
@@ -171,7 +174,7 @@ export function movingScreen<Props extends object>(Screen: ComponentType<Props>,
 /** The same for a route that shows a sheet: the sheet and its scrim leave each their own way (`BottomSheet`). */
 export function movingSheet<Props extends object>(Screen: ComponentType<Props>) {
   return function MovingSheet(props: Props) {
-    const away = useAwayProgress({ ms: duration.base, curve: ease.exit });
+    const { away } = useAwayProgress({ ms: duration.base, curve: ease.exit });
     return (
       <SheetExitContext value={away}>
         <Screen {...props} />
