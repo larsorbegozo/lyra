@@ -1,15 +1,15 @@
 // The streak's flame, one look per milestone (design/DESIGN.md §11, StreakFlame). Each is drawn on a 48px grid whose
 // middle 32px are the first flame's size, so a bigger one grows past its place without moving anything.
-import still0 from '../../assets/streak/flame-000.png';
-import still1 from '../../assets/streak/flame-001.png';
+import still0 from '../../assets/streak/flame-000-still.png';
+import still1 from '../../assets/streak/flame-001-still.png';
 import moving1 from '../../assets/streak/flame-001.webp';
-import still7 from '../../assets/streak/flame-007.png';
+import still7 from '../../assets/streak/flame-007-still.png';
 import moving7 from '../../assets/streak/flame-007.webp';
-import still30 from '../../assets/streak/flame-030.png';
+import still30 from '../../assets/streak/flame-030-still.png';
 import moving30 from '../../assets/streak/flame-030.webp';
-import still100 from '../../assets/streak/flame-100.png';
+import still100 from '../../assets/streak/flame-100-still.png';
 import moving100 from '../../assets/streak/flame-100.webp';
-import still365 from '../../assets/streak/flame-365.png';
+import still365 from '../../assets/streak/flame-365-still.png';
 import moving365 from '../../assets/streak/flame-365.webp';
 
 /** From how many days in a row each flame shows, the highest first. The grey one never moves. */
