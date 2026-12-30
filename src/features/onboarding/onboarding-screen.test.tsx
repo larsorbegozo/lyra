@@ -123,13 +123,13 @@ describe('OnboardingScreen', () => {
 
   it('goes from the welcome to the first session, saving each choice', async () => {
     const db = await show();
-    expect(await screen.findByText('Aprende vocabulario, practica todos los días y alcanza tus metas.')).toBeOnTheScreen();
+    expect(await screen.findByText('Aprende inglés a tu ritmo, palabra por palabra.')).toBeOnTheScreen();
     await press('Empezar');
 
-    expect(screen.getByText('Vas a aprender inglés.')).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Empiezo de cero' })).toBeChecked();
-    await press('Sé algo. Haces una prueba corta para empezar en tu nivel.', 'radio');
-    await press('Seguir');
+    expect(screen.getByText('Elige tu punto de partida en inglés.')).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Empiezo de cero. Voy a la primera lección.' })).toBeChecked();
+    await press('Ya sé algo. Hago una prueba de nivel.', 'radio');
+    await press('Continuar');
 
     expect(screen.getByText('placement test')).toBeOnTheScreen();
     expect(await loadStartLevel(db)).toBeNull();
@@ -138,11 +138,11 @@ describe('OnboardingScreen', () => {
     await press('onContinue');
 
     // Nothing is chosen after the test: the path starts where it left the learner.
-    expect(await screen.findByText('Unos 5 minutos.')).toBeOnTheScreen();
+    expect(await screen.findByText('Unos 5 minutos por sesión.')).toBeOnTheScreen();
     expect(await loadOnboardingDone(db)).toBe(false);
-    await press('10', 'radio');
-    expect(screen.getByText('Unos 3 minutos.')).toBeOnTheScreen();
-    await press('Empezar');
+    await press('10 palabras', 'radio');
+    expect(screen.getByText('Unos 3 minutos por sesión.')).toBeOnTheScreen();
+    await press('Empezar a aprender');
 
     expect(await screen.findByText('session of 12')).toBeOnTheScreen();
     expect(await loadSessionSize(db)).toBe(10);
@@ -158,7 +158,7 @@ describe('OnboardingScreen', () => {
   it('goes back to the first session when the app was closed during it, and from it to the size', async () => {
     await show(startedSession);
     await fireEvent.press(await screen.findByRole('button', { name: 'onClose' }));
-    expect(screen.getByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+    expect(screen.getByText('Elige tu ritmo')).toBeOnTheScreen();
   });
 
   it('is done as soon as the results show, and goes home when there is no account to offer', async () => {
@@ -192,10 +192,10 @@ describe('OnboardingScreen', () => {
   it('lets someone who knows some start from zero from the test', async () => {
     const db = await show();
     await press('Empezar');
-    await press('Sé algo. Haces una prueba corta para empezar en tu nivel.', 'radio');
-    await press('Seguir');
+    await press('Ya sé algo. Hago una prueba de nivel.', 'radio');
+    await press('Continuar');
     await press('onFromZero');
-    expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+    expect(await screen.findByText('Elige tu ritmo')).toBeOnTheScreen();
     expect(await loadStartLevel(db)).toBe('from-zero');
   });
 
@@ -221,14 +221,14 @@ describe('OnboardingScreen', () => {
 
   it('resumes after the level when it was already chosen, and goes back one step at a time', async () => {
     await show((db) => saveStartLevel(db, 'know-some', new Date()));
-    expect(await screen.findByText('¿Cuánto por sesión?')).toBeOnTheScreen();
+    expect(await screen.findByText('Elige tu ritmo')).toBeOnTheScreen();
 
     let handled: boolean | null | undefined;
     await act(async () => {
       handled = pressBack();
     });
     expect(handled).toBe(true);
-    expect(screen.getByRole('radio', { name: /^Sé algo/ })).toBeChecked();
+    expect(screen.getByRole('radio', { name: /^Ya sé algo/ })).toBeChecked();
 
     await press('Atrás');
     expect(screen.getByRole('button', { name: 'Iniciar sesión' })).toBeOnTheScreen();

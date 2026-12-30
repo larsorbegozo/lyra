@@ -12,7 +12,7 @@ import {
   lightPalette,
   profilePalette,
   signInPalette,
-  welcomePalette,
+  onboardingPalette,
 } from './colors';
 import { screenGutter } from './layout';
 
@@ -50,7 +50,7 @@ const schemes = [
   { name: 'dark', palette: darkPalette, category: darkCategoryColors },
   { name: 'game', palette: gamePalette, category: darkCategoryColors },
   { name: 'profile', palette: profilePalette, category: darkCategoryColors },
-  { name: 'welcome', palette: welcomePalette, category: lightCategoryColors },
+  { name: 'onboarding', palette: onboardingPalette, category: darkCategoryColors },
   { name: 'sign-in', palette: signInPalette, category: darkCategoryColors },
 ] as const;
 

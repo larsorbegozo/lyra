@@ -5,15 +5,17 @@ import bricolageBold from '../../../assets/fonts/BricolageGrotesque-Bold.ttf';
 import figtreeBold from '../../../assets/fonts/Figtree-Bold.ttf';
 import figtreeRegular from '../../../assets/fonts/Figtree-Regular.ttf';
 import figtreeSemiBold from '../../../assets/fonts/Figtree-SemiBold.ttf';
+import jersey10 from '../../../assets/fonts/Jersey10-Regular.ttf';
 import nunitoBold from '../../../assets/fonts/Nunito-Bold.ttf';
 
-/** The only five font files that ship (🔒); Nunito is Inicio's, the games' and Perfil's. Keys are the font family names used in styles. */
+/** The only six font files that ship (🔒); Nunito is Inicio's, the games' and Perfil's, Jersey 10 the onboarding's. Keys are the font family names used in styles. */
 export const fontAssets = {
   'BricolageGrotesque-Bold': bricolageBold,
   'Figtree-Regular': figtreeRegular,
   'Figtree-SemiBold': figtreeSemiBold,
   'Figtree-Bold': figtreeBold,
   'Nunito-Bold': nunitoBold,
+  'Jersey10-Regular': jersey10,
 };
 
 export type FontFamily = keyof typeof fontAssets;
@@ -82,6 +84,19 @@ export const gameTextStyles = {
   display: style('Nunito-Bold', 42, 50),
   sentence: style('Nunito-Bold', 32, 42),
   bodyStrong: style('Nunito-Bold', 19, 26),
+};
+
+/** The onboarding's: Jersey 10, a pixel face, for what is big, and Nunito for what is read (§14 Onboarding). */
+export const onboardingTextStyles = {
+  ...nunitoTextStyles,
+  wordHero: style('Jersey10-Regular', 46, 50),
+  display: style('Jersey10-Regular', 40, 44),
+  // The words on the big buttons and the cards' names.
+  bodyStrong: style('Jersey10-Regular', 28, 32),
+  heading: style('Jersey10-Regular', 28, 32),
+  body: style('Nunito-Bold', 16, 24),
+  label: style('Nunito-Bold', 16, 22),
+  caption: style('Nunito-Bold', 14, 20),
 };
 
 /** Numbers that count or change (timers, scores, stats) use tabular figures so they don't jitter. */

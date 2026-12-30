@@ -24,7 +24,7 @@ import { Button } from '@/ui/button';
 import { ThemedText } from '@/ui/themed-text';
 
 import { FirstSession } from './first-session';
-import { StepFrame } from '@/ui/step-frame';
+import { StepFrame, ValleyHeader } from '@/ui/step-frame';
 import { LevelChoice, SizeChoice } from './steps';
 import { Welcome } from './welcome';
 
@@ -156,19 +156,19 @@ function Steps({ start }: { start: Start }) {
     return (
       <>
         {client !== null && <SignInWatcher client={client} onSignIn={onSignIn} />}
-        <Welcome onStart={() => setStep('level')} onHaveAccount={() => router.push({ pathname: '/account', params: { from: 'welcome' } })} />
+        <Welcome language={start.language} onStart={() => setStep('level')} onHaveAccount={() => router.push({ pathname: '/account', params: { from: 'welcome' } })} />
       </>
     );
   }
 
   const actions = {
-    level: <Button variant="primary" label={t('onboarding.next')} onPress={chooseLevel} />,
-    size: <Button variant="primary" label={t('onboarding.finish')} onPress={saveSize} />,
+    level: <Button variant="primary" large label={t('onboarding.next')} onPress={chooseLevel} />,
+    size: <Button variant="primary" large label={t('onboarding.finish')} onPress={saveSize} />,
   }[step];
 
   return (
     <>
-      <StepFrame key={step} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
+      <StepFrame step={step} header={<ValleyHeader pose={step === 'level' ? 'curious' : 'happy'} />} onBack={previous === null ? undefined : () => setStep(previous)} actions={actions}>
         {step === 'level' && <LevelChoice language={start.language} value={level} onChange={setLevel} />}
         {step === 'size' && <SizeChoice value={size} onChange={setSize} />}
         {failed && (

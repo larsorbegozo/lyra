@@ -45,7 +45,7 @@ describe('LevelScreen', () => {
     await renderThemed(<LevelScreen />);
     expect(await screen.findByText(/preguntas sobre palabras en inglés/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar la prueba' }));
-    expect(screen.getByText('Unas 20 palabras, unos 2 minutos.')).toBeOnTheScreen();
+    expect(screen.getByText('Unas 20 palabras')).toBeOnTheScreen();
   });
 
   it('goes back when the learner says not now', async () => {
@@ -59,7 +59,7 @@ describe('LevelScreen', () => {
     await database();
     jest.mocked(useLocalSearchParams).mockReturnValueOnce({ start: 'test' });
     await renderThemed(<LevelScreen />);
-    expect(screen.getByText('Unas 20 palabras, unos 2 minutos.')).toBeOnTheScreen();
+    expect(screen.getByText('Unas 20 palabras')).toBeOnTheScreen();
   });
 });
 
